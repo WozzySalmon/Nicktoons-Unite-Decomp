@@ -20,8 +20,8 @@ void ARandomKeyframedPair::Update(TFLOAT a_fDelta)
         } while (iRandom == m_iIndex);
         m_iIndex = iRandom;
     }
-    m_fUnk0 = m_oVector.At(m_iIndex).m_fFirst;
-    m_fUnk4 = m_oVector.At(m_iIndex).m_fSecond;
+    m_fValue1 = m_oVector.At(m_iIndex).m_fFirst;
+    m_fValue2 = m_oVector.At(m_iIndex).m_fSecond;
 }
 
 ARandomKeyframedPair::~ARandomKeyframedPair()

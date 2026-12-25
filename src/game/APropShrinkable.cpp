@@ -62,7 +62,7 @@ void APropShrinkable::ProcessParams(AEntityParams *a_pProperties)
         pManager->RegisterMesh(&strName, &m_oPropMesh);
     }
 
-    m_oPropMesh.m_iUnk20 = 0;
+    m_oPropMesh.m_iVisible = 0;
     ACollisionModelSet *pSet = m_oPropMesh.GetModel()->m_pModel->m_pCollision;
     ACollisionModelInstance *pList = new ACollisionModelInstance();
     pList->Create(pSet, (AModelInstanceView *)m_oPropMesh.GetModel()->m_pSceneObject);
@@ -106,8 +106,8 @@ void APropShrinkable::Tick(TFLOAT a_fDeltaTime)
             AWorldPropStatic::SetHalfSize(m_vFullHalfSize * vPos);
         } else {
             m_iShrinkState = 3;
-            m_oPropMesh.m_iUnk20 = 1;
-            m_oStaticMesh.m_iUnk20 = 0;
+            m_oPropMesh.m_iVisible = 1;
+            m_oStaticMesh.m_iVisible = 0;
             m_fShrinkAnimationTime = 0.0f;
         }
         break;
@@ -128,8 +128,8 @@ void APropShrinkable::Tick(TFLOAT a_fDeltaTime)
                 if (HasRoomToGrow() != 0) {
                     m_iShrinkState = 2;
                     m_pCollision = m_pFullSizeCollision;
-                    m_oPropMesh.m_iUnk20 = 0;
-                    m_oStaticMesh.m_iUnk20 = 1;
+                    m_oPropMesh.m_iVisible = 0;
+                    m_oStaticMesh.m_iVisible = 1;
                     AWorldPropStatic::SetHalfSize(m_vFullHalfSize);
                     ASoundManager::ms_pSingleton->PlayCue3D(0x49, m_vTranslation.AsVector3(), -1.0f);
                 } else {

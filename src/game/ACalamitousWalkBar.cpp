@@ -29,7 +29,7 @@ ACalamitousWalkBar::ACalamitousWalkBar(void *a_pUnk)
     : AWalkBarHudElement(a_pUnk)
 {
     m_iWheelState = 1;
-    m_iUnkD4 = 1;
+    m_iShownWheelState = 1;
     m_iShownCharacter = -1;
 
     // The record is passed on before its members are set, so OnAttach makes
@@ -157,7 +157,7 @@ void ACalamitousWalkBar::Update(TFLOAT a_fDeltaTime)
     TFLOAT fMinSpeed = 1.5f;
     TFLOAT fSpeedUpTime = 1.0f;
     TFLOAT fSlowDownTime = 2.5f;
-    if (m_iWheelState != m_iUnkD4) {
+    if (m_iWheelState != m_iShownWheelState) {
         // The empty case 1 gives the original's compare order.
         switch (m_iWheelState) {
         case 1:
@@ -171,13 +171,13 @@ void ACalamitousWalkBar::Update(TFLOAT a_fDeltaTime)
             m_fUnkCC = 0.0f;
             break;
         }
-        m_iUnkD4 = m_iWheelState;
+        m_iShownWheelState = m_iWheelState;
     }
 
     // Calamitous's current character (m_pUnk88 is his ANTCharEntity part):
     // this element's pictures have characters 1 and 3 the other way round.
     TINT iCharacter;
-    switch (((ACalamitous *)((TUINT8 *)m_pUnk88 - 0x10))->m_iCharacter) {
+    switch (((ACalamitous *)((TUINT8 *)m_pTrackedCharacter - 0x10))->m_iCharacter) {
     case 3:
         iCharacter = 1;
         break;

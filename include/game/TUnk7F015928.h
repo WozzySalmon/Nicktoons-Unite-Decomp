@@ -11,8 +11,8 @@ public:
     TUnk7F015928();
     virtual ~TUnk7F015928();
 
-    TINT m_iUnk4; // 0x4
-    TINT m_iUnk8; // 0x8
+    TINT m_iPictureShown; // 0x4
+    TINT m_iCounterShown; // 0x8
 };
 
 #endif

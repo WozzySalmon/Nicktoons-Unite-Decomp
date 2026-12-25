@@ -32,7 +32,7 @@ T2Vector<ATeleportEntry, 8>::Iterator APropPlayerTeleportList::Erase(const Itera
 TDEFINE_CLASS(APropPlayerTeleport, ANTWorldEntity, 0x0, 16);
 
 APropPlayerTeleport::APropPlayerTeleport()
-    : m_vRespawnPoint(TVector4::VEC_ZERO), m_iUnk124(1), m_iTriggerOnce(0), m_iForceUnshadow(1), m_fDelay(1.0f)
+    : m_vRespawnPoint(TVector4::VEC_ZERO), m_iArmed(1), m_iTriggerOnce(0), m_iForceUnshadow(1), m_fDelay(1.0f)
 {
     m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
 }
@@ -50,7 +50,7 @@ void APropPlayerTeleport::Tick(TFLOAT a_fDeltaTime)
 
 void APropPlayerTeleport::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (m_iUnk124 != 1)
+    if (m_iArmed != 1)
         return;
 
     TClass *pTestClass = &APlayerEntity::ms_oClass;
@@ -68,7 +68,7 @@ void APropPlayerTeleport::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *
     if (Unk7F2913C4(&vNormal, GetHalfSize(), &vPoint, rChar.GetHalfSize(), 0) != 0) {
         AddPlayers();
         if (m_iTriggerOnce == 1)
-            m_iUnk124 = 0;
+            m_iArmed = 0;
     }
 }
 
@@ -190,10 +190,10 @@ void APropPlayerTeleport::TeleportAll()
 
 void APropPlayerTeleport::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (m_iUnk124 != 0) {
+    if (m_iArmed != 0) {
         AddPlayers();
         if (m_iTriggerOnce != 0)
-            m_iUnk124 = 0;
+            m_iArmed = 0;
     }
 }
 

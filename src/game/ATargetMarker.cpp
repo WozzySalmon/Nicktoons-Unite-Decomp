@@ -32,10 +32,10 @@ AConsoleVar ATargetMarker::cvIconMinRange("icon_minrange", 5.0f);
 ATargetMarker::ATargetMarker(TINT a_iKind)
 {
     m_vPos.Set(0.0f, 0.0f, 0.0f, 1.0f);
-    m_fUnk10 = 1.0f;
-    m_iUnk14 = 0;
+    m_fOpacity = 1.0f;
+    m_iScalesWithDistance = 0;
     m_iUnk18 = 0;
-    m_iUnk20 = a_iKind;
+    m_iKind = a_iKind;
 }
 
 ATargetMarker::~ATargetMarker() {}
@@ -43,10 +43,10 @@ ATargetMarker::~ATargetMarker() {}
 void ATargetMarker::Reset()
 {
     m_vPos = TVector4::VEC_ZERO;
-    m_fUnk10 = 1.0f;
-    m_iUnk14 = 0;
+    m_fOpacity = 1.0f;
+    m_iScalesWithDistance = 0;
     m_iUnk18 = 0;
-    m_iUnk1C = 0;
+    m_iTarget = 0;
 }
 
 TFLOAT ATargetMarker::GetDistanceScale()
@@ -62,7 +62,7 @@ TFLOAT ATargetMarker::GetDistanceScale()
         TFLOAT fT = (fDistance - cvIconMinRange.m_fValue) / (cvIconMaxRange.m_fValue - cvIconMinRange.m_fValue);
         fScale = fT * (cvIconMaxScale.m_fValue - cvIconMinScale.m_fValue) + cvIconMinScale.m_fValue;
     }
-    if (m_iUnk14)
+    if (m_iScalesWithDistance)
         fScale *= 0.5f;
     return fScale;
 }

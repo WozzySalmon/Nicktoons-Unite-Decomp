@@ -35,8 +35,8 @@ AGhostBehaviour::AGhostBehaviour()
 {
     m_iPursuitState = 2;
     m_pPossessTarget = TNULL;
-    m_fUnkCC = 4.0f;
-    m_fUnk18 = 0.0f;
+    m_fNearDistance = 4.0f;
+    m_fThinkDelay = 0.0f;
 }
 
 extern AAITargetRegistry g_oAGhostBehaviourTasks;
@@ -93,7 +93,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
         AEnemyBehaviour::OnScheduleFinished(0x30, a_pUnk);
         break;
     case 0x31:
-        ((AGndMotorComponent *)GetOwner()->m_oComponents.m_pMotor)->m_iUnk180 = 0;
+        ((AGndMotorComponent *)GetOwner()->m_oComponents.m_pMotor)->m_iDashing = 0;
         AEnemyBehaviour::OnScheduleFinished(0x31, a_pUnk);
         break;
     case 0x33:
@@ -112,7 +112,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 
 void AGhostBehaviour::SelectSchedule()
 {
-    if (m_fUnk18 > 0.0f || ((ANTCharEntity *)m_pOwner)->GetState() == 0x83)
+    if (m_fThinkDelay > 0.0f || ((ANTCharEntity *)m_pOwner)->GetState() == 0x83)
         return;
     if (GetGhost()->m_iGhostState == 1) {
         GetOwner()->FindComponent<AGhostSchedule>()->StartSchedule(0x17);
@@ -173,7 +173,7 @@ void AGhostBehaviour::SelectPossessSchedule()
     TINT iSchedule = 1;
     ANTCharEntity &rOwner = *GetOwner();
     AGhost &rGhost = static_cast<AGhost &>(rOwner);
-    if (rGhost.m_iUnk414 == 1 && FindPossessTarget() == 0) {
+    if (rGhost.m_iCanPossess == 1 && FindPossessTarget() == 0) {
         iSchedule = 0x33;
         rGhost.SetWeapon(0xE);
     }
@@ -265,7 +265,7 @@ TBOOL AGhostBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a
         return TTRUE;
     case 0xE: {
         ANTCharEntity &rOwner = *GetOwner();
-        TFLOAT fBase = static_cast<AGhost &>(rOwner).m_fUnk418;
+        TFLOAT fBase = static_cast<AGhost &>(rOwner).m_fPossessRange;
         // The target's larger x or z extent (slot 28's vector) is added.
         TFLOAT fOffset = 0.0f;
         if (m_pPossessTarget != TNULL) {
@@ -289,11 +289,11 @@ TINT AGhostBehaviour::GetNumPointsAroundTarget()
 {
     switch (((ANTCharEntity *)m_pOwner)->m_iWeapon) {
     case 0xD:
-        return ((TINT *)AGhostData::ms_pSingleton->m_pUnk4)[4];
+        return ((TINT *)AGhostData::ms_pSingleton->m_pAttack)[4];
     case 0xC:
-        return ((TINT *)AGhostData::ms_pSingleton->m_pUnk4)[5];
+        return ((TINT *)AGhostData::ms_pSingleton->m_pAttack)[5];
     case 0xE:
-        return ((TINT *)AGhostData::ms_pSingleton->m_pUnk4)[6];
+        return ((TINT *)AGhostData::ms_pSingleton->m_pAttack)[6];
     default:
         return 6;
     }
@@ -306,7 +306,7 @@ TVector4 AGhostBehaviour::FindDashPosition()
     TVector4 vHit;
     TVector4 vDirection;
     TVector4 vStep = TVector4::GetPerpendicular(vFacing);
-    TFLOAT fDistance = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk10;
+    TFLOAT fDistance = AGhostData::ms_pSingleton->m_pTuning->m_fUnk10;
     vDirection = vStep;
     TINT iOut;
     vDirection.NormaliseXZ();
@@ -434,7 +434,7 @@ TBOOL AGhostBehaviour::CanPossess(void *a_pEntity)
     AZombieBase *pZombie = (AZombieBase *)a_pEntity;
     if (pZombie->IsA(&AZombieBase::ms_oClass)) {
         TBOOL bResult = TFALSE;
-        if (pZombie->m_fUnk2EC <= 0.0f) {
+        if (pZombie->m_fPossessDelay <= 0.0f) {
             TBOOL bBusy = TFALSE;
             if (pZombie->m_oSpawn.m_iType != -1 || pZombie->m_pGhost != TNULL)
                 bBusy = TTRUE;

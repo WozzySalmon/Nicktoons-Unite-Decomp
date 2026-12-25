@@ -16,9 +16,9 @@ class AEntityParams;
 class ADeathZoneEntry : public T2DList<ADeathZoneEntry>::Node {
 public:
     ADeathZoneEntry *NextEntry() const { return static_cast<ADeathZoneEntry *>(m_pNext); }
-    ANTCharEntity *m_pUnk08; // 0x8
+    ANTCharEntity *m_pVictim; // 0x8
     TFLOAT m_fTimeLeft;         // 0xC: remaining time in the zone
-    TFLOAT m_fUnk10;         // 0x10
+    TFLOAT m_fSinkTime;         // 0x10
     TINT m_iState;           // 0x14: state
 };
 
@@ -81,7 +81,7 @@ public:
     ANTWorldEntity *m_apRespawnPoints[15];   // 0x184..0x1BF: entities found by name
     TDeathZoneList m_oList;           // 0x1C0
     TINT m_iState1C8;                 // 0x1C8
-    TFLOAT m_fUnk1CC;                 // 0x1CC
+    TFLOAT m_fDamageTime;                 // 0x1CC
 };
 
 #endif

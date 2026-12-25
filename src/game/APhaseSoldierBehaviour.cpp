@@ -54,18 +54,18 @@ void APhaseSoldierBehaviour::Tick(TFLOAT a_fDeltaTime)
 
     // As the asm has it: fcmpu, cror un,eq,lt, then bso and bgt both skip
     // the store, so it only runs when the float is a NaN.
-    if (m_fUnk134 > 0.0f && m_fUnk134 <= 0.0f)
-        m_iUnk130 = i;
+    if (m_fAttackCountTime > 0.0f && m_fAttackCountTime <= 0.0f)
+        m_iAttackCount = i;
     AEnemyBehaviour::Tick(a_fDeltaTime);
 }
 
 void APhaseSoldierBehaviour::SelectSchedule()
 {
-    if (m_fUnk18 > 0.0f)
+    if (m_fThinkDelay > 0.0f)
         return;
 
     if (GetSoldier()->m_oComponents.m_pMotor->IsOnGround() == 0) {
-        m_fUnk18 = 0.2f;
+        m_fThinkDelay = 0.2f;
         return;
     }
     if (GetSoldier()->GetState() == 0x83)
@@ -76,7 +76,7 @@ void APhaseSoldierBehaviour::SelectSchedule()
     if (GetSelectedEnemy() != 0) {
         TINT bC4 = 0;
         if (m_pSelectedEnemy)
-            bC4 = m_pSelectedEnemy->m_fUnk0C == 0.0f;
+            bC4 = m_pSelectedEnemy->m_fTimeSinceSeen == 0.0f;
         if (bC4) {
             TBOOL bBusy = GetSoldier()->m_oSummon.m_iPhase != 0;
             if (bBusy == 0) {
@@ -111,19 +111,19 @@ void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
     switch (a_iUnk) {
     case 0x45:
         if ((TINT)a_pUnk == 1) {
-            m_iUnk130++;
-            if (m_iUnk130 >= g_pPhaseSoldierData->m_pUnk4->m_iUnk0)
-                m_fUnk134 = g_pPhaseSoldierData->m_pUnk4->m_fUnk4;
+            m_iAttackCount++;
+            if (m_iAttackCount >= g_pPhaseSoldierData->m_pBehaviour->m_iUnk0)
+                m_fAttackCountTime = g_pPhaseSoldierData->m_pBehaviour->m_fUnk4;
         } else {
-            m_iUnk130 = 0;
+            m_iAttackCount = 0;
         }
         GetSoldier()->CancelSummon();
         break;
     case 0x46:
         if ((TINT)a_pUnk == 0) {
-            m_iUnk130++;
-            if (m_iUnk130 >= g_pPhaseSoldierData->m_pUnk4->m_iUnk0)
-                m_fUnk134 = g_pPhaseSoldierData->m_pUnk4->m_fUnk4;
+            m_iAttackCount++;
+            if (m_iAttackCount >= g_pPhaseSoldierData->m_pBehaviour->m_iUnk0)
+                m_fAttackCountTime = g_pPhaseSoldierData->m_pBehaviour->m_fUnk4;
         }
         break;
     case 5:
@@ -133,10 +133,10 @@ void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
     case 11:
         if (GetSoldier()->IsDead() == 0)
             GetSoldier()->SetIdleMode(0);
-        m_iUnk130 = 0;
+        m_iAttackCount = 0;
         break;
     default:
-        m_iUnk130 = 0;
+        m_iAttackCount = 0;
         break;
     }
     AEnemyBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
@@ -153,7 +153,7 @@ TBOOL APhaseSoldierBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
     case 0x1D: {
         // ANTEntityComponent's owner pointer is the AEnemy subobject, 0x10 before it.
         AEnemy *pOwner = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
-        if (static_cast<APhaseSoldier *>(pOwner)->m_iUnk408 == 3) {
+        if (static_cast<APhaseSoldier *>(pOwner)->m_iIdleMode == 3) {
             ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
             break;
         }
@@ -188,7 +188,7 @@ TBOOL APhaseSoldierBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TF
 {
     if (a_iUnk == -1)
         a_iUnk = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
-    TUnk80195B64B *pData = g_pPhaseSoldierData->m_pUnk8;
+    TUnk80195B64B *pData = g_pPhaseSoldierData->m_pAttack;
     switch (a_iUnk) {
     case 0x13:
         *a_pf1 = pData->m_fUnk10;
@@ -209,9 +209,9 @@ TINT APhaseSoldierBehaviour::GetNumPointsAroundTarget()
 {
     switch (((ANTCharEntity *)m_pOwner)->m_iWeapon) {
     case 0x13:
-        return g_pPhaseSoldierData->m_pUnk8->m_iUnk8;
+        return g_pPhaseSoldierData->m_pAttack->m_iUnk8;
     case 0x11:
-        return g_pPhaseSoldierData->m_pUnk8->m_iUnkC;
+        return g_pPhaseSoldierData->m_pAttack->m_iUnkC;
     default:
         return 6;
     }
@@ -241,7 +241,7 @@ TBOOL APhaseSoldierBehaviour::IsEnemyClose()
 {
     AAIEnemyNode *pNode = (AAIEnemyNode *)FindBestEnemy();
     if (APhaseSoldierBehaviour_ms_iDistanceSqReady == 0) {
-        TFLOAT f = g_pPhaseSoldierData->m_pUnk4->m_fUnk8;
+        TFLOAT f = g_pPhaseSoldierData->m_pBehaviour->m_fUnk8;
         APhaseSoldierBehaviour_ms_iDistanceSqReady = 1;
         APhaseSoldierBehaviour_ms_fDistanceSq = f * f;
     }

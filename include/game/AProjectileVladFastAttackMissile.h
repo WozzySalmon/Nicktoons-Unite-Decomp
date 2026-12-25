@@ -42,13 +42,13 @@ public:
     TINT m_iUnk44;                  // 0x44
     AParticle *m_pParticle;            // 0x48
     AParticleSystemGeneric *m_pEffect;         // 0x4C
-    AProjectileShadow m_oUnk50;          // 0x50
+    AProjectileShadow m_oShadow;          // 0x50
     AOscillatingValue m_oPulse;          // 0x60 (0x18 bytes)
     AParticleSystemGeneric *m_pTrail;      // 0x78
     TUINT8 m_aUnk7C[4];             // 0x7C
     AMissileEffect m_oHelper80;       // 0x80
-    TFLOAT m_fUnk140;               // 0x140
-    TINT m_iUnk144;                 // 0x144
+    TFLOAT m_fFlyTime;               // 0x140
+    TINT m_iHitSound;                 // 0x144
     TUINT8 m_aUnk148[8];            // 0x148
 };
 

@@ -22,7 +22,7 @@ public:
     virtual void Layout() {}
     virtual TINT GetAnswer() = 0;
 
-    AWeaponUpgradeState *m_pUnk4C; // 0x4C
+    AWeaponUpgradeState *m_pState; // 0x4C
 };
 
 #endif

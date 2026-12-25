@@ -166,8 +166,8 @@ public:
 
     TUnk7F026294 m_oUnk08;             // 0x8
     TINT m_iMode;                      // 0x10
-    TPString8 m_strUnk14;              // 0x14
-    TPString8 m_strUnk18;              // 0x18
+    TPString8 m_strBone;              // 0x14
+    TPString8 m_strDoubleSided;              // 0x18
     AParticleSystemGeneric *m_pEffect;           // 0x1C
 };
 

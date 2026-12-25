@@ -63,7 +63,7 @@ void AShrinkAimEffect::Create(const TString8 &a_rName1, const TString8 &a_rName2
                                   TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
 {
     m_oEffect.Set(a_rEffectName, a_f1, a_f2);
-    m_fUnk78 = a_f3;
+    m_fFadeDuration = a_f3;
     for (TINT i = 0; i < 3; i++) {
         m_aoModels[i][0] = g_pModelManager->CreateInstance(a_rName1);
         m_aoModels[i][1] = g_pModelManager->CreateInstance(a_rName2);
@@ -98,7 +98,7 @@ void AShrinkAimEffect::Fire(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget)
     TVector4 vTarget = a_pTarget->m_vTranslation;
     TFLOAT fHeight = a_rPos.y;
     TMath::Clip(fHeight, vTarget.y - (a_pTarget->GetHalfSize()->y * 2.0f), vTarget.y);
-    m_vUnk80 = a_rPos;
+    m_vStart = a_rPos;
     vTarget.y = fHeight;
     TVector4 vDirection = vTarget - a_rPos;
     TFLOAT fLength = vDirection.Magnitude();
@@ -132,7 +132,7 @@ void AShrinkAimEffect::Update(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
     case 1:
         if (m_fPhaseTime <= 0.0f) {
             m_iPhase = 2;
-            m_fPhaseTime = m_fUnk78;
+            m_fPhaseTime = m_fFadeDuration;
             TVector4 vTarget = m_pTarget->m_vTranslation;
             TFLOAT fHeight = a_rPos.y;
             TMath::Clip(fHeight, vTarget.y - m_pTarget->GetHalfSize()->y * 2.0f, vTarget.y);
@@ -221,7 +221,7 @@ void AShrinkAimEffect::StretchModels(const TVector4 &a_rPos, TFLOAT a_fDeltaTime
             m_aoModels[i][j]->SetScale(vScale);
             m_aoModels[i][j]->SetBillboardUp(vDirection);
             m_aoModels[i][j]->SetPosition(vPosition);
-            m_aoModels[i][j]->SetFXMeshValues(pValue->m_fUnk0, 0, pValue->m_fUnk4, 0);
+            m_aoModels[i][j]->SetFXMeshValues(pValue->m_fValue1, 0, pValue->m_fValue2, 0);
             pValue++;
         }
     }

@@ -54,7 +54,7 @@ void TRenderContextGC::ComputePerspectiveMatrix()
     oMatrix.m_f24 = 0.0f;
     oMatrix.m_f34 = -1.0f;
     oMatrix.m_f44 = 0.0f;
-    m_oUnk3D0.Transpose(oMatrix);
+    m_oTransposedProjection.Transpose(oMatrix);
 }
 
 void TRenderContextGC::ComputePerspectiveFrustum()
@@ -104,7 +104,7 @@ void TRenderContextGC::ComputePerspectiveProjection()
     oMatrix.m_f24 = 0.0f;
     oMatrix.m_f34 = 0.0f;
     oMatrix.m_f44 = 1.0f;
-    m_oUnk3D0.Transpose(oMatrix);
+    m_oTransposedProjection.Transpose(oMatrix);
 }
 
 void TRenderContextGC::ComputeOrthographicFrustum()
@@ -128,7 +128,7 @@ void TRenderContextGC::ComputeOrthographicFrustum()
 void TRenderContextGC::LoadProjection()
 {
     if (m_eCameraMode == 0)
-        Unk8003E340(&m_oUnk3D0, 0);
+        Unk8003E340(&m_oTransposedProjection, 0);
     else
-        Unk8003E340(&m_oUnk3D0, 1);
+        Unk8003E340(&m_oTransposedProjection, 1);
 }

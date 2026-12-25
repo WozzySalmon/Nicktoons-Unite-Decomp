@@ -209,7 +209,7 @@ void AWorldPropAnimated::Tick(TFLOAT a_fDeltaTime)
             m_fGlowTime += a_fDeltaTime;
             TFLOAT fGlow = (1.0f - Unk7F312390(m_fGlowTime * g_fTwoPi)) * 0.5f;
             TVector4 vColour = lbl_8012A6E0 * fGlow;
-            m_pAnimD0->GetModelRef()->m_vUnk50 = vColour;
+            m_pAnimD0->GetModelRef()->m_vHitColour = vColour;
         } else if (m_fGlowTime != 0.0f) {
             m_fGlowTime += a_fDeltaTime;
             TFLOAT fGlow = (1.0f - Unk7F312390(m_fGlowTime * g_fTwoPi)) * 0.5f;
@@ -218,12 +218,12 @@ void AWorldPropAnimated::Tick(TFLOAT a_fDeltaTime)
                 return;
             }
             TVector4 vColour = lbl_8012A6E0 * fGlow;
-            m_pAnimD0->GetModelRef()->m_vUnk50 = vColour;
+            m_pAnimD0->GetModelRef()->m_vHitColour = vColour;
         } else {
-            m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
+            m_pAnimD0->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
         }
     } else if (CanBeFrozen() == 0) {
-        m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
+        m_pAnimD0->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
         m_fGlowTime = 0.0f;
     }
 }

@@ -23,7 +23,7 @@ public:
     // functions build; passed to fn_8003E340 with 0 or 1). It is 16-byte
     // aligned: that makes TViewport 0x440 bytes, as the original's new asks
     // (vptr at 0x430, then padding), and its subclass's data starts at 0x440.
-    TMatrix44 m_oUnk3D0 __attribute__((aligned(16))); // 0x3D0
+    TMatrix44 m_oTransposedProjection __attribute__((aligned(16))); // 0x3D0
 };
 
 class TViewportBase {

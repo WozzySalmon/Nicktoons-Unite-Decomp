@@ -219,7 +219,7 @@ void APlayerManager::SwapPlayer(TINT a_iFrom, TINT a_iTo)
 
 void APlayerManager::Update(TFLOAT a_fDeltaTime)
 {
-    if (AJoinManager::IsSingletonCreated() != TTRUE || AJoinManager::GetSingleton()->m_iUnkEC != 0)
+    if (AJoinManager::IsSingletonCreated() != TTRUE || AJoinManager::GetSingleton()->m_iJoinMode != 0)
         return;
     for (TINT i = 0; i <= 3; i++)
         m_aAttackSlots[i].UpdateSlots(a_fDeltaTime);
@@ -497,7 +497,7 @@ TBOOL APlayerManager::HasChosen(TINT a_iController, TINT a_iUnk3A0)
 {
     if (a_iController == 5 || a_iUnk3A0 == 5)
         return TFALSE;
-    return m_apPlayers[a_iController]->m_iUnk3A0 == a_iUnk3A0;
+    return m_apPlayers[a_iController]->m_iChosenPlayer == a_iUnk3A0;
 }
 
 void APlayerManager::TeleportAIPlayers()
@@ -579,7 +579,7 @@ TINT APlayerManager::GetClosestSlot(TINT a_iPlayer, const TVector4 &a_rcPos)
     TINT iClosest = -1;
     TVector4 vSlot;
     for (TINT i = 0; i <= 3; i++) {
-        vSlot = m_aAttackSlots[a_iPlayer].GetSlot(i)->m_vUnk00;
+        vSlot = m_aAttackSlots[a_iPlayer].GetSlot(i)->m_vPosition;
         TMatrix44::RotateVector(vSlot, mWorld, vSlot);
         vSlot.Add(mWorld.GetTranslation());
         TFLOAT fDistance = TVector4::DistanceSq(a_rcPos, vSlot);

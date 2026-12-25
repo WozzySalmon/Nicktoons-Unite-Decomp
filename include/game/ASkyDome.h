@@ -17,8 +17,8 @@ class TUnk7F057970File {
 public:
     const TCHAR *m_szName0; // 0x0
     const TCHAR *m_szName1; // 0x4
-    TFLOAT m_fUnk08;        // 0x8
-    TFLOAT m_fUnk0C;        // 0xC
+    TFLOAT m_fDomeRadius;        // 0x8
+    TFLOAT m_fDomeHeight;        // 0xC
     TUINT8 m_ucColumns;       // 0x10: columns
     TUINT8 m_ucRows;       // 0x11: rows
     TUINT8 m_aucColours[8][4]; // 0x12
@@ -47,17 +47,17 @@ public:
     void Init(const TCHAR *a_szPath);
 
     TINT m_iNumResources; // the number of resources in m_ppResources
-    TINT m_iUnk04;
+    TINT m_iNumLayers;
     TINT m_iRows;
     TINT m_iColumns;
-    TFLOAT m_fUnk10;
-    TFLOAT m_fUnk14;
-    TINT m_iUnk18;
+    TFLOAT m_fHeight;
+    TFLOAT m_fRadius;
+    TINT m_iPreviousMaterial;
     TINT m_iMaterial;
-    TMatrix44 m_oUnk20;  // 0x20: every element 0.0f at first
-    TMatrix44 m_oUnk60;  // 0x60: a copy of 0x20
-    TMatrix44 m_oUnkA0;  // 0xA0: a copy of 0x60
-    TMatrix44 m_oUnkE0;  // 0xE0: a copy of 0xA0
+    TMatrix44 m_oTopFrom;  // 0x20: every element 0.0f at first
+    TMatrix44 m_oBottomFrom;  // 0x60: a copy of 0x20
+    TMatrix44 m_oTopTo;  // 0xA0: a copy of 0x60
+    TMatrix44 m_oBottomTo;  // 0xE0: a copy of 0xA0
     TResource **m_ppResources; // 0x120: m_iNumResources resources, freed in the destructor
     TResource *m_pMesh;
     ASysMaterial *m_pMaterial;
@@ -69,7 +69,7 @@ public:
     TFLOAT m_fBlendDuration;
     TFLOAT m_fBlendTime;
     TINT m_iBlending;
-    TINT m_iUnk19C;
+    TINT m_iBlendStarted;
     TTRB *m_pTRB;
     TUnk7F057970File *m_pSkyData; // 0x1A4: the "Main" symbol of the sky file
     virtual ~ASkyDome();

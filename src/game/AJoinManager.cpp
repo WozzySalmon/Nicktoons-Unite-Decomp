@@ -26,13 +26,13 @@ T2Vector<AVibrationEntry, 4>::Iterator T2Vector<AVibrationEntry, 4>::Erase(const
 
 AJoinManager::AJoinManager()
 {
-    m_iUnkEC = 2;
+    m_iJoinMode = 2;
 }
 
 AJoinManager::~AJoinManager()
 {
-    m_oUnk04.Clear();
-    m_oUnk78.Clear();
+    m_oLostDevices.Clear();
+    m_oJoinedDevices.Clear();
 }
 
 void AJoinManager::AddLost(ADeviceCommand a_oCommand, TINT a_iValue)
@@ -41,7 +41,7 @@ void AJoinManager::AddLost(ADeviceCommand a_oCommand, TINT a_iValue)
         AVibrationEntry oEntry;
         oEntry.SetCommand(a_oCommand);
         oEntry.m_i10 = a_iValue;
-        m_oUnk04.PushBack(oEntry);
+        m_oLostDevices.PushBack(oEntry);
     }
 }
 
@@ -51,10 +51,10 @@ TBOOL AJoinManager::TakeLost(ADeviceCommand a_oCommand, TINT *a_pOut)
     TBOOL bAgain;
     do {
         bAgain = TFALSE;
-        for (TUnk7F02F0BCArray::Iterator it = m_oUnk04.Begin(); it != m_oUnk04.End(); ++it) {
+        for (TUnk7F02F0BCArray::Iterator it = m_oLostDevices.Begin(); it != m_oLostDevices.End(); ++it) {
             if ((it.Value().GetCommand() == a_oCommand) == TTRUE) {
                 *a_pOut = it.Value().m_i10;
-                m_oUnk04.Erase(TUnk7F02F0BCArray::Iterator(it));
+                m_oLostDevices.Erase(TUnk7F02F0BCArray::Iterator(it));
                 bFound = TTRUE;
                 bAgain = TTRUE;
                 break;
@@ -69,13 +69,13 @@ void AJoinManager::AddJoined(const ADeviceCommand *a_pCommand)
     if (HasJoined(*a_pCommand) == TFALSE) {
         AVibrationEntry oEntry;
         oEntry.SetCommand(*a_pCommand);
-        m_oUnk78.PushBack(oEntry);
+        m_oJoinedDevices.PushBack(oEntry);
     }
 }
 
 TBOOL AJoinManager::HasJoined(ADeviceCommand a_oCommand)
 {
-    for (TUnk7F02F0BCArray::Iterator it = m_oUnk78.Begin(); it != m_oUnk78.End(); ++it) {
+    for (TUnk7F02F0BCArray::Iterator it = m_oJoinedDevices.Begin(); it != m_oJoinedDevices.End(); ++it) {
         if ((it.Value().GetCommand() == a_oCommand) == TTRUE)
             return TTRUE;
     }
@@ -84,7 +84,7 @@ TBOOL AJoinManager::HasJoined(ADeviceCommand a_oCommand)
 
 TBOOL AJoinManager::IsLost(ADeviceCommand a_oCommand)
 {
-    for (TUnk7F02F0BCArray::Iterator it = m_oUnk04.Begin(); it != m_oUnk04.End(); ++it) {
+    for (TUnk7F02F0BCArray::Iterator it = m_oLostDevices.Begin(); it != m_oLostDevices.End(); ++it) {
         if ((it.Value().GetCommand() == a_oCommand) == TTRUE)
             return TTRUE;
     }
@@ -93,7 +93,7 @@ TBOOL AJoinManager::IsLost(ADeviceCommand a_oCommand)
 
 TBOOL AJoinManager::SetJoinedValues(const ADeviceCommand *a_pCommand, TINT a_i0, TINT a_i1, TINT a_i2)
 {
-    for (TUnk7F02F0BCArray::Iterator it = m_oUnk78.Begin(); it != m_oUnk78.End(); ++it) {
+    for (TUnk7F02F0BCArray::Iterator it = m_oJoinedDevices.Begin(); it != m_oJoinedDevices.End(); ++it) {
         if ((it.Value().GetCommand() == *a_pCommand) == TTRUE) {
             it.Value().m_i10 = a_i0;
             it.Value().m_i14 = a_i1;
@@ -110,7 +110,7 @@ void AJoinManager::Update(TFLOAT a_fDeltaTime)
 
 void AJoinManager::JoinAllDevices(TINT a_iUnk)
 {
-    if (m_iUnkEC == 0 || a_iUnk != 0) {
+    if (m_iJoinMode == 0 || a_iUnk != 0) {
         ClearJoined();
         AInputDeviceManager *pInput = AInputDeviceManager::ms_pSingleton;
         AInputDeviceManager::DeviceList *pList = &pInput->m_oActiveDevices;
@@ -139,11 +139,11 @@ void AJoinManager::JoinAllDevices(TINT a_iUnk)
 
 void AJoinManager::AssignPlayers()
 {
-    TUnk7F02F0BCArray::Iterator it = m_oUnk78.Begin();
-    TUnk7F02F0BCArray::Iterator end = m_oUnk78.End();
+    TUnk7F02F0BCArray::Iterator it = m_oJoinedDevices.Begin();
+    TUnk7F02F0BCArray::Iterator end = m_oJoinedDevices.End();
     APlayerManager *pManager = APlayerManager::ms_pSingleton;
     AInputDeviceManager *pInput = AInputDeviceManager::ms_pSingleton;
-    for (TUnk7F02F0BCArray::Iterator it2 = m_oUnk78.Begin(); it2 != m_oUnk78.End(); ++it2) {
+    for (TUnk7F02F0BCArray::Iterator it2 = m_oJoinedDevices.Begin(); it2 != m_oJoinedDevices.End(); ++it2) {
         if (pInput->IsActive(it2.Value().GetCommand().m_pDevice) == 0) {
             if (it2.Value().IsSet() == TTRUE) {
                 ADeviceCommand oCommand = it2.Value().GetCommand();
@@ -172,12 +172,12 @@ void AJoinManager::AssignPlayers()
 
 void AJoinManager::ClearLost()
 {
-    m_oUnk04.Clear();
+    m_oLostDevices.Clear();
 }
 
 void AJoinManager::ClearJoined()
 {
-    m_oUnk78.Clear();
+    m_oJoinedDevices.Clear();
 }
 
 template <> void T2Vector<AVibrationEntry, 4>::Clear()

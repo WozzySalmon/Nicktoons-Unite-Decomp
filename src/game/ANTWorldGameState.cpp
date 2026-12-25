@@ -83,11 +83,11 @@ TDEFINE_CLASS(ANTWorldGameState, ANTGameState, 0x10000, 4);
 
 ANTWorldGameState::ANTWorldGameState()
 {
-    m_pUnk58 = TNULL;
+    m_pLevelWorld = TNULL;
 }
 
 ANTWorldGameState::~ANTWorldGameState()
 {
-    delete m_pUnk58;
-    m_pUnk58 = TNULL;
+    delete m_pLevelWorld;
+    m_pLevelWorld = TNULL;
 }

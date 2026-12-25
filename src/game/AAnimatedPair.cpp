@@ -8,12 +8,12 @@
 // The value with two floats and a vtable at 0x8.
 
 AAnimatedPair::AAnimatedPair()
-    : m_fUnk0(0.0f), m_fUnk4(0.0f)
+    : m_fValue1(0.0f), m_fValue2(0.0f)
 {
 }
 
 void AAnimatedPair::Reset()
 {
-    m_fUnk0 = 0.0f;
-    m_fUnk4 = 0.0f;
+    m_fValue1 = 0.0f;
+    m_fValue2 = 0.0f;
 }

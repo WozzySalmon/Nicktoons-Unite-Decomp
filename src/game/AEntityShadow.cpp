@@ -66,10 +66,10 @@ void AEntityShadow::Update()
     TBOOL bClear = TTRUE;
     if (((ANTWorldEntity *)m_pOwner)->IsVisible() == 1 && (((ANTWorldEntity *)m_pOwner)->m_ucEntityBits & 0x10)) {
         TVector4 vPosition = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
-        if (m_pParticle != TNULL && m_vUnk20.IsEqual(vPosition)) {
+        if (m_pParticle != TNULL && m_vLastPosition.IsEqual(vPosition)) {
             bClear = TFALSE;
         } else {
-            m_vUnk20 = vPosition;
+            m_vLastPosition = vPosition;
             TBOOL bPlaced = TFALSE;
             // Two ground probes, each with its own hits buffer in its own block
             // (the second buffer reuses the first one's frame slot).

@@ -35,14 +35,14 @@ void ASaveGameScreen::Update(TFLOAT a_fDeltaTime)
     switch (m_iStep) {
     case 1: {
         AMainMenuDialogState *pQuestion = new AMainMenuDialogState(0x3D8, &m_iAnswer, 2, 0);
-        m_pState->m_iUnk74 = 0;
+        m_pState->m_iStopsSounds = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pQuestion);
         m_iStep = 3;
         break;
     }
     case 2: {
         AMainMenuDialogState *pQuestion = new AMainMenuDialogState(0x3D9, &m_iAnswer, 2, 0);
-        m_pState->m_iUnk74 = 0;
+        m_pState->m_iStopsSounds = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pQuestion);
         m_iStep = 3;
         break;
@@ -64,11 +64,11 @@ void ASaveGameScreen::Update(TFLOAT a_fDeltaTime)
             TUtil::MemCopy(g_oTheApp.m_pProgress, &m_pMemory->m_pSaveData->GetSlot(m_iSlot)->m_oData, sizeof(AGameProgress));
             ATokenManager::ms_pSingleton->LoadFromSave();
             ALivesManager::ms_pSingleton->LoadFromSave();
-            g_oTheApp.m_unk70 = m_iSlot;
+            g_oTheApp.m_iSaveSlot = m_iSlot;
 
             ASavePrompt *pSave = new ASavePrompt(&m_iSaveAnswer, g_oTheApp.m_pSaveFile);
             pSave->SaveGame();
-            m_pState->m_iUnk74 = 0;
+            m_pState->m_iStopsSounds = 0;
             AGameStateController::ms_pSingleton->Unk7F011918(pSave);
             m_iStep = 4;
         }

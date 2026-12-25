@@ -31,13 +31,13 @@ public:
 
     TINT m_iUnk8;                   // 0x8
     TINT m_iLimit;                   // 0xC: the particle limit divided by the emitter's slot 8
-    TINT m_iUnk10;                  // 0x10: 1 at first
+    TINT m_iInView;                  // 0x10: 1 at first
     TINT m_iInBox;                  // 0x14: nonzero: emit inside a box
     TUINT8 m_aUnk18[0x20 - 0x18];
     // Arrays: the constructor builds them with loops. The first vector is
     // the emitter's position.
-    TVector4 m_avUnk20[3];          // 0x20
-    TVector4 m_avUnk50[2];          // 0x50
+    TVector4 m_avEmitPositions[3];          // 0x20
+    TVector4 m_avEmitAxes[2];          // 0x50
     TFLOAT m_afSizeOverride[2];            // 0x70: size range override (-1.0f: none)
     TFLOAT m_fAge;                // 0x78: the emitter's age (AParticleEmitter::IsFinished)
     TFLOAT m_fEmitTime;                // 0x7C

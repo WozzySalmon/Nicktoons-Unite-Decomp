@@ -37,7 +37,7 @@ public:
     TINT m_iBouncing;            // 0x170
     T2DynamicVector<ANTCharEntity *> m_aCharacters; // 0x174..0x18B: the characters on it
     TUINT8 m_aUnk18C[4];       // 0x18C..0x18F
-    TFLOAT m_fUnk190;          // 0x190
+    TFLOAT m_fBounceSpeed;          // 0x190
     ANamedAnimation *m_pBounceAnimation;   // 0x194: named animation
     APropPlatform *m_pPlatform;  // 0x198: owner/platform
     TINT m_iBounceSound;            // 0x19C: bounce sound

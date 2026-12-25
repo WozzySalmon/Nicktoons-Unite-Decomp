@@ -77,10 +77,10 @@ ASandy::ASandy(const TCHAR *a_szName)
     : AFriendEntity(TPString8::Create(TStringPools::GetTPString8Pool(), a_szName, 0))
 {
     m_pLocationIcon = TNULL;
-    m_iUnk2F4 = 0;
+    m_iShowsLocationIcon = 0;
     m_strTargetPath.m_oRef.m_pPtr = TNULL;
-    m_pUnk2FC = TNULL;
-    m_iUnk308 = 0;
+    m_pPathNode = TNULL;
+    m_iInSequence = 0;
 
     CreateBaseComponents();
     CreateAIComponents();
@@ -151,8 +151,8 @@ void ASandy::ProcessParams(AEntityParams *a_pProperties)
 
 void ASandy::PostCreate()
 {
-    m_pUnk2FC = ANTWorldEntity::FindEntity(m_strTargetPath);
-    m_oComponents.m_pBehaviour->SetPathNode(m_pUnk2FC);
+    m_pPathNode = ANTWorldEntity::FindEntity(m_strTargetPath);
+    m_oComponents.m_pBehaviour->SetPathNode(m_pPathNode);
     m_pLocationIcon = new ALocationIcon(this, GetFaceName());
     m_pLocationIcon->SetFrameColour(s_iIconColour);
     ANTCharEntity::PostCreate();
@@ -160,17 +160,17 @@ void ASandy::PostCreate()
 
 void ASandy::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk2E4 == 0 && ASSeqController::ms_pSingleton->IsPlaying() == 0) {
-        m_iUnk2E4 = 1;
+    if (m_iIntroOver == 0 && ASSeqController::ms_pSingleton->IsPlaying() == 0) {
+        m_iIntroOver = 1;
         OnIntroOver();
     }
     if (m_pLocationIcon != TNULL) {
         TBOOL bFlag = 0;
         if (ASSeqController::ms_pSingleton->IsPlaying() == 0) {
-            if (IsVisible() != 0 && m_iUnk2F4 != 0)
+            if (IsVisible() != 0 && m_iShowsLocationIcon != 0)
                 bFlag = 1;
         }
-        m_pLocationIcon->m_iUnk6C = bFlag;
+        m_pLocationIcon->m_iEnabled = bFlag;
     }
 
     if (m_ucEntityBits & 0x10)
@@ -193,8 +193,8 @@ void ASandy::Tick(TFLOAT a_fDeltaTime)
         m_oComponents.m_pMotor->SetFacing(vDiff);
     }
 
-    if (m_fUnk304 > 0.0f)
-        m_fUnk304 -= a_fDeltaTime;
+    if (m_fIdleDelay > 0.0f)
+        m_fIdleDelay -= a_fDeltaTime;
     AFriendEntity::Tick(a_fDeltaTime);
 }
 
@@ -208,8 +208,8 @@ void ASandy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         return;
     }
     if (pAnim->GetPtr() == s_strFollowMe.m_oString.GetPtr()) {
-        if (m_fUnk304 < 0.0f)
-            m_fUnk304 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(1.0f, 2.0f);
+        if (m_fIdleDelay < 0.0f)
+            m_fIdleDelay = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(1.0f, 2.0f);
         return;
     }
     ANTCharEntity::OnAnimationEnd(a_pBreakpoint, a_pEntry);
@@ -225,7 +225,7 @@ void ASandy::SetState(TINT a_iState, TFLOAT a_fTime)
 void ASandy::PlayStateAnimation(TINT a_iUnk)
 {
     if (GetState() == 2) {
-        m_fUnk304 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(1.0f, 2.0f);
+        m_fIdleDelay = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(1.0f, 2.0f);
         return;
     }
     ANTCharEntity::PlayStateAnimation(a_iUnk);
@@ -235,9 +235,9 @@ void ASandy::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     if (GetState() == 0x6C ||
         (GetState() == 2 && ASSeqController::ms_pSingleton->IsPlaying() == 0)) {
-        if (m_fUnk304 < 0.0f && IsPathOffNetwork() != 0 &&
+        if (m_fIdleDelay < 0.0f && IsPathOffNetwork() != 0 &&
             static_cast<ASandyBehaviourEscort *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))->GetEscortFlag() == 0 &&
-            m_iUnk308 == 0) {
+            m_iInSequence == 0) {
             if (m_pAnimD0->IsPlayingAnimation(s_strFollowMe.m_oString) == 0) {
                 m_pAnimD0->PlayAnimation(s_strFollowMe.m_oString);
                 TVector4 vDiff = APlayerManager::ms_pSingleton->GetCentre() - GetTranslation();
@@ -266,7 +266,7 @@ TBOOL ASandy::IsPathOffNetwork()
         AAINetwork::ClosestNodes &rNodes = AAINetwork::GetSingleton()->GetClosestNodes2(vec, s_iWaypointMaxNodes, s_fWaypointNodeRange, 0x80);
         if (rNodes.Size() > 0)
             return 0;
-        pEntity = pEntity->m_pUnkD0;
+        pEntity = pEntity->m_pNextInPath;
     }
     return TTRUE;
 }
@@ -306,17 +306,17 @@ void ASandy::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
             ANTWorldEntity *pTarget = pCommand->m_pTarget;
             SetPosition(pTarget->m_vTranslation);
             ResetComponents();
-            m_pUnk2FC = pTarget;
+            m_pPathNode = pTarget;
             pBehaviour->SetPathNode(pTarget);
             pBehaviour->SetEscortFlag();
-            m_iUnk2F4 = 0;
+            m_iShowsLocationIcon = 0;
             return;
         }
         }
     }
     if (pBehaviour->GetEscortFlag() != 0) {
         pBehaviour->ClearEscortFlag();
-        m_iUnk2F4 = 1;
+        m_iShowsLocationIcon = 1;
     }
 }
 
@@ -329,9 +329,9 @@ TBOOL ASandy::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
                                                           "NToons Entity Instance05", 0));
             m_iInDeathZone = 1;
             SetVisible(0);
-            m_iUnk2F4 = 0;
+            m_iShowsLocationIcon = 0;
             HideHudElement();
-            m_iUnk308 = 1;
+            m_iInSequence = 1;
             if (m_pHudElement != TNULL) {
                 AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pHudElement);
                 if (m_pHudElement != TNULL)

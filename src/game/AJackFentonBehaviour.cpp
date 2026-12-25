@@ -19,8 +19,8 @@ TObject *AJackFentonBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (
 
 AJackFentonBehaviour::AJackFentonBehaviour()
 {
-    m_fUnkCC = 4.0f;
-    m_fUnk18 = 0.0f;
+    m_fNearDistance = 4.0f;
+    m_fThinkDelay = 0.0f;
 }
 
 AJackFentonBehaviour::~AJackFentonBehaviour() {}

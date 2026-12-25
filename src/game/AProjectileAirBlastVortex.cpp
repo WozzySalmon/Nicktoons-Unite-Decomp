@@ -20,8 +20,8 @@ TDEFINE_CLASS(AProjectileAirBlastVortex, AProjectile, 0x10000, 16);
 AProjectileAirBlastVortex::AProjectileAirBlastVortex()
     : AProjectile(0xA)
     , m_oFade(0.0f)
-    , m_oUnk8C(1.0f, 1.0f)
-    , m_oUnkD0(0.5f, 2.0f, 0.25f, 30.0f)
+    , m_oColourKeys(1.0f, 1.0f)
+    , m_oWander(0.5f, 2.0f, 0.25f, 30.0f)
 {
     m_iSound = -1;
     m_pEffect = TNULL;
@@ -46,7 +46,7 @@ AProjectileAirBlastVortex::AProjectileAirBlastVortex()
     TFLOAT fMinimum = AGameplayData::ms_pSingleton->m_pEffects->m_fVortexGrowTime;
     m_oFade.AddKey(1.0f / fMinimum, 1.0f);
     m_oFade.AddKey(-1.0f / (AGameplayData::ms_pSingleton->m_pEffects->m_fVortexTime - fMinimum), 0.0f);
-    m_oUnk8C.AddKey(-0.5f, 2.0f);
+    m_oColourKeys.AddKey(-0.5f, 2.0f);
 }
 
 AProjectileAirBlastVortex::~AProjectileAirBlastVortex()
@@ -63,7 +63,7 @@ AProjectileAirBlastVortex::~AProjectileAirBlastVortex()
 void AProjectileAirBlastVortex::StartAt(const TMatrix44 &a_rcTransform)
 {
     m_vPosition = a_rcTransform.GetTranslation();
-    m_matUnk120 = a_rcTransform;
+    m_matStartTransform = a_rcTransform;
 
     for (TINT i = 0; i < 2; i++) {
         m_aModels[i]->SetOpacity(0.0f);
@@ -72,9 +72,9 @@ void AProjectileAirBlastVortex::StartAt(const TMatrix44 &a_rcTransform)
     }
 
     m_oFade.Reset();
-    m_oUnk8C.Reset();
+    m_oColourKeys.Reset();
     m_iStage = 0;
-    m_oUnkD0.Reset();
+    m_oWander.Reset();
 
     AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         g_strAirVortex, m_vPosition, a_rcTransform.AsBasisVector4(BASISVECTOR_RIGHT), 1);
@@ -117,17 +117,17 @@ void AProjectileAirBlastVortex::Update(TFLOAT a_fDeltaTime)
     if (fValue >= 1.0f)
         m_iStage = 1;
     TMath::Clip(fValue, 0.0f, 1.0f);
-    AKeyframedSpeed *pColour = &m_oUnk8C;
+    AKeyframedSpeed *pColour = &m_oColourKeys;
     if (m_iStage)
         pColour->Update(a_fDeltaTime);
 
     TVector4 oColour(pColour->m_fValue, pColour->m_fValue, 1.0f, 1.0f);
-    m_oUnkD0.Update(a_fDeltaTime);
+    m_oWander.Update(a_fDeltaTime);
 
-    TVector4 oPosition(m_oUnkD0.m_vUnk20);
+    TVector4 oPosition(m_oWander.m_vOffset);
     oPosition.y = 0.0f;
     TMatrix44 oMatrix;
-    m_matUnk120.RotateVector(oPosition);
+    m_matStartTransform.RotateVector(oPosition);
     oPosition.Add(m_vPosition);
 
     for (TINT i = 0; i < 2; i++) {

@@ -23,7 +23,7 @@ ASaveFile::ASaveFile(TUINT a_uiAlignment, TUINT a_uiSize, TUINT a_uiDataOffset, 
     TUtil::MemSet(m_pData, 0, m_uiAllocSize);
     m_pSaveData = (ASaveFileData *)(m_pData + a_uiDataOffset);
     TUtil::MemCopy(m_pSaveData, "NT", 2);
-    m_pSaveData->m_uiUnk4 = 0xD0;
+    m_pSaveData->m_uiSize = 0xD0;
     InitData();
 }
 
@@ -46,7 +46,7 @@ void ASaveFile::InitHeader()
 {
     TUtil::MemSet(m_pSaveData, 0, 0xC);
     TUtil::MemCopy(m_pSaveData, "NT", 2);
-    m_pSaveData->m_uiUnk4 = 0xD0;
+    m_pSaveData->m_uiSize = 0xD0;
     m_pSaveData->m_uiChecksum = 0;
 }
 
@@ -60,7 +60,7 @@ TBOOL ASaveFile::IsValid()
     if (TStringManager::String8CompareNoCase((TCHAR *)m_pSaveData, "NT", 2) != 0) {
         return TFALSE;
     }
-    if (m_pSaveData->m_uiUnk4 != 0xD0) {
+    if (m_pSaveData->m_uiSize != 0xD0) {
         return TFALSE;
     }
     if (m_pSaveData->m_uiChecksum != CalculateChecksum()) {
@@ -90,74 +90,74 @@ TINT Unk8001A008() __asm__("fn_8001A008");
 
 void AGameSettings::SetDefaults()
 {
-    m_fUnk0 = 1.0f;
-    m_fUnk4 = 0.5f;
+    m_fSoundVolume = 1.0f;
+    m_fMusicVolume = 0.5f;
     if (Unk8001A008() == 0)
-        m_iUnk8 = 2;
+        m_iSpeakerMode = 2;
     else
-        m_iUnk8 = 4;
-    m_bUnk9 = 0;
+        m_iSpeakerMode = 4;
+    m_bVibration = 0;
 }
 
 void ApplyVolumes(AGameSettings *a_pThis)
 {
     if (ASoundManager::IsSingletonCreated()) {
-        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame", TNULL), a_pThis->m_fUnk0, 0.0f);
-        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "GUI", TNULL), a_pThis->m_fUnk0, 0.0f);
-        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "VO", TNULL), a_pThis->m_fUnk0, 0.0f);
-        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "Music", TNULL), a_pThis->m_fUnk4, 0.0f);
+        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame", TNULL), a_pThis->m_fSoundVolume, 0.0f);
+        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "GUI", TNULL), a_pThis->m_fSoundVolume, 0.0f);
+        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "VO", TNULL), a_pThis->m_fSoundVolume, 0.0f);
+        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "Music", TNULL), a_pThis->m_fMusicVolume, 0.0f);
         if (Unk8001A008() == 0)
-            a_pThis->m_iUnk8 = 2;
+            a_pThis->m_iSpeakerMode = 2;
         else
-            a_pThis->m_iUnk8 = 4;
+            a_pThis->m_iSpeakerMode = 4;
         ASoundManager::GetSingleton()->SetSpeakerMode(a_pThis->GetSpeakerMode());
     }
     if (AVibratorManager::ms_pSingleton)
-        AVibratorManager::ms_pSingleton->SetEnabled(a_pThis->m_bUnk9 == TTRUE);
+        AVibratorManager::ms_pSingleton->SetEnabled(a_pThis->m_bVibration == TTRUE);
 }
 
 TBOOL AGameSettings::IsValid()
 {
-    if (m_fUnk0 < 0.0f || m_fUnk0 > 1.0f) {
+    if (m_fSoundVolume < 0.0f || m_fSoundVolume > 1.0f) {
         return TFALSE;
     }
-    if (m_fUnk4 < 0.0f || m_fUnk4 > 1.0f) {
+    if (m_fMusicVolume < 0.0f || m_fMusicVolume > 1.0f) {
         return TFALSE;
     }
-    if (m_iUnk8 != 2 && m_iUnk8 != 4) {
+    if (m_iSpeakerMode != 2 && m_iSpeakerMode != 4) {
         return TFALSE;
     }
-    return m_bUnk9 <= 1;
+    return m_bVibration <= 1;
 }
 
 void AGameSettings::SetSoundVolume(TFLOAT a_fValue)
 {
-    m_fUnk0 = a_fValue;
+    m_fSoundVolume = a_fValue;
 }
 
 void AGameSettings::SetMusicVolume(TFLOAT a_fValue)
 {
-    m_fUnk4 = a_fValue;
+    m_fMusicVolume = a_fValue;
 }
 
 void AGameSettings::SetSpeakerMode(TUINT8 a_iValue)
 {
-    m_iUnk8 = a_iValue;
+    m_iSpeakerMode = a_iValue;
 }
 
 void AGameSettings::SetFlag(TBOOL a_bValue)
 {
     if (a_bValue) {
-        m_bUnk9 = 1;
+        m_bVibration = 1;
     }
     else {
-        m_bUnk9 = 0;
+        m_bVibration = 0;
     }
 }
 
 TUINT8 AGameSettings::GetSpeakerMode()
 {
-    return m_iUnk8;
+    return m_iSpeakerMode;
 }
 
 // fn_7F24091C

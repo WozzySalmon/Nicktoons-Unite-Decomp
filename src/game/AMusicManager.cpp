@@ -237,10 +237,10 @@ public:
 };
 
 AMusicManager::AMusicManager()
-    : m_iVoice(-1), m_iTrack(-1), m_iUnkC(-1), m_fUnk10(0.0f), m_fUnk14(0.0f), m_iState(0), m_pCommand(TNULL), m_iHeld(0)
+    : m_iVoice(-1), m_iTrack(-1), m_iNextTrack(-1), m_fGapTime(0.0f), m_fMaxGap(0.0f), m_iState(0), m_pCommand(TNULL), m_iHeld(0)
 {
     m_oUnk2C.Reset();
-    m_iUnk44 = 1;
+    m_iPlaysNext = 1;
 }
 
 AMusicManager::~AMusicManager()
@@ -268,10 +268,10 @@ void AMusicManager::Update(TFLOAT a_fDeltaTime)
     switch (m_iState) {
     case 1: {
         TINT iPlaying = ASoundManager::ms_pSingleton->IsCueActive(m_iVoice);
-        if (iPlaying == 0 && m_iUnk44 == 1) {
-            TFLOAT fGap = m_fUnk14;
+        if (iPlaying == 0 && m_iPlaysNext == 1) {
+            TFLOAT fGap = m_fMaxGap;
             if (fGap >= 0.0f) {
-                m_fUnk10 = fGap * ARandom::ms_pSingleton->m_oRandom.GetFloat();
+                m_fGapTime = fGap * ARandom::ms_pSingleton->m_oRandom.GetFloat();
                 m_iState = 2;
                 return;
             }
@@ -282,8 +282,8 @@ void AMusicManager::Update(TFLOAT a_fDeltaTime)
         return;
     }
     case 2:
-        m_fUnk10 -= a_fDeltaTime;
-        if (m_fUnk10 <= 0.0f)
+        m_fGapTime -= a_fDeltaTime;
+        if (m_fGapTime <= 0.0f)
             Play(m_iTrack, 1.0f, 30.0f);
         break;
     case 0:
@@ -330,7 +330,7 @@ void AMusicManager::DeleteCommands()
 
 void AMusicManager::Play(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
-    m_fUnk14 = a_fUnk2;
+    m_fMaxGap = a_fUnk2;
     m_iTrack = a_iUnk;
     QueueCommand(new (g_apPoolBlocks[0]) AMusicPlayCommand(this, a_iUnk, a_fUnk1));
 }

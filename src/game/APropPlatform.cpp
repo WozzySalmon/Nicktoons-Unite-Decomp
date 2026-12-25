@@ -27,12 +27,12 @@ TDEFINE_CLASS(APropPlatform, AWorldPropAnimated, 0x10000, 16);
 APropPlatform::APropPlatform()
     : AWorldPropAnimated(),
       m_iUnk170(0), m_iLoop(1), m_iSnap(0), m_vUnk180(TVector4::VEC_ZERO),
-      m_fUnk190(1.0f), m_iEntry(0), m_iMoving(0), m_vFirstPoint(TVector4::VEC_ZERO),
+      m_fSpeed(1.0f), m_iEntry(0), m_iMoving(0), m_vFirstPoint(TVector4::VEC_ZERO),
       m_vMoveFrom(TVector4::VEC_ZERO), m_vMoveTo(TVector4::VEC_ZERO), m_iMoveMode(0),
-      m_vStep(TVector4::VEC_ZERO), m_iUnk1F0(0), m_iUnk1F8(0), m_iUnk1FC(0),
-      m_fWaypointDelay(0.0f), m_fUnk204(0.0f), m_iTriggerOnce(1), m_iUnk20C(1),
+      m_vStep(TVector4::VEC_ZERO), m_iUnk1F0(0), m_iTurningBack(0), m_iWaiting(0),
+      m_fWaypointDelay(0.0f), m_fWaitTime(0.0f), m_iTriggerOnce(1), m_iUnk20C(1),
       m_fRotated(0.0f), m_fRotationDuration(0.0f), m_fRotationAngle(0.0f), m_fRotationTime(0.0f),
-      m_iUnk220(0), m_iUnk224(1), m_iUnk228(0), m_iUnk22C(0),
+      m_iRotationStarted(0), m_iRotationDone(1), m_iWaitDone(0), m_iBlocked(0),
       m_oEntries(&g_oGlobalAllocator, 0x20, 0x20), m_iSound(-1), m_iSoundCue(-1),
       m_fMaxSoundDistance(30.0f), m_fMinSoundDistance(10.0f)
 {
@@ -42,12 +42,12 @@ APropPlatform::APropPlatform()
 APropPlatform::APropPlatform(const TPString8 &a_rName, TINT a_iUnk)
     : AWorldPropAnimated(a_rName),
       m_iUnk170(0), m_iLoop(1), m_iSnap(0), m_vUnk180(TVector4::VEC_ZERO),
-      m_fUnk190(1.0f), m_iEntry(0), m_iMoving(0), m_vFirstPoint(TVector4::VEC_ZERO),
+      m_fSpeed(1.0f), m_iEntry(0), m_iMoving(0), m_vFirstPoint(TVector4::VEC_ZERO),
       m_vMoveFrom(TVector4::VEC_ZERO), m_vMoveTo(TVector4::VEC_ZERO), m_iMoveMode(0),
-      m_vStep(TVector4::VEC_ZERO), m_iUnk1F0(0), m_iUnk1F8(0), m_iUnk1FC(0),
-      m_fWaypointDelay(0.0f), m_fUnk204(0.0f), m_iTriggerOnce(1), m_iUnk20C(1),
+      m_vStep(TVector4::VEC_ZERO), m_iUnk1F0(0), m_iTurningBack(0), m_iWaiting(0),
+      m_fWaypointDelay(0.0f), m_fWaitTime(0.0f), m_iTriggerOnce(1), m_iUnk20C(1),
       m_fRotated(0.0f), m_fRotationDuration(0.0f), m_fRotationAngle(0.0f), m_fRotationTime(0.0f),
-      m_iUnk220(0), m_iUnk224(1), m_iUnk228(0), m_iUnk22C(0),
+      m_iRotationStarted(0), m_iRotationDone(1), m_iWaitDone(0), m_iBlocked(0),
       m_oEntries(&g_oGlobalAllocator, 0x20, 0x20), m_iSound(-1), m_iSoundCue(-1),
       m_fMaxSoundDistance(30.0f), m_fMinSoundDistance(10.0f)
 {
@@ -82,9 +82,9 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
     SetHalfSize(vDimensions);
 
     AEntityParam *pPath = a_pProperties->FindParam("Path");
-    if (pPath != TNULL && pPath->m_iUnk08 == 7) {
-        const TFLOAT *pData = (const TFLOAT *)pPath->m_pUnk10;
-        for (TINT i = 0; i < pPath->m_iUnk0C; i += 7) {
+    if (pPath != TNULL && pPath->m_iType == 7) {
+        const TFLOAT *pData = (const TFLOAT *)pPath->m_pNames;
+        for (TINT i = 0; i < pPath->m_iCount; i += 7) {
             TUnk7F14E150 oEntry;
             oEntry.m_i00 = i;
             TVector4 vPosition;
@@ -149,7 +149,7 @@ void APropPlatform::Tick(TFLOAT a_fDeltaTime)
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
     if (m_iUnk170 == 1 && m_oEntries.Size() > 1) {
-        if (m_iUnk1F8 == 0) {
+        if (m_iTurningBack == 0) {
             if (m_iMoving == 0) {
                 if (m_iUnk20C == 0 && m_iEntry == 0 && m_iSnap == 0)
                     Unk7F1505B0();
@@ -195,7 +195,7 @@ void APropPlatform::Tick(TFLOAT a_fDeltaTime)
                                 m_oEntries.Data()[m_iEntry + 1].m_af20[0]);
                 } else {
                     m_iUnk170 = m_iMoving;
-                    m_iUnk1F8 = m_iMoving;
+                    m_iTurningBack = m_iMoving;
                     ReverseRotations();
                     StopMoveSound();
                 }
@@ -204,7 +204,7 @@ void APropPlatform::Tick(TFLOAT a_fDeltaTime)
 
         MoveTowards(m_vMoveFrom, m_vMoveTo, a_fDeltaTime);
         UpdateDelay(m_oEntries.Data()[m_iEntry], a_fDeltaTime);
-        if (m_iUnk224 == 0)
+        if (m_iRotationDone == 0)
             UpdateRotation(m_oEntries.Data()[m_iEntry], a_fDeltaTime);
     }
 
@@ -242,7 +242,7 @@ void APropPlatform::MoveTowards(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
         if (rObject.IsA(&APropDoor::ms_oClass)) {
             m_iMoving = 2;
-            m_iUnk1F8 = 1;
+            m_iTurningBack = 1;
             m_iUnk1F0 = 0;
             return;
         }
@@ -250,13 +250,13 @@ void APropPlatform::MoveTowards(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
             if (rObject.IsA(&ANTCharEntity::ms_oClass)) {
                 OnSteppedOn(&rEntity);
             } else if (!rObject.IsA(&AShield::ms_oClass)) {
-                m_iUnk22C = 1;
+                m_iBlocked = 1;
                 return;
             }
         }
     }
 
-    m_iUnk22C = 0;
+    m_iBlocked = 0;
     SetPosition(vPos);
     if (bArrived == 1) {
         m_iMoving = 3;
@@ -268,25 +268,25 @@ void APropPlatform::MoveTowards(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
 void APropPlatform::UpdateRotation(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
 {
     TFLOAT fUnk = fabs(m_fRotationAngle);
-    m_iUnk224 = 0;
-    if (fUnk < 0.0001f && m_iUnk220 == 1) {
-        m_iUnk224 = 1;
-        m_iUnk220 = 0;
+    m_iRotationDone = 0;
+    if (fUnk < 0.0001f && m_iRotationStarted == 1) {
+        m_iRotationDone = 1;
+        m_iRotationStarted = 0;
         m_fRotated = 0.0f;
         m_fRotationTime = 0.0f;
         return;
     }
-    if (m_iUnk220 == 0) {
+    if (m_iRotationStarted == 0) {
         m_fRotationDuration = a_oEntry.m_af20[2];
         m_fRotationAngle = a_oEntry.m_af20[4];
-        m_iUnk220 = 1;
+        m_iRotationStarted = 1;
     }
     TMatrix44 oMatrix = GetTransform();
     TFLOAT fStep = (a_fDeltaTime / m_fRotationDuration) * m_fRotationAngle;
     if (m_fRotationTime + a_fDeltaTime >= m_fRotationDuration) {
         oMatrix.RotateY2(m_fRotationAngle - m_fRotated);
-        m_iUnk224 = 1;
-        m_iUnk220 = 0;
+        m_iRotationDone = 1;
+        m_iRotationStarted = 0;
         m_fRotated = 0.0f;
         m_fRotationTime = 0.0f;
     } else {
@@ -303,25 +303,25 @@ void APropPlatform::UpdateDelay(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
         TFLOAT fDelay = a_oEntry.m_af20[1];
         if (fDelay == 0.0f) {
             m_iMoving = 0;
-            m_iUnk224 = 0;
+            m_iRotationDone = 0;
             return;
         }
-        if (m_iUnk1FC == 0) {
+        if (m_iWaiting == 0) {
             m_fWaypointDelay = fDelay;
-            m_fUnk204 = a_oEntry.m_af20[3];
-            m_iUnk1FC = 1;
+            m_fWaitTime = a_oEntry.m_af20[3];
+            m_iWaiting = 1;
         }
         m_fWaypointDelay -= a_fDeltaTime;
         if (m_fWaypointDelay <= 0.0f) {
             m_iMoving = 0;
-            m_iUnk1FC = 0;
-            m_iUnk228 = 0;
+            m_iWaiting = 0;
+            m_iWaitDone = 0;
             return;
         }
-        m_fUnk204 -= a_fDeltaTime;
-        if (m_fUnk204 <= 0.0f && m_iUnk228 == 0) {
-            m_iUnk224 = 0;
-            m_iUnk228 = 1;
+        m_fWaitTime -= a_fDeltaTime;
+        if (m_fWaitTime <= 0.0f && m_iWaitDone == 0) {
+            m_iRotationDone = 0;
+            m_iWaitDone = 1;
         }
     }
 }
@@ -484,7 +484,7 @@ TVector4 APropPlatform::GetReactionForce(const TVector4 &a_rcVec, AMotorComponen
     TFLOAT y = 0.0f;
     TFLOAT z = 0.0f;
     TFLOAT fOne = 1.0f;
-    if (m_iMoving == 1 && m_iUnk22C == 0) {
+    if (m_iMoving == 1 && m_iBlocked == 0) {
         TFLOAT f = DotProductXZ(a_rcVec, m_vStep);
         if (f > 0.0f) {
             z = m_vStep.z * 3.0f;

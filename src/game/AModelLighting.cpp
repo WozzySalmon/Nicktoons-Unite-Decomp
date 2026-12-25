@@ -63,15 +63,15 @@ AModelLighting::AModelLighting(TINT a_iUnk04, TINT a_iUnk08)
     m_iUnk0C = 0;
     m_iNumLights = 0;
     m_fUnk18 = 1.0f;
-    m_pUnk10 = new TVector4[m_iUnk04];
+    m_pLightColours = new TVector4[m_iUnk04];
     m_pUnk14 = (TUnk7F054460 *)TMalloc(m_iUnk04 * 4);
     m_pLights = new TUnk7F053E80[m_iMaxLights];
 }
 
 void AModelLighting::Destruct(TINT a_iUnk)
 {
-    if (m_pUnk10)
-        TFree(m_pUnk10);
+    if (m_pLightColours)
+        TFree(m_pLightColours);
     if (m_pUnk14)
         TFree(m_pUnk14);
     if (m_pLights)
@@ -165,8 +165,8 @@ void AModelLighting::LightInstance(AModelInstance *a_pObject)
         a_pObject->SetUnk70(vDir);
         a_pObject->SetUnk80(vColour);
     } else {
-        a_pObject->m_vUnk70 = TVector4::VEC_ZERO;
-        a_pObject->m_vUnk80 = TVector4::VEC_ZERO;
+        a_pObject->m_vSunDirection = TVector4::VEC_ZERO;
+        a_pObject->m_vSunColour = TVector4::VEC_ZERO;
     }
 }
 
@@ -190,8 +190,8 @@ void AModelLighting::LightModelCallback(AModel *a_pModel)
             if (bFlag) {
                 ms_pSingleton->LightInstance(pInstance);
             } else {
-                pInstance->m_vUnk70 = TVector4::VEC_ZERO;
-                pInstance->m_vUnk80 = TVector4::VEC_ZERO;
+                pInstance->m_vSunDirection = TVector4::VEC_ZERO;
+                pInstance->m_vSunColour = TVector4::VEC_ZERO;
                 pInstance->m_vAmbientColour = TVector4::VEC_ZERO;
             }
         }

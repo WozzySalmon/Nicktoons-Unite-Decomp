@@ -48,14 +48,14 @@ public:
     void ClearProjectile();
     void CheckShockContact();
 
-    TINT m_iUnk400;          // 0x400: the schedule's slot 16/19 reads this word
+    TINT m_iGruntType;          // 0x400: the schedule's slot 16/19 reads this word
     TINT m_iBone404;         // 0x404: the named bone id
-    TINT m_iUnk408;          // 0x408
-    TINT m_iUnk40C;          // 0x40C: cleared by the schedule for id 0x3A
-    TFLOAT m_fUnk410;        // 0x410
-    TFLOAT m_fUnk414;        // 0x414
+    TINT m_iShockActive;          // 0x408
+    TINT m_iWantsRetreat;          // 0x40C: cleared by the schedule for id 0x3A
+    TFLOAT m_fTimeSinceShot;        // 0x410
+    TFLOAT m_fIdleDelay;        // 0x414
     TINT m_iUnk418;          // 0x418
-    TFLOAT m_fUnk41C;        // 0x41C
+    TFLOAT m_fBombHoldTime;        // 0x41C
     TUnk7F16D7CC *m_pBomb; // 0x420
     TINT m_iUnk424;          // 0x424
     TINT m_iUnk428;          // 0x428

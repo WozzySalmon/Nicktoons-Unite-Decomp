@@ -9,19 +9,19 @@
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 
-ASoundBankLoader::ASoundBankLoader() : m_oUnk4(&g_oGlobalAllocator, 10, 10), m_oUnk1C(&g_oGlobalAllocator, 10, 10)
+ASoundBankLoader::ASoundBankLoader() : m_oLevelBanks(&g_oGlobalAllocator, 10, 10), m_oCommonBanks(&g_oGlobalAllocator, 10, 10)
 {
 }
 
 ASoundBankLoader::~ASoundBankLoader()
 {
-    m_oUnk4.Clear();
-    m_oUnk1C.Clear();
+    m_oLevelBanks.Clear();
+    m_oCommonBanks.Clear();
 }
 
 TINT ASoundBankLoader::UnkStripped()
 {
-    return m_oUnk4.Size();
+    return m_oLevelBanks.Size();
 }
 
 void ASoundBankLoader::LoadLevelBanks(const TCHAR **a_ppNames, TINT a_iCount)
@@ -51,41 +51,41 @@ void ASoundBankLoader::LoadCommonBanks(const TCHAR **a_ppNames, TINT a_iCount)
 void ASoundBankLoader::AddLevelBank(void *a_pBank, TINT a_iFlag)
 {
     APreloadedSound oEntry(a_pBank, a_iFlag);
-    Vector::Iterator itEnd = m_oUnk4.End();
-    Vector::Iterator it = m_oUnk4.Find(oEntry);
+    Vector::Iterator itEnd = m_oLevelBanks.End();
+    Vector::Iterator it = m_oLevelBanks.Find(oEntry);
     if (itEnd == it)
-        m_oUnk4.PushBack(oEntry);
+        m_oLevelBanks.PushBack(oEntry);
 }
 
 void ASoundBankLoader::AddCommonBank(void *a_pBank)
 {
     APreloadedSound oEntry(a_pBank, 0);
-    Vector::Iterator itEnd = m_oUnk1C.End();
-    Vector::Iterator it = m_oUnk1C.Find(oEntry);
+    Vector::Iterator itEnd = m_oCommonBanks.End();
+    Vector::Iterator it = m_oCommonBanks.Find(oEntry);
     if (itEnd == it)
-        m_oUnk1C.PushBack(oEntry);
+        m_oCommonBanks.PushBack(oEntry);
 }
 
 void ASoundBankLoader::UnloadLevelBanks(TINT a_iClear)
 {
-    for (TINT i = 0; i < m_oUnk4.Size(); i++) {
-        if (m_oUnk4.At(i).m_pBank) {
-            ((ASoundBank *)m_oUnk4.At(i).m_pBank)->UnloadSounds();
-            m_oUnk4.At(i).m_iFlag = 0;
+    for (TINT i = 0; i < m_oLevelBanks.Size(); i++) {
+        if (m_oLevelBanks.At(i).m_pBank) {
+            ((ASoundBank *)m_oLevelBanks.At(i).m_pBank)->UnloadSounds();
+            m_oLevelBanks.At(i).m_iFlag = 0;
         }
     }
     if (a_iClear == 1)
-        m_oUnk4.Clear();
+        m_oLevelBanks.Clear();
 }
 
 void ASoundBankLoader::UnloadCommonBanks(TINT a_iClear)
 {
-    for (TINT i = 0; i < m_oUnk1C.Size(); i++) {
-        if (m_oUnk1C.At(i).m_pBank) {
-            ((ASoundBank *)m_oUnk1C.At(i).m_pBank)->UnloadSounds();
-            m_oUnk1C.At(i).m_iFlag = 0;
+    for (TINT i = 0; i < m_oCommonBanks.Size(); i++) {
+        if (m_oCommonBanks.At(i).m_pBank) {
+            ((ASoundBank *)m_oCommonBanks.At(i).m_pBank)->UnloadSounds();
+            m_oCommonBanks.At(i).m_iFlag = 0;
         }
     }
     if (a_iClear == 1)
-        m_oUnk1C.Clear();
+        m_oCommonBanks.Clear();
 }

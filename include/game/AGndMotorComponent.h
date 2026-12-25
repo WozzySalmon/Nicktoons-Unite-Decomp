@@ -147,7 +147,7 @@ public:
     AAIJumpTrajectory m_oJump;         // 0xC0: the jump's trajectory
     TINT m_iMovementLocked;               // 0x100
     TFLOAT m_fGravityScale;             // 0x104: 1
-    TINT m_iUnk108;               // 0x108: -1
+    TINT m_iPushTries;               // 0x108: -1
     TINT m_iUnk10C;               // 0x10C: -1
     TFLOAT m_fPushTime;             // 0x110: the push's time
     TUINT8 m_aUnk114[0xC];        // 0x114
@@ -163,10 +163,10 @@ public:
     TVector4 m_vSmoothedFacing;           // 0x150
     TFLOAT m_fLastMoveTime;             // 0x160: the delta time of the last move
     TINT m_iLastMoveType;               // 0x164: the type of the last move
-    TINT m_iUnk168;               // 0x168
-    TINT m_iUnk16C;               // 0x16C: read by AWeaponQuarterBackGear
-    TVector4 m_vUnk170;           // 0x170: read by AWeaponQuarterBackGear
-    TINT m_iUnk180;               // 0x180
+    TINT m_iIgnoresPlayerSpeed;               // 0x168
+    TINT m_iHitWall;               // 0x16C: read by AWeaponQuarterBackGear
+    TVector4 m_vWallNormal;           // 0x170: read by AWeaponQuarterBackGear
+    TINT m_iDashing;               // 0x180
     TUINT8 m_aUnk184[0x190 - 0x184];
 };
 
@@ -203,7 +203,7 @@ inline void AGndMotorComponent::SetSkiddingDisabled(bool a_bUnk) { m_bSkidding =
 inline TINT AGndMotorComponent::IsSkiddingEnabled() { return m_bSkidding; }
 inline void AGndMotorComponent::SetJumpDisabled(TINT a_iUnk) { m_iJumpDisabled = a_iUnk; }
 inline TINT AGndMotorComponent::IsJumpDisabled() { return m_iJumpDisabled; }
-inline void AGndMotorComponent::Unk7F0BAC6C(TINT a_iUnk) { m_iUnk168 = a_iUnk; }
+inline void AGndMotorComponent::Unk7F0BAC6C(TINT a_iUnk) { m_iIgnoresPlayerSpeed = a_iUnk; }
 inline void AGndMotorComponent::SetMaxSpeed(TFLOAT a_fUnk) { m_fMaxSpeed = a_fUnk; }
 inline TFLOAT AGndMotorComponent::GetFriction()
 {

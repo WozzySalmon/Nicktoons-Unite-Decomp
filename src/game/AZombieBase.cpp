@@ -59,7 +59,7 @@ TObject *AZombieBase::CreateTObject() { return new AZombieBase(); }
 TObject *AZombieBase::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AZombieBase(); }
 
 AZombieBase::AZombieBase(const TPString8 &a_rName)
-    : ANTCharEntity(a_rName), m_pReservedFor(TNULL), m_fFidgetTime(0.0f), m_fSummonTime(0.0f), m_fUnk2EC(0.0f),
+    : ANTCharEntity(a_rName), m_pReservedFor(TNULL), m_fFidgetTime(0.0f), m_fSummonTime(0.0f), m_fPossessDelay(0.0f),
       m_pGhost(TNULL), m_iNumGhosts(0),
       m_bTargetTold(TFALSE), m_pTarget(TNULL), m_iStunned(TFALSE), m_fStunTime(0.0f), m_fStunTimeLeft(0.0f)
 {
@@ -174,8 +174,8 @@ void AZombieBase::Tick(TFLOAT a_fDeltaTime)
     }
     if (m_fSummonTime > 0.0f)
         m_fSummonTime -= a_fDeltaTime;
-    if (m_fUnk2EC > 0.0f)
-        m_fUnk2EC -= a_fDeltaTime;
+    if (m_fPossessDelay > 0.0f)
+        m_fPossessDelay -= a_fDeltaTime;
     if (m_iStunned) {
         m_pDizzyStars->Update(a_fDeltaTime);
         if (m_fStunTime == 0.0f) {
@@ -243,7 +243,7 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             SetGhost(TNULL);
         }
         ResetComponents();
-        m_fUnk2EC = AZombieData::ms_pSingleton->m_fStunTime;
+        m_fPossessDelay = AZombieData::ms_pSingleton->m_fStunTime;
         SetStunned(TFALSE);
         FindComponent<AZombieSchedule>()->StartSchedule(0x80);
     } else if (StartStun(a_iUnk)) {

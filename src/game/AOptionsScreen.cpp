@@ -33,11 +33,11 @@ void AOptionsScreen::Open()
                         (TINT)(pLook->m_afColour[2] * 255.0f) << 8 | 0xFF;
     oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x156);
     oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x157);
-    oEntry.m_fUnk20 = 450.0f;
+    oEntry.m_fPictureWidth = 450.0f;
     oEntry.m_fWidth = pLook->m_fUnk40;
-    oEntry.m_fUnk28 = pLook->m_fUnk4C;
-    oEntry.m_fUnk18 = pLook->m_fUnk44;
-    oEntry.m_fUnk1C = pLook->m_fUnk48;
+    oEntry.m_fMargin = pLook->m_fUnk4C;
+    oEntry.m_fTextScale = pLook->m_fUnk44;
+    oEntry.m_fHeightScale = pLook->m_fUnk48;
 
     TINT aiTexts[4] = { 0x109, 0x10A, 0x10C, 0x10D };
     for (TINT i = 0; i <= 3; i++) {
@@ -75,7 +75,7 @@ void AOptionsScreen::ShowValues()
         m_apToggles[1]->SetValue(1, 0);
         m_aiOldValues[1] = 1;
     }
-    if (AWeaponManager::ms_pSingleton->m_iUnk518) {
+    if (AWeaponManager::ms_pSingleton->m_iUnlockAllCheat) {
         m_apToggles[2]->SetValue(0, 0);
         m_aiOldValues[2] = 0;
     } else {

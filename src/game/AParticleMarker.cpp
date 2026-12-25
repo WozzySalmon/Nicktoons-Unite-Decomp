@@ -14,7 +14,7 @@ AParticleMarker::AParticleMarker(TINT a_iKind, TPString8 a_oName, TINT a_iCount,
     : ATargetMarker(a_iKind)
     , m_oCurve(a_fDuration)
 {
-    m_fUnk60 = a_fUnk60;
+    m_fScale = a_fUnk60;
     TFLOAT fStep = 1.0f / (TFLOAT)(TUINT)a_iCount;
     for (TUINT i = 0; i < (TUINT)a_iCount; i++)
         m_oCurve.Add((TFLOAT)i * fStep, 0.0f);
@@ -31,7 +31,7 @@ void AParticleMarker::CreateIconModel(TPString8 a_oName)
 {
     m_pMarkerModel = AModelManager::ms_pSingleton->CreateInstance(*a_oName);
     m_pMarkerModel->m_iFlags |= 0x10;
-    m_pMarkerModel->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+    m_pMarkerModel->m_vHitColour = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
     m_pMarkerModel->SetUVWrap(0, 0);
 }
 
@@ -44,10 +44,10 @@ void AParticleMarker::Reset()
 void AParticleMarker::UpdateModel()
 {
     m_pMarkerModel->SetPosition(m_vPos);
-    TFLOAT fScale = GetDistanceScale() * m_fUnk60;
+    TFLOAT fScale = GetDistanceScale() * m_fScale;
     m_pMarkerModel->m_vScale = TVector4(fScale, fScale, fScale, 1.0f);
-    m_pMarkerModel->SetOpacity(m_fUnk10);
-    m_pMarkerModel->SetFXMeshValues(m_oCurve.m_fUnk0, 0, m_oCurve.m_fUnk4, 0);
+    m_pMarkerModel->SetOpacity(m_fOpacity);
+    m_pMarkerModel->SetFXMeshValues(m_oCurve.m_fValue1, 0, m_oCurve.m_fValue2, 0);
     m_pMarkerModel->UpdateBillboard();
 }
 

@@ -21,19 +21,19 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 APlayerMarkerHudElement::APlayerMarkerHudElement(TINT a_iUnk)
     : AHudElement(2)
 {
-    m_iUnk18 = 0;
-    m_fUnk1C = 0.0f;
-    m_iUnk24 = a_iUnk;
+    m_iFadingOut = 0;
+    m_fFadeOutDelay = 0.0f;
+    m_iCharacter = a_iUnk;
     m_pElement28 = TNULL;
-    m_iUnk2C = 0;
-    m_iUnk30 = 0;
-    m_iUnk34 = 0;
+    m_iMarkerShown = 0;
+    m_iTextShown = 0;
+    m_iArrowShown = 0;
     m_iUnk38 = 1;
-    m_iUnk54 = 0;
+    m_iBobOffset = 0;
     m_pArrowRect = TNULL;
-    m_pUnk40 = TNULL;
+    m_pSecondArrowRect = TNULL;
     m_pElement44 = TNULL;
-    m_iUnk50 = 1;
+    m_iBobDirection = 1;
     m_pElement48 = TNULL;
 }
 
@@ -43,9 +43,9 @@ APlayerMarkerHudElement::~APlayerMarkerHudElement()
 
 TBOOL APlayerMarkerHudElement::OnAttach()
 {
-    m_pUnk58 = ALargeFont::ms_pSingleton;
+    m_pFont = ALargeFont::ms_pSingleton;
     m_pElement28 = new AGUIFadingText();
-    m_pElement28->SetUpText((TINT)m_pUnk58, (const TWCHAR *)L"", 0.0f);
+    m_pElement28->SetUpText((TINT)m_pFont, (const TWCHAR *)L"", 0.0f);
     m_pElement28->SetAttachment(0, 4);
     m_pElement28->m_uiVisibilityMask = 1;
     m_pElement28->SetFlag(1, TFALSE);
@@ -102,34 +102,34 @@ void APlayerMarkerHudElement::Hide()
 
 void APlayerMarkerHudElement::ShowMarker(TINT a_iUnk)
 {
-    m_iUnk2C = a_iUnk;
+    m_iMarkerShown = a_iUnk;
     if (a_iUnk != 1 || AInGameHud::ms_pSingleton->IsFlyThroughPlaying() != 1)
         ShowText(a_iUnk);
 }
 
 void APlayerMarkerHudElement::StartFadeOut(TINT a_iUnk, TFLOAT a_fUnk)
 {
-    m_iUnk18 = a_iUnk;
-    m_fUnk1C = a_fUnk;
+    m_iFadingOut = a_iUnk;
+    m_fFadeOutDelay = a_fUnk;
 }
 
 void APlayerMarkerHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
 {
     TFLOAT fValue = 0.0f;
-    if (m_iUnk30 == 1)
+    if (m_iTextShown == 1)
         fValue = Unk7F209F18(&m_pElement28->m_oText);
-    else if (m_iUnk34 == 1)
+    else if (m_iArrowShown == 1)
         fValue = (TINT)(TUINT8)m_pElement44->m_iUnk94;
     else
         return;
     fValue -= a_fDeltaTime * AGameplayData::ms_pSingleton->GetHud()->m_fMarkerFadeSpeed;
     TMath::Clip(fValue, 0.0f, 1.0f);
-    if (m_iUnk30 == 1)
+    if (m_iTextShown == 1)
         Unk7F209E5C(&m_pElement28->m_oText, fValue);
-    if (m_iUnk34 == 1)
+    if (m_iArrowShown == 1)
         SetArrowOpacity(fValue);
     if (fValue <= 0.0f) {
-        m_iUnk18 = 0;
+        m_iFadingOut = 0;
         ShowText(0);
         ShowArrow(0);
     }
@@ -155,7 +155,7 @@ void APlayerMarkerHudElement::SetTextY(TINT a_iUnk)
 
 TINT APlayerMarkerHudElement::IsMarkerShown()
 {
-    return m_iUnk2C;
+    return m_iMarkerShown;
 }
 
 void APlayerMarkerHudElement::SetMarkerText(const TWCHAR *a_wszText)
@@ -164,43 +164,43 @@ void APlayerMarkerHudElement::SetMarkerText(const TWCHAR *a_wszText)
         TUnk7F20E4B0Text *pText = &m_pElement28->m_oText;
         pText->m_wszText = a_wszText;
         pText->m_iUnk5C = 1;
-        Unk7F2AE9EC(&m_pElement28->m_oText, 1, Unk7F2AD250(m_pUnk58, a_wszText, 1.0f), Unk7F2AD1B8(m_pUnk58));
+        Unk7F2AE9EC(&m_pElement28->m_oText, 1, Unk7F2AD250(m_pFont, a_wszText, 1.0f), Unk7F2AD1B8(m_pFont));
     }
 }
 
 void APlayerMarkerHudElement::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk1C < 0.0f || (m_fUnk1C -= a_fDeltaTime) < 0.0f) {
-        if (m_iUnk18 == 1)
+    if (m_fFadeOutDelay < 0.0f || (m_fFadeOutDelay -= a_fDeltaTime) < 0.0f) {
+        if (m_iFadingOut == 1)
             UpdateFadeOut(a_fDeltaTime);
     }
     if (IsMarkerShown() == 1) {
-        TVector4 vDir = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->GetCameraOffset();
+        TVector4 vDir = reinterpret_cast<ANTCharEntity *>(m_iCharacter)->GetCameraOffset();
         TVector4 vFlat(vDir.x, 0.0f, vDir.z, 1.0f);
         TFLOAT fAngle = vDir.GetAngleBetweenVector(vFlat);
         TFLOAT fScale = TMath::Abs(fAngle * (180.0f / g_fPi)) * 0.011111111f + 1.0f;
         TFLOAT fX = AGameplayData::ms_pSingleton->GetHud()->m_fMarkerOffset * fScale;
-        if (m_iUnk34 == 1)
+        if (m_iArrowShown == 1)
             fX = AGameplayData::ms_pSingleton->GetHud()->m_fMarkerOffset2 * fScale;
-        TFLOAT fPlayer = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->GetCameraDistance();
+        TFLOAT fPlayer = reinterpret_cast<ANTCharEntity *>(m_iCharacter)->GetCameraDistance();
         TMath::Clip(fPlayer, AGameplayData::ms_pSingleton->GetHud()->m_fMarkerMinDistance,
                     AGameplayData::ms_pSingleton->GetHud()->m_fMarkerMaxDistance);
         AHudTuning *pInner = (AHudTuning *)AGameplayData::ms_pSingleton->GetHud();
-        m_fUnk20 = ((pInner->m_fMarkerFar - pInner->m_fMarkerNear) * (fPlayer / pInner->m_fMarkerMaxDistance) + pInner->m_fMarkerNear + fX) * 0.5f;
-        if (m_iUnk30 == 1) {
+        m_fHeightScale = ((pInner->m_fMarkerFar - pInner->m_fMarkerNear) * (fPlayer / pInner->m_fMarkerMaxDistance) + pInner->m_fMarkerNear + fX) * 0.5f;
+        if (m_iTextShown == 1) {
             SetTextX((TINT)GetHeadScreenPosition().x);
             SetTextY((TINT)GetHeadScreenPosition().y);
         }
-        if (m_iUnk34 == 1)
+        if (m_iArrowShown == 1)
             PlaceArrow(GetHeadScreenPosition().x, GetHeadScreenPosition().y, a_fDeltaTime);
     }
 }
 
 AHudPair APlayerMarkerHudElement::GetHeadScreenPosition()
 {
-    ANTCharEntity *pChar = reinterpret_cast<ANTCharEntity *>(m_iUnk24);
+    ANTCharEntity *pChar = reinterpret_cast<ANTCharEntity *>(m_iCharacter);
     TVector4 vPos = pChar->m_vTranslation;
-    TVector4 vOffset = TVector4::VEC_NEGY * (pChar->GetHalfSize()->y * m_fUnk20);
+    TVector4 vOffset = TVector4::VEC_NEGY * (pChar->GetHalfSize()->y * m_fHeightScale);
     AHudPair vScreen(0.0f, 0.0f);
     TVector4 vTop = vPos + vOffset;
     if (ARenderer::ms_pSingleton->ConvertWorldToScreenClipped(&vTop, (TVector4 *)&vScreen, 0.0f, 0.0f, 0.0f, 0.0f) == 0)
@@ -233,7 +233,7 @@ TFLOAT APlayerMarkerHudElement::UnkStripped(const TCHAR **a_ppTop, const TCHAR *
 
 void APlayerMarkerHudElement::ShowText(TINT a_iUnk)
 {
-    m_iUnk30 = a_iUnk;
+    m_iTextShown = a_iUnk;
     if (a_iUnk == 1) {
         ShowArrow(0);
         m_pElement28->m_uiFlags |= 1;
@@ -244,7 +244,7 @@ void APlayerMarkerHudElement::ShowText(TINT a_iUnk)
 
 void APlayerMarkerHudElement::ShowArrow(TINT a_iUnk)
 {
-    m_iUnk34 = a_iUnk;
+    m_iArrowShown = a_iUnk;
     if (m_pElement44 != TNULL) {
         if (a_iUnk == 1)
             m_pElement44->m_uiFlags |= 1;
@@ -270,19 +270,19 @@ void APlayerMarkerHudElement::PlaceArrow(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fDel
     TINT iX = (TINT)a_fX;
     TINT iY = (TINT)a_fY;
     if (m_pElement44 != TNULL && m_pArrowRect != TNULL) {
-        iY -= m_piUnk4C[0];
+        iY -= m_piArrowLayout[0];
         if (ClampToScreenX(&iX, m_pArrowRect->GetWidth()) == TTRUE)
             m_pElement44->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
         if (ClampToScreenY(&iY, m_pArrowRect->GetHeight()) == TTRUE)
             m_pElement44->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
     }
-    if (m_pElement48 != TNULL && m_pUnk40 != TNULL) {
+    if (m_pElement48 != TNULL && m_pSecondArrowRect != TNULL) {
         iX = (TINT)a_fX;
-        if (ClampToScreenX(&iX, m_pUnk40->GetWidth()) == TTRUE)
+        if (ClampToScreenX(&iX, m_pSecondArrowRect->GetWidth()) == TTRUE)
             m_pElement48->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
-        iY += m_piUnk4C[1];
+        iY += m_piArrowLayout[1];
         UpdateBob(iY, a_fDeltaTime);
-        if (ClampToScreenY(&iY, m_pUnk40->GetHeight()) == TTRUE)
+        if (ClampToScreenY(&iY, m_pSecondArrowRect->GetHeight()) == TTRUE)
             m_pElement48->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
     }
 }
@@ -297,20 +297,20 @@ void APlayerMarkerHudElement::SetArrowOpacity(TFLOAT a_fUnk)
 
 void APlayerMarkerHudElement::UpdateBob(TINT &a_rValue, TFLOAT a_fUnk)
 {
-    switch (m_iUnk50) {
+    switch (m_iBobDirection) {
     case 0:
-        m_iUnk54 -= (TINT)((TFLOAT)AHudData::ms_pSingleton->m_pUnk28->m_iUnk0C * a_fUnk);
+        m_iBobOffset -= (TINT)((TFLOAT)AHudData::ms_pSingleton->m_pUnk28->m_iUnk0C * a_fUnk);
         break;
     case 1:
-        m_iUnk54 += (TINT)((TFLOAT)AHudData::ms_pSingleton->m_pUnk28->m_iUnk0C * a_fUnk);
+        m_iBobOffset += (TINT)((TFLOAT)AHudData::ms_pSingleton->m_pUnk28->m_iUnk0C * a_fUnk);
         break;
     }
-    a_rValue += m_iUnk54;
-    TMath::Clip(m_iUnk54, 0, m_piUnk4C[2]);
-    if (m_iUnk54 == 0)
-        m_iUnk50 = 1;
-    if (m_piUnk4C[2] == m_iUnk54)
-        m_iUnk50 = 0;
+    a_rValue += m_iBobOffset;
+    TMath::Clip(m_iBobOffset, 0, m_piArrowLayout[2]);
+    if (m_iBobOffset == 0)
+        m_iBobDirection = 1;
+    if (m_piArrowLayout[2] == m_iBobOffset)
+        m_iBobDirection = 0;
 }
 
 TBOOL APlayerMarkerHudElement::ClampToScreenX(TINT *a_pValue, TINT a_iUnk)

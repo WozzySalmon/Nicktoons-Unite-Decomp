@@ -13,7 +13,7 @@ class AEnemy;
 struct AHitAnimationNames {
     TPString8Static **m_ppNames; // 0x0
     TINT m_iCount;               // 0x4
-    TINT m_iUnk08;               // 0x8
+    TINT m_iPlaying;               // 0x8
 };
 
 // The ways one kind of knock can go (the sets of lbl_800B8150 and

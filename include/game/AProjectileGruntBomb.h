@@ -40,7 +40,7 @@ public:
     APlayerEntity *m_pShooter;       // 0x40: the entity that fired the projectile
     AParticleSystemGeneric *m_pEffect;     // 0x44: the particle effect
     AParticle *m_apParticles[2];       // 0x48, 0x4C: its two particles
-    TINT m_iUnk50;                 // 0x50: a second effect is active
+    TINT m_iTrailActive;                 // 0x50: a second effect is active
     TINT m_iBone;                 // 0x54: the model joint
     TFLOAT m_fPhase;               // 0x58: the effect's phase
     AParticleSystemGeneric *m_pImpactEffect;     // 0x5C: the impact effect

@@ -190,7 +190,7 @@ void AUpgradeListsPanel::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iLeaving != 0) {
         m_iResult = 1;
-        m_pUnk4C->OnAnswer(1);
+        m_pState->OnAnswer(1);
         return;
     }
 
@@ -198,15 +198,15 @@ void AUpgradeListsPanel::Tick(TFLOAT a_fDeltaTime)
     TBOOL bAnySelected = TFALSE;
     for (TINT i = 0; i < 4; i++) {
         m_apLists[i]->Tick(a_fDeltaTime);
-        if (m_apLists[i]->m_iUnkB8 != 4)
+        if (m_apLists[i]->m_iFadeState != 4)
             bAllDone = TFALSE;
-        if (m_apLists[i]->CanUpgradeSelected() && m_apLists[i]->m_iUnk9C == 1)
+        if (m_apLists[i]->CanUpgradeSelected() && m_apLists[i]->m_iHasPlayer == 1)
             bAnySelected = TTRUE;
     }
 
     if (bAllDone) {
         m_iResult = 0;
-        m_pUnk4C->OnAnswer(0);
+        m_pState->OnAnswer(0);
     } else {
         m_apPrompts[1]->SetFlag(1, bAnySelected);
         T2GUIElement::Tick(a_fDeltaTime);
@@ -228,7 +228,7 @@ TBOOL AUpgradeListsPanel::ProcessCommand(TINT a_iCommand, const TInputInterface:
             TBOOL bNone = TTRUE;
             for (TINT k = 0; k <= 3; k++) {
                 TBOOL bIdle = TTRUE;
-                if (m_apLists[k]->m_iUnk9C == 1)
+                if (m_apLists[k]->m_iHasPlayer == 1)
                     bIdle = TFALSE;
                 if (bIdle)
                     continue;
@@ -285,7 +285,7 @@ TBOOL AUpgradeListsPanel::MoveSelection(TINT a_iDirection, TINT a_iList)
             TINT iTarget = s_aNeighbours[i].m_aiNeighbours[a_iDirection];
             if (iTarget == a_iList)
                 return TFALSE;
-            if (m_apLists[iTarget]->m_iUnk9C == 1)
+            if (m_apLists[iTarget]->m_iHasPlayer == 1)
                 return TFALSE;
             TINT iColour = m_apLists[a_iList]->m_iController;
             m_apLists[a_iList]->ClearPlayer();

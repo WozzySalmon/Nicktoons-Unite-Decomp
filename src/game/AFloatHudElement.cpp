@@ -38,7 +38,7 @@ AFloatHudElement::AFloatHudElement()
     : AHudElement(0x10)
     , m_pFont(TNULL)
     , m_oVector61C(10, 0)
-    , m_iUnk62C(0)
+    , m_iNumItems(0)
     , m_oVector650(10, 0)
     , m_iNumTexts(0)
 {
@@ -64,7 +64,7 @@ void AFloatHudElement::OnDetach() {}
 
 TBOOL AFloatHudElement::Show()
 {
-    m_oListener.Connect(&((AGUISystemView *)AGUISystemView::ms_pSingleton)->m_pUnk4->m_oUnkC0,
+    m_oListener.Connect(&((AGUISystemView *)AGUISystemView::ms_pSingleton)->m_pUnk4->m_oDrawEmitter,
                         this, DrawCallback, 0);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
@@ -88,7 +88,7 @@ void AFloatHudElement::Clear()
     while (!m_oShown.IsEmpty())
         m_oFree.InsertTail(m_oShown.RemoveHead());
     m_oVector61C.SetSize(0);
-    m_iUnk62C = 0;
+    m_iNumItems = 0;
 }
 
 TBOOL AFloatHudElement::DrawCallback(void *a_pCaller, void *a_pOwner, void *a_pData)
@@ -104,7 +104,7 @@ TBOOL AFloatHudElement::Draw(void *a_pOwner, void *a_pData)
         return TTRUE;
     UpdateItems();
     // Draws the numbers of both sorted lists, the farthest first.
-    TINT i = m_iUnk62C - 1;
+    TINT i = m_iNumItems - 1;
     TINT j = m_iNumTexts - 1;
     while (i >= 0 || j >= 0) {
         AFloatHudItem *pItem;
@@ -127,10 +127,10 @@ TBOOL AFloatHudElement::Draw(void *a_pOwner, void *a_pData)
         }
         TGUIRectangle oRect(pItem->m_iX, pItem->m_iY, 0, 0);
         ((TGUIScreen *)a_pOwner)->m_pDisplayContext->DrawLabel(&oRect, m_pFont, pItem->m_oColour,
-                                                               (const TWCHAR *)pItem->m_pUnkC);
+                                                               (const TWCHAR *)pItem->m_pText);
     }
     m_oVector61C.Clear();
-    m_iUnk62C = 0;
+    m_iNumItems = 0;
     return TTRUE;
 }
 

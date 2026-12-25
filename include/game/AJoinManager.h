@@ -24,9 +24,9 @@ public:
     void ClearJoined();
 
     // 0x000: the empty TSingleton base still takes 4 bytes
-    TUnk7F02F0BCArray m_oUnk04; // 0x004
-    TUnk7F02F0BCArray m_oUnk78; // 0x078
-    TINT m_iUnkEC;              // 0x0EC
+    TUnk7F02F0BCArray m_oLostDevices; // 0x004
+    TUnk7F02F0BCArray m_oJoinedDevices; // 0x078
+    TINT m_iJoinMode;              // 0x0EC
 
 };
 

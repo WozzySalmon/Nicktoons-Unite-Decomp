@@ -30,7 +30,7 @@ void AGhostPirateBehaviour::OnScheduleFinished(TINT a_iUnk, void *)
     if (a_iUnk != 0x3A)
         return;
 
-    ((AGhostPirateView *)m_pOwner)->m_fMoveSpeed = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk8;
+    ((AGhostPirateView *)m_pOwner)->m_fMoveSpeed = AGhostData::ms_pSingleton->m_pTuning->m_fUnk8;
     AGhostPirateView *pEntity = (AGhostPirateView *)m_pOwner;
     pEntity->m_oComponents.m_pMotor->SetMaxSpeed(pEntity->m_fMoveSpeed * pEntity->m_fSpeedBoost + pEntity->m_fMoveSpeed);
 }
@@ -39,12 +39,12 @@ void AGhostPirateBehaviour::SelectSchedule()
 {
     TINT iSchedule;
 
-    if (m_fUnk18 > 0.0f)
+    if (m_fThinkDelay > 0.0f)
         return;
     if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
         return;
     if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == 0) {
-        m_fUnk18 = 0.2f;
+        m_fThinkDelay = 0.2f;
         return;
     }
 
@@ -101,9 +101,9 @@ TBOOL AGhostPirateBehaviour::GetPreferredRange(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk
     if (a_iUnk == -1)
         a_iUnk = ((AGhostPirateView *)m_pOwner)->m_iWeapon;
     if (a_iUnk == 0xF) {
-        *a_pfUnk1 = AGhostPirateData::ms_pSingleton->m_fUnk24;
-        *a_pfUnk2 = AGhostPirateData::ms_pSingleton->m_fUnk28;
-        *a_pfUnk3 = AGhostPirateData::ms_pSingleton->m_fUnk20;
+        *a_pfUnk1 = AGhostPirateData::ms_pSingleton->m_fMinRange;
+        *a_pfUnk2 = AGhostPirateData::ms_pSingleton->m_fMaxRange;
+        *a_pfUnk3 = AGhostPirateData::ms_pSingleton->m_fRangeTolerance;
         return 1;
     }
     return AGhostBehaviour::GetPreferredRange(a_pfUnk1, a_pfUnk2, a_pfUnk3, -1);
@@ -135,5 +135,5 @@ void AGhostPirateBehaviour::SwitchEnemy()
 // Inline: emitted after the static initialiser.
 inline TFLOAT AGhostPirateBehaviour::GetSightRange()
 {
-    return AGhostData::ms_pSingleton->m_pUnk0->m_fUnkC;
+    return AGhostData::ms_pSingleton->m_pTuning->m_fUnkC;
 }

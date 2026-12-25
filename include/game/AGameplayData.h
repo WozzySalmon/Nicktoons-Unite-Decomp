@@ -43,7 +43,7 @@ public:
     TUINT8 m_aUnk48[0x4]; // 0x48
     TFLOAT m_fBombPickupTime; // 0x4C: the bomb's pickup timer
     TFLOAT m_fBubbleSpeed; // 0x50: AWeaponBubbleWand's bubble speed
-    TFLOAT m_fUnk54; // 0x54: AWeaponBubbleWand reads it
+    TFLOAT m_fBubbleCheckDistance; // 0x54: AWeaponBubbleWand reads it
     TFLOAT m_fBombSearchRadius; // 0x58: the bomb's search radius
     TFLOAT m_fBombThrownRadius; // 0x5C: its radius when thrown
     TFLOAT m_fBombPlanktonRadius; // 0x60: its search radius for Plankton
@@ -122,7 +122,7 @@ public:
     TFLOAT m_fGearTurnX; // 0x4C: AJimmy's turn settings during the attack
     TFLOAT m_fGearTurnY; // 0x50
     TFLOAT m_afGearTurnZW[2]; // 0x54
-    TFLOAT m_fUnk5C; // 0x5C: a countdown of APlayerEntity (0x504)
+    TFLOAT m_fRespawnTime; // 0x5C: a countdown of APlayerEntity (0x504)
     TUINT8 m_aUnk60[0x4]; // 0x60
     TINT m_iLives; // 0x64: the lives at the start
     TFLOAT m_fRespawnHealth; // 0x68: the part of its health a player comes back with
@@ -140,7 +140,7 @@ public:
     TFLOAT m_fPlayerNearDistanceSq; // 0xA8: compared with a player's squared XZ distance
     TFLOAT m_fEnemyHideTime; // 0xAC: AEnemy: started when it is hidden
     TFLOAT m_fLowEnergyTime; // 0xB0: APlayerEntity: compared with the time on low energy
-    TFLOAT m_fUnkB4; // 0xB4: APlayerEntity's slot 11
+    TFLOAT m_fChargeRumbleTime; // 0xB4: APlayerEntity's slot 11
 };
 
 // APropWater's tuning.

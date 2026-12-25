@@ -38,10 +38,10 @@ void AFleabotBossBehaviour::SelectSchedule()
 {
     TINT iSchedule;
 
-    if (m_fUnk18 > 0.0f)
+    if (m_fThinkDelay > 0.0f)
         return;
     if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == 0) {
-        m_fUnk18 = 0.2f;
+        m_fThinkDelay = 0.2f;
         return;
     }
     if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
@@ -50,16 +50,16 @@ void AFleabotBossBehaviour::SelectSchedule()
     iSchedule = -1;
     UpdateEnvironment();
     AFleabotBoss *pBoss = (AFleabotBoss *)((TUINT8 *)m_pOwner - 0x10);
-    if (pBoss->m_iUnk410 == 1 || pBoss->m_iUnk410 == 3) {
+    if (pBoss->m_iPhase == 1 || pBoss->m_iPhase == 3) {
         AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)m_pOwner)->FindComponent<AFleabotBossSchedule>();
         iSchedule = 1;
         if (pSchedule->CanScheduleInterrupt(0x68))
             iSchedule = 0x68;
-    } else if (pBoss->m_iUnk410 == 4) {
+    } else if (pBoss->m_iPhase == 4) {
         iSchedule = 0x69;
         if (CountMiniFleabots() < g_pBossData->m_pTuning->m_iMaxMiniFleabots)
             iSchedule = 0x6A;
-    } else if (pBoss->m_iUnk410 == 6) {
+    } else if (pBoss->m_iPhase == 6) {
         iSchedule = 0x68;
     } else if (m_oFlags20.IsSet(0)) {
         TVector4 oTarget;
@@ -72,7 +72,7 @@ void AFleabotBossBehaviour::SelectSchedule()
         oFacing = ((ANTWorldEntity *)m_pOwner)->GetFacing();
         oFacing.NormaliseXZ();
         TFLOAT fAngle = oFacing.GetAngleBetweenVector(oDirection);
-        if (pBoss->m_iUnk410 == 2) {
+        if (pBoss->m_iPhase == 2) {
             TFLOAT fRadius = g_pBossData->m_pAttackRanges->m_fFleabotRadius;
             if (fDistSq >= fRadius * fRadius) {
                 iSchedule = 0x67;

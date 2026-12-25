@@ -21,11 +21,11 @@ ACrystalIce::ACrystalIce()
     TFLOAT fUnk18 = pInner->m_fCrystalIceTime;
     TFLOAT fUnk1C = pInner->m_fCrystalIceFadeTime;
 
-    m_oUnk100.AddKey(1.8f / (fUnk18 * 0.4f), 1.8f);
-    m_oUnk100.AddKey(-1.8f / (fUnk18 * 0.6f), 0.0f);
+    m_oGrowScale.AddKey(1.8f / (fUnk18 * 0.4f), 1.8f);
+    m_oGrowScale.AddKey(-1.8f / (fUnk18 * 0.6f), 0.0f);
     // 0.9f - 1.0f is 0xBDCCCCD0, the original's constant (not -0.1f).
-    m_oUnk144.AddKey((0.9f - 1.0f) / (fUnk18 - fUnk1C), 0.9f);
-    m_oUnk144.AddKey(-0.9f / fUnk1C, 0.0f);
+    m_oOpacity.AddKey((0.9f - 1.0f) / (fUnk18 - fUnk1C), 0.9f);
+    m_oOpacity.AddKey(-0.9f / fUnk1C, 0.0f);
 }
 
 void ACrystalIce::LoadModel(const TString8 &a_rModelName)

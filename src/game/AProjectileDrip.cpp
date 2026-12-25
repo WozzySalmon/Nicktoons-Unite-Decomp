@@ -17,7 +17,7 @@ TDEFINE_CLASS(AProjectileDrip, AProjectile, 0x10000, 16);
 AProjectileDrip::AProjectileDrip()
     : AProjectile(3)
 {
-    m_iUnk40 = 0;
+    m_iIgnoredObject = 0;
     m_pParticle = TNULL;
 }
 
@@ -30,9 +30,9 @@ void AProjectileDrip::Update(TFLOAT a_fDeltaTime)
         return;
     }
 
-    m_vVelocity.y = m_fUnk48 * a_fDeltaTime + m_vVelocity.y;
+    m_vVelocity.y = m_fGravity * a_fDeltaTime + m_vVelocity.y;
     {
-        TVector4 vStep = m_vVelocity * -m_fUnk4C * a_fDeltaTime;
+        TVector4 vStep = m_vVelocity * -m_fDrag * a_fDeltaTime;
         m_vVelocity.Add(vStep);
     }
 
@@ -46,18 +46,18 @@ void AProjectileDrip::Update(TFLOAT a_fDeltaTime)
 
     ACollisionHitList oHits;
 
-    if (ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, (void *)m_iUnk40, TNULL, 0, -0xB1, 0x27)) {
+    if (ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, (void *)m_iIgnoredObject, TNULL, 0, -0xB1, 0x27)) {
         ASoundManager::ms_pSingleton->PlayCue3D(100, m_vPosition.AsVector3(), -1.0f);
 
         ACollisionHitListIterator oIt(0, (ACollisionHitList *)TNULL);
         oIt = oHits.Begin();
         while (oIt != oHits.End()) {
             ACollisionHitRecord &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
-            if (rHit.m_iUnk10 == 0) {
+            if (rHit.m_iEntity == 0) {
                 TVector4 vNormal = GetHitNormal(&rHit);
                 if (TMath::Abs(vNormal.DotProduct3(TVector4::VEC_NEGY)) >= 0.75f) {
                     TVector4 vPosition = vStart + vDirection * fDistance;
-                    AWaterSplashManager::ms_pSingleton->StartSplash(vPosition, vNormal, m_iUnk50, m_pParticle->m_fSize * 2.0f);
+                    AWaterSplashManager::ms_pSingleton->StartSplash(vPosition, vNormal, m_iSplashType, m_pParticle->m_fSize * 2.0f);
                     break;
                 }
             }
@@ -77,10 +77,10 @@ void AProjectileDrip::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
 
 void AProjectileDrip::SetUp(TINT a_iUnk, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
 {
-    m_iUnk40 = a_iUnk;
-    m_fUnk48 = a_fUnk1;
-    m_fUnk4C = a_fUnk2;
-    m_iUnk50 = a_iUnk2;
+    m_iIgnoredObject = a_iUnk;
+    m_fGravity = a_fUnk1;
+    m_fDrag = a_fUnk2;
+    m_iSplashType = a_iUnk2;
     m_pParticle = a_pUnk;
     a_pUnk->m_vPosition = m_vPosition;
 }
@@ -93,7 +93,7 @@ void AProjectileDrip::Finish()
     if (m_pParticle) {
         m_pParticle->Reset();
         m_pParticle = TNULL;
-        m_iUnk40 = 0;
+        m_iIgnoredObject = 0;
     }
     AProjectile::Finish();
 }

@@ -10,9 +10,9 @@
 class AGUIScreenView;
 class TGUIDisplayContext;
 
-// ALetterBoxHudElement.h declares the same object with TINT m_iUnkD0 when
+// ALetterBoxHudElement.h declares the same object with TINT m_iVisibilityMask when
 // it is included first; this header is used by units that call it
-// m_uiUnkD0. Only one definition is active in a translation unit.
+// m_uiVisibilityMask. Only one definition is active in a translation unit.
 #ifndef GAME_ALETTERBOXHUDELEMENT_H
 class AGUITextureFactory;
 class AGUIRenderObject;
@@ -36,7 +36,7 @@ public:
     // 0xC4: two render objects (ARenderer::RenderGUIObject draws one).
     AGUIRenderObject *m_apUnkC4[2];
     TGUIDisplayContext *m_pUnkCC; // 0xCC
-    TUINT32 m_uiUnkD0; // 0xD0: 0xF while the main menu is active
+    TUINT32 m_uiVisibilityMask; // 0xD0: 0xF while the main menu is active
     // Other units use the same pointer as the root T2GUIElement.
     T2GUIElement *GetRootElement() const { return (T2GUIElement *)m_pUnkCC; }
 };

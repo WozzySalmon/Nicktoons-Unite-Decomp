@@ -29,12 +29,12 @@ AGoddardISDBehaviour::~AGoddardISDBehaviour() {}
 
 void AGoddardISDBehaviour::SelectSchedule()
 {
-    if (m_fUnk18 > 0.0f)
+    if (m_fThinkDelay > 0.0f)
         return;
     {
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
         if (pOwner->m_oComponents.m_pMotor->IsOnGround() == 0) {
-            m_fUnk18 = 0.2f;
+            m_fThinkDelay = 0.2f;
             return;
         }
     }
@@ -49,7 +49,7 @@ void AGoddardISDBehaviour::SelectSchedule()
     if (GetSelectedEnemy() != 0) {
         TBOOL bInRange = 0;
         if (m_pSelectedEnemy != TNULL)
-            bInRange = m_pSelectedEnemy->m_fUnk0C == 0.0f;
+            bInRange = m_pSelectedEnemy->m_fTimeSinceSeen == 0.0f;
         if (bInRange) {
             switch (ChooseWeapon(GetSelectedEnemyDistanceSq())) {
             case 0x19:

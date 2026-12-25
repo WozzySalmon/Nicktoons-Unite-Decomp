@@ -41,7 +41,7 @@ AExplosionEffect::AExplosionEffect()
     : m_vec00(TVector4::VEC_ZERO)
 {
     m_fTime = 0.0f;
-    m_fUnkA8 = 10.0f;
+    m_fShadowSpeed = 10.0f;
     m_fScale = 1.0f;
     m_pShadowParticle = TNULL;
     m_pFollowed = TNULL;
@@ -64,7 +64,7 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
 {
     m_pName1C = &a_rName1;
     m_pName20 = &a_rName2;
-    m_iUnk24 = a_iUnk;
+    m_iDebrisType = a_iUnk;
 
     if (!m_aModels[0] && a_rModel1.Length()) {
         m_aModels[0] = AModelManager::ms_pSingleton->CreateInstance(a_rModel1);
@@ -119,7 +119,7 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
     m_fScale = a_fUnk;
     m_vec00 = a_rPosition;
     m_fTime = 0.0f;
-    m_fUnkA8 = a_fUnk * 10.0f;
+    m_fShadowSpeed = a_fUnk * 10.0f;
     m_oShadow.SetAlpha(1.0f);
     m_pFollowed = TNULL;
     ThrowDebris();
@@ -309,12 +309,12 @@ void AExplosionEffect::UpdateShadow(TFLOAT a_fDeltaTime)
         return;
     if (m_pShadowParticle != TNULL) {
         TFLOAT f2 = m_pShadowParticle->m_fSize;
-        f2 += a_fDeltaTime * m_fUnkA8;
+        f2 += a_fDeltaTime * m_fShadowSpeed;
         if (f2 < 0.0f)
             f2 = 0.0f;
         m_pShadowParticle->m_fSize = f2;
         TFLOAT fSpeed = m_fScale * -10.0f;
-    m_fUnkA8 += a_fDeltaTime * fSpeed;
+    m_fShadowSpeed += a_fDeltaTime * fSpeed;
     }
     f = f - a_fDeltaTime;
     if (f < 0.0f)
@@ -334,7 +334,7 @@ static inline void SetDebrisThrower(AProjectileDebris *a_pDebris, ANTWorldEntity
 // Throws ten pieces of debris of the prop's type from its position.
 void AExplosionEffect::ThrowDebris()
 {
-    TINT iType = m_iUnk24;
+    TINT iType = m_iDebrisType;
     if (iType != -1) {
         TVector4 vPosition = m_vec00;
         TVector4 vVelocity = TVector4::VEC_ZERO;

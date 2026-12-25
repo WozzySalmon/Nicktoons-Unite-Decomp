@@ -38,18 +38,18 @@ public:
     void LockMotor();
 
     TFLOAT m_fUnk10;             // 0x10
-    TBOOL m_bUnk14;              // 0x14
-    TFLOAT m_fUnk18;             // 0x18
-    TBOOL m_bUnk1C;              // 0x1C
-    TFLOAT m_fUnk20;             // 0x20
-    TINT m_iUnk24;               // 0x24
-    TFLOAT m_fUnk28;             // 0x28
+    TBOOL m_bRunning;              // 0x14
+    TFLOAT m_fRunTime;             // 0x18
+    TBOOL m_bDashing;              // 0x1C
+    TFLOAT m_fDashTime;             // 0x20
+    TINT m_iEquipped;               // 0x24
+    TFLOAT m_fDashEnergyTime;             // 0x28
     TFLOAT m_fSavedSpeed;             // 0x2C: the entity's speed before the attack
     TRef<AModelInstance> m_pHelmet; // 0x30: counted helmet model
     TINT m_iHeadBone;               // 0x34: c_head bone
     TINT m_iSpineBone;               // 0x38: c_spine1 bone
     TUINT8 m_aUnk3C[8];          // 0x3C..0x43
-    TFLOAT m_fUnk44;             // 0x44
+    TFLOAT m_fDustTime;             // 0x44
     TFLOAT m_fEnergyOwed;             // 0x48
 };
 

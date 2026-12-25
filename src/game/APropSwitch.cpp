@@ -28,9 +28,9 @@ APropSwitch::APropSwitch(const TPString8 &a_rName)
     m_iTriggerOnce = 0;
     m_fDelay = 0.0f;
     m_fDelayLeft = 0.0f;
-    m_fUnk180 = 0.0f;
-    m_fUnk184 = 0.0f;
-    m_iUnk188 = 1;
+    m_fUseDelay = 0.0f;
+    m_fBlinkTime = 0.0f;
+    m_iBlinkOn = 1;
     m_iActivated = 1;
     ANTWorldEntityAnimated::SetVisible(1);
 }
@@ -50,7 +50,7 @@ void APropSwitch::ProcessParams(AEntityParams *a_pProperties)
 TBOOL APropSwitch::CanInteract()
 {
     TBOOL bResult = TFALSE;
-    if ((m_iSwitched == 0 || m_iTriggerOnce == 0) && m_fUnk180 <= 0.0f && m_iActivated)
+    if ((m_iSwitched == 0 || m_iTriggerOnce == 0) && m_fUseDelay <= 0.0f && m_iActivated)
         bResult = TTRUE;
     return bResult;
 }
@@ -71,8 +71,8 @@ void APropSwitch::Tick(TFLOAT a_fDeltaTime)
             TriggerAllTargets(this);
         }
     }
-    if (m_fUnk180 > 0.0f)
-        m_fUnk180 -= a_fDeltaTime;
+    if (m_fUseDelay > 0.0f)
+        m_fUseDelay -= a_fDeltaTime;
     if (m_ucEntityBits & 0x10)
         UpdateGlow(a_fDeltaTime);
 }
@@ -84,13 +84,13 @@ void APropSwitch::UpdateGlow(TFLOAT a_fDeltaTime)
 
     if (m_iSwitched == 1) {
         m_pAnimD0->GetModelRef()->BlendToState(0, 0.0f);
-    } else if ((m_fUnk184 += a_fDeltaTime) > 1.2f) {
-        if (m_iUnk188)
+    } else if ((m_fBlinkTime += a_fDeltaTime) > 1.2f) {
+        if (m_iBlinkOn)
             m_pAnimD0->GetModelRef()->BlendToState(0, 0.7f);
         else
             m_pAnimD0->GetModelRef()->BlendToState(1, 0.7f);
-        m_iUnk188 ^= 1;
-        m_fUnk184 = 0.0f;
+        m_iBlinkOn ^= 1;
+        m_fBlinkTime = 0.0f;
     }
 }
 
@@ -109,7 +109,7 @@ void APropSwitch::Press()
 {
     if (m_fDelay > 0.0f) {
         m_fDelayLeft = m_fDelay;
-        m_fUnk180 = m_fDelay;
+        m_fUseDelay = m_fDelay;
         return;
     }
     m_iSwitched = 1;

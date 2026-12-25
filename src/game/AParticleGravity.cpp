@@ -17,7 +17,7 @@ extern TPString8 g_strGravity __asm__("g_strGravity");
 TDEFINE_CLASS(AParticleGravity, AParticleAffector, 0x10000, 16);
 
 AParticleGravity::AParticleGravity()
-    : m_vUnk20(0.0f, 9.8f, 0.0f, 1.0f)
+    : m_vGravity(0.0f, 9.8f, 0.0f, 1.0f)
 {
 }
 
@@ -28,7 +28,7 @@ void AParticleGravity::Create(const PProperties *a_pProperties, AParticleEmitter
     TFLOAT fGravity;
 
     if (a_pProperties->GetOptionalPropertyValue(fGravity, g_strGravity) == TTRUE)
-        m_vUnk20.Set(0.0f, fGravity, 0.0f, 1.0f);
+        m_vGravity.Set(0.0f, fGravity, 0.0f, 1.0f);
 }
 
 void AParticleGravity::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
@@ -37,5 +37,5 @@ void AParticleGravity::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
         return;
 
     TVector4 *pV = &a_pParticle->m_vVelocity;
-    *pV = *pV + m_vUnk20 * a_fDeltaTime;
+    *pV = *pV + m_vGravity * a_fDeltaTime;
 }

@@ -13,12 +13,12 @@ public:
     void Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration);
     void Update(TFLOAT a_fDelta);
 
-    TFLOAT m_fUnk0;  // 0x0
-    TFLOAT m_fUnk4;  // 0x4
+    TFLOAT m_fMinMax;  // 0x0
+    TFLOAT m_fChangeAcceleration;  // 0x4
     TFLOAT m_fGlow;  // 0x8: current glow, read by the owner at 0x128
-    TFLOAT m_fUnkC;  // 0xC
-    TFLOAT m_fUnk10; // 0x10
-    TFLOAT m_fUnk14; // 0x14
+    TFLOAT m_fVelocity;  // 0xC
+    TFLOAT m_fStepTime; // 0x10
+    TFLOAT m_fTimeSinceStep; // 0x14
 };
 
 #endif

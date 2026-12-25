@@ -135,7 +135,7 @@ public:
     TINT FindRegroupPosition(TVector4 &a_rPosition);
     // Hands the player to its AI (a_iOn 1) or takes it back.
     void SetAIControlled(TINT a_iOn);
-    // True when m_iEnergy and m_iUnk2F4 add up to nothing left (ABob's
+    // True when m_iEnergy and m_iPendingEnergy add up to nothing left (ABob's
     // "FireBubbles" then does nothing).
     TBOOL IsEmpty() const TSTRIPPED;
     // The word at 0x2E4 (the energy that HasEnergy and GetPossessionCost pay from).
@@ -222,108 +222,108 @@ public:
     virtual TINT PlayIdleAnimation(TINT); // slot 197
     virtual TINT PlaysPhaseSound(); // slot 198 (returns an int)
 
-    TINT m_iUnk2E0;                // 0x2E0: starts at 100
+    TINT m_iMaxEnergy;                // 0x2E0: starts at 100
     TINT m_iEnergy;               // 0x2E4: AWeaponQuarterBackGear's state test
     TINT m_iUnk2E8;                // 0x2E8
-    TFLOAT m_fUnk2EC;              // 0x2EC
-    TFLOAT m_fUnk2F0;              // 0x2F0
-    TINT m_iUnk2F4;               // 0x2F4: AWeaponQuarterBackGear's state test
-    TINT m_iUnk2F8;                // 0x2F8
-    TFLOAT m_fUnk2FC;              // 0x2FC
-    TFLOAT m_fUnk300;              // 0x300
-    TINT m_iUnk304;                // 0x304
-    TFLOAT m_fUnk308;              // 0x308
-    TFLOAT m_fUnk30C;              // 0x30C
+    TFLOAT m_fRechargeTimer;              // 0x2EC
+    TFLOAT m_fPendingEnergyTimer;              // 0x2F0
+    TINT m_iPendingEnergy;               // 0x2F4: AWeaponQuarterBackGear's state test
+    TINT m_iInfiniteEnergy;                // 0x2F8
+    TFLOAT m_fInfiniteEnergyDuration;              // 0x2FC
+    TFLOAT m_fInfiniteEnergyTime;              // 0x300
+    TINT m_iDamageBoost;                // 0x304
+    TFLOAT m_fDamageBoostDuration;              // 0x308
+    TFLOAT m_fDamageBoostTime;              // 0x30C
     TINT m_iHudElement;                // 0x310: read by APlayerInputComponent's camera-key handler
     TINT m_iCharacterId;                // 0x314: player id copied by APickup2
     TINT m_iPlayerIndex;                // 0x318: the player index used for respawns
-    TINT m_iUnk31C;                // 0x31C: animation state (ATimmy's weapon/attack state)
+    TINT m_iAttackState;                // 0x31C: animation state (ATimmy's weapon/attack state)
     APropBomb *m_pHeldProp;         // 0x320: the bomb a player is carrying
     TUINT8 m_aUnk324[0xC];           // 0x324..0x32F
     TVector4 m_vHeldOffset;              // 0x330: carried prop transform
     TINT m_iHoldingProp;                  // 0x340: the player's held prop flag
-    TINT m_iUnk344;                  // 0x344
+    TINT m_iCarryingBox;                  // 0x344
     TUINT8 m_aUnk348[0x350 - 0x348]; // 0x348..0x34F
-    TVector4 m_vUnk350;              // 0x350
-    TVector4 m_vUnk360;              // 0x360
+    TVector4 m_vCarryBoxOffset;              // 0x350
+    TVector4 m_vHalfSize;              // 0x360
     TVector4 m_vCollisionCentre;              // 0x370
-    TINT m_iUnk380;                  // 0x380
-    TFLOAT m_fUnk384;                // 0x384
-    TINT m_iUnk388;                  // 0x388
-    TFLOAT m_fUnk38C;                // 0x38C
-    TINT m_iUnk390;                  // 0x390
-    TINT m_iUnk394;                  // 0x394
-    TFLOAT m_fUnk398;                // 0x398
+    TINT m_iCharging;                  // 0x380
+    TFLOAT m_fChargeTime;                // 0x384
+    TINT m_iFiringShrinker;                  // 0x388
+    TFLOAT m_fTimeSinceAttackButton;                // 0x38C
+    TINT m_iAttackOnRelease;                  // 0x390
+    TINT m_iCommandHeld;                  // 0x394
+    TFLOAT m_fCommandHoldTime;                // 0x398
     TINT m_iUnk39C;                  // 0x39C
-    TINT m_iUnk3A0;                  // 0x3A0: compared with a controller slot (APlayerManager::HasChosen)
-    TINT m_iUnk3A4;                  // 0x3A4
+    TINT m_iChosenPlayer;                  // 0x3A0: compared with a controller slot (APlayerManager::HasChosen)
+    TINT m_iShielding;                  // 0x3A4
     AShield *m_pShield;              // 0x3A8: the player's shield
     AShield *m_pInvulnerability;              // 0x3AC: the invulnerability shield
     AMissileEffect *m_pRibbonEffect;         // 0x3B0: a ribbon effect
     ADizzyStars *m_pPlayerDizzyStars;         // 0x3B4: the hand effect
-    TINT m_iUnk3B8;                  // 0x3B8
-    TINT m_iUnk3BC;                  // 0x3BC
+    TINT m_iChargeAnimation;                  // 0x3B8
+    TINT m_iIdleCue;                  // 0x3BC
     TUINT8 m_aUnk3C0[0x4];           // 0x3C0..0x3C3
-    TFLOAT m_fUnk3C4;                // 0x3C4
+    TFLOAT m_fIdleVoiceDelay;                // 0x3C4
     TINT m_iVoice;                  // 0x3C8: sound handle (AJimmy's slot 159 stops it)
-    TINT m_iUnk3CC;                  // 0x3CC
+    TINT m_iOutOfEnergyCue;                  // 0x3CC
     TINT m_iVoiceCue;                  // 0x3D0
     TINT m_iQueuedVoice;                  // 0x3D4
     TFLOAT m_fQueuedVoiceTime;                // 0x3D8
-    TINT m_iUnk3DC;                  // 0x3DC
-    TFLOAT m_fUnk3E0;                // 0x3E0
+    TINT m_iLowHealthVoiceReady;                  // 0x3DC
+    TFLOAT m_fLowHealthRumbleTime;                // 0x3E0
     TINT m_iVibration;                  // 0x3E4
-    TFLOAT m_fUnk3E8;                // 0x3E8
+    TFLOAT m_fChargeRumbleTime;                // 0x3E8
     TINT m_iUnk3EC;                  // 0x3EC
     TVector4 m_vTurnDirection;              // 0x3F0: the direction slot 190 turns to (w -1: none)
-    TINT m_iUnk400;                  // 0x400
-    TINT m_iUnk404;                  // 0x404
-    TFLOAT m_fUnk408;                // 0x408
-    TINT m_iUnk40C;                  // 0x40C
+    TINT m_iWalkFinished;                  // 0x400
+    TINT m_iWalkReached;                  // 0x404
+    TFLOAT m_fWalkTime;                // 0x408
+    TINT m_iPodUseStep;                  // 0x40C
     AAbilityPod *m_pAbilityPod;          // 0x410: the ability pod being used (0x40C its step)
     TUINT8 m_aUnk414[0x420 - 0x414]; // 0x414..0x41F
     TVector4 m_vPodPosition;              // 0x420: where the player stands to use a pod
-    TINT m_iUnk430;                  // 0x430
+    TINT m_iPullingLever;                  // 0x430
     ANTWorldEntity *m_pLever;       // 0x434: the lever being pulled (slot 138 tells it)
     TUINT8 m_aUnk438[0x43C - 0x438]; // 0x438..0x43B
     TFLOAT m_fUnk43C;                // 0x43C
     TINT m_iPowerupEffect;                  // 0x440: the effect slot (a APowerupEffect *)
     AWeapon *m_pWeaponInUse;              // 0x444: the weapon in use (Danny stores his ghost fist)
-    TINT m_iUnk448;                  // 0x448
+    TINT m_iUsingSpecial;                  // 0x448
     ANTCharEntity *m_pPossessedCharacter;      // 0x44C: the character Danny possesses (ADannyBehaviour's slot 25)
     TFLOAT m_fHoldTime;                // 0x450: Danny's damage scale
-    TINT m_iUnk454;                  // 0x454
+    TINT m_iPossessionLocked;                  // 0x454
     APlayerMarkerHudElement *m_pPlayerMarker;         // 0x458: the HUD element built by APlayerEntity::CreateMessageBox
     TUnk7F0124B0 m_oMessage;          // 0x45C..0x4DB: the HUD message's property block
-    TINT m_iUnk4DC;                // 0x4DC: ATriggerCounter's slot 43
+    TINT m_iTokens;                // 0x4DC: ATriggerCounter's slot 43
     void *m_pChains;               // 0x4E0: the entity whose slot 24 APlayerInputComponent reads
-    TINT m_iUnk4E4;                  // 0x4E4
+    TINT m_iJumped;                  // 0x4E4
     TUINT8 m_aUnk4E8[0x4EC - 0x4E8]; // 0x4E8..0x4EB
-    TINT m_iUnk4EC;                  // 0x4EC
-    TINT m_iUnk4F0;                  // 0x4F0
+    TINT m_iTeamRespawning;                  // 0x4EC
+    TINT m_iShieldQueued;                  // 0x4F0
     TFLOAT m_fUnk4F4;                // 0x4F4
-    TINT m_iUnk4F8;                  // 0x4F8
+    TINT m_iTeamRespawnStep;                  // 0x4F8
     ALocationIcon *m_pLocationIcon;         // 0x4FC: the "LocationIcon" picture
-    TINT m_iUnk500;                  // 0x500
-    TFLOAT m_fUnk504;                // 0x504
-    TINT m_iUnk508;                  // 0x508
-    TINT m_iUnk50C;                  // 0x50C
+    TINT m_iRecharging;                  // 0x500
+    TFLOAT m_fRespawnTime;                // 0x504
+    TINT m_iWaitingToRespawn;                  // 0x508
+    TINT m_iAttackPressIgnored;                  // 0x50C
     T2DynamicVector<ATargetMarkers *> *m_pTargetMarkers; // 0x510: the five target-finding components
     TINT m_iActionHeld;                  // 0x514: the action button was held while possessing
     TFLOAT m_fPossessionTime;                // 0x518
     AFollowPositions *m_pFollowPositions;         // 0x51C
-    TFLOAT m_fUnk520;                // 0x520
-    TINT m_iUnk524;                  // 0x524
+    TFLOAT m_fIdleTime;                // 0x520
+    TINT m_iPlayingIdle;                  // 0x524
     TUINT32 m_uiFlags528;            // 0x528: set by AHardDeathZone
     TINT m_iUnk52C;                  // 0x52C
-    TFLOAT m_fUnk530;                // 0x530
-    TFLOAT m_fUnk534;                // 0x534
+    TFLOAT m_fQueuedJumpTime;                // 0x530
+    TFLOAT m_fActionDelay;                // 0x534
     TUINT8 m_aUnk538[0x540 - 0x538]; // 0x538..0x53F (the TClass size is 0x540)
 };
 
 inline TINT APlayerEntity::GetEnergy() const { return m_iEnergy; }
-inline TBOOL APlayerEntity::IsEmpty() const { return m_iEnergy + m_iUnk2F4 <= 0; }
-inline TBOOL APlayerEntity::HasUnk2F4() const { return m_iUnk2F4 != 0; }
+inline TBOOL APlayerEntity::IsEmpty() const { return m_iEnergy + m_iPendingEnergy <= 0; }
+inline TBOOL APlayerEntity::HasUnk2F4() const { return m_iPendingEnergy != 0; }
 inline TBOOL APlayerEntity::HasChains() const { return m_pChains != TNULL; }
 
 #endif

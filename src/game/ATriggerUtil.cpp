@@ -41,16 +41,16 @@ void ATriggerUtil::ProcessParams(AEntityParams *a_pProperties)
 
     AEntityParam *pExtra = a_pProperties->FindParam("ExtraTargets");
     if (pExtra) {
-        if (pExtra->m_iUnk08 == 7) {
-            const TCHAR **ppNames = pExtra->m_pUnk10;
-            for (TINT i = 0; i < pExtra->m_iUnk0C; i++) {
+        if (pExtra->m_iType == 7) {
+            const TCHAR **ppNames = pExtra->m_pNames;
+            for (TINT i = 0; i < pExtra->m_iCount; i++) {
                 ATriggerUtilNode *pNode = NewTriggerNode();
                 pNode->m_strName = ppNames[i];
                 m_oList.PushBack(pNode);
             }
         } else {
             ATriggerUtilNode *pNode = NewTriggerNode();
-            pNode->m_strName = (const TCHAR *)pExtra->m_pUnk10;
+            pNode->m_strName = (const TCHAR *)pExtra->m_pNames;
             m_oList.PushBack(pNode);
         }
     }
@@ -87,7 +87,7 @@ TBOOL ATriggerUtil::AddTarget(ANTWorldEntity *a_pEntity)
     if (a_pEntity == TNULL)
         return TFALSE;
     ATriggerUtilNode *pNode = NewTriggerNode();
-    pNode->m_pUnk4 = a_pEntity;
+    pNode->m_pEntity = a_pEntity;
     m_oList.PushBack(pNode);
     return TTRUE;
 }
@@ -99,14 +99,14 @@ void ATriggerUtil::SetTargetEntity(ANTWorldEntity *a_pEntity, TINT a_iIndex)
         if (it == m_oList.End())
             return;
     }
-    it->m_pUnk4 = a_pEntity;
+    it->m_pEntity = a_pEntity;
 }
 
 void ATriggerUtil::ClearTargets()
 {
     List::Iterator it = m_oList.Begin();
     for (TINT i = 0; i < (TINT)m_oList.Size(); i++) {
-        it->m_pUnk4 = TNULL;
+        it->m_pEntity = TNULL;
         it++;
     }
     while (!m_oList.IsEmpty())
@@ -142,14 +142,14 @@ ANTWorldEntity *ATriggerUtil::GetFirstTarget()
 {
     if (m_oList.IsEmpty())
         return TNULL;
-    return static_cast<ATriggerUtilNode *>(m_oList.Begin())->m_pUnk4;
+    return static_cast<ATriggerUtilNode *>(m_oList.Begin())->m_pEntity;
 }
 
 void ATriggerUtil::TriggerAllTargets(ANTWorldEntity *a_pEntity)
 {
     for (List::Iterator it = m_oList.Begin(), itEnd = m_oList.End(); it != itEnd; it++) {
-        if (it->m_pUnk4)
-            it->m_pUnk4->OnTriggered(a_pEntity, TNULL);
+        if (it->m_pEntity)
+            it->m_pEntity->OnTriggered(a_pEntity, TNULL);
     }
 }
 

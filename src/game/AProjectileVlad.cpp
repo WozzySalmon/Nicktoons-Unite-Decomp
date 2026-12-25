@@ -50,7 +50,7 @@ AProjectileVlad::AProjectileVlad()
     , m_iStage(0)
     , m_pChargeAnimatable(TNULL)
     , m_pSpawnEffect(TNULL)
-    , m_oUnk78(this, 0xFFD3FCFF, 3.0f)
+    , m_oShadow(this, 0xFFD3FCFF, 3.0f)
 {
     m_fChargeTime = 0.0f;
     m_aModel50[0] = TNULL;
@@ -118,7 +118,7 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
             m_pSpawnEffect->SetPosition(vStart);
             m_pSpawnEffect->SetDirection(vDirection);
         }
-        m_oUnk78.UpdateBelowOwner();
+        m_oShadow.UpdateBelowOwner();
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vPosition);
         ACollisionHitList oHits;
@@ -252,7 +252,7 @@ void AProjectileVlad::Finish()
         m_pSpawnEffect = TNULL;
     }
     AProjectile::Finish();
-    m_oUnk78.Stop();
+    m_oShadow.Stop();
     m_iStage = 0;
 }
 
@@ -326,18 +326,18 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
             m_aModel5C[i]->SetMatrix(TMatrix44::IDENTITY);
             m_aModel5C[i]->SetOpacity(0.0f);
             m_afSpreadTimes[i] = 1.5f;
-            m_afUnk6C[i] = 0.0f;
+            m_afRingScales[i] = 0.0f;
         }
     }
     m_fChargeTime = 0.0f;
-    m_oUnk78.Start();
+    m_oShadow.Start();
     m_iStage = 1;
 }
 
 void AProjectileVlad::UpdateImpactRing(TFLOAT a_fDeltaTime, TINT a_iIndex)
 {
-    m_afUnk6C[a_iIndex] = a_fDeltaTime * 1.5f + m_afUnk6C[a_iIndex];
-    TFLOAT fValue = m_afUnk6C[a_iIndex];
+    m_afRingScales[a_iIndex] = a_fDeltaTime * 1.5f + m_afRingScales[a_iIndex];
+    TFLOAT fValue = m_afRingScales[a_iIndex];
     SetModelUnk20(m_aModel5C[a_iIndex], fValue);
     m_afSpreadTimes[a_iIndex] -= a_fDeltaTime;
     if (m_afSpreadTimes[a_iIndex] < 0.0f)

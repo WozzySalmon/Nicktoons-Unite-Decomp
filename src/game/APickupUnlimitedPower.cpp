@@ -118,7 +118,7 @@ APickupUnlimitedPower::APickupUnlimitedPower()
 
 void APickupUnlimitedPower::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk158 == 0 && ((m_ucEntityBits & 0x10) != 0 || m_iPickupState == 2 || m_iPickupState == 4)) {
+    if (m_iFrozen == 0 && ((m_ucEntityBits & 0x10) != 0 || m_iPickupState == 2 || m_iPickupState == 4)) {
         APickupMega::Tick(a_fDeltaTime);
         for (TINT i = 0; i < 3; i++) {
             TMatrix44 oMatrix;
@@ -232,7 +232,7 @@ void APickupUnlimitedPower::Deactivate()
     APickupMega::Deactivate();
     for (TINT i = 0; i < 3; i++)
         m_aHelpers[i].SetVisible(0);
-    if (m_iUnk158 == 0) {
+    if (m_iFrozen == 0) {
         for (TINT i = 0; i < 2; i++) {
             AParticleSystemGeneric *pEffect = m_apEffects[i];
             if (pEffect != TNULL) {

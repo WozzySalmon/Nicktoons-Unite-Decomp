@@ -27,7 +27,7 @@ AWeaponPhaseShift::AWeaponPhaseShift()
     m_iMode = 0;
     m_iSecondMode = 0;
     m_fSecondModeTime = m_fSecondDrainTime = m_fDrainTime = m_fModeTime = 0.0f;
-    m_fUnk28 = 0.0f;
+    m_fPhaseDelay = 0.0f;
 }
 
 AWeaponPhaseShift::~AWeaponPhaseShift()
@@ -45,8 +45,8 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
     if (m_iMode != 1 || ((APlayerEntity *)m_pEntity)->m_pPossessedCharacter != TNULL)
         return;
 
-    if (m_fUnk28 > 0.0f) {
-        m_fUnk28 -= a_fDeltaTime;
+    if (m_fPhaseDelay > 0.0f) {
+        m_fPhaseDelay -= a_fDeltaTime;
     } else {
         AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
         m_fDrainTime += a_fDeltaTime;
@@ -88,7 +88,7 @@ TINT AWeaponPhaseShift::SetPhased(TINT a_iMode)
         SetPhasedCollision(1);
         SetPhasedFist(1);
         m_fDrainTime = 0.0f;
-        m_fUnk28 = AGameplayData::ms_pSingleton->m_pWeapons->m_fPhaseDelay;
+        m_fPhaseDelay = AGameplayData::ms_pSingleton->m_pWeapons->m_fPhaseDelay;
         ASoundManager::ms_pSingleton->PlayCue3D(0x74, ((APlayerEntity *)m_pEntity)->m_vTranslation.AsVector3(), -1.0f);
     } else {
         SetPhasedCollision(0);

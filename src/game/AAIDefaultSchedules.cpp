@@ -41,7 +41,7 @@ TObject *AAIDefaultSchedules::CreateTObjectInPlace(void *a_pPtr)
 
 void AAIDefaultSchedules::InitialiseClass()
 {
-    g_oDefaultSchedules.m_iUnk0 = 0;
+    g_oDefaultSchedules.m_iFirstId = 0;
     g_oDefaultSchedules.Get(0)->SetSchedule(0, s_aAAIDefaultSchedulesPatrolTasks, 3, s_aiAAIDefaultSchedulesPatrolInterrupts, 7, "Default_Patrol");
     const TINT *pList = s_aiAAIDefaultSchedulesInterrupts;
     g_oDefaultSchedules.Get(1)->SetSchedule(1, s_aAAIDefaultSchedulesIdleTasks, 1, pList, 0xB, "Default_Idle");

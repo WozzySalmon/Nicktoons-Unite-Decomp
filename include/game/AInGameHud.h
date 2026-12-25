@@ -52,7 +52,7 @@ public:
     TUnk80195DE0Icons m_oIcons;  // 0x4
     TUnk80195DE0Icons2 m_oCharacterIcons; // 0x14
     T2GUIElement *m_pRoot;        // 0x24: the HUD's root
-    T2GUIElement *m_pUnk28;        // 0x28
+    T2GUIElement *m_pHudLayer;        // 0x28
     TFLOAT m_fFlashTime;                 // 0x2C: time to the next flash
     T2Array<TINT, 4> m_aiEnergyFlashing; // 0x30: each player's energy bar is flashing
 };

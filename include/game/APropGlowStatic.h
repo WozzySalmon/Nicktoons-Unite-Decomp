@@ -24,8 +24,8 @@ public:
 
     static TFLOAT UnkStripped() TSTRIPPED;
 
-    AGlowController m_oUnk110; // 0x110
-    TFLOAT m_fUnk128;       // 0x128
+    AGlowController m_oGlowController; // 0x110
+    TFLOAT m_fMeanGlow;       // 0x128
     TUINT8 m_aUnk12C[4];    // 0x12C
 };
 

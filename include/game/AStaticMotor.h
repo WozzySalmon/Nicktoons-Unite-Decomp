@@ -50,7 +50,7 @@ public:
     virtual TVector4 GetGroundNormal();
 
     TUINT8 m_aUnk18[0x8]; // 0x18
-    TVector4 m_vUnk20;    // 0x20
+    TVector4 m_vFacing;    // 0x20
 };
 
 inline TFLOAT AStaticMotor::GetCurrentSpeed() { return 0.0f; }
@@ -66,8 +66,8 @@ inline void AStaticMotor::SetGroundTraction(TFLOAT a_fUnk) {}
 inline TFLOAT AStaticMotor::GetFriction() { return 0.0f; }
 inline TFLOAT AStaticMotor::GetTraction() { return 0.0f; }
 inline const TVector4 &AStaticMotor::GetMoveDirection() { return TVector4::VEC_ZERO; }
-inline TVector4 &AStaticMotor::GetFacing() { return m_vUnk20; }
-inline void AStaticMotor::SetFacing(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
+inline TVector4 &AStaticMotor::GetFacing() { return m_vFacing; }
+inline void AStaticMotor::SetFacing(const TVector4 &a_rVec) { m_vFacing = a_rVec; }
 inline void AStaticMotor::StopImmediate() {}
 inline TINT AStaticMotor::MoveToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType) { return 0; }
 inline void AStaticMotor::SetStick(const TVector2 &a_rVec, TFLOAT a_fDeltaTime) {}

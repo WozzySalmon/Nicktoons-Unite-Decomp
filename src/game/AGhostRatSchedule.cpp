@@ -47,7 +47,7 @@ void AGhostRatSchedule::InitialiseClass()
     static const AAITask s_aHideTasks[3] = {
         {0x6D, 0.0f}, {4, 0.0f}, {0x6E, 0.0f},
     };
-    g_oUnk80129390.m_iUnk0 = 0x5B;
+    g_oUnk80129390.m_iFirstId = 0x5B;
     g_oUnk80129390.Get(0x5B)->SetSchedule(0x5B, lbl_80197E44, 1, &lbl_80197E4C, 1, "GhostRatSchedule_Idle");
     g_oUnk80129390.Get(0x5C)->SetSchedule(0x5C, s_aIdleTasks, 3, &lbl_80197E4C, 1, "GhostRatSchedule_Wander");
     g_oUnk80129390.Get(0x5D)->SetSchedule(0x5D, s_aWanderTasks, 2, &lbl_80197E4C, 1, "GhostRatSchedule_WanderBack");
@@ -77,13 +77,13 @@ TBOOL AGhostRatSchedule::StartTask(TINT a_iUnk)
         ((AGhostRat *)GetRat())->Disappear();
         return TTRUE;
     case 0x6F: {
-        m_fUnk5C = g_pGhostRatData->m_fUnk10;
+        m_fWanderRepathTime = g_pGhostRatData->m_fWanderRepathTime;
         ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
         return !((AAINavigator *)m_pNavigator)
-                    ->BuildPath(((AAIBehaviour *)m_pBehaviour)->GetWanderPosition(g_pGhostRatData->m_fUnk14), 0, 0.01f, 0);
+                    ->BuildPath(((AAIBehaviour *)m_pBehaviour)->GetWanderPosition(g_pGhostRatData->m_fWanderRadius), 0, 0.01f, 0);
     }
     case 0x0F: {
-        m_fUnk58 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_pGhostRatData->m_fUnk1C, g_pGhostRatData->m_fUnk20);
+        m_fUnk58 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_pGhostRatData->m_fMinHiddenTime, g_pGhostRatData->m_fMaxHiddenTime);
         ((ANTCharEntity *)((TUINT8 *)GetRat() + 0x10))->SetPhasedOut(0);
         break;
     }
@@ -97,13 +97,13 @@ void AGhostRatSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x6F:
-        m_fUnk5C -= a_fDeltaTime;
-        if (m_fUnk5C <= 0.0f) {
+        m_fWanderRepathTime -= a_fDeltaTime;
+        if (m_fWanderRepathTime <= 0.0f) {
             if (((AAINavigator *)m_pNavigator)
-                    ->BuildPath(((AAIBehaviour *)m_pBehaviour)->GetWanderPosition(g_pGhostRatData->m_fUnk14), 0, 0.01f, 0))
+                    ->BuildPath(((AAIBehaviour *)m_pBehaviour)->GetWanderPosition(g_pGhostRatData->m_fWanderRadius), 0, 0.01f, 0))
                 OnTaskFinished(0x6F, TFALSE);
             else
-                m_fUnk5C = g_pGhostRatData->m_fUnk10;
+                m_fWanderRepathTime = g_pGhostRatData->m_fWanderRepathTime;
         } else {
             UpdateMoveTask(a_fDeltaTime);
         }
@@ -141,8 +141,8 @@ void AGhostRatSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 void *AGhostRatSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80129390.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk80129390.m_iUnk0 + 5);
+    if (a_iUnk >= g_oUnk80129390.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk80129390.m_iFirstId + 5);
     if (bInRange)
         return g_oUnk80129390.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);

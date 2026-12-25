@@ -75,8 +75,8 @@ public:
     TFLOAT m_afSize[2];              // 0x64: "ParticleSize"
     // "ParticleInitColour" (four or eight 0-255 values): the first colour,
     // and the second (the first again if there are not eight values).
-    TUINT32 m_uiUnk6C; // 0x6C: 0xFFFFFFFF at first
-    TUINT32 m_uiUnk70; // 0x70: 0xFFFFFFFF at first
+    TUINT32 m_uiBaseStartColour; // 0x6C: 0xFFFFFFFF at first
+    TUINT32 m_uiBaseEndColour; // 0x70: 0xFFFFFFFF at first
     TUINT32 m_uiStartColour; // 0x74: a colour (AParticleColour fades from it)
     TUINT32 m_uiEndColour; // 0x78: the colour it fades to
     AffectorVector m_oAffectors; // 0x7C

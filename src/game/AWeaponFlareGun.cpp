@@ -14,7 +14,7 @@
 TDEFINE_CLASS(AWeaponFlareGun, AWeapon, 0x10000, 4);
 
 AWeaponFlareGun::AWeaponFlareGun()
-    : m_iUnk10(0)
+    : m_iCharged(0)
 {
     AModelManager *pManager = g_pModelManager;
     {
@@ -70,13 +70,13 @@ void AWeaponFlareGun::FireFlare(const TVector4 &a_rDirection, const TVector4 *a_
     TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(0xB, vPosition, vDirection);
     if (pProjectile != TNULL) {
         void *pEffect = (void *)AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xA), 0xA);
-        pProjectile->SetUp(m_pEntity, m_iUnk10, pEffect);
+        pProjectile->SetUp(m_pEntity, m_iCharged, pEffect);
         if (a_pOffset) {
             pProjectile->m_vUnkC0 = *a_pOffset;
             pProjectile->m_bUnkB4 = TTRUE;
         }
     }
-    GetShotCost(m_iUnk10, 1);
+    GetShotCost(m_iCharged, 1);
     Rumble(1, 2, 4);
 }
 

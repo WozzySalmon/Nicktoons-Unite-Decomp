@@ -111,7 +111,7 @@ AVibrationManager::AVibrationManager()
         p++;
     }
     m_i404 = -1;
-    m_iUnk408 = 0;
+    m_iDisabled = 0;
 }
 
 AVibrationManager::~AVibrationManager()
@@ -161,7 +161,7 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
                 if (pPlayer->IsPlayerControlled() == TTRUE && pManager->m_aiControllers[i] != 0) {
                     TInputDevice *pDevice = (TInputDevice *)pManager->m_aiControllers[i];
                     TVibrator *pMap = pInput->GetVibrator(pDevice);
-                    if (pMap != TNULL && m_iUnk408 == 0) {
+                    if (pMap != TNULL && m_iDisabled == 0) {
                         AVibrationEffect *p = &pEntries[iIndex];
                         reinterpret_cast<TVibrator *>(pMap)->RunScript(
                             (TInputGCDeviceController::MotorCommand *)p->m_pSounds, p->m_iNumSounds);
@@ -322,13 +322,13 @@ TBOOL AVibratorManager::CreateVibrators()
     m_pEntries = new TVibrator[4];
     m_iCount = 4;
     m_iFlags = 1;
-    SetEnabled(g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings.m_bUnk9 == 1);
+    SetEnabled(g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings.m_bVibration == 1);
     return TTRUE;
 }
 
 void AVibratorManager::UpdateVibrators(TFLOAT a_fValue)
 {
-    if (((m_iFlags & 1) || AJoinManager::ms_pSingleton->m_iUnkEC == 0) && !(m_iFlags & 2)) {
+    if (((m_iFlags & 1) || AJoinManager::ms_pSingleton->m_iJoinMode == 0) && !(m_iFlags & 2)) {
         for (TINT i = 0; i < m_iCount; i++)
             m_pEntries[i].Update(a_fValue);
     }

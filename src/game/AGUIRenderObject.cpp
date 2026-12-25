@@ -12,7 +12,7 @@ AGUIRenderObject::AGUIRenderObject()
     m_oUnk2C.SetRenderObject(this);
     m_pViewport = TNULL;
     m_pScreen = TNULL;
-    m_uiUnk3C = 0;
+    m_uiIndex = 0;
 }
 
 AGUIRenderObject::~AGUIRenderObject()
@@ -23,7 +23,7 @@ AGUIRenderObject::~AGUIRenderObject()
 
 TBOOL AGUIRenderObject::CreateWithIndex(TUINT32 a_uiUnk3C)
 {
-    m_uiUnk3C = a_uiUnk3C;
+    m_uiIndex = a_uiUnk3C;
     return TResource::Create();
 }
 
@@ -68,12 +68,12 @@ TGUIScreenView *AGUIRenderObject::GetGUISystem()
 
 void AGUIRenderHandler::SetRenderObject(AGUIRenderObject *a_pUnk4)
 {
-    m_pUnk4 = a_pUnk4;
+    m_pRenderObject = a_pUnk4;
 }
 
 AGUIRenderObject *AGUIRenderHandler::GetRenderObject()
 {
-    return m_pUnk4;
+    return m_pRenderObject;
 }
 
 TINT AGUIRenderHandler::BeginGUI()
@@ -89,7 +89,7 @@ TINT AGUIRenderHandler::PaintGUI()
     AGUIRenderObject *pUnk4 = GetRenderObject();
     TGUIScreenView *pUnk38 = pUnk4->GetGUISystem();
     if (pUnk38 != TNULL) {
-        if (pUnk4->m_uiUnk3C == 0)
+        if (pUnk4->m_uiIndex == 0)
             pUnk38->Paint(TNULL);
         else if (pUnk38->m_pUnk144 != TNULL)
             pUnk38->Paint(pUnk38->m_pUnk144);

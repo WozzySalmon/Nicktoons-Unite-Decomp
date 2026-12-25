@@ -35,9 +35,9 @@ public:
     AKeyframedValue m_oOpacity;     // 0x48: keyframed effect value
     TFLOAT m_fScale;           // 0x8C
     TFLOAT m_fScaleSpeed;           // 0x90
-    TFLOAT m_fUnk94;           // 0x94
+    TFLOAT m_fScaleDrag;           // 0x94
     TFLOAT m_fUnk98;           // 0x98
-    TINT m_iUnk9C;             // 0x9C
+    TINT m_iKind;             // 0x9C
 
     // Stand-in for a removed inline member: its -1.0f stays in this unit's
     // .rodata; the TSTRIPPED code is dropped by the build.

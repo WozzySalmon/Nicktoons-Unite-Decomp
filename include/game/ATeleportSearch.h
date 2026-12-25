@@ -27,13 +27,13 @@ public:
     AAINetwork::ClosestNodes m_oNodes; // 0x0: the candidates
     AAINetwork::ClosestNodes::Iterator m_itCandidate; // 0xFA4: the next candidate
     AAINode *m_pClosestNode;     // 0xFAC: the owner's closest node
-    void *m_pUnkFB0;        // 0xFB0
-    void *m_pUnkFB4;        // 0xFB4
+    void *m_pFollower;        // 0xFB0
+    void *m_pPlayer;        // 0xFB4
     TBOOL m_bSearching;        // 0xFB8: a search is active
-    TBOOL m_bUnkFBC;        // 0xFBC
-    TVector4 m_vUnkFC0;     // 0xFC0
-    AAINode *m_pUnkFD0; // 0xFD0
-    TFLOAT m_fUnkFD4;       // 0xFD4
+    TBOOL m_bFound;        // 0xFBC
+    TVector4 m_vPosition;     // 0xFC0
+    AAINode *m_pBestNode; // 0xFD0
+    TFLOAT m_fBestCost;       // 0xFD4
     TUINT8 m_aUnkFD8[0xFE0 - 0xFD8]; // 0xFD8..0xFDF
 };
 

@@ -19,8 +19,8 @@ AFlyThroughState::AFlyThroughState(APropFlyThroughTrigger *a_pTrigger, const TPS
     : m_oFlyThrough(a_fDuration, a_rCameraAnim), m_Hud()
 {
     m_pTrigger = a_pTrigger;
-    m_iUnkC0 = (TINT)TNULL;
-    m_iUnkC4 = (TINT)TNULL;
+    m_iFailed = (TINT)TNULL;
+    m_iSavedHudFlags = (TINT)TNULL;
 }
 
 AFlyThroughState::~AFlyThroughState()
@@ -36,11 +36,11 @@ TBOOL AFlyThroughState::ProcessCommand(TINT a_iCommand, const TInputInterface::I
 void AFlyThroughState::OnInsertion()
 {
     SetVibrationAllowed(1);
-    m_iUnkC0 = !ACameraController::ms_pSingleton->PlayFlyThrough(m_oFlyThrough.m_String);
-    if (m_oFlyThrough.m_fUnk5C == 0.0f)
-        m_oFlyThrough.m_fUnk5C = ACameraController::ms_pSingleton->GetFlyThroughLength(m_oFlyThrough.m_String);
-    m_iUnkC4 = m_HUDParams.m_uiFlags;
-    m_oFlyThrough.m_fUnk58 = 0.5f;
+    m_iFailed = !ACameraController::ms_pSingleton->PlayFlyThrough(m_oFlyThrough.m_String);
+    if (m_oFlyThrough.m_fTimeLeft == 0.0f)
+        m_oFlyThrough.m_fTimeLeft = ACameraController::ms_pSingleton->GetFlyThroughLength(m_oFlyThrough.m_String);
+    m_iSavedHudFlags = m_HUDParams.m_uiFlags;
+    m_oFlyThrough.m_fInputDelay = 0.5f;
     m_HUDParams.SetFlags(0x20);
     AHudElementManager::ms_pSingleton->AddMessageBox(&m_Hud);
     m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(s_strUnk80196B8C);
@@ -63,7 +63,7 @@ void AFlyThroughState::OnRemoval()
     AHudElementManager::ms_pSingleton->RemoveMessageBox(&m_Hud);
     AGameState::OnRemoval();
     m_pTrigger->TriggerEndTarget();
-    m_HUDParams.SetFlags(m_iUnkC4);
+    m_HUDParams.SetFlags(m_iSavedHudFlags);
     SetVibrationAllowed(0);
 }
 
@@ -71,7 +71,7 @@ void AFlyThroughState::OnActivate()
 {
     AGameState::OnActivate();
     SetVibrationAllowed(1);
-    m_iUnkC4 = m_HUDParams.m_uiFlags;
+    m_iSavedHudFlags = m_HUDParams.m_uiFlags;
     m_HUDParams.SetFlags(0x20);
 }
 
@@ -83,7 +83,7 @@ void AFlyThroughState::OnDeactivate()
 
 TBOOL AFlyThroughState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnkC0 != 0) {
+    if (m_iFailed != 0) {
         RemoveSelf();
         return TTRUE;
     }
@@ -95,9 +95,9 @@ TBOOL AFlyThroughState::OnUpdate(TFLOAT a_fDeltaTime)
     ACameraController::ms_pSingleton->Tick(a_fDeltaTime);
     ALevelPieceManager::ms_pSingleton->Update(ACameraManager::ms_pSingleton->GetCurrentCamera());
 
-    if (m_oFlyThrough.m_fUnk5C > 0.0f) {
-        m_oFlyThrough.m_fUnk5C -= a_fDeltaTime;
-        if (m_oFlyThrough.m_fUnk5C <= 0.0f) {
+    if (m_oFlyThrough.m_fTimeLeft > 0.0f) {
+        m_oFlyThrough.m_fTimeLeft -= a_fDeltaTime;
+        if (m_oFlyThrough.m_fTimeLeft <= 0.0f) {
             RemoveSelf();
             return TTRUE;
         }
@@ -108,15 +108,15 @@ TBOOL AFlyThroughState::OnUpdate(TFLOAT a_fDeltaTime)
         }
     }
 
-    if (m_oFlyThrough.m_fUnk58 > 0.0f) {
-        m_oFlyThrough.m_fUnk58 -= a_fDeltaTime;
-        if (m_oFlyThrough.m_fUnk58 < 0.0f)
-            m_oFlyThrough.m_fUnk58 = 0.0f;
-        AGameState::SetColour(1, (TINT)(2.0f * m_oFlyThrough.m_fUnk58 * 255.0f));
+    if (m_oFlyThrough.m_fInputDelay > 0.0f) {
+        m_oFlyThrough.m_fInputDelay -= a_fDeltaTime;
+        if (m_oFlyThrough.m_fInputDelay < 0.0f)
+            m_oFlyThrough.m_fInputDelay = 0.0f;
+        AGameState::SetColour(1, (TINT)(2.0f * m_oFlyThrough.m_fInputDelay * 255.0f));
     }
 
-    if (m_oFlyThrough.m_fUnk5C <= 0.5f)
-        AGameState::SetColour(1, (TINT)((1.0f - 2.0f * m_oFlyThrough.m_fUnk5C) * 255.0f));
+    if (m_oFlyThrough.m_fTimeLeft <= 0.5f)
+        AGameState::SetColour(1, (TINT)((1.0f - 2.0f * m_oFlyThrough.m_fTimeLeft) * 255.0f));
 
     return AGameState::OnUpdate(a_fDeltaTime);
 }
@@ -133,5 +133,5 @@ void AFlyThroughState::SetVibrationAllowed(TINT a_iValue)
     if (!pSingleton)
         bCreated = TFALSE;
     if (bCreated == TTRUE)
-        pSingleton->m_iUnk408 = a_iValue;
+        pSingleton->m_iDisabled = a_iValue;
 }

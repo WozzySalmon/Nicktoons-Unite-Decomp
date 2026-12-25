@@ -20,9 +20,9 @@ ABoneGlow::~ABoneGlow()
 
 void ABoneGlow::CreateGlow(const TString8 &a_rName, AStaticMesh *a_pUnk, TINT a_iBone, TFLOAT a_fUnk)
 {
-    m_pUnk04 = a_pUnk;
+    m_pModel = a_pUnk;
     m_iBone = a_iBone;
-    m_fUnk0C = a_fUnk;
+    m_fPhaseOffset = a_fUnk;
     m_refModel = g_pModelManager->CreateInstance(a_rName);
     m_refModel->SetVisible(1);
     m_refModel->SetBlendModeAlpha();
@@ -33,7 +33,7 @@ void ABoneGlow::CreateGlow(const TString8 &a_rName, AStaticMesh *a_pUnk, TINT a_
 void ABoneGlow::FollowBone()
 {
     TMatrix44 oMatrix;
-    m_pUnk04->GetBoneMatrix(m_iBone, oMatrix);
+    m_pModel->GetBoneMatrix(m_iBone, oMatrix);
     m_refModel->SetMatrix(oMatrix);
 }
 
@@ -45,7 +45,7 @@ void ABoneGlow::SetVisible(TINT a_iShow)
 void ABoneGlow::UpdateGlow(TFLOAT a_fUnk)
 {
     FollowBone();
-    TFLOAT fValue = a_fUnk + m_fUnk0C;
+    TFLOAT fValue = a_fUnk + m_fPhaseOffset;
     if (fValue > 2.0f)
         fValue -= 2.0f;
     TFLOAT fScale;

@@ -14,9 +14,9 @@ AGoddardSaveState::AGoddardSaveState()
 {
     m_iStep = 0;
     m_pSaveFile = TNULL;
-    m_iUnk60 = 0;
+    m_iPromptAnswer = 0;
     m_iPanel = 0;
-    m_iUnk68 = 2;
+    m_iQuestionAnswer = 2;
 
     void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(
         TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
@@ -36,7 +36,7 @@ void AGoddardSaveState::StartSave()
     AGameSettings oUnk = g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings;
     g_oTheApp.m_pSaveFile->CopyFrom(m_pSaveFile);
     g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings = oUnk;
-    g_oTheApp.m_unk70 = iZero;
+    g_oTheApp.m_iSaveSlot = iZero;
 }
 
 void AGoddardSaveState::SetStep(TINT a_iStep)
@@ -44,8 +44,8 @@ void AGoddardSaveState::SetStep(TINT a_iStep)
     m_iStep = a_iStep;
     if (a_iStep == 0) {
         m_pSaveFile = TNULL;
-        m_iUnk60 = 0;
-        m_iUnk68 = 2;
+        m_iPromptAnswer = 0;
+        m_iQuestionAnswer = 2;
     }
 }
 
@@ -83,11 +83,11 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
         break;
     }
     case 6:
-        AddChildState(new AQuestionDialogState(0x3CC, &m_iUnk68, 2, 0));
+        AddChildState(new AQuestionDialogState(0x3CC, &m_iQuestionAnswer, 2, 0));
         m_iStep = 7;
         break;
     case 7:
-        switch (m_iUnk68) {
+        switch (m_iQuestionAnswer) {
         case 0:
             m_iStep = 2;
             break;
@@ -104,7 +104,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
         StartSave();
         delete m_pSaveFile;
         m_pSaveFile = TNULL;
-        ASavePrompt *pMenu = new ASavePrompt(&m_iUnk60, g_oTheApp.m_pSaveFile);
+        ASavePrompt *pMenu = new ASavePrompt(&m_iPromptAnswer, g_oTheApp.m_pSaveFile);
         pMenu->SaveGame();
         AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
         m_iStep = 3;
@@ -113,7 +113,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
     case 1: // waiting for the save list to finish
         break;
     case 3:
-        if (m_iUnk60 == 2) {
+        if (m_iPromptAnswer == 2) {
             m_iStep = 0;
         } else {
             if (m_iPanel)

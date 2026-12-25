@@ -62,9 +62,9 @@ void AActorTokenMiniGame::ProcessParams(AEntityParams *a_pProperties)
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
     AEntityParam *pTargets = a_pProperties->FindParam("StartTargets");
-    if (pTargets && pTargets->m_iUnk08 == 7) {
-        const char **ppNames = pTargets->m_pUnk10;
-        for (TINT i = 0; i < pTargets->m_iUnk0C && i + 1 <= 0x20; i++)
+    if (pTargets && pTargets->m_iType == 7) {
+        const char **ppNames = pTargets->m_pNames;
+        for (TINT i = 0; i < pTargets->m_iCount && i + 1 <= 0x20; i++)
             m_aStr294[i] = ppNames[i];
     }
 
@@ -73,15 +73,15 @@ void AActorTokenMiniGame::ProcessParams(AEntityParams *a_pProperties)
 
     const char *szName;
     a_pProperties->GetString(szName, "BumpLinesStart");
-    m_iUnk270 = ALocaleEnumMap::ms_pSingleton->FindName(szName);
+    m_iIntroDialog = ALocaleEnumMap::ms_pSingleton->FindName(szName);
     a_pProperties->GetString(szName, "BumpLinesIncomplete");
-    m_iUnk274 = ALocaleEnumMap::ms_pSingleton->FindName(szName);
+    m_iInProgressDialog = ALocaleEnumMap::ms_pSingleton->FindName(szName);
     a_pProperties->GetString(szName, "BumpLinesUponCompletion");
-    m_iUnk278 = ALocaleEnumMap::ms_pSingleton->FindName(szName);
+    m_iCompleteDialog = ALocaleEnumMap::ms_pSingleton->FindName(szName);
     a_pProperties->GetString(szName, "BumpLinesJustCompleted");
-    m_iUnk27C = ALocaleEnumMap::ms_pSingleton->FindName(szName);
+    m_iFinishedDialog = ALocaleEnumMap::ms_pSingleton->FindName(szName);
     a_pProperties->GetString(szName, "BumpLinesMoveOn");
-    m_iUnk280 = ALocaleEnumMap::ms_pSingleton->FindName(szName);
+    m_iAfterwardsDialog = ALocaleEnumMap::ms_pSingleton->FindName(szName);
 }
 
 void AActorTokenMiniGame::PostCreate()
@@ -123,12 +123,12 @@ void AActorTokenMiniGame::Tick(TFLOAT a_fDeltaTime)
             }
         }
 
-        if (m_pTalkingPlayer && m_iUnk4B0 == 1) {
-            m_fUnk4AC -= a_fDeltaTime;
+        if (m_pTalkingPlayer && m_iDialogActive == 1) {
+            m_fTalkTime -= a_fDeltaTime;
             if (TVector4::DistanceSq(m_vTranslation, m_pTalkingPlayer->m_vTranslation) > 25.0f) {
                 AWorldStateView::ms_pSingleton->HideMessage();
                 ClearTalkingPlayer();
-            } else if (m_fUnk4AC <= 0.0f) {
+            } else if (m_fTalkTime <= 0.0f) {
                 ClearTalkingPlayer();
             }
         }
@@ -184,24 +184,24 @@ void AActorTokenMiniGame::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_p
 
 void AActorTokenMiniGame::OnTalkIntro(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    ShowDialog(m_iUnk270, 1);
+    ShowDialog(m_iIntroDialog, 1);
     m_fDelay = m_fStartTargetTimeDelay;
 }
 
 void AActorTokenMiniGame::OnTalkInProgress(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    ShowDialog(m_iUnk274, 1);
+    ShowDialog(m_iInProgressDialog, 1);
 }
 
 void AActorTokenMiniGame::OnTalkComplete(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    ShowDialog(m_iUnk278, 0);
+    ShowDialog(m_iCompleteDialog, 0);
     m_iTalkState = 3;
 }
 
 void AActorTokenMiniGame::OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    ShowDialog(m_iUnk27C, 1);
+    ShowDialog(m_iFinishedDialog, 1);
     m_fDelay = m_fCompletionTargetTimeDelay;
     if (m_pTokenCounter)
         m_pTokenCounter->ShowCounterHud(0);
@@ -209,7 +209,7 @@ void AActorTokenMiniGame::OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_
 
 void AActorTokenMiniGame::OnTalkAfterwards(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    ShowDialog(m_iUnk280, 1);
+    ShowDialog(m_iAfterwardsDialog, 1);
 }
 
 void AActorTokenMiniGame::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
@@ -266,7 +266,7 @@ void AActorTokenMiniGame::ShowDialog(TINT a_iString, TINT a_iUnk)
     if (a_iString < 0)
         return;
 
-    m_iUnk4B0 = 0;
+    m_iDialogActive = 0;
     AInGameMainMenuStateView *pState = new AInGameMainMenuStateView(8);
     AGameStateController::ms_pSingleton->Unk7F011918(pState);
     AInGameMessageScreenView *pUnk5C = pState->m_pUnk5C;
@@ -282,7 +282,7 @@ void AActorTokenMiniGame::SetTalkingPlayer(TObject *a_pObject)
         if (a_pObject->GetClass()->IsA(pClass)) {
             TFLOAT fTime = AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime;
             m_pTalkingPlayer = static_cast<ANTWorldEntity *>(a_pObject);
-            m_fUnk4AC = fTime;
+            m_fTalkTime = fTime;
             return;
         }
     }
@@ -292,6 +292,6 @@ void AActorTokenMiniGame::SetTalkingPlayer(TObject *a_pObject)
 void AActorTokenMiniGame::ClearTalkingPlayer()
 {
     m_pTalkingPlayer = TNULL;
-    m_fUnk4AC = 0.0f;
-    m_iUnk4B0 = -1;
+    m_fTalkTime = 0.0f;
+    m_iDialogActive = -1;
 }

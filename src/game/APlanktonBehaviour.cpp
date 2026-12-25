@@ -43,7 +43,7 @@ TBOOL APlanktonBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 void APlanktonBehaviour::SelectSchedule()
 {
     APlankton *pPlankton = (APlankton *)((TUINT8 *)m_pOwner - 0x10);
-    if (m_fUnk18 > 0.0f)
+    if (m_fThinkDelay > 0.0f)
         return;
     if (ASSeqController::ms_pSingleton->IsPlaying() != 0)
         return;

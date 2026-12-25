@@ -78,8 +78,8 @@ static inline void GetComponents(TUINT32 a_uiColour, TINT &a_riR, TINT &a_riG, T
 AGUIMenu::AGUIMenu(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUnk2, TINT a_iUnk3,
                            TUINT32 a_uiColour, TINT a_iUnk5, TFLOAT a_fUnk6, TFLOAT a_fWidth,
                            TFLOAT a_fHeight)
-    : m_iCount(0), m_iCapacity(a_iCapacity), m_iUnk14(0), m_fUnk20(a_fUnk6), m_fUnk24(0.9f), m_fUnk28(1.0f),
-      m_pSubtitleText(TNULL), m_pTitle(TNULL), m_pHintRow(TNULL), m_iUnk6C(1)
+    : m_iCount(0), m_iCapacity(a_iCapacity), m_iInputFlags(0), m_fUnk20(a_fUnk6), m_fUnselectedScale(0.9f), m_fSelectedScale(1.0f),
+      m_pSubtitleText(TNULL), m_pTitle(TNULL), m_pHintRow(TNULL), m_iPlaysSound(1)
 {
     m_pFont = AMenuFont::ms_pUnk801956C4;
     TINT iR, iG, iB, iA;
@@ -100,9 +100,9 @@ AGUIMenu::AGUIMenu(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUnk2, TINT
     m_pSubtitleText = new T2GUITextBox();
     Unk7F2AE9D0(m_pSubtitleText, AMenuFont::ms_pSingleton, 0.0f);
     m_pSubtitleHolder = new T2GUIRectangle();
-    m_pUnk58 = new T2GUIRectangle();
-    m_pUnk54 = new T2GUITextBox();
-    Unk7F2AE9D0(m_pUnk54, AMenuFont::ms_pSingleton, 0.0f);
+    m_pTitleBar = new T2GUIRectangle();
+    m_pTitleBox = new T2GUITextBox();
+    Unk7F2AE9D0(m_pTitleBox, AMenuFont::ms_pSingleton, 0.0f);
     a_pParent->AddChildTail(m_pHighlightBar);
     a_pParent->AddChildTail(m_pTitle);
 }
@@ -123,11 +123,11 @@ AGUIMenu::~AGUIMenu()
             delete m_pHintRow;
         m_pHintRow = TNULL;
     }
-    if (m_pUnk54) {
-        m_pUnk54->RemoveFromParent();
-        if (m_pUnk54)
-            delete m_pUnk54;
-        m_pUnk54 = TNULL;
+    if (m_pTitleBox) {
+        m_pTitleBox->RemoveFromParent();
+        if (m_pTitleBox)
+            delete m_pTitleBox;
+        m_pTitleBox = TNULL;
     }
     if (m_pSubtitleText) {
         m_pSubtitleText->RemoveFromParent();
@@ -141,11 +141,11 @@ AGUIMenu::~AGUIMenu()
             delete m_pSubtitleHolder;
         m_pSubtitleHolder = TNULL;
     }
-    if (m_pUnk58) {
-        m_pUnk58->RemoveFromParent();
-        if (m_pUnk58)
-            delete m_pUnk58;
-        m_pUnk58 = TNULL;
+    if (m_pTitleBar) {
+        m_pTitleBar->RemoveFromParent();
+        if (m_pTitleBar)
+            delete m_pTitleBar;
+        m_pTitleBar = TNULL;
     }
     m_pTitleText->RemoveFromParent();
     delete m_pTitleText;
@@ -160,8 +160,8 @@ AGUIMenu::~AGUIMenu()
 
 void AGUIMenu::SetMargins(TFLOAT a_f0, TFLOAT a_f1)
 {
-    m_fUnk24 = a_f0;
-    m_fUnk28 = a_f1;
+    m_fUnselectedScale = a_f0;
+    m_fSelectedScale = a_f1;
 }
 
 AGUIMenuEntry *AGUIMenu::AddTextEntry(const TWCHAR *a_wszText, void (*a_pCallback)(void *), void *a_pData,
@@ -185,14 +185,14 @@ AGUIMenuEntry *AGUIMenu::AddTextEntry(const TWCHAR *a_wszText, void (*a_pCallbac
     } else {
         fUnk2 = a_fUnk2;
     }
-    pEntry->SetText(pFont, fUnk2, a_wszText, fUnk1, m_fUnk24, m_fUnk28);
+    pEntry->SetText(pFont, fUnk2, a_wszText, fUnk1, m_fUnselectedScale, m_fSelectedScale);
     m_pSlots[m_iCount].m_pCallback = a_pCallback;
     m_pSlots[m_iCount].m_pData = a_pData;
     m_pSlots[m_iCount].m_pEntry = pEntry;
     m_pHighlightBar->AddEntry(pEntry);
     m_iCount++;
     if (a_fUnk1 != -1.0f)
-        pEntry->m_iUnkE8 = 1;
+        pEntry->m_iFixedHeight = 1;
     return pEntry;
 }
 
@@ -234,7 +234,7 @@ class AGUISaveSlot *AGUIMenu::AddSaveSlotEntry(const AGUISaveSlotRecord *a_pReco
 
 void AGUIMenu::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4)
 {
-    if (m_iUnk6C == 1)
+    if (m_iPlaysSound == 1)
         ASoundManager::ms_pSingleton->PlayCue(0);
     m_pHighlightBar->LayOut(a_f1, a_f2, a_f3);
     TFLOAT fTotal = a_f2;
@@ -306,8 +306,8 @@ void AGUIMenu::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT
 
 TINT AGUIMenu::Update(TFLOAT a_fDeltaTime)
 {
-    TINT iResult = m_pHighlightBar->Update(a_fDeltaTime, &m_iUnk14);
-    m_iUnk14 = 0;
+    TINT iResult = m_pHighlightBar->Update(a_fDeltaTime, &m_iInputFlags);
+    m_iInputFlags = 0;
     TUnk7F20EFA4Slot *pFound = TNULL;
     void *pSelected = m_pHighlightBar->m_pSelected;
     for (TINT i = 0; i < m_iCapacity; i++) {
@@ -327,30 +327,30 @@ TBOOL AGUIMenu::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEven
     if (a_pEvent->m_eEventType == 0 || a_pEvent->m_eEventType == 2) {
         switch (a_iCommand) {
         case 0x10:
-            m_iUnk14 |= 1;
+            m_iInputFlags |= 1;
             a_pEvent->StartRepeat(fDelay, 0.1f);
             ASoundManager::ms_pSingleton->PlayCue(7);
             return TTRUE;
         case 0x11:
-            m_iUnk14 |= 2;
+            m_iInputFlags |= 2;
             a_pEvent->StartRepeat(fDelay, 0.1f);
             ASoundManager::ms_pSingleton->PlayCue(7);
             return TTRUE;
         case 0x12:
-            m_iUnk14 |= 4;
+            m_iInputFlags |= 4;
             a_pEvent->StartRepeat(fDelay, 0.1f);
             return TTRUE;
         case 0x13:
-            m_iUnk14 |= 8;
+            m_iInputFlags |= 8;
             a_pEvent->StartRepeat(fDelay, 0.1f);
             return TTRUE;
         case 1:
-            m_iUnk14 |= 0x10;
+            m_iInputFlags |= 0x10;
             g_pMenuInputDevice = a_pEvent->m_pSource;
             ASoundManager::ms_pSingleton->PlayCue(5);
             return TTRUE;
         case 2:
-            m_iUnk14 |= 0x20;
+            m_iInputFlags |= 0x20;
             ASoundManager::ms_pSingleton->PlayCue(6);
             return TTRUE;
         }
@@ -479,32 +479,32 @@ void AGUIMenu::SetScrollText(const AButtonHintTexts *a_pData)
 
 void AGUIMenu::SetTitle(const TWCHAR *a_wszText, TUINT32 a_uiColour)
 {
-    m_oUnk5C = a_wszText;
-    const TWCHAR *wszString = m_oUnk5C.GetString(0);
-    T2GUITextBox *pText = m_pUnk54;
+    m_oTitleString = a_wszText;
+    const TWCHAR *wszString = m_oTitleString.GetString(0);
+    T2GUITextBox *pText = m_pTitleBox;
     pText->m_wszText = (void *)wszString;
     pText->m_iHeightDirty = 1;
-    TFLOAT fTextWidth = AMenuFont::ms_pSingleton->GetWidth(m_oUnk5C.GetString(0), 1.0f);
-    T2GUITextBox *pText2 = m_pUnk54;
+    TFLOAT fTextWidth = AMenuFont::ms_pSingleton->GetWidth(m_oTitleString.GetString(0), 1.0f);
+    T2GUITextBox *pText2 = m_pTitleBox;
     pText2->m_fWidth = fTextWidth;
     pText2->m_iHeightDirty = 1;
-    m_pUnk54->m_iPivot = m_pUnk54->m_iAnchor = 4;
-    m_pUnk54->m_iColour = a_uiColour;
+    m_pTitleBox->m_iPivot = m_pTitleBox->m_iAnchor = 4;
+    m_pTitleBox->m_iColour = a_uiColour;
     TFLOAT fWidth, fHeight;
-    m_pUnk54->GetDimensions(fWidth, fHeight);
-    m_pUnk58->Create(fWidth, fHeight * AHudData::ms_pSingleton->m_pMenu->m_fUnk44);
-    m_pUnk58->AddChildTail(m_pUnk54);
-    m_pUnk58->m_iColour = 0;
-    T2GUIRectangle *pPicture = m_pUnk58;
+    m_pTitleBox->GetDimensions(fWidth, fHeight);
+    m_pTitleBar->Create(fWidth, fHeight * AHudData::ms_pSingleton->m_pMenu->m_fUnk44);
+    m_pTitleBar->AddChildTail(m_pTitleBox);
+    m_pTitleBar->m_iColour = 0;
+    T2GUIRectangle *pPicture = m_pTitleBar;
     pPicture->m_iAnchor = 7;
     pPicture->m_iPivot = 1;
-    m_pUnk58->m_uiFlags |= 1;
-    m_pTitle->AddChildTail(m_pUnk58);
+    m_pTitleBar->m_uiFlags |= 1;
+    m_pTitle->AddChildTail(m_pTitleBar);
     TFLOAT *pfPos = &m_pHighlightBar->m_oTransform.m_aVectors[0].x;
     TFLOAT fX = pfPos[4];
     TFLOAT fY = pfPos[5];
     TFLOAT fPicWidth, fPicHeight;
-    m_pUnk58->GetDimensions(fPicWidth, fPicHeight);
+    m_pTitleBar->GetDimensions(fPicWidth, fPicHeight);
     TFLOAT *pfPos2 = &m_pHighlightBar->m_oTransform.m_aVectors[0].x;
     fY += fPicHeight;
     pfPos2[4] = fX;
@@ -513,12 +513,12 @@ void AGUIMenu::SetTitle(const TWCHAR *a_wszText, TUINT32 a_uiColour)
 
 void AGUIMenu::SetSubtitle(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a_fScale)
 {
-    m_oUnk48 = a_wszText;
-    const TWCHAR *wszString = m_oUnk48.GetString(0);
+    m_oSubtitleString = a_wszText;
+    const TWCHAR *wszString = m_oSubtitleString.GetString(0);
     T2GUITextBox *pText = m_pSubtitleText;
     pText->m_wszText = (void *)wszString;
     pText->m_iHeightDirty = 1;
-    TFLOAT fTextWidth = AMenuFont::ms_pSingleton->GetWidth(m_oUnk48.GetString(0), 1.0f);
+    TFLOAT fTextWidth = AMenuFont::ms_pSingleton->GetWidth(m_oSubtitleString.GetString(0), 1.0f);
     T2GUITextBox *pText2 = m_pSubtitleText;
     pText2->m_fWidth = fTextWidth;
     pText2->m_iHeightDirty = 1;

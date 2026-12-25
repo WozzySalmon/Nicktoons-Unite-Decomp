@@ -60,20 +60,20 @@ public:
     TUINT16 m_usFlags;            // 0x78
     TUINT32 m_uiColour;           // 0x7C
     TFLOAT m_fAlphaScale;              // 0x80: alpha scale
-    TINT m_iUnk84;                // 0x84
+    TINT m_iFinishing;                // 0x84
     TUINT8 m_aUnk88[0x8];         // 0x88
 };
 
 inline void ARibbonParticles::ClearState()
 {
-    m_uiUnk2 = 0;
+    m_uiRenderCount = 0;
     m_uiHead = 0;
     m_uiTail = 0;
     m_iUnk20 = 0;
     m_usTailFadePoints = 0;
     m_usHeadFadePoints = 0;
     m_usFlags = 0;
-    m_iUnk84 = 0;
+    m_iFinishing = 0;
 }
 
 #endif

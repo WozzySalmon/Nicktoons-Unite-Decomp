@@ -55,17 +55,17 @@ public:
 
 
     AShieldVlad *m_pShield410;          // 0x410
-    TINT m_iUnk414;                     // 0x414
-    TINT m_iUnk418;                     // 0x418
+    TINT m_iPhaseActive;                     // 0x414
+    TINT m_iHasFired;                     // 0x418
     TINT m_iUnk41C;                     // 0x41C
     TINT m_iRightHandBone;                     // 0x420: locator index of "c_r_hand"
     TINT m_iLeftHandBone;                     // 0x424: locator index of "c_l_hand"
     TINT m_iVolleyShot;                     // 0x428: the next shot of a volley, 1..5
     TINT m_iStunDamage;                     // 0x42C: the damage taken in state 2 (at ABossTuning::m_iUnkCC Vlad is stunned)
     TINT m_iNextTarget;                     // 0x430: the next target's index in m_oVec480
-    TFLOAT m_fUnk434;                   // 0x434
+    TFLOAT m_fPhaseDelay;                   // 0x434
     TFLOAT m_fStunRecovery;                   // 0x438
-    TFLOAT m_fUnk43C;                   // 0x43C
+    TFLOAT m_fInvisibleTime;                   // 0x43C
     TVector4 m_vVolleyTarget;                 // 0x440: the point a volley aims at
     TVector4 m_vStartPosition;                 // 0x450: the starting position (Vlad teleports back to it)
     ANTWorldEntity *m_apTeleportPoints[4];      // 0x460: the teleport points "Vlad_00" to "Vlad_03"

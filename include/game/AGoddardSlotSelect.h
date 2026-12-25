@@ -65,7 +65,7 @@ public:
     TUnk7F0124B0 m_oProp1D0;          // 0x1D0
     TUnk7F0124B0 m_oProp250;          // 0x250
     TUnk7F0124B0 m_oProp2D0;          // 0x2D0
-    TINT m_iUnk350;                   // 0x350
+    TINT m_iSavedSlotState;                   // 0x350
 };
 
 

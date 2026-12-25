@@ -181,7 +181,7 @@ ADeviceCommand AInputDeviceManager::GetCommandFor(TInputDevice *a_pDevice)
     TINT iPort = -1;
     if (a_pDevice->IsA(&TInputGCDeviceController::ms_oClass) == TTRUE)
         iPort = static_cast<TInputGCDeviceController *>(a_pDevice)->GetPortIndex();
-    oCommand.m_iUnk00 = iPort;
+    oCommand.m_iPort = iPort;
     oCommand.m_pDevice = a_pDevice;
     oCommand.m_iUnk04 = -1;
     return oCommand;
@@ -194,7 +194,7 @@ void AInputDeviceManager::TakeVibrator(TInputDevice *a_pDevice, TINT a_iIndex)
 
 TINT AInputDeviceManager::GetPort(const ADeviceCommand &a_rCommand)
 {
-    return a_rCommand.m_iUnk00;
+    return a_rCommand.m_iPort;
 }
 
 TVibrator *AInputDeviceManager::GetVibrator(TInputDevice *a_pDevice)

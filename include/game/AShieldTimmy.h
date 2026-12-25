@@ -26,9 +26,9 @@ public:
     ATimmyImpactSpark() {}
     virtual ~ATimmyImpactSpark() {}
 
-    AParticle *m_pUnk8;   // 0x8
+    AParticle *m_pParticle;   // 0x8
     TUINT8 m_aUnkC[4];    // 0xC..0xF (the original stores the vector at 0x10)
-    TVector4 m_vUnk10;    // 0x10..0x1F
+    TVector4 m_vOffset;    // 0x10..0x1F
 } __attribute__((aligned(16)));
 
 // The list the shield keeps at 0x188, and the process-wide pool of unused

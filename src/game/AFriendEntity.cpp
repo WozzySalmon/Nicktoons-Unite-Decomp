@@ -16,7 +16,7 @@ AFriendEntity::AFriendEntity(const TPString8 &a_rName)
     : ANTCharEntity(a_rName)
 {
     m_pHudElement = TNULL;
-    m_iUnk2E4 = 0;
+    m_iIntroOver = 0;
     m_pHelper = TNULL;
 }
 
@@ -84,7 +84,7 @@ void AFriendEntity::SayMaybe(TINT a_iUnk, TINT a_iRange)
 void AFriendEntity::Unk7F07678C(TINT a_iUnk)
 {
     if (m_pHelper != TNULL)
-        m_pHelper->m_iUnk04 = a_iUnk;
+        m_pHelper->m_iIdleCue = a_iUnk;
 }
 
 void AFriendEntity::SetIdleSound(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2)

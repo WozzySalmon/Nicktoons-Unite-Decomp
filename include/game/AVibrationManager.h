@@ -30,7 +30,7 @@ public:
     // 0x000: the empty TSingleton base still takes 4 bytes
     T2Array<AVibrationEffect, 32> m_aEntries; // 0x004
     TINT m_i404;                      // 0x404
-    TINT m_iUnk408;                   // 0x408: toggled by AFlyThroughState
+    TINT m_iDisabled;                   // 0x408: toggled by AFlyThroughState
 };
 
 #endif

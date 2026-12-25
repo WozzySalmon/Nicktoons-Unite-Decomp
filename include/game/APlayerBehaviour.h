@@ -62,17 +62,17 @@ public:
     void StartUsePodSchedule();
     TINT StartReturnSearch();
 
-    TFLOAT m_afUnkE0[4]; // 0xE0
+    TFLOAT m_afHelpCallTime[4]; // 0xE0
     TINT m_iUnkF0; // 0xF0
     TINT m_iUnkF4; // 0xF4
     TUINT8 m_aUnkF8[8]; // 0xF8
-    TVector4 m_vUnk100; // 0x100
-    TVector4 m_vUnk110; // 0x110
-    TFLOAT m_fUnk120; // 0x120
-    TINT m_iUnk124; // 0x124
+    TVector4 m_vScriptedStart; // 0x100
+    TVector4 m_vScriptedTarget; // 0x110
+    TFLOAT m_fReturnDelay; // 0x120
+    TINT m_iFollowRequested; // 0x124
     void *m_pFollowedPlayer; // 0x128
     void *m_pCommandedTarget; // 0x12C
-    ATeleportSearch m_oUnk130; // 0x130
+    ATeleportSearch m_oTeleportSearch; // 0x130
 };
 
 #endif

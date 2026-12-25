@@ -11,9 +11,9 @@
 // keeps the address of its vtable.
 class TUnk800A6170Data {
 public:
-    TUINT16 m_uUnk00;      // 0x0: AProjectileGhostFist reads it as a count
+    TUINT16 m_uNumPoints;      // 0x0: AProjectileGhostFist reads it as a count
     TUINT8 m_aUnk02[0xE];  // 0x2..0xF
-    TVector4 m_vUnk10;     // 0x10
+    TVector4 m_vPosition;     // 0x10
     TUINT8 m_aUnk20[0xC];  // 0x20..0x2B
 };
 
@@ -72,17 +72,17 @@ public:
 class ARibbonParticlesEffectView : public ARibbonParticlesView {
 public:
     TUINT8 m_aUnk30[0x30];        // 0x30..0x5F
-    // m_fUnk60 is the points' age rate: one over their lifetime in seconds.
-    void SetLifetime(TFLOAT a_fLifetime) { m_fUnk60 = 1.0f / a_fLifetime; }
-    TFLOAT m_fUnk60;              // 0x60
-    TFLOAT m_fUnk64;              // 0x64
+    // m_fFadeSpeed is the points' age rate: one over their lifetime in seconds.
+    void SetLifetime(TFLOAT a_fLifetime) { m_fFadeSpeed = 1.0f / a_fLifetime; }
+    TFLOAT m_fFadeSpeed;              // 0x60
+    TFLOAT m_fWidth;              // 0x64
     TUINT8 m_aUnk68[0xC];         // 0x68..0x73
     TUINT16 m_uUnk74;
     TUINT16 m_uUnk76;
     TUINT8 m_aUnk78[4];           // 0x78..0x7B
-    TUINT32 m_uUnk7C;             // 0x7C
+    TUINT32 m_uColour;             // 0x7C
     TUINT8 m_aUnk80[0x10];        // 0x80..0x8F
-    TVector4 m_vUnk90;            // 0x90
+    TVector4 m_vDirection;            // 0x90
     TFLOAT m_fUnkA0;              // 0xA0
 };
 

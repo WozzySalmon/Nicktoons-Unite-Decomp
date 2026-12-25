@@ -26,15 +26,15 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 class TUnk7F06A114Lists {
 public:
     TUnk7F06A114Lists()
-        : m_oUnk00(&g_oGlobalAllocator, 0x40, 0x40), m_oUnk18(&g_oGlobalAllocator, 0x20, 0x20),
-          m_oUnk30(&g_oGlobalAllocator, 4, 4), m_oUnk48(&g_oGlobalAllocator, 4, 4)
+        : m_oModels(&g_oGlobalAllocator, 0x40, 0x40), m_oKeyLibraries(&g_oGlobalAllocator, 0x20, 0x20),
+          m_oTextureLibraries(&g_oGlobalAllocator, 4, 4), m_oTerrainSections(&g_oGlobalAllocator, 4, 4)
     {
     }
 
-    T2DynamicVector<TString8> m_oUnk00;     // 0x00
-    T2DynamicVector<TString8> m_oUnk18;     // 0x18
-    T2DynamicVector<ATextureLibrary *> m_oUnk30; // 0x30
-    T2DynamicVector<TString8> m_oUnk48;     // 0x48
+    T2DynamicVector<TString8> m_oModels;     // 0x00
+    T2DynamicVector<TString8> m_oKeyLibraries;     // 0x18
+    T2DynamicVector<ATextureLibrary *> m_oTextureLibraries; // 0x30
+    T2DynamicVector<TString8> m_oTerrainSections;     // 0x48
 };
 
 // A camera of the level (0x30 bytes: the vtable pointer is at 0x2C). The
@@ -89,19 +89,19 @@ struct ALevelLoadParams {
     const TCHAR *m_szTextures;     // 0x08: a texture file
     const TCHAR **m_apszPacks;  // 0x0C: the four files of the NTA steps
     TINT m_iUnk10;              // 0x10
-    TINT m_iUnk14;              // 0x14
-    TINT m_iUnk18;              // 0x18
+    TINT m_iTerrainNames;              // 0x14
+    TINT m_iNumTerrainNames;              // 0x18
     const TCHAR *m_szNetwork;     // 0x1C: the AI network
     const TCHAR *m_szLevelInfo;     // 0x20: levelnfo
     const TCHAR *m_szEntities;     // 0x24: entity manager's file
     const TCHAR *m_szParticles;     // 0x28: the particles file
-    const TCHAR *m_szUnk2C;     // 0x2C
+    const TCHAR *m_szLoadingScreen;     // 0x2C
     const TCHAR **m_apszCommonSounds;  // 0x30: the common sounds
     TINT m_iNumCommonSounds;              // 0x34: their count
     const TCHAR **m_apszLevelSounds;  // 0x38: the level's sounds
     TINT m_iNumLevelSounds;              // 0x3C: their count
     const TCHAR *m_szSequences;     // 0x40: the ASSeqController file
-    const TCHAR *m_szUnk44;     // 0x44
+    const TCHAR *m_szLightingFile;     // 0x44
     const TINT *m_piProjectileCounts;      // 0x48: AProjectileManager's counts
     TINT m_iUnk4C;              // 0x4C
 };
@@ -211,7 +211,7 @@ public:
     TUnk7F06A114Lists m_oLists;        // 0x74
     TINT m_iLoadingStep;                     // 0xD4: the step the loader is at
     TUnk7F06A114Step m_aSteps[33];     // 0xD8: each step's time and memory
-    TINT m_iUnk1E0;                    // 0x1E0
+    TINT m_iCreatesPlayers;                    // 0x1E0
     TUnk7F06A114Phase m_aPhases[2];    // 0x1E4
     TINT m_iPhaseTextures;                    // 0x20C
     TINT m_iLevelTextures;                    // 0x210

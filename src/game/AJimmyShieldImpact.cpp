@@ -7,7 +7,7 @@
 AJimmyShieldImpact::AJimmyShieldImpact()
     : AShieldEffect(TString8("fx_jnshieldimpact", TNULL), 1.0f)
 {
-    m_iUnkC = 0x41;
+    m_iHitSound = 0x41;
 }
 
 AJimmyShieldImpact::~AJimmyShieldImpact()

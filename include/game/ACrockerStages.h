@@ -34,11 +34,11 @@ public:
     ACrockerStageWaypoint *GetWaypoint(TINT a_iIndex);
     TINT GetCurrentWaypoint();
 
-    TINT m_iUnk0;              // 0x0
+    TINT m_iLoaded;              // 0x0
     TINT m_iNumWaypoints;      // 0x4
     TUINT8 m_aUnk8[0x8];       // 0x8..0xF
     ACrockerStageWaypoint m_aWaypoints[0x24]; // 0x10
-    TINT m_iUnk490;            // 0x490
+    TINT m_iNumNeighbours;            // 0x490
     TINT m_aiNeighbours[0x90]; // 0x494
     ACrockerStage m_aStages[3]; // 0x6D4
     TINT m_iStage;            // 0x6EC: the stage

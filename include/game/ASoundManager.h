@@ -44,10 +44,10 @@ typedef T2Vector<TINT, 12> TSoundIntArray;
 // One of a sound's tracks (0x38 bytes): its play mode (-1: none; 1-3: its
 // samples in turn, 4-6: at random) and the samples it has played.
 struct ASoundTrack {
-    ASoundTrack() : m_iUnk0(-1) {}
+    ASoundTrack() : m_iPlaylistType(-1) {}
 
-    TINT m_iUnk0;           // 0x0
-    TSoundIntArray m_oUnk4; // 0x4
+    TINT m_iPlaylistType;           // 0x0
+    TSoundIntArray m_oSamples; // 0x4
 };
 
 // A sound's tracks: up to twelve.
@@ -106,10 +106,10 @@ struct ASoundDef {
     TUINT8 m_aUnk15[3];             // 0x15
     TFLOAT m_fMinDistance;          // 0x18: a positional sound's FMOD minimum distance
     ASoundSampleVector m_oSamples;  // 0x1C
-    TSoundIntArray m_oUnk30;        // 0x30
+    TSoundIntArray m_oTrackSizes;        // 0x30
     TSoundTrackArray m_oTracks;     // 0x64
     TBitArray m_oTrackBits;            // 0x308: a bit per track
-    TSoundIntArray m_oUnk314;       // 0x314
+    TSoundIntArray m_oLoops;       // 0x314
 };
 
 // The manager's 0x2B3 sound definitions. Its constructor is out of line in
@@ -165,13 +165,13 @@ struct ASoundVoice;
 // A group of sounds (the volume of "InGame" or "Music"): 0x1C bytes.
 struct ASoundGroup {
     // The volume at 0x10 is left as it is (OpenBarnyard's Category).
-    ASoundGroup() : m_iUnk0(1), m_iUnk4(1), m_iUnk8(0), m_fVolume(1.0f) {}
+    ASoundGroup() : m_iPausesWithGame(1), m_iUnk4(1), m_iUnk8(0), m_fVolume(1.0f) {}
 
-    TINT m_iUnk0;                   // 0x0
+    TINT m_iPausesWithGame;                   // 0x0
     TINT m_iUnk4;                   // 0x4
     TINT m_iUnk8;                   // 0x8
     TFLOAT m_fVolume;               // 0xC
-    TFLOAT m_fUnk10;                // 0x10
+    TFLOAT m_fSavedVolume;                // 0x10
     T2DList<ASoundVoice> m_oVoices; // 0x14, its playing voices
 };
 
@@ -189,13 +189,13 @@ struct ASoundCallback : public T2DList<ASoundCallback>::Node {
 struct ASoundVoicePart : public T2DList<ASoundVoicePart>::Node {
     // OpenBarnyard's ChannelRef defaults.
     ASoundVoicePart()
-        : m_iChannel(-1), m_pSample(TNULL), m_iUnk10(0), m_fVolume(1.0f), m_iFrequency(44100)
+        : m_iChannel(-1), m_pSample(TNULL), m_iFlags(0), m_fVolume(1.0f), m_iFrequency(44100)
     {
     }
 
     TINT m_iChannel;         // 0x8
     ASoundSample *m_pSample; // 0xC
-    TINT m_iUnk10;           // 0x10
+    TINT m_iFlags;           // 0x10
     TFLOAT m_fVolume;        // 0x14: kept until the channel starts
     TINT m_iFrequency;       // 0x18: the same
 };
@@ -297,25 +297,25 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
 
     // 0x0: the node in its group's list of voices
     TINT m_iInUse;                 // 0x8, 1 while the voice is in use
-    TINT m_iUnkC;                 // 0xC
-    TINT m_iUnk10;                // 0x10
+    TINT m_iFadedOut;                 // 0xC
+    TINT m_iFadingOut;                // 0x10
     TFLOAT m_fStartTime;              // 0x14, the start time
     ASoundDef *m_pSound;          // 0x18
-    TFLOAT m_fUnk1C;              // 0x1C
+    TFLOAT m_fPausedTime;              // 0x1C
     TINT m_iStreamPosition;                // 0x20: a stream's position, kept while paused
     TUINT8 m_aUnk24[0xC];         // 0x24
     TVector4 m_vPosition;         // 0x30
     TFLOAT m_fVolume;             // 0x40
     TFLOAT m_fPitch;              // 0x44
-    TINT m_iUnk48;                // 0x48
+    TINT m_iNumPlaying;                // 0x48
     T2DList<ASoundVoicePart> m_oParts; // 0x4C, the samples it plays
     ASoundVoiceBuffer m_oBuffer;   // 0x54
     T2DList<ASoundCallback> m_aCallbacks[2]; // 0x60
-    TSoundIntArray m_oUnk70;      // 0x70: the sound's 0x314
+    TSoundIntArray m_oLoops;      // 0x70: the sound's 0x314
     TSoundTrackArray m_oTracks;   // 0xA4: the sound's tracks
-    TINT m_iUnk348;               // 0x348
-    TINT m_iUnk34C;               // 0x34C
-    TINT m_iUnk350;               // 0x350
+    TINT m_iNextStream;               // 0x348
+    TINT m_iSample;               // 0x34C
+    TINT m_iStream;               // 0x350
     TUINT8 m_aUnk354[0xC];        // 0x354
 };
 
@@ -586,9 +586,9 @@ public:
     TINT m_iMusicMode;                  // 0xAAF24
     TSoundExtra m_oUnkAAF28;            // 0xAAF28
     TGenericListener m_oListener;       // 0xAAF38
-    TINT m_iUnkAAF4C;
-    TINT m_iUnkAAF50;
-    TINT m_iUnkAAF54;
+    TINT m_iAuxMemorySize;
+    TINT m_iAuxMemory;
+    TINT m_iSoundBufferSize;
     void *m_pSoundBuffer;                  // 0xAAF58, the sound buffer
 };
 

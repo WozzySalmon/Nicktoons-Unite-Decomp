@@ -85,7 +85,7 @@ static inline TRef<AModelInstance> GetModel(ANTCharEntity *a_pChar)
 AWalker::AWalker()
     : AEnemyBoss(g_strWalker)
     , m_oGrabBeam(TString8("fx_walkerfastattack"), TString8("fx_walkerfastattackadd"), g_strGhostBlastFlash, 1.5f, 2.5f, 0.57f)
-    , m_iUnkA50(0), m_iUnkA54(0), m_iUnkA6C(0), m_iUnkA70(0), m_iCurrentPoint(0), m_fUnkA78(-1.0f), m_fUnkA7C(-1.0f)
+    , m_iPlayerCaught(0), m_iAttacking(0), m_iHitCount(0), m_iDamageLeft(0), m_iCurrentPoint(0), m_fPhaseTime(-1.0f), m_fUnkA7C(-1.0f)
     , m_oTrail(g_strWalkerDustTrail, g_pBossData->m_pEffects->m_fWalkerTrailStep)
 {
     ANTWorldEntityAnimated::SetVisible(1);
@@ -177,7 +177,7 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
         m_oGrabBeam.Update((vFirst + vSecond) * 0.5f, a_fDeltaTime);
     }
 
-    if (m_iUnkA50 == 1) {
+    if (m_iPlayerCaught == 1) {
         if (!m_oChains.IsActive() && m_iCaughtPlayer != 0)
             m_oChains.Catch((APlayerEntity *)m_iCaughtPlayer);
         SetCaughtPlayer(0, 0);
@@ -215,28 +215,28 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
 
 void AWalker::SetCaughtPlayer(TINT a_iUnk1, TINT a_iUnk2)
 {
-    m_iUnkA50 = a_iUnk1;
+    m_iPlayerCaught = a_iUnk1;
     m_iCaughtPlayer = a_iUnk2;
 }
 
 void AWalker::UpdatePhase(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnkA78 >= 0.0f)
-        m_fUnkA78 -= a_fDeltaTime;
+    if (m_fPhaseTime >= 0.0f)
+        m_fPhaseTime -= a_fDeltaTime;
 
     switch (m_iStateAC8) {
     case 1:
-        if (m_fUnkA78 >= 0.0f && m_iUnkA70 <= g_pBossData->m_pTuning->m_iUnk04)
+        if (m_fPhaseTime >= 0.0f && m_iDamageLeft <= g_pBossData->m_pTuning->m_iUnk04)
             break;
         SetPhase(2);
         break;
     case 3:
-        if (m_fUnkA78 >= 0.0f)
+        if (m_fPhaseTime >= 0.0f)
             break;
         SetPhase(4);
         break;
     case 6:
-        if (m_fUnkA78 >= 0.0f)
+        if (m_fPhaseTime >= 0.0f)
             break;
         SetPhase(1);
         break;
@@ -251,8 +251,8 @@ void AWalker::SetPhase(TINT a_iState)
     {
         TFLOAT fTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(g_pBossData->m_pTuning->m_fWalkerMinDelay,
                                                                         g_pBossData->m_pTuning->m_fWalkerMaxDelay);
-        m_iUnkA70 = 0;
-        m_fUnkA78 = fTime;
+        m_iDamageLeft = 0;
+        m_fPhaseTime = fTime;
     }
         for (TINT i = 3; i >= 0; i--)
             m_aFlagsAB8[i] = 0;
@@ -262,7 +262,7 @@ void AWalker::SetPhase(TINT a_iState)
         TFLOAT fTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(g_pBossData->m_pTuning->m_fState3TimeLow,
                                                                         g_pBossData->m_pTuning->m_fState3TimeHigh);
         m_fUnkA7C = -1.0f;
-        m_fUnkA78 = fTime;
+        m_fPhaseTime = fTime;
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         SetPhasedOut(1);
         ShowPhased(1);
@@ -290,7 +290,7 @@ void AWalker::SetPhase(TINT a_iState)
         break;
     }
     case 6:
-        m_fUnkA78 = 2.0f;
+        m_fPhaseTime = 2.0f;
         m_fUnkA7C = -1.0f;
         break;
     }
@@ -368,7 +368,7 @@ void AWalker::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     case 5:
         return;
     case 1:
-        if (m_iUnkA54 == 1 || m_iUnkA6C >= g_pBossData->m_pTuning->m_iUnk00)
+        if (m_iAttacking == 1 || m_iHitCount >= g_pBossData->m_pTuning->m_iUnk00)
             return;
     default:
         if (IsPlayerAttack(a_iState) != 0 && a_iState != 4 && a_iState != 5) {
@@ -382,8 +382,8 @@ void AWalker::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 
 void AWalker::ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
 {
-    m_iUnkA6C++;
-    m_iUnkA70 -= a_iUnk;
+    m_iHitCount++;
+    m_iDamageLeft -= a_iUnk;
     AEnemy::ApplyDamage(a_iUnk, a_pAttacker, a_iKind, a_pPosition);
 }
 
@@ -440,8 +440,8 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         if (GetState() == 0x5A) {
             AGlowManagerView::ms_pSingleton->StartGlow(static_cast<ANTCharEntity *>(this));
         } else if (GetState() == 0x55) {
-            m_iUnkA6C = 0;
-            m_iUnkA54 = 1;
+            m_iHitCount = 0;
+            m_iAttacking = 1;
         }
     }
 }
@@ -449,7 +449,7 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
 void AWalker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    if (m_oComponents.m_pUnk14->m_iEnabled == 1)
+    if (m_oComponents.m_pActorComponent->m_iEnabled == 1)
         return;
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     const void *iId = pFrame->m_strName.GetPtr();
@@ -459,10 +459,10 @@ void AWalker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry
         m_aFlagsAB8[m_iCurrentPoint] = 1;
         PickFarthestPoint();
     } else if (iId == g_strWalkerJumpslam.GetPtr()) {
-        m_iUnkA54 = 0;
+        m_iAttacking = 0;
     } else if (iId == g_strWalkerSlam.GetPtr()) {
-        m_iUnkA6C = 0;
-        m_iUnkA54 = 0;
+        m_iHitCount = 0;
+        m_iAttacking = 0;
         if (m_iStateAC8 == 5 && m_aFlagsAB8[0] != 0 && m_aFlagsAB8[1] != 0 &&
             m_aFlagsAB8[2] != 0 && m_aFlagsAB8[3] != 0)
             SetPhase(6);
@@ -517,12 +517,12 @@ void AWalker::PlayStateAnimation(TINT a_iState)
         if (m_pAnimD0->IsPlayingAnimation(g_strWalkerDash) == 0)
             m_pAnimD0->PlayAnimation(g_strWalkerDash);
         TVector4 vDirection = m_aPointsAA8[m_iCurrentPoint]->GetTranslation() - GetTranslation();
-        m_vUnkA80 = vDirection;
-        m_vUnkA80.NormaliseXZ();
-        SetFacingDirection(m_vUnkA80);
-        m_fUnkA78 = 1.0f;
+        m_vStepDirection = vDirection;
+        m_vStepDirection.NormaliseXZ();
+        SetFacingDirection(m_vStepDirection);
+        m_fPhaseTime = 1.0f;
         TFLOAT fDistance = TVector4::DistanceXZ(GetTranslation(), m_aPointsAA8[m_iCurrentPoint]->m_vTranslation);
-        vDirection = m_vUnkA80 * 1.965f * fDistance;
+        vDirection = m_vStepDirection * 1.965f * fDistance;
         m_oComponents.m_pMotor->Push(vDirection, 0.5f, -15.0f);
         ANTCharEntity *pChar = this;
         pChar->m_iCollisionFlags = 0x40;
@@ -531,13 +531,13 @@ void AWalker::PlayStateAnimation(TINT a_iState)
         break;
     }
     case 0x55:
-        if (m_iUnkA6C < g_pBossData->m_pTuning->m_iUnk00) {
+        if (m_iHitCount < g_pBossData->m_pTuning->m_iUnk00) {
             if (m_pAnimD0->IsPlayingAnimation(g_strWalkerJumpslam) == 0)
                 m_pAnimD0->PlayAnimation(g_strWalkerJumpslam);
         } else {
             if (m_pAnimD0->IsPlayingAnimation(g_strWalkerSlam) == 0)
                 m_pAnimD0->PlayAnimation(g_strWalkerSlam);
-            m_iUnkA54 = 1;
+            m_iAttacking = 1;
         }
         TurnTowardsSelectedEnemy();
         break;
@@ -561,7 +561,7 @@ void AWalker::PlayStateAnimation(TINT a_iState)
         break;
     }
     default:
-        if (m_oComponents.m_pUnk14->m_iEnabled == 0)
+        if (m_oComponents.m_pActorComponent->m_iEnabled == 0)
             AEnemy::PlayStateAnimation(a_iState);
         break;
     }
@@ -701,7 +701,7 @@ void AWalker::SummonMinions()
         // CONSTLOCAL: The name is a guess.
         TINT iOne = 1;
         AEnemyManager::ms_pSingleton->SpawnEnemy(0xF, vTarget, g_oIdentityQuat, 1, 1, pGhost, 1, TNULL, iOne)
-            ->m_oComponents.m_pUnk14->StartAlert();
+            ->m_oComponents.m_pActorComponent->StartAlert();
     }
 }
 

@@ -10,18 +10,18 @@ struct TUnk80195AFCEntry {
 };
 
 struct TUnk80195AFCObject {
-    TFLOAT m_afUnk0[4];   // 0x00..0x0F: the three target positions slot 60 reads
-    TFLOAT m_fUnk10;      // 0x10: near distance of the Doomsday trooper's attack
-    TFLOAT m_fUnk14;      // 0x14: its Chosen target
-    TFLOAT m_fUnk18;      // 0x18
-    TFLOAT m_fUnk1C;      // 0x1C
-    TFLOAT m_fUnk20;      // 0x20: minimum distance
+    TFLOAT m_afPreferredRange1[4];   // 0x00..0x0F: the three target positions slot 60 reads
+    TFLOAT m_fNearDistance;      // 0x10: near distance of the Doomsday trooper's attack
+    TFLOAT m_fPreferredMin2;      // 0x14: its Chosen target
+    TFLOAT m_fPreferredMax2;      // 0x18
+    TFLOAT m_fPreferredTolerance2;      // 0x1C
+    TFLOAT m_fChargeMinDistance;      // 0x20: minimum distance
     TFLOAT m_fUnk24;      // 0x24
-    TFLOAT m_fUnk28;      // 0x28
-    TFLOAT m_fUnk2C;      // 0x2C
-    TFLOAT m_fUnk30;      // 0x30: charging target
+    TFLOAT m_fPreferredMin3;      // 0x28
+    TFLOAT m_fPreferredMax3;      // 0x2C
+    TFLOAT m_fPreferredTolerance3;      // 0x30: charging target
     TFLOAT m_fUnk34;      // 0x34
-    TFLOAT m_fUnk38;      // 0x38: squared radius used by slot 17
+    TFLOAT m_fChargeMaxDistance;      // 0x38: squared radius used by slot 17
 };
 
 struct ADoomsdayTrooperData {

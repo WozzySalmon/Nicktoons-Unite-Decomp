@@ -54,7 +54,7 @@ void AJellyFishSchedule::InitialiseClass()
     };
 
     const void *pList = s_aiAJellyFishScheduleTasks;
-    g_oUnk801286BC.m_iUnk0 = 0x29;
+    g_oUnk801286BC.m_iFirstId = 0x29;
     g_oUnk801286BC.Get(0x29)->SetSchedule(0x29, s_aAJellyFishScheduleZapTasks, 2, pList, 3, "JellySchedule_ZapAttack");
     g_oUnk801286BC.Get(0x2A)->SetSchedule(0x2A, s_aAJellyFishScheduleRecoilTasks, 2, pList, 3, "JellySchedule_Recoil");
     g_oUnk801286BC.Get(0x2B)->SetSchedule(0x2B, s_aAJellyFishScheduleStunTasks, 6, &lbl_80197DF0, 1, "JellySchedule_Stun");
@@ -110,7 +110,7 @@ TBOOL AJellyFishSchedule::StartTask(TINT a_iUnk)
         TVector4 oFrom = ((AJellyFish *)m_pOwner)->m_vTranslation;
         TVector4 oTo = GetJellyFish()->m_vMoveTo;
         GetJellyFish()->StartMove(oFrom, oTo, oOut);
-        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0x43) == TFALSE)
+        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0x43) == TFALSE)
             ((AJellyFish *)m_pOwner)->SetState(0x31, -1.0f);
         return TTRUE;
     }
@@ -195,8 +195,8 @@ void AJellyFishSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 void *AJellyFishSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = TFALSE;
-    if (a_iUnk >= g_oUnk801286BC.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk801286BC.m_iUnk0 + 6);
+    if (a_iUnk >= g_oUnk801286BC.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk801286BC.m_iFirstId + 6);
     if (bInRange)
         return g_oUnk801286BC.Get(a_iUnk);
     return AAISchedule::GetScheduleData(a_iUnk);

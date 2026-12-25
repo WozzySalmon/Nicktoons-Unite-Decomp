@@ -154,7 +154,7 @@ void AVladFistAttack::Update(TFLOAT a_fDeltaTime)
 
     for (TINT i = 0; i < 2; i++) {
         m_aScales[i].Update(a_fDeltaTime);
-        m_aFists[i]->SetFXMeshValues((m_aScales + i)->m_fUnk0, 0, 0.0f, 0);
+        m_aFists[i]->SetFXMeshValues((m_aScales + i)->m_fValue1, 0, 0.0f, 0);
     }
     // The glow grows and shrinks once per period.
     m_fGlowTime += a_fDeltaTime;

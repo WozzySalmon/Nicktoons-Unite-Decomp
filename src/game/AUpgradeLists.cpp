@@ -70,10 +70,10 @@ TINT AJimmyUpgradeList::CreateItems()
         m_ppItems[i] = new AWeaponUpgradeItem(this);
         m_oStack.Push((T2GUIElement *const *)(i * sizeof(AWeaponUpgradeItem *) + (TUINT)m_ppItems));
     }
-    m_ppItems[0]->Create(0x66, "AirBlaster", 8, m_iUnk9C == 0);
-    m_ppItems[1]->Create(0x67, "ShrinkAScope", 9, m_iUnk9C == 0);
-    m_ppItems[2]->Create(0x68, "FlareGun", 10, m_iUnk9C == 0);
-    m_ppItems[3]->Create(0x69, "Helmet", 11, m_iUnk9C == 0);
+    m_ppItems[0]->Create(0x66, "AirBlaster", 8, m_iHasPlayer == 0);
+    m_ppItems[1]->Create(0x67, "ShrinkAScope", 9, m_iHasPlayer == 0);
+    m_ppItems[2]->Create(0x68, "FlareGun", 10, m_iHasPlayer == 0);
+    m_ppItems[3]->Create(0x69, "Helmet", 11, m_iHasPlayer == 0);
 }
 
 TINT AJimmyUpgradeList::GetPlayerIndex()
@@ -89,10 +89,10 @@ TINT ABobUpgradeList::CreateItems()
         m_ppItems[i] = new AWeaponUpgradeItem(this);
         m_oStack.Push((T2GUIElement *const *)(i * sizeof(AWeaponUpgradeItem *) + (TUINT)m_ppItems));
     }
-    m_ppItems[0]->Create(0x71, "KarateIcon", 7, m_iUnk9C == 0);
-    m_ppItems[1]->Create(0x6F, "Soak", 5, m_iUnk9C == 0);
-    m_ppItems[2]->Create(0x70, "DoodleBob", 6, m_iUnk9C == 0);
-    m_ppItems[3]->Create(0x6E, "BubbleBomb", 4, m_iUnk9C == 0);
+    m_ppItems[0]->Create(0x71, "KarateIcon", 7, m_iHasPlayer == 0);
+    m_ppItems[1]->Create(0x6F, "Soak", 5, m_iHasPlayer == 0);
+    m_ppItems[2]->Create(0x70, "DoodleBob", 6, m_iHasPlayer == 0);
+    m_ppItems[3]->Create(0x6E, "BubbleBomb", 4, m_iHasPlayer == 0);
 }
 
 TINT ABobUpgradeList::GetPlayerIndex()
@@ -108,10 +108,10 @@ TINT ATimmyUpgradeList::CreateItems()
         m_ppItems[i] = new AWeaponUpgradeItem(this);
         m_oStack.Push((T2GUIElement *const *)(i * sizeof(AWeaponUpgradeItem *) + (TUINT)m_ppItems));
     }
-    m_ppItems[0]->Create(0x6A, "PocketPoofer", 12, m_iUnk9C == 0);
-    m_ppItems[1]->Create(0x6D, "FreezeRay", 15, m_iUnk9C == 0);
-    m_ppItems[2]->Create(0x6C, "CleftBoyWonder", 14, m_iUnk9C == 0);
-    m_ppItems[3]->Create(0x6B, "Remedy", 13, m_iUnk9C == 0);
+    m_ppItems[0]->Create(0x6A, "PocketPoofer", 12, m_iHasPlayer == 0);
+    m_ppItems[1]->Create(0x6D, "FreezeRay", 15, m_iHasPlayer == 0);
+    m_ppItems[2]->Create(0x6C, "CleftBoyWonder", 14, m_iHasPlayer == 0);
+    m_ppItems[3]->Create(0x6B, "Remedy", 13, m_iHasPlayer == 0);
 }
 
 TINT ATimmyUpgradeList::GetPlayerIndex()
@@ -127,10 +127,10 @@ TINT ADannyUpgradeList::CreateItems()
         m_ppItems[i] = new AWeaponUpgradeItem(this);
         m_oStack.Push((T2GUIElement *const *)(i * sizeof(AWeaponUpgradeItem *) + (TUINT)m_ppItems));
     }
-    m_ppItems[0]->Create(0x72, "GhostPunch", 0, m_iUnk9C == 0);
-    m_ppItems[1]->Create(0x73, "OverShadow", 1, m_iUnk9C == 0);
-    m_ppItems[2]->Create(0x74, "GhostThingy", 2, m_iUnk9C == 0);
-    m_ppItems[3]->Create(0x75, "GhostWail", 3, m_iUnk9C == 0);
+    m_ppItems[0]->Create(0x72, "GhostPunch", 0, m_iHasPlayer == 0);
+    m_ppItems[1]->Create(0x73, "OverShadow", 1, m_iHasPlayer == 0);
+    m_ppItems[2]->Create(0x74, "GhostThingy", 2, m_iHasPlayer == 0);
+    m_ppItems[3]->Create(0x75, "GhostWail", 3, m_iHasPlayer == 0);
 }
 
 TINT ADannyUpgradeList::GetPlayerIndex()

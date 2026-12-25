@@ -83,16 +83,16 @@ public:
     AWeaponPhaseShift *m_pPhaseShift;
     AWeaponGhostWail *m_pGhostWail;
     TINT m_iUnk560;
-    TINT m_iUnk564;
+    TINT m_iCharged;
     TINT m_iUnk568;
     TINT m_iChargeState;
     TINT m_iComboStep;
-    TFLOAT m_fUnk574;
+    TFLOAT m_fPhaseHitTime;
     ANTWorldEntity *m_pSpecialTarget; // 0x578: the enemy Danny goes for (UseSpecial)
     TFLOAT m_fSpecialTime;
-    TINT m_iUnk580;
+    TINT m_iPossessAnimationDone;
     AMissileEffect *m_pMissileEffect;
-    TINT m_iUnk588;
+    TINT m_iPlaysPhaseSound;
     TINT m_iUnk58C; // 0x58C: the object is 0x590 bytes (CreateTObject)
 
     // Helper functions of this unit (their names are their addresses).
@@ -105,6 +105,6 @@ public:
 };
 
 inline TBOOL ADanny::CanCharge() { return APlayerEntity::CanCharge(); }
-inline TINT ADanny::PlaysPhaseSound() { return m_iUnk588; }
+inline TINT ADanny::PlaysPhaseSound() { return m_iPlaysPhaseSound; }
 
 #endif

@@ -21,11 +21,11 @@
 class AZombieMotorView : public AMotorComponent {
 public:
     TUINT8 m_aUnk18[0x18]; // 0x18..0x2F
-    TVector4 m_vUnk30;     // 0x30
+    TVector4 m_vVelocity;     // 0x30
     TUINT8 m_aUnk40[0x24]; // 0x40..0x63
-    TFLOAT m_fUnk64;       // 0x64
+    TFLOAT m_fSpeed;       // 0x64
     TUINT8 m_aUnk68[0x118]; // 0x68..0x17F
-    TINT m_iUnk180;        // 0x180: AGhost sets it while charging
+    TINT m_iDashing;        // 0x180: AGhost sets it while charging
 };
 
 // The entity in AAISchedule's slot at 0x0C. The ANTWorldEntity part and

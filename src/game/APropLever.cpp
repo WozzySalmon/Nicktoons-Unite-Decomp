@@ -52,7 +52,7 @@ void APropLever::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
     if (a_iKey == 0x71) {
         if (m_pLeverAnimation) {
             m_pAnimD0->PlayAnimation(s_strPulled.m_oString);
-            m_fUnk180 = 1.0f;
+            m_fUseDelay = 1.0f;
         }
         if (!m_iSwitched || !m_iTriggerOnce) {
             APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);

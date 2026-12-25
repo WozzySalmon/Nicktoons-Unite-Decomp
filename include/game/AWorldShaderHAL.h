@@ -37,10 +37,10 @@ public:
     void ApplyLight();
 
     TUINT32 m_uiUnk1C;    // 0x1C
-    TOrderTable m_oUnk20; // 0x20
-    TOrderTable m_oUnk34; // 0x34
-    TOrderTable m_oUnk48; // 0x48
-    TOrderTable m_oUnk5C; // 0x5C
+    TOrderTable m_oOpaqueOrderTable; // 0x20
+    TOrderTable m_oAlphaOrderTable; // 0x34
+    TOrderTable m_oAdditiveOrderTable; // 0x48
+    TOrderTable m_oLateOrderTable; // 0x5C
     TUINT32 m_uiUnk70;             // 0x70
     AWorldMaterial *m_pNoMaterial;      // 0x74: the "no_mat" material
 };
@@ -59,7 +59,7 @@ public:
 
     void SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnk = 0);
 
-    TOrderTable *m_pUnk5C; // 0x5C
+    TOrderTable *m_pOrderTable; // 0x5C
 };
 
 class AWorldMeshHAL : public AWorldMesh {
@@ -73,7 +73,7 @@ public:
 
     TBOOL Create(AWorldMeshData *a_pUnk);
 
-    AWorldMeshData *m_pUnk14; // 0x14
+    AWorldMeshData *m_pMeshData; // 0x14
     TUINT8 m_bUnk18; // 0x18
 };
 

@@ -94,7 +94,7 @@ TBOOL AHitAnimations::IsDone()
 {
     TBOOL bDone = TFALSE;
     if (m_iPlaying != 0)
-        bDone = m_apAnims[m_iSide][m_iKind]->m_iUnk08 == 0;
+        bDone = m_apAnims[m_iSide][m_iKind]->m_iPlaying == 0;
     return bDone;
 }
 

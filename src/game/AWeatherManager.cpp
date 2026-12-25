@@ -32,8 +32,8 @@ AWeatherManager::AWeatherManager()
 {
     m_iActive = 0;
     m_iCurrentType = -1;
-    m_fUnk04 = 0.0f;
-    m_fUnk08 = 0.0f;
+    m_fSpawnTime = 0.0f;
+    m_fFrameTime = 0.0f;
     for (TINT i = 0; i < 15; i++) {
         m_aPair0C[i].m_pTarget = TNULL;
         m_aPair0C[i].m_fTimer = 0.0f;
@@ -55,7 +55,7 @@ void AWeatherManager::SetWeather(TINT a_iType)
 {
     TINT iFirst = 4;
     m_iCurrentType = a_iType;
-    m_fUnk08 = m_fUnk04 = 0.0f;
+    m_fFrameTime = m_fSpawnTime = 0.0f;
     if (a_iType <= 7) {
         if (a_iType >= iFirst) {
             m_iActive = 1;
@@ -83,15 +83,15 @@ void AWeatherManager::Update(TFLOAT a_fDeltaTime)
                 }
             }
         }
-        m_fUnk04 += a_fDeltaTime;
-        if (m_fUnk04 >= 1.0f) {
+        m_fSpawnTime += a_fDeltaTime;
+        if (m_fSpawnTime >= 1.0f) {
             SpawnNearCamera();
-            m_fUnk04 -= 1.0f;
+            m_fSpawnTime -= 1.0f;
         }
-        m_fUnk08 += a_fDeltaTime;
-        if (m_fUnk08 >= 0.066f) {
+        m_fFrameTime += a_fDeltaTime;
+        if (m_fFrameTime >= 0.066f) {
             UpdateFrames();
-            m_fUnk08 -= 0.066f;
+            m_fFrameTime -= 0.066f;
         }
     }
 }

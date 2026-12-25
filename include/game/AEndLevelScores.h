@@ -19,19 +19,19 @@ public:
     // for its character.
     class Entry {
     public:
-        Entry() : m_pPlayer(TNULL), m_fUnk4(1.0f), m_iUnk8(-1) {}
+        Entry() : m_pPlayer(TNULL), m_fPlayerScale(1.0f), m_iTokens(-1) {}
 
         Entry operator=(const Entry &a_rOther)
         {
             m_pPlayer = a_rOther.m_pPlayer;
-            m_fUnk4 = a_rOther.m_fUnk4;
-            m_iUnk8 = a_rOther.m_iUnk8;
+            m_fPlayerScale = a_rOther.m_fPlayerScale;
+            m_iTokens = a_rOther.m_iTokens;
             return *this;
         }
 
         APlayerEntity *m_pPlayer; // 0x0
-        TFLOAT m_fUnk4;           // 0x4
-        TINT m_iUnk8;             // 0x8
+        TFLOAT m_fPlayerScale;           // 0x4
+        TINT m_iTokens;             // 0x8
     };
 
     AEndLevelScores(TFLOAT a_fSpacing);

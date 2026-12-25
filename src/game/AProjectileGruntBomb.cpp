@@ -28,7 +28,7 @@ extern const TFLOAT g_fPi;
 TDEFINE_CLASS(AProjectileGruntBomb, AProjectile, 0x10000, 16);
 
 AProjectileGruntBomb::AProjectileGruntBomb()
-    : AProjectile(0), m_pShooter(TNULL), m_pEffect(TNULL), m_iUnk50(0), m_iBone(-1),
+    : AProjectile(0), m_pShooter(TNULL), m_pEffect(TNULL), m_iTrailActive(0), m_iBone(-1),
       m_fPhase(-1.0f), m_pImpactEffect(TNULL), m_oShadow(this, 0xF4A023FF, 3.0f)
 {
     m_iSound = -1;
@@ -105,7 +105,7 @@ void AProjectileGruntBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
 void AProjectileGruntBomb::Launch(const TVector4 &a_rUnk20)
 {
     m_vVelocity = a_rUnk20;
-    m_iUnk50 = 0;
+    m_iTrailActive = 0;
     m_pImpactEffect = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(g_strGruntBallTrail, m_vPosition,
                                                         TVector4::VEC_NEGY, TTRUE));
     SetFuseSound(TFALSE);
@@ -140,7 +140,7 @@ void AProjectileGruntBomb::Finish()
     AProjectile::Finish();
     m_pShooter = TNULL;
     m_iBone = -1;
-    m_iUnk50 = 0;
+    m_iTrailActive = 0;
 }
 
 // The shadow is showing (it holds a particle).
@@ -154,7 +154,7 @@ void AProjectileGruntBomb::Update(TFLOAT a_fDeltaTime)
     if (m_iActive == 0)
         return;
 
-    if (m_iUnk50 != 0) {
+    if (m_iTrailActive != 0) {
         m_fPhase += a_fDeltaTime;
         if (m_fPhase > 1.0f)
             m_fPhase = 1.0f;
@@ -203,13 +203,13 @@ void AProjectileGruntBomb::Update(TFLOAT a_fDeltaTime)
             TVector4 vSound = vStart + vDirection * fDistance;
             ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);
 
-            if (pResult->m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
-                TObject &rObject = *pResult->m_pUnk34;
+            if (pResult->m_pObject->IsA(&ANTCharEntity::ms_oClass)) {
+                TObject &rObject = *pResult->m_pObject;
                 ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
                 if (rEntity.GetPhasedOut() == TNULL)
                     rEntity.HandleMessage(m_pShooter ? static_cast<TObject *>(m_pShooter) : TNULL, 0x3B, &vSound);
-            } else if (pResult->m_pUnk34->IsA(&AShield::ms_oClass)) {
-                TObject &rObject = *pResult->m_pUnk34;
+            } else if (pResult->m_pObject->IsA(&AShield::ms_oClass)) {
+                TObject &rObject = *pResult->m_pObject;
                 ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
                 rEntity.HandleMessage(m_pShooter ? static_cast<TObject *>(m_pShooter) : TNULL, 0x3B, &vSound);
             }
@@ -222,7 +222,7 @@ void AProjectileGruntBomb::Update(TFLOAT a_fDeltaTime)
             oIt = oHits.Begin();
             while (oIt != oHits.End()) {
                 ACollisionHitRecord &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
-                ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iUnk10;
+                ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iEntity;
                 if (pEntity == TNULL || pEntity->IsA(&APropPlatform::ms_oClass)) {
                     AShockwaveManager::ms_pSingleton->StartShockwave(m_pShooter, iCode, &vSound, 0,
                                                              1.0f, 16.0f, -90.0f, 0.35f);

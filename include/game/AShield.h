@@ -59,11 +59,11 @@ public:
     AShieldEffect *m_apEffects[3]; // 0x150, 0x154, 0x158
     TINT m_iShieldUp;              // 0x15C: 1 while a shield is up
     ANTWorldEntity *m_pProtected;  // 0x160: translation copied for slot 14
-    TINT m_iUnk164;              // 0x164
+    TINT m_iPhase;              // 0x164
     TRef<AModelInstance> m_pModel168; // 0x168: the glow effect's model
     TINT m_iSound;              // 0x16C: its sound handle
-    TINT m_iUnk170;              // 0x170: AShieldDoomsday sets it to 0xA0
-    TFLOAT m_fUnk174;            // 0x174: set by the base constructor
+    TINT m_iHumCue;              // 0x170: AShieldDoomsday sets it to 0xA0
+    TFLOAT m_fSize;            // 0x174: set by the base constructor
     TUINT8 m_aUnk178[0x4];       // 0x178..0x17B
     ANamedAnimation *m_pAnimation;  // 0x17C: the named animation
 };
@@ -71,8 +71,8 @@ public:
 // Inline in the header: ADoomsdayTrooper's slot 20 calls slot 86 on its
 // member shield and the original inlines it there. The out-of-line copies
 // come last in AShield's unit.
-inline void AShield::SetPhase(TINT a_iUnk) { m_iUnk164 = a_iUnk; }
-inline TINT AShield::GetPhase() { return m_iUnk164; }
+inline void AShield::SetPhase(TINT a_iUnk) { m_iPhase = a_iUnk; }
+inline TINT AShield::GetPhase() { return m_iPhase; }
 inline TBOOL AShield::IsUp() { return m_iShieldUp; }
 
 #endif

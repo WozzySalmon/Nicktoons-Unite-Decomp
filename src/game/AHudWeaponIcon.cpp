@@ -60,9 +60,9 @@
 class AHudWeaponIconOwner {
 public:
     TUINT8 m_aUnk00[0x174];
-    TINT m_iUnk174;
+    TINT m_iWeapon;
     TUINT8 m_aUnk178[0x318 - 0x178];
-    TINT m_iUnk318;
+    TINT m_iPlayerIndex;
 };
 
 // ---- AHudWeaponIcon: the constructor ----
@@ -71,18 +71,18 @@ void Unk7F2AF2A4(void *a_pUnk, TFLOAT a_fUnk) __asm__("Rotate__14T2GUITransformf
 
 AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
 {
-    m_fUnkC4 = 0.0f;
-    m_iUnkC0 = -1;
+    m_fShownTime = 0.0f;
+    m_iSlot = -1;
     m_pPicture1 = TNULL;
     m_pPicture2 = TNULL;
-    m_iUnkC8 = 0;
-    m_iUnkCC = 0;
+    m_iWeaponHeld = 0;
+    m_iCharacterMode = 0;
     m_pIconOwner = a_pOwner;
     m_uiUnkD0 = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
 
     m_pPicture1 = new AGUIFadingPicture();
-    T2GUITextureSection *pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(((AHudWeaponIconOwner *)m_pIconOwner)->m_iUnk318);
+    T2GUITextureSection *pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(((AHudWeaponIconOwner *)m_pIconOwner)->m_iPlayerIndex);
     m_pPicture1->SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pPicture1->SetAttachment(4, 4);
     m_pPicture1->SetPicture(pEntry);
@@ -92,19 +92,19 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
     m_pPicture1->m_uiBaseColour = uiColour;
     m_pPicture1->m_uiColourNow = m_uiUnkD0;
     m_pPicture1->m_fColourSpeed = pBlock->m_fUnkF8;
-    m_pPicture1->m_fUnk68 = pBlock->m_fUnk1D0;
+    m_pPicture1->m_fColourDelay = pBlock->m_fUnk1D0;
     m_pPicture1->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pBars->m_fUnkD8;
-    m_pPicture1->m_fUnk84 = AHudData::ms_pSingleton->m_pBars->m_fUnkD4;
+    m_pPicture1->m_fAlphaDelay = AHudData::ms_pSingleton->m_pBars->m_fUnkD4;
 
     m_pPicture2 = new AGUIFadingPicture();
-    TINT iKey = AWeaponManager::ms_pSingleton->GetWeaponBySlot(((AHudWeaponIconOwner *)m_pIconOwner)->m_iUnk174);
+    TINT iKey = AWeaponManager::ms_pSingleton->GetWeaponBySlot(((AHudWeaponIconOwner *)m_pIconOwner)->m_iWeapon);
     T2GUITextureSection *pKeyEntry = AInGameHud::ms_pSingleton->GetWeaponIcon(iKey);
     m_pPicture2->SetSize((TFLOAT)(pKeyEntry->m_iRight - pKeyEntry->m_iLeft), (TFLOAT)(pKeyEntry->m_iBottom - pKeyEntry->m_iTop));
     m_pPicture2->SetAttachment(4, 4);
     m_pPicture2->SetPicture(pKeyEntry);
     m_pPicture2->m_uiFlags &= ~1;
     m_pPicture2->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pBars->m_fUnkD8;
-    m_pPicture2->m_fUnk84 = AHudData::ms_pSingleton->m_pBars->m_fUnkD4;
+    m_pPicture2->m_fAlphaDelay = AHudData::ms_pSingleton->m_pBars->m_fUnkD4;
     AddChildTail(m_pPicture1);
     AddChildTail(m_pPicture2);
     m_uiFlags |= 1;
@@ -137,13 +137,13 @@ void AHudWeaponIcon::Tick(TFLOAT a_fDeltaTime)
 {
     if (!m_pIconOwner)
         AGUIFader::Tick(a_fDeltaTime);
-    if (m_iUnkC0 == ((AHudWeaponIconOwner *)m_pIconOwner)->m_iUnk174) {
-        if (m_iUnkC8 == 0)
-            m_fUnkC4 += a_fDeltaTime;
+    if (m_iSlot == ((AHudWeaponIconOwner *)m_pIconOwner)->m_iWeapon) {
+        if (m_iWeaponHeld == 0)
+            m_fShownTime += a_fDeltaTime;
     } else {
         ShowWeapon();
     }
-    if (m_iUnkC8 == 0)
+    if (m_iWeaponHeld == 0)
         CheckWeaponTimeOut();
     AGUIFader::Tick(a_fDeltaTime);
 }
@@ -162,7 +162,7 @@ void AHudWeaponIcon::SetWarningColour(TINT a_iMode)
 
 void AHudWeaponIcon::CheckWeaponTimeOut()
 {
-    if (m_fUnkC4 >= AHudData::ms_pSingleton->m_pBars->m_fUnkAC) {
+    if (m_fShownTime >= AHudData::ms_pSingleton->m_pBars->m_fUnkAC) {
         ShowCharacterPicture(1);
         ShowWeaponPicture(0);
     }
@@ -172,29 +172,29 @@ void AHudWeaponIcon::ShowCharacter()
 {
     ShowCharacterPicture(1);
     ShowWeaponPicture(0);
-    m_iUnkC8 = 0;
+    m_iWeaponHeld = 0;
 }
 
 void AHudWeaponIcon::ShowWeapon()
 {
-    m_iUnkC0 = AWeaponManager::ms_pSingleton->GetCurrentSlot(((AHudWeaponIconOwner *)m_pIconOwner)->m_iUnk318);
+    m_iSlot = AWeaponManager::ms_pSingleton->GetCurrentSlot(((AHudWeaponIconOwner *)m_pIconOwner)->m_iPlayerIndex);
     T2GUITextureSection *pEntry = AInGameHud::ms_pSingleton->GetWeaponIcon(
-        AWeaponManager::ms_pSingleton->GetWeaponInSlot(((AHudWeaponIconOwner *)m_pIconOwner)->m_iUnk318, m_iUnkC0));
+        AWeaponManager::ms_pSingleton->GetWeaponInSlot(((AHudWeaponIconOwner *)m_pIconOwner)->m_iPlayerIndex, m_iSlot));
     m_pPicture2->SetPicture(pEntry);
     ShowCharacterPicture(0);
     ShowWeaponPicture(1);
-    m_fUnkC4 = 0.0f;
+    m_fShownTime = 0.0f;
 }
 
 void AHudWeaponIcon::ShowWeaponHeld()
 {
     ShowWeapon();
-    m_iUnkC8 = 1;
+    m_iWeaponHeld = 1;
 }
 
 void AHudWeaponIcon::ReleaseWeapon()
 {
-    m_iUnkC8 = 0;
+    m_iWeaponHeld = 0;
 }
 
 void AHudWeaponIcon::ShowCharacterPicture(TINT a_iShown)
@@ -250,23 +250,23 @@ void AHudWeaponIcon::SetCharacterAttachment(TINT a_iAnchor, TINT a_iPivot)
 
 void AHudWeaponIcon::SetCharacterMode(TINT a_iMode)
 {
-    if (m_iUnkCC != a_iMode) {
+    if (m_iCharacterMode != a_iMode) {
         T2GUITextureSection *pEntry;
         if (a_iMode == 0)
-            pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(((AHudWeaponIconOwner *)m_pIconOwner)->m_iUnk318);
+            pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(((AHudWeaponIconOwner *)m_pIconOwner)->m_iPlayerIndex);
         else
-            pEntry = AInGameHud::ms_pSingleton->GetCharacterBadIcon(((AHudWeaponIconOwner *)m_pIconOwner)->m_iUnk318);
+            pEntry = AInGameHud::ms_pSingleton->GetCharacterBadIcon(((AHudWeaponIconOwner *)m_pIconOwner)->m_iPlayerIndex);
         if (pEntry) {
             m_pPicture1->SetPicture(pEntry);
-            m_iUnkCC = a_iMode;
+            m_iCharacterMode = a_iMode;
         }
     }
 }
 
 void AHudWeaponIcon::SetFadeSpeed(TFLOAT a_fUnk)
 {
-    m_pPicture1->m_fUnk74 = a_fUnk;
-    m_pPicture2->m_fUnk74 = a_fUnk;
+    m_pPicture1->m_fMaxAlpha = a_fUnk;
+    m_pPicture2->m_fMaxAlpha = a_fUnk;
 }
 
 void AHudWeaponIcon::OnColourAnimationEnd()

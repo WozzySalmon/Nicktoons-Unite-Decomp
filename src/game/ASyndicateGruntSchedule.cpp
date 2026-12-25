@@ -55,7 +55,7 @@ void ASyndicateGruntSchedule::InitialiseClass()
     };
 
     const void *pList = s_aiASyndicateGruntScheduleFollowTasks;
-    g_oUnk80128100.m_iUnk0 = 0x22;
+    g_oUnk80128100.m_iFirstId = 0x22;
     g_oUnk80128100.Get(0x22)->SetSchedule(0x22, lbl_80197DE0, 1, pList, 0xB, "GruntSchedule_FollowMobSequence");
     g_oUnk80128100.Get(0x23)->SetSchedule(0x23, s_aASyndicateGruntScheduleFleeTasks, 5, pList, 0xB, "GruntSchedule_FleeSequence");
     g_oUnk80128100.Get(0x24)->SetSchedule(0x24, s_aASyndicateGruntScheduleShockTasks, 4, pList, 0xB, "GruntSchedule_ShockSequence");
@@ -77,7 +77,7 @@ TBOOL ASyndicateGruntSchedule::StartTask(TINT a_iUnk)
             ((ASyndicateGruntBehaviour *)m_pBehaviour)->GetRetreatPosition(&oPoint, 0);
             if (!m_pNavigator->BuildPath(oPoint, TNULL, 0.01f, 0)) {
                 m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x38);
-                ((ASyndicateGrunt *)((TUINT8 *)m_pOwner - 0x10))->m_iUnk40C = 1;
+                ((ASyndicateGrunt *)((TUINT8 *)m_pOwner - 0x10))->m_iWantsRetreat = 1;
                 return TTRUE;
             }
         }
@@ -89,7 +89,7 @@ TBOOL ASyndicateGruntSchedule::StartTask(TINT a_iUnk)
         return bResult;
     }
     case 0x3A:
-        static_cast<ASyndicateGrunt *>((ANTCharEntity *)m_pOwner)->m_iUnk40C = 0;
+        static_cast<ASyndicateGrunt *>((ANTCharEntity *)m_pOwner)->m_iWantsRetreat = 0;
         return TTRUE;
     case 0x3B:
     case 0x3C:
@@ -130,7 +130,7 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         break;
     case 0xF: {
         TFLOAT fDistance = ((AEnemyBehaviour *)m_pBehaviour)->GetSelectedEnemyDistanceSq();
-        TFLOAT fRange = g_pGruntData->m_pUnkC->m_fUnk4;
+        TFLOAT fRange = g_pGruntData->m_pRanges->m_fUnk4;
         TBOOL bInRange = TFALSE;
         if (fDistance <= fRange * fRange)
             bInRange = fDistance >= 0.0f;
@@ -154,7 +154,7 @@ void ASyndicateGruntSchedule::OnTaskFailed(TINT a_iUnk)
 TBOOL ASyndicateGruntSchedule::IsEnemyInMeleeRange()
 {
     ASyndicateGruntData *pData = g_pGruntData;
-    TFLOAT fRadius = pData->m_pUnk10->m_fUnk8;
+    TFLOAT fRadius = pData->m_pAttack->m_fUnk8;
     TVector4 oPoint;
     if (((AAIBehaviour *)m_pBehaviour)->GetEnemyPosition(&oPoint)) {
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pOwner;
@@ -169,31 +169,31 @@ TFLOAT ASyndicateGruntSchedule::GetAttackWaitTime()
 {
     ASyndicateGrunt *pGrunt = (ASyndicateGrunt *)((TUINT8 *)m_pOwner - 0x10);
     ANTCharEntity *pChar = (ANTCharEntity *)m_pOwner;
-    switch (pGrunt->m_iUnk400) {
+    switch (pGrunt->m_iGruntType) {
     case 0:
         switch (pChar->m_iWeapon) {
         case 6:
-            return g_pGruntData->m_pUnk8->m_fUnk4;
+            return g_pGruntData->m_pWaitTimes->m_fUnk4;
         case 7:
-            return g_pGruntData->m_pUnk8->m_fUnk0;
+            return g_pGruntData->m_pWaitTimes->m_fUnk0;
         default:
             return 0.5f;
         }
     case 1:
         switch (pChar->m_iWeapon) {
         case 6:
-            return g_pGruntData->m_pUnk8->m_fUnk14;
+            return g_pGruntData->m_pWaitTimes->m_fUnk14;
         case 7:
-            return g_pGruntData->m_pUnk8->m_fUnk0;
+            return g_pGruntData->m_pWaitTimes->m_fUnk0;
         default:
             return 0.5f;
         }
     case 2:
         switch (pChar->m_iWeapon) {
         case 6:
-            return g_pGruntData->m_pUnk8->m_fUnk4;
+            return g_pGruntData->m_pWaitTimes->m_fUnk4;
         case 7:
-            return g_pGruntData->m_pUnk8->m_fUnk8;
+            return g_pGruntData->m_pWaitTimes->m_fUnk8;
         default:
             return 0.5f;
         }
@@ -205,8 +205,8 @@ TFLOAT ASyndicateGruntSchedule::GetAttackWaitTime()
 void *ASyndicateGruntSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80128100.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk80128100.m_iUnk0 + 6);
+    if (a_iUnk >= g_oUnk80128100.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk80128100.m_iFirstId + 6);
     if (bInRange)
         return g_oUnk80128100.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);

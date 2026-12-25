@@ -31,8 +31,8 @@ extern const TFLOAT lbl_80198398;
 TDEFINE_CLASS_NORUNTIME(AShield, ANTWorldEntityAnimated, 0x10000, 1);
 
 AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_pOwner, TFLOAT a_fUnk)
-    : ANTWorldEntityAnimated(a_rName), m_iShieldUp(0), m_pProtected(static_cast<ANTWorldEntity *>(a_pOwner)), m_iUnk164(0),
-      m_iSound(-1), m_iUnk170(-1), m_fUnk174(a_fUnk)
+    : ANTWorldEntityAnimated(a_rName), m_iShieldUp(0), m_pProtected(static_cast<ANTWorldEntity *>(a_pOwner)), m_iPhase(0),
+      m_iSound(-1), m_iHumCue(-1), m_fSize(a_fUnk)
 {
     ANTWorldEntityAnimated::SetMatrix(TMatrix44::IDENTITY);
     m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
@@ -140,8 +140,8 @@ void AShield::Lower()
 void AShield::SetHumSound(TBOOL a_bSet)
 {
     if (a_bSet == 1) {
-        if (m_iUnk170 != -1 && m_iSound == -1)
-            m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk170, *(TVector3 *)&m_vTranslation, -1.0f);
+        if (m_iHumCue != -1 && m_iSound == -1)
+            m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(m_iHumCue, *(TVector3 *)&m_vTranslation, -1.0f);
     } else if (m_iSound != -1) {
         ASoundManager::ms_pSingleton->StopCue(m_iSound);
         m_iSound = -1;
@@ -165,7 +165,7 @@ void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             AShieldEffect *pEffect = FindFreeEffect();
             if (pEffect) {
                 TVector4 v(m_vTranslation);
-                v.y += m_fUnk174 * -0.65f;
+                v.y += m_fSize * -0.65f;
                 pEffect->Start(v, a_pOut, a_pUnk);
                 if (m_pProtected->IsA(&APlayerEntity::ms_oClass)) {
                     if (IsEnemyAttack(a_iUnk) == 1) {
@@ -225,7 +225,7 @@ AShieldEffect *AShield::FindFreeEffect()
 TBOOL AShield::HasEffectFor(void *a_pUnk)
 {
     for (TINT i = 0; i < 3; i++) {
-        if (m_apEffects[i]->m_iUnk14 == (TINT)a_pUnk)
+        if (m_apEffects[i]->m_iAttacker == (TINT)a_pUnk)
             return 1;
     }
     return 0;
@@ -235,7 +235,7 @@ void AShield::SetPosition(const TVector4 &a_rcPosition)
 {
     ANTWorldEntityAnimated::SetPosition(a_rcPosition);
     TVector4 v(a_rcPosition);
-    v.y += m_fUnk174 * -0.65f;
+    v.y += m_fSize * -0.65f;
     m_pCollision->m_vCentre = v;
     m_pModel168->SetPosition(v);
     AShieldEffect **pp = m_apEffects;

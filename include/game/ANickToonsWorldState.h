@@ -158,21 +158,21 @@ public:
     AHudElement *m_pUnk60;  // 0x60
     TUnk7F071634 *m_pViewport; // 0x64
     TINT m_iUnk68;          // 0x68
-    TFLOAT m_fUnk6C;        // 0x6C
+    TFLOAT m_fPlayTime;        // 0x6C
     TFLOAT m_fUnk70;        // 0x70
-    TINT m_iUnk74;          // 0x74
+    TINT m_iQuitLevel;          // 0x74
     TINT m_iUnk78;          // 0x78
-    TFLOAT m_fUnk7C;        // 0x7C
-    TINT m_iUnk80;          // 0x80
+    TFLOAT m_fFade;        // 0x7C
+    TINT m_iFadeMode;          // 0x80
     TFLOAT m_fUnk84;        // 0x84
-    TINT m_iUnk88;          // 0x88
-    TINT m_iUnk8C;          // 0x8C
-    TINT m_iUnk90;          // 0x90
+    TINT m_iLevelCompleted;          // 0x88
+    TINT m_iRestartLevel;          // 0x8C
+    TINT m_iShowWeaponUpgrades;          // 0x90
     TINT m_iUnk94;          // 0x94
     TINT m_iUnk98;          // 0x98
-    TFLOAT m_fUnk9C;        // 0x9C
-    TINT m_iUnkA0;          // 0xA0
-    TINT m_iUnkA4;          // 0xA4
+    TFLOAT m_fEndDelay;        // 0x9C
+    TINT m_iUpgradesShown;          // 0xA0
+    TINT m_iScoresShown;          // 0xA4
     TINT m_iSavedHudFlags;          // 0xA8
     void *m_pLetterBox;         // 0xAC
     void *m_pScrew;         // 0xB0

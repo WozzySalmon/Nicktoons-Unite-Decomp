@@ -13,8 +13,8 @@
 // --- AUpgradeSavePanel ---
 
 AUpgradeSavePanel::AUpgradeSavePanel(AWeaponUpgradeState *a_pState, TINT a_iUnk)
-    : AUpgradePanel(a_pState), m_iUnk50(13), m_iUnk90(g_oTheApp.m_unk70), m_iUnk94(0), m_iUnk98(a_iUnk),
-      m_pUnk9C(TNULL), m_iAnswer(0)
+    : AUpgradePanel(a_pState), m_iUnk50(13), m_iSaveSlot(g_oTheApp.m_iSaveSlot), m_iUnk94(0), m_iUnk98(a_iUnk),
+      m_pSaveState(TNULL), m_iAnswer(0)
 {
     OpenSaveState();
 }
@@ -35,9 +35,9 @@ void AUpgradeSavePanel::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iAnswer != 0) {
         if (m_iAnswer == 1) {
-            m_pUnk4C->OnAnswer(7);
+            m_pState->OnAnswer(7);
         } else {
-            m_pUnk4C->OnAnswer(m_iUnk98 != 0 ? 6 : 7);
+            m_pState->OnAnswer(m_iUnk98 != 0 ? 6 : 7);
         }
     }
 }
@@ -45,9 +45,9 @@ void AUpgradeSavePanel::Tick(TFLOAT a_fDeltaTime)
 void AUpgradeSavePanel::OpenSaveState()
 {
     AGoddardSaveState *pState = new AGoddardSaveState();
-    m_pUnk9C = pState;
+    m_pSaveState = pState;
     pState->SetOpener((TINT)this);
-    AGameStateController::ms_pSingleton->Unk7F011918(m_pUnk9C);
+    AGameStateController::ms_pSingleton->Unk7F011918(m_pSaveState);
 }
 
 TBOOL AUpgradeSavePanel::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)

@@ -137,7 +137,7 @@ TBOOL AControllerMessageScreen::OnDeviceInserted(void *a_pUnk)
     TInputDevice *pDevice = static_cast<TInputDevice *>(a_pUnk);
     ADeviceCommand oCommand = MakeNoDeviceCommand(pDevice);
     TBOOL bClose;
-    if (AJoinManager::ms_pSingleton->m_iUnkEC == 0)
+    if (AJoinManager::ms_pSingleton->m_iJoinMode == 0)
         bClose = RejoinDevice(AInputDeviceManager::ms_pSingleton->GetCommandFor(pDevice)) == TTRUE;
     else
         bClose = TTRUE;
@@ -159,7 +159,7 @@ TBOOL AControllerMessageScreen::OnDeviceRemoved(void *a_pUnk)
     TInputDevice *pDevice = static_cast<TInputDevice *>(a_pUnk);
     AJoinManager *pManager = AJoinManager::ms_pSingleton;
     ADeviceCommand oCommand = MakeCommand(pDevice);
-    if (pManager->m_iUnkEC == 0 || AJoinManager::ms_pSingleton->m_iUnkEC == 1) {
+    if (pManager->m_iJoinMode == 0 || AJoinManager::ms_pSingleton->m_iJoinMode == 1) {
         if (pManager->HasJoined(AInputDeviceManager::ms_pSingleton->GetCommandFor(pDevice))) {
             if (pDevice->IsA(&TInputDeviceController::ms_oClass) == TTRUE) {
                 if (APlayerManager::IsSingletonCreated() == TTRUE)
@@ -180,17 +180,17 @@ TBOOL AControllerMessageScreen::OnDeviceRemoved(void *a_pUnk)
 TBOOL AControllerMessageScreen::RejoinDevice(ADeviceCommand a_oCommand)
 {
     AJoinManager *pManager = AJoinManager::ms_pSingleton;
-    if (pManager->m_iUnkEC != 0)
+    if (pManager->m_iJoinMode != 0)
         return TFALSE;
     TINT iPlayer = 5;
     pManager->TakeLost(a_oCommand, &iPlayer);
     if (APlayerManager::IsSingletonCreated() == TTRUE)
-        APlayerManager::ms_pSingleton->SetController(iPlayer, AInputDeviceManager::ms_pSingleton->FindDevice(a_oCommand.m_iUnk04, a_oCommand.m_iUnk00));
+        APlayerManager::ms_pSingleton->SetController(iPlayer, AInputDeviceManager::ms_pSingleton->FindDevice(a_oCommand.m_iUnk04, a_oCommand.m_iPort));
     ADeviceCommand oNext;
     ClearCommand(&oNext);
-    if (pManager->m_oUnk04.IsEmpty() == TTRUE)
+    if (pManager->m_oLostDevices.IsEmpty() == TTRUE)
         return TTRUE;
-    oNext = pManager->m_oUnk04.Back().GetCommand();
+    oNext = pManager->m_oLostDevices.Back().GetCommand();
     AControllerLostScreen *pScreen = new AControllerLostScreen(m_pState, oNext);
     pScreen->SetDevice(m_pDevice);
     SwitchTo(pScreen);

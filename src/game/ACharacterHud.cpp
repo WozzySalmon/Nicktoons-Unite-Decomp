@@ -64,11 +64,11 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
                            TINT a_iNamePivot, TINT a_iIndex)
 {
     m_pRoot = TNULL;
-    m_pUnk54 = TNULL;
-    m_pUnk58 = TNULL;
-    m_pUnk5C = TNULL;
+    m_pCharacterIcon = TNULL;
+    m_pHealthIcon = TNULL;
+    m_pEnergyIcon = TNULL;
     m_pBarHolder = TNULL;
-    m_pUnk64 = TNULL;
+    m_pWeaponIcon = TNULL;
     m_pWeaponHolder = TNULL;
     m_pName = TNULL;
     m_pFont = TNULL;
@@ -80,10 +80,10 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     Unk7F2AC9D8(a_fWidth, a_fHeight);
 
     const TCHAR *szArrow = "SelectArrow";
-    m_pUnk54 = new AHudCharacterIcon(a_pOwner, szArrow);
-    m_pUnk54->SetAttachment(4, 4);
+    m_pCharacterIcon = new AHudCharacterIcon(a_pOwner, szArrow);
+    m_pCharacterIcon->SetAttachment(4, 4);
     TFLOAT fW, fH;
-    m_pUnk54->GetDimensions(fW, fH);
+    m_pCharacterIcon->GetDimensions(fW, fH);
 
     m_pRoot = new T2GUIRectangle();
     m_pRoot->Create(fW, fH);
@@ -98,28 +98,28 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     m_pBarHolder->SetAttachment(5, 5);
     m_pBarHolder->Show();
 
-    m_pUnk58 = new AHudHealthIcon(a_pOwner, szBar, a_iIndex);
-    m_pUnk58->SetAttachment(3, 3);
-    m_pUnk58->SetFrontColour(Unk7F211480Colour(pBlock->m_fUnk40, pBlock->m_fUnk44, pBlock->m_fUnk48, 1.0f));
-    m_pUnk58->SetBackColour(Unk7F211480Colour(pBlock->m_fUnk58, pBlock->m_fUnk5C, pBlock->m_fUnk60, 1.0f));
+    m_pHealthIcon = new AHudHealthIcon(a_pOwner, szBar, a_iIndex);
+    m_pHealthIcon->SetAttachment(3, 3);
+    m_pHealthIcon->SetFrontColour(Unk7F211480Colour(pBlock->m_fUnk40, pBlock->m_fUnk44, pBlock->m_fUnk48, 1.0f));
+    m_pHealthIcon->SetBackColour(Unk7F211480Colour(pBlock->m_fUnk58, pBlock->m_fUnk5C, pBlock->m_fUnk60, 1.0f));
 
-    m_pUnk5C = new AHudEnergyIcon(a_pOwner, szBar, a_iIndex);
-    m_pUnk5C->SetAttachment(5, 5);
-    m_pUnk5C->SetFrontColour(Unk7F211480Colour(pBlock->m_fUnk4C, pBlock->m_fUnk50, pBlock->m_fUnk54, 1.0f));
-    m_pUnk5C->SetBackColour(Unk7F211480Colour(pBlock->m_fUnk58, pBlock->m_fUnk5C, pBlock->m_fUnk60, 1.0f));
-    m_pBarHolder->AddChildTail(m_pUnk58);
-    m_pBarHolder->AddChildTail(m_pUnk5C);
+    m_pEnergyIcon = new AHudEnergyIcon(a_pOwner, szBar, a_iIndex);
+    m_pEnergyIcon->SetAttachment(5, 5);
+    m_pEnergyIcon->SetFrontColour(Unk7F211480Colour(pBlock->m_fUnk4C, pBlock->m_fUnk50, pBlock->m_fUnk54, 1.0f));
+    m_pEnergyIcon->SetBackColour(Unk7F211480Colour(pBlock->m_fUnk58, pBlock->m_fUnk5C, pBlock->m_fUnk60, 1.0f));
+    m_pBarHolder->AddChildTail(m_pHealthIcon);
+    m_pBarHolder->AddChildTail(m_pEnergyIcon);
 
     m_pWeaponHolder = new T2GUIRectangle();
     m_pWeaponHolder->Create(fW * pBlock->m_fPowerWidth, fH);
     m_pWeaponHolder->SetAttachment(3, 3);
     m_pWeaponHolder->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
     m_pWeaponHolder->Show();
-    m_pUnk64 = new AHudWeaponIcon(m_pOwner, -a_fAngle);
-    m_pUnk64->SetAttachment(4, 4);
-    m_pWeaponHolder->AddChildTail(m_pUnk64);
+    m_pWeaponIcon = new AHudWeaponIcon(m_pOwner, -a_fAngle);
+    m_pWeaponIcon->SetAttachment(4, 4);
+    m_pWeaponHolder->AddChildTail(m_pWeaponIcon);
 
-    m_pRoot->AddChildTail(m_pUnk54);
+    m_pRoot->AddChildTail(m_pCharacterIcon);
     m_pRoot->AddChildTail(m_pBarHolder);
     m_pRoot->AddChildTail(m_pWeaponHolder);
     m_pRoot->m_oTransform.Rotate(a_fAngle);
@@ -132,7 +132,7 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     m_pName->SetUpText((TINT)m_pFont, wszName, m_pFont->GetWidth(wszName, 1.0f));
     m_pName->SetAttachment(a_iNameAnchor, a_iNamePivot);
     m_pName->Show();
-    m_pName->m_fUnk84 = pBlock->m_fUnk228;
+    m_pName->m_fAlphaDelay = pBlock->m_fUnk228;
     m_pName->m_fAlphaSpeed = pBlock->m_fUnk22C;
     TBOOL bCreated = APlayerManager::IsSingletonCreated();
     if (bCreated == TTRUE && iPlayer != 4)
@@ -141,23 +141,23 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     T2GUITransform &rTrans = m_pName->m_oTransform;
     rTrans.SetTranslation(rTrans.m_aVectors[2].x + a_vNameOffset.x, rTrans.m_aVectors[2].y + a_vNameOffset.y);
     m_oTransform.Scale(pBlock->m_fNameScale, pBlock->m_fNameScale);
-    m_pUnk64->ScaleWeaponPicture(pBlock->m_fUnkF4);
+    m_pWeaponIcon->ScaleWeaponPicture(pBlock->m_fUnkF4);
     Show();
 }
 
 ACharacterHud::~ACharacterHud()
 {
-    if (m_pUnk5C) {
-        m_pUnk5C->RemoveFromParent();
-        if (m_pUnk5C)
-            delete m_pUnk5C;
-        m_pUnk5C = TNULL;
+    if (m_pEnergyIcon) {
+        m_pEnergyIcon->RemoveFromParent();
+        if (m_pEnergyIcon)
+            delete m_pEnergyIcon;
+        m_pEnergyIcon = TNULL;
     }
-    if (m_pUnk58) {
-        m_pUnk58->RemoveFromParent();
-        if (m_pUnk58)
-            delete m_pUnk58;
-        m_pUnk58 = TNULL;
+    if (m_pHealthIcon) {
+        m_pHealthIcon->RemoveFromParent();
+        if (m_pHealthIcon)
+            delete m_pHealthIcon;
+        m_pHealthIcon = TNULL;
     }
     if (m_pBarHolder) {
         m_pBarHolder->RemoveFromParent();
@@ -165,11 +165,11 @@ ACharacterHud::~ACharacterHud()
             delete m_pBarHolder;
         m_pBarHolder = TNULL;
     }
-    if (m_pUnk64) {
-        m_pUnk64->RemoveFromParent();
-        if (m_pUnk64)
-            delete m_pUnk64;
-        m_pUnk64 = TNULL;
+    if (m_pWeaponIcon) {
+        m_pWeaponIcon->RemoveFromParent();
+        if (m_pWeaponIcon)
+            delete m_pWeaponIcon;
+        m_pWeaponIcon = TNULL;
     }
     if (m_pWeaponHolder) {
         m_pWeaponHolder->RemoveFromParent();
@@ -177,11 +177,11 @@ ACharacterHud::~ACharacterHud()
             delete m_pWeaponHolder;
         m_pWeaponHolder = TNULL;
     }
-    if (m_pUnk54) {
-        m_pUnk54->RemoveFromParent();
-        if (m_pUnk54)
-            delete m_pUnk54;
-        m_pUnk54 = TNULL;
+    if (m_pCharacterIcon) {
+        m_pCharacterIcon->RemoveFromParent();
+        if (m_pCharacterIcon)
+            delete m_pCharacterIcon;
+        m_pCharacterIcon = TNULL;
     }
     if (m_pRoot) {
         m_pRoot->RemoveFromParent();
@@ -204,62 +204,62 @@ void ACharacterHud::Tick(TFLOAT a_fDeltaTime)
 
 void ACharacterHud::ShowWeapon()
 {
-    m_pUnk64->ShowWeapon();
+    m_pWeaponIcon->ShowWeapon();
 }
 
 void ACharacterHud::ShowWeaponHeld()
 {
-    m_pUnk64->ShowWeaponHeld();
+    m_pWeaponIcon->ShowWeaponHeld();
 }
 
 void ACharacterHud::ReleaseWeapon()
 {
-    m_pUnk64->ReleaseWeapon();
+    m_pWeaponIcon->ReleaseWeapon();
 }
 
 void ACharacterHud::ShowCharacter()
 {
-    m_pUnk64->ShowCharacter();
+    m_pWeaponIcon->ShowCharacter();
 }
 
 void ACharacterHud::StartFades()
 {
-    m_pUnk54->StartFades();
-    m_pUnk58->StartIconFades();
-    m_pUnk5C->StartIconFades();
-    m_pUnk64->StartFades();
+    m_pCharacterIcon->StartFades();
+    m_pHealthIcon->StartIconFades();
+    m_pEnergyIcon->StartIconFades();
+    m_pWeaponIcon->StartFades();
 }
 
 void ACharacterHud::SetFadesRunning(TINT a_iRunning)
 {
-    m_pUnk54->SetFadesRunning(a_iRunning);
-    m_pUnk58->SetIconFadesRunning(a_iRunning);
-    m_pUnk5C->SetIconFadesRunning(a_iRunning);
-    m_pUnk64->SetFadesRunning(a_iRunning);
+    m_pCharacterIcon->SetFadesRunning(a_iRunning);
+    m_pHealthIcon->SetIconFadesRunning(a_iRunning);
+    m_pEnergyIcon->SetIconFadesRunning(a_iRunning);
+    m_pWeaponIcon->SetFadesRunning(a_iRunning);
 }
 
 void ACharacterHud::SetFadeSpeeds(TFLOAT a_fUnk)
 {
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
-    m_pUnk54->SetFaceFadeSpeed(pBlock->m_fUnk118);
-    m_pUnk54->SetTokenFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnk11C);
-    m_pUnk54->SetCountFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnk120);
-    m_pUnk54->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnk168);
-    m_pUnk58->SetFrontFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkB8);
-    m_pUnk58->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkBC);
-    m_pUnk5C->SetFrontFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkB8);
-    m_pUnk5C->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkBC);
-    m_pUnk64->SetFadeSpeed(a_fUnk);
+    m_pCharacterIcon->SetFaceFadeSpeed(pBlock->m_fUnk118);
+    m_pCharacterIcon->SetTokenFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnk11C);
+    m_pCharacterIcon->SetCountFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnk120);
+    m_pCharacterIcon->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnk168);
+    m_pHealthIcon->SetFrontFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkB8);
+    m_pHealthIcon->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkBC);
+    m_pEnergyIcon->SetFrontFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkB8);
+    m_pEnergyIcon->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkBC);
+    m_pWeaponIcon->SetFadeSpeed(a_fUnk);
 }
 
 void ACharacterHud::SetWeaponAttachment(TINT a_iAnchor, TINT a_iPivot)
 {
-    m_pUnk64->SetCharacterAttachment(a_iAnchor, a_iPivot);
+    m_pWeaponIcon->SetCharacterAttachment(a_iAnchor, a_iPivot);
 }
 
 void ACharacterHud::SetWeaponScale(TFLOAT a_fScale)
 {
-    m_pUnk64->ScaleCharacterPicture(a_fScale);
+    m_pWeaponIcon->ScaleCharacterPicture(a_fScale);
 }
 
 void ACharacterHud::UpdateName()

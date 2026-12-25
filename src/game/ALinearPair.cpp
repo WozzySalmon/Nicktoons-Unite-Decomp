@@ -27,21 +27,21 @@ TFLOAT ALinearPair::GetSpeed1() const
 void ALinearPair::Update(TFLOAT a_fDelta)
 {
     if (m_fSpeed1 != 0.0f) {
-        m_fUnk0 = m_fSpeed1 * a_fDelta + m_fUnk0;
-        while (m_fUnk0 > 1.0f) {
-            m_fUnk0 -= 1.0f;
+        m_fValue1 = m_fSpeed1 * a_fDelta + m_fValue1;
+        while (m_fValue1 > 1.0f) {
+            m_fValue1 -= 1.0f;
         }
-        while (m_fUnk0 < 0.0f) {
-            m_fUnk0 += 1.0f;
+        while (m_fValue1 < 0.0f) {
+            m_fValue1 += 1.0f;
         }
     }
     if (m_fSpeed2 != 0.0f) {
-        m_fUnk4 = m_fSpeed2 * a_fDelta + m_fUnk4;
-        while (m_fUnk4 > 1.0f) {
-            m_fUnk4 -= 1.0f;
+        m_fValue2 = m_fSpeed2 * a_fDelta + m_fValue2;
+        while (m_fValue2 > 1.0f) {
+            m_fValue2 -= 1.0f;
         }
-        while (m_fUnk4 < 0.0f) {
-            m_fUnk4 += 1.0f;
+        while (m_fValue2 < 0.0f) {
+            m_fValue2 += 1.0f;
         }
     }
 }

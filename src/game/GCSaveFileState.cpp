@@ -42,7 +42,7 @@ GCSaveFileState::GCSaveFileState(TINT a_iUnk)
     m_iFileNo = -1;
     m_iUnk100 = a_iUnk;
     m_fTime = 0.0f;
-    if (m_pSKU->m_iUnk98 >= 0 && a_iUnk)
+    if (m_pSKU->m_iFileNumber >= 0 && a_iUnk)
         m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3DA), 0.0f);
     else
         m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3C8), 0.0f);
@@ -67,7 +67,7 @@ GCSaveLoadState *GCSaveFileState::RunStep(TFLOAT a_fDeltaTime)
     m_fTime += a_fDeltaTime;
     switch (m_iStep) {
     case 0:
-        if (m_pSKU->m_iUnk98 >= 0)
+        if (m_pSKU->m_iFileNumber >= 0)
             SetStep(1);
         else
             SetStep(2);
@@ -125,7 +125,7 @@ void GCSaveFileState::SetStep(TINT a_iStep)
     m_iStep = a_iStep;
     switch (a_iStep) {
     case 1:
-        m_pSKU->m_iUnmountResult = fn_80034B4C(0, m_pSKU->m_iUnk98, &m_oFile);
+        m_pSKU->m_iUnmountResult = fn_80034B4C(0, m_pSKU->m_iFileNumber, &m_oFile);
         if (m_pSKU->m_iUnmountResult == 0)
             SetStep(3);
         else

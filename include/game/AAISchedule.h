@@ -8,7 +8,7 @@
 inline TFLOAT AAIScheduleManager::GetTaskTimeLimit() const
 {
     if (m_ppTasks != TNULL)
-        return (*m_ppTasks)[m_iUnk0].m_fUnk4;
+        return (*m_ppTasks)[m_iTaskIndex].m_fTimeLimit;
     return 0.0f;
 }
 

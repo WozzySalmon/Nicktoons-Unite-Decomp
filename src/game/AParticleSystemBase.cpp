@@ -6,8 +6,8 @@
 AParticleSystemBase::AParticleSystemBase()
 {
     m_uiCount = 0;
-    m_uiUnk2 = 0;
-    m_vUnk10 = TVector4::VEC_ZERO;
+    m_uiRenderCount = 0;
+    m_vEmitPosition = TVector4::VEC_ZERO;
     m_iUnk24 = 0;
     m_iUnk28 = 0;
 }
@@ -25,8 +25,8 @@ void AParticleSystemBase::SetCount(TINT a_iCount)
 {
     TUINT16 uiCount = a_iCount;
     m_uiCount = uiCount;
-    if (m_uiUnk2 > uiCount)
-        m_uiUnk2 = uiCount;
+    if (m_uiRenderCount > uiCount)
+        m_uiRenderCount = uiCount;
 }
 
 // The corners are in the order (left, top), (right, top), (left, bottom),
@@ -195,7 +195,7 @@ void CutCorners(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVec
 
 void AParticleSystemBase::Reset() { SetCount(0); }
 
-TBOOL AParticleSystemBase::IsInView() { return IsVisible(&m_vUnk10, 7.0f); }
+TBOOL AParticleSystemBase::IsInView() { return IsVisible(&m_vEmitPosition, 7.0f); }
 
 TBOOL AParticleSystemBase::IsVisible(const TVector4 *a_pCentre, TFLOAT a_fRadius)
 {
@@ -215,7 +215,7 @@ TBOOL AParticleSystemBase::IsVisible(const TVector4 *a_pCentre, TFLOAT a_fRadius
 inline TINT AParticleSystemBase::GetDataSize(TINT a_iCount) { return a_iCount * 4; }
 inline TUINT16 AParticleSystemBase::GetCount() { return m_uiCount; }
 inline TINT AParticleSystemBase::Unk7F2220C4() { return 0; }
-inline void AParticleSystemBase::SetUnk2(TUINT16 a_uiValue) { m_uiUnk2 = a_uiValue; }
+inline void AParticleSystemBase::SetUnk2(TUINT16 a_uiValue) { m_uiRenderCount = a_uiValue; }
 inline TFLOAT AParticleSystemBase::Unk7F2220D4() { return 1.0f / 90000.0f; }
 inline void AParticleSystemBase::Unk7F2220E0(TFLOAT, TFLOAT) {}
 inline TINT AParticleSystemBase::Unk7F2220E4() { return 0; }

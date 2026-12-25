@@ -57,9 +57,9 @@ public:
     // ADoomsdayTrooper).
     TFLOAT UnkStrippedMinusOne() TSTRIPPED;
 
-    TINT m_iUnk400; // 0x400
-    TINT m_iUnk404; // 0x404: set to 1 by AMiniFleabotBehaviour's slot 57
-    TINT m_iUnk408; // 0x408
+    TINT m_iJumping; // 0x400
+    TINT m_iJumpsToLure; // 0x404: set to 1 by AMiniFleabotBehaviour's slot 57
+    TINT m_iJumpsBack; // 0x408
     TINT m_iLineOfSight; // 0x40C: the line-of-sight flag
     TINT m_iFootBone; // 0x410: the "c_r_foot" locator
     TINT m_iGunBone; // 0x414: the "ch_locator_gun" locator

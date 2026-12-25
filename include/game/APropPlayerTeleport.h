@@ -48,7 +48,7 @@ public:
 
     TVector4 m_vRespawnPoint;                            // 0xD0, "RespawnPoint"
     T2Vector<ATeleportEntry, 8> m_oPlayers;    // 0xE0..0x123
-    TINT m_iUnk124;                               // 0x124
+    TINT m_iArmed;                               // 0x124
     TINT m_iTriggerOnce; // 0x128: "TriggerOnce"
     TINT m_iForceUnshadow; // 0x12C: "ForceUnshadow"
     TFLOAT m_fDelay;                             // 0x130, "Delay"

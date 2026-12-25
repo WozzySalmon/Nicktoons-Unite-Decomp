@@ -18,16 +18,16 @@ public:
     TFLOAT GetValue1() const TSTRIPPED;
     TFLOAT GetValue2() const TSTRIPPED;
 
-    TFLOAT m_fUnk0; // 0x0
-    TFLOAT m_fUnk4; // 0x4
+    TFLOAT m_fValue1; // 0x0
+    TFLOAT m_fValue2; // 0x4
 
     virtual ~AAnimatedPair() {} // slot 1, vtable pointer at 0x8
     virtual void Update(TFLOAT a_fDelta) = 0; // slot 2: __pure_virtual in the base vtable
     virtual void Reset(); // slot 3
 };
 
-inline TFLOAT AAnimatedPair::GetValue1() const { return m_fUnk0; }
-inline TFLOAT AAnimatedPair::GetValue2() const { return m_fUnk4; }
+inline TFLOAT AAnimatedPair::GetValue1() const { return m_fValue1; }
+inline TFLOAT AAnimatedPair::GetValue2() const { return m_fValue2; }
 
 class ALinearPair : public AAnimatedPair {
 public:

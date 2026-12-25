@@ -24,17 +24,17 @@ public:
 
 class TUnk7F049C5CTex {
 public:
-    const void *m_iUnk00;  // 0x0: stream 0
-    const void *m_iUnk04;  // 0x4: stream 1
-    const void *m_iUnk08;  // 0x8: stream 2
-    TUnk7F049A14Entry *m_pUnk0C; // 0xC
-    TINT m_iUnk10;         // 0x10
+    const void *m_iPositions;  // 0x0: stream 0
+    const void *m_iNormals;  // 0x4: stream 1
+    const void *m_iUVs;  // 0x8: stream 2
+    TUnk7F049A14Entry *m_pMatrices; // 0xC
+    TINT m_iNumMatrices;         // 0x10
     TUINT8 m_aUnk14[0x4];  // 0x14..0x17
     TUnk7F049C5CTable *m_pTable; // 0x18
-    TUINT8 m_bUnk1C;       // 0x1C
-    TUINT8 m_bUnk1D;       // 0x1D
-    TUINT8 m_bUnk1E;       // 0x1E
-    TUINT8 m_bUnk1F;       // 0x1F
+    TUINT8 m_bPositionFraction;       // 0x1C
+    TUINT8 m_bPositionStride;       // 0x1D
+    TUINT8 m_bNormalStride;       // 0x1E
+    TUINT8 m_bUVStride;       // 0x1F
     TUnk7F049C5CTex *m_pUnk20; // 0x20
 };
 

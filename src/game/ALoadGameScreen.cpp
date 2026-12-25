@@ -38,7 +38,7 @@ void ALoadGameScreen::Update(TFLOAT a_fDeltaTime)
         TUtil::MemCopy(g_oTheApp.m_pProgress, &m_pMemory->m_pSaveData->GetSlot(m_iSlot)->m_oData, sizeof(AGameProgress));
         ATokenManager::ms_pSingleton->LoadFromSave();
         ALivesManager::ms_pSingleton->LoadFromSave();
-        g_oTheApp.m_unk70 = m_iSlot;
+        g_oTheApp.m_iSaveSlot = m_iSlot;
 
         if (m_pMemory->m_pSaveData->GetSlot(m_iSlot)->m_iState == 0) {
             if (m_pMemory)

@@ -48,27 +48,27 @@ public:
     // Strings left in this unit's .rodata by inline functions whose code
     // the original linker removed. No function here calls them.
 
-    TINT m_iUnk10;              // 0x10
-    TINT m_iUnk14;              // 0x14
-    TINT m_iUnk18;              // 0x18
-    TINT m_iUnk1C;              // 0x1C
+    TINT m_iRightGloveBone;              // 0x10
+    TINT m_iLeftGloveBone;              // 0x14
+    TINT m_iRightHandBone;              // 0x18
+    TINT m_iLeftHandBone;              // 0x1C
     TFLOAT m_fGloveScale;            // 0x20
-    TINT m_iUnk24;              // 0x24
+    TINT m_iPunching;              // 0x24
     TRef<AModelInstance> m_pLeftGlove;  // 0x28
     TRef<AModelInstance> m_pRightGlove;  // 0x2C
     TINT m_iRightBone;              // 0x30
     TINT m_iLeftBone;              // 0x34
     TINT m_iUnk38;              // 0x38
-    TINT m_iUnk3C;              // 0x3C
+    TINT m_iInflating;              // 0x3C
     AMissileEffect *m_pRightRibbon;     // 0x40
     AMissileEffect *m_pLeftRibbon;     // 0x44
     AParticleEmitter *m_pEmitter;  // 0x48
     TFLOAT m_fLeftScale;            // 0x4C
     TFLOAT m_fRightScale;            // 0x50
-    TINT m_iUnk54;              // 0x54
+    TINT m_iMainLocatorBone;              // 0x54
     TRef<AModelInstance> m_apTrailModels[2]; // 0x58
     TFLOAT m_afTrailTimes[2];        // 0x60
-    TINT m_iUnk68;              // 0x68
+    TINT m_iEffectsActive;              // 0x68
     TFLOAT m_fScaleSpeed;            // 0x6C
     void *m_pMatrixBuffer;             // 0x70
 };

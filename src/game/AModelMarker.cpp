@@ -54,11 +54,11 @@ void AModelMarker::CreateModel(TPString8 a_oName)
 void AModelMarker::CreateAnimation()
 {
     ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
-    m_pUnk38 = new ANamedAnimation(&g_oGlobalAllocator);
+    m_pDefaultAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk38->Create(&g_strAnimDefault, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
-    pSet->AddAnimation(m_pUnk38);
+    m_pDefaultAnimation->Create(&g_strAnimDefault, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
+    pSet->AddAnimation(m_pDefaultAnimation);
 }
 
 void AModelMarker::Reset()
@@ -75,7 +75,7 @@ void AModelMarker::UpdateModel()
     oModel->SetScale(TVector4(fScale, fScale, fScale, 1.0f));
     {
         TRef<AModelInstance> oModel2(m_pAnimatable->GetModelRef());
-        oModel2->SetOpacity(m_fUnk10);
+        oModel2->SetOpacity(m_fOpacity);
     }
     oModel->UpdateBillboard();
 }

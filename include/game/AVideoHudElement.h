@@ -24,7 +24,7 @@ public:
     virtual void Unk07();
     virtual void Unk08();
 
-    TUINT32 m_uiUnk0C;      // 0xC
+    TUINT32 m_uiShown;      // 0xC
     TUINT32 m_uiUnk10;      // 0x10
     TUINT8 m_aUnk14[0xC];   // 0x14
     TVector4 m_vec20;       // 0x20

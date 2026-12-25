@@ -18,7 +18,7 @@ public:
     virtual void Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime);
 
     TUINT8 m_aUnk14[0xC]; // 0x14: padding (the original aligns the vector to 16)
-    TVector4 m_vUnk20;    // 0x20
+    TVector4 m_vGravity;    // 0x20
 };
 
 #endif

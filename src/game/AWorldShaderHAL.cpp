@@ -64,10 +64,10 @@ TBOOL AWorldShaderHAL::Create()
 {
     TMutexLock oLock(g_pWorldShaderMutex);
 
-    m_oUnk20.Create(this, -2000);
-    m_oUnk34.Create(this, 100);
-    m_oUnk48.Create(this, 110);
-    m_oUnk5C.Create(this, 150);
+    m_oOpaqueOrderTable.Create(this, -2000);
+    m_oAlphaOrderTable.Create(this, 100);
+    m_oAdditiveOrderTable.Create(this, 110);
+    m_oLateOrderTable.Create(this, 150);
 
     m_uiUnk70 = 0;
     Validate();
@@ -105,8 +105,8 @@ void AWorldShaderHAL::Flush()
     TRenderInterface::GetSingleton()->GetCurrentContext();
     Unk8003E07C(1, 3, 1);
     Unk8003DFD0(1, 4, 5, 0xF);
-    m_oUnk20.Render();
-    m_oUnk34.Render();
+    m_oOpaqueOrderTable.Render();
+    m_oAlphaOrderTable.Render();
     Unk8003E0B0(1);
 }
 
@@ -150,7 +150,7 @@ void AWorldShaderHAL::EndFlush()
 
 AWorldMaterialHAL::AWorldMaterialHAL()
 {
-    m_pUnk5C = TNULL;
+    m_pOrderTable = TNULL;
 }
 
 TBOOL AWorldMaterialHAL::Create(BLENDMODE a_eBlendMode)
@@ -167,13 +167,13 @@ void AWorldMaterialHAL::OnDestroy()
 
 void AWorldMaterialHAL::SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnk)
 {
-    if (a_pOrderTable != m_pUnk5C) {
-        if (m_pUnk5C != TNULL) {
-            m_pUnk5C->DeregisterMaterial(m_pRegMaterial);
+    if (a_pOrderTable != m_pOrderTable) {
+        if (m_pOrderTable != TNULL) {
+            m_pOrderTable->DeregisterMaterial(m_pRegMaterial);
         }
         if (a_pOrderTable != TNULL)
             a_pOrderTable->RegisterMaterial(this);
-        m_pUnk5C = a_pOrderTable;
+        m_pOrderTable = a_pOrderTable;
     }
 }
 
@@ -183,25 +183,25 @@ void AWorldMaterialHAL::SetBlendMode(BLENDMODE a_eBlendMode)
 
     switch (iMode) {
     case 0:
-        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oUnk20);
+        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oOpaqueOrderTable);
         break;
     case 1:
-        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oUnk34);
+        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oAlphaOrderTable);
         break;
     case 2:
-        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oUnk48);
+        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oAdditiveOrderTable);
         break;
     case 3:
-        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oUnk34);
+        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oAlphaOrderTable);
         break;
     case 4:
-        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oUnk34);
+        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oAlphaOrderTable);
         break;
     case 5:
-        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oUnk34);
+        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oAlphaOrderTable);
         break;
     case 6:
-        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oUnk5C);
+        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oLateOrderTable);
         break;
     }
     AWorldMaterial::SetBlendMode(iMode);
@@ -321,7 +321,7 @@ void AWorldMaterialHAL::PostRender()
 
 AWorldMeshHAL::AWorldMeshHAL()
 {
-    m_pUnk14 = TNULL;
+    m_pMeshData = TNULL;
 }
 
 TBOOL AWorldMeshHAL::Render()
@@ -347,8 +347,8 @@ TBOOL AWorldMeshHAL::Render()
         }
 
         lbl_801957E8 = 1;
-        TSphere oSphere(m_pUnk14->m_oSphere.m_Origin.x, m_pUnk14->m_oSphere.m_Origin.y,
-                        m_pUnk14->m_oSphere.m_Origin.z, m_pUnk14->m_oSphere.m_fRadius);
+        TSphere oSphere(m_pMeshData->m_oSphere.m_Origin.x, m_pMeshData->m_oSphere.m_Origin.y,
+                        m_pMeshData->m_oSphere.m_Origin.z, m_pMeshData->m_oSphere.m_fRadius);
         iClip = TRenderContext::CullSphereToFrustum(oSphere, lbl_800EF4D0, 0x3F, -1);
         if (iClip == -1)
             return TTRUE;
@@ -371,7 +371,7 @@ TBOOL AWorldMeshHAL::Render()
 
 void AWorldShaderHAL::ApplyLight()
 {
-    Unk8003E2D0((TINT)m_oUnk20.m_pNext, (TINT)m_oUnk20.m_pPrev);
+    Unk8003E2D0((TINT)m_oOpaqueOrderTable.m_pNext, (TINT)m_oOpaqueOrderTable.m_pPrev);
 }
 
 void AWorldShaderHAL::Render(void *a_pRenderPacket)
@@ -386,9 +386,9 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
             Unk8003E870(0);
     }
 
-    AWorldMeshData *pUnk = ((AWorldMeshHAL *)pPacket->m_pMesh)->m_pUnk14;
+    AWorldMeshData *pUnk = ((AWorldMeshHAL *)pPacket->m_pMesh)->m_pMeshData;
     TBOOL bFlag = TTRUE;
-    if ((pPacket->m_pUnk54->m_Flags & 8) == 0)
+    if ((pPacket->m_pMaterial->m_Flags & 8) == 0)
         bFlag = TFALSE;
     if (bFlag)
         Unk8003E1E4(1, 0xFF);
@@ -399,15 +399,15 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     GXColor oColour = { 0xFF, 0xFF, 0xFF, pPacket->m_ucAlpha };
     Unk8003D824(1, oColour);
     Unk8003972C();
-    Unk80038EA4(9, pUnk->m_auiUnk30[1]);
-    Unk80038EA4(0xB, pUnk->m_auiUnk30[2]);
-    Unk80038EA4(0xD, pUnk->m_auiUnk30[3]);
-    Unk80039764(0, 9, 1, 3, pUnk->m_auiUnk30[0]);
+    Unk80038EA4(9, pUnk->m_auiArrayStrides[1]);
+    Unk80038EA4(0xB, pUnk->m_auiArrayStrides[2]);
+    Unk80038EA4(0xD, pUnk->m_auiArrayStrides[3]);
+    Unk80039764(0, 9, 1, 3, pUnk->m_auiArrayStrides[0]);
     Unk80039764(0, 0xB, 0, 0, 0);
     Unk80039764(0, 0xD, 1, 3, 8);
-    Unk80039F48(9, pUnk->m_apUnk10[0], 6);
-    Unk80039F48(0xB, pUnk->m_apUnk10[2], 2);
-    Unk80039F48(0xD, pUnk->m_apUnk10[1], 4);
+    Unk80039F48(9, pUnk->m_apVertexArrays[0], 6);
+    Unk80039F48(0xB, pUnk->m_apVertexArrays[2], 2);
+    Unk80039F48(0xD, pUnk->m_apVertexArrays[1], 4);
     Unk80039F8C();
 
     TGXMatrix oModelView;
@@ -420,8 +420,8 @@ TBOOL AWorldMeshHAL::Create(AWorldMeshData *a_pUnk)
 {
     m_bUnk18 = 0;
     Validate();
-    m_pUnk14 = a_pUnk;
-    Unk80015714(a_pUnk->m_pUnk20, a_pUnk->m_uiCacheSize);
+    m_pMeshData = a_pUnk;
+    Unk80015714(a_pUnk->m_pCacheStart, a_pUnk->m_uiCacheSize);
     m_State |= State_Created;
     return TTRUE;
 }

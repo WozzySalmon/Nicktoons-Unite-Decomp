@@ -57,19 +57,19 @@ public:
     AWalkerGrabBeam m_oGrabBeam;                  // 0x6F0
     AWalkerChains m_oChains;                  // 0x780
     AWalkerShield m_oShield890;              // 0x890
-    TINT m_iUnkA50;                          // 0xA50
-    TINT m_iUnkA54;                          // 0xA54
+    TINT m_iPlayerCaught;                          // 0xA50
+    TINT m_iAttacking;                          // 0xA54
     TINT m_iBoneA58;                         // 0xA58: "c_r_foot"
     TINT m_iBoneA5C;                         // 0xA5C: "c_l_finger0"
     TINT m_iBoneA60;                         // 0xA60: "c_r_finger0"
     TINT m_iBoneA64;                         // 0xA64: "c_l_hand"
     TINT m_iBoneA68;                         // 0xA68: "c_head"
-    TINT m_iUnkA6C;                          // 0xA6C
-    TINT m_iUnkA70;                          // 0xA70
+    TINT m_iHitCount;                          // 0xA6C
+    TINT m_iDamageLeft;                          // 0xA70
     TINT m_iCurrentPoint;                          // 0xA74: the current point index
-    TFLOAT m_fUnkA78;                        // 0xA78
+    TFLOAT m_fPhaseTime;                        // 0xA78
     TFLOAT m_fUnkA7C;                        // 0xA7C
-    TVector4 m_vUnkA80;                      // 0xA80
+    TVector4 m_vStepDirection;                      // 0xA80
     TINT m_iCaughtPlayer;                          // 0xA90
     ANTWorldEntity *m_pTargetA94;            // 0xA94
     ANTWorldEntity *m_aTargetsA98[4];        // 0xA98: the ghost-point names

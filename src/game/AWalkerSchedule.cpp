@@ -55,7 +55,7 @@ AWalkerSchedule::AWalkerSchedule()
 
 void AWalkerSchedule::InitialiseClass()
 {
-    g_oUnk80129240.m_iUnk0 = 0x55;
+    g_oUnk80129240.m_iFirstId = 0x55;
     g_oUnk80129240.Get(0x55)->SetSchedule(0x55, s_aAWalkerScheduleUnk524, 3, TNULL, 0, "Walker_Summon");
     const void *pList = s_aiAWalkerScheduleUnk730;
     g_oUnk80129240.Get(0x56)->SetSchedule(0x56, s_aAWalkerScheduleUnk53C, 4, pList, 10, "Walker_JumpSlam");
@@ -219,8 +219,8 @@ void AWalkerSchedule::OnCatchMissed()
 void *AWalkerSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80129240.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk80129240.m_iUnk0 + 5);
+    if (a_iUnk >= g_oUnk80129240.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk80129240.m_iFirstId + 5);
     if (bInRange)
         return g_oUnk80129240.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);

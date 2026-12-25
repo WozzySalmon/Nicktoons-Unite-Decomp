@@ -19,8 +19,8 @@ AShieldCalamitousVlad::AShieldCalamitousVlad(TINT a_iUnk, const TVector4 &a_rcVe
     : AShieldVlad(a_iUnk, 1.0f)
 {
     UpdateRadius();
-    m_iUnk170 = -1;
-    m_vecUnk1A0 = a_rcVec;
+    m_iHumCue = -1;
+    m_vecOffset = a_rcVec;
 }
 
 TFLOAT AShieldCalamitousVlad::UnkStrippedMinusOne()
@@ -42,7 +42,7 @@ void AShieldCalamitousVlad::Raise()
     AShield::Raise();
     m_pCollision->m_iFlags = 0x80;
     TVector4 v = m_vTranslation;
-    v.Add(m_vecUnk1A0);
+    v.Add(m_vecOffset);
     for (TINT i = 0; i < 3; i++)
         m_aGhostEffects[i].Start(v);
 }
@@ -60,9 +60,9 @@ void AShieldCalamitousVlad::Tick(TFLOAT a_fDeltaTime)
 void AShieldCalamitousVlad::SetPosition(const TVector4 &a_rcVec)
 {
     TVector4 v = a_rcVec;
-    v.Add(m_vecUnk1A0);
+    v.Add(m_vecOffset);
     AShield::SetPosition(v);
-    v.y += m_fUnk174 * lbl_80198384;
+    v.y += m_fSize * lbl_80198384;
     for (TINT i = 0; i < 3; i++)
         m_aGhostEffects[i].SetPosition(v);
 }
@@ -76,7 +76,7 @@ void AShieldCalamitousVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a
             AShieldEffect *pEffect = FindFreeEffect();
             if (pEffect) {
                 TVector4 v = m_vTranslation;
-                v.Add(m_vecUnk1A0);
+                v.Add(m_vecOffset);
                 pEffect->Start(v, a_pOut, a_pUnk);
             }
         }

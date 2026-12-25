@@ -8,7 +8,7 @@ TDEFINE_CLASS_NORUNTIME(AMiniGameState, ANTGameState, 0, 1);
 
 AMiniGameState::AMiniGameState()
 {
-    m_bUnk58 = TTRUE;
+    m_bRunning = TTRUE;
 }
 
 AMiniGameState::~AMiniGameState()

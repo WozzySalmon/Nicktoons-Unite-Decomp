@@ -61,7 +61,7 @@ ADoomsdayTrooperSchedule::ADoomsdayTrooperSchedule()
 void ADoomsdayTrooperSchedule::InitialiseClass()
 {
     const void *pList = s_aiADoomsdayTrooperScheduleAllInterrupts;
-    g_oUnk80128438.m_iUnk0 = 0x19;
+    g_oUnk80128438.m_iFirstId = 0x19;
     g_oUnk80128438.Get(0x19)->SetSchedule(0x19, s_aADoomsdayTrooperScheduleChargeTasks, 7, pList, 14, "DoomSchedule_ChargeSequence");
     g_oUnk80128438.Get(0x1A)->SetSchedule(0x1A, s_aADoomsdayTrooperScheduleSpinTasks, 4, pList, 14, "DoomSchedule_SpinSequence");
     g_oUnk80128438.Get(0x1C)->SetSchedule(0x1C, s_aADoomsdayTrooperScheduleJavelinTasks, 10, pList, 14, "DoomSchedule_JavelinSequence");
@@ -82,7 +82,7 @@ TBOOL ADoomsdayTrooperSchedule::StartTask(TINT a_iUnk)
         ADoomsdayTrooper *pEnemy = (ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10);
         pEnemy->Unk7F0D0260(1);
         (static_cast<AEnemyBehaviour *>(m_pBehaviour))->FaceSelectedEnemy(0);
-        return (static_cast<AEnemyBehaviour *>(m_pBehaviour))->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x2C);
+        return (static_cast<AEnemyBehaviour *>(m_pBehaviour))->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x2C);
     }
     case 0x2D:
     case 0x2E:
@@ -92,7 +92,7 @@ TBOOL ADoomsdayTrooperSchedule::StartTask(TINT a_iUnk)
     case 0x33:
     case 0x35:
     case 0x36:
-        return (static_cast<AEnemyBehaviour *>(m_pBehaviour))->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, a_iUnk);
+        return (static_cast<AEnemyBehaviour *>(m_pBehaviour))->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, a_iUnk);
     case 0x34: {
         // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
         if (((ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10))->IsTrooperShieldUp() != 0) {
@@ -105,7 +105,7 @@ TBOOL ADoomsdayTrooperSchedule::StartTask(TINT a_iUnk)
             TVector4 vPoint;
             AEnemyBehaviour *pBehaviour = static_cast<AEnemyBehaviour *>(GetEnemyBehaviour());
             if (pBehaviour->FindPointAroundTarget(&vPoint, fTime, -1, 0, 1, 1, 1))
-                return (static_cast<AEnemyBehaviour *>(m_pBehaviour))->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x34);
+                return (static_cast<AEnemyBehaviour *>(m_pBehaviour))->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x34);
         }
         return TFALSE;
     }
@@ -154,7 +154,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
             return;
         }
         if (!((static_cast<AEnemyBehaviour *>(m_pBehaviour))->GetSelectedEnemyDistanceSq() >
-              g_pDoomsdayTrooperData->m_pUnkC->m_fUnk38 * g_pDoomsdayTrooperData->m_pUnkC->m_fUnk38))
+              g_pDoomsdayTrooperData->m_pUnkC->m_fChargeMaxDistance * g_pDoomsdayTrooperData->m_pUnkC->m_fChargeMaxDistance))
             (static_cast<AAINavigator *>(m_pNavigator))->Stop(1);
         if ((TUINT)((static_cast<AAINavigator *>(m_pNavigator))->GetStateUnk18() - 1) <= 1U)
             UpdateMoveTask(a_fUnk);
@@ -191,7 +191,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
         return;
     case 0x1D: {
         if ((static_cast<AEnemyBehaviour *>(m_pBehaviour))->GetSelectedEnemyDistanceSq() <=
-                g_pDoomsdayTrooperData->m_pUnkC->m_fUnk38 * g_pDoomsdayTrooperData->m_pUnkC->m_fUnk38 ||
+                g_pDoomsdayTrooperData->m_pUnkC->m_fChargeMaxDistance * g_pDoomsdayTrooperData->m_pUnkC->m_fChargeMaxDistance ||
             IsTaskTimeUp() != 0)
             OnTaskFinished(0x1D, 0);
         return;
@@ -255,8 +255,8 @@ TFLOAT ADoomsdayTrooperSchedule::GetAttackWaitTime()
 void *ADoomsdayTrooperSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80128438.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk80128438.m_iUnk0 + 8);
+    if (a_iUnk >= g_oUnk80128438.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk80128438.m_iFirstId + 8);
     if (bInRange)
         return g_oUnk80128438.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);

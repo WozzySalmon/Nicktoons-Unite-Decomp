@@ -33,7 +33,7 @@ AShieldJimmy::AShieldJimmy(void *a_pUnk, TFLOAT a_fUnk)
     for (TINT i = 0; i < 3; i++)
         m_aTurningEffects[i].SetPhase(i);
 
-    m_iUnk170 = 0x40;
+    m_iHumCue = 0x40;
 }
 
 AShieldJimmy::~AShieldJimmy()

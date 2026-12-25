@@ -29,13 +29,13 @@ extern TPString8 g_strMat __asm__("g_strMat");
 TDEFINE_CLASS(APropTramp, AWorldPropAnimated, 0x10000, 16);
 
 APropTramp::APropTramp()
-    : AWorldPropAnimated(), m_iBouncing(0), m_aCharacters(&g_oGlobalAllocator, 4, 4), m_fUnk190(3.5f), m_pBounceAnimation(TNULL), m_pPlatform(TNULL), m_iBounceSound(0x46)
+    : AWorldPropAnimated(), m_iBouncing(0), m_aCharacters(&g_oGlobalAllocator, 4, 4), m_fBounceSpeed(3.5f), m_pBounceAnimation(TNULL), m_pPlatform(TNULL), m_iBounceSound(0x46)
 {
     m_ucEntityBits |= 0x80;
 }
 
 APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
-    : AWorldPropAnimated(a_rName), m_iBouncing(0), m_aCharacters(&g_oGlobalAllocator, 4, 4), m_fUnk190(3.5f),
+    : AWorldPropAnimated(a_rName), m_iBouncing(0), m_aCharacters(&g_oGlobalAllocator, 4, 4), m_fBounceSpeed(3.5f),
       m_pBounceAnimation(TNULL), m_pPlatform(a_pOwner), m_iBounceSound(0x46)
 {
     m_ucEntityBits |= 0x80;
@@ -156,7 +156,7 @@ void APropTramp::OnTouched(TObject &a_rObject, TVector4 *a_pUnk,
             m_pAnimD0->PlayAnimation(g_strAnimBounce);
             AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
             if (pAnim != TNULL)
-                pAnim->SetSpeed(m_fUnk190);
+                pAnim->SetSpeed(m_fBounceSpeed);
         }
         m_iBouncing = 1;
     }

@@ -25,9 +25,9 @@ public:
     // stays in this unit's .rodata, after slot 35's float.
     TFLOAT UnkStripped() TSTRIPPED;
 
-    TINT m_iUnk120;           // 0x120
+    TINT m_iAttacksTried;           // 0x120
     TBitField<32> m_oUsedAttacks;  // 0x124: bit per used attack
-    TINT m_iUnk128;           // 0x128
+    TINT m_iDefeated;           // 0x128
     TUINT8 m_aUnk12C[0x4];    // 0x12C..0x12F
 };
 

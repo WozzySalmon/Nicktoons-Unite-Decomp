@@ -29,18 +29,18 @@ public:
     void OnTimer();
     // A random check, false while a sequence runs (fn_7F087614).
     TBOOL ShouldSay();
-    // A random wait between m_fUnk14 and m_fUnk18 (fn_7F087680).
+    // A random wait between m_fMinIdleDelay and m_fMaxIdleDelay (fn_7F087680).
     TFLOAT GetNextDelay();
     // The sound-ended callback (fn_7F087738): forgets the playing sound.
     static void SoundEndedCallback(void *a_pUnk, TINT a_iUnk, void *a_pData);
 
     ANTCharEntity *m_pOwner; // 0x00: passed to the constructor
-    TINT m_iUnk04;    // 0x04
-    TINT m_iUnk08;    // 0x08
-    TFLOAT m_fUnk0C;  // 0x0C
-    TINT m_iUnk10;    // 0x10
-    TFLOAT m_fUnk14;  // 0x14
-    TFLOAT m_fUnk18;  // 0x18
+    TINT m_iIdleCue;    // 0x04
+    TINT m_iPlayingCue;    // 0x08
+    TFLOAT m_fNextDelay;  // 0x0C
+    TINT m_iIdleChance;    // 0x10
+    TFLOAT m_fMinIdleDelay;  // 0x14
+    TFLOAT m_fMaxIdleDelay;  // 0x18
 };
 
 #endif

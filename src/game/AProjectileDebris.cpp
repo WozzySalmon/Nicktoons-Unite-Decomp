@@ -27,10 +27,10 @@ AProjectileDebris::AProjectileDebris()
 {
     m_iAlive = 0;
     m_iBounces = 0;
-    m_vUnk50.Set(1.0f, 1.0f, 1.0f, 1.0f);
+    m_vScale.Set(1.0f, 1.0f, 1.0f, 1.0f);
     m_fSpin = 0.0f;
-    m_fUnk64 = 0.0f;
-    m_fUnk68 = 0.0f;
+    m_fAngleY = 0.0f;
+    m_fAngleZ = 0.0f;
     m_fFade = 1.0f;
 }
 
@@ -38,14 +38,14 @@ void AProjectileDebris::SetModel(const TString8 &a_rName, const TVector4 &a_rVec
 {
     if (m_pModel != TNULL) {
         m_pModel->m_vScale = a_rVec;
-        m_vUnk50 = a_rVec;
+        m_vScale = a_rVec;
         return;
     }
 
     AModelInstance *pModel = g_pModelManager->CreateInstance(a_rName);
     m_pModel = pModel;
     m_pModel->m_vScale = a_rVec;
-    m_vUnk50 = a_rVec;
+    m_vScale = a_rVec;
     m_pModel->SetVisible(1);
     m_pModel->SetBlendModeAlpha();
     m_iAlive = 1;
@@ -86,7 +86,7 @@ void AProjectileDebris::SetMaterial(TINT a_iMaterial, TVector4 a_vScale)
     AModelInstance *pModel = g_pModelManager->CreateInstance(sName);
     m_pModel = pModel;
     m_pModel->m_vScale = a_vScale;
-    m_vUnk50 = a_vScale;
+    m_vScale = a_vScale;
     m_pModel->SetVisible(1);
     m_pModel->SetBlendModeAlpha();
     m_iAlive = 1;
@@ -148,13 +148,13 @@ void AProjectileDebris::Update(TFLOAT a_fDeltaTime)
     if (iRandom == 0)
         m_fSpin += a_fDeltaTime * 0.3f;
     else if (iRandom == 1)
-        m_fUnk64 += a_fDeltaTime * 0.3f;
+        m_fAngleY += a_fDeltaTime * 0.3f;
     else
-        m_fUnk68 += a_fDeltaTime * 0.3f;
+        m_fAngleZ += a_fDeltaTime * 0.3f;
 
     oMatrix.RotateX2(m_fSpin);
-    oMatrix.RotateY2(m_fUnk64);
-    oMatrix.RotateZ2(m_fUnk68);
+    oMatrix.RotateY2(m_fAngleY);
+    oMatrix.RotateZ2(m_fAngleZ);
     m_pModel->SetMatrix(oMatrix);
 
     m_fFade -= a_fDeltaTime * 0.5f;
@@ -170,9 +170,9 @@ void AProjectileDebris::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_iActive = 1;
     ResetLifeTime();
     m_fSpin = 0.0f;
-    m_fUnk64 = 0.0f;
+    m_fAngleY = 0.0f;
     m_fFade = 1.0f;
-    m_fUnk68 = 0.0f;
+    m_fAngleZ = 0.0f;
     m_iBounces = 0;
 }
 

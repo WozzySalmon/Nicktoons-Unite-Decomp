@@ -12,13 +12,13 @@ class ACrocker;
 class AWaypointIndexList {
 public:
     AWaypointIndexList();
-    TINT *At(TINT a_iIndex) { return &m_aiUnk0[a_iIndex]; }
-    const TINT *At(TINT a_iIndex) const { return &m_aiUnk0[a_iIndex]; }
-    TINT Count() const { return m_iUnk30; }
-    void SetCount(TINT a_iCount) { m_iUnk30 = a_iCount; }
+    TINT *At(TINT a_iIndex) { return &m_aiIndices[a_iIndex]; }
+    const TINT *At(TINT a_iIndex) const { return &m_aiIndices[a_iIndex]; }
+    TINT Count() const { return m_iCount; }
+    void SetCount(TINT a_iCount) { m_iCount = a_iCount; }
 
-    TINT m_aiUnk0[12];              // 0x0..0x2F
-    TINT m_iUnk30;                  // 0x30
+    TINT m_aiIndices[12];              // 0x0..0x2F
+    TINT m_iCount;                  // 0x30
 };
 
 // The test a waypoint search runs on each candidate position (vtable slot
@@ -42,7 +42,7 @@ public:
     ACrockerWaypoints();
     ~ACrockerWaypoints();
 
-    TINT m_iUnk0;                   // 0x0
+    TINT m_iInitialised;                   // 0x0
     AWaypointTest *m_pTest;      // 0x4: the nodes tested by the random search
     AWaypointIndexList *m_pIndices;          // 0x8: the indices
     TUINT8 m_aUnkC[0x4];            // 0xC..0xF
@@ -71,9 +71,9 @@ public:
     TUINT8 m_aUnk4[0xC];            // 0x4..0xF
     // 0x10..0x3F: the three comparison points (three members: the
     // constructor has no array loop).
-    TVector4 m_vUnk10;
-    TVector4 m_vUnk20;
-    TVector4 m_vUnk30;
+    TVector4 m_vStart;
+    TVector4 m_vEnd;
+    TVector4 m_vHalfSize;
 };
 
 // The small cut-scene state built at fn_7F110EBC: an AFadeTransitionState
@@ -88,7 +88,7 @@ public:
     virtual void OnFadeOutDone();
     virtual void OnFadeInStart();
 
-    ACrocker *m_pUnk64; // 0x64
+    ACrocker *m_pBoss; // 0x64
 };
 
 #endif

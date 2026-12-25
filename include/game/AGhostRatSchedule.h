@@ -26,7 +26,7 @@ public:
     static TSTRIPPED TFLOAT StrippedConstant();
 
     TFLOAT m_fUnk58; // 0x58
-    TFLOAT m_fUnk5C; // 0x5C
+    TFLOAT m_fWanderRepathTime; // 0x5C
 };
 
 extern AAIScheduleTable<6> g_oUnk80129390;

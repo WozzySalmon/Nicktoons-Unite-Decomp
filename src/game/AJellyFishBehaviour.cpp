@@ -30,8 +30,8 @@ const TCHAR *AJellyFishBehaviour::UnkStripped() { return "centreway"; }
 
 AJellyFishBehaviour::AJellyFishBehaviour()
 {
-    m_fUnkCC = 4.0f;
-    m_fUnk18 = 0.0f;
+    m_fNearDistance = 4.0f;
+    m_fThinkDelay = 0.0f;
 }
 
 AJellyFishBehaviour::~AJellyFishBehaviour() {}
@@ -53,7 +53,7 @@ void AJellyFishBehaviour::Tick(TFLOAT a_fDeltaTime)
 
 void AJellyFishBehaviour::SelectSchedule()
 {
-    if (m_fUnk18 > 0.0f)
+    if (m_fThinkDelay > 0.0f)
         return;
 
     if (((AJellyFish *)m_pOwner)->ChooseDestination() == 1)

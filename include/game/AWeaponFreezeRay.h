@@ -40,7 +40,7 @@ public:
     AAnimatableObject *m_pAnimatable; // 0x18: the gun
     TINT m_iNozzleBone;                   // 0x1C: the "nozzle" joint
     AParticleSystemGeneric *m_pEffect20;    // 0x20: the active particle effect
-    TINT m_iUnk24;                   // 0x24: 0 or 1
+    TINT m_iVisible;                   // 0x24: 0 or 1
 };
 
 // A callback registered on the snowflake model (its code is in another unit).

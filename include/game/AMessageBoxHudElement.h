@@ -69,16 +69,16 @@ struct AMessageBoxPiece {
 // defined after its users, so they call it (0x7F2180E8, written out of line
 // after the unit's static initialiser).
 struct AMessageBoxBack {
-    AMessageBoxBack() : m_pElement(TNULL), m_pSection(TNULL), m_fUnk08(0.0f)
+    AMessageBoxBack() : m_pElement(TNULL), m_pSection(TNULL), m_fRotation(0.0f)
     {
-        m_vUnk0C = TVector2::VEC_ZERO;
+        m_vPosition = TVector2::VEC_ZERO;
         m_iUnk14 = 1;
         m_vUnk18 = TVector2::VEC_ZERO;
         m_vUnk20 = TVector2::VEC_ZERO;
         m_vUnk28 = TVector2::VEC_ZERO;
         m_vUnk30 = TVector2::VEC_ZERO;
         m_vUnk3C = TVector2::VEC_ZERO;
-        m_fUnk44 = 0.0f;
+        m_fWidth = 0.0f;
         m_vUnk48 = TVector2::VEC_ZERO;
         m_fUnk50 = 0.0f;
     }
@@ -86,8 +86,8 @@ struct AMessageBoxBack {
     {
         m_pElement = a_rOther.m_pElement;
         m_pSection = a_rOther.m_pSection;
-        m_fUnk08 = a_rOther.m_fUnk08;
-        m_vUnk0C = a_rOther.m_vUnk0C;
+        m_fRotation = a_rOther.m_fRotation;
+        m_vPosition = a_rOther.m_vPosition;
         m_iUnk14 = a_rOther.m_iUnk14;
         m_vUnk18 = a_rOther.m_vUnk18;
         m_vUnk20 = a_rOther.m_vUnk20;
@@ -95,7 +95,7 @@ struct AMessageBoxBack {
         m_vUnk30 = a_rOther.m_vUnk30;
         m_uiColour = a_rOther.m_uiColour;
         m_vUnk3C = a_rOther.m_vUnk3C;
-        m_fUnk44 = a_rOther.m_fUnk44;
+        m_fWidth = a_rOther.m_fWidth;
         m_vUnk48 = a_rOther.m_vUnk48;
         m_fUnk50 = a_rOther.m_fUnk50;
         return *this;
@@ -105,8 +105,8 @@ struct AMessageBoxBack {
 
     T2GUIPolygon *m_pElement;  // 0x00
     T2GUITextureSection *m_pSection;  // 0x04
-    TFLOAT m_fUnk08;           // 0x08
-    TVector2 m_vUnk0C;         // 0x0C
+    TFLOAT m_fRotation;           // 0x08
+    TVector2 m_vPosition;         // 0x0C
     TINT m_iUnk14;             // 0x14
     TVector2 m_vUnk18;         // 0x18
     TVector2 m_vUnk20;         // 0x20
@@ -114,7 +114,7 @@ struct AMessageBoxBack {
     TVector2 m_vUnk30;         // 0x30
     TUINT32 m_uiColour;         // 0x38: the background's colour
     TVector2 m_vUnk3C;         // 0x3C
-    TFLOAT m_fUnk44;           // 0x44
+    TFLOAT m_fWidth;           // 0x44
     TVector2 m_vUnk48;         // 0x48
     TFLOAT m_fUnk50;           // 0x50
 };
@@ -195,7 +195,7 @@ public:
     TINT m_iUnk2E8;                 // 0x2E8
     TUINT32 m_uiTextColour;         // 0x2EC
     TFLOAT m_fWidth;                // 0x2F0
-    TFLOAT m_fUnk2F4;               // 0x2F4
+    TFLOAT m_fTextY;               // 0x2F4
 };
 
 inline void AMessageBoxHudElement::SetColours(TColor a_oText, TColor a_oBack)

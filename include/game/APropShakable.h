@@ -40,7 +40,7 @@ public:
     ANamedAnimation *m_pShakeAnimation;            // 0x170: the named animation
     TPString8 m_strType;              // 0x174: "Type"
     TINT m_iNoOfPickups;                     // 0x178: "NoOfPickups"
-    TINT m_iUnk17C;                     // 0x17C
+    TINT m_iShaking;                     // 0x17C
     ANTWorldEntity *m_pListener;          // 0x180
     T2DynamicVector<TUnk7F16B0DC> m_oVector; // 0x184..0x19B
     TUnk7F16A9E8 *m_apSpawnedEnemies[3];        // 0x19C..0x1A7: the enemies it spawned
@@ -48,7 +48,7 @@ public:
     TINT m_iNumSpawned;                     // 0x1AC
     TINT m_iNumToSpawn;                     // 0x1B0
     TPString8 m_strParticleSystemType;              // 0x1B4: "ParticleSystemType"
-    TINT m_iUnk1B8;                     // 0x1B8
+    TINT m_iWasShaken;                     // 0x1B8
     TINT m_iTriggerOnce;                     // 0x1BC: "TriggerOnce"
     TINT m_iPickupType; // 0x1C0: the pickup type; its high byte is copied into each record
     TUINT8 m_aUnk1C4[0xC];              // 0x1C4..0x1CF
@@ -57,9 +57,9 @@ public:
 inline TBOOL APropShakable::IsAttackableProp() { return TTRUE; }
 inline TINT APropShakable::IsDead()
 {
-    return (m_iUnk1B8 != 0 && m_iTriggerOnce != 0) ? 1 : 0;
+    return (m_iWasShaken != 0 && m_iTriggerOnce != 0) ? 1 : 0;
 }
-inline TINT APropShakable::Unk7F16B2D0() { return m_iUnk17C; }
+inline TINT APropShakable::Unk7F16B2D0() { return m_iShaking; }
 inline ANTWorldEntity *APropShakable::GetListener() { return m_pListener; }
 
 inline const TCHAR *APropShakable::UnkStripped() { return ""; }

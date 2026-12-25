@@ -57,7 +57,7 @@ static inline TBOOL HitIsCharacter(ACollisionHitView *a_pHit)
     if (a_pHit == TNULL)
         return 0;
     TClass *pClass = &ANTCharEntity::ms_oClass;
-    return a_pHit->m_pUnk34->GetClass()->IsA(pClass);
+    return a_pHit->m_pObject->GetClass()->IsA(pClass);
 }
 
 AWalkerGrabBeam::AWalkerGrabBeam(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
@@ -66,8 +66,8 @@ AWalkerGrabBeam::AWalkerGrabBeam(const TString8 &a_rName1, const TString8 &a_rNa
     , m_oEffect(a_rEffectName, a_f1, a_f2, (a_f3 + 0.25f + 0.25f) * 0.33333334f)
     , m_iPhase(0)
     , m_fPhaseTime(-1.0f)
-    , m_iUnk84(0)
-    , m_fUnk88(a_f3)
+    , m_iHasGrabbed(0)
+    , m_fFadeDuration(a_f3)
 {
     m_aoModels[0] = g_pModelManager->CreateInstance(a_rName1);
     m_aoModels[1] = g_pModelManager->CreateInstance(a_rName2);
@@ -147,7 +147,7 @@ void AWalkerGrabBeam::Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
     m_oEnd->SetPosition(a_rStart);
     m_oEnd->SetOpacity(0.0f);
     m_oEnd->SetVisible(1);
-    m_iUnk84 = 0;
+    m_iHasGrabbed = 0;
 }
 
 void AWalkerGrabBeam::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
@@ -159,7 +159,7 @@ void AWalkerGrabBeam::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
     case 1:
         if (m_fPhaseTime <= 0.0f) {
             m_iPhase = 2;
-            m_fPhaseTime = m_fUnk88;
+            m_fPhaseTime = m_fFadeDuration;
             TVector4 vDirection = a_rVec - m_vEnd;
             vDirection.Multiply(1.0f / vDirection.Magnitude());
             m_oEffect.Init(m_vEnd, vDirection);
@@ -171,7 +171,7 @@ void AWalkerGrabBeam::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
             m_iPhase = 3;
             m_fPhaseTime = 0.25f;
             m_oEffect.Stop();
-            if (m_iUnk84 == 0) {
+            if (m_iHasGrabbed == 0) {
                 TClass *pClass = &AWalker::ms_oClass;
                 if (m_pOwner->GetClass()->IsA(pClass))
                     m_pOwner->FindComponent<AWalkerSchedule>()->OnCatchMissed();
@@ -220,7 +220,7 @@ void AWalkerGrabBeam::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
 
 void AWalkerGrabBeam::CheckCharactersOnLine(TVector4 a_vTarget)
 {
-    if (m_iUnk84 != 0)
+    if (m_iHasGrabbed != 0)
         return;
 
     ANTCharEntity *pEntity = TNULL;
@@ -251,22 +251,22 @@ void AWalkerGrabBeam::CheckCharactersOnLine(TVector4 a_vTarget)
 
     if (pHitA != TNULL) {
         TClass *pClass = &ANTCharEntity::ms_oClass;
-        if (pHitA->m_pUnk34->GetClass()->IsA(pClass)) {
-            pEntity = (ANTCharEntity *)((TUINT8 *)pHitA->m_pUnk34 - 0x18);
+        if (pHitA->m_pObject->GetClass()->IsA(pClass)) {
+            pEntity = (ANTCharEntity *)((TUINT8 *)pHitA->m_pObject - 0x18);
             goto found;
         }
     }
     if (pHitB != TNULL) {
         TClass *pClass = &ANTCharEntity::ms_oClass;
-        if (pHitB->m_pUnk34->GetClass()->IsA(pClass)) {
-            pEntity = (ANTCharEntity *)((TUINT8 *)pHitB->m_pUnk34 - 0x18);
+        if (pHitB->m_pObject->GetClass()->IsA(pClass)) {
+            pEntity = (ANTCharEntity *)((TUINT8 *)pHitB->m_pObject - 0x18);
             goto found;
         }
     }
     if (pHitC != TNULL) {
         TClass *pClass = &ANTCharEntity::ms_oClass;
-        if (pHitC->m_pUnk34->GetClass()->IsA(pClass))
-            pEntity = (ANTCharEntity *)((TUINT8 *)pHitC->m_pUnk34 - 0x18);
+        if (pHitC->m_pObject->GetClass()->IsA(pClass))
+            pEntity = (ANTCharEntity *)((TUINT8 *)pHitC->m_pObject - 0x18);
     }
 found:
     if (pEntity != TNULL) {
@@ -275,14 +275,14 @@ found:
             APlayerEntity *pPlayer = (APlayerEntity *)pEntity;
             if (pPlayer->GetShield()->IsUp() == 0) {
                 ((AWalker *)((TUINT8 *)m_pOwner - 0x10))->SetCaughtPlayer(1, (TINT)pEntity);
-                m_iUnk84 = 1;
+                m_iHasGrabbed = 1;
                 return;
             }
         }
         TClass *pEnemyClass = &AEnemy::ms_oClass;
         if (pEntity->GetClass()->IsA(pEnemyClass) && pEntity->m_iPossessed != 0) {
             ((APlayerEntity *)(void *)pEntity->m_pPossessor)->EndPossession();
-            m_iUnk84 = 1;
+            m_iHasGrabbed = 1;
         }
     }
 }
@@ -308,7 +308,7 @@ void AWalkerGrabBeam::StretchModels(const TVector4 &a_rTarget, TFLOAT a_fDeltaTi
         m_aoModels[i]->SetScale(vScale);
         m_aoModels[i]->SetBillboardUp(vDirection);
         m_aoModels[i]->SetPosition(a_rTarget);
-        m_aoModels[i]->SetFXMeshValues(pValue->m_fUnk0, 0, pValue->m_fUnk4, 0);
+        m_aoModels[i]->SetFXMeshValues(pValue->m_fValue1, 0, pValue->m_fValue2, 0);
         pValue++;
     }
     m_oEnd->SetPosition(a_rTarget);

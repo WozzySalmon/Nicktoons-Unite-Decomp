@@ -31,11 +31,11 @@ void AVladBehaviour::SelectSchedule()
         ((ANTWorldEntity *)m_pOwner)->FindComponent<AVladSchedule>()->StartSchedule(1);
         return;
     }
-    if (m_fUnk18 > 0.0f)
+    if (m_fThinkDelay > 0.0f)
         return;
     if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == 0
         && ((AVlad *)((TUINT8 *)m_pOwner - 0x10))->m_iAttackState != 6) {
-        m_fUnk18 = 0.2f;
+        m_fThinkDelay = 0.2f;
         return;
     }
     if (((ANTWorldEntity *)m_pOwner)->GetState() != 0x83) {
@@ -47,7 +47,7 @@ void AVladBehaviour::SelectSchedule()
             bFlag = 0;
         if (bFlag != 0) {
             AVlad *pVlad = (AVlad *)((TUINT8 *)m_pOwner - 0x10);
-            if (pVlad->m_iUnk414 == 1)
+            if (pVlad->m_iPhaseActive == 1)
                 iSchedule = 0x53;
             else if (pVlad->m_iAttackState == 2)
                 iSchedule = 0x51;

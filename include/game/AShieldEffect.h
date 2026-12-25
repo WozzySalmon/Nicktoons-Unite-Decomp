@@ -28,12 +28,12 @@ public:
     TRef<AModelInstance> m_refModel0;  // 0x0
     TFLOAT m_fEffectTime;                    // 0x4
     TINT m_iRunning;                      // 0x8: read by AShield's FindFreeEffect
-    TINT m_iUnkC;                      // 0xC: -1 in the base, 0x41 in the impact effect
+    TINT m_iHitSound;                      // 0xC: -1 in the base, 0x41 in the impact effect
     TRef<AModelInstance> m_refModel10; // 0x10
-    TINT m_iUnk14;                     // 0x14: compared by AShield's HasEffectFor
+    TINT m_iAttacker;                     // 0x14: compared by AShield's HasEffectFor
     TUINT8 m_aUnk18[0x8];              // 0x18..0x1F
     TVector4 m_vec20;                  // 0x20..0x2F
-    TFLOAT m_fUnk30;                   // 0x30
+    TFLOAT m_fRadius;                   // 0x30
 };
 
 #endif

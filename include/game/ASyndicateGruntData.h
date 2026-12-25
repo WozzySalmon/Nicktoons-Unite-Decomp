@@ -44,10 +44,10 @@ struct TUnk7F0CCF44Data {
 
 struct ASyndicateGruntData {
     TUnk80195B7CA *m_pUnk0;
-    TUnk80195B7CB *m_pUnk4;
-    TUnk7F0CCF44Data *m_pUnk8; // ASyndicateGruntSchedule::GetAttackWaitTime
-    TUnk80195B7CB *m_pUnkC; // ASyndicateGruntSchedule::UpdateTask
-    TUnk7F0CCF44Data *m_pUnk10; // ASyndicateGruntSchedule::IsEnemyInMeleeRange
+    TUnk80195B7CB *m_pMemory;
+    TUnk7F0CCF44Data *m_pWaitTimes; // ASyndicateGruntSchedule::GetAttackWaitTime
+    TUnk80195B7CB *m_pRanges; // ASyndicateGruntSchedule::UpdateTask
+    TUnk7F0CCF44Data *m_pAttack; // ASyndicateGruntSchedule::IsEnemyInMeleeRange
 };
 
 extern ASyndicateGruntData *g_pGruntData __asm__("g_pGruntData");

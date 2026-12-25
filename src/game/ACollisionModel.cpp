@@ -789,7 +789,7 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, TVector4 *a_
         if (iBest != -1) {
             if (a_pHits) {
                 for (TINT j = 0; j < a_pHits->Size(); j++) {
-                    if (a_pHits->m_aHits[j].m_fUnkC > fBest) {
+                    if (a_pHits->m_aHits[j].m_fDistance > fBest) {
                         a_pHits->Erase(a_pHits->GetIterator(j));
                     }
                 }
@@ -806,18 +806,18 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, TVector4 *a_
                 TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
                 if (pGroup->uiUnk3 & a_iMask) {
                     ACollisionHitRecord *pRecord = a_pHits->PushBack();
-                    pRecord->m_iUnk0 = (TINT)a_pList;
-                    pRecord->m_iUnk4 = m_iUnk18;
-                    pRecord->m_iUnk8 = pHit->m_iUnk0;
-                    pRecord->m_fUnkC = fHit;
+                    pRecord->m_iModelInstance = (TINT)a_pList;
+                    pRecord->m_iMesh = m_iUnk18;
+                    pRecord->m_iTriangle = pHit->m_iUnk0;
+                    pRecord->m_fDistance = fHit;
                 }
             }
             if (bFound) {
                 ACollisionHitRecord *pRecord = a_pHits->PushBack();
-                pRecord->m_iUnk0 = (TINT)a_pList;
-                pRecord->m_iUnk4 = m_iUnk18;
-                pRecord->m_iUnk8 = iBest;
-                pRecord->m_fUnkC = fBest;
+                pRecord->m_iModelInstance = (TINT)a_pList;
+                pRecord->m_iMesh = m_iUnk18;
+                pRecord->m_iTriangle = iBest;
+                pRecord->m_fDistance = fBest;
             }
         }
         if (bFound)

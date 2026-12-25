@@ -169,7 +169,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
                     vNormal = TVector4::VEC_POSY;
                 }
             } else {
-                while (oCur != oHits.End() && oCur->m_iUnk0 == 0)
+                while (oCur != oHits.End() && oCur->m_iModelInstance == 0)
                     ++oCur;
                 if (oCur == oHits.End())
                     vNormal = TVector4::VEC_NEGY;

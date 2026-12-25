@@ -50,15 +50,15 @@ void AShrinkMarker::CreateModels()
     m_pModel1 = AModelManager::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
     m_pModel1->SetBlendModeAlpha();
     m_pModel1->m_iFlags |= 0x10;
-    m_pModel1->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+    m_pModel1->m_vHitColour = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
     m_pModel2 = AModelManager::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
     m_pModel2->SetBlendModeAlpha();
     m_pModel2->m_iFlags |= 0x10;
-    m_pModel2->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+    m_pModel2->m_vHitColour = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
     m_pModel3 = AModelManager::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
     m_pModel3->SetBlendModeAlpha();
     m_pModel3->m_iFlags |= 0x10;
-    m_pModel3->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+    m_pModel3->m_vHitColour = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
 }
 
 void AShrinkMarker::Reset()
@@ -141,7 +141,7 @@ void AShrinkMarker::UpdateModel()
         vRayDirection.Set(vDirection);
 
         TFLOAT fDistance = TVector3::Distance(vOrigin, m_vPos.AsVector3());
-        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_iUnk1C;
+        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_iTarget;
         TVector4 vHitInfo;
         TFLOAT fRadius = m_pModel1->m_pSceneObject->m_pModelRef->GetModel()->m_LODs[0].m_BoundingSphere.m_fRadius;
         TFLOAT fHit = fDistance + pEntity->m_fEntityRadius;
@@ -164,19 +164,19 @@ void AShrinkMarker::UpdateModel()
         TFLOAT fScale = GetDistanceScale();
         m_pModel1->SetPosition(vPos);
         m_pModel1->SetScale(TVector4(fScale, fScale, fScale, 1.0f));
-        m_pModel1->SetOpacity(m_fUnk10 * m_fOpacity1);
+        m_pModel1->SetOpacity(m_fOpacity * m_fOpacity1);
         m_pModel1->UpdateBillboard();
 
         TFLOAT fScale34 = fScale * 0.8f;
         m_pModel2->SetScale(TVector4(fScale34, fScale34, fScale34, 1.0f));
         m_pModel2->SetPosition(vPos + TVector4(0.0f, 0.076f, 0.0f, 1.0f));
-        m_pModel2->SetOpacity(m_fUnk10 * m_fOpacity2);
+        m_pModel2->SetOpacity(m_fOpacity * m_fOpacity2);
         m_pModel2->UpdateBillboard();
 
         TFLOAT fScale38 = fScale * 0.6f;
         m_pModel3->SetScale(TVector4(fScale38, fScale38, fScale38, 1.0f));
         m_pModel3->SetPosition(vPos + TVector4(0.0f, 0.152f, 0.0f, 1.0f));
-        m_pModel3->SetOpacity(m_fUnk10 * m_fOpacity3);
+        m_pModel3->SetOpacity(m_fOpacity * m_fOpacity3);
         m_pModel3->UpdateBillboard();
     }
 }

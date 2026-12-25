@@ -89,7 +89,7 @@ AGUISystem::AGUISystem()
     m_aUnkB0[3] = 0;
     m_aUnkB0[4] = 0;
     m_pRootElement = TNULL;
-    m_pUnkD4 = TNULL;
+    m_pScreenRoot = TNULL;
     m_aStrings[0] = g_strParkManager;
     m_aStrings[1] = g_strStart;
     m_pTextureFactory = new AGUITextureFactory;
@@ -167,10 +167,10 @@ TSTRIPPED const TCHAR *AGUISystem_LoadMain()
 void AGUISystem::Destroy()
 {
     T2GUIElement::ms_pfnIsVisible = TNULL;
-    if (m_pUnkD4) {
-        m_pUnkD4->RemoveFromParent();
-        delete m_pUnkD4;
-        m_pUnkD4 = TNULL;
+    if (m_pScreenRoot) {
+        m_pScreenRoot->RemoveFromParent();
+        delete m_pScreenRoot;
+        m_pScreenRoot = TNULL;
     }
     if (m_pRootElement) {
         m_pRootElement->RemoveFromParent();

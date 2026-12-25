@@ -29,7 +29,7 @@ public:
 
     ACrystalIce *m_apIce[0x60];        // 0x04
     ACrystalFire *m_apFires[0x20];      // 0x184
-    ACrystalFireCrack *m_apUnk204[0x20]; // 0x204
+    ACrystalFireCrack *m_apFireCracks[0x20]; // 0x204
     AParticleEmitter *m_pEmitter;         // 0x284
 };
 

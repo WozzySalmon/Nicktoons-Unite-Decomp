@@ -34,8 +34,8 @@ APropShieldGenerator::APropShieldGenerator()
     m_fShieldTime = 0.0f;
     m_fUnk1C4 = 0.0f;
     m_pShield = TNULL;
-    m_iUnk1CC = 0;
-    m_iUnk1D0 = 0;
+    m_iToggledCallback = 0;
+    m_iToggledOwner = 0;
     m_pUnk1D4 = TNULL;
     m_iUnk1D8 = 0;
     for (TINT i = 1; i >= 0; i--)
@@ -354,8 +354,8 @@ void APropShieldGenerator::SwitchOn()
     Iterator it = m_oList.Begin();
     Iterator end = &m_oList.m_oRoot;
     while (it != end) {
-        if (it->m_pUnk4)
-            it->m_pUnk4->SetVisible(1);
+        if (it->m_pEntity)
+            it->m_pEntity->SetVisible(1);
         it++;
     }
 }
@@ -382,8 +382,8 @@ void APropShieldGenerator::SwitchOff()
     Iterator it = m_oList.Begin();
     Iterator end = &m_oList.m_oRoot;
     while (it != end) {
-        if (it->m_pUnk4)
-            it->m_pUnk4->SetVisible(0);
+        if (it->m_pEntity)
+            it->m_pEntity->SetVisible(0);
         it++;
     }
 }

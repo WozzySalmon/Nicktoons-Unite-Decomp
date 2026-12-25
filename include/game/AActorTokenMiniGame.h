@@ -64,11 +64,11 @@ public:
     virtual TINT GetPortrait(); // slot 96
 
     TUINT8 m_aUnk170[0x100]; // 0x170..0x26F
-    TINT m_iUnk270;          // 0x270
-    TINT m_iUnk274;          // 0x274
-    TINT m_iUnk278;          // 0x278
-    TINT m_iUnk27C;          // 0x27C
-    TINT m_iUnk280;          // 0x280
+    TINT m_iIntroDialog;          // 0x270
+    TINT m_iInProgressDialog;          // 0x274
+    TINT m_iCompleteDialog;          // 0x278
+    TINT m_iFinishedDialog;          // 0x27C
+    TINT m_iAfterwardsDialog;          // 0x280
     TINT m_iTalkState;          // 0x284: the current target state
     TFLOAT m_fDelay;        // 0x288: the delay timer
     TFLOAT m_fStartTargetTimeDelay;        // 0x28C
@@ -77,8 +77,8 @@ public:
     ANTWorldEntity *m_apTokens[0x21]; // 0x420..0x4A3: the named entities
     ATriggerCounter *m_pTokenCounter; // 0x4A4
     ANTWorldEntity *m_pTalkingPlayer; // 0x4A8: the player being followed
-    TFLOAT m_fUnk4AC;        // 0x4AC
-    TINT m_iUnk4B0;          // 0x4B0
+    TFLOAT m_fTalkTime;        // 0x4AC
+    TINT m_iDialogActive;          // 0x4B0
     TUINT8 m_aUnk4B4[0xC];   // 0x4B4..0x4BF
 };
 

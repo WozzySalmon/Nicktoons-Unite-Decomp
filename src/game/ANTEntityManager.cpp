@@ -169,11 +169,11 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
                 AEntityParam *pSections = rEntry.FindParam("Sections");
                 const char **ppNames;
                 TINT iCount;
-                if (pSections->m_iUnk08 == 7) {
-                    ppNames = pSections->m_pUnk10;
-                    iCount = pSections->m_iUnk0C;
+                if (pSections->m_iType == 7) {
+                    ppNames = pSections->m_pNames;
+                    iCount = pSections->m_iCount;
                 } else {
-                    ppNames = pSections->m_pUnk10;
+                    ppNames = pSections->m_pNames;
                     iCount = 1;
                 }
                 ALevelPieceManager::ms_pSingleton->AddArea(vPosition, vDimensions, ppNames, iCount);

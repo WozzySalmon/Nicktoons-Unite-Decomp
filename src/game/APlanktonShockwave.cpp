@@ -122,7 +122,7 @@ void APlanktonShockwave::Update(TFLOAT a_fDeltaTime)
         fValue = 0.0f;
     m_oScroll.Set(fValue, 0.0f);
     m_oScroll.Update(a_fDeltaTime);
-    m_aoRefs[0]->SetFXMeshValues(s_oUnk7F1E8978.m_fUnk0, 0, s_oUnk7F1E8978.m_fUnk4, 0);
+    m_aoRefs[0]->SetFXMeshValues(s_oUnk7F1E8978.m_fValue1, 0, s_oUnk7F1E8978.m_fValue2, 0);
 
     TFLOAT fRadius = m_fRadius * 2.4974401f;
     TFLOAT fMin;

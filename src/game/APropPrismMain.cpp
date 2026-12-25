@@ -22,8 +22,8 @@ TDEFINE_CLASS(APropPrismMain, AWorldPropStatic, 0x10000, 16);
 
 APropPrismMain::APropPrismMain()
     : AWorldPropStatic(TPString8::Create(TStringPools::GetTPString8Pool(), "tt_clpriswll")),
-      m_pModel110(TNULL), m_pModel114(TNULL), m_fUnk118(0.0f),
-      m_oUnk11C(0.13333f, 0.13333f), m_oUnk130(0.13333f, 0.0f), m_iSound144(-1)
+      m_pModel110(TNULL), m_pModel114(TNULL), m_fSpinTime(0.0f),
+      m_oGlowScroll(0.13333f, 0.13333f), m_oBeamScroll(0.13333f, 0.0f), m_iSound144(-1)
 {
     {
         AModelManager *pManager = g_pModelManager;
@@ -106,24 +106,24 @@ void APropPrismMain::Tick(TFLOAT a_fDelta)
         SetHumSound(TTRUE);
 
     AWorldPropStatic::Tick(a_fDelta);
-    ALinearPair *pUnk130 = &m_oUnk130;
+    ALinearPair *pUnk130 = &m_oBeamScroll;
     pUnk130->ALinearPair::Update(a_fDelta);
 
     AStaticMesh *pUnk = &m_oStaticMesh;
-    pUnk->m_pModelInstance->SetFXMeshValues(pUnk130->m_fUnk0, 0, pUnk130->m_fUnk4, 0);
-    m_fUnk118 += a_fDelta;
-    TFLOAT fT = m_fUnk118 * 0.066666f;
+    pUnk->m_pModelInstance->SetFXMeshValues(pUnk130->m_fValue1, 0, pUnk130->m_fValue2, 0);
+    m_fSpinTime += a_fDelta;
+    TFLOAT fT = m_fSpinTime * 0.066666f;
         TFLOAT fAngle = g_fTwoPi * fT;
     TMatrix44 mTransform = TMatrix44::IDENTITY;
     mTransform.RotateY2(-fAngle);
     TVector4 *pTranslation = &m_vTranslation;
     mTransform.GetTranslation() = *pTranslation;
-    ALinearPair *pUnk11C = &m_oUnk11C;
+    ALinearPair *pUnk11C = &m_oGlowScroll;
     pUnk11C->ALinearPair::Update(a_fDelta);
 
     if (m_pModel110) {
         m_pModel110->SetMatrix(mTransform);
-        m_pModel110->SetFXMeshValues(pUnk11C->m_fUnk0, 0, pUnk11C->m_fUnk4, 0);
+        m_pModel110->SetFXMeshValues(pUnk11C->m_fValue1, 0, pUnk11C->m_fValue2, 0);
     }
     if (m_pModel114)
         m_pModel114->SetMatrix(mTransform);

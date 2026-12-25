@@ -41,7 +41,7 @@ public:
     TUINT8 m_aUnk04[0xC];  // 0x4
     TMatrix44 m_oMatrix;   // 0x10
     TINT m_iKey;           // 0x50
-    TINT m_iUnk54;         // 0x54
+    TINT m_iVisible;         // 0x54
 };
 
 class AStaticMeshManager : public AStaticMeshManagerSingleton {

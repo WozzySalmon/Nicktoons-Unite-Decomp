@@ -45,7 +45,7 @@ public:
     TINT m_iSecondMode;   // 0x1C: the secondary mode
     TFLOAT m_fSecondDrainTime; // 0x20
     TFLOAT m_fSecondModeTime; // 0x24: time until the secondary mode ends
-    TFLOAT m_fUnk28; // 0x28
+    TFLOAT m_fPhaseDelay; // 0x28
 };
 
 inline const TCHAR *AWeaponPhaseShift::UnkStripped() { return ""; }

@@ -37,13 +37,13 @@ public:
     void StartLevel(TINT a_iUnk);
 
     AMainMenuScreen *m_pScreen;   // 0x58
-    TINT m_iUnk5C;            // 0x5C
+    TINT m_iStartingLevel;            // 0x5C
     TINT m_iLevel;            // 0x60: level
     AGUIBackdrop *m_pPicture; // 0x64
     TFLOAT m_fIdleTime;          // 0x68: time
     APlasmaBackground *m_pPlasma;   // 0x6C: plasma background
-    TBOOL m_bUnk70;           // 0x70
-    TINT m_iUnk74;            // 0x74
+    TBOOL m_bShowsCredits;           // 0x70
+    TINT m_iStopsSounds;            // 0x74
 };
 
 #endif

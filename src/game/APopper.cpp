@@ -102,7 +102,7 @@ APopper::APopper()
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     SetMotorSpeeds(this, 1.0f, 1.0f);
     ANTCharEntity *pChar = this;
-    pChar->m_iMaxHealth = APopperData::ms_pSingleton->m_pUnk0->m_iUnk0;
+    pChar->m_iMaxHealth = APopperData::ms_pSingleton->m_pTuning->m_iUnk0;
     m_iHealth = pChar->m_iMaxHealth;
     FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
     m_oEntityFlags.Set(2, TFALSE);
@@ -306,14 +306,14 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
             }
         }
         vVelocity.Normalise();
-        vVelocity *= APopperData::ms_pSingleton->m_pUnk0->m_fUnk1C;
-        vVelocity.y -= APopperData::ms_pSingleton->m_pUnk0->m_fUnk18 * fDistance;
+        vVelocity *= APopperData::ms_pSingleton->m_pTuning->m_fUnk1C;
+        vVelocity.y -= APopperData::ms_pSingleton->m_pTuning->m_fUnk18 * fDistance;
         vVelocity.w = 1.0f;
         AProjectilePopperMine *pMine =
             (AProjectilePopperMine *)AProjectileManager::ms_pSingleton->Fire(0xF, vStart, vVelocity);
         if (pMine != TNULL) {
             pMine->SetMineOwner(this);
-            pMine->m_iUnk58 = 1;
+            pMine->m_iDropped = 1;
         }
     } else if (GetState() == 0x68) {
         for (TINT i = 0; i < 4; i++) {
@@ -327,14 +327,14 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
             vVelocity.NormaliseXZ();
             m_oComponents.GetBehaviour()->GetEnemyPosition(&vTarget);
             if (pFrame->m_strName.GetPtr() == g_strShootRight)
-                vVelocity *= APopperData::ms_pSingleton->m_pUnk0->m_fUnk14;
+                vVelocity *= APopperData::ms_pSingleton->m_pTuning->m_fUnk14;
             else if (pFrame->m_strName.GetPtr() == g_strShootLeft)
-                vVelocity *= APopperData::ms_pSingleton->m_pUnk0->m_fUnk14 + APopperData::ms_pSingleton->m_pUnk0->m_fUnk14;
+                vVelocity *= APopperData::ms_pSingleton->m_pTuning->m_fUnk14 + APopperData::ms_pSingleton->m_pTuning->m_fUnk14;
             AProjectilePopperMine *pMine =
                 (AProjectilePopperMine *)AProjectileManager::ms_pSingleton->Fire(0xF, vStart, vVelocity);
             if (pMine != TNULL) {
                 pMine->SetMineOwner(this);
-                pMine->m_iUnk58 = 0;
+                pMine->m_iDropped = 0;
             }
         }
     } else if (pFrame->m_strName == s_strSoundImpact.m_oString) {

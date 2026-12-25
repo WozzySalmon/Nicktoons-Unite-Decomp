@@ -79,7 +79,7 @@ public:
     AGUIRenderObject *m_apRenderObjects[2];     // 0xC4
     T2GUIElement *m_pRootElement;             // 0xCC
     TUINT32 m_uiVisibleMask;                    // 0xD0: 0xF at first
-    T2GUIElement *m_pUnkD4;                   // 0xD4
+    T2GUIElement *m_pScreenRoot;                   // 0xD4
 };
 
 #endif

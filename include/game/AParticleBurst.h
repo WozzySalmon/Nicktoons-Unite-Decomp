@@ -35,7 +35,7 @@ public:
     TINT m_iCount;             // 0x4: the number of particles
     TFLOAT m_fDelay;           // 0x8: the delay
     TFLOAT m_fTimeLeft;           // 0xC: the time left (-1: not started)
-    TMatrix44 m_oUnk10;       // 0x10..0x4F
+    TMatrix44 m_oTransform;       // 0x10..0x4F
 };
 
 inline TFLOAT AParticleBurst::GetTimeLeft() const { return m_fTimeLeft; }

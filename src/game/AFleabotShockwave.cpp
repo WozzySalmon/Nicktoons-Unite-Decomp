@@ -199,7 +199,7 @@ void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
         m_oScroll.Update(a_fDeltaTime);
         m_aModels[1]->SetFXMeshValues(m_oScroll.GetValue1(), 0, m_oScroll.GetValue2(), 0);
     }
-    m_aModels[2]->SetFXMeshValues(s_oUnk7F1E3E68.m_fUnk0, 0, s_oUnk7F1E3E68.m_fUnk4, 0);
+    m_aModels[2]->SetFXMeshValues(s_oUnk7F1E3E68.m_fValue1, 0, s_oUnk7F1E3E68.m_fValue2, 0);
 
     TFLOAT fRadius = g_pBossData->m_pEffects->m_fFleabotShockwaveSize * 1.65f;
         TFLOAT fMax = m_fRadius * fRadius;

@@ -66,7 +66,7 @@ TObject *AVladSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr)
 void AVladSchedule::InitialiseClass()
 {
     const TINT *pList = s_aiDefaultTasks;
-    g_oUnk8012913C.m_iUnk0 = 0x4F;
+    g_oUnk8012913C.m_iFirstId = 0x4F;
     g_oUnk8012913C.Get(0x4F)->SetSchedule(0x4F, s_aVladSummonTasks, 2, pList, 11, "Vlad_Summon");
     g_oUnk8012913C.Get(0x50)->SetSchedule(0x50, s_aVladShieldTasks, 2, TNULL, 0, "Vlad_Shield");
     g_oUnk8012913C.Get(0x53)->SetSchedule(0x53, s_aVladTeleportTasks, 3, &lbl_80197E40, 1, "Vlad_Teleport");
@@ -147,7 +147,7 @@ void AVladSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         AAIScheduleManager *pManager = m_pManager;
         TFLOAT fTime = pManager->m_fTaskTime;
         TFLOAT fDelta = pManager->m_ppTasks != TNULL
-            ? (*pManager->m_ppTasks)[pManager->m_iUnk0].m_fUnk4 : 0.0f;
+            ? (*pManager->m_ppTasks)[pManager->m_iTaskIndex].m_fTimeLimit : 0.0f;
         if (fTime > fDelta * ((AVlad *)((TUINT8 *)m_pOwner - 0x10))->GetAttackDelay())
             OnTaskFinished(a_iUnk, 0);
     }
@@ -174,8 +174,8 @@ void AVladSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void *AVladSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk8012913C.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk8012913C.m_iUnk0 + 5);
+    if (a_iUnk >= g_oUnk8012913C.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk8012913C.m_iFirstId + 5);
     if (bInRange)
         return g_oUnk8012913C.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);

@@ -37,8 +37,8 @@ ASandyBehaviourEscort::ASandyBehaviourEscort()
     m_pPreviousTarget = TNULL;
     m_fPathDistance = -1.0f;
     m_fCountdown = -1.0f;
-    m_iUnkEC = 1;
-    m_iUnkF0 = 0;
+    m_iEscorting = 1;
+    m_iIgnoresAttacks = 0;
     m_iUnkF4 = 1;
 }
 
@@ -70,23 +70,23 @@ void ASandyBehaviourEscort::SelectSchedule()
     TFLOAT fDZ = ((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation.z -
                  ((ANTCharEntity *)m_pOwner)->m_vTranslation.z;
     if (fDX * fDX + fDZ * fDZ <= lbl_80195A90 * lbl_80195A90) {
-        if (m_iUnkEC != TNULL)
+        if (m_iEscorting != TNULL)
             return;
-        if (static_cast<AEscortWaypointView *>(m_pNextEscortTarget)->m_pUnkDC != TNULL) {
+        if (static_cast<AEscortWaypointView *>(m_pNextEscortTarget)->m_pTriggerTarget != TNULL) {
             TINT iZero = 0;
             TINT aiUnk[2];
             aiUnk[0] = iZero;
             aiUnk[1] = iZero;
-            static_cast<AEscortWaypointView *>(m_pNextEscortTarget)->m_pUnkDC->OnTriggered(m_pNextEscortTarget, aiUnk);
+            static_cast<AEscortWaypointView *>(m_pNextEscortTarget)->m_pTriggerTarget->OnTriggered(m_pNextEscortTarget, aiUnk);
         }
         m_pPreviousTarget = m_pNextEscortTarget;
-        m_pNextEscortTarget = static_cast<AEscortWaypointView *>(m_pNextEscortTarget)->m_pUnkD8;
+        m_pNextEscortTarget = static_cast<AEscortWaypointView *>(m_pNextEscortTarget)->m_pNextWaypoint;
         if (m_pNextEscortTarget == TNULL) {
             ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(1);
             return;
         }
     }
-    if (m_iUnkEC == TNULL && Unk7F0B558C() == 0) {
+    if (m_iEscorting == TNULL && Unk7F0B558C() == 0) {
         AAINavigator *pNav = (AAINavigator *)((ANTCharEntity *)m_pOwner)->m_oComponents.m_pNavigator;
         if (pNav->BuildPath(((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation, TNULL, 0.01f, 0) == 0) {
             ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0x77);
@@ -116,7 +116,7 @@ TBOOL ASandyBehaviourEscort::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 
 void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
-    if (IsEnemyAttack(a_iId) && m_iUnkF0 == 0) {
+    if (IsEnemyAttack(a_iId) && m_iIgnoresAttacks == 0) {
         if (((ANTCharEntity *)m_pOwner)->m_ucEntityBits & 0x10)
             ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0x79);
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
@@ -197,16 +197,16 @@ TBOOL ASandyBehaviourEscort::Unk7F0B558C()
 
 void *ASandyBehaviourEscort::GetEscortFlag()
 {
-    return (void *)m_iUnkEC;
+    return (void *)m_iEscorting;
 }
 
 void ASandyBehaviourEscort::ClearEscortFlag()
 {
-    m_iUnkEC = TNULL;
+    m_iEscorting = TNULL;
 }
 
 void ASandyBehaviourEscort::SetEscortFlag()
 {
-    if (m_iUnkEC == TNULL)
-        m_iUnkEC = 1;
+    if (m_iEscorting == TNULL)
+        m_iEscorting = 1;
 }

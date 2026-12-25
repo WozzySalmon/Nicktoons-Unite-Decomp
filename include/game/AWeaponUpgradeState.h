@@ -39,7 +39,7 @@ public:
     virtual void Layout();
     // In the class: written out after the static initialiser, as the
     // original has it.
-    virtual TINT GetAnswer() { return m_iUnk64; }
+    virtual TINT GetAnswer() { return m_iAnswer; }
     virtual TINT GetEntryAnswer(TINT a_iIndex) = 0;
 
     AGUIFrame *m_pFrame;     // 0x50: the frame
@@ -47,7 +47,7 @@ public:
     T2GUIElement **m_ppEntries; // 0x58
     TINT m_iNumEntries;              // 0x5C: the entries' count
     TINT m_iSelected;              // 0x60
-    TINT m_iUnk64;              // 0x64: 13
+    TINT m_iAnswer;              // 0x64: 13
     AGUIFrame *m_pTitleBox;     // 0x68: the title box
     T2GUITextBox *m_pTitleText1;     // 0x6C: its first text
     T2GUITextBox *m_pTitleText2;     // 0x70: its second text
@@ -57,10 +57,10 @@ public:
     TFLOAT m_fTitleWidth;            // 0x80: 0x68's width
     TFLOAT m_fTitleHeight;            // 0x84: and height
     TINT m_iPanelState;              // 0x88
-    T2GUIElement *m_pUnk8C;   // 0x8C
+    T2GUIElement *m_pPrompt;   // 0x8C
     AGUIElementStack m_oStack;      // 0x90
     TFLOAT m_fGrowAngle;            // 0xE4
-    TFLOAT m_fUnkE8;            // 0xE8
+    TFLOAT m_fPulseAngle;            // 0xE8
 
     void CreateNameBar();
     void CreateFrames();
@@ -161,7 +161,7 @@ public:
     const TCHAR *UnkStripped8009A474() TSTRIPPED;
 
     T2GUIPolygon *m_pMetalBackground;   // 0x58
-    T2GUIPolygon *m_pUnk5C;   // 0x5C
+    T2GUIPolygon *m_pBackground;   // 0x5C
     AUpgradePanel *m_pPanel;   // 0x60
     TINT m_iUnk64;            // 0x64
     TINT m_iPage;            // 0x68: current page

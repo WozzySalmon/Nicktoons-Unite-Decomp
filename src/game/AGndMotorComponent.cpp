@@ -97,10 +97,10 @@ AGndMotorComponent::AGndMotorComponent()
     : m_vFacing(TVector4::VEC_POSX), m_vVelocity(TVector4::VEC_POSX), m_vAcceleration(TVector4::VEC_POSX),
       m_vMoveDirection(TVector4::VEC_POSX), m_fMaxSpeed(0.75f), m_fSpeed(0.0f), m_fGravity(20.0f), m_fAirTraction(1.0f),
       m_pMoveProbe(TNULL), m_iGroundState(0), m_fGroundDistance(-1.0f), m_pGroundEntity(TNULL), m_vJumpOverride(TVector4::VEC_ZERO),
-      m_fJumpOverrideTime(0.0f), m_iMovementLocked(0), m_fGravityScale(1.0f), m_iUnk108(-1), m_iUnk10C(-1), m_fPushTime(0.0f),
+      m_fJumpOverrideTime(0.0f), m_iMovementLocked(0), m_fGravityScale(1.0f), m_iPushTries(-1), m_iUnk10C(-1), m_fPushTime(0.0f),
       m_vPush(TVector4::VEC_ZERO), m_bFaceVelocity(TTRUE), m_bSteering(TTRUE), m_bGravity(TTRUE), m_bSliding(TTRUE),
       m_bSkidding(TTRUE), m_iJumpDisabled(0), m_fMovingTime(0.0f), m_vSmoothedFacing(TVector4::VEC_ZERO), m_fLastMoveTime(0.0f),
-      m_iLastMoveType(0), m_iUnk168(0), m_iUnk180(0)
+      m_iLastMoveType(0), m_iIgnoresPlayerSpeed(0), m_iDashing(0)
 {
     AGroundTuning *pData = AGameplayData::ms_pSingleton->m_pGround;
     m_fGroundFriction = pData->m_fGroundFriction;
@@ -119,9 +119,9 @@ void AGndMotorComponent::Unk6()
 void AGndMotorComponent::OnVisibilityChanged(TBOOL a_bVisible)
 {
     if (a_bVisible)
-        m_fUnk08 = 0.0f;
+        m_fTickInterval = 0.0f;
     else
-        m_fUnk08 = 1.0f / 30.0f;
+        m_fTickInterval = 1.0f / 30.0f;
 }
 
 // The three axes fn_7F0B6918 pushes the owner along (extern: the original
@@ -178,15 +178,15 @@ void AGndMotorComponent::PushOutOfEntity()
             if (ACollisionManager2::ms_pSingleton->CollideAABB(vPos, (void *)pBox, GetOwner()->m_pCollision, TNULL, 0,
                                                           GetOwner()->m_iCollisionFlags, 0x27) == TNULL) {
                 GetOwner()->SetPosition(vAt);
-                m_iUnk108 = -1;
+                m_iPushTries = -1;
             } else {
-                m_iUnk108++;
+                m_iPushTries++;
             }
-            if (m_iUnk108 >= 0)
-                TrySpotAround(m_iUnk108);
+            if (m_iPushTries >= 0)
+                TrySpotAround(m_iPushTries);
         }
     } else {
-        m_iUnk108 = -1;
+        m_iPushTries = -1;
     }
 }
 
@@ -369,7 +369,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
             vBrake.z = 0.0f;
         vBrake *= -1.0f;
         SteerTowards(a_fDeltaTime, vBrake);
-    } else if ((bStop && m_iUnk180 == 0) || !m_bSliding) {
+    } else if ((bStop && m_iDashing == 0) || !m_bSliding) {
         m_vVelocity.z = 0.0f;
         m_vVelocity.x = 0.0f;
     }
@@ -420,7 +420,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
     }
     ANTCharEntity *pOwner = GetOwner();
     TVector4 vDone = pOwner->MoveAndCollide(vMove * a_fDeltaTime, vPosition, &oHits);
-    m_iUnk16C = 0;
+    m_iHitWall = 0;
     if (vDone.MagnitudeSq() > 0.0f) {
         // The hits are read through a pointer to the first one: the
         // original adds the index offset to it (offset first), where
@@ -446,8 +446,8 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
                  ((TUINT)(pRecordHit->m_iOwnerKind - 1) <= 1 && pRecordHit->HasCollisionFlags(-1) &&
                   !GetHitEntity(pRecordHit)->IsA(&ANTCharEntity::ms_oClass))) &&
                 fUp < g_fProbeGroundCos) {
-                m_iUnk16C = 1;
-                m_vUnk170 = pHits[i].m_vNormal;
+                m_iHitWall = 1;
+                m_vWallNormal = pHits[i].m_vNormal;
             }
         }
         MoveOwnerTo(vPosition);
@@ -578,7 +578,7 @@ void AGndMotorComponent::UpdateWalk(TFLOAT a_fDeltaTime)
 void AGndMotorComponent::UpdateJumpCurve(TFLOAT a_fDeltaTime)
 {
     AAIJumpTrajectory *pJump = &m_oJump;
-    if (pJump->m_iUnk3C != 0 && pJump->Update(a_fDeltaTime)) {
+    if (pJump->m_iActive != 0 && pJump->Update(a_fDeltaTime)) {
         TVector4 vPos;
         pJump->GetPosition(vPos, 0.0f);
         m_vVelocity = vPos - GetOwner()->m_vTranslation;
@@ -589,7 +589,7 @@ void AGndMotorComponent::UpdateJumpCurve(TFLOAT a_fDeltaTime)
 
 void AGndMotorComponent::UpdateMovement(TFLOAT a_fDeltaTime)
 {
-    if (!GetOwner()->IsPlayerControlled() || m_iUnk168 != 0) {
+    if (!GetOwner()->IsPlayerControlled() || m_iIgnoresPlayerSpeed != 0) {
         switch (m_iLastMoveType) {
         case 0:
             UpdateWalk(a_fDeltaTime);
@@ -824,7 +824,7 @@ void AGndMotorComponent::ResetComponent()
 {
     m_bSteering = TTRUE;
     m_pMoveProbe = GetOwner()->FindComponent<AAIMoveProbe>();
-    m_oJump.m_iUnk3C = 0;
+    m_oJump.m_iActive = 0;
     m_vVelocity = TVector4::VEC_ZERO;
     m_vAcceleration = TVector4::VEC_ZERO;
     m_fJumpOverrideTime = 0.0f;
@@ -833,13 +833,13 @@ void AGndMotorComponent::ResetComponent()
     m_bGravity = TTRUE;
     m_bSliding = TTRUE;
     m_fMovingTime = 0.0f;
-    m_iUnk108 = 0;
+    m_iPushTries = 0;
     m_iUnk10C = 0;
     m_fSpeed = 0.0f;
     m_bFaceVelocity = TTRUE;
     m_iMovementLocked = 0;
     m_iLastMoveType = 0;
-    m_iUnk180 = 0;
+    m_iDashing = 0;
     m_fGravityScale = 1.0f;
     CheckGround();
 }

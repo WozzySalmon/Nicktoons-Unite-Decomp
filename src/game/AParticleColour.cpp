@@ -32,8 +32,8 @@ void AParticleColour::Create(const PProperties *a_pProperties, AParticleEmitterT
     m_iBlue = TINT(TFLOAT(m_iBlue));
     m_iAlpha = TINT(TFLOAT(m_iAlpha));
 
-    m_uiUnk24 = (TUINT32(m_iRed) << 24) | (TUINT32(m_iGreen) << 16) | (TUINT32(m_iBlue) << 8) | TUINT32(m_iAlpha);
-    m_uiColour = m_uiUnk24;
+    m_uiBaseColour = (TUINT32(m_iRed) << 24) | (TUINT32(m_iGreen) << 16) | (TUINT32(m_iBlue) << 8) | TUINT32(m_iAlpha);
+    m_uiColour = m_uiBaseColour;
 }
 
 void AParticleColour::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
@@ -83,7 +83,7 @@ void AParticleColour::Tint(TUINT32 a_uiColour)
     TINT iArg1 = ((a_uiColour >> 16) & 0xFF);
     TINT iArg2 = ((a_uiColour >> 8) & 0xFF);
 
-    TUINT32 uiColour = m_uiUnk24;
+    TUINT32 uiColour = m_uiBaseColour;
     TINT iUnk0 = (uiColour >> 24);
     TINT iUnk1 = ((uiColour >> 16) & 0xFF);
     TINT iUnk2 = ((uiColour >> 8) & 0xFF);

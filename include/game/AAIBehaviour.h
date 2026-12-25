@@ -168,7 +168,7 @@ public:
     void AddEnemy(ANTWorldEntity *a_pEntity);
     void GetApproachPosition(const TVector4 &a_rvTarget, TVector4 &a_rOut, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
 
-    TFLOAT m_fUnk18; // 0x18: set by ATimmyBehaviour's slot-12 override
+    TFLOAT m_fThinkDelay; // 0x18: set by ATimmyBehaviour's slot-12 override
     TBitField<32> m_oFlags1C;         // 0x1C
     // AFleabotBossBehaviour's slot 14 tests bit 0 of this word.
     TBitField<32> m_oFlags20;         // 0x20
@@ -179,11 +179,11 @@ public:
     AAIEnemyNode *m_pSelectedEnemy;       // 0xC4
     // The next target in ASandyBehaviourEscort's escort chain.
     ANTWorldEntity *m_pNextEscortTarget;        // 0xC8
-    TFLOAT m_fUnkCC; // 0xCC: set to 4 by AJackFentonBehaviour's constructor
-    TFLOAT m_fUnkD0;         // 0xD0
-    TINT m_iUnkD4;           // 0xD4
+    TFLOAT m_fNearDistance; // 0xCC: set to 4 by AJackFentonBehaviour's constructor
+    TFLOAT m_fFarDistance;         // 0xD0
+    TINT m_iFollowSlot;           // 0xD4
     TFLOAT m_fAttackedTimer; // 0xD8
-    TFLOAT m_fUnkDC;         // 0xDC
+    TFLOAT m_fAlertTime;         // 0xDC
 };
 
 inline TBOOL AAIBehaviour::IsBehaviourFlagSet(TINT a_iBit) const

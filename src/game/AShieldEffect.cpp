@@ -15,7 +15,7 @@ extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 extern const TFLOAT g_fPi __asm__("g_fPi");
 
 AShieldEffect::AShieldEffect(const TString8 &a_rName, TFLOAT a_fUnk)
-    : m_fEffectTime(0.0f), m_iRunning(0), m_iUnkC(-1), m_iUnk14(0), m_fUnk30(a_fUnk)
+    : m_fEffectTime(0.0f), m_iRunning(0), m_iHitSound(-1), m_iAttacker(0), m_fRadius(a_fUnk)
 {
     m_refModel0 = g_pModelManager->CreateInstance(a_rName);
     m_refModel0->SetMatrix(TMatrix44::IDENTITY);
@@ -63,22 +63,22 @@ void AShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *
     m_refModel0->SetMatrix(mTransform);
     m_refModel0->SetVisible(1);
     m_refModel0->SetOpacity(0.0f);
-    m_vec20 = (vDir * m_fUnk30) * 0.775f;
+    m_vec20 = (vDir * m_fRadius) * 0.775f;
     mTransform.SetTranslation(a_rcPosition + m_vec20);
     m_refModel10->SetMatrix(mTransform);
     m_refModel10->SetVisible(1);
     m_refModel10->SetOpacity(0.0f);
     m_iRunning = 1;
-    m_iUnk14 = (TINT)a_pUnk2;
+    m_iAttacker = (TINT)a_pUnk2;
     m_fEffectTime = 0.75f;
-    if (m_iUnkC != -1)
-        ASoundManager::ms_pSingleton->PlayCue3D(m_iUnkC, a_pUnk->AsVector3(), -1.0f);
+    if (m_iHitSound != -1)
+        ASoundManager::ms_pSingleton->PlayCue3D(m_iHitSound, a_pUnk->AsVector3(), -1.0f);
 }
 
 void AShieldEffect::Stop()
 {
     m_iRunning = 0;
-    m_iUnk14 = 0;
+    m_iAttacker = 0;
     m_refModel0->SetVisible(0);
     m_refModel10->SetVisible(0);
     m_fEffectTime = 0.0f;
@@ -106,7 +106,7 @@ void AShieldEffect::Update(TFLOAT a_fDeltaTime)
             fScale = (1.0f - (m_fEffectTime - 0.5025f) * 4.040404f) * 1.5f + 1.0f;
         else
             fScale = m_fEffectTime * 1.7910447f + 1.6f;
-        fScale *= m_fUnk30;
+        fScale *= m_fRadius;
         m_refModel10->m_vScale = TVector4(fScale, fScale, fScale, 1.0f);
         TMatrix44 mTransform;
         m_refModel10->GetMatrix(mTransform);
@@ -130,6 +130,6 @@ TFLOAT AShieldEffect::GetOpacity()
 
 void AShieldEffect::SetScale(TFLOAT a_fUnk)
 {
-    m_fUnk30 = a_fUnk;
+    m_fRadius = a_fUnk;
     m_refModel0->m_vScale = TVector4(a_fUnk, a_fUnk, a_fUnk, 1.0f);
 }

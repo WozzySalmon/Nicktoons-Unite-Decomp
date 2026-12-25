@@ -91,21 +91,21 @@ TINT ASubquestItemManager::GetTokenTotal()
 {
     TINT iTotal = 0;
     for (TINT i = 0; i < 4; i++)
-        iTotal += APlayerManager::ms_pSingleton->GetPlayer(i)->m_iUnk4DC;
+        iTotal += APlayerManager::ms_pSingleton->GetPlayer(i)->m_iTokens;
     return iTotal;
 }
 
 void ASubquestItemManager::ClearTokens()
 {
     for (TINT i = 0; i < 4; i++)
-        APlayerManager::ms_pSingleton->GetPlayer(i)->m_iUnk4DC = 0;
+        APlayerManager::ms_pSingleton->GetPlayer(i)->m_iTokens = 0;
 }
 
 T2GUITextureSection *ASubquestItemManager::GetIcon()
 {
     if (m_iCurrentItem != 11) {
         Iterator it = m_oItems.Find(ASubquestItem(m_iCurrentItem));
-        return Unk7F2AECAC(Get(it)->m_oUnk4.m_szName);
+        return Unk7F2AECAC(Get(it)->m_oInfo.m_szName);
     }
     return TNULL;
 }
@@ -114,7 +114,7 @@ TINT ASubquestItemManager::GetIconColour()
 {
     if (m_iCurrentItem != 11) {
         Iterator it = m_oItems.Find(ASubquestItem(m_iCurrentItem));
-        return Get(it)->m_oUnk4.m_uiColour;
+        return Get(it)->m_oInfo.m_uiColour;
     }
     return 0;
 }

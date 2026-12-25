@@ -18,7 +18,7 @@ const TFLOAT APropDoorElectric::ms_afBeamOffsets[3] = {-0.8f, -2.4f, -3.8f};
 
 APropDoorElectric::APropDoorElectric()
 {
-    m_iUnk1AC = 0;
+    m_iSwitchedOff = 0;
 
     for (TINT i = 0; i < 3; i++)
         m_aBeams[i].CreateBeam(i);
@@ -30,13 +30,13 @@ APropDoorElectric::~APropDoorElectric()
 
 void APropDoorElectric::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (m_iUnk1AC == 0)
+    if (m_iSwitchedOff == 0)
         SwitchOff();
 }
 
 void APropDoorElectric::SwitchOff()
 {
-    m_iUnk1AC = 1;
+    m_iSwitchedOff = 1;
 
     if (m_pCollision)
         delete m_pCollision;
@@ -105,7 +105,7 @@ void APropDoorElectric::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 {
     ANTWorldEntityStaticMesh::UpdateVisibility(a_pUnk, a_iCount);
 
-    if (m_iUnk1AC == 0 && (m_ucEntityBits & 0x10)) {
+    if (m_iSwitchedOff == 0 && (m_ucEntityBits & 0x10)) {
         for (TINT i = 0; i < 3; i++)
             m_aBeams[i].UpdateBeamBillboard();
     }

@@ -12,11 +12,11 @@ public:
     // Adds the frame time and sets m_fValue; returns 0 when the time is up.
     TBOOL Update(TFLOAT a_fDeltaTime);
 
-    TVector4 m_vUnk00;   // 0x00
+    TVector4 m_vPosition;   // 0x00
     TFLOAT m_fStart;     // 0x10
-    TFLOAT m_fUnk14;     // 0x14
-    TFLOAT m_fUnk18;     // 0x18
-    TFLOAT m_fDurationSq;     // 0x1C: m_fUnk18 squared
+    TFLOAT m_fNearDistance;     // 0x14
+    TFLOAT m_fFarDistance;     // 0x18
+    TFLOAT m_fDurationSq;     // 0x1C: m_fFarDistance squared
     TFLOAT m_fDuration;  // 0x20
     TINT m_iMode;        // 0x24
     TFLOAT m_fValue;     // 0x28

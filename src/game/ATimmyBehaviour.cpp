@@ -24,7 +24,7 @@ void ATimmyBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
         if (a_iUnk == 2) {
             TFLOAT fMin = 0.1f;
             TFLOAT fMax = 0.25f;
-            m_fUnk18 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+            m_fThinkDelay = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         } else {
             APlayerBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
         }

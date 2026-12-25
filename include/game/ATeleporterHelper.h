@@ -10,7 +10,7 @@ class AEntityParams;
 // fn_7F1AB474: a word 2, then the destination entity.
 struct TUnk7F1AB474 {
     TINT m_iUnk0;
-    void *m_pUnk4;
+    void *m_pDestination;
 };
 
 // A world entity that reads the property names "TargetEntity" and

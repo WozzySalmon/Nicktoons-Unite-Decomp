@@ -18,9 +18,9 @@ TDEFINE_CLASS(APatrick, ASandy, 0x10000, 16);
 APatrick::APatrick()
     : ASandy("patrick")
 {
-    m_iUnk318 = 0;
+    m_iIntroLinePending = 0;
     m_fAnimationTime = -1.0f;
-    m_fUnk314 = -1.0f;
+    m_fChatterDelay = -1.0f;
 
     SetVisible(0);
     m_fMoveSpeed = 3.0f;
@@ -32,9 +32,9 @@ APatrick::APatrick()
     SetFacingDirection(m_oComponents.m_pMotor->GetFacing());
     CreateHelper();
     Unk7F07678C(0x289);
-    SetIdleSound(AVoiceData::ms_pSingleton->m_pUnk4->m_iUnk00,
-                AVoiceData::ms_pSingleton->m_pUnk4->m_fUnk04,
-                AVoiceData::ms_pSingleton->m_pUnk4->m_fUnk08);
+    SetIdleSound(AVoiceData::ms_pSingleton->m_pPatrick->m_iIdleChance,
+                AVoiceData::ms_pSingleton->m_pPatrick->m_fMinIdleDelay,
+                AVoiceData::ms_pSingleton->m_pPatrick->m_fMaxIdleDelay);
 
     if (m_pHudElement) {
         AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pHudElement);
@@ -64,14 +64,14 @@ void APatrick::Tick(TFLOAT a_fDeltaTime)
     if (IsVisible()) {
         ASandy::Tick(a_fDeltaTime);
         if (m_pLocationIcon && m_oComponents.m_pBehaviour->GetPathNode() == TNULL)
-            m_pLocationIcon->m_iUnk6C = 0;
+            m_pLocationIcon->m_iEnabled = 0;
 
         if (IsPlayingFlyThrough() && GetState() == 1) {
-            if (m_fUnk314 < 0.0f) {
+            if (m_fChatterDelay < 0.0f) {
                 SayMaybe(0x289, 1);
-                m_fUnk314 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(5.0f, 8.0f);
+                m_fChatterDelay = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(5.0f, 8.0f);
             } else {
-                m_fUnk314 -= a_fDeltaTime;
+                m_fChatterDelay -= a_fDeltaTime;
             }
         }
     }
@@ -109,18 +109,18 @@ void APatrick::Unk149()
     TINT b = 0;
     TVector4 vUnk = m_oComponents.m_pBehaviour->GetPathNodePosition();
     if (vUnk.IsEqual(TVector4::VEC_ZERO) != 1)
-        b = m_iUnk318 == 1;
+        b = m_iIntroLinePending == 1;
     if (b != 0) {
         TUnk7F011E50Object *pObject = AGameStateController::ms_pSingleton->GetUnk();
         TClass *pClass = &AFlyThroughState::ms_oClass;
         if (pObject->IsA(pClass)) {
             SayMaybe(0x28A, 1);
-            m_iUnk318 = 0;
+            m_iIntroLinePending = 0;
         } else {
-            SayMaybe(0x28A, AVoiceData::ms_pSingleton->m_pUnk4->m_iUnk10);
+            SayMaybe(0x28A, AVoiceData::ms_pSingleton->m_pPatrick->m_iSayChance2);
         }
     } else {
-        m_iUnk318 = 1;
+        m_iIntroLinePending = 1;
     }
 }
 

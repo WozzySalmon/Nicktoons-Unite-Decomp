@@ -33,17 +33,17 @@ AProjectileDoomsdayLaser::AProjectileDoomsdayLaser(TINT a_iUnk38, TINT a_iUnkC4,
       m_pMissileAnimation(TNULL),
       m_pTrail(TNULL),
       m_fSpiralAngle(0.0f),
-      m_fUnk54(0.0f),
-      m_fUnk58(0.0f),
+      m_fSpiralOffset(0.0f),
+      m_fStartDelay(0.0f),
       m_mStart(TMatrix44::IDENTITY),
       m_fSpiralDistance(0.0f),
-      m_pUnkA4(TNULL),
-      m_iUnkA8(0),
+      m_pShooter(TNULL),
+      m_iShotState(0),
       m_fTime(0.0f),
       m_iUnkC0(0),
       m_iUnkC4(a_iUnkC4),
       m_iUnkC8(a_iUnkC8),
-      m_oUnkCC(this, 0x561588FF, 3.0f)
+      m_oShadow(this, 0x561588FF, 3.0f)
 {
 }
 
@@ -54,14 +54,14 @@ AProjectileDoomsdayLaser::~AProjectileDoomsdayLaser()
 
 void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_iUnkA8 = 1;
+    m_iShotState = 1;
     m_fTime = 0.0f;
     m_vPosition = a_rUnk10;
     m_vVelocity = a_rUnk20;
     m_iActive = 1;
     ResetLifeTime();
 
-    m_vUnkB0 = a_rUnk10;
+    m_vLastPosition = a_rUnk10;
 
     {
         AModelManager *pMgr = g_pModelManager;
@@ -117,15 +117,15 @@ void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4
     {
         TFLOAT fMin = 0.05f;
         TFLOAT fMax = 0.1f;
-        m_fUnk58 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+        m_fStartDelay = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
     }
     {
         TFLOAT fTwoPi = g_fTwoPi;
-        m_fUnk54 = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
+        m_fSpiralOffset = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
         m_fSpiralAngle = 0.0f;
     }
 
-    m_oUnkCC.Start();
+    m_oShadow.Start();
 }
 
 void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
@@ -133,7 +133,7 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
     TINT iUnk;
     TINT iType;
 
-    if (m_pUnkA4->m_iPossessed != 0) {
+    if (m_pShooter->m_iPossessed != 0) {
         iUnk = m_iUnkC8;
         iType = 0xC1;
     }
@@ -142,12 +142,12 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
         iType = -0x93;
     }
 
-    if (m_fUnk58 > 0.0f) {
-        m_fUnk58 -= a_fDeltaTime;
-        if (m_fUnk58 < 0.0f) {
+    if (m_fStartDelay > 0.0f) {
+        m_fStartDelay -= a_fDeltaTime;
+        if (m_fStartDelay < 0.0f) {
             TFLOAT fMin = 0.05f;
             TFLOAT fMax = 0.1f;
-            m_fUnk58 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+            m_fStartDelay = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
             TFLOAT fTwoPi = g_fTwoPi;
             m_pModel->m_fTurn = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
         }
@@ -155,7 +155,7 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
 
     m_fTime += a_fDeltaTime;
 
-    if (m_iUnkA8 == 1) {
+    if (m_iShotState == 1) {
         AProjectile::Update(a_fDeltaTime);
 
         if (m_pModel) {
@@ -166,7 +166,7 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
             m_pMissile->GetModelRef()->SetPosition(m_vPosition);
         }
 
-        m_oUnkCC.UpdateBelowOwner();
+        m_oShadow.UpdateBelowOwner();
 
         {
             TFLOAT fStep = g_fTwoPi * 0.1f;
@@ -177,7 +177,7 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
                 AParticle *pParticle = (AParticle *)m_pTrail->EmitOne();
                 TFLOAT fSin;
                 TFLOAT fCos;
-                TMath::SinCos(m_fSpiralAngle + m_fUnk54, fSin, fCos);
+                TMath::SinCos(m_fSpiralAngle + m_fSpiralOffset, fSin, fCos);
                 if (pParticle) {
                     pParticle->SetPosition(m_mStart.GetTranslation() +
                                            m_mStart.AsBasisVector4(BASISVECTOR_RIGHT) * (fSin * fScale) +
@@ -194,11 +194,11 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
             TFLOAT fMag = vDir.NormaliseMag() * a_fDeltaTime;
             {
                 TVector4 vPos = m_vPosition + vDir * 1.0f;
-                m_vUnkB0 = vPos;
+                m_vLastPosition = vPos;
             }
 
             if (m_fTime >= 1.0f) {
-                m_iUnkA8 = 2;
+                m_iShotState = 2;
                 m_fTime = 0.0f;
                 return;
             }
@@ -264,7 +264,7 @@ ACollisionObject *AProjectileDoomsdayLaser::CheckHit(TINT a_iUnk)
         &vPos,
         &fUnk30,
         aUnk20,
-        m_pUnkA4->m_pCollision,
+        m_pShooter->m_pCollision,
         0,
         0,
         a_iUnk,
@@ -283,7 +283,7 @@ void AProjectileDoomsdayLaser::UpdateBillboards()
 
 void AProjectileDoomsdayLaser::Finish()
 {
-    m_iUnkA8 = 0;
+    m_iShotState = 0;
     if (m_pModel) {
         AModelInstance *pOld = m_pModel.Get();
         m_pModel = TNULL;
@@ -302,7 +302,7 @@ void AProjectileDoomsdayLaser::Finish()
         m_pTrail->m_pData->m_iEndTrail = 1;
         m_pTrail = TNULL;
     }
-    m_oUnkCC.Stop();
+    m_oShadow.Stop();
     AProjectile::Finish();
 }
 

@@ -20,8 +20,8 @@ AShieldCalamitous::AShieldCalamitous(void *a_pUnk, const TVector4 &a_rVec)
     : AShieldJimmy(a_pUnk, 1.0f)
 {
     UpdateRadius();
-    m_iUnk170 = -1;
-    m_vUnk1B0 = a_rVec;
+    m_iHumCue = -1;
+    m_vOffset = a_rVec;
 }
 
 AShieldCalamitous::~AShieldCalamitous()
@@ -33,7 +33,7 @@ void AShieldCalamitous::Raise()
     AShield::Raise();
     m_pCollision->m_iFlags = 0x80;
     TVector4 v = m_vTranslation;
-    v.Add(m_vUnk1B0);
+    v.Add(m_vOffset);
     AShieldTurningEffect *pUnk = m_aTurningEffects;
     TINT i = 3;
     do {
@@ -55,9 +55,9 @@ void AShieldCalamitous::Tick(TFLOAT a_fDeltaTime)
 void AShieldCalamitous::SetPosition(const TVector4 &a_rcPosition)
 {
     TVector4 v = a_rcPosition;
-    v.Add(m_vUnk1B0);
+    v.Add(m_vOffset);
     AShield::SetPosition(v);
-    v.y += m_fUnk174 * lbl_80198384;
+    v.y += m_fSize * lbl_80198384;
     AShieldTurningEffect *pUnk = m_aTurningEffects;
     TINT i = 3;
     do {
@@ -80,7 +80,7 @@ void AShieldCalamitous::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
     if (!pEffect)
         return;
     TVector4 v = m_vTranslation;
-    v.y += m_fUnk174 * lbl_80198384;
+    v.y += m_fSize * lbl_80198384;
     pEffect->Start(v, a_pOut, a_pUnk);
 }
 

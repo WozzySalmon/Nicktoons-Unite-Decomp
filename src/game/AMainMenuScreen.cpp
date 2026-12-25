@@ -60,7 +60,7 @@ void AMainMenuScreen::RebuildMenu(TINT a_iNumItems)
 
     m_pMenu = new AGUIMenu(a_iNumItems, m_pElement, 4, 4, 0xFF, -1, 10.0f, fWidth, fHeight);
     m_pMenu->SetMargins(0.9f, fScale);
-    m_pMenu->m_iUnk6C = 0;
+    m_pMenu->m_iPlaysSound = 0;
 }
 
 void AMainMenuScreen::SwitchTo(AMainMenuScreen *a_pNext)

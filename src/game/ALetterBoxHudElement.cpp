@@ -8,7 +8,7 @@ TDEFINE_CLASS(ALetterBoxHudElement, AHudElement, 0x10000, 4);
 
 ALetterBoxHudElement::ALetterBoxHudElement(TFLOAT a_fUnk0, TFLOAT a_fUnk1)
     : AHudElement(0x20), m_iUnk2C(0), m_oTopBar(0, 0, 0, 0), m_oBottomBar(0, 0, 0, 0),
-      m_fUnk50(a_fUnk0), m_fUnk54(a_fUnk1)
+      m_fTopRatio(a_fUnk0), m_fBottomRatio(a_fUnk1)
 {
 }
 
@@ -19,11 +19,11 @@ ALetterBoxHudElement::~ALetterBoxHudElement()
 TBOOL ALetterBoxHudElement::OnAttach()
 {
     AGUIScreenView *pUnk = AGUISystemView::ms_pSingleton->m_pUnk4;
-    TINT iWidth = pUnk->m_iUnk6C;
-    TINT iHeight = pUnk->m_iUnk6E;
-    TINT iSize = (TINT)((TFLOAT)iWidth * m_fUnk50);
+    TINT iWidth = pUnk->m_iWidth;
+    TINT iHeight = pUnk->m_iHeight;
+    TINT iSize = (TINT)((TFLOAT)iWidth * m_fTopRatio);
     TINT iTop = (iHeight - iSize) >> 1;
-    iSize = (TINT)((TFLOAT)iWidth * m_fUnk54);
+    iSize = (TINT)((TFLOAT)iWidth * m_fBottomRatio);
     TINT iBottom = iHeight - iSize - iTop;
 
     m_oTopBar.Set(0, 0, iWidth, iTop);
@@ -38,7 +38,7 @@ void ALetterBoxHudElement::OnDetach()
 TBOOL ALetterBoxHudElement::Show()
 {
     AGUIScreenView *pUnk = AGUISystemView::ms_pSingleton->m_pUnk4;
-    m_oListener.Connect(&pUnk->m_oUnkC0, this, DrawCallback, 0);
+    m_oListener.Connect(&pUnk->m_oDrawEmitter, this, DrawCallback, 0);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
 }

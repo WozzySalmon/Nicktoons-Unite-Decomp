@@ -18,7 +18,7 @@ ABobShieldImpact::ABobShieldImpact()
     : AShieldEffect(TString8("fx_sbshieldimpact", TNULL), 1.0f)
 {
     m_pEmitter = TNULL;
-    m_iUnk48 = 0;
+    m_iJustStarted = 0;
     // The 15 records the particle effect's particles point into.
     m_pRecords = new ABobShieldImpactRecord[15];
 }
@@ -40,7 +40,7 @@ ABobShieldImpact::~ABobShieldImpact()
 void ABobShieldImpact::Start(const TVector4 &a_rPosition, TVector4 *a_pUnk, void *a_pUnk2)
 {
     AShieldEffect::Start(a_rPosition, a_pUnk, a_pUnk2);
-    m_iUnk48 = 1;
+    m_iJustStarted = 1;
     TVector4 vDir = *a_pUnk;
     vDir.Substract(a_rPosition);
     vDir.Normalise();
@@ -64,7 +64,7 @@ void ABobShieldImpact::Update(TFLOAT a_fDeltaTime)
     AShieldEffect::Update(a_fDeltaTime);
     if (m_pEmitter != TNULL) {
         AParticleSystemGeneric *pEffect = m_pEmitter->m_pData->m_pSystem;
-        if (m_iUnk48 == 0 && pEffect->m_pEmitter->GetNumParticles() == 0) {
+        if (m_iJustStarted == 0 && pEffect->m_pEmitter->GetNumParticles() == 0) {
             TNodeList<AParticle> *pList = &m_pEmitter->m_oParticleList;
             TNodeList<AParticle>::Iterator it;
             for (it = pList->Begin(); it != pList->End(); it++)
@@ -80,5 +80,5 @@ void ABobShieldImpact::Update(TFLOAT a_fDeltaTime)
             m_pEmitter->FaceCamera();
         }
     }
-    m_iUnk48 = 0;
+    m_iJustStarted = 0;
 }

@@ -30,11 +30,11 @@ public:
     // (the type is evaluated first, so it is the last argument).
     void SetUp(TINT a_iUnk, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
 
-    TINT m_iUnk40;         // 0x40
+    TINT m_iIgnoredObject;         // 0x40
     AParticle *m_pParticle;   // 0x44
-    TFLOAT m_fUnk48;       // 0x48
-    TFLOAT m_fUnk4C;       // 0x4C
-    TINT m_iUnk50;         // 0x50
+    TFLOAT m_fGravity;       // 0x48
+    TFLOAT m_fDrag;       // 0x4C
+    TINT m_iSplashType;         // 0x50
     TUINT8 m_aUnk54[0xC];  // 0x54
 };
 

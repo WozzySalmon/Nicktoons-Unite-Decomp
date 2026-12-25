@@ -91,7 +91,7 @@ void AGameLoader::DestroyLevelPools()
 void AGameLoader::EndLevel(TINT a_iLevel, TBOOL a_bUnk)
 {
     AAssetStreaming *pJobs = AAssetStreaming::ms_pSingleton;
-    pJobs->m_iUnk414 = 1;
+    pJobs->m_iCancelled = 1;
     while (pJobs->HasJobs())
         pJobs->RunJobs();
 

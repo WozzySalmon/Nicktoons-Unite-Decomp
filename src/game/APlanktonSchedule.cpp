@@ -45,7 +45,7 @@ extern const AAITask s_aPlanktonStunnedTasks[4] = {
 void APlanktonSchedule::InitialiseClass()
 {
     const void *pList = TNULL;
-    g_oUnk80129924.m_iUnk0 = 0x8A;
+    g_oUnk80129924.m_iFirstId = 0x8A;
     g_oUnk80129924.Get(0x8A)->SetSchedule(0x8A, s_aPlanktonBombardTasks, 3, pList, 0, "PlanktonSchedule_Bombard");
     pList = TNULL;
     g_oUnk80129924.Get(0x8B)->SetSchedule(0x8B, s_aPlanktonLaserTasks, 2, pList, 0, "PlanktonSchedule_Laser");
@@ -74,14 +74,14 @@ TBOOL APlanktonSchedule::StartTask(TINT a_iUnk)
     case 0xB9:
     case 0xBA:
     case 0xBB:
-        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, a_iUnk);
     case 0x21:
         // Aim at the behaviour's target, or at the singleton's pick when
         // the enemy behaviour refuses it.
         if (GetEnemyBehaviour()->FaceTarget((ANTWorldEntity *)m_pBehaviour->GetSelectedEnemy(), 0))
-            return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0x21);
+            return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0x21);
         GetEnemyBehaviour()->FaceTarget((ANTWorldEntity *)APlayerManager::ms_pSingleton->GetFirstControlled(), 0);
-        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0x21);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0x21);
     }
     return AEnemySchedule::StartTask(a_iUnk);
 }
@@ -167,8 +167,8 @@ void APlanktonSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 void *APlanktonSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80129924.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk80129924.m_iUnk0 + 5);
+    if (a_iUnk >= g_oUnk80129924.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk80129924.m_iFirstId + 5);
     if (bInRange)
         return g_oUnk80129924.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);

@@ -48,11 +48,11 @@ public:
     TUINT32 m_uiWrapS;     // 0x78
     TUINT32 m_uiWrapT;     // 0x7C
     TUINT32 m_uiUnk80;     // 0x80
-    TUINT32 m_uiUnk84;     // 0x84
-    TUINT32 m_uiUnk88;     // 0x88
-    TFLOAT m_fUnk8C;       // 0x8C
-    TFLOAT m_fUnk90;       // 0x90
-    TFLOAT m_fUnk94;       // 0x94
+    TUINT32 m_uiMagFilter;     // 0x84
+    TUINT32 m_uiMinFilter;     // 0x88
+    TFLOAT m_fMinLOD;       // 0x8C
+    TFLOAT m_fMaxLOD;       // 0x90
+    TFLOAT m_fLODBias;       // 0x94
     union {
         TUINT32 m_uiPackedSize;       // 0x98: the width and height packed
         TUINT16 m_auiSize98[2];  // 0x98: the width, 0x9A: the height

@@ -57,7 +57,7 @@ void APropPausedPlatform::Tick(TFLOAT a_fDeltaTime)
 
     MoveTowards(m_vMoveFrom, m_vMoveTo, a_fDeltaTime);
     UpdateDelay(m_oEntries.Data()[m_iEntry], a_fDeltaTime);
-    if (m_iUnk224 == 0)
+    if (m_iRotationDone == 0)
         UpdateRotation(m_oEntries.Data()[m_iEntry], a_fDeltaTime);
 
     if (m_iMoving == 0 && ATriggerUtil::GetFirstTarget() != TNULL) {

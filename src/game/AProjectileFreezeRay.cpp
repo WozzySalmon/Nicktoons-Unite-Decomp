@@ -67,7 +67,7 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
             AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeTrailMinTime, AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeTrailMaxTime);
         TVector4 vHitPosition;
         TVector4 vNormal;
-        TVector4 vSpread(m_vUnk50);
+        TVector4 vSpread(m_vSide);
         vSpread *= ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(
             -AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeTrailSpread, AGameplayData::ms_pSingleton->m_pEffects->m_fFreezeTrailSpread);
         TVector4 vTarget = vOldPosition + vSpread;
@@ -106,7 +106,7 @@ void AProjectileFreezeRay::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
 
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
-    m_vUnk50.CrossProduct(vDirection, TVector4::VEC_NEGY);
+    m_vSide.CrossProduct(vDirection, TVector4::VEC_NEGY);
 
     void *pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strFreezeDecal, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (pEffect != TNULL) {

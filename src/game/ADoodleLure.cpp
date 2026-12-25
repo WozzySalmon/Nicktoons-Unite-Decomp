@@ -37,10 +37,10 @@ ADoodleLure::ADoodleLure(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, con
     m_pModel = TNULL;
     m_iActive = 0;
     m_pAnimations = TNULL;
-    m_pUnk10 = TNULL;
+    m_pLureAnimation = TNULL;
     m_fTimeLeft = 0.0f;
     m_fGatherTime = 0.0f;
-    m_iUnk6C = 1;
+    m_iPreviousFadePhase = 1;
     m_iHasLured = 0;
     m_iState = 2;
     m_iFadePhase = 0;
@@ -95,13 +95,13 @@ void ADoodleLure::CreateAnimations()
     pNamedSet->AddAnimation(m_pAnimations);
 
     ANamedAnimation *pAnim = new ANamedAnimation(&g_oGlobalAllocator);
-    m_pUnk10 = pAnim;
+    m_pLureAnimation = pAnim;
     oVec.m_iUnk10 = 1;
     {
         TRef<AModelInstance> oRef = m_pModel->GetModelRef();
         pAnim->Create(&g_strLure, oRef.Get()->GetSkeleton(), oVec);
     }
-    pNamedSet->AddAnimation(m_pUnk10);
+    pNamedSet->AddAnimation(m_pLureAnimation);
 }
 
 void ADoodleLure::Start()
@@ -117,7 +117,7 @@ void ADoodleLure::Start()
         m_fTimeLeft = m_pData->m_fLureTime;
         m_iState = 2;
         m_fBrightness = 1.0f;
-        m_iUnk6C = 0;
+        m_iPreviousFadePhase = 0;
         m_iBig = 0;
         m_iFadePhase = 0;
         {
@@ -130,7 +130,7 @@ void ADoodleLure::Start()
 void ADoodleLure::Stop()
 {
     if (m_iActive == 1) {
-        m_iUnk6C = 1;
+        m_iPreviousFadePhase = 1;
         m_iActive = 0;
         m_pOwner = TNULL;
         m_iHasLured = 0;
@@ -151,7 +151,7 @@ void ADoodleLure::Update(TFLOAT a_fDelta)
             TRef<AModelInstance> oRef = m_pModel->GetModelRef();
             oRef.Get()->SetOpacity(m_fBrightness);
         } else {
-            m_iUnk6C = m_iFadePhase;
+            m_iPreviousFadePhase = m_iFadePhase;
         }
     }
 
@@ -171,7 +171,7 @@ void ADoodleLure::Update(TFLOAT a_fDelta)
         if (m_fTimeLeft > 0.0f)
             m_fTimeLeft -= a_fDelta;
         else
-            m_iUnk6C = 1;
+            m_iPreviousFadePhase = 1;
         m_fGatherTime += a_fDelta;
         if (m_fGatherTime >= 0.2f && m_iHasLured == 0) {
             LureNearby();

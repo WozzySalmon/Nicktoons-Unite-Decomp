@@ -72,14 +72,14 @@ TDEFINE_CLASS(ANickToonsWorldState, ANTWorldGameState, 0x10000, 4);
 template <> ANickToonsWorldState *TSingleton<ANickToonsWorldState>::ms_pSingleton = TNULL;
 
 ANickToonsWorldState::ANickToonsWorldState()
-    : m_pUnk60(TNULL), m_pViewport(TNULL), m_iUnk68(0), m_fUnk6C(0.0f), m_fUnk70(0.0f), m_iUnk74(0),
-      m_fUnk7C(0.0f), m_iUnk80(0), m_fUnk84(5.0f), m_iUnk88(0), m_iUnk8C(0), m_iUnk90(1), m_iUnk94(0),
-      m_iUnk98(0), m_fUnk9C(0.0f), m_iUnkA0(0), m_iUnkA4(0), m_iSavedHudFlags(0xC2), m_pLetterBox(TNULL), m_pScrew(TNULL)
+    : m_pUnk60(TNULL), m_pViewport(TNULL), m_iUnk68(0), m_fPlayTime(0.0f), m_fUnk70(0.0f), m_iQuitLevel(0),
+      m_fFade(0.0f), m_iFadeMode(0), m_fUnk84(5.0f), m_iLevelCompleted(0), m_iRestartLevel(0), m_iShowWeaponUpgrades(1), m_iUnk94(0),
+      m_iUnk98(0), m_fEndDelay(0.0f), m_iUpgradesShown(0), m_iScoresShown(0), m_iSavedHudFlags(0xC2), m_pLetterBox(TNULL), m_pScrew(TNULL)
 {
     m_iUnk124 = 5;
     m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(s_strUnk80196B8C);
-    if (g_oTheApp.m_unk70 == -1)
-        g_oTheApp.m_unk70 = 0;
+    if (g_oTheApp.m_iSaveSlot == -1)
+        g_oTheApp.m_iSaveSlot = 0;
 }
 
 ANickToonsWorldState::~ANickToonsWorldState()
@@ -90,16 +90,16 @@ void ANickToonsWorldState::OnActivate()
 {
     g_oTheApp.SetUnk74(1);
     SetCamera(m_pViewport, g_oTheApp.m_pCameras->GetCurrentCamera());
-    if (m_iUnk88 == 0 && m_iUnk8C == 0) {
+    if (m_iLevelCompleted == 0 && m_iRestartLevel == 0) {
         m_HUDParams.SetFlags(m_iSavedHudFlags);
-        AGUISystemView::ms_pSingleton->m_iUnkD0 = 1;
+        AGUISystemView::ms_pSingleton->m_iVisibilityMask = 1;
     } else {
         m_HUDParams.SetFlags(0);
-        AGUISystemView::ms_pSingleton->m_iUnkD0 = 2;
+        AGUISystemView::ms_pSingleton->m_iVisibilityMask = 2;
     }
     ((TGUIScreen *)AGUISystemView::ms_pSingleton->m_pUnk4)->SetPointerVisible(TFALSE);
     m_iUnk78 = 0;
-    if (AJoinManager::ms_pSingleton->m_oUnk04.IsEmpty() == TTRUE)
+    if (AJoinManager::ms_pSingleton->m_oLostDevices.IsEmpty() == TTRUE)
         AJoinManager::ms_pSingleton->JoinAllDevices(0);
 }
 
@@ -111,7 +111,7 @@ void ANickToonsWorldState::OnDeactivate()
             pUnk->ShowCharacterPicture();
     }
 
-    AGUISystemView::ms_pSingleton->m_iUnkD0 = 2;
+    AGUISystemView::ms_pSingleton->m_iVisibilityMask = 2;
     AVibrationManager::ms_pSingleton->Reset();
     AGameState *pState = AGameStateController::ms_pSingleton->m_pCurrentState;
     if (pState != TNULL) {
@@ -123,7 +123,7 @@ void ANickToonsWorldState::OnDeactivate()
             (TUINT32)(static_cast<AInGameMainMenuState *>(pState)->m_iKind - 7) <= 1)
             bLeaving = TFALSE;
         if (bLeaving) {
-            AMusicManager::ms_pSingleton->m_iUnk44 = 0;
+            AMusicManager::ms_pSingleton->m_iPlaysNext = 0;
             ASoundManager::ms_pSingleton->PauseCategory(
                 TPString8::Create(TStringPools::GetTPString8Pool(), "Music", TNULL), 1);
         } else if (APlayerManager::IsSingletonCreated() == TTRUE) {
@@ -156,7 +156,7 @@ static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0
 void ANickToonsWorldState::OnInsertion()
 {
     g_oTheApp.SetUnk74(1);
-    m_pViewport = Unk7F06FB78(TMalloc(0x560, TNULL, TNULL, -1), m_pUnk58);
+    m_pViewport = Unk7F06FB78(TMalloc(0x560, TNULL, TNULL, -1), m_pLevelWorld);
     ASSeqController::ms_pSingleton->FindActors();
     SetFreeMode(m_pViewport, APlayerManager::ms_pSingleton->GetPlayer(0));
     SetCamera(m_pViewport, g_oTheApp.m_pCameras->GetCurrentCamera());
@@ -174,13 +174,13 @@ void ANickToonsWorldState::OnInsertion()
     lbl_80195F34 = 1;
     APlayerManager::ms_pSingleton->m_vSpawnPosition = APlayerManager::ms_pSingleton->GetCentre();
     StartOpeningSequence();
-    AJoinManager::ms_pSingleton->m_iUnkEC = 0;
+    AJoinManager::ms_pSingleton->m_iJoinMode = 0;
     TriggerRoomEntities();
     m_oUnkB4.SetAttachment(3, 6);
     Unk7F2AF2A4((const TFLOAT *)&m_oUnkB4.GetTransform(), DegreesToRadians(90.0f));
     AttachToCorner(m_pMessageBox, &m_oUnkB4);
     m_oUnkB4.SetFlag(1, TFALSE);
-    if (AWeaponManager::ms_pSingleton->m_iUnk518 == 1)
+    if (AWeaponManager::ms_pSingleton->m_iUnlockAllCheat == 1)
         AWeaponManager::ms_pSingleton->UnlockAll();
 }
 
@@ -188,7 +188,7 @@ void ANickToonsWorldState::OnRemoval()
 {
     AMusicManager::ms_pSingleton->FadeOut(0.0f);
     AVibrationManager::ms_pSingleton->Reset();
-    AJoinManager::ms_pSingleton->m_iUnkEC = 2;
+    AJoinManager::ms_pSingleton->m_iJoinMode = 2;
     lbl_80195F34 = 0;
     g_oTheApp.SetUnk74(0);
     AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pUnk60);
@@ -211,14 +211,14 @@ void ANickToonsWorldState::OnResume(AGameState *a_pPreviousState)
 {
     ASoundManager::ms_pSingleton->PauseCategory(
         TPString8::Create(TStringPools::GetTPString8Pool(), "Music", TNULL), 0);
-    AMusicManager::ms_pSingleton->m_iUnk44 = 1;
+    AMusicManager::ms_pSingleton->m_iPlaysNext = 1;
     AGameState::OnResume(a_pPreviousState);
-    if (m_iUnk88 == 0) {
+    if (m_iLevelCompleted == 0) {
         m_HUDParams.SetFlags(m_iSavedHudFlags);
-        AGUISystemView::ms_pSingleton->m_iUnkD0 = 1;
+        AGUISystemView::ms_pSingleton->m_iVisibilityMask = 1;
     } else {
         m_HUDParams.SetFlags(0);
-        AGUISystemView::ms_pSingleton->m_iUnkD0 = 2;
+        AGUISystemView::ms_pSingleton->m_iVisibilityMask = 2;
     }
     if (m_pViewport != TNULL)
         m_pViewport->m_iUnk178 = 1;
@@ -226,48 +226,48 @@ void ANickToonsWorldState::OnResume(AGameState *a_pPreviousState)
 
 TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk9C > 0.0f) {
-        m_fUnk9C -= a_fDeltaTime;
-        if (m_fUnk9C <= 0.0f) {
-            if (m_pUnk58->m_uiUnk08 == 0xC) {
+    if (m_fEndDelay > 0.0f) {
+        m_fEndDelay -= a_fDeltaTime;
+        if (m_fEndDelay <= 0.0f) {
+            if (m_pLevelWorld->m_uiUnk08 == 0xC) {
                 g_oTheApp.SetUnk74(0);
                 AGameLoader::EndLevel(0x12, 1);
                 return TTRUE;
             }
-            m_iUnk88 = 1;
+            m_iLevelCompleted = 1;
         }
     }
 
-    if (m_iUnk88 != 0) {
-        if (m_iUnkA4 == 0) {
+    if (m_iLevelCompleted != 0) {
+        if (m_iScoresShown == 0) {
             AGameStateController::ms_pSingleton->GetUnk()->Unk13();
             AInGameMainMenuState *pMenu = new AInGameMainMenuState(6);
             pMenu->SetInputEvent(AInputDeviceManager::ms_pSingleton->GetFirstDevice());
             AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
-            m_iUnkA4 = 1;
+            m_iScoresShown = 1;
             return TTRUE;
         }
-        TINT iCmd = GetLevelOrder(m_pUnk58->m_uiUnk08);
-        if (m_iUnkA0 == 0) {
+        TINT iCmd = GetLevelOrder(m_pLevelWorld->m_uiUnk08);
+        if (m_iUpgradesShown == 0) {
             g_oTheApp.m_pProgress->ReachLevel(iCmd);
-            if (m_iUnk90 != 0)
+            if (m_iShowWeaponUpgrades != 0)
                 AGameStateController::ms_pSingleton->Unk7F011918(new AWeaponUpgradeState());
-            m_iUnkA0 = 1;
+            m_iUpgradesShown = 1;
         } else {
             g_oTheApp.SetUnk74(0);
             AGameLoader::EndLevel(iCmd, 0);
-            m_iUnkA0 = 0;
+            m_iUpgradesShown = 0;
         }
         return TTRUE;
     }
-    if (m_iUnk8C != 0) {
-        TINT iLevel = m_pUnk58->m_uiUnk08;
+    if (m_iRestartLevel != 0) {
+        TINT iLevel = m_pLevelWorld->m_uiUnk08;
         g_oTheApp.SetUnk74(0);
         AGameLoader::EndLevel(iLevel, 0);
-        m_iUnkA0 = 0;
+        m_iUpgradesShown = 0;
         return TTRUE;
     }
-    if (m_iUnk74 != 0) {
+    if (m_iQuitLevel != 0) {
         g_oTheApp.SetUnk74(0);
         AGameLoader::EndLevel(0x12, 0);
         return TTRUE;
@@ -275,10 +275,10 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_iUnk68 != 0)
         return TTRUE;
 
-    m_pUnk58->Unk2(a_fDeltaTime);
-    m_fUnk6C += a_fDeltaTime;
+    m_pLevelWorld->Unk2(a_fDeltaTime);
+    m_fPlayTime += a_fDeltaTime;
     UpdateCamera(a_fDeltaTime);
-    switch (m_iUnk80) {
+    switch (m_iFadeMode) {
     case 2: UpdateFadeToBlack(a_fDeltaTime); break;
     case 1: UpdateFadeFromBlack(a_fDeltaTime); break;
     }
@@ -422,10 +422,10 @@ void AWorldStateView::StartPlayerHudFades(TINT a_iPlayer)
             }
         }
     }
-    if (m_pUnkAC != TNULL)
-        ((TUnk7F01D5E0 *)m_pUnkAC)->StartFades();
-    if (m_pUnkB0 != TNULL)
-        ((AScrewHudElement *)m_pUnkB0)->StartFades();
+    if (m_pLetterBox != TNULL)
+        ((TUnk7F01D5E0 *)m_pLetterBox)->StartFades();
+    if (m_pScrew != TNULL)
+        ((AScrewHudElement *)m_pScrew)->StartFades();
 }
 
 void AWorldStateView::ShowHUD()
@@ -437,10 +437,10 @@ void AWorldStateView::ShowHUD()
         if (pPlayer != TNULL && (void *)pPlayer->m_iHudElement != TNULL)
             ((ACharacterHudElement *)pPlayer->m_iHudElement)->SetFadesRunning(1);
     }
-    if (m_pUnkAC != TNULL)
-        ((TUnk7F01D5E0 *)m_pUnkAC)->SetFadesRunning(1);
-    if (m_pUnkB0 != TNULL)
-        ((AScrewHudElement *)m_pUnkB0)->SetFadesRunning(1);
+    if (m_pLetterBox != TNULL)
+        ((TUnk7F01D5E0 *)m_pLetterBox)->SetFadesRunning(1);
+    if (m_pScrew != TNULL)
+        ((AScrewHudElement *)m_pScrew)->SetFadesRunning(1);
 }
 
 void ANickToonsWorldState::FadeOutHUD()
@@ -465,10 +465,10 @@ static TSTRIPPED TFLOAT ANickToonsWorldState_Stripped(TBOOL a_bFlag) { return a_
 
 void ANickToonsWorldState::UpdateFadeToBlack(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fValue = m_fUnk7C + a_fDeltaTime * 5.0f;
-    m_fUnk7C = fValue;
+    TFLOAT fValue = m_fFade + a_fDeltaTime * 5.0f;
+    m_fFade = fValue;
     if (fValue >= 1.0f) {
-        m_iUnk80 = 0;
+        m_iFadeMode = 0;
         return;
     }
     AGameState::SetColour(1, (TINT)(fValue * 255.0f));
@@ -476,10 +476,10 @@ void ANickToonsWorldState::UpdateFadeToBlack(TFLOAT a_fDeltaTime)
 
 void ANickToonsWorldState::UpdateFadeFromBlack(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fValue = m_fUnk7C - a_fDeltaTime;
-    m_fUnk7C = fValue;
+    TFLOAT fValue = m_fFade - a_fDeltaTime;
+    m_fFade = fValue;
     if (fValue <= 0.0f) {
-        m_iUnk80 = 0;
+        m_iFadeMode = 0;
         AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
         return;
     }
@@ -488,8 +488,8 @@ void ANickToonsWorldState::UpdateFadeFromBlack(TFLOAT a_fDeltaTime)
 
 TBOOL ANickToonsWorldState::EndLevelCommand(TINT a_iUnused)
 {
-    if (AWorldStateView::ms_pSingleton->m_pUnk58->m_uiUnk08 == 0xC)
-        AWorldStateView::ms_pSingleton->m_fUnk9C = 0.001f;
+    if (AWorldStateView::ms_pSingleton->m_pLevelWorld->m_uiLevel == 0xC)
+        AWorldStateView::ms_pSingleton->m_fEndDelay = 0.001f;
     else
         AWorldStateView::ms_pSingleton->FinishLevel(1);
     return TTRUE;
@@ -512,15 +512,15 @@ void ANickToonsWorldState::CreateTimerHUD()
 
 void ANickToonsWorldState::StartOpeningSequence()
 {
-    if (g_oTheApp.m_unk9C != 0)
+    if (g_oTheApp.m_iScripted != 0)
         return;
     ASSeqState *pState = TNULL;
-    switch ((TINT)m_pUnk58->m_uiUnk08) {
+    switch ((TINT)m_pLevelWorld->m_uiUnk08) {
     case 0: pState = new ASSeqState(TString8("L1_CS1"), 0); break;
     case 1: pState = new ASSeqState(TString8("L2_CS1"), 0); break;
     case 2: {
         pState = new ASSeqState(TString8("L3_CS1"), 0);
-        ALevelPieceManager::ms_pSingleton->m_iUnk50 = 0;
+        ALevelPieceManager::ms_pSingleton->m_iPaused = 0;
         break;
     }
     case 3: pState = new ASSeqState(TString8("L4_CS1"), 0); break;
@@ -560,7 +560,7 @@ void ANickToonsWorldState::TriggerEntitiesNamed(const TCHAR *a_szName)
 
 void ANickToonsWorldState::TriggerRoomEntities()
 {
-    TINT iValue = ALevelWorldView::ms_pSingleton->m_iUnk08;
+    TINT iValue = ALevelWorldView::ms_pSingleton->m_iLevel;
     switch (iValue) {
     case 16: TriggerEntitiesNamed("NTroom_1"); break;
     case 17: TriggerEntitiesNamed("NTroom_2"); break;
@@ -576,8 +576,8 @@ void ANickToonsWorldState::HideMessage()
 
 void AWorldStateView::FinishLevel(TINT a_iValue)
 {
-    m_iUnk90 = a_iValue;
-    m_iUnk88 = 1;
+    m_iShowWeaponUpgrades = a_iValue;
+    m_iLevelCompleted = 1;
 }
 
 void ANickToonsWorldState::AssignFirstDevice()

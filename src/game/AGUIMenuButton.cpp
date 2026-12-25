@@ -60,7 +60,7 @@ void ShakeCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY);
 TFLOAT Unk7F2AD200(void *a_pFont) __asm__("GetLinesMargin__9T2GUIFont");
 
 AGUIMenuButton::AGUIMenuButton()
-    : m_iUnkBC(0), m_iUnkC0(0), m_iUnkEC(0)
+    : m_iHighlighted(0), m_iChosen(0), m_iNoFrame(0)
 {
 }
 
@@ -76,13 +76,13 @@ AGUIMenuButtonStyle AGUIMenuButtonStyle::operator=(const AGUIMenuButtonRecord &a
     m_pFont = a_rRecord.m_pFont;
     TFree(m_wszText);
     m_wszText = TStringManager::String16Duplicate(a_rRecord.m_wszText, -1);
-    m_fUnk08 = a_rRecord.m_fUnk08;
+    m_fMargin = a_rRecord.m_fMargin;
     m_fScale = a_rRecord.m_fScale;
     m_fSelectedScale = a_rRecord.m_fSelectedScale;
-    m_uiUnk14 = a_rRecord.m_uiUnk14;
-    m_uiUnk18 = a_rRecord.m_uiUnk18;
-    m_uiUnk1C = a_rRecord.m_uiUnk1C;
-    m_uiUnk20 = a_rRecord.m_uiUnk20;
+    m_uiSelectedColour = a_rRecord.m_uiSelectedColour;
+    m_uiColour = a_rRecord.m_uiColour;
+    m_uiDisabledColour = a_rRecord.m_uiDisabledColour;
+    m_uiChosenColour = a_rRecord.m_uiChosenColour;
     m_fWidth = a_rRecord.m_fWidth;
     return *this;
 }
@@ -94,7 +94,7 @@ void AGUIMenuButton::Create(const AGUIMenuButtonRecord *a_pRecord)
     m_oStyle.m_fWidth = a_pRecord->m_fWidth;
     pText->SetFont(m_oStyle.m_pFont, m_oStyle.m_fWidth);
     pText->SetText(a_pRecord->m_wszText);
-    pText->SetColour(a_pRecord->m_uiUnk14);
+    pText->SetColour(a_pRecord->m_uiSelectedColour);
     pText->SetScale(a_pRecord->m_fScale);
 }
 
@@ -112,13 +112,13 @@ void AGUIMenuButton::Highlight()
     if (m_bEnabled != 0) {
         T2GUITextBox *pText = &m_oText;
         pText->SetScale(m_oStyle.m_fSelectedScale);
-        if (m_iUnkC0 == 1) {
-            m_oText.SetColour(m_oStyle.m_uiUnk20);
+        if (m_iChosen == 1) {
+            m_oText.SetColour(m_oStyle.m_uiChosenColour);
         } else {
-            m_oText.SetColour(m_oStyle.m_uiUnk14);
+            m_oText.SetColour(m_oStyle.m_uiSelectedColour);
         }
         m_oText.SetLayoutWidth(m_oStyle.m_fWidth * m_oStyle.m_fSelectedScale);
-        m_iUnkBC = 1;
+        m_iHighlighted = 1;
     }
 }
 
@@ -127,31 +127,31 @@ void AGUIMenuButton::Unhighlight()
     T2GUITextBox *pText = &m_oText;
     pText->SetScale(m_oStyle.m_fScale);
     pText->SetLayoutWidth(m_oStyle.m_fWidth);
-    pText->m_iColour = m_bEnabled == 1 ? m_oStyle.m_uiUnk18 : m_oStyle.m_uiUnk1C;
-    m_iUnkBC = 0;
-    m_iUnkC0 = 0;
+    pText->m_iColour = m_bEnabled == 1 ? m_oStyle.m_uiColour : m_oStyle.m_uiDisabledColour;
+    m_iHighlighted = 0;
+    m_iChosen = 0;
 }
 
 void AGUIMenuButton::SetEnabled(TBOOL a_bEnabled)
 {
     m_bEnabled = a_bEnabled;
     if (a_bEnabled == 1) {
-        m_oText.m_iColour = m_oStyle.m_uiUnk18;
+        m_oText.m_iColour = m_oStyle.m_uiColour;
         return;
     }
-    m_oText.m_iColour = m_oStyle.m_uiUnk1C;
+    m_oText.m_iColour = m_oStyle.m_uiDisabledColour;
 }
 
 void AGUIMenuButton::SetChosen(TINT a_iUnk)
 {
-    m_iUnkC0 = a_iUnk;
-    m_oText.m_iColour = m_oStyle.m_uiUnk20;
+    m_iChosen = a_iUnk;
+    m_oText.m_iColour = m_oStyle.m_uiChosenColour;
 }
 
 void AGUIMenuButton::Render()
 {
     T2GUIElement::Render();
-    if (m_iUnkBC != 0 && m_iUnkEC == 0) {
+    if (m_iHighlighted != 0 && m_iNoFrame == 0) {
         m_oText.RenderWithCallback((void *)ShakeCallback);
         return;
     }
@@ -160,12 +160,12 @@ void AGUIMenuButton::Render()
 
 TFLOAT AGUIMenuButton::Unk17()
 {
-    return Unk7F2AD200(m_oStyle.m_pFont) + m_oStyle.m_fUnk08;
+    return Unk7F2AD200(m_oStyle.m_pFont) + m_oStyle.m_fMargin;
 }
 
 TFLOAT AGUIMenuButton::Unk18()
 {
-    return Unk7F2AD200(m_oStyle.m_pFont) + m_oStyle.m_fUnk08;
+    return Unk7F2AD200(m_oStyle.m_pFont) + m_oStyle.m_fMargin;
 }
 
 void AGUIMenuButton::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)

@@ -31,7 +31,7 @@ class TUnk7F069724 : public TUnk7F069724Base {
 public:
     TUnk7F069724() __asm__("__12ATeamFunctor");
 
-    TINT m_iUnk04; // 0x4
+    TINT m_iGhostly; // 0x4
 };
 
 #endif

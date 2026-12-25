@@ -65,7 +65,7 @@ AEnemySchedule::AEnemySchedule() : m_fTaskTime(0.0f), m_iKnockbackTask(0)
 void AEnemySchedule::InitialiseClass()
 {
     const TINT *pList = s_aiAEnemyScheduleInterrupts;
-    g_oAEnemyScheduleSchedules.m_iUnk0 = 0xD;
+    g_oAEnemyScheduleSchedules.m_iFirstId = 0xD;
     g_oAEnemyScheduleSchedules.Get(0xD)->SetSchedule(0xD, s_aAEnemyScheduleSurroundTasks, 2, pList, 10, "EnemySchedule_Surround");
     g_oAEnemyScheduleSchedules.Get(0xE)->SetSchedule(0xE, s_aAEnemyScheduleSurroundIdleTasks, 1, pList, 10, "EnemySchedule_SurroundIdle");
     g_oAEnemyScheduleSchedules.Get(0xF)->SetSchedule(0xF, s_aAEnemySchedulePatrolTasks, 3, pList, 10, "ENEMYSCHEDULE_Patrol");
@@ -371,8 +371,8 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(m_pManager->GetCurrentTask(), 0);
         if (!m_pBehaviour->GetSelectedEnemy())
             return;
-        m_fUnk48 -= a_fDeltaTime;
-        if (m_fUnk48 > 0.0f)
+        m_fRepathTime -= a_fDeltaTime;
+        if (m_fRepathTime > 0.0f)
             return;
         TVector4 oTarget;
         static_cast<ANTWorldEntity *>(m_pBehaviour->GetSelectedEnemy())->GetPosition(oTarget);
@@ -542,8 +542,8 @@ TBOOL AEnemySchedule::StartSchedule(TINT a_iUnk)
 void *AEnemySchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oAEnemyScheduleSchedules.m_iUnk0)
-        bInRange = a_iUnk < g_oAEnemyScheduleSchedules.m_iUnk0 + 0xB;
+    if (a_iUnk >= g_oAEnemyScheduleSchedules.m_iFirstId)
+        bInRange = a_iUnk < g_oAEnemyScheduleSchedules.m_iFirstId + 0xB;
     if (bInRange)
         return g_oAEnemyScheduleSchedules.Get(a_iUnk);
     return AAISchedule::GetScheduleData(a_iUnk);

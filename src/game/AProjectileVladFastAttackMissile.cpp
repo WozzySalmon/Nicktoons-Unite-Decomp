@@ -20,12 +20,12 @@ TDEFINE_CLASS(AProjectileVladFastAttackMissile, AProjectile, 0x10000, 16);
 
 AProjectileVladFastAttackMissile::AProjectileVladFastAttackMissile()
     : AProjectile(0x14), m_iHasHit(0), m_iUnk44(0), m_pParticle(TNULL), m_pEffect(TNULL),
-      m_oUnk50(this, 0xFFD3FCFF, 5.0f),
+      m_oShadow(this, 0xFFD3FCFF, 5.0f),
       m_oPulse(g_pBossData->m_pEffects->m_fFistMissilePulse, g_pBossData->m_pEffects->m_fFistMissilePulsePull, 30.0f),
       m_pTrail(TNULL),
       m_oHelper80(0, 0x51, &g_strShockwaveVlad, &g_strDustRingVlad, -0x93,
                   g_pBossData->m_pEffects->m_fUnk50),
-      m_iUnk144(-1)
+      m_iHitSound(-1)
 {
 }
 
@@ -38,7 +38,7 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const 
     AProjectile::FireFrom(a_rUnk10, a_rUnk20);
 
     m_iHasHit = 0;
-    m_fUnk140 = 1.6f;
+    m_fFlyTime = 1.6f;
 
     m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         g_strFlare, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
@@ -60,7 +60,7 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const 
     else if (!(m_pParticle->m_uiFlags & 4))
         m_pParticle->m_vAngularSpeed = *pZero;
 
-    m_oUnk50.Start();
+    m_oShadow.Start();
 
     m_pTrail = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         g_strVladFastMissileTrail, m_vPosition, TVector4::VEC_POSY, TTRUE);
@@ -68,7 +68,7 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const 
 
 void AProjectileVladFastAttackMissile::SetUp(TINT a_iUnk44, TINT a_iUnk144)
 {
-    m_iUnk144 = a_iUnk144;
+    m_iHitSound = a_iUnk144;
     if (!m_pParticle) {
         Finish();
         return;
@@ -111,7 +111,7 @@ void AProjectileVladFastAttackMissile::StopEffects()
         m_pEffect->Kill();
         m_pEffect = TNULL;
     }
-    m_oUnk50.Stop();
+    m_oShadow.Stop();
     if (m_pTrail) {
         m_pTrail->StopEmitting(0, 1);
         m_pTrail = TNULL;
@@ -127,8 +127,8 @@ void AProjectileVladFastAttackMissile::OnLifeTimeEnd()
 
 void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
 {
-    m_fUnk140 -= a_fDeltaTime;
-    if (m_fUnk140 <= 0.0f) {
+    m_fFlyTime -= a_fDeltaTime;
+    if (m_fFlyTime <= 0.0f) {
         StopEffects();
         Finish();
         return;
@@ -149,8 +149,8 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
         TVector4 vHit = vOld + vDelta * fLength;
         AParticleManager::ms_pSingleton->StartEffect(g_strExplosionVlad, vHit, TVector4::VEC_NEGY, TTRUE);
         m_oHelper80.StartShot(vHit, 0, 1.0f);
-        if (m_iUnk144 != -1)
-            ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk144, vHit.AsVector3(), -1.0f);
+        if (m_iHitSound != -1)
+            ASoundManager::ms_pSingleton->PlayCue3D(m_iHitSound, vHit.AsVector3(), -1.0f);
         m_iHasHit = 1;
         StopEffects();
         return;
@@ -159,7 +159,7 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
     m_pParticle->m_vPosition = m_vPosition;
     m_oPulse.Update(a_fDeltaTime);
     m_pParticle->m_fSize = g_pBossData->m_pEffects->m_fFistMissileSize * 1.5f + m_oPulse.GetValue();
-    m_oUnk50.UpdateAt(TVector4::VEC_ZERO, -g_pBossData->m_pEffects->m_fMissileHeight);
+    m_oShadow.UpdateAt(TVector4::VEC_ZERO, -g_pBossData->m_pEffects->m_fMissileHeight);
 
     if (m_pTrail)
         m_pTrail->m_vPosition = m_vPosition;

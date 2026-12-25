@@ -76,7 +76,7 @@ void ACrockerSchedule::InitialiseClass()
     };
 
     const char *pszFall = "Crocker_Fall";
-    g_oUnkCrockerScheduleTable.m_iUnk0 = 0x90;
+    g_oUnkCrockerScheduleTable.m_iFirstId = 0x90;
     g_oUnkCrockerScheduleTable.Get(0x90)->SetSchedule(0x90, s_aCrockerFallTasks, 5, TNULL, 0, pszFall);
     g_oUnkCrockerScheduleTable.Get(0x91)->SetSchedule(0x91, s_aCrockerFallTasks2, 3, TNULL, 0, pszFall);
     g_oUnkCrockerScheduleTable.Get(0x92)->SetSchedule(0x92, s_aCrockerSpawnTasks, 2, lbl_80197ED4, 2, "Crocker_SpawnGrunts");
@@ -299,8 +299,8 @@ static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 void *ACrockerSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = TFALSE;
-    if (a_iUnk >= g_oUnkCrockerScheduleTable.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnkCrockerScheduleTable.m_iUnk0 + 14);
+    if (a_iUnk >= g_oUnkCrockerScheduleTable.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnkCrockerScheduleTable.m_iFirstId + 14);
     if (bInRange)
         return g_oUnkCrockerScheduleTable.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);

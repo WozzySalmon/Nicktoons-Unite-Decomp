@@ -48,7 +48,7 @@ GCSaveLoadState *GCLoadFileState::RunStep(TFLOAT a_fDeltaTime)
     switch (m_iStep) {
     case 0: {
         CARDStat oStat;
-        m_pSKU->m_iUnmountResult = fn_80035C40(0, m_pSKU->m_iUnk98, &oStat);
+        m_pSKU->m_iUnmountResult = fn_80035C40(0, m_pSKU->m_iFileNumber, &oStat);
         if (m_pSKU->m_iUnmountResult != 0) {
             m_iStep = 2;
             break;
@@ -59,7 +59,7 @@ GCSaveLoadState *GCLoadFileState::RunStep(TFLOAT a_fDeltaTime)
             m_bWrongGame = TTRUE;
             break;
         }
-        m_pSKU->m_iUnmountResult = fn_80034B4C(0, m_pSKU->m_iUnk98, &m_oFile);
+        m_pSKU->m_iUnmountResult = fn_80034B4C(0, m_pSKU->m_iFileNumber, &m_oFile);
         if (m_pSKU->m_iUnmountResult != 0) {
             m_iStep = 2;
             break;

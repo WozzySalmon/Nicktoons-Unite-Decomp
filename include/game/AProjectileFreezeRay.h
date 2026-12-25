@@ -50,7 +50,7 @@ public:
 
     TUnk7F1820F8Obj *m_pShooter;     // 0x40
     TUINT8 m_aUnk44[0xC];          // 0x44..0x4F
-    TVector4 m_vUnk50;             // 0x50
+    TVector4 m_vSide;             // 0x50
     TFLOAT m_fTraceTime;               // 0x60: time to the first trace
     TFLOAT m_fTrailTime;               // 0x64: time to the next trail matrix
     AParticleEmitter *m_pTrail;     // 0x68: the trail effect

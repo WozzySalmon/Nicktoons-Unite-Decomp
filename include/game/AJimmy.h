@@ -100,7 +100,7 @@ public:
     AWeaponShrinkGun *m_pShrinkGun;       // 0x550
     AWeaponQuarterBackGear *m_pQuarterBackGear; // 0x554
     TINT m_iNextWeapon;                    // 0x558
-    TFLOAT m_fUnk55C;                  // 0x55C
+    TFLOAT m_fOverchargeTime;                  // 0x55C
     TINT m_iUnk560;                    // 0x560
     TFLOAT m_fShrinkGunTime;                  // 0x564
     TUINT8 m_aUnk568[0x570 - 0x568];   // 0x568..0x56F

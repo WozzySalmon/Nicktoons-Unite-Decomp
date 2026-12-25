@@ -84,7 +84,7 @@ struct ABossTuning {
     TFLOAT m_fUnk1C;      // 0x1C
     TFLOAT m_fWaterCannonLimits;      // 0x20: AJellyFishHarvester's water-cannon limits
     TFLOAT m_fUnk24;
-    TFLOAT m_fUnk28;
+    TFLOAT m_fBubblePopTime;
     TFLOAT m_fHarvesterShotSpeed;
     TFLOAT m_fWaterCannonRadius;      // 0x30: AProjectileWaterCannon's search radius
     TFLOAT m_fSuckAcceleration;      // 0x34: AJellyFishHarvester's suck acceleration
@@ -94,7 +94,7 @@ struct ABossTuning {
     TFLOAT m_fUnk44;      // 0x44
     TFLOAT m_fUnk48;      // 0x48
     TFLOAT m_fHarvesterSpeed;      // 0x4C
-    TFLOAT m_fUnk50;      // 0x50
+    TFLOAT m_fFleabotJumpTime;      // 0x50
     TFLOAT m_fFleabotParticleColour;      // 0x54: the fleabot boss's particle colour
     TFLOAT m_fFleabotMinDelay1;      // 0x58
     TFLOAT m_fFleabotMaxDelay1;      // 0x5C
@@ -102,15 +102,15 @@ struct ABossTuning {
     TFLOAT m_fFleabotMaxDelay2;      // 0x64
     TFLOAT m_fFleabotLowHealth;      // 0x68
     TFLOAT m_fFleabotStaggerDamage;      // 0x6C
-    TFLOAT m_fUnk70;      // 0x70
-    TFLOAT m_fUnk74;      // 0x74
+    TFLOAT m_fFleabotRechargeTime;      // 0x70
+    TFLOAT m_fFleabotRechargeFraction;      // 0x74
     union {
         TFLOAT m_fUnk78;  // 0x78: APlankton's beam length
-        TINT m_iUnk78;    // 0x78: the fleabot boss's hit count before its phase change
+        TINT m_iFleabotHitLimit;    // 0x78: the fleabot boss's hit count before its phase change
     };
     TINT m_iMaxMiniFleabots;        // 0x7C
     TFLOAT m_fFleabotShakeDegrees;      // 0x80
-    TFLOAT m_fUnk84;      // 0x84
+    TFLOAT m_fFleabotShakeDelay;      // 0x84
     TFLOAT m_fFleabotShakePeriod;      // 0x88
     TFLOAT m_fFleabotShakeStart;      // 0x8C
     TFLOAT m_fFleabotShakeYaw;      // 0x90

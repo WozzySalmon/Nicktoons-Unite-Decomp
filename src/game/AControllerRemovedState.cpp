@@ -28,13 +28,13 @@ TDEFINE_CLASS(AControllerRemovedState, AGameState, 0x0, 4);
 
 AControllerRemovedState::AControllerRemovedState(TINT a_iUnk1, TINT a_iUnk2)
 {
-    m_iUnk60 = a_iUnk1;
-    m_iUnk2C0 = a_iUnk2;
+    m_iKind = a_iUnk1;
+    m_iResumesOnReturn = a_iUnk2;
     m_oRecords.m_iLast = -1;
     m_pPrompt = TNULL;
     m_pBackground = TNULL;
-    m_iUnk64 = 0;
-    m_iUnk2C4 = 0;
+    m_iWasInGame = 0;
+    m_iSoundWasPaused = 0;
     m_uiUnk68 = 0;
 }
 
@@ -46,18 +46,18 @@ AControllerRemovedState::~AControllerRemovedState()
 
 TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk60 == 1) {
+    if (m_iKind == 1) {
         TBOOL bFound = TFALSE;
         TInputDeviceController *pDevice = TNULL;
         TINT iState = 0;
         TINT iValid = 0;
         for (TINT i = 0; i < m_oRecords.Size(); i++) {
-            if (static_cast<AControllerRecord *>(m_oRecords.At(i))->m_iUnk04 != 0)
+            if (static_cast<AControllerRecord *>(m_oRecords.At(i))->m_iState != 0)
                 iValid++;
         }
         for (TINT i = 0; i < m_oRecords.Size(); i++) {
             pDevice = static_cast<AControllerRecord *>(m_oRecords.At(i))->m_pDevice;
-            iState = static_cast<AControllerRecord *>(m_oRecords.At(i))->m_iUnk04;
+            iState = static_cast<AControllerRecord *>(m_oRecords.At(i))->m_iState;
             if (pDevice != TNULL) {
                 TBOOL bUnk = TFALSE;
                 if (iState != 0)
@@ -92,7 +92,7 @@ TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AControllerRemovedState::OnControllersBack()
 {
-    if (m_iUnk2C0 != 0) {
+    if (m_iResumesOnReturn != 0) {
         AGameState::RemoveSelf();
         AInGameMainMenuStateView *pUnk = new AInGameMainMenuStateView(1);
         Unk7F1CAAEC(pUnk, (TINT)AInputDeviceManager::ms_pSingleton->GetLastDevice());
@@ -116,9 +116,9 @@ void AControllerRemovedState::OnInsertion()
     pRoot->AddChildTail((T2GUIElement *)m_pBackground);
     pRoot->AddChildTail(m_pPrompt);
     AGameState::OnInsertion();
-    m_iUnk64 = g_oTheApp.m_unk74;
+    m_iWasInGame = g_oTheApp.m_unk74;
     g_oTheApp.SetUnk74(0);
-    m_iUnk2C4 = ASoundManager::ms_pSingleton->IsPaused();
+    m_iSoundWasPaused = ASoundManager::ms_pSingleton->IsPaused();
     ASoundManager::ms_pSingleton->PauseAllCues(1);
 }
 
@@ -131,11 +131,11 @@ void AControllerRemovedState::OnRemoval()
     delete m_pBackground;
     m_pBackground = TNULL;
     AGameState::OnRemoval();
-    g_oTheApp.SetUnk74(m_iUnk64);
+    g_oTheApp.SetUnk74(m_iWasInGame);
 
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame", 0), 0);
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "Music", 0), 0);
-    ASoundManager::ms_pSingleton->PauseAllCues(m_iUnk2C4);
+    ASoundManager::ms_pSingleton->PauseAllCues(m_iSoundWasPaused);
 }
 
 TINT AControllerRemovedState::GetControllerPort(TInputDeviceController *a_pDevice)

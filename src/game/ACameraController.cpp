@@ -139,14 +139,14 @@ typedef T2DList<ACameraTargetNode> TFadeList;
 
 void ACameraShake::Init(const TVector4 &a_rcVec, TFLOAT a_fStart, TFLOAT a_fDuration, TINT a_iMode, TFLOAT a_fUnk14, TFLOAT a_fUnk18)
 {
-    m_vUnk00 = a_rcVec;
+    m_vPosition = a_rcVec;
     m_fTime = 0.0f;
     m_fStart = a_fStart;
-    m_fUnk14 = a_fUnk14;
+    m_fNearDistance = a_fUnk14;
     m_fDurationSq = a_fUnk18 * a_fUnk18;
     m_fDuration = a_fDuration;
     m_iMode = a_iMode;
-    m_fUnk18 = a_fUnk18;
+    m_fFarDistance = a_fUnk18;
     m_fValue = 0.0f;
 }
 
@@ -177,20 +177,20 @@ ACameraController::ACameraController(ACameraWorldView *a_pWorld)
       m_fUnk184(4.5f),
       m_vEye(TVector4::VEC_ZERO),
       m_vLookAt(TVector4::VEC_ZERO),
-      m_vUnk1B0(TVector2::VEC_ZERO),
+      m_vPan(TVector2::VEC_ZERO),
       m_iUnk1B8(0),
-      m_pUnk1BC(TNULL),
+      m_pCarriedEntity(TNULL),
       m_iNumShakes(0),
-      m_iUnk470(0),
-      m_iUnk480(-1),
-      m_iUnk4B0(-1),
+      m_iNumPushDirections(0),
+      m_iPreviousCamera(-1),
+      m_iCurrentCamera(-1),
       m_fMoveSpeed(3.0f),
       m_iArea(-1),
       m_oConsoleVar540("time_90", 0.6f),
       m_fRegionBlend(0.0f)
 {
     TPString8 oName;
-    if (g_oTheApp.m_unkBC == 1)
+    if (g_oTheApp.m_iPR == 1)
         oName = TPString8::Create(TStringPools::GetTPString8Pool(), "ss_cam_pr", TNULL);
     else
         oName = TPString8::Create(TStringPools::GetTPString8Pool(), "ss_cam", TNULL);
@@ -231,7 +231,7 @@ ACameraController::ACameraController(ACameraWorldView *a_pWorld)
     }
     {
         TRef<AModelInstance> oModel = m_pCameraAnimatable->GetModelRef();
-        m_iUnk518 = oModel->GetBone(TString8("ss_cam", TNULL));
+        m_iCameraBone = oModel->GetBone(TString8("ss_cam", TNULL));
     }
     m_pCameraAnimatable->SetVisible(0);
     TMatrix44 oMatrix;
@@ -245,9 +245,9 @@ ACameraController::ACameraController(ACameraWorldView *a_pWorld)
         oModel->SetMatrix(oMatrix);
     }
     m_pFlyThroughAnimation = new ANamedAnimation(&g_oGlobalAllocator);
-    m_fUnk524 = 0.0f;
+    m_fFlyThroughTime = 0.0f;
     m_iUnk528 = 0;
-    m_vUnk530.Set(TVector3::VEC_ZERO);
+    m_vCentreVelocity.Set(TVector3::VEC_ZERO);
     for (TINT i = 3; i >= 0; i--)
         m_aiVibrations[i] = -1;
 }
@@ -286,10 +286,10 @@ void ACameraController::Tick(TFLOAT a_fDeltaTime)
         if (m_iMode == 2) {
             TVector4 vMove = m_vLookAt - vOldPosition;
             if (vMove.MagnitudeSq() >= g_fEpsilon) {
-                for (TINT i = 0; i < m_iUnk470; i++) {
-                    TFLOAT fDot = TVector4::DotProduct3(vMove, m_aUnk3F0[i]);
+                for (TINT i = 0; i < m_iNumPushDirections; i++) {
+                    TFLOAT fDot = TVector4::DotProduct3(vMove, m_aPushDirections[i]);
                     if (fDot <= 0.0f) {
-                        TVector4 vPush = m_aUnk3F0[i] * -fDot;
+                        TVector4 vPush = m_aPushDirections[i] * -fDot;
                         m_vLookAt.Add(vPush);
                     }
                 }
@@ -318,13 +318,13 @@ void ACameraController::Tick(TFLOAT a_fDeltaTime)
     }
     ApplyShakes();
     UpdateSeeThroughEntities(a_fDeltaTime);
-    m_iUnk470 = 0;
+    m_iNumPushDirections = 0;
 }
 
 void ACameraController::UpdateCarriedEntity(TFLOAT)
 {
     if (m_iUnk1B8 != 0) {
-        ANTWorldEntity *pEntity = m_pUnk1BC;
+        ANTWorldEntity *pEntity = m_pCarriedEntity;
         ACamera *pCamera = (ACamera *)m_pCamera;
         const TVector4 &rPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
         pEntity->SetPosition(rPosition + pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * 4.0f);
@@ -433,7 +433,7 @@ void ACameraController::SetMode(TINT a_iMode)
     if (m_iMode == 0 && m_iUnk1B8 != 0) {
         APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         m_iUnk1B8 = m_iMode;
-        m_pUnk1BC = (ANTWorldEntity *)m_iMode;
+        m_pCarriedEntity = (ANTWorldEntity *)m_iMode;
         TeleportAIPlayers(pPlayers);
     }
     m_iMode = a_iMode;
@@ -518,7 +518,7 @@ void ACameraController::MoveRight(TFLOAT a_fValue)
 void ACameraController::SetPan(const TVector2 &a_rAxes)
 {
     if (m_iMode == 0)
-        m_vUnk1B0 = a_rAxes;
+        m_vPan = a_rAxes;
 }
 
 void ACameraController::TurnCamera(TFLOAT a_fValue)
@@ -607,9 +607,9 @@ TINT ACameraController::FindCameras(const TVector4 *a_pPosition, TINT *a_piOut, 
         iNodes = m_pWorld->m_iNodeCount;
         TINT j;
         for (j = 0; j < iNodes; j++) {
-            if (m_pWorld->GetCamera(j, 0)->m_iUnk24 != 3
-                && ((m_pWorld->GetCamera(j, 0)->m_iUnk24 != 4 && m_pWorld->GetCamera(j, 0)->m_iUnk24 != 5)
-                    || m_pWorld->GetCamera(j, 0)->m_iUnk28 == 0)) {
+            if (m_pWorld->GetCamera(j, 0)->m_iCameraType != 3
+                && ((m_pWorld->GetCamera(j, 0)->m_iCameraType != 4 && m_pWorld->GetCamera(j, 0)->m_iCameraType != 5)
+                    || m_pWorld->GetCamera(j, 0)->m_iArea == 0)) {
                 TFLOAT fD = DistanceSq3(*a_pPosition, m_pWorld->GetCamera(j, 0)->m_vTarget);
                 if (fD < afBest[0]) {
                     a_piOut[0] = j;
@@ -619,9 +619,9 @@ TINT ACameraController::FindCameras(const TVector4 *a_pPosition, TINT *a_piOut, 
             }
         }
         for (j = 0; j < iNodes; j++) {
-            if (j != a_piOut[0] && m_pWorld->GetCamera(j, 0)->m_iUnk24 != 3
-                && ((m_pWorld->GetCamera(j, 0)->m_iUnk24 != 4 && m_pWorld->GetCamera(j, 0)->m_iUnk24 != 5)
-                    || m_pWorld->GetCamera(j, 0)->m_iUnk28 == 0)) {
+            if (j != a_piOut[0] && m_pWorld->GetCamera(j, 0)->m_iCameraType != 3
+                && ((m_pWorld->GetCamera(j, 0)->m_iCameraType != 4 && m_pWorld->GetCamera(j, 0)->m_iCameraType != 5)
+                    || m_pWorld->GetCamera(j, 0)->m_iArea == 0)) {
                 TFLOAT fD = DistanceSq3(*a_pPosition, m_pWorld->GetCamera(j, 0)->m_vTarget);
                 if (fD < afBest[1]) {
                     a_piOut[1] = j;
@@ -637,7 +637,7 @@ TINT ACameraController::FindCameras(const TVector4 *a_pPosition, TINT *a_piOut, 
         TINT j;
         TINT n;
         for (j = 0; j < iNodes; j++) {
-            if (m_pWorld->GetCamera(j, 0)->m_iUnk28 == pArea->m_iUnk00) {
+            if (m_pWorld->GetCamera(j, 0)->m_iArea == pArea->m_iUnk00) {
                 TFLOAT fD = DistanceSq3(*a_pPosition, m_pWorld->GetCamera(j, 0)->m_vTarget);
                 if (fD < afBest[0]) {
                     a_piOut[0] = j;
@@ -649,7 +649,7 @@ TINT ACameraController::FindCameras(const TVector4 *a_pPosition, TINT *a_piOut, 
         for (n = 0; n < iNeighbours; n++) {
             ACameraArea *pOther = &m_pWorld->m_pAreas[pArea->m_oNeighbours.m_aiItems[n]];
             for (j = 0; j < iNodes; j++) {
-                if (m_pWorld->GetCamera(j, 0)->m_iUnk24 != 3 && m_pWorld->GetCamera(j, 0)->m_iUnk28 == pOther->m_iUnk00) {
+                if (m_pWorld->GetCamera(j, 0)->m_iCameraType != 3 && m_pWorld->GetCamera(j, 0)->m_iArea == pOther->m_iUnk00) {
                     TFLOAT fD = DistanceSq3(*a_pPosition, m_pWorld->GetCamera(j, 0)->m_vTarget);
                     if (fD < afBest[0]) {
                         a_piOut[0] = j;
@@ -660,7 +660,7 @@ TINT ACameraController::FindCameras(const TVector4 *a_pPosition, TINT *a_piOut, 
             }
         }
         for (j = 0; j < iNodes; j++) {
-            if (j != a_piOut[0] && m_pWorld->GetCamera(j, 0)->m_iUnk24 != 3 && m_pWorld->GetCamera(j, 0)->m_iUnk28 == pArea->m_iUnk00) {
+            if (j != a_piOut[0] && m_pWorld->GetCamera(j, 0)->m_iCameraType != 3 && m_pWorld->GetCamera(j, 0)->m_iArea == pArea->m_iUnk00) {
                 TFLOAT fD = DistanceSq3(*a_pPosition, m_pWorld->GetCamera(j, 0)->m_vTarget);
                 if (fD < afBest[1]) {
                     a_piOut[1] = j;
@@ -672,7 +672,7 @@ TINT ACameraController::FindCameras(const TVector4 *a_pPosition, TINT *a_piOut, 
         for (n = 0; n < iNeighbours; n++) {
             ACameraArea *pOther = &m_pWorld->m_pAreas[pArea->m_oNeighbours.m_aiItems[n]];
             for (j = 0; j < iNodes; j++) {
-                if (j != a_piOut[0] && m_pWorld->GetCamera(j, 0)->m_iUnk24 != 3 && m_pWorld->GetCamera(j, 0)->m_iUnk28 == pOther->m_iUnk00) {
+                if (j != a_piOut[0] && m_pWorld->GetCamera(j, 0)->m_iCameraType != 3 && m_pWorld->GetCamera(j, 0)->m_iArea == pOther->m_iUnk00) {
                     TFLOAT fD = DistanceSq3(*a_pPosition, m_pWorld->GetCamera(j, 0)->m_vTarget);
                     if (fD < afBest[1]) {
                         a_piOut[1] = j;
@@ -706,17 +706,17 @@ void ACameraController::ApplyShakes()
         TINT i;
         for (i = 0; i < m_iNumShakes; i++) {
             ACameraShake *pShake = &m_aShakes[i];
-            vDelta = pShake->m_vUnk00;
+            vDelta = pShake->m_vPosition;
             vDelta.x = vDelta.x - vCamera.x;
             vDelta.y = vDelta.y - vCamera.y;
             vDelta.z = vDelta.z - vCamera.z;
             TFLOAT fMagnitudeSq = vDelta.MagnitudeSq();
             if (fMagnitudeSq < pShake->m_fDurationSq) {
                 TFLOAT fDistance = fn_7F312088(fMagnitudeSq);
-                if (fDistance < pShake->m_fUnk14)
+                if (fDistance < pShake->m_fNearDistance)
                     fTotal += pShake->m_fValue;
                 else
-                    fTotal += pShake->m_fValue * fn_7F312088(1.0f - (fDistance - pShake->m_fUnk14) / (pShake->m_fUnk18 - pShake->m_fUnk14));
+                    fTotal += pShake->m_fValue * fn_7F312088(1.0f - (fDistance - pShake->m_fNearDistance) / (pShake->m_fFarDistance - pShake->m_fNearDistance));
             }
         }
         TRandom &rRandom = TSingleton<ARandom>::ms_pSingleton->m_oRandom;
@@ -765,20 +765,20 @@ void ACameraController::UpdateSeeThroughEntities(TFLOAT a_fDeltaTime)
     ACamera *pCamera = (ACamera *)m_pCamera;
     pWorld->CollideRay(pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD), fRange, &oHits, TNULL, TNULL, 2, -0xB1, 0x27);
     for (TINT i = 0; i < oHits.Size(); i++) {
-        ANTWorldEntity *pEntity = (ANTWorldEntity *)oHits.m_aHits[i].m_iUnk10;
+        ANTWorldEntity *pEntity = (ANTWorldEntity *)oHits.m_aHits[i].m_iEntity;
         if (pEntity != TNULL && pEntity->TestEntityBits(2)) {
-            if (pEntity->m_pUnkBCList == TNULL) {
+            if (pEntity->m_pSeeThroughNode == TNULL) {
                 if (m_oFreeNodes.IsEmpty())
                     pNode = new ACameraTargetNode();
                 else
                     pNode = m_oFreeNodes.PopBack();
-                pEntity->m_pUnkBCList = (AToshiAnimationInterface *)pNode;
+                pEntity->m_pSeeThroughNode = (AToshiAnimationInterface *)pNode;
                 pNode->SetEntity(pEntity);
                 pNode->SetValue(fFade);
                 pNode->SetTouched(1);
                 m_oUnk3C4.PushBack(pNode);
             } else {
-                pNode = (ACameraTargetNode *)pEntity->m_pUnkBCList;
+                pNode = (ACameraTargetNode *)pEntity->m_pSeeThroughNode;
                 pNode->SetTouched(1);
                 pNode->Remove();
                 m_oUnk3C4.PushBack(pNode);
@@ -822,7 +822,7 @@ void ACameraController::UpdateSeeThroughEntities(TFLOAT a_fDeltaTime)
         pNode->SetValue(pNode->GetValue() + a_fDeltaTime);
         if (pNode->GetValue() >= 1.0f) {
             pNode->GetEntity()->SetOpacity(1.0f);
-            pNode->GetEntity()->m_pUnkBCList = TNULL;
+            pNode->GetEntity()->m_pSeeThroughNode = TNULL;
             pNode->Remove();
             m_oFreeNodes.PushBack(pNode);
         } else {
@@ -875,7 +875,7 @@ TVector4 ACameraController::GetForward()
 
 void ACameraController::SetCurrentCamera(TINT a_iA, TINT a_iB)
 {
-    m_iUnk4B0 = a_iA;
+    m_iCurrentCamera = a_iA;
     if (a_iA != -1) {
         TBOOL bLinked = 1;
         if (m_pWorld->m_pLinks[a_iA].m_iUnk30 == 0)
@@ -883,18 +883,18 @@ void ACameraController::SetCurrentCamera(TINT a_iA, TINT a_iB)
         if (bLinked != 0) {
             TVector4 vFrom = m_pWorld->GetCamera(a_iA, 0)->m_vTarget - m_pWorld->GetCamera(a_iA, 0)->m_vEye;
             TVector4 vTo = m_pWorld->GetCamera(a_iA, 1)->m_vTarget - m_pWorld->GetCamera(a_iA, 1)->m_vEye;
-            m_vUnk4C0.Lerp3(vFrom, vTo, m_fRegionBlend);
-            m_fUnk4D4 = m_vUnk4C0.Magnitude();
+            m_vCurrentOffset.Lerp3(vFrom, vTo, m_fRegionBlend);
+            m_fCurrentDistance = m_vCurrentOffset.Magnitude();
             TFLOAT fTo = m_pWorld->GetCamera(a_iA, 1)->m_fFOV;
-            m_fUnk4D0 = TMath::Lerp(fTo, m_pWorld->GetCamera(a_iA, 0)->m_fFOV, m_fRegionBlend);
+            m_fCurrentFOV = TMath::Lerp(fTo, m_pWorld->GetCamera(a_iA, 0)->m_fFOV, m_fRegionBlend);
         } else {
             TVector4 vFrom = m_pWorld->GetCamera(a_iA, 0)->m_vTarget - m_pWorld->GetCamera(a_iA, 0)->m_vEye;
-            m_vUnk4C0 = vFrom;
-            m_fUnk4D4 = m_vUnk4C0.Magnitude();
-            m_fUnk4D0 = m_pWorld->GetCamera(a_iA, 0)->m_fFOV;
+            m_vCurrentOffset = vFrom;
+            m_fCurrentDistance = m_vCurrentOffset.Magnitude();
+            m_fCurrentFOV = m_pWorld->GetCamera(a_iA, 0)->m_fFOV;
         }
     }
-    m_iUnk480 = a_iB;
+    m_iPreviousCamera = a_iB;
     if (a_iB != -1) {
         TBOOL bLinked = 1;
         if (m_pWorld->m_pLinks[a_iB].m_iUnk30 == 0)
@@ -902,15 +902,15 @@ void ACameraController::SetCurrentCamera(TINT a_iA, TINT a_iB)
         if (bLinked != 0) {
             TVector4 vFrom = m_pWorld->GetCamera(a_iB, 0)->m_vTarget - m_pWorld->GetCamera(a_iB, 0)->m_vEye;
             TVector4 vTo = m_pWorld->GetCamera(a_iB, 1)->m_vTarget - m_pWorld->GetCamera(a_iB, 1)->m_vEye;
-            m_vUnk490.Lerp3(vFrom, vTo, m_fRegionBlend);
-            m_fUnk4A4 = m_vUnk490.Magnitude();
+            m_vPreviousOffset.Lerp3(vFrom, vTo, m_fRegionBlend);
+            m_fPreviousDistance = m_vPreviousOffset.Magnitude();
             TFLOAT fTo = m_pWorld->GetCamera(a_iB, 1)->m_fFOV;
-            m_fUnk4A0 = TMath::Lerp(fTo, m_pWorld->GetCamera(a_iB, 0)->m_fFOV, m_fRegionBlend);
+            m_fPreviousFOV = TMath::Lerp(fTo, m_pWorld->GetCamera(a_iB, 0)->m_fFOV, m_fRegionBlend);
         } else {
             TVector4 vFrom = m_pWorld->GetCamera(a_iB, 0)->m_vTarget - m_pWorld->GetCamera(a_iB, 0)->m_vEye;
-            m_vUnk490 = vFrom;
-            m_fUnk4A4 = m_vUnk490.Magnitude();
-            m_fUnk4A0 = m_pWorld->GetCamera(a_iB, 0)->m_fFOV;
+            m_vPreviousOffset = vFrom;
+            m_fPreviousDistance = m_vPreviousOffset.Magnitude();
+            m_fPreviousFOV = m_pWorld->GetCamera(a_iB, 0)->m_fFOV;
         }
     }
 }
@@ -937,10 +937,10 @@ static TSTRIPPED TFLOAT Unk7F06FAC0_Stripped(TBOOL a_bFlag) { return a_bFlag ? 1
 
 void ACameraController::AddPoint(const TVector4 &a_rcVec)
 {
-    TINT iIndex = m_iUnk470;
+    TINT iIndex = m_iNumPushDirections;
     if (iIndex < 8) {
-        TVector4 *pArray = m_aUnk3F0;
-        m_iUnk470 = iIndex + 1;
+        TVector4 *pArray = m_aPushDirections;
+        m_iNumPushDirections = iIndex + 1;
         TVector4 *pDest = pArray + iIndex;
         *pDest = a_rcVec;
     }
@@ -991,7 +991,7 @@ TINT ACameraController::PlayFlyThrough(const TPString8 &a_rName)
     if (m_pCameraAnimatable->PlayAnimation(a_rName) == TNULL)
         return 0;
     m_pCameraAnimatable->GetAnimationDuration(a_rName);
-    m_fUnk524 = 0.0f;
+    m_fFlyThroughTime = 0.0f;
     m_pCameraAnimatable->SetVisible(1);
     SetMode(4);
     return 1;
@@ -1006,13 +1006,13 @@ TBOOL ACameraController::IsFlyThroughPlaying(const TPString8 &a_rName)
 
 void ACameraController::UpdateAnimationMode(TFLOAT a_fDeltaTime)
 {
-    m_fUnk524 = m_fUnk524 + a_fDeltaTime;
+    m_fFlyThroughTime = m_fFlyThroughTime + a_fDeltaTime;
     m_pCameraAnimatable->Update(a_fDeltaTime);
     m_pCameraAnimatable->GetModelRef()->GetSkeletonInstance()->UpdateState();
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel = m_pCameraAnimatable->GetModelRef();
-        oModel->GetBoneMatrix(m_iUnk518, oMatrix);
+        oModel->GetBoneMatrix(m_iCameraBone, oMatrix);
     }
     ((ACamera *)m_pCamera)->SetMatrix(oMatrix);
 }
@@ -1081,9 +1081,9 @@ TINT ACameraController::GetPlayersCentre(TFLOAT a_fDeltaTime, TVector4 *a_pOut, 
         a_pOut->Divide((TFLOAT)iCount);
     if (m_iTeleported != 0) {
         m_vLookAt = *a_pOut;
-        m_vUnk530.Set(0.0f, 0.0f, 0.0f, 1.0f);
+        m_vCentreVelocity.Set(0.0f, 0.0f, 0.0f, 1.0f);
     }
-    Spring(&m_vLookAt, a_pOut, &m_vUnk530, m_oConsoleVar540.m_fValue, a_fDeltaTime);
+    Spring(&m_vLookAt, a_pOut, &m_vCentreVelocity, m_oConsoleVar540.m_fValue, a_fDeltaTime);
     *a_pfOut = 0.0f;
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
@@ -1167,15 +1167,15 @@ void ACameraController::UpdateOnPath(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TI
     if (bLinked != 0 && a_iOther != 0)
         iDirection = 1;
     UpdatePathSpeed(iDirection, a_fDeltaTime, a_fDistance);
-    if (m_pWorld->GetCamera(a_iNode, 0)->m_iUnk24 == 2 || m_pWorld->GetCamera(a_iNode, 0)->m_iUnk24 == 4) {
+    if (m_pWorld->GetCamera(a_iNode, 0)->m_iCameraType == 2 || m_pWorld->GetCamera(a_iNode, 0)->m_iCameraType == 4) {
         TVector4 *pDirection = &m_vEye;
         SetCurrentCamera(a_iNode, -1);
-        pDirection->Set(m_vUnk4C0.AsVector3());
+        pDirection->Set(m_vCurrentOffset.AsVector3());
         pDirection->Normalise();
         m_vEye.x = -m_vEye.x;
         pDirection->y = -pDirection->y;
         pDirection->z = -pDirection->z;
-        pDirection->Multiply(m_fUnk4D4);
+        pDirection->Multiply(m_fCurrentDistance);
         const TVector4 *pLookAt = &m_vLookAt;
         m_vEye.x = m_vEye.x + m_vLookAt.x;
         pDirection->y = pDirection->y + pLookAt->y;
@@ -1205,13 +1205,13 @@ void ACameraController::UpdateBetweenPaths(TFLOAT a_fDeltaTime, TFLOAT a_fDistan
     if ((IsLinked(m_pWorld, a_iA) != 0 || IsLinked(m_pWorld, a_iB) != 0) && a_iOther != 0)
         iDirection = 1;
     UpdatePathSpeed(iDirection, a_fDeltaTime, a_fDistance);
-    if ((m_pWorld->GetCamera(a_iA, a_iOther)->m_iUnk24 == 2 || m_pWorld->GetCamera(a_iA, a_iOther)->m_iUnk24 == 4)
-        && (m_pWorld->GetCamera(a_iB, a_iOther)->m_iUnk24 == 2 || m_pWorld->GetCamera(a_iB, a_iOther)->m_iUnk24 == 4)) {
+    if ((m_pWorld->GetCamera(a_iA, a_iOther)->m_iCameraType == 2 || m_pWorld->GetCamera(a_iA, a_iOther)->m_iCameraType == 4)
+        && (m_pWorld->GetCamera(a_iB, a_iOther)->m_iCameraType == 2 || m_pWorld->GetCamera(a_iB, a_iOther)->m_iCameraType == 4)) {
         SetCurrentCamera(a_iA, a_iB);
-        *a_pfOut = TMath::Lerp(m_fUnk4A0, m_fUnk4D0, a_fBlend);
-        TFLOAT fDistanceBlend = TMath::Lerp(m_fUnk4A4, m_fUnk4D4, a_fBlend);
+        *a_pfOut = TMath::Lerp(m_fPreviousFOV, m_fCurrentFOV, a_fBlend);
+        TFLOAT fDistanceBlend = TMath::Lerp(m_fPreviousDistance, m_fCurrentDistance, a_fBlend);
         TVector4 vBlend;
-        vBlend.Lerp3(m_vUnk490, m_vUnk4C0, a_fBlend);
+        vBlend.Lerp3(m_vPreviousOffset, m_vCurrentOffset, a_fBlend);
         vBlend.Normalise();
         m_vEye.Set(vBlend.AsVector3());
         TVector4 *pDirection = &m_vEye;

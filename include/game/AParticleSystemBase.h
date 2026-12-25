@@ -51,9 +51,9 @@ public:
     void GetFrameUVs(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3, TUINT a_uiFrame, TINT a_iLayout);
 
     TUINT16 m_uiCount;   // 0x0
-    TUINT16 m_uiUnk2;    // 0x2
+    TUINT16 m_uiRenderCount;    // 0x2
     TUINT8 m_aUnk04[0xC]; // 0x4
-    TVector4 m_vUnk10;   // 0x10
+    TVector4 m_vEmitPosition;   // 0x10
     TINT m_iUnk20;       // 0x20
     TINT m_iUnk24;       // 0x24
     TINT m_iUnk28;       // 0x28

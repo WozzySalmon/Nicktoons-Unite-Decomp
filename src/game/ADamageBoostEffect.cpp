@@ -52,7 +52,7 @@ ADamageBoostEffect::~ADamageBoostEffect()
 void ADamageBoostEffect::Create(const TString8 &a_rName1, const TString8 &a_rName2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3)
 {
     m_fTurnSpeed = a_fUnk1;
-    m_fUnk6C = a_fUnk2;
+    m_fTurnSpeed2 = a_fUnk2;
     m_apModels[0] = g_pModelManager->CreateInstance(a_rName1);
     if (a_rName2.Length() == 0)
         m_apModels[1] = (AModelInstance *)TNULL;
@@ -98,7 +98,7 @@ void ADamageBoostEffect::Update(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
 
     m_apModels[0]->AddTurn(m_fTurnSpeed * a_fScale);
     if (RefDiffers(0, &m_apModels[1]))
-        m_apModels[1]->AddTurn(m_fUnk6C * a_fScale);
+        m_apModels[1]->AddTurn(m_fTurnSpeed2 * a_fScale);
 
     TMatrix44 oMatrix = a_rMatrix;
     PlaceModels(oMatrix);

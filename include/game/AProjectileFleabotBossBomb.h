@@ -38,7 +38,7 @@ public:
     ANTWorldEntityAnimated *m_pHolder;  // 0x40
     AParticleSystemGeneric *m_pEffect;            // 0x44
     AParticle *m_apParticles[2];            // 0x48, 0x4C
-    TINT m_iUnk50;                     // 0x50
+    TINT m_iAttachedToBone;                     // 0x50
     TINT m_iBone;                     // 0x54
     TFLOAT m_fSize;                   // 0x58
     AParticleSystemGeneric *m_pImpactEffect;         // 0x5C
@@ -47,7 +47,7 @@ public:
 
 inline void AProjectileFleabotBossBomb::SetBone(TINT a_iBone)
 {
-    m_iUnk50 = 1;
+    m_iAttachedToBone = 1;
     m_iBone = a_iBone;
 }
 

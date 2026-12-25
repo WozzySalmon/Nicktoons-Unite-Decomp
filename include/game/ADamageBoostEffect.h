@@ -28,7 +28,7 @@ public:
     TMatrix44 m_oMatrix;             // 0x10
     AOscillatingValue m_oSwing;          // 0x50..0x67
     TFLOAT m_fTurnSpeed; // 0x68: the two models' turning speed
-    TFLOAT m_fUnk6C;                 // 0x6C
+    TFLOAT m_fTurnSpeed2;                 // 0x6C
 
     // The vtable pointer sits at 0x70, after the data of this class. GCC
     // puts it after all of a class's own data, so the size of 0x80 can't

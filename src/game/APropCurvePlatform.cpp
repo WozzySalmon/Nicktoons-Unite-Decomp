@@ -19,7 +19,7 @@ APropCurvePlatform::APropCurvePlatform()
     m_iUnk270 = 0;
     m_iLoop = 0;
     m_iSnap = 1;
-    m_fUnk190 = 1.0f;
+    m_fSpeed = 1.0f;
 }
 
 APropCurvePlatform::~APropCurvePlatform()
@@ -70,7 +70,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
     if (m_iUnk270 == 0) {
         TBOOL bHasCurve = !(m_vCurvePoint == TVector4::VEC_ZERO);
         if (bHasCurve) {
-            GetStep(vClosest, m_vCurvePoint, &m_vStep, m_fUnk190);
+            GetStep(vClosest, m_vCurvePoint, &m_vStep, m_fSpeed);
             TFLOAT fStep = (TFLOAT)(m_iNumSteps / 3);
             TVector4 vStart = TVector4::VEC_ZERO;
             vStart.x = m_vCurvePoint.x - fStep * m_vStep.x;
@@ -83,7 +83,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
                 m_iUnk270 = 1;
             }
         } else {
-            GetStep(vClosest, m_vMoveTo, &m_vStep, m_fUnk190);
+            GetStep(vClosest, m_vMoveTo, &m_vStep, m_fSpeed);
             TBOOL bDone = StepTowards(vClosest, m_vMoveTo, m_vStep * a_fDeltaTime, vPos, m_vUnk180);
             SetPosition(vPos);
             if (bDone)
@@ -92,7 +92,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
     } else {
         TINT iCount = g_iUnk80195BE0;
         g_iUnk80195BE0 = iCount + 1;
-        TFLOAT fT = iCount * 0.5f * m_fUnk190 * a_fDeltaTime;
+        TFLOAT fT = iCount * 0.5f * m_fSpeed * a_fDeltaTime;
         if (fT >= 1.0f)
             fT = 1.0f;
 
@@ -101,7 +101,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
         if (bMoved) {
             vStart = vPos;
         } else {
-            GetStep(a_vPos1, m_vCurvePoint, &m_vStep, m_fUnk190);
+            GetStep(a_vPos1, m_vCurvePoint, &m_vStep, m_fSpeed);
             m_iUnk1F0 = bMoved;
             TFLOAT fStep = (TFLOAT)(m_iNumSteps / 3);
             vStart = TVector4::VEC_ZERO;
@@ -110,7 +110,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
             vStart.z = m_vCurvePoint.z - fStep * m_vStep.z;
         }
 
-        GetStep(m_vCurvePoint, m_vMoveTo, &m_vStep, m_fUnk190);
+        GetStep(m_vCurvePoint, m_vMoveTo, &m_vStep, m_fSpeed);
         m_iUnk1F0 = 0;
         TFLOAT fStep = (TFLOAT)(m_iNumSteps / 3);
         TVector4 vEnd = TVector4::VEC_ZERO;

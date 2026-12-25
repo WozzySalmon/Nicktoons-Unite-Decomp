@@ -39,7 +39,7 @@ TSTRIPPED static TFLOAT ACollisionModelInstance_StrippedFloats2(TFLOAT a_fValue)
 void GetHitVertices(const ACollisionHitRecord *a_pHit, void **a_ppVertices);
 void GetHitVertices(const ACollisionHitRecord *a_pHit, void **a_ppVertices)
 {
-    ((ACollisionModelInstance *)a_pHit->m_iUnk0)->GetCollisionData(a_pHit->m_iUnk4)->GetTriangleVertices(a_pHit->m_iUnk8, a_ppVertices);
+    ((ACollisionModelInstance *)a_pHit->m_iModelInstance)->GetCollisionData(a_pHit->m_iMesh)->GetTriangleVertices(a_pHit->m_iTriangle, a_ppVertices);
 }
 
 // The normal of the triangle a hit names, in world space.
@@ -52,8 +52,8 @@ TVector4 GetHitNormal(void *a_pHit)
     TMath::TriangleUnscaledNormalCounterClockwise(vNormal, apVertices);
     vNormal.Normalise();
     TMatrix44 oMatrix;
-    TINT iBone = ((ACollisionModelInstance *)pHit->m_iUnk0)->GetCollisionData(pHit->m_iUnk4)->m_iBoneID;
-    ((ACollisionModelInstance *)pHit->m_iUnk0)->GetTransformForBone(iBone, &oMatrix);
+    TINT iBone = ((ACollisionModelInstance *)pHit->m_iModelInstance)->GetCollisionData(pHit->m_iMesh)->m_iBoneID;
+    ((ACollisionModelInstance *)pHit->m_iModelInstance)->GetTransformForBone(iBone, &oMatrix);
     TMatrix44::RotateVector(vNormal, oMatrix, vNormal);
     return vNormal;
 }

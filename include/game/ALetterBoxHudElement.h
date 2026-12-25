@@ -37,8 +37,8 @@ public:
     TINT m_iUnk2C;             // 0x2C
     TGUIRectangle m_oTopBar;    // 0x30: the top bar
     TGUIRectangle m_oBottomBar;    // 0x40: the bottom bar
-    TFLOAT m_fUnk50;           // 0x50
-    TFLOAT m_fUnk54;           // 0x54
+    TFLOAT m_fTopRatio;           // 0x50
+    TFLOAT m_fBottomRatio;           // 0x54
 };
 
 inline void ALetterBoxHudElement::Unk0(TGUIDisplayContext *a_pContext, const TGUIRectangle &a_roRect, const TGUIColour &a_roColour)
@@ -51,17 +51,17 @@ inline void ALetterBoxHudElement::Unk0(TGUIDisplayContext *a_pContext, const TGU
 class AGUIScreenView {
 public:
     // The screen's width as a float (the message box's constructor).
-    TFLOAT GetWidth() const { return m_iUnk6C; }
+    TFLOAT GetWidth() const { return m_iWidth; }
 
     TUINT8 m_aUnk00[0x6C];
-    TINT16 m_iUnk6C;
-    TINT16 m_iUnk6E;
+    TINT16 m_iWidth;
+    TINT16 m_iHeight;
     TUINT8 m_aUnk70[0x50];
-    TGenericEmitter m_oUnkC0; // 0xC0
+    TGenericEmitter m_oDrawEmitter; // 0xC0
 };
 
 // The object in lbl_801956D8: the GUI manager (as in AGameState.cpp).
-// AGUISystemView.h declares the same object with TUINT32 m_uiUnkD0 when it is
+// AGUISystemView.h declares the same object with TUINT32 m_uiVisibilityMask when it is
 // included first; only one definition is active in a translation unit.
 #ifndef GAME_AGUISYSTEMVIEW_H
 class AGUITextureFactory;
@@ -85,7 +85,7 @@ public:
     // Other units (AFrontEndSplashState, AGameState) use the same pointer as
     // the root T2GUIElement.
     T2GUIElement *GetRootElement() const { return (T2GUIElement *)m_pUnkCC; }
-    TINT m_iUnkD0;                 // 0xD0
+    TINT m_iVisibilityMask;                 // 0xD0
 
     static AGUISystemView *ms_pSingleton __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
 };
@@ -121,20 +121,20 @@ public:
     TINT m_iUnk7C;                // 0x7C
     TFLOAT m_fUnk80;              // 0x80
     TINT m_iUnk84;                // 0x84: not set here
-    ANTCharEntity *m_pUnk88;      // 0x88
+    ANTCharEntity *m_pTrackedCharacter;      // 0x88
     void *m_p8C;                  // 0x8C
     void *m_p90;                  // 0x90
-    AGUIPicture *m_pUnk94;       // 0x94
-    AGUIPicture *m_pUnk98;       // 0x98
+    AGUIPicture *m_pBackgroundTop;       // 0x94
+    AGUIPicture *m_pBackgroundBottom;       // 0x98
     TINT m_iUnk9C;                // 0x9C: not set here
-    AGUIPicture *m_pUnkA0;       // 0xA0
-    AGUIPicture *m_pUnkA4;       // 0xA4
-    TVector2 m_vUnkA8;            // 0xA8
+    AGUIPicture *m_pRightBar;       // 0xA0
+    AGUIPicture *m_pLeftBar;       // 0xA4
+    TVector2 m_vBarUVSize;            // 0xA8
     TFLOAT m_fBarWidth;              // 0xB0
-    TFLOAT m_fUnkB4;              // 0xB4
-    TFLOAT m_fUnkB8;              // 0xB8
-    TFLOAT m_fUnkBC;              // 0xBC
-    TFLOAT m_fUnkC0;              // 0xC0
+    TFLOAT m_fRightBarX;              // 0xB4
+    TFLOAT m_fRightBarY;              // 0xB8
+    TFLOAT m_fLeftBarX;              // 0xBC
+    TFLOAT m_fLeftBarY;              // 0xC0
 };
 
 // The JellyFishHarvester's walk-bar (game/AHarvesterWalkBar.cpp, vtable

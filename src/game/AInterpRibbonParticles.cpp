@@ -61,7 +61,7 @@ TBOOL AInterpRibbonParticles::Update(TFLOAT a_fDeltaTime)
         TUINT uiSteps = m_fTime / m_fInterval;
         if (uiSteps != 0) {
             if (m_iLastPoint < 0 || uiSteps == 1) {
-                m_iLastPoint = AddPoint(m_vUnk10, m_vDirection);
+                m_iLastPoint = AddPoint(m_vEmitPosition, m_vDirection);
             } else {
                 TVector4 &rLastPos = m_oPositions[m_iLastPoint];
                 TVector4 &rLastDir = m_oDirections[m_iLastPoint];
@@ -70,7 +70,7 @@ TBOOL AInterpRibbonParticles::Update(TFLOAT a_fDeltaTime)
                 TVector4 vEnd;
                 TVector4 vOffset;
                 if (m_usInterpFlags & 1) {
-                    vEnd = m_vUnk10;
+                    vEnd = m_vEmitPosition;
                     vOffset.Multiply(m_vDirection, 2.0f * m_fWidth);
                     vEnd.Add(vOffset);
                     vStart.Multiply(rLastDir, 2.0f);
@@ -88,7 +88,7 @@ TBOOL AInterpRibbonParticles::Update(TFLOAT a_fDeltaTime)
                         vOffset.Multiply(vDir, 2.0f * m_fWidth);
                         vPos.Substract(vOffset);
                     } else {
-                        vPos.Lerp4(rLastPos, m_vUnk10, fT);
+                        vPos.Lerp4(rLastPos, m_vEmitPosition, fT);
                     }
                     m_iLastPoint = AddPoint(vPos, vDir);
                     if (m_iLastPoint > 0)

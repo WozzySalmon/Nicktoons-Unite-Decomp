@@ -44,7 +44,7 @@ public:
     TOrderTable m_oTable3;   // 0x70
     TOrderTable m_oTable4;   // 0x84
     TINT m_iUnk98;           // 0x98
-    ASkinMaterial *m_pUnk9C; // 0x9C
+    ASkinMaterial *m_pDefaultMaterial; // 0x9C
 };
 
 #endif

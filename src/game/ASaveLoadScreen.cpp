@@ -115,7 +115,7 @@ void ASaveLoadScreen::UseSlotZero()
     TUtil::MemCopy(g_oTheApp.m_pProgress, &m_pMemory->m_pSaveData->GetSlot(iSlot)->m_oData, sizeof(AGameProgress));
     ATokenManager::ms_pSingleton->LoadFromSave();
     ALivesManager::ms_pSingleton->LoadFromSave();
-    g_oTheApp.m_unk70 = iSlot;
+    g_oTheApp.m_iSaveSlot = iSlot;
 }
 
 void ASaveLoadScreen::SetStep(TINT a_iStep)
@@ -123,13 +123,13 @@ void ASaveLoadScreen::SetStep(TINT a_iStep)
     switch (a_iStep) {
     case 9: {
         AMainMenuDialogState *pQuestion = new AMainMenuDialogState(0x3CC, &m_iAnswer, 2, 1);
-        m_pState->m_iUnk74 = 0;
+        m_pState->m_iStopsSounds = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pQuestion);
         break;
     }
     case 10: {
         DeleteMemory();
-        g_oTheApp.m_unk70 = 0;
+        g_oTheApp.m_iSaveSlot = 0;
         g_oTheApp.m_pProgress->Init();
         ASaveFileData *pData = g_oTheApp.m_pSaveFile->m_pSaveData;
         pData->GetSlot(0)->m_oData.Init();
@@ -150,7 +150,7 @@ void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
     switch (m_iStep) {
     case 8: {
         AMainMenuDialogState *pMessage = new AMainMenuDialogState(0x3CB, TNULL, 1, 0);
-        m_pState->m_iUnk74 = 0;
+        m_pState->m_iStopsSounds = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pMessage);
         m_iStep = 0;
         break;
@@ -171,7 +171,7 @@ void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
         m_pMemory = TNULL;
         ASavePrompt *pSave = new ASavePrompt(&m_iSaveAnswer, g_oTheApp.m_pSaveFile);
         pSave->SaveGame();
-        m_pState->m_iUnk74 = 0;
+        m_pState->m_iStopsSounds = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pSave);
         m_iStep = 7;
         break;
@@ -194,7 +194,7 @@ void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
         m_pMemory = new ASaveFile(0x2000, 0x20, 0x2040, 0);
         AFrontEndSaveCheck *pSaveLoad = new AFrontEndSaveCheck(this, m_pMemory);
         pSaveLoad->LoadForNewGame();
-        m_pState->m_iUnk74 = 0;
+        m_pState->m_iStopsSounds = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pSaveLoad);
         m_iStep = 3;
         break;
@@ -203,7 +203,7 @@ void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
         m_pMemory = new ASaveFile(0x2000, 0x20, 0x2040, 0);
         AFrontEndLoad *pLoad = new AFrontEndLoad(this, m_pMemory);
         pLoad->LoadGame();
-        m_pState->m_iUnk74 = 0;
+        m_pState->m_iStopsSounds = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pLoad);
         m_iStep = 5;
         break;

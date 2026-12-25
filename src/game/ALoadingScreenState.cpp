@@ -23,20 +23,20 @@ const TCHAR *const s_apszLoadingScreens[4][4] = {
 ALoadingScreenState::ALoadingScreenState(void *a_pUnk, TINT a_iUnkAC, TClass *a_pClass)
 {
     m_pLevelWorld = TNULL;
-    m_oUnk5C = *(TUnk5C *)a_pUnk;
-    m_iUnkAC = a_iUnkAC;
+    m_oLoadParams = *(TUnk5C *)a_pUnk;
+    m_iCreatesPlayers = a_iUnkAC;
     m_pClassB0 = a_pClass;
     m_pPictureB4 = TNULL;
     m_pIconB8 = TNULL;
     m_pIconBC = TNULL;
     m_pIconC0 = TNULL;
-    m_iUnkC4 = 0;
+    m_iTextureLibrary = 0;
     m_pEntryC8 = TNULL;
     m_pEntryCC = TNULL;
     m_pTextD0 = TNULL;
     m_pTextD4 = TNULL;
-    m_iUnkD8 = 0;
-    m_iUnkDC = 2;
+    m_iSavedFlagD0 = 0;
+    m_iSavedJoinMode = 2;
 }
 
 ALoadingScreenState::~ALoadingScreenState()
@@ -58,11 +58,11 @@ void ALoadingScreenState::OnInsertion()
     TINT iGroup;
     TINT iSeven;
     TINT iColour;
-    m_iUnkD8 = g_oTheApp.GetUnkD0Flag();
+    m_iSavedFlagD0 = g_oTheApp.GetUnkD0Flag();
     g_oTheApp.SetUnkD0Flag(iZero);
 
-    m_pLevelWorld = new ALevelWorld((const ALevelLoadParams *)&m_oUnk5C, m_iUnkAC);
-    AAssetStreaming::ms_pSingleton->m_iUnk414 = iZero;
+    m_pLevelWorld = new ALevelWorld((const ALevelLoadParams *)&m_oLoadParams, m_iCreatesPlayers);
+    AAssetStreaming::ms_pSingleton->m_iCancelled = iZero;
 
     pRoot = g_pT2GUI->m_pRootElement;
 
@@ -79,7 +79,7 @@ void ALoadingScreenState::OnInsertion()
 
     TString8 oString((T2Allocator *)TNULL);
 
-    switch (*((TINT *)&m_oUnk5C)) {
+    switch (*((TINT *)&m_oLoadParams)) {
     case 0:
     case 1:
     case 2:
@@ -118,7 +118,7 @@ void ALoadingScreenState::OnInsertion()
     const TCHAR *const *pGroup = s_apszLoadingScreens[iGroup];
     pRoot->GetDimensions(fWidth, fHeight);
     m_pPictureB4->SetDimensions(fWidth, fHeight);
-    m_iUnkC4 = ATextureLibraryManager::ms_pSingleton->LoadLibrary(pGroup[3]);
+    m_iTextureLibrary = ATextureLibraryManager::ms_pSingleton->LoadLibrary(pGroup[3]);
     Unk7F2AEFB4();
 
     // The icons and texts go under the GUI system's root element.
@@ -148,7 +148,7 @@ void ALoadingScreenState::OnInsertion()
     pParent->AddChildTail(m_pIconC0);
     pParent->AddChildTail(m_pIconB8);
 
-    void *pName = GetLevelName(*((TINT *)&m_oUnk5C));
+    void *pName = GetLevelName(*((TINT *)&m_oLoadParams));
     ALargeFont *pFontCC = ALargeFont::ms_pSingleton;
     T2GUITextBox *pText = new T2GUITextBox();
     m_pTextD0 = pText;
@@ -171,13 +171,13 @@ void ALoadingScreenState::OnInsertion()
     pParent->AddChildTail(m_pTextD4);
     m_pTextD4->m_iColour = iColour;
 
-    m_iUnkDC = AJoinManager::ms_pSingleton->m_iUnkEC;
-    AJoinManager::ms_pSingleton->m_iUnkEC = 1;
+    m_iSavedJoinMode = AJoinManager::ms_pSingleton->m_iJoinMode;
+    AJoinManager::ms_pSingleton->m_iJoinMode = 1;
 }
 
 void ALoadingScreenState::OnRemoval()
 {
-    g_oTheApp.SetUnkD0Flag(m_iUnkD8);
+    g_oTheApp.SetUnkD0Flag(m_iSavedFlagD0);
     AGameState::OnRemoval();
 
     if (m_pTextD0) {
@@ -211,10 +211,10 @@ void ALoadingScreenState::OnRemoval()
         m_pIconBC = TNULL;
     }
 
-    ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iUnkC4);
-    m_iUnkC4 = 0;
+    ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iTextureLibrary);
+    m_iTextureLibrary = 0;
     Unk7F2AEFB4();
-    AJoinManager::ms_pSingleton->m_iUnkEC = m_iUnkDC;
+    AJoinManager::ms_pSingleton->m_iJoinMode = m_iSavedJoinMode;
 }
 
 void ALoadingScreenState::SetProgress(TFLOAT a_fDeltaTime)
@@ -234,10 +234,10 @@ void ALoadingScreenState::SetProgress(TFLOAT a_fDeltaTime)
     m_pIconBC->SetDimensions(fWidth, fHeight);
     m_pIconBC->SetTransform(fWidth * 0.5f + fNegHalfWidth, 0.0f, 0.0f);
 
-    TVector2 aUV0(m_pEntryC8->m_fUnk1C, m_pEntryC8->m_fUnk20);
-    TVector2 aUV1(m_pEntryC8->m_fUnk24, m_pEntryC8->m_fUnk28);
-    TVector2 aUV2(m_pEntryC8->m_fUnk2C, m_pEntryC8->m_fUnk30);
-    TVector2 aUV3(m_pEntryC8->m_fUnk34, m_pEntryC8->m_fUnk38);
+    TVector2 aUV0(m_pEntryC8->m_fU0, m_pEntryC8->m_fV0);
+    TVector2 aUV1(m_pEntryC8->m_fU1, m_pEntryC8->m_fV1);
+    TVector2 aUV2(m_pEntryC8->m_fU2, m_pEntryC8->m_fV2);
+    TVector2 aUV3(m_pEntryC8->m_fU3, m_pEntryC8->m_fV3);
     TFLOAT fCorrection = (aUV1.x - aUV0.x) * (1.0f - fVar);
     aUV1.x -= fCorrection;
     aUV2.x -= fCorrection;

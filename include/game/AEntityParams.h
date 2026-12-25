@@ -63,9 +63,9 @@ public:
 class AEntityParam {
 public:
     TUINT8 m_aUnk00[0x8];
-    TINT m_iUnk08;
-    TINT m_iUnk0C;
-    const char **m_pUnk10;
+    TINT m_iType;
+    TINT m_iCount;
+    const char **m_pNames;
 };
 
 // fn_7F0626F4 maps one collision group name to its bit mask; it is called

@@ -36,7 +36,7 @@ TDEFINE_CLASS(ABikiniBottomRebelEntity, AFriendEntity, 0x10000, 16);
 
 // fn_7F121750
 ABikiniBottomRebelEntity::ABikiniBottomRebelEntity()
-    : AFriendEntity(s_strABikiniBottomRebelEntityBikiniRebel.m_oString), m_iUnk2F0(0), m_pPathStart(TNULL)
+    : AFriendEntity(s_strABikiniBottomRebelEntityBikiniRebel.m_oString), m_iFound(0), m_pPathStart(TNULL)
 {
     // -1: no message (ShowBumpMessage skips negative ids).
     m_iBumpLineJustFound = -1;
@@ -102,9 +102,9 @@ void ABikiniBottomRebelEntity::ProcessParams(AEntityParams *a_pUnk)
     pProps->GetString(m_strTargetPath, "TargetPath");
 
     AEntityParam *pFound = pProps->FindParam("Targets");
-    if (pFound != TNULL && pFound->m_iUnk08 == 7) {
-        const char **p = pFound->m_pUnk10;
-        for (TINT i = 0; i < pFound->m_iUnk0C; i++) {
+    if (pFound != TNULL && pFound->m_iType == 7) {
+        const char **p = pFound->m_pNames;
+        for (TINT i = 0; i < pFound->m_iCount; i++) {
             if (i + 1 > 15) break;
             m_aAnimationNames[i] = p[i];
         }
@@ -156,8 +156,8 @@ void ABikiniBottomRebelEntity::HandleMessage(void *a_pPlayer, TINT a_iUnk, TVect
 
     // Starts the salute schedule (0x7B).
     FindComponent<ABikiniBottomRebelSchedule>()->StartSchedule(0x7B);
-    if (m_iUnk2F0 == 0) {
-        m_iUnk2F0 = 1;
+    if (m_iFound == 0) {
+        m_iFound = 1;
         TriggerTargets();
     }
 }
@@ -259,7 +259,7 @@ void ABikiniBottomRebelEntity::TriggerTargets()
 // fn_7F1222C8
 void ABikiniBottomRebelEntity::ShowBumpMessage()
 {
-    TINT iUnk = m_iUnk2F0 ? m_iBumpLineMoveOn : m_iBumpLineJustFound;
+    TINT iUnk = m_iFound ? m_iBumpLineMoveOn : m_iBumpLineJustFound;
     if (iUnk < 0)
         return;
 

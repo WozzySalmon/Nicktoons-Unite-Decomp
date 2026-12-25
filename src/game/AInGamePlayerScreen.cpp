@@ -14,14 +14,14 @@
 
 AInGamePlayerScreen::AInGamePlayerScreen(AInGameMainMenuState *a_pState, TINT a_iFlag)
     : AInGameMenuScreen(a_pState, 0), m_iPlayerState(0), m_pMessage(TNULL), m_fStateTime(0.0f),
-      m_iUnk130(a_iFlag)
+      m_iMode(a_iFlag)
 {
-    m_iUnk1B4 = 5;
-    m_iUnk1B8 = 0;
+    m_iPlayer = 5;
+    m_iSavedHudFlags = 0;
     m_iUnk08 = 2;
     m_pSelf = this;
     if (AWorldStateView::IsSingletonCreated() == TTRUE)
-        m_iUnk1B4 = AWorldStateView::ms_pSingleton->m_iUnk124;
+        m_iPlayer = AWorldStateView::ms_pSingleton->m_iUnk124;
 }
 
 AInGamePlayerScreen::~AInGamePlayerScreen()
@@ -41,7 +41,7 @@ void AInGamePlayerScreen::Open()
     AMusicManager::ms_pSingleton->FadeOut(1.0f);
 
     const TWCHAR *wszName = (const TWCHAR *)L"";
-    switch (m_iUnk1B4) {
+    switch (m_iPlayer) {
     case 0:
         wszName = T2Locale::ms_pSingleton->GetString(0x62);
         iSound = 0x24;
@@ -63,7 +63,7 @@ void AInGamePlayerScreen::Open()
 
     TUINT32 uiColour = Unk7F211480Colour(pColours->m_afPauseEntryColour[0], pColours->m_afPauseEntryColour[1], pColours->m_afPauseEntryColour[2], 1.0f);
     AMenuFont *pFont = AMenuFont::ms_pSingleton;
-    if (m_iUnk130 == 0) {
+    if (m_iMode == 0) {
         RebuildMenu(4);
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15D), TNULL, &m_pSelf, pFont, 5.0f,
                              pColours->m_fUnkB4);
@@ -72,7 +72,7 @@ void AInGamePlayerScreen::Open()
         m_pMenu->SetEntryColour(1, uiColour, 1);
         if (iSound != -1)
             AMusicManager::ms_pSingleton->Play(iSound, 1.0f, -1.0f);
-    } else if (m_iUnk130 == 2) {
+    } else if (m_iMode == 2) {
         RebuildMenu(3);
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x160), TNULL, &m_pSelf, pFont, -1.0f,
                              pColours->m_fUnkB8);
@@ -92,9 +92,9 @@ void AInGamePlayerScreen::Open()
         ->SetEnabled(TTRUE);
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x11F), (void (*)(void *))OnEntry0, &m_pSelf,
                          AMenuFont::ms_pUnk801956C4, -1.0f, -1.0f);
-    if (m_iUnk130 == 0)
+    if (m_iMode == 0)
         m_pMenu->LayOut(2, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkB4, 50.0f);
-    else if (m_iUnk130 == 2)
+    else if (m_iMode == 2)
         m_pMenu->LayOut(1, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkB8, 50.0f);
     else
         m_pMenu->LayOut(1, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkBC, 50.0f);
@@ -112,9 +112,9 @@ void AInGamePlayerScreen::Open()
     m_pMessage->SetUpText((TINT)pTextFont, wszText, pTextFont->GetWidth(wszText, 1.0f));
     m_pMessage->SetBaseColour(Unk7F211480Colour(pColours->m_afPauseMessageColour[0], pColours->m_afPauseMessageColour[1], pColours->m_afPauseMessageColour[2], 1.0f));
     m_pMessage->m_fAlphaSpeed = pColours->m_fUnkAC;
-    m_pMessage->m_fUnk84 = pColours->m_fUnkB0;
-    m_pMessage->m_fUnk74 = 1.0f;
-    m_pMessage->m_iUnk98 = 1;
+    m_pMessage->m_fAlphaDelay = pColours->m_fUnkB0;
+    m_pMessage->m_fMaxAlpha = 1.0f;
+    m_pMessage->m_iPulseStops = 1;
     m_pMessage->m_uiFlags &= ~1;
     {
         T2GUITransform &rTransform = m_pMessage->m_oTransform;
@@ -152,7 +152,7 @@ void AInGamePlayerScreen::Update(TFLOAT a_fDeltaTime)
         break;
     case 1:
         AMusicManager::ms_pSingleton->FadeOut(1.0f);
-        ANickToonsWorldState::ms_pSingleton->m_iUnk8C = 1;
+        ANickToonsWorldState::ms_pSingleton->m_iRestartLevel = 1;
         ALivesManager::ms_pSingleton->Reset();
         m_pState->RequestClose();
         SwitchTo(TNULL);
@@ -194,14 +194,14 @@ void AInGamePlayerScreen::Update(TFLOAT a_fDeltaTime)
 void AInGamePlayerScreen::OnActivate()
 {
     AWorldStateView *pObject = AWorldStateView::ms_pSingleton;
-    m_iUnk1B8 = pObject->m_HUDParams.m_uiFlags;
+    m_iSavedHudFlags = pObject->m_HUDParams.m_uiFlags;
     pObject->m_HUDParams.SetFlags(0);
     g_oTheApp.SetUnk78(1);
 }
 
 void AInGamePlayerScreen::OnDeactivate()
 {
-    AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(m_iUnk1B8);
+    AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(m_iSavedHudFlags);
 }
 
 void AInGamePlayerScreen::OnEntry0(AInGameOptionsEntry *a_pEntry)

@@ -196,5 +196,5 @@ void AWalkerShield::Tick(TFLOAT a_fDelta)
 
     m_oModel15C->SetOpacity(fStrength * fScale);
     m_oValue160.Update(a_fDelta);
-    m_oModel15C->SetFXMeshValues(m_oValue160.m_fUnk0, 0, m_oValue160.GetValue2(), 0);
+    m_oModel15C->SetFXMeshValues(m_oValue160.m_fValue1, 0, m_oValue160.GetValue2(), 0);
 }

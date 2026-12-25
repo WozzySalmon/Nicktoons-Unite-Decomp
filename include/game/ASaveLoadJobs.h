@@ -105,7 +105,7 @@ public:
 
     TManagedModel *m_pModelRef68;  // 0x68
     TUnk7F23F3BC m_oStep6C;        // 0x6C
-    T2GenericDList::Node *m_pUnk80; // 0x80: another step to queue, if any
+    T2GenericDList::Node *m_pNextStep; // 0x80: another step to queue, if any
 };
 
 // OpenBarnyard's AModelLoaderJob, before the cancel callback was added: it

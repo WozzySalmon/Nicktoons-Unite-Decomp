@@ -170,7 +170,7 @@ void ALevelSelectScreen::BuildPage()
     m_pMenu->LayOut(m_iSelected, pColours->m_fUnk60, pColours->m_fUnk64, pColours->m_fUnk70, 50.0f);
     m_pMenu->m_pHighlightBar->SetGlowAlpha(AHudData::ms_pSingleton->m_pMenu->m_fUnk74);
     m_pMenu->m_pHighlightBar->SetTextAlpha(AHudData::ms_pSingleton->m_pMenu->m_fUnk74);
-    m_pMenu->m_pHighlightBar->m_iUnkB0 = 1;
+    m_pMenu->m_pHighlightBar->m_iKeepsWidth = 1;
     CreateArrows();
     AMainMenuScreen::Open();
 }

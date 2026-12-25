@@ -180,10 +180,10 @@ inline TBOOL T2GUIElement::IsVisible()
 class TUnk7F204B5CData : public T2GUIElement {
 public:
     TUINT8 m_aUnk4C[0x28]; // 0x4C..0x73
-    TFLOAT m_fUnk74;       // 0x74: walk-bar scale
+    TFLOAT m_fMaxAlpha;       // 0x74: walk-bar scale
     TUINT8 m_aUnk78[0x8];  // 0x78..0x7F
     TFLOAT m_fUnk80;       // 0x80: walk-bar scale
-    TFLOAT m_fUnk84;       // 0x84: walk-bar scale
+    TFLOAT m_fAlphaDelay;       // 0x84: walk-bar scale
     TUINT8 m_aUnk88[0xC]; // 0x88..0x93
     TINT m_iUnk94;        // 0x94: colour index
 };

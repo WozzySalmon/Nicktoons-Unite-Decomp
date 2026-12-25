@@ -46,8 +46,8 @@ public:
     TFLOAT m_fShieldTime; // 0x1C0
     TFLOAT m_fUnk1C4; // 0x1C4
     AShield *m_pShield; // 0x1C8
-    TINT m_iUnk1CC; // 0x1CC
-    TINT m_iUnk1D0; // 0x1D0
+    TINT m_iToggledCallback; // 0x1CC
+    TINT m_iToggledOwner; // 0x1D0
     void (*m_pUnk1D4)(void *, TINT); // 0x1D4
     TINT m_iUnk1D8; // 0x1D8
     TUINT8 m_aUnk1DC[4]; // 0x1DC: tail padding

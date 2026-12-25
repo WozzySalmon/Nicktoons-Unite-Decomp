@@ -105,7 +105,7 @@ void AMainMenuStartScreen::Update(TFLOAT a_fDeltaTime)
     case 3: {
         AFrontEndCardCheck *pSaveLoad = new AFrontEndCardCheck(this);
         pSaveLoad->CheckCard();
-        m_pState->m_iUnk74 = 0;
+        m_pState->m_iStopsSounds = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pSaveLoad);
         m_iStep = 4;
         break;

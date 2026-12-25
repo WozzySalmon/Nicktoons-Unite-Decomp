@@ -11,7 +11,7 @@ class ANTCharEntity;
 class AAIEnemyNode : public T2DList<AAIEnemyNode>::Node {
 public:
     ANTCharEntity *m_pEnemy; // 0x8
-    TFLOAT m_fUnk0C;         // 0xC: ADoomsdayTrooperBehaviour's slot 14 reads this
+    TFLOAT m_fTimeSinceSeen;         // 0xC: ADoomsdayTrooperBehaviour's slot 14 reads this
 };
 
 // The doubly linked player list at 0x24 of an AI behaviour. Its IsEmpty

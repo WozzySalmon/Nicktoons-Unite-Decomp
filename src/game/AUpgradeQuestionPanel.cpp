@@ -14,7 +14,7 @@
 extern TCHAR g_apszFrameStyle[];
 
 AUpgradeQuestionPanel::AUpgradeQuestionPanel(void *a_pUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2)
-    : AUpgradePanel(a_pUnk), m_iUnk50(1), m_iUnk54(0xD), m_iUnk68(a_iUnk1), m_iUnk6C(a_iUnk2)
+    : AUpgradePanel(a_pUnk), m_iWaitingForAnswer(1), m_iAnswer(0xD), m_iYesCommand(a_iUnk1), m_iNoCommand(a_iUnk2)
 {
     m_pFrame = TNULL;
     m_pText = TNULL;
@@ -35,9 +35,9 @@ void AUpgradeQuestionPanel::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_
     m_pText->SetFont(pFont, pFont->GetWidth(a_wszText, 1.0f));
     m_pText->SetText(a_wszText);
     m_pFrame->m_pContent->AddChildTail(m_pText);
-    AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pUnk4C->m_pInputMap);
+    AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
 
-    if (m_iUnk50 == 1) {
+    if (m_iWaitingForAnswer == 1) {
         const TWCHAR *pName = T2Locale::ms_pSingleton->GetString(0x156);
         m_pHint2 = new AButtonHint(a_iUnk2, pName, 1.0f);
         m_pHint2->UpdateIcon();
@@ -49,7 +49,7 @@ void AUpgradeQuestionPanel::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_
         m_pFrame->m_pContent->AddChildTail(m_pHint1);
     }
 
-    switch (m_iUnk50) {
+    switch (m_iWaitingForAnswer) {
     case 1:
         m_pText->SetAttachment(4, 4);
         m_pHint1->SetAttachment(7, 8);
@@ -104,13 +104,13 @@ void AUpgradeQuestionPanel::Tick(TFLOAT a_fDeltaTime)
 
 TBOOL AUpgradeQuestionPanel::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
-    if (m_iUnk50 == 1) {
-        if (m_iUnk68 == a_iCommand) {
-            m_pUnk4C->OnAnswer(0xB);
+    if (m_iWaitingForAnswer == 1) {
+        if (m_iYesCommand == a_iCommand) {
+            m_pState->OnAnswer(0xB);
             return TTRUE;
         }
-        if (m_iUnk6C == a_iCommand) {
-            m_pUnk4C->OnAnswer(0xA);
+        if (m_iNoCommand == a_iCommand) {
+            m_pState->OnAnswer(0xA);
             return TTRUE;
         }
     }
@@ -119,5 +119,5 @@ TBOOL AUpgradeQuestionPanel::ProcessCommand(TINT a_iCommand, const TInputInterfa
 
 TINT AUpgradeQuestionPanel::GetAnswer()
 {
-    return m_iUnk54;
+    return m_iAnswer;
 }

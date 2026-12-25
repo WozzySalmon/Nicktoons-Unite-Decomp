@@ -70,7 +70,7 @@ public:
 // The two inline slots and the inline destructor, emitted after the static
 // initialiser (like the original's fn_7F0DAD30/AD60/AD70).
 inline AGhostBehaviour::~AGhostBehaviour() {}
-inline TFLOAT AGhostBehaviour::GetSightRange() { return AGhostData::ms_pSingleton->m_pUnk0->m_fUnkC; }
+inline TFLOAT AGhostBehaviour::GetSightRange() { return AGhostData::ms_pSingleton->m_pTuning->m_fUnkC; }
 inline TFLOAT AGhostBehaviour::GetPersonalSpaceFactor() { return 1.3f; }
 
 inline AGhost *AGhostBehaviour::GetGhost() const { return (AGhost *)((TUINT8 *)m_pOwner - 0x10); }

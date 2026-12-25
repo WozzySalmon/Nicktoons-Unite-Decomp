@@ -24,8 +24,8 @@ public:
     void SetCountFadeSpeed(TFLOAT a_fUnk);
     void SetBackFadeSpeed(TFLOAT a_fUnk);
 
-    APlayerEntity *m_pUnkB4;     // 0xB4
-    TINT m_iUnkB8;               // 0xB8
+    APlayerEntity *m_pPlayer;     // 0xB4
+    TINT m_iShownCharacter;               // 0xB8
     AGUIFadingPicture *m_pPortrait;      // 0xBC
     T2GUIRectangle *m_pPortraitHolder;      // 0xC0
     AGUIFadingPicture *m_pBack;      // 0xC4

@@ -133,8 +133,8 @@ public:
     TINT m_iKnockedDown;           // 0x3A0: slot 158 returns it
     TFLOAT m_fStunTimeLeft;         // 0x3A4
     TFLOAT m_fStunTime;         // 0x3A8: the stun time (slot 157)
-    TFLOAT m_fUnk3AC;         // 0x3AC
-    TFLOAT m_fUnk3B0;         // 0x3B0
+    TFLOAT m_fHideTime;         // 0x3AC
+    TFLOAT m_fGasHitDelay;         // 0x3B0
     class ADizzyStars *m_pDizzyStars; // 0x3B4: Jack's hand effect; the grunt's destructor releases it
     class APropBreakable *m_pToy; // 0x3B8: the toy the enemy carries, from AToyPool's pool (slots 167/168)
     TINT m_iLastAttack;           // 0x3BC: the last attack kind; cleared by Unk7F0C70A8
@@ -142,7 +142,7 @@ public:
     // axis here, scaled. (ADeathZone and AGiantClamBehaviour reach 0x3C4 from
     // the ANTCharEntity part at 0x10, so that is m_oEnemyFlags2.)
     TVector4 m_vKnockDirection;
-    TINT m_iUnk3D0;           // 0x3D0: Jack checks it in slot 11
+    TINT m_iFrozen;           // 0x3D0: Jack checks it in slot 11
     // 0x3D4: bit 3 disables AGiantClamBehaviour's target checks; ADeathZone
     // sets bit 2; AZombieBase sets bit 7 on its ghosts with Set (`lwzx`).
     TBitField<32> m_oEnemyFlags2;
@@ -150,13 +150,13 @@ public:
     TINT m_iMaxPickups;           // 0x3DC: the most pickups dropped; cleared by AGhostRat's slot 46
     TUINT m_uiPickupKind;         // 0x3E0: the kind of pickup dropped (the enemy pool's spawn function sets it)
     class ADoodleLure *m_pDoodleLure; // 0x3E4 (slot 160)
-    TFLOAT m_fUnk3E8;         // 0x3E8
-    TFLOAT m_fUnk3EC;         // 0x3EC
+    TFLOAT m_fLureTime;         // 0x3E8
+    TFLOAT m_fSleepDelay;         // 0x3EC
     // The trigger that spawned this enemy (AEnemyTrigger's slot 11).
     AEnemyTrigger *m_pTrigger; // 0x3F0
     class AHitAnimations *m_pHitAnimations; // 0x3F4: the hit animations
-    TFLOAT m_fUnk3F8;         // 0x3F8
-    TINT m_iUnk3FC;           // 0x3FC
+    TFLOAT m_fDamageFlashTime;         // 0x3F8
+    TINT m_iAsleep;           // 0x3FC
 };
 
 #endif

@@ -68,10 +68,10 @@ AHudLivesCounter::AHudLivesCounter()
     m_pNumber = TNULL;
     m_pPicture = TNULL;
     m_pNumberHolder = TNULL;
-    m_fUnk104 = 0.0f;
+    m_fFlashToggleTime = 0.0f;
     m_uiNumberColour = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
-    m_iUnk110 = 0;
-    m_fUnk114 = 0.0f;
+    m_iFlashing = 0;
+    m_fFlashTime = 0.0f;
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
     m_iShownLives = ALivesManager::ms_pSingleton->GetLives();
     Unk7F0124B0(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iShownLives));
@@ -83,7 +83,7 @@ AHudLivesCounter::AHudLivesCounter()
     m_pNumber->SetAttachment(4, 4);
     m_pNumber->SetFlag(1, TTRUE);
     m_pNumber->m_oTransform.Scale(pBlock->m_fUnk18C, pBlock->m_fUnk18C);
-    m_pNumber->m_fUnk84 = pBlock->m_fUnk174;
+    m_pNumber->m_fAlphaDelay = pBlock->m_fUnk174;
     m_pNumber->m_fAlphaSpeed = pBlock->m_fUnk16C;
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnk1A4, pBlock->m_fUnk1A8, pBlock->m_fUnk1AC, 1.0f);
     m_pNumber->m_uiBaseColour = uiColour;
@@ -92,9 +92,9 @@ AHudLivesCounter::AHudLivesCounter()
     TFLOAT fUnusedW, fUnusedH;
     m_pNumber->GetDimensions(fUnusedW, fUnusedH);
     m_pNumber->SetPulseLimits(pBlock->m_fUnk1C0, pBlock->m_fUnk1BC, pBlock->m_fUnk1B8);
-    m_pNumber->m_fUnkA0 = pBlock->m_fUnk1B4;
-    m_pNumber->m_fUnkAC = pBlock->m_fUnk18C;
-    m_pNumber->m_iUnk98 = 1;
+    m_pNumber->m_fPulseSpeed = pBlock->m_fUnk1B4;
+    m_pNumber->m_fRestScale = pBlock->m_fUnk18C;
+    m_pNumber->m_iPulseStops = 1;
 
     T2GUITextureSection *pEntry = Unk7F2AECAC("LivesBit");
     m_pPicture = new AGUIFadingPicture();
@@ -102,7 +102,7 @@ AHudLivesCounter::AHudLivesCounter()
     m_pPicture->SetAttachment(4, 4);
     m_pPicture->SetPicture(pEntry);
     m_pPicture->SetFlag(1, TTRUE);
-    m_pPicture->m_fUnk84 = AHudData::ms_pSingleton->m_pBars->m_fUnk174;
+    m_pPicture->m_fAlphaDelay = AHudData::ms_pSingleton->m_pBars->m_fUnk174;
     m_pPicture->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pBars->m_fUnk16C;
     TFLOAT fW, fH;
     m_pPicture->GetDimensions(fW, fH);
@@ -144,16 +144,16 @@ AHudLivesCounter::~AHudLivesCounter()
 void AHudLivesCounter::Tick(TFLOAT a_fDeltaTime)
 {
     if (ALivesManager::IsSingletonCreated()) {
-        if (m_iUnk110 == 1) {
-            m_fUnk114 += a_fDeltaTime;
-            if (m_fUnk114 > AHudData::ms_pSingleton->m_pBars->m_fLivesFlashTime)
-                m_iUnk110 = 0;
+        if (m_iFlashing == 1) {
+            m_fFlashTime += a_fDeltaTime;
+            if (m_fFlashTime > AHudData::ms_pSingleton->m_pBars->m_fLivesFlashTime)
+                m_iFlashing = 0;
         }
         AGUIFader::Tick(a_fDeltaTime);
-        if (m_fUnk104 < 0.25f) {
-            m_fUnk104 += a_fDeltaTime;
+        if (m_fFlashToggleTime < 0.25f) {
+            m_fFlashToggleTime += a_fDeltaTime;
         } else {
-            m_fUnk104 = 0.0f;
+            m_fFlashToggleTime = 0.0f;
             UpdateLives();
         }
     }
@@ -173,15 +173,15 @@ void AHudLivesCounter::StartFades()
 
 void AHudLivesCounter::SetFadeSpeed(TFLOAT a_fUnk)
 {
-    m_pPicture->m_fUnk74 = a_fUnk;
-    m_pNumber->m_fUnk74 = a_fUnk;
+    m_pPicture->m_fMaxAlpha = a_fUnk;
+    m_pNumber->m_fMaxAlpha = a_fUnk;
 }
 
 void AHudLivesCounter::SetTextColour(TUINT32 a_uiColour)
 {
     m_uiNumberColour = a_uiColour;
     m_pNumber->m_oText.m_iColour = a_uiColour;
-    m_pNumber->m_uiUnk60 = a_uiColour;
+    m_pNumber->m_uiTargetColour = a_uiColour;
 }
 
 // Shows the lives count; it flashes when the count changed.
@@ -189,7 +189,7 @@ void AHudLivesCounter::UpdateLives()
 {
     TINT iLives = ALivesManager::ms_pSingleton->GetLives();
     if (m_iShownLives != iLives) {
-        m_iUnk110 = 1;
+        m_iFlashing = 1;
         m_pNumber->SetPulsing(1);
         m_pNumber->StartColourAnimation(1, 0);
     }

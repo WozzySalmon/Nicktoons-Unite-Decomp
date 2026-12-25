@@ -81,7 +81,7 @@ void AElectricBeam::UpdateBeam(TFLOAT a_fUnk)
         ARandomKeyframedPair *pState = &m_oState;
         TINT iOldIndex = pState->m_iIndex;
         pState->ARandomKeyframedPair::Update(a_fUnk);
-        m_oModel->SetFXMeshValues(pState->m_fUnk0, 0, pState->m_fUnk4, 0);
+        m_oModel->SetFXMeshValues(pState->m_fValue1, 0, pState->m_fValue2, 0);
 
         if (iOldIndex != pState->m_iIndex && ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0) {
             TVector4 oVec = m_oModel->m_vFacing;

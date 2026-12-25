@@ -25,7 +25,7 @@ public:
     void CreateIconModel(TPString8 a_oName);
 
     AKeyframedPair m_oCurve;     // 0x30..0x5F
-    TFLOAT m_fUnk60;           // 0x60
+    TFLOAT m_fScale;           // 0x60
     AModelInstance *m_pMarkerModel;  // 0x64
 };
 

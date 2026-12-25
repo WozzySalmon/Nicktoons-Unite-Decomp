@@ -22,9 +22,9 @@ public:
     void Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection, const TVector4 &a_rcUp,
                      AParticle *a_pParticle);
 
-    TMatrix44 m_oUnk190;  // 0x190
+    TMatrix44 m_oFireTransform;  // 0x190
     AParticle *m_pParticle; // 0x1D0
-    TFLOAT m_fUnk1D4;     // 0x1D4
+    TFLOAT m_fScaleFactor;     // 0x1D4
     TUINT8 m_aUnk1D8[0x8]; // 0x1D8
 };
 

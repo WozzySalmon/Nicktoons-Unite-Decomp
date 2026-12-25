@@ -29,7 +29,7 @@ static TSTRIPPED TFLOAT Unk7F08861C_StrippedConstant()
 }
 
 ATargetMarkers::ATargetMarkers(ANTWorldEntity *a_pOwner)
-    : m_pOwner(a_pOwner), m_oTargets(&g_oGlobalAllocator, 5, 1), m_iUnk34(0)
+    : m_pOwner(a_pOwner), m_oTargets(&g_oGlobalAllocator, 5, 1), m_iPreviousMode(0)
 {
 }
 
@@ -58,7 +58,7 @@ void ATargetMarkers::UpdateTargets()
         iMode = GetMode();
     else
         iMode = 0;
-    if (iMode != m_iUnk34 && m_iUnk34 != 0) {
+    if (iMode != m_iPreviousMode && m_iPreviousMode != 0) {
         if (MarksOwner() != 0) {
             if (GetOwner()->HasMarker(GetMarkerSlot())) {
                 ATargetMarker *pMarker = GetOwner()->RemoveMarker(GetMarkerSlot());
@@ -73,7 +73,7 @@ void ATargetMarkers::UpdateTargets()
         }
         m_oTargets.Clear();
     }
-    m_iUnk34 = iMode;
+    m_iPreviousMode = iMode;
     if (iMode == 0)
         return;
 

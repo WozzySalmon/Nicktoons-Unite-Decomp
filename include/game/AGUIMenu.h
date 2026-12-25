@@ -65,12 +65,12 @@ struct AGUIMenuToggleRecord {
         m_wszTitle = (const TWCHAR *)L"";
         m_wszOn = (const TWCHAR *)L"";
         m_wszOff = (const TWCHAR *)L"";
-        m_fUnk18 = 1.0f;
-        m_fUnk1C = 1.25f;
-        m_fUnk20 = 0.0f;
+        m_fTextScale = 1.0f;
+        m_fHeightScale = 1.25f;
+        m_fPictureWidth = 0.0f;
         m_fWidth = 0.0f;
-        m_fUnk28 = 0.0f;
-        m_iUnk2C = 0;
+        m_fMargin = 0.0f;
+        m_iValue = 0;
     }
 
     AMenuFont *m_pFont;     // 0x0
@@ -79,12 +79,12 @@ struct AGUIMenuToggleRecord {
     const TWCHAR *m_wszTitle;  // 0xC
     const TWCHAR *m_wszOn;     // 0x10
     const TWCHAR *m_wszOff;    // 0x14
-    TFLOAT m_fUnk18;           // 0x18
-    TFLOAT m_fUnk1C;           // 0x1C
-    TFLOAT m_fUnk20;           // 0x20
+    TFLOAT m_fTextScale;           // 0x18
+    TFLOAT m_fHeightScale;           // 0x1C
+    TFLOAT m_fPictureWidth;           // 0x20
     TFLOAT m_fWidth;           // 0x24
-    TFLOAT m_fUnk28;           // 0x28
-    TINT m_iUnk2C;             // 0x2C
+    TFLOAT m_fMargin;           // 0x28
+    TINT m_iValue;             // 0x2C
 };
 
 // A menu's on/off entry (0x84 bytes, constructor fn_7F2107E0, code in
@@ -114,9 +114,9 @@ public:
     AGUIMenuButton *m_pTitle;    // 0x6C: the title text
     AGUIMenuButton *m_pValue0;    // 0x70: the text of the 0 value
     AGUIMenuButton *m_pValue1;    // 0x74: the text of the 1 value
-    TFLOAT m_fUnk78;           // 0x78
+    TFLOAT m_fEntryMargin;           // 0x78
     TINT m_iValue;             // 0x7C
-    TINT m_iUnk80;             // 0x80
+    TINT m_iIsHighlighted;             // 0x80
 };
 
 class AGUIMenuSlider;
@@ -131,19 +131,19 @@ struct AGUIMenuSliderRecord {
         m_pSection08 = TNULL;
         m_pSection0C = TNULL;
         m_pSection10 = TNULL;
-        m_fUnk14 = 0.0f;
+        m_fMargin = 0.0f;
         m_uiUnk18 = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
-        m_uiUnk1C = Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f);
+        m_uiKnobColour = Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f);
         m_uiUnk20 = Unk7F211480Colour(0.0f, 1.0f, 1.0f, 1.0f);
-        m_uiUnk24 = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
-        m_uiUnk28 = Unk7F211480Colour(0.0f, 0.5f, 0.0f, 1.0f);
-        m_fUnk2C = 0.0f;
-        m_fUnk30 = 0.0f;
-        m_fUnk34 = 0.0f;
+        m_uiKnobSelectedColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
+        m_uiBarColour = Unk7F211480Colour(0.0f, 0.5f, 0.0f, 1.0f);
+        m_fTrackLength = 0.0f;
+        m_fBarWidth = 0.0f;
+        m_fTextWidth = 0.0f;
         m_fUnk38 = 0.0f;
         m_wszLabel = (const TWCHAR *)L"";
         m_pFont = AMenuFont::ms_pUnk801956C4;
-        m_fUnk44 = 1.0f;
+        m_fTextScale = 1.0f;
         m_fScale = 1.2f;
     }
 
@@ -152,19 +152,19 @@ struct AGUIMenuSliderRecord {
     T2GUITextureSection *m_pSection08; // 0x08: the track's pictures
     T2GUITextureSection *m_pSection0C; // 0x0C
     T2GUITextureSection *m_pSection10; // 0x10
-    TFLOAT m_fUnk14;            // 0x14: the slider's 0x8C
+    TFLOAT m_fMargin;            // 0x14: the slider's 0x8C
     TUINT32 m_uiUnk18;          // 0x18
-    TUINT32 m_uiUnk1C;          // 0x1C: the knob's when not selected
+    TUINT32 m_uiKnobColour;          // 0x1C: the knob's when not selected
     TUINT32 m_uiUnk20;          // 0x20
-    TUINT32 m_uiUnk24;          // 0x24: the knob's when selected
-    TUINT32 m_uiUnk28;          // 0x28: the bar's
-    TFLOAT m_fUnk2C;            // 0x2C
-    TFLOAT m_fUnk30;            // 0x30
-    TFLOAT m_fUnk34;            // 0x34
+    TUINT32 m_uiKnobSelectedColour;          // 0x24: the knob's when selected
+    TUINT32 m_uiBarColour;          // 0x28: the bar's
+    TFLOAT m_fTrackLength;            // 0x2C
+    TFLOAT m_fBarWidth;            // 0x30
+    TFLOAT m_fTextWidth;            // 0x34
     TFLOAT m_fUnk38;            // 0x38
     const TWCHAR *m_wszLabel;   // 0x3C
     AMenuFont *m_pFont;      // 0x40
-    TFLOAT m_fUnk44;            // 0x44
+    TFLOAT m_fTextScale;            // 0x44
     TFLOAT m_fScale;            // 0x48: of the font's line height
 };
 
@@ -223,22 +223,22 @@ public:
     TINT m_iCapacity;           // 0x8
     AGUIHighlightBar *m_pHighlightBar;      // 0xC: the highlight bar
     AMenuFont *m_pFont;      // 0x10
-    TINT m_iUnk14;              // 0x14
+    TINT m_iInputFlags;              // 0x14
     TUnk7F20EFA4Unk18 m_oUnk18; // 0x18
     TFLOAT m_fUnk20;            // 0x20
-    TFLOAT m_fUnk24;            // 0x24
-    TFLOAT m_fUnk28;            // 0x28
+    TFLOAT m_fUnselectedScale;            // 0x24
+    TFLOAT m_fSelectedScale;            // 0x28
     T2GUITextBox *m_pTitleText;     // 0x2C
     T2GUITextBox *m_pSubtitleText;     // 0x30
     T2GUIRectangle *m_pSubtitleHolder;     // 0x34
     AGUIFrame *m_pTitle;     // 0x38: the title
     TString16 m_oSubtitle;         // 0x3C
-    TString16 m_oUnk48;         // 0x48
-    T2GUITextBox *m_pUnk54;     // 0x54
-    T2GUIRectangle *m_pUnk58;     // 0x58
-    TString16 m_oUnk5C;         // 0x5C
+    TString16 m_oSubtitleString;         // 0x48
+    T2GUITextBox *m_pTitleBox;     // 0x54
+    T2GUIRectangle *m_pTitleBar;     // 0x58
+    TString16 m_oTitleString;         // 0x5C
     T2GUIElement *m_pHintRow;   // 0x68: the text record (AButtonHintRow)
-    TINT m_iUnk6C;              // 0x6C
+    TINT m_iPlaysSound;              // 0x6C
 };
 
 // The 0x68-byte record a save slot's menu entry is built from

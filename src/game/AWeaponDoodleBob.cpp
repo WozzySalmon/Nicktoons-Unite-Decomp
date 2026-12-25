@@ -24,7 +24,7 @@ TClass AWeaponDoodleBob::ms_oClass("AWeaponDoodleBob", &TObject::ms_oClass, AWea
                                    AWeaponDoodleBob::DeinitialiseClass, 0x10000, sizeof(AWeaponDoodleBob), 4);
 
 AWeaponDoodleBob::AWeaponDoodleBob()
-    : m_fUnk10(0.0f), m_iUnk18(-1), m_pPlane(TNULL), m_iThrowState(0)
+    : m_fChargeTime(0.0f), m_iHandBone(-1), m_pPlane(TNULL), m_iThrowState(0)
 {
     AModelManager *pManager = g_pModelManager;
     {
@@ -48,14 +48,14 @@ AWeaponDoodleBob::~AWeaponDoodleBob()
 void AWeaponDoodleBob::SetOwner(void *a_pEntity)
 {
     m_pEntity = a_pEntity;
-    m_iUnk18 = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator", TNULL));
+    m_iHandBone = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator", TNULL));
 }
 
 void AWeaponDoodleBob::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iThrowState == 1) {
-        m_fUnk10 += a_fDeltaTime;
-        if (m_fUnk10 < 1.0f)
+        m_fChargeTime += a_fDeltaTime;
+        if (m_fChargeTime < 1.0f)
             return;
         m_iThrowState = 2;
     }
@@ -65,7 +65,7 @@ void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bUnk)
 {
     if (m_pEntity) {
         TMatrix44 vPosition;
-        ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk18, vPosition);
+        ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iHandBone, vPosition);
         TVector4 vStart = vPosition.GetTranslation();
         TVector4 vVelocity = TVector4::VEC_ZERO;
         vVelocity.Set(a_rDirection.AsVector3());
@@ -90,7 +90,7 @@ void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bUnk)
 void AWeaponDoodleBob::StartCharge()
 {
     m_iThrowState = 1;
-    m_fUnk10 = 0.0f;
+    m_fChargeTime = 0.0f;
 }
 
 void AWeaponDoodleBob::StopCharge()

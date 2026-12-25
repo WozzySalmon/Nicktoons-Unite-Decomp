@@ -26,8 +26,8 @@ AShieldCalamitousCrocker::AShieldCalamitousCrocker(void *a_pUnk, const TVector4 
         *pp = new ACrockerShieldEffect();
         pp++;
     } while (--i);
-    m_vUnk180 = a_rUnk;
-    m_iUnk170 = -1;
+    m_vOffset = a_rUnk;
+    m_iHumCue = -1;
 }
 
 AShieldCalamitousCrocker::~AShieldCalamitousCrocker()
@@ -62,7 +62,7 @@ void AShieldCalamitousCrocker::SetPosition(const TVector4 &a_rcPosition)
 {
     // The shield sits at the position plus its offset at 0x180.
     TVector4 vPosition = a_rcPosition;
-    vPosition.Add(m_vUnk180);
+    vPosition.Add(m_vOffset);
     AShield::SetPosition(vPosition);
 }
 
@@ -75,7 +75,7 @@ void AShieldCalamitousCrocker::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4
             AShieldEffect *p = FindFreeEffect();
             if (p) {
                 TVector4 v = m_vTranslation;
-                v.y += m_fUnk174 * lbl_80198384;
+                v.y += m_fSize * lbl_80198384;
                 p->Start(v, a_pOut, a_pUnk);
             }
         }

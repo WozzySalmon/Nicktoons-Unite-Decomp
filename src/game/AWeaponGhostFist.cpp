@@ -17,8 +17,8 @@ static TSTRIPPED TFLOAT AWeaponGhostFist_StrippedConstant()
 
 AWeaponGhostFist::AWeaponGhostFist() : AWeapon()
 {
-    m_iUnk50 = 0xC1;
-    m_fUnk30 = -1.0f;
+    m_iCollisionMask = 0xC1;
+    m_fChargeTime = -1.0f;
     m_iStrike = 0;
     m_pHit = 0;
 }
@@ -29,53 +29,53 @@ AWeaponGhostFist::~AWeaponGhostFist()
 
 void AWeaponGhostFist::Update(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fValue = m_fUnk30;
+    TFLOAT fValue = m_fChargeTime;
     if (fValue >= 0.0f) {
         TFLOAT fNew = a_fDeltaTime * 3.0f + fValue;
-        m_fUnk30 = fNew;
+        m_fChargeTime = fNew;
         if (fNew > 1.0f) {
             m_iStrike = 0;
-            m_fUnk30 = -1.0f;
+            m_fChargeTime = -1.0f;
         }
     }
 }
 
 void AWeaponGhostFist::StartFistEffects(const TVector4 &a_rVec, const TVector4 &a_rVec1)
 {
-    m_unk10.Start(a_rVec);
+    m_oLeftFistEffect.Start(a_rVec);
     if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0), 0) == 2)
-        m_unk20.Start(a_rVec1);
+        m_oRightFistEffect.Start(a_rVec1);
 }
 
 void AWeaponGhostFist::StopCharge()
 {
-    m_unk10.Stop();
+    m_oLeftFistEffect.Stop();
     if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0), 0) == 2)
-        m_unk20.Stop();
+        m_oRightFistEffect.Stop();
 }
 
 void AWeaponGhostFist::MoveFistEffects(const TVector4 &a_rVec, const TVector4 &a_rVec1)
 {
-    m_unk10.SetPosition(a_rVec);
+    m_oLeftFistEffect.SetPosition(a_rVec);
     if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0), 0) == 2)
-        m_unk20.SetPosition(a_rVec1);
+        m_oRightFistEffect.SetPosition(a_rVec1);
 }
 
 void AWeaponGhostFist::MoveFistEffectsFrom(const TVector4 &a_rVec, const TVector4 &a_rVec1, const TVector4 &a_rVec2)
 {
     m_vec40 = a_rVec;
-    m_unk10.SetPosition(a_rVec1);
+    m_oLeftFistEffect.SetPosition(a_rVec1);
     if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0), 0) == 2)
-        m_unk20.SetPosition(a_rVec2);
+        m_oRightFistEffect.SetPosition(a_rVec2);
 }
 
 void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
 {
-    m_fUnk30 = 0.0f;
-    m_unk10.Stop();
+    m_fChargeTime = 0.0f;
+    m_oLeftFistEffect.Stop();
     TINT iState = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0), 0);
     if (iState == 2)
-        m_unk20.Stop();
+        m_oRightFistEffect.Stop();
 
     TUnk7F193680Part *pPart = *(TUnk7F193680Part **)((char *)m_pEntity + 0x9C);
     TFLOAT fDamage = pPart->Unk5C();
@@ -120,7 +120,7 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
     m_pHit = (AProjectileGhostFist *)AProjectileManager::ms_pSingleton->Fire(
         0xD, m_vec40, a_rVec * (fDamage + AGameplayData::ms_pSingleton->m_pEffects->m_fGhostFistShotSpeed));
     if (m_pHit != 0) {
-        m_pHit->SetUp(m_pEntity, m_iUnk50, m_iStrike);
+        m_pHit->SetUp(m_pEntity, m_iCollisionMask, m_iStrike);
         if (m_iStrike == 1)
             Rumble(1, 2, 4);
     }
@@ -165,7 +165,7 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
 
 void AWeaponGhostFist::SetCollisionMask(TINT a_iUnk)
 {
-    m_iUnk50 = a_iUnk == 1 ? 0x10 : 0xC1;
+    m_iCollisionMask = a_iUnk == 1 ? 0x10 : 0xC1;
 }
 
 void AWeaponGhostFist::SetStrike(TINT a_iUnk)

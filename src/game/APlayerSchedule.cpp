@@ -100,7 +100,7 @@ TObject *APlayerSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPt
 void APlayerSchedule::InitialiseClass()
 {
     const TINT *pInts = s_aAPlayerScheduleInterruptIds;
-    g_oAPlayerScheduleDefinitions.m_iUnk0 = 0x70;
+    g_oAPlayerScheduleDefinitions.m_iFirstId = 0x70;
     g_oAPlayerScheduleDefinitions.Get(0x70)->SetSchedule(0x70, s_aAPlayerScheduleAttackTasks, 6, pInts, 6,
                                          "PlayerSchedule_AttackSequence");
     g_oAPlayerScheduleDefinitions.Get(0x71)->SetSchedule(0x71, s_aAPlayerScheduleSeeSawTasks, 4, TNULL, 0,
@@ -279,11 +279,11 @@ TBOOL APlayerSchedule::StartTask(TINT a_iUnk)
     }
     case 0xBD:
         static_cast<ANTWorldEntity *>(m_pOwner)->SetState(2, -1.0f);
-        m_fUnk50 = static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation.x;
-        m_fUnk58 = static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation.z;
+        m_fStartX = static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation.x;
+        m_fStartZ = static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation.z;
         return TTRUE;
     case 0x16:
-        if (m_pNavigator->BuildPath(pBehaviour->m_vUnk110, TNULL, 0.5f, TNULL))
+        if (m_pNavigator->BuildPath(pBehaviour->m_vScriptedTarget, TNULL, 0.5f, TNULL))
             break;
         if (m_pNavigator->GetStateUnk18() == 2)
             OnTaskFinished(0x16, 1);
@@ -373,8 +373,8 @@ void APlayerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         }
         ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pOwner);
         TVector4 vPosition = pOwner->m_vTranslation;
-        vPosition.x = m_fUnk50;
-        vPosition.z = m_fUnk58;
+        vPosition.x = m_fStartX;
+        vPosition.z = m_fStartZ;
         pOwner->SetPosition(vPosition);
         return;
     }
@@ -547,7 +547,7 @@ TBOOL APlayerSchedule::StartMoveToNode(AAINode *a_pUnk)
 
 void *APlayerSchedule::GetScheduleData(TINT a_iUnk)
 {
-    TINT iBase = g_oAPlayerScheduleDefinitions.m_iUnk0;
+    TINT iBase = g_oAPlayerScheduleDefinitions.m_iFirstId;
     TBOOL bInRange = 0;
     if (a_iUnk >= iBase)
         bInRange = a_iUnk < iBase + 6;

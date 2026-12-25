@@ -41,7 +41,7 @@ public:
 
     TINT m_iUnk58; // 0x58
     TFLOAT m_fUnk5C; // 0x5C
-    TFLOAT m_fUnk60; // 0x60
+    TFLOAT m_fArriveDistanceSq; // 0x60
     TFLOAT m_fUnk64; // 0x64
     TUINT8 m_aUnk68[0x8]; // 0x68..0x6F
     TVector4 m_vEnemyPosition; // 0x70

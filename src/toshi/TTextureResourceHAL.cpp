@@ -48,8 +48,8 @@ void TTextureResourceHAL::SetWrap(TUINT a_ui0, TUINT a_ui1)
 
 void TTextureResourceHAL::SetFilter(TUINT a_ui0, TUINT a_ui1)
 {
-    m_uiUnk84 = a_ui0;
-    m_uiUnk88 = a_ui1;
+    m_uiMagFilter = a_ui0;
+    m_uiMinFilter = a_ui1;
     UpdateTexObj();
 }
 
@@ -75,11 +75,11 @@ TTextureResourceHAL::TTextureResourceHAL(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, 
     m_auiSize98[0] = (TUINT16)a_ui2;
     m_auiSize98[1] = (TUINT16)a_ui3;
     m_uiNumMipLevels = a_ui5;
-    m_uiUnk84 = 1;
-    m_uiUnk88 = a_ui5 != 0 ? 3 : 1;
-    m_fUnk8C = 0.0f;
-    m_fUnk90 = (TFLOAT)(a_ui5 + 1);
-    m_fUnk94 = 0.0f;
+    m_uiMagFilter = 1;
+    m_uiMinFilter = a_ui5 != 0 ? 3 : 1;
+    m_fMinLOD = 0.0f;
+    m_fMaxLOD = (TFLOAT)(a_ui5 + 1);
+    m_fLODBias = 0.0f;
 
     TUINT uiBytes = GetBitsPerTexel(a_ui0);
     TUINT uiW = a_ui2, uiH = a_ui3;
@@ -136,7 +136,7 @@ void TTextureResourceHAL::UpdateTexObj()
         Unk8003C7DC(m_aObj48, m_pPalette, m_iPaletteFormat, m_uiNumPaletteEntries);
     }
     TUINT32 uiFlags2 = m_uiFlags;
-    Unk8003C488(this, m_uiUnk88, m_uiUnk84, m_fUnk8C, m_fUnk90, m_fUnk94, uiFlags2 & 1, (uiFlags2 >> 1) & 1,
+    Unk8003C488(this, m_uiMinFilter, m_uiMagFilter, m_fMinLOD, m_fMaxLOD, m_fLODBias, uiFlags2 & 1, (uiFlags2 >> 1) & 1,
                 m_uiUnk80);
 }
 

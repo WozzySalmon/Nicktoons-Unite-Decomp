@@ -18,7 +18,7 @@ static inline void InitNoDevice(ADeviceCommand *a_pCommand)
 ADeviceCommand MakeNoDeviceCommand(void *a_pInputEvent)
 {
     ADeviceCommand oCommand;
-    oCommand.m_iUnk00 = -1;
+    oCommand.m_iPort = -1;
     InitNoDevice(&oCommand);
     return oCommand;
 }

@@ -32,12 +32,12 @@ public:
 
     TRef<AModelInstance> m_aModels[2]; // 0x40
     AKeyframedValue m_oFade;             // 0x48
-    AKeyframedSpeed m_oUnk8C;              // 0x8C..0xBF
+    AKeyframedSpeed m_oColourKeys;              // 0x8C..0xBF
     TINT m_iStage;                     // 0xC0: the active stage
     TUINT8 m_aUnkC4[0xC];              // 0xC4..0xCF
-    TUnk7F1E2298 m_oUnkD0;             // 0xD0
+    TUnk7F1E2298 m_oWander;             // 0xD0
     TUINT8 m_aUnk114[0xC];             // 0x114
-    TMatrix44 m_matUnk120;             // 0x120
+    TMatrix44 m_matStartTransform;             // 0x120
     AParticleEmitter *m_pEffect;        // 0x160: the particle effect
     TINT m_iSound;                    // 0x164: its sound
     TUINT8 m_aUnk168[0x8];             // 0x168

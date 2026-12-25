@@ -63,10 +63,10 @@
 
 AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
 {
-    m_iUnkB4 = a_iUnk;
+    m_iPlayerIndex = a_iUnk;
     m_pPicture1 = TNULL;
     m_pPicture2 = TNULL;
-    m_uiUnkC0 = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
+    m_uiFrontColour = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     m_pHolder2 = TNULL;
     m_pHolder1 = TNULL;
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
@@ -77,14 +77,14 @@ AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
     m_pPicture1->SetAttachment(0, 0);
     m_pPicture1->SetPicture(pEntry);
     m_pPicture1->Show();
-    m_pPicture1->m_fUnk84 = pBlock->m_fUnkB0;
+    m_pPicture1->m_fAlphaDelay = pBlock->m_fUnkB0;
     m_pPicture1->m_fAlphaSpeed = pBlock->m_fUnkB4;
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnkC0, pBlock->m_fUnkC4, pBlock->m_fUnkC8, 1.0f);
     m_pPicture1->m_uiBaseColour = uiColour;
     m_pPicture1->m_uiColourNow = uiColour;
-    m_pPicture1->m_uiUnk60 = 0xFF;
+    m_pPicture1->m_uiTargetColour = 0xFF;
     m_pPicture1->m_fColourSpeed = pBlock->m_fUnkD0;
-    m_pPicture1->m_fUnk68 = pBlock->m_fUnkCC;
+    m_pPicture1->m_fColourDelay = pBlock->m_fUnkCC;
     m_pPicture1->m_pOwner = this;
 
     m_pPicture2 = new AGUIFadingPicture();
@@ -92,13 +92,13 @@ AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
     m_pPicture2->SetAttachment(0, 0);
     m_pPicture2->SetPicture(pEntry);
     m_pPicture2->Show();
-    m_pPicture2->m_fUnk84 = pBlock->m_fUnkB0;
+    m_pPicture2->m_fAlphaDelay = pBlock->m_fUnkB0;
     m_pPicture2->m_fAlphaSpeed = pBlock->m_fUnkB4;
     uiColour = Unk7F211480Colour(pBlock->m_fUnkC0, pBlock->m_fUnkC4, pBlock->m_fUnkC8, 1.0f);
     m_pPicture2->m_uiBaseColour = uiColour;
     m_pPicture2->m_uiColourNow = uiColour;
     m_pPicture2->m_fColourSpeed = pBlock->m_fUnkD0;
-    m_pPicture2->m_fUnk68 = pBlock->m_fUnkCC;
+    m_pPicture2->m_fColourDelay = pBlock->m_fUnkCC;
 
     m_pHolder2 = new T2GUIRectangle();
     m_pHolder2->Create((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
@@ -152,9 +152,9 @@ AHudIcon::~AHudIcon()
 void AHudIcon::SetFrontColour(TUINT32 a_uiColour)
 {
     if (m_pPicture1) {
-        m_uiUnkC0 = a_uiColour;
+        m_uiFrontColour = a_uiColour;
         m_pPicture1->m_oPicture.m_iColour = a_uiColour;
-        m_pPicture1->m_uiUnk60 = a_uiColour;
+        m_pPicture1->m_uiTargetColour = a_uiColour;
     }
 }
 
@@ -162,7 +162,7 @@ void AHudIcon::SetBackColour(TUINT32 a_uiColour)
 {
     if (m_pPicture2) {
         m_pPicture2->m_oPicture.m_iColour = a_uiColour;
-        m_pPicture2->m_uiUnk60 = a_uiColour;
+        m_pPicture2->m_uiTargetColour = a_uiColour;
     }
 }
 
@@ -237,13 +237,13 @@ void AHudIcon::SetIconFadesRunning(TINT a_iRunning)
 void AHudIcon::SetFrontFadeSpeed(TFLOAT a_fUnk)
 {
     if (m_pPicture1)
-        m_pPicture1->m_fUnk74 = a_fUnk;
+        m_pPicture1->m_fMaxAlpha = a_fUnk;
 }
 
 void AHudIcon::SetBackFadeSpeed(TFLOAT a_fUnk)
 {
     if (m_pPicture2)
-        m_pPicture2->m_fUnk74 = a_fUnk;
+        m_pPicture2->m_fMaxAlpha = a_fUnk;
 }
 
 void AHudIcon::StartIconFades()
@@ -262,7 +262,7 @@ void AHudIcon::Tick(TFLOAT a_fDeltaTime)
 void AHudIcon::OnColourAnimationEnd()
 {
     if (m_pPicture1) {
-        m_pPicture1->m_oPicture.m_iColour = m_uiUnkC0;
+        m_pPicture1->m_oPicture.m_iColour = m_uiFrontColour;
         m_pPicture1->SetAnimatedAlpha(m_pPicture2->GetAnimatedAlpha());
     }
 }

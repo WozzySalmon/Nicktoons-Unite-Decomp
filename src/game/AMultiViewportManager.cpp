@@ -62,7 +62,7 @@ void ForEachModel(void *, void (*)(AModel *)) __asm__("ForEachModel__13AModelMan
 extern TFLOAT lbl_80195848 __asm__("lbl_80195848");
 
 AMultiViewportManager::AMultiViewportManager()
-    : m_iUnk68(0), m_iUnk70(0)
+    : m_iNumViewports(0), m_iCurrentViewport(0)
 {
     for (TINT i = 0; i < 4; i++) {
         m_apViewports[i] = TNULL;
@@ -88,18 +88,18 @@ static TFLOAT UnkStripped1(TINT a_iValue)
 
 void AMultiViewportManager::DestroyViewports()
 {
-    for (TINT i = 0; i < m_iUnk68; i++) {
+    for (TINT i = 0; i < m_iNumViewports; i++) {
         delete m_apViewports[i];
         delete m_apCameras[i];
     }
-    m_iUnk68 = 0;
-    m_iUnk70 = 0;
+    m_iNumViewports = 0;
+    m_iCurrentViewport = 0;
 }
 
 void AMultiViewportManager::Render()
 {
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
-    for (TINT i = 0; i < m_iUnk68; i++) {
+    for (TINT i = 0; i < m_iNumViewports; i++) {
         TViewport *pViewport = m_apViewports[i];
         TCameraObject *pCamera = m_apCameras[i];
         pViewport->AllowDepthClear(TTRUE);
@@ -127,7 +127,7 @@ void AMultiViewportManager::Render()
     }
 }
 
-TINT AMultiViewportManager::GetCurrentViewport() const { return m_iUnk70; }
+TINT AMultiViewportManager::GetCurrentViewport() const { return m_iCurrentViewport; }
 
 void AMultiViewportManager::SetUpCamera(TCameraObject *a_pCamera, const TMatrix44 &a_rMatrix,
                                         const AFreeCamera &a_rInfo)

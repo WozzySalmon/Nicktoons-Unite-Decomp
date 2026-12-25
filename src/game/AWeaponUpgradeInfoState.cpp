@@ -13,7 +13,7 @@
 TDEFINE_CLASS(AWeaponUpgradeInfoState, ANTGameState, 0x0, 4);
 
 AWeaponUpgradeInfoState::AWeaponUpgradeInfoState()
-    : m_iUnk58(0), m_pText(TNULL), m_pTextHolder(TNULL), m_pFrame(TNULL)
+    : m_iCloseRequested(0), m_pText(TNULL), m_pTextHolder(TNULL), m_pFrame(TNULL)
 {
     // Stored after the string is released: a local.
     void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "GoddardInterfaceMap"));
@@ -44,7 +44,7 @@ AWeaponUpgradeInfoState::~AWeaponUpgradeInfoState()
 
 TBOOL AWeaponUpgradeInfoState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk58 != 0) {
+    if (m_iCloseRequested != 0) {
         RemoveSelf();
         return TTRUE;
     }
@@ -55,7 +55,7 @@ TBOOL AWeaponUpgradeInfoState::OnUpdate(TFLOAT a_fDeltaTime)
 void AWeaponUpgradeInfoState::SetWeapon(TINT a_iIndex, const TCHAR *a_szName)
 {
     m_iUpgrade = a_iIndex;
-    m_strUnk2C8 = a_szName;
+    m_strPictureName = a_szName;
 }
 
 void AWeaponUpgradeInfoState::OnInsertion()
@@ -97,7 +97,7 @@ void AWeaponUpgradeInfoState::OnInsertion()
     m_pTextHolder->m_uiFlags |= 1;
 
     m_pFrame = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f), 1, 1, (const TCHAR **)g_apszFrameStyle);
-    T2GUITextureSection *pSection = Unk7F2AECAC(m_strUnk2C8.m_pBuffer);
+    T2GUITextureSection *pSection = Unk7F2AECAC(m_strPictureName.m_pBuffer);
     m_pPicture = new T2GUIRectangle();
     Create(m_pPicture, 48.0f, 48.0f);
     m_pPicture->SetAttachment(1, 1);
@@ -147,7 +147,7 @@ void AWeaponUpgradeInfoState::OnDeactivate()
 TBOOL AWeaponUpgradeInfoState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     if (a_pEvent->m_eEventType == 0) {
-        m_iUnk58 = TTRUE;
+        m_iCloseRequested = TTRUE;
         return TTRUE;
     }
 

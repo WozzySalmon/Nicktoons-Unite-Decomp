@@ -38,10 +38,10 @@ public:
     AGUIFadingPicture *m_pPicture1; // 0xB4
     AGUIFadingPicture *m_pPicture2; // 0xB8
     void *m_pIconOwner;         // 0xBC: the owner
-    TINT m_iUnkC0;          // 0xC0
-    TFLOAT m_fUnkC4;        // 0xC4
-    TINT m_iUnkC8;          // 0xC8
-    TINT m_iUnkCC;          // 0xCC
+    TINT m_iSlot;          // 0xC0
+    TFLOAT m_fShownTime;        // 0xC4
+    TINT m_iWeaponHeld;          // 0xC8
+    TINT m_iCharacterMode;          // 0xCC
     TUINT32 m_uiUnkD0;      // 0xD0
 };
 

@@ -20,8 +20,8 @@ extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 TDEFINE_CLASS(APropPrism, AWorldPropStatic, 0x10000, 16);
 
 APropPrism::APropPrism()
-    : m_fUnk140(0.0f), m_fUnk144(0.0f), m_oUnk148(0.0f, -1.5f),
-      m_oUnk15C(0.6f, 0.6f), m_iUnk170(0), m_iSound(-1)
+    : m_fSpinTime(0.0f), m_fActivateTime(0.0f), m_oBeamScroll(0.0f, -1.5f),
+      m_oGlowScroll(0.6f, 0.6f), m_iActive(0), m_iSound(-1)
 {
     // The original clears the eleven model references once more after the
     // two controllers have been constructed.
@@ -98,7 +98,7 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
 
 void APropPrism::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (m_iUnk170 != 1) {
+    if (m_iActive != 1) {
         Activate();
         this->ATriggerUtil::TriggerAllTargets(this);
     }
@@ -144,14 +144,14 @@ void APropPrism::Tick(TFLOAT a_fDeltaTime)
 {
     if (TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetCurrentCamera()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation) > 625.0f)
         SetHumSound(0);
-    else if (m_iUnk170 == 1)
+    else if (m_iActive == 1)
         SetHumSound(1);
 
     AWorldPropStatic::Tick(a_fDeltaTime);
 
-    if (m_iUnk170 == 1) {
-        m_fUnk144 += a_fDeltaTime;
-        if (m_fUnk144 < 1.0f) {
+    if (m_iActive == 1) {
+        m_fActivateTime += a_fDeltaTime;
+        if (m_fActivateTime < 1.0f) {
         } else {
             for (TINT i = 0; i < 6; i++) {
                 if (m_apBeams[i + 5])
@@ -159,23 +159,23 @@ void APropPrism::Tick(TFLOAT a_fDeltaTime)
             }
         }
     }
-    m_fUnk140 += a_fDeltaTime;
+    m_fSpinTime += a_fDeltaTime;
 
     {
-        TFLOAT fT = m_fUnk140 * 0.3f;
+        TFLOAT fT = m_fSpinTime * 0.3f;
         TFLOAT fAngle = g_fTwoPi * fT;
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
         oMatrix.RotateY2(-fAngle);
         oMatrix.SetTranslation(m_vTranslation);
-        m_oUnk15C.Update(a_fDeltaTime);
+        m_oGlowScroll.Update(a_fDeltaTime);
         if (m_pOnModel) {
             m_pOnModel->SetMatrix(oMatrix);
-            m_pOnModel->SetFXMeshValues(m_oUnk15C.m_fUnk0, 0, m_oUnk15C.GetValue2(), 0);
+            m_pOnModel->SetFXMeshValues(m_oGlowScroll.m_fValue1, 0, m_oGlowScroll.GetValue2(), 0);
         }
-        m_oUnk148.Update(a_fDeltaTime);
+        m_oBeamScroll.Update(a_fDeltaTime);
         for (TINT i = 0; i < 11; i++) {
             if (m_apBeams[i])
-                m_apBeams[i]->SetFXMeshValues(m_oUnk148.m_fUnk0, 0, m_oUnk148.GetValue2(), 0);
+                m_apBeams[i]->SetFXMeshValues(m_oBeamScroll.m_fValue1, 0, m_oBeamScroll.GetValue2(), 0);
         }
     }
 }
@@ -191,7 +191,7 @@ void APropPrism::PreRenderUpdate()
 
 void APropPrism::Activate()
 {
-    m_iUnk170 = 1;
+    m_iActive = 1;
     for (TINT i = 0; i < 5; i++) {
         if (m_apBeams[i])
             m_apBeams[i]->SetVisible(1);
@@ -199,7 +199,7 @@ void APropPrism::Activate()
     if (m_pOnModel)
         m_pOnModel->SetVisible(1);
     m_fEntityRadius = 54.1061630f;
-    m_fUnk144 = 0.0f;
+    m_fActivateTime = 0.0f;
 }
 
 TINT APropPrism::IsVisible()

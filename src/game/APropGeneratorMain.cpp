@@ -152,35 +152,35 @@ void APropGeneratorMain::ProcessParams(AEntityParams *a_pProperties)
 
     AEntityParam *pProperty = a_pProperties->FindParam("GenMiniTargets");
     if (pProperty) {
-        if (pProperty->m_iUnk08 == 7) {
-            const TCHAR **ppNames = pProperty->m_pUnk10;
-            for (TINT i = 0; i < pProperty->m_iUnk0C && i + 1 <= 0x20; i++) {
+        if (pProperty->m_iType == 7) {
+            const TCHAR **ppNames = pProperty->m_pNames;
+            for (TINT i = 0; i < pProperty->m_iCount && i + 1 <= 0x20; i++) {
                 iLen = TStringManager::String8Length(ppNames[i]);
                 m_apszTargets180[i] = (TCHAR *)TMalloc(iLen + 1, TNULL, TNULL, -1);
                 TStringManager::String8Copy(m_apszTargets180[i], ppNames[i], iLen);
                 m_apszTargets180[i][iLen] = 0;
             }
         } else {
-            iLen = TStringManager::String8Length((const TCHAR *)pProperty->m_pUnk10);
+            iLen = TStringManager::String8Length((const TCHAR *)pProperty->m_pNames);
             m_apszTargets180[0] = (TCHAR *)TMalloc(iLen + 1, TNULL, TNULL, -1);
-            TStringManager::String8Copy(m_apszTargets180[0], (const TCHAR *)pProperty->m_pUnk10, iLen);
+            TStringManager::String8Copy(m_apszTargets180[0], (const TCHAR *)pProperty->m_pNames, iLen);
             m_apszTargets180[0][iLen] = 0;
         }
     }
     pProperty = a_pProperties->FindParam("DamageBarriers");
     if (pProperty) {
-        if (pProperty->m_iUnk08 == 7) {
-            const TCHAR **ppNames = pProperty->m_pUnk10;
-            for (TINT i = 0; i < pProperty->m_iUnk0C && i + 1 <= 0x20; i++) {
+        if (pProperty->m_iType == 7) {
+            const TCHAR **ppNames = pProperty->m_pNames;
+            for (TINT i = 0; i < pProperty->m_iCount && i + 1 <= 0x20; i++) {
                 iLen = TStringManager::String8Length(ppNames[i]);
                 m_apszBarriers1A0[i] = (TCHAR *)TMalloc(iLen + 1, TNULL, TNULL, -1);
                 TStringManager::String8Copy(m_apszBarriers1A0[i], ppNames[i], iLen);
                 m_apszBarriers1A0[i][iLen] = 0;
             }
         } else {
-            iLen = TStringManager::String8Length((const TCHAR *)pProperty->m_pUnk10);
+            iLen = TStringManager::String8Length((const TCHAR *)pProperty->m_pNames);
             m_apszBarriers1A0[0] = (TCHAR *)TMalloc(iLen + 1, TNULL, TNULL, -1);
-            TStringManager::String8Copy(m_apszBarriers1A0[0], (const TCHAR *)pProperty->m_pUnk10, iLen);
+            TStringManager::String8Copy(m_apszBarriers1A0[0], (const TCHAR *)pProperty->m_pNames, iLen);
             m_apszBarriers1A0[0][iLen] = 0;
         }
     }
@@ -255,7 +255,7 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
     }
     m_oValue224.Update(a_fDeltaTime);
     if (m_pModel1C4)
-        m_pModel1C4->SetFXMeshValues(m_oValue224.m_fUnk0, 0, m_oValue224.GetValue2(), 0);
+        m_pModel1C4->SetFXMeshValues(m_oValue224.m_fValue1, 0, m_oValue224.GetValue2(), 0);
     if (m_fTimer1F4 > 0.0f) {
         m_fTimer1F4 -= a_fDeltaTime;
         if (m_fTimer1F4 <= 0.0f) {

@@ -34,8 +34,8 @@ TBOOL AAnimationBreakpointParticles::Create(const PProperties *a_pProperties)
         m_iMode = 1;
     }
 
-    a_pProperties->GetRequiredPropertyValue(m_strUnk14, g_strBone);
-    a_pProperties->GetRequiredPropertyValue(m_strUnk18, g_strDoubleSided);
+    a_pProperties->GetRequiredPropertyValue(m_strBone, g_strBone);
+    a_pProperties->GetRequiredPropertyValue(m_strDoubleSided, g_strDoubleSided);
     return bResult;
 }
 
@@ -44,14 +44,14 @@ void AAnimationBreakpointParticles::Execute(AAnimatableObject *a_pObject, TFLOAT
     if (m_iMode == 0) {
         AAnimatableObject *pTarget = m_oUnk08.Unk7F026334(a_pObject);
         if (pTarget) {
-            TINT iBone = pTarget->GetModelRef()->FindBone(TString8(m_strUnk14.GetString8().m_pBuffer));
+            TINT iBone = pTarget->GetModelRef()->FindBone(TString8(m_strBone.GetString8().m_pBuffer));
             if (iBone != -1) {
                 TMatrix44 oMatrix;
                 pTarget->GetModelRef()->GetBoneMatrix(iBone, oMatrix);
                 TVector4 vecPosition;
                 vecPosition = *(const TVector4 *)&oMatrix.m_f41;
                 AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-                    m_strUnk18, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+                    m_strDoubleSided, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 m_pEffect = pEffect;
                 if (pEffect)
                     pEffect->AttachToBone(pTarget->GetModelRef(), iBone, TTRUE, TTRUE);

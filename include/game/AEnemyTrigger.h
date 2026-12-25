@@ -23,27 +23,27 @@ class AEnemyTriggerEntry {
 public:
     AEnemyTriggerEntry()
         : m_iEnemy(-1)
-        , m_vUnk10(TVector4::VEC_ZERO)
-        , m_qUnk20(g_oIdentityQuat)
+        , m_vPosition(TVector4::VEC_ZERO)
+        , m_qRotation(g_oIdentityQuat)
         , m_ucUnk30(1)
         , m_ucUnk31(1)
-        , m_ucUnk32(2)
-        , m_pUnk38(TNULL)
+        , m_ucPickup(2)
+        , m_pTarget(TNULL)
         , m_iState(0)
-        , m_pUnk40(TNULL)
+        , m_pNextWaypoint(TNULL)
     {
     }
 
     TINT m_iEnemy; // 0x00: enemy type number, then the spawned AEnemy
-    TVector4 m_vUnk10 __attribute__((aligned(16))); // 0x10
-    TQuaternion m_qUnk20; // 0x20
+    TVector4 m_vPosition __attribute__((aligned(16))); // 0x10
+    TQuaternion m_qRotation; // 0x20
     TINT8 m_ucUnk30; // 0x30
     TINT8 m_ucUnk31; // 0x31
-    TINT8 m_ucUnk32; // 0x32
-    TPString8 m_strUnk34; // 0x34
-    ANTWorldEntity *m_pUnk38; // 0x38: entity pointer, or type number when m_strUnk34 gives an id
+    TINT8 m_ucPickup; // 0x32
+    TPString8 m_strTargetName; // 0x34
+    ANTWorldEntity *m_pTarget; // 0x38: entity pointer, or type number when m_strTargetName gives an id
     TINT m_iState; // 0x3C: state (1 requested, 2 alive, 3 dead, 4 failed)
-    void *m_pUnk40; // 0x40: name, then the entity it names
+    void *m_pNextWaypoint; // 0x40: name, then the entity it names
 };
 
 typedef T2DynamicVector<AEnemyTriggerEntry> AEnemyTriggerWaveVector;
@@ -80,11 +80,11 @@ public:
     TPString8 m_strStopper; // 0xFC
     TINT m_iTriggerState; // 0x100
     TINT m_iEnemyWavesCount; // 0x104
-    TINT m_iUnk108; // 0x108
-    TINT m_iUnk10C; // 0x10C
-    TINT m_iUnk110; // 0x110
+    TINT m_iWavesTriggered; // 0x108
+    TINT m_iTriggered; // 0x10C
+    TINT m_iNumEntries; // 0x110
     TFLOAT m_fSpawnTime; // 0x114
-    TINT m_iUnk118; // 0x118
+    TINT m_iSpawnedInWave; // 0x118
     TINT m_iCurrentWave; // 0x11C
     T2Array<AEnemyTriggerPair, 20> m_aPairs; // 0x120
     const char *m_szNextWaypoint; // 0x1C0

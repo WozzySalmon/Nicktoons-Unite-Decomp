@@ -94,8 +94,8 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
     case 0:
         break;
     case 1: {
-        if (m_iUnk58 == 1)
-            m_vVelocity.y += a_fDeltaTime * APopperData::ms_pSingleton->m_pUnk0->m_fUnk20;
+        if (m_iDropped == 1)
+            m_vVelocity.y += a_fDeltaTime * APopperData::ms_pSingleton->m_pTuning->m_fUnk20;
         else
             m_vVelocity.y += a_fDeltaTime * 17.0f;
 
@@ -219,7 +219,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
                     m_pPulse->SetOpacity(fAlpha);
             }
         }
-        TFLOAT fLimit = APopperData::ms_pSingleton->m_pUnk0->m_fUnk4;
+        TFLOAT fLimit = APopperData::ms_pSingleton->m_pTuning->m_fUnk4;
         if (m_fMineTime >= fLimit) {
             StartFalling();
         } else {
@@ -304,8 +304,8 @@ void AProjectilePopperMine::Finish()
 
 void AProjectilePopperMine::CheckTargetsNear()
 {
-    TFLOAT fRange = m_iUnk58 == 0 ? APopperData::ms_pSingleton->m_pUnk0->m_fUnk8
-                                  : APopperData::ms_pSingleton->m_pUnk0->m_fUnkC;
+    TFLOAT fRange = m_iDropped == 0 ? APopperData::ms_pSingleton->m_pTuning->m_fUnk8
+                                  : APopperData::ms_pSingleton->m_pTuning->m_fUnkC;
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, fRange, &uiCount, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
@@ -347,7 +347,7 @@ void AProjectilePopperMine::HitCharactersNearby()
     TINT iType = static_cast<ANTCharEntity *>(m_pMineOwner)->m_iPossessed ? 0x33 : 0x4F;
     TVector4 v(m_vPosition);
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, APopperData::ms_pSingleton->m_pUnk0->m_fUnk10,
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, APopperData::ms_pSingleton->m_pTuning->m_fUnk10,
             &uiCount, 0, 0, 500, 0);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
@@ -399,8 +399,8 @@ void AProjectilePopperMine::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a
     }
 
     m_fSpread = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(DegToRad(5.0f), DegToRad(30.0f));
-    m_fUnk44 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(DegToRad(5.0f), DegToRad(30.0f));
-    m_fUnk48 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(DegToRad(5.0f), DegToRad(30.0f));
+    m_fSpinSpeedX = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(DegToRad(5.0f), DegToRad(30.0f));
+    m_fSpinSpeedY = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(DegToRad(5.0f), DegToRad(30.0f));
 
     m_vPosition = a_rUnk10;
     m_vVelocity = a_rUnk20;

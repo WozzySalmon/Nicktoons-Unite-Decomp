@@ -20,21 +20,21 @@ TFLOAT Unk7F0873E0Stripped() { return 0.0f; }
 ACharacterVoice::ACharacterVoice(ANTCharEntity *a_pEntity)
 {
     m_pOwner = a_pEntity;
-    m_iUnk04 = -1;
-    m_iUnk08 = -1;
-    m_fUnk0C = 0.0f;
-    m_iUnk10 = 5;
-    m_fUnk14 = 10.0f;
-    m_fUnk18 = 20.0f;
+    m_iIdleCue = -1;
+    m_iPlayingCue = -1;
+    m_fNextDelay = 0.0f;
+    m_iIdleChance = 5;
+    m_fMinIdleDelay = 10.0f;
+    m_fMaxIdleDelay = 20.0f;
 }
 
 ACharacterVoice::~ACharacterVoice() {}
 
 void ACharacterVoice::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk04 != -1) {
-        if (m_fUnk0C > 0.0f)
-            m_fUnk0C = m_fUnk0C - a_fDeltaTime;
+    if (m_iIdleCue != -1) {
+        if (m_fNextDelay > 0.0f)
+            m_fNextDelay = m_fNextDelay - a_fDeltaTime;
         else
             OnTimer();
     }
@@ -51,10 +51,10 @@ void ACharacterVoice::SayMaybe(TINT a_iUnk, TINT a_iRange)
 void ACharacterVoice::Say(TINT a_iUnk)
 {
     ASoundManager *pSound = ASoundManager::ms_pSingleton;
-    if (pSound->IsCueActive(m_iUnk08) == 0) {
+    if (pSound->IsCueActive(m_iPlayingCue) == 0) {
         if (!AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&ASSeqState::ms_oClass)) {
-            m_iUnk08 = pSound->PlayCue3D(a_iUnk, ((ANTWorldEntity *)m_pOwner)->m_vTranslation.AsVector3(), -1.0f);
-            pSound->SetCueCallback(m_iUnk08, 1, SoundEndedCallback, this);
+            m_iPlayingCue = pSound->PlayCue3D(a_iUnk, ((ANTWorldEntity *)m_pOwner)->m_vTranslation.AsVector3(), -1.0f);
+            pSound->SetCueCallback(m_iPlayingCue, 1, SoundEndedCallback, this);
         }
     }
 }
@@ -62,34 +62,34 @@ void ACharacterVoice::Say(TINT a_iUnk)
 void ACharacterVoice::OnTimer()
 {
     if (ShouldSay() == 1)
-        Say(m_iUnk04);
-    m_fUnk0C = GetNextDelay();
+        Say(m_iIdleCue);
+    m_fNextDelay = GetNextDelay();
 }
 
 TBOOL ACharacterVoice::ShouldSay()
 {
     if (ASSeqController::IsSingletonCreated() == 1 && ASSeqController::ms_pSingleton->IsPlaying() == 1)
         return 0;
-    return ARandom::ms_pSingleton->m_oRandom.GetInt(AVoiceData::ms_pSingleton->m_pUnk4->m_iUnk00) == 0;
+    return ARandom::ms_pSingleton->m_oRandom.GetInt(AVoiceData::ms_pSingleton->m_pPatrick->m_iIdleChance) == 0;
 }
 
 TFLOAT ACharacterVoice::GetNextDelay()
 {
-    return ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(m_fUnk14, m_fUnk18);
+    return ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(m_fMinIdleDelay, m_fMaxIdleDelay);
 }
 
 void ACharacterVoice::SoundEndedCallback(void *, TINT a_iUnk, void *a_pData)
 {
     ACharacterVoice *pThis = (ACharacterVoice *)a_pData;
-    if (pThis->m_iUnk08 == a_iUnk) {
+    if (pThis->m_iPlayingCue == a_iUnk) {
         if (pThis != TNULL)
-            pThis->m_iUnk08 = -1;
+            pThis->m_iPlayingCue = -1;
     }
 }
 
 void ACharacterVoice::SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
-    m_iUnk10 = a_iUnk;
-    m_fUnk14 = a_fUnk1;
-    m_fUnk18 = a_fUnk2;
+    m_iIdleChance = a_iUnk;
+    m_fMinIdleDelay = a_fUnk1;
+    m_fMaxIdleDelay = a_fUnk2;
 }

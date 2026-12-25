@@ -38,7 +38,7 @@ TDEFINE_CLASS(AIceCube, ANTWorldEntityStaticMesh, 0x10000, 16);
 
 AIceCube::AIceCube()
     : ANTWorldEntityStaticMesh(g_strFxIcecube), m_oCubeGrow(0.0f), m_oCubeFade(1.0f), m_oPoolGrow(0.0f), m_oPoolFade(1.0f),
-      m_pFrozen(TNULL), m_vCubeSize(1.0f, 1.0f, 1.0f, 1.0f), m_iPhase(-1), m_fUnk234(0.0f)
+      m_pFrozen(TNULL), m_vCubeSize(1.0f, 1.0f, 1.0f, 1.0f), m_iPhase(-1), m_fFrozenTime(0.0f)
 {
     m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
 
@@ -109,7 +109,7 @@ void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
     oColour.Set(m_vCubeSize.x, m_vCubeSize.z, m_vCubeSize.y, 1.0f);
     oColour.Multiply(0.5f);
     SetHalfSize(oColour);
-    m_vUnk240 = oColour;
+    m_vFullScale = oColour;
 
     HitNearbyEntities();
     SetVisible(1);
@@ -159,8 +159,8 @@ void AIceCube::HitNearbyEntities()
             ANTWorldEntity *pEntity = apFound[i].m_pEntity;
             if (pEntity->IsPlayer() || pEntity->IsHostile()) {
                 TVector4 oPosition(pEntity->m_vTranslation);
-                if (oPosition.y > -m_vUnk240.y)
-                    oPosition.y -= m_vUnk240.y;
+                if (oPosition.y > -m_vFullScale.y)
+                    oPosition.y -= m_vFullScale.y;
                 pEntity->SetPosition(oPosition);
             }
         }
@@ -184,13 +184,13 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         m_oStaticMesh.m_fOpacity = 1.0f;
         if (fGrow >= 1.0f && pUnk->m_iCurrent > 1) {
             m_iPhase = 1;
-            m_fUnk234 = AGameplayData::ms_pSingleton->m_pEffects->m_fIceCubeTime;
+            m_fFrozenTime = AGameplayData::ms_pSingleton->m_pEffects->m_fIceCubeTime;
         }
         break;
     }
     case 1: {
-        m_fUnk234 -= a_fDeltaTime;
-        if (m_fUnk234 <= 0.0f) {
+        m_fFrozenTime -= a_fDeltaTime;
+        if (m_fFrozenTime <= 0.0f) {
             AKeyframedValue *pUnk = &m_oCubeGrow;
             pUnk->m_fStart = 1.0f;
             pUnk->ClearKeys();
@@ -212,7 +212,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         TVector4 oScaled = m_vCubeSize * fGrow;
         TVector4 oColour(m_vCubeSize.x, m_vCubeSize.y, m_vCubeSize.z * fGrow, 1.0f);
         m_oStaticMesh.m_vScale = oColour;
-        oColour.Set(m_vUnk240.x, m_vUnk240.y * fGrow, m_vUnk240.z, 1.0f);
+        oColour.Set(m_vFullScale.x, m_vFullScale.y * fGrow, m_vFullScale.z, 1.0f);
         SetHalfSize(oColour);
 
         pUnk188->Update(a_fDeltaTime);

@@ -85,8 +85,8 @@ static TPString8Static s_strLogoJN = "AbilityPickUpLogoJN";
 TVector4 s_avAbilityPodColours[4] __attribute__((aligned(16)));
 
 AAbilityPod::AAbilityPod()
-    : m_iPickupState(0), m_oHints(10, 0), m_iForAnyPlayer(0), m_fPodTime(0.0f), m_fUnk198(0.0f), m_iUnk1B0(0), m_iUnk1B4(1),
-      m_iHintID(0), m_oGasBurst(s_strAbilityPodGasCloudDP, 0x20, 0.0f), m_oUnk268(0.1f, 0.0f), m_oScroll(0.1f, 0.0f)
+    : m_iPickupState(0), m_oHints(10, 0), m_iForAnyPlayer(0), m_fPodTime(0.0f), m_fBobTime(0.0f), m_iOldStateHidden(0), m_iNewStateShown(1),
+      m_iHintID(0), m_oGasBurst(s_strAbilityPodGasCloudDP, 0x20, 0.0f), m_oGlowScroll(0.1f, 0.0f), m_oScroll(0.1f, 0.0f)
 {
     AddHint(9, 0x83);
     AddHint(10, 0x84);
@@ -251,7 +251,7 @@ void AAbilityPod::SetPodState(TINT a_iState)
                 m_pAnimD0->PlayAnimation(s_strAnimOpen.m_oString);
                 m_oGlow.Start();
                 m_pModel1C8->SetVisible(0);
-                m_iUnk1B0 = iOld;
+                m_iOldStateHidden = iOld;
             } else {
                 m_pAnim1BC->SetVisible(0);
                 m_pAnim1BC->StopAnimation(s_strAnimLoop.m_oString);
@@ -274,7 +274,7 @@ void AAbilityPod::SetPodState(TINT a_iState)
             break;
         case 0:
             m_pAnimD0->PlayAnimation(s_strAnimClose.m_oString);
-            m_iUnk1B4 = a_iState;
+            m_iNewStateShown = a_iState;
             break;
         }
         m_iPickupState = a_iState;
@@ -348,7 +348,7 @@ void AAbilityPod::PostCreate()
 {
     TVector4 v;
     m_pAnimD0->GetModelRef()->Unk7F05BF24Out(v);
-    m_vUnk1A0 = v;
+    m_vUsePosition = v;
     v.y -= 0.006f;
     m_oGlow.SetPosition(v);
     v.y -= 0.13f;
@@ -377,10 +377,10 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
     if ((m_ucEntityBits & 0x10) || m_iPickupState == 0) {
-        m_oUnk268.Update(a_fDeltaTime);
+        m_oGlowScroll.Update(a_fDeltaTime);
         m_oScroll.Update(a_fDeltaTime);
         m_fPodTime += a_fDeltaTime;
-        m_fUnk198 += a_fDeltaTime;
+        m_fBobTime += a_fDeltaTime;
 
         TINT iBone = m_pAnimD0->GetModelRef()->GetBone(*s_strAbilityTop.m_oString);
         TMatrix44 mBone;
@@ -389,15 +389,15 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
         m_pModel1C4->SetMatrix(mBone);
 
         TVector4 vDiff = mBone.GetTranslation();
-        vDiff -= m_vUnk1A0;
+        vDiff -= m_vUsePosition;
 
         if (m_pModel1C8->m_iFlags & 1) {
-            mBone.Translate(0.0f, -((sinf(m_fUnk198) + 1.0f) * 0.1875f + -0.1f), 0.0f);
+            mBone.Translate(0.0f, -((sinf(m_fBobTime) + 1.0f) * 0.1875f + -0.1f), 0.0f);
             m_pModel1C8->SetMatrix(mBone);
-            m_pModel1C8->SetOpacity((sinf(m_fUnk198 * 3.0f) + 1.0f) * 0.25f + 0.5f);
+            m_pModel1C8->SetOpacity((sinf(m_fBobTime * 3.0f) + 1.0f) * 0.25f + 0.5f);
         }
 
-        m_pModel1C4->SetFXMeshValues(m_oUnk268.GetValue1(), 0, m_oUnk268.GetValue2(), 0);
+        m_pModel1C4->SetFXMeshValues(m_oGlowScroll.GetValue1(), 0, m_oGlowScroll.GetValue2(), 0);
 
         switch (m_iPickupState) {
         case 1:
@@ -410,12 +410,12 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                 m_oGlow.SetColour(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
             }
 
-            if (m_fPodTime > 0.15f && m_iUnk1B0 == 0) {
+            if (m_fPodTime > 0.15f && m_iOldStateHidden == 0) {
                 TMatrix44 oMatrix = GetTransform();
                 oMatrix.Translate(0.0f, -0.35f, 0.0f);
                 oMatrix.LookAtDirection(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
                 AParticleManager::ms_pSingleton->StartEffect(m_pStr260, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
-                m_iUnk1B0 = 1;
+                m_iOldStateHidden = 1;
             }
 
             if (m_fPodTime > 10.0f && !IsPlayerNear())
@@ -435,8 +435,8 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                 List::Iterator it = m_oList.Begin();
                 List::Iterator itEnd = m_oList.End();
                 for (it++; it != itEnd; it++) {
-                    if (it->m_pUnk4)
-                        it->m_pUnk4->OnTriggered(this, TNULL);
+                    if (it->m_pEntity)
+                        it->m_pEntity->OnTriggered(this, TNULL);
                 }
                 ShowPodMessage();
                 AWeaponManager::ms_pSingleton->SetUnlocked(m_iAbility, m_iAbilityOwner, 1);
@@ -459,12 +459,12 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                 m_oGlow.Stop();
             }
 
-            if (m_fPodTime > 0.85f && m_iUnk1B4 == 0) {
+            if (m_fPodTime > 0.85f && m_iNewStateShown == 0) {
                 TMatrix44 oMatrix = GetTransform();
                 oMatrix.Translate(0.0f, -0.35f, 0.0f);
                 oMatrix.LookAtDirection(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
                 m_oGasBurst.StartDelayed(oMatrix);
-                m_iUnk1B4 = 1;
+                m_iNewStateShown = 1;
             }
             break;
         }

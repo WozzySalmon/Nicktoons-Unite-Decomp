@@ -35,7 +35,7 @@ public:
     void *m_pOwner;        // 0xC: the entity the marker follows
     AParticle *m_pParticle; // 0x10: the marker's particle, while there is one
     TFLOAT m_fSize;       // 0x14: the particle's size
-    TVector4 m_vUnk20 __attribute__((aligned(16))); // 0x20
+    TVector4 m_vLastPosition __attribute__((aligned(16))); // 0x20
 };
 
 // The object lbl_80195D40 points to (constructor fn_7F1D9410). It keeps a list
@@ -192,9 +192,9 @@ public:
     TFLOAT m_fPhaseTime;                     // 0x70
     AParticleSystemGeneric *m_pSystem74; // 0x74
     AParticleSystemGeneric *m_pSystem78; // 0x78
-    TFLOAT m_fUnk7C;                     // 0x7C
-    TFLOAT m_fUnk80;                     // 0x80
-    TFLOAT m_fUnk84;                     // 0x84
+    TFLOAT m_fGrowDuration;                     // 0x7C
+    TFLOAT m_fHoldDuration;                     // 0x80
+    TFLOAT m_fFadeDuration;                     // 0x84
     TUINT8 m_aUnk88[8];                  // 0x88..0x8F
     TVector4 m_vUnk90;                   // 0x90
     TVector4 m_vEnd;                   // 0xA0
@@ -226,9 +226,9 @@ public:
     TINT m_iPhase;                         // 0x6C
     TFLOAT m_fPhaseTime;                       // 0x70
     TUINT8 m_aUnk74[4];                    // 0x74
-    TFLOAT m_fUnk78;                       // 0x78
+    TFLOAT m_fFadeDuration;                       // 0x78
     TINT m_iUnk7C;                         // 0x7C
-    TVector4 m_vUnk80;                     // 0x80
+    TVector4 m_vStart;                     // 0x80
 };
 
 // The effect of the same shape with its particle effect at 0x50 (constructor
@@ -252,9 +252,9 @@ public:
     TINT m_iPhase;                         // 0x78
     TFLOAT m_fPhaseTime;                       // 0x7C
     TUINT8 m_aUnk80[4];                    // 0x80
-    TFLOAT m_fUnk84;                       // 0x84
+    TFLOAT m_fFadeDuration;                       // 0x84
     TUINT8 m_aUnk88[8];                    // 0x88
-    TVector4 m_vUnk90;                     // 0x90
+    TVector4 m_vStart;                     // 0x90
 };
 
 #endif

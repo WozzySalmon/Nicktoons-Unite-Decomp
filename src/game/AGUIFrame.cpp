@@ -19,25 +19,25 @@ extern const AGUIFrameStyle g_apszFrameStyle = {
 AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
                            const TCHAR **a_ppNames)
 {
-    m_iUnk98 = a_iUnk98;
-    m_iUnkA0 = a_iUnkA0;
+    m_iBorderShift = a_iUnk98;
+    m_iFillsParent = a_iUnkA0;
     m_ppStyle = a_ppNames;
     m_fBorderScale = 1.0f;
-    m_iUnkB0 = 0;
-    m_iUnkAC = 1;
+    m_iKeepsWidth = 0;
+    m_iShown = 1;
 
-    m_pUnk94 = new T2GUIPolygon();
-    m_pUnk94->CreateBuffers(4);
-    m_pUnk94->m_iPivot = m_pUnk94->m_iAnchor = 0;
-    m_pUnk94->m_iColour = -0x81;
+    m_pBackground = new T2GUIPolygon();
+    m_pBackground->CreateBuffers(4);
+    m_pBackground->m_iPivot = m_pBackground->m_iAnchor = 0;
+    m_pBackground->m_iColour = -0x81;
     T2GUITextureSection *pEntry = Unk7F2AECAC("GreenGlow");
-    m_pUnk94->m_pMaterial = pEntry->m_pMaterial;
-    TVector2 *pUV = reinterpret_cast<TVector2 *>(m_pUnk94->m_pFloats58);
+    m_pBackground->m_pMaterial = pEntry->m_pMaterial;
+    TVector2 *pUV = reinterpret_cast<TVector2 *>(m_pBackground->m_pFloats58);
     pUV[0].Set(0.0f, 0.0f);
     pUV[1].Set(1.0f, 0.0f);
     pUV[2].Set(0.0f, 1.0f);
     pUV[3].Set(1.0f, 1.0f);
-    AddChildHead(m_pUnk94);
+    AddChildHead(m_pBackground);
 
     m_pGlow = new T2GUIPolygon();
     m_pGlow->CreateBuffers(8);
@@ -63,8 +63,8 @@ AGUIFrame::~AGUIFrame()
 {
     m_pGlow->RemoveFromParent();
     delete m_pGlow;
-    m_pUnk94->RemoveFromParent();
-    delete m_pUnk94;
+    m_pBackground->RemoveFromParent();
+    delete m_pBackground;
     m_pContent->RemoveFromParent();
     delete m_pContent;
     for (TINT i = 0; i < 8; i++) {
@@ -75,11 +75,11 @@ AGUIFrame::~AGUIFrame()
 
 void AGUIFrame::SetShown(TINT a_iShown)
 {
-    m_iUnkAC = a_iShown;
+    m_iShown = a_iShown;
     if (m_pGlow)
         m_pGlow->SetFlag(1, a_iShown);
-    if (m_pUnk94)
-        m_pUnk94->SetFlag(1, a_iShown);
+    if (m_pBackground)
+        m_pBackground->SetFlag(1, a_iShown);
     if (m_pContent)
         m_pContent->SetFlag(1, a_iShown);
     for (TINT i = 0; i < 8; i++)
@@ -106,11 +106,11 @@ void AGUIFrame::PlaceHorizontalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC,
     else
         fY1 = -fHeight;
     if (a_iFlip != 0) {
-        fY1 += GetStyle()->m_fUnk44;
-        fY0 += GetStyle()->m_fUnk44;
+        fY1 += GetStyle()->m_fInsetY;
+        fY0 += GetStyle()->m_fInsetY;
     } else {
-        fY1 -= GetStyle()->m_fUnk44;
-        fY0 -= GetStyle()->m_fUnk44;
+        fY1 -= GetStyle()->m_fInsetY;
+        fY0 -= GetStyle()->m_fInsetY;
     }
     TVector2 *pXY = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pFloats54);
     TFLOAT fLeft = fWidthB - fPos;
@@ -120,10 +120,10 @@ void AGUIFrame::PlaceHorizontalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC,
     pXY[2].Set(fLeft, fY0);
     pXY[3].Set(fRight, fY0);
     TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pFloats58);
-    pUV[0].Set(m_apEntry[a_iIcon]->m_fUnk1C, m_apEntry[a_iIcon]->m_fUnk20);
-    pUV[1].Set(m_apEntry[a_iIcon]->m_fUnk24, m_apEntry[a_iIcon]->m_fUnk28);
-    pUV[2].Set(m_apEntry[a_iIcon]->m_fUnk34, m_apEntry[a_iIcon]->m_fUnk38);
-    pUV[3].Set(m_apEntry[a_iIcon]->m_fUnk2C, m_apEntry[a_iIcon]->m_fUnk30);
+    pUV[0].Set(m_apEntry[a_iIcon]->m_fU0, m_apEntry[a_iIcon]->m_fV0);
+    pUV[1].Set(m_apEntry[a_iIcon]->m_fU1, m_apEntry[a_iIcon]->m_fV1);
+    pUV[2].Set(m_apEntry[a_iIcon]->m_fU3, m_apEntry[a_iIcon]->m_fV3);
+    pUV[3].Set(m_apEntry[a_iIcon]->m_fU2, m_apEntry[a_iIcon]->m_fV2);
 }
 
 void AGUIFrame::PlaceVerticalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk,
@@ -143,11 +143,11 @@ void AGUIFrame::PlaceVerticalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, T
     else
         fX1 = -fHeight;
     if (a_iFlip != 0) {
-        fX1 += GetStyle()->m_fUnk40;
-        fX0 += GetStyle()->m_fUnk40;
+        fX1 += GetStyle()->m_fInsetX;
+        fX0 += GetStyle()->m_fInsetX;
     } else {
-        fX1 -= GetStyle()->m_fUnk40;
-        fX0 -= GetStyle()->m_fUnk40;
+        fX1 -= GetStyle()->m_fInsetX;
+        fX0 -= GetStyle()->m_fInsetX;
     }
     TFLOAT fShift;
     if (a_iUnk != 0) {
@@ -165,10 +165,10 @@ void AGUIFrame::PlaceVerticalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, T
     pXY[2].Set(fX1 + fShift, fTop);
     pXY[3].Set(fX0 + fShift, fTop);
     TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apIcon[a_iIcon]->m_pFloats58);
-    pUV[0].Set(m_apEntry[a_iIcon]->m_fUnk34, m_apEntry[a_iIcon]->m_fUnk38);
-    pUV[1].Set(m_apEntry[a_iIcon]->m_fUnk1C, m_apEntry[a_iIcon]->m_fUnk20);
-    pUV[2].Set(m_apEntry[a_iIcon]->m_fUnk2C, m_apEntry[a_iIcon]->m_fUnk30);
-    pUV[3].Set(m_apEntry[a_iIcon]->m_fUnk24, m_apEntry[a_iIcon]->m_fUnk28);
+    pUV[0].Set(m_apEntry[a_iIcon]->m_fU3, m_apEntry[a_iIcon]->m_fV3);
+    pUV[1].Set(m_apEntry[a_iIcon]->m_fU0, m_apEntry[a_iIcon]->m_fV0);
+    pUV[2].Set(m_apEntry[a_iIcon]->m_fU2, m_apEntry[a_iIcon]->m_fV2);
+    pUV[3].Set(m_apEntry[a_iIcon]->m_fU1, m_apEntry[a_iIcon]->m_fV1);
 }
 
 void AGUIFrame::PlaceCorner(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_iSwapU, TINT a_iSwapV,
@@ -189,7 +189,7 @@ void AGUIFrame::PlaceCorner(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_i
         fY1 = fHeight;
     else
         fY0 = -fHeight;
-    if (m_iUnkAC == 1)
+    if (m_iShown == 1)
         m_apIcon[a_iIcon]->m_uiFlags |= 1;
     TFLOAT *pXY = m_apIcon[a_iIcon]->m_pFloats54;
     TFLOAT *pUV = m_apIcon[a_iIcon]->m_pFloats58;
@@ -214,10 +214,10 @@ void AGUIFrame::PlaceCorner(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_i
     // the function matches only with an unused local here. Its type and name
     // are guesses.
     TVector2 vUnused;
-    aUV[0].Set(m_apEntry[a_iIcon]->m_fUnk1C, m_apEntry[a_iIcon]->m_fUnk20);
-    aUV[1].Set(m_apEntry[a_iIcon]->m_fUnk24, m_apEntry[a_iIcon]->m_fUnk28);
-    aUV[2].Set(m_apEntry[a_iIcon]->m_fUnk34, m_apEntry[a_iIcon]->m_fUnk38);
-    aUV[3].Set(m_apEntry[a_iIcon]->m_fUnk2C, m_apEntry[a_iIcon]->m_fUnk30);
+    aUV[0].Set(m_apEntry[a_iIcon]->m_fU0, m_apEntry[a_iIcon]->m_fV0);
+    aUV[1].Set(m_apEntry[a_iIcon]->m_fU1, m_apEntry[a_iIcon]->m_fV1);
+    aUV[2].Set(m_apEntry[a_iIcon]->m_fU3, m_apEntry[a_iIcon]->m_fV3);
+    aUV[3].Set(m_apEntry[a_iIcon]->m_fU2, m_apEntry[a_iIcon]->m_fV2);
     if (a_iSwapU != 0) {
         TSwapValues(aUV[0], aUV[1]);
         TSwapValues(aUV[2], aUV[3]);
@@ -234,7 +234,7 @@ void AGUIFrame::GetMinimumSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     a_rfHeight = 2.0f * (TFLOAT)(m_apEntry[0]->m_iBottom - m_apEntry[0]->m_iTop);
     a_rfWidth = 2.0f * (TFLOAT)(m_apEntry[0]->m_iBottom - m_apEntry[0]->m_iTop);
-    if (m_iUnk98 != 0)
+    if (m_iBorderShift != 0)
         a_rfWidth = m_fBorderScale * 10.0f + a_rfWidth;
 }
 
@@ -245,7 +245,7 @@ void AGUIFrame::Render()
 {
     TFLOAT fWidth;
     TFLOAT fHeight;
-    if (m_pParent && m_iUnkA0) {
+    if (m_pParent && m_iFillsParent) {
         m_pParent->GetDimensions(fWidth, fHeight);
         SetDimensions(fWidth, fHeight);
     } else {
@@ -258,7 +258,7 @@ void AGUIFrame::Render()
     T2GUITextureSection *pEntry = m_apEntry[4];
     TFLOAT fIconW = (TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft);
     TFLOAT fIconH = (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop);
-    TINT iShift = m_iUnk98;
+    TINT iShift = m_iBorderShift;
     TFLOAT fShift;
     if (iShift != 0)
         fShift = m_fBorderScale * 10.0f;
@@ -288,9 +288,9 @@ void AGUIFrame::Render()
     pFloats[13] = fInnerH + fBorder;
     pFloats[14] = fBorder - fShift + fInnerW - fHalfW;
     pFloats[15] = fInnerH + fBorder;
-    if (fRatio < 0.5f && m_iUnkB0 == 0)
-        m_pUnk94->m_uiFlags &= ~1u;
-    pFloats = m_pUnk94->m_pFloats54;
+    if (fRatio < 0.5f && m_iKeepsWidth == 0)
+        m_pBackground->m_uiFlags &= ~1u;
+    pFloats = m_pBackground->m_pFloats54;
     pFloats[0] = fBorder;
     pFloats[1] = fBorder + fIconH;
     pFloats[2] = fBorder + fInnerW;
@@ -331,11 +331,11 @@ void AGUIFrame::SetGlowAlpha(TFLOAT a_fAlpha)
 
 void AGUIFrame::SetTextAlpha(TFLOAT a_fAlpha)
 {
-    if (m_pUnk94)
-        Unk7F209E5C(m_pUnk94, a_fAlpha);
+    if (m_pBackground)
+        Unk7F209E5C(m_pBackground, a_fAlpha);
 }
 
 void AGUIFrame::HideText()
 {
-    m_pUnk94->m_uiFlags &= ~1u;
+    m_pBackground->m_uiFlags &= ~1u;
 }

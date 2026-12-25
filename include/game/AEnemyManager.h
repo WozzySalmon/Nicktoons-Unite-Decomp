@@ -20,14 +20,14 @@ class AEnemyManagerNode : public T2DList<AEnemyManagerNode>::Node {
 public:
     virtual ~AEnemyManagerNode();
 
-    AEnemy *m_pUnk08; // 0x8
+    AEnemy *m_pEnemy; // 0x8
 };
 
 // The enemy pool (0x1BC bytes; the object whose pointer is at lbl_80195AE0;
 // code in game/AEnemyManager.cpp): it keeps for each of the 27 enemy types a
 // list of enemies that are made and waiting (0x4) and a list of those out in
 // the level (0xDC), and reuses the oldest of the second when the first runs
-// dry. AFlyThroughState sets m_iUnk1B4 to 1 on insertion and 0 on removal.
+// dry. AFlyThroughState sets m_iAllFrozen to 1 on insertion and 0 on removal.
 class AEnemyManager : public TSingleton<AEnemyManager> {
 public:
     AEnemyManager();
@@ -72,7 +72,7 @@ public:
 
     T2DList<AEnemyManagerNode> m_aoWaiting[27]; // 0x04: enemies waiting, for each type
     T2DList<AEnemyManagerNode> m_aoOut[27]; // 0xDC: enemies out in the level
-    TINT m_iUnk1B4;                      // 0x1B4
+    TINT m_iAllFrozen;                      // 0x1B4
 };
 
 inline ASpawnedEnemyView *AEnemyManager::Unk7F0C4380Default(TINT a_iType, const TVector4 &a_rVec,

@@ -51,10 +51,10 @@ public:
     void Unk7F0C3BF4(TINT a_iUnk);
     void SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
 
-    TFLOAT m_fUnk400;         // 0x400: starts at -1.0
+    TFLOAT m_fBarDelay;         // 0x400: starts at -1.0
     AHarvesterWalkBar *m_pBossBar;  // 0x404
     ACharacterVoice *m_pVoice;  // 0x408
-    TINT m_iUnk40C;           // 0x40C
+    TINT m_iIntroOver;           // 0x40C
 };
 
 #endif

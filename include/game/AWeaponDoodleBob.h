@@ -24,9 +24,9 @@ public:
     virtual void StopCharge();
     virtual void StartCharge();
 
-    TFLOAT m_fUnk10; // 0x10
+    TFLOAT m_fChargeTime; // 0x10
     TINT m_iThrowState;   // 0x14: 0 before a throw, 1 while it flies, 2 when spent
-    TINT m_iUnk18;   // 0x18
+    TINT m_iHandBone;   // 0x18
     AProjectileDoodleBob *m_pPlane; // 0x1C: the thrown plane
 };
 

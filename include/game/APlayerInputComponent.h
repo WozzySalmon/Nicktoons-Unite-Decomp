@@ -27,24 +27,24 @@ public:
     TINT HandleDoodad(TINT a_iDoodad, TInputInterface::InputEvent *a_pEvent);
     void ReleaseAllButtons();
 
-    class AMotorComponent *m_pUnk18; // 0x18
+    class AMotorComponent *m_pMotor; // 0x18
     TVector2 m_vMovement;               // 0x1C: movement, in the entity's ground plane
     TINT m_iJumpPressed;                   // 0x24
     TINT m_iJumpHeld;                   // 0x28
     TINT m_iJumpReleased;                   // 0x2C
     TINT m_iNumMovements;                   // 0x30: input counter
-    TINT m_iUnk34;                   // 0x34
-    TINT m_iUnk38;                   // 0x38
-    TINT m_iUnk3C;                   // 0x3C
-    TINT m_iUnk40;                   // 0x40: camera-left timer
-    TINT m_iUnk44;                   // 0x44: camera-right timer
-    TINT m_iUnk48;                   // 0x48
-    TINT m_iShoulderHeld;                   // 0x4C: shoulder-right held flag
-    TINT m_iUnk50;                   // 0x50
-    TINT m_iUnk54;                   // 0x54
-    TINT m_iUnk58;                   // 0x58
-    TINT m_iUnk5C;                   // 0x5C
-    TINT m_iUnk60;                   // 0x60
+    TINT m_iCommandPressed;                   // 0x34
+    TINT m_iCommandReleased;                   // 0x38
+    TINT m_iCommandHeld;                   // 0x3C
+    TINT m_iNextWeaponHeld;                   // 0x40: camera-left timer
+    TINT m_iPreviousWeaponHeld;                   // 0x44: camera-right timer
+    TINT m_iShieldHeld;                   // 0x48
+    TINT m_iActionHeld;                   // 0x4C: shoulder-right held flag
+    TINT m_iAttackHeld;                   // 0x50
+    TINT m_iAttackPressed;                   // 0x54
+    TINT m_iAttackReleased;                   // 0x58
+    TINT m_iActionPressed;                   // 0x5C
+    TINT m_iActionReleased;                   // 0x60
     TINT m_iUnk64;                   // 0x64
     TINT m_iUseCamera;                   // 0x68: use the camera's stick directions
     TUINT8 m_aUnk6C[4];              // 0x6C

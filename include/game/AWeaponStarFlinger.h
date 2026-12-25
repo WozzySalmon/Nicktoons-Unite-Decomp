@@ -39,11 +39,11 @@ public:
     AAnimatableObject *m_pHolder;  // 0x14: the holder passed to AttachTo
     AAnimatableObject *m_pWanda;  // 0x18
     AAnimatableObject *m_pCosmo;  // 0x1C
-    TINT m_iUnk20;                // 0x20
-    TINT m_iUnk24;                // 0x24
-    TINT m_iUnk28;                // 0x28
-    TINT m_iUnk2C;                // 0x2C
-    TINT m_iUnk30;                // 0x30
+    TINT m_iCosmoBone;                // 0x20
+    TINT m_iHandBone;                // 0x24
+    TINT m_iFlingerBone;                // 0x28
+    TINT m_iSpineBone;                // 0x2C
+    TINT m_iNozzleBone;                // 0x30
 }; // 0x34
 
 #endif

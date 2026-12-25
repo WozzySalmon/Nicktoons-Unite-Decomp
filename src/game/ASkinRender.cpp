@@ -177,13 +177,13 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
         }
 
         TBOOL bSun = TTRUE;
-        const TVector4 &rSun = a_pData->m_pModel->m_vUnk80;
+        const TVector4 &rSun = a_pData->m_pModel->m_vSunColour;
         if (rSun.MagnitudeSq() > g_fEpsilon) {
             iSunR = (TINT)(rSun.x * 255.0f);
             iSunG = (TINT)(rSun.y * 255.0f);
             iSunB = (TINT)(rSun.z * 255.0f);
             TMatrix44 mDirection = lbl_8012EE50;
-            TVector4 vDirection = a_pData->m_pModel->m_vUnk70;
+            TVector4 vDirection = a_pData->m_pModel->m_vSunDirection;
             vDirection.w = 0.0f;
             vDirection.Normalise();
             mDirection.SetBasisVector4(BASISVECTOR_RIGHT, vDirection);
@@ -193,7 +193,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
             bSun = TFALSE;
         }
 
-        const TVector4 &rExtra = a_pData->m_pModel->m_vUnk50;
+        const TVector4 &rExtra = a_pData->m_pModel->m_vHitColour;
         if (rExtra.MagnitudeSq() > g_fEpsilon) {
             bSun = TTRUE;
             TINT iRed = TMath::Round(rExtra.x * 255.0f);
@@ -267,13 +267,13 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
                 if (pMaterial && pNext) {
                     pMaterial->m_pTextures[1] = pNext->m_pTextures[0];
                     pInstance = a_pData->m_pModel;
-                    pMaterial->m_fUnk98 = pInstance->m_fLightBlend;
+                    pMaterial->m_fFade = pInstance->m_fLightBlend;
                     pMesh->m_pMaterial = pMaterial;
                 }
             } else {
                 AFXMaterialHAL *pMaterial = (AFXMaterialHAL *)GetMeshMaterial(pMesh, iMaterial);
                 if (pMaterial) {
-                    pMaterial->m_fUnk98 = 0.0f;
+                    pMaterial->m_fFade = 0.0f;
                     pMesh->m_pMaterial = pMaterial;
                 }
             }

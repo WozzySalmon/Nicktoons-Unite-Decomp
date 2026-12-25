@@ -22,8 +22,8 @@ public:
     void StartHoming(const TVector4 &a_rVector);
     void UpdateHoming(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, const TVector4 &a_rVector, TFLOAT a_f4);
 
-    TFLOAT m_fUnk00; // 0x00
-    TFLOAT m_fUnk04; // 0x04
+    TFLOAT m_fPitch; // 0x00
+    TFLOAT m_fYaw; // 0x04
     TINT m_iHoming;   // 0x08: set to 1 by StartHoming
     TUINT8 m_aUnk0C[0x4]; // 0x0C..0x0F
 };
@@ -49,9 +49,9 @@ public:
     const TCHAR *UnkStripped() TSTRIPPED;
 
     ANTWorldEntity *m_pShooter; // 0x50: the owner of the projectile (passed to the hit entity as its TObject)
-    ANTWorldEntity *m_pUnk54; // 0x54: Update reads the vector from its slot 28
-    TFLOAT m_fUnk58;     // 0x58
-    TFLOAT m_fUnk5C;     // 0x5C
+    ANTWorldEntity *m_pTarget; // 0x54: Update reads the vector from its slot 28
+    TFLOAT m_fFlyTime;     // 0x58
+    TFLOAT m_fTrailTime;     // 0x5C
     AParticleSystemGeneric *m_pEffect1; // 0x60: the effect released by Finish
     AParticleSystemGeneric *m_pEffect2; // 0x64: the effect released by Finish
     AParticle *m_pParticle; // 0x68: the particle released by Finish

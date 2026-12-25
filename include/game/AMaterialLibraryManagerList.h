@@ -29,7 +29,7 @@ public:
 // a member, then its name. (The array destructor passes flag 2 to both.)
 class AMaterialLibraryTexture {
 public:
-    ATexture m_oUnk00; // 0x0
+    ATexture m_oTexture; // 0x0
     TString8 m_oName;      // 0x8
 };
 

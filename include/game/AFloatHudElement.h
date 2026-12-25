@@ -76,7 +76,7 @@ public:
     TFLOAT m_fWheelSpeed;                  // 0xC8
     TFLOAT m_fUnkCC;                  // 0xCC
     TINT m_iWheelState;                    // 0xD0
-    TINT m_iUnkD4;                    // 0xD4
+    TINT m_iShownWheelState;                    // 0xD4
     TINT m_iShownCharacter;                    // 0xD8
 };
 
@@ -102,7 +102,7 @@ class AFloatHudItem {
 public:
     TUINT8 m_aUnk00[0x8];  // 0x0
     TGUIColour m_oColour;  // 0x8: opaque white at first
-    void *m_pUnkC;         // 0xC: passed to the renderer's slot 21
+    void *m_pText;         // 0xC: passed to the renderer's slot 21
     TINT16 m_iX;           // 0x10
     TINT16 m_iY;           // 0x12
     TFLOAT m_fDistanceSq;  // 0x14
@@ -158,7 +158,7 @@ public:
     TGUIFont *m_pFont;                      // 0x18: "Speechfont_10pt"
     AFloatHudItem m_aItems[64];             // 0x1C
     TArray<AFloatHudItem *> m_oVector61C;   // 0x61C: grows by 10
-    TINT m_iUnk62C;                         // 0x62C
+    TINT m_iNumItems;                         // 0x62C
     TNodeList<AFloatHudEntry> m_oShown;     // 0x630
     TNodeList<AFloatHudEntry> m_oFree;      // 0x640
     TSortedArray<AFloatHudEntry *, AFloatHudEntrySort> m_oVector650; // 0x650: grows by 10; the shown entries in view, nearest first

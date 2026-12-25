@@ -37,15 +37,15 @@ void APagedParticles::SetCount(TINT a_iCount)
     TUINT16 uiCount = a_iCount;
     m_uiCount = uiCount;
     AllocatePages();
-    if (m_uiUnk2 > m_uiCount)
-        m_uiUnk2 = m_uiCount;
+    if (m_uiRenderCount > m_uiCount)
+        m_uiRenderCount = m_uiCount;
 }
 
 // Places every particle on a spiral around the emitter.
 TBOOL APagedParticles::Update(TFLOAT a_fDeltaTime)
 {
     for (TUINT i = 0; i < m_uiCount; i++) {
-        m_oPositions[i] = m_vUnk10;
+        m_oPositions[i] = m_vEmitPosition;
         TFLOAT fIndex = i;
         m_oPositions[i].y -= fIndex;
         m_oPositions[i].x += fn_7F312518(fIndex);
@@ -64,7 +64,7 @@ void APagedParticles::InitParticles()
     TRandom &rRandom = ARandom::ms_pSingleton->m_oRandom;
     for (TUINT i = 0; i < m_uiCount; i++) {
         m_oAges[i] = 1.0f - rRandom.GetFloat() * 0.3f;
-        m_oPositions[i] = m_vUnk10;
+        m_oPositions[i] = m_vEmitPosition;
         TUINT uiColour = 0xFFFFFFFF;
         m_oColours[i] = uiColour;
     }
@@ -73,7 +73,7 @@ void APagedParticles::InitParticles()
 void APagedParticles::Reset()
 {
     SetCount(0);
-    m_uiUnk2 = 0;
+    m_uiRenderCount = 0;
     m_fUnk60 = 0.2f;
     m_fUnk64 = 10.0f;
     m_fUnk68 = 2.0f;
@@ -83,10 +83,10 @@ void APagedParticles::Reset()
 // Writes one quad per particle into the render batches.
 void APagedParticles::Render()
 {
-    if (m_uiUnk2 == 0)
+    if (m_uiRenderCount == 0)
         return;
     TINT iDone = 0;
-    TUINT16 uiVerticesLeft = AParticleQuadBatch::GetQuadVertices(m_uiUnk2);
+    TUINT16 uiVerticesLeft = AParticleQuadBatch::GetQuadVertices(m_uiRenderCount);
     TUINT i = 0;
     TINT iFrame = 0;
     do {
@@ -99,8 +99,8 @@ void APagedParticles::Render()
         TINT iSize = ((pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices) >> 2) & 0x3FFF;
         if (iSize == 0)
             return;
-        if (iSize + (TINT)i >= (TINT)m_uiUnk2) {
-            iSize = m_uiUnk2 - i;
+        if (iSize + (TINT)i >= (TINT)m_uiRenderCount) {
+            iSize = m_uiRenderCount - i;
             iDone = 1;
         }
         uiVerticesLeft -= AParticleQuadBatch::GetQuadVertices(iSize);

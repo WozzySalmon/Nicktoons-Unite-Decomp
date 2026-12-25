@@ -16,9 +16,9 @@ public:
     virtual ~ATargetMarker();
 
     virtual void SetPosition(const TVector4 &a_rcPos) { m_vPos = a_rcPos; }
-    virtual void SetOpacity(TFLOAT a_fUnk) { m_fUnk10 = a_fUnk; }
-    virtual void SetUnk14(TINT a_iUnk) { m_iUnk14 = a_iUnk; }
-    virtual void SetUnk1C(TINT a_iUnk) { m_iUnk1C = a_iUnk; }
+    virtual void SetOpacity(TFLOAT a_fUnk) { m_fOpacity = a_fUnk; }
+    virtual void SetUnk14(TINT a_iUnk) { m_iScalesWithDistance = a_iUnk; }
+    virtual void SetUnk1C(TINT a_iUnk) { m_iTarget = a_iUnk; }
     virtual void Reset();
     virtual void Update(TFLOAT a_fDeltaTime) {}
     virtual void UpdateModel() {}
@@ -29,11 +29,11 @@ public:
     // The original's TVector4 is 16-aligned: the class is 0x30 bytes and its
     // derived classes' data starts at 0x30.
     TVector4 m_vPos __attribute__((aligned(16))); // 0x00
-    TFLOAT m_fUnk10;         // 0x10
-    TINT m_iUnk14;           // 0x14
+    TFLOAT m_fOpacity;         // 0x10
+    TINT m_iScalesWithDistance;           // 0x14
     TINT m_iUnk18;           // 0x18
-    TINT m_iUnk1C;           // 0x1C
-    TINT m_iUnk20;           // 0x20
+    TINT m_iTarget;           // 0x1C
+    TINT m_iKind;           // 0x20
 
     static AConsoleVar cvIconMaxScale;
     static AConsoleVar cvIconMaxRange;

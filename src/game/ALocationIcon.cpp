@@ -35,9 +35,9 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
 {
     TINT iZero = 0;
     m_pOwner = a_pOwner;
-    m_iUnk6C = iZero;
+    m_iEnabled = iZero;
     m_fIconScale = 1.0f;
-    m_fUnk68 = 0.1f;
+    m_fVisibilityCheckTime = 0.1f;
     m_uiVisibilityMask = 1;
 
     m_pFrame = new T2GUIPolygon();
@@ -47,16 +47,16 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     m_pFrame->m_uiFlags &= ~1u;
     AddChildTail(m_pFrame);
     TVector2 *pUV = (TVector2 *)m_pFrame->m_pFloats58;
-    pUV[0].Set(pEntry->m_fUnk1C, pEntry->m_fUnk20);
-    pUV[1].Set(pEntry->m_fUnk24, pEntry->m_fUnk28);
-    pUV[2].Set(pEntry->m_fUnk34, pEntry->m_fUnk38);
-    pUV[3].Set(pEntry->m_fUnk2C, pEntry->m_fUnk30);
+    pUV[0].Set(pEntry->m_fU0, pEntry->m_fV0);
+    pUV[1].Set(pEntry->m_fU1, pEntry->m_fV1);
+    pUV[2].Set(pEntry->m_fU3, pEntry->m_fV3);
+    pUV[3].Set(pEntry->m_fU2, pEntry->m_fV2);
 
     pEntry = Unk7F2AECAC(a_szName);
-    m_fUnk54 = (TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft) * 0.6f;
-    m_fUnk58 = (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop) * 0.6f;
+    m_fIconWidth = (TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft) * 0.6f;
+    m_fIconHeight = (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop) * 0.6f;
     m_pIcon = new T2GUIRectangle();
-    m_pIcon->Create(m_fUnk54, m_fUnk58);
+    m_pIcon->Create(m_fIconWidth, m_fIconHeight);
     SetMaterial(m_pIcon, pEntry);
     AddChildTail(m_pIcon);
 
@@ -90,7 +90,7 @@ void ALocationIcon::SetArrowAngle(TFLOAT a_fAngle)
         pCorners[i].Rotate(a_fAngle);
     m_fIconSize = TMath::Max(m_fIconScale * 15.0f * 2.0f, (m_fIconScale * 15.0f + m_fIconScale * 10.0f) * 2.0f);
     SetDimensions(m_fIconSize, m_fIconSize);
-    m_pIcon->SetDimensions(m_fUnk54 * m_fIconScale, m_fUnk58 * m_fIconScale);
+    m_pIcon->SetDimensions(m_fIconWidth * m_fIconScale, m_fIconHeight * m_fIconScale);
 }
 
 void ALocationIcon::Tick(TFLOAT a_fDeltaTime)
@@ -98,7 +98,7 @@ void ALocationIcon::Tick(TFLOAT a_fDeltaTime)
     if (m_pOwner->IsPlayer() && ((APlayerEntity *)m_pOwner)->m_uiFlags528) {
         m_uiFlags &= ~1u;
     } else {
-        if (m_iUnk6C == 1)
+        if (m_iEnabled == 1)
             m_uiFlags |= 1;
         else
             m_uiFlags &= ~1u;
@@ -174,9 +174,9 @@ void ALocationIcon::ShowAlways(TFLOAT a_fDeltaTime)
 // either picture is showing.
 void ALocationIcon::ShowWhenHidden(TFLOAT a_fDeltaTime)
 {
-    m_fUnk68 -= a_fDeltaTime;
-    if (m_fUnk68 <= 0.0f) {
-        m_fUnk68 = 0.1f;
+    m_fVisibilityCheckTime -= a_fDeltaTime;
+    if (m_fVisibilityCheckTime <= 0.0f) {
+        m_fVisibilityCheckTime = 0.1f;
         ACollisionHitList oHits;
         ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
         const TVector4 &rCamera = ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation();

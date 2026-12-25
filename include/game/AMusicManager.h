@@ -103,16 +103,16 @@ public:
 
     TINT m_iVoice;                   // 0x4, the sound
     TINT m_iTrack;                   // 0x8, the track
-    TINT m_iUnkC;
-    TFLOAT m_fUnk10;
-    TFLOAT m_fUnk14;
+    TINT m_iNextTrack;
+    TFLOAT m_fGapTime;
+    TFLOAT m_fMaxGap;
     TINT m_iState;                  // 0x18, 0: nothing, 1: playing, 2: waiting, 3: paused
     AMusicCommand *m_pCommand;  // 0x1C, the current command
     TINT m_iHeld;                  // 0x20, 1 while the queue is held
     T2SList<AMusicCommand> m_oCommands; // 0x24
     T2SList<AMusicCommand> m_oHeldCommands; // 0x28, commands queued while held
     AMusicPosition m_oUnk2C;    // 0x2C
-    TINT m_iUnk44;                  // 0x44
+    TINT m_iPlaysNext;                  // 0x44
 };
 
 #endif

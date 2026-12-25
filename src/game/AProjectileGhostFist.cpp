@@ -26,8 +26,8 @@ AProjectileGhostFist::AProjectileGhostFist()
     , m_fTime(-1.0f)
     , m_pRibbonEffect(TNULL)
     , m_pEffect(TNULL)
-    , m_iUnkD8(0)
-    , m_fUnkE4(g_fTwoPi)
+    , m_iSpiralBackwards(0)
+    , m_fSpiralSpeed(g_fTwoPi)
 {
 }
 
@@ -42,7 +42,7 @@ static inline ARibbonParticlesEffectView *CreateEffect(const TCHAR *a_szName)
 // Sets an effect's rate from its duration (the name is a guess).
 static inline void SetDuration(ARibbonParticlesEffectView *a_pEffect, TFLOAT a_fDuration)
 {
-    a_pEffect->m_fUnk60 = 1.0f / a_fDuration;
+    a_pEffect->m_fFadeSpeed = 1.0f / a_fDuration;
 }
 
 void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
@@ -52,8 +52,8 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
     m_iActive = 1;
     m_fTime = 0.0f;
     m_iKind = a_iUnk2;
-    m_fUnk50 = a_iUnk2 ? AGameplayData::ms_pSingleton->m_pEffects->m_fGhostFistSpeed : 1.0f;
-    m_vVelocity.Multiply(m_fUnk50 * 0.2f);
+    m_fSpeedScale = a_iUnk2 ? AGameplayData::ms_pSingleton->m_pEffects->m_fGhostFistSpeed : 1.0f;
+    m_vVelocity.Multiply(m_fSpeedScale * 0.2f);
     ((ANTWorldEntity *)m_pVictim)->GetPosition(m_vVictimPosition);
 
     m_pRibbonEffect = CreateEffect("ribbon_particles");
@@ -66,11 +66,11 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
 
         TFLOAT fHalf = 0.5f;
         SetDuration(m_pRibbonEffect, fHalf);
-        m_pRibbonEffect->m_fUnk64 = 1.0f;
+        m_pRibbonEffect->m_fWidth = 1.0f;
         m_pRibbonEffect->m_uUnk74 = 5;
         m_pRibbonEffect->m_uUnk76 = 5;
-        m_pRibbonEffect->m_uUnk7C = 0xFFFFFFFF;
-        m_pRibbonEffect->m_vUnk10 = m_vPosition;
+        m_pRibbonEffect->m_uColour = 0xFFFFFFFF;
+        m_pRibbonEffect->m_vPosition = m_vPosition;
 
         // The ribbon's direction is the flight direction flattened onto the
         // ground plane.
@@ -84,9 +84,9 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
         m_mtx60 = TMatrix44::IDENTITY;
         m_mtx60.LookAtDirection(oDir, TVector4::VEC_POSY);
 
-        m_fSpiralAngle = m_fUnkDC = g_fPi * 0.25f;
-        m_fUnkE0 = g_fPi * 1.75f;
-        m_fUnkE4 = g_fTwoPi;
+        m_fSpiralAngle = m_fSpiralStart = g_fPi * 0.25f;
+        m_fSpiralEnd = g_fPi * 1.75f;
+        m_fSpiralSpeed = g_fTwoPi;
     }
     AParticleSystemGeneric *pSystem;
     if (a_iUnk2 == 0)
@@ -124,20 +124,20 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
         return;
 
     TFLOAT fMin = 1.0f;
-    if (m_pRibbonEffect->m_uUnk00) {
-        TINT iPoint = m_pRibbonEffect->Unk7F22BF48(m_pRibbonEffect->m_uUnk00 - 1);
+    if (m_pRibbonEffect->m_uNumPoints) {
+        TINT iPoint = m_pRibbonEffect->Unk7F22BF48(m_pRibbonEffect->m_uNumPoints - 1);
         fMin = m_pRibbonEffect->Unk7F22BEF8(iPoint);
     }
 
     oPos.Add(m_vSpiralOffset);
-    m_pRibbonEffect->m_vUnk10 = oPos;
+    m_pRibbonEffect->m_vPosition = oPos;
     ((AParticle *)m_pEffect->m_pData->m_pSystem)->m_vVelocity = oPos;
 
     TFLOAT fStep = g_fPi * (1.0f / 60.0f);
-    TFLOAT fEnd = m_fUnkE4 * m_fTime * 2.5f + m_fUnkDC;
+    TFLOAT fEnd = m_fSpiralSpeed * m_fTime * 2.5f + m_fSpiralStart;
     TINT iMax = (TINT)((fEnd - m_fSpiralAngle) / (fStep * 6.0f)) + 1;
     TINT iStep = 0;
-    while (m_fSpiralAngle < m_fUnkE0 && m_fSpiralAngle < fEnd) {
+    while (m_fSpiralAngle < m_fSpiralEnd && m_fSpiralAngle < fEnd) {
         // CONSTLOCAL: the function matches only with this constant in a local; the
         // name is a guess.
         TFLOAT fScale = 1.0f;
@@ -153,7 +153,7 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
             m_mtx60.GetBasisVector4(BASISVECTOR_UP, vAxis);
             oQuat = g_oIdentityQuat;
             TFLOAT fAngle = m_fSpiralAngle;
-            if (m_iUnkD8 == 1)
+            if (m_iSpiralBackwards == 1)
                 oQuat.RotateAroundAxis(vAxis, -fAngle);
             else
                 oQuat.RotateAroundAxis(vAxis, fAngle);
@@ -178,7 +178,7 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
             m_fSpiralAngle += fStep;
         }
     }
-    for (TINT i = m_pRibbonEffect->m_uUnk00 - 1; i >= 0; --i)
+    for (TINT i = m_pRibbonEffect->m_uNumPoints - 1; i >= 0; --i)
         m_pRibbonEffect->Unk7F22BEB0(m_pRibbonEffect->Unk7F22BF48(i), oPos);
 }
 
@@ -202,7 +202,7 @@ void AProjectileGhostFist::OnLifeTimeEnd()
 
 void AProjectileGhostFist::SetHand(TINT a_iUnk)
 {
-    m_iUnkD8 = a_iUnk;
+    m_iSpiralBackwards = a_iUnk;
 }
 
 void AProjectileGhostFist::RollMatrix(TFLOAT a_fValue)
@@ -219,14 +219,14 @@ void AProjectileGhostFist::SetOffset(const TVector4 &a_rVec)
 
 void AProjectileGhostFist::SetSpiral(TFLOAT a_fValue1, TFLOAT a_fValue2)
 {
-    m_fUnkDC = a_fValue1;
-    m_fUnkE0 = a_fValue2;
+    m_fSpiralStart = a_fValue1;
+    m_fSpiralEnd = a_fValue2;
     m_fSpiralAngle = a_fValue1;
 }
 
 void AProjectileGhostFist::Unk7F184CE4(TFLOAT a_fValue)
 {
-    m_fUnkE4 = a_fValue;
+    m_fSpiralSpeed = a_fValue;
 }
 
 // Stand-in for a stripped function: its -1.0f sits after Unk03's constants,

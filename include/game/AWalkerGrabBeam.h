@@ -42,8 +42,8 @@ public:
     APulsingTwinEffect m_oEffect;              // 0x50
     TINT m_iPhase;                       // 0x7C
     TFLOAT m_fPhaseTime;                     // 0x80
-    TINT m_iUnk84;                       // 0x84
-    TFLOAT m_fUnk88;                     // 0x88
+    TINT m_iHasGrabbed;                       // 0x84
+    TFLOAT m_fFadeDuration;                     // 0x88
     TRef<AModelInstance> m_oEnd;         // 0x8C
 };
 

@@ -41,7 +41,7 @@ AGhostPirateSchedule::AGhostPirateSchedule()
 
 void AGhostPirateSchedule::InitialiseClass()
 {
-    s_oAGhostPirateScheduleTable.m_iUnk0 = 0x3A;
+    s_oAGhostPirateScheduleTable.m_iFirstId = 0x3A;
     s_oAGhostPirateScheduleTable.m_aRecords[0].SetSchedule(0x3A, s_aAGhostPirateScheduleTasks, 0xB, s_aAGhostPirateScheduleIds, 4,
                                                  "GHOSTPIRATESCHEDULE_RageAttack");
 }
@@ -58,22 +58,22 @@ TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
     switch (a_iUnk) {
     case 0x56:
     case 0x5A:
-        return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1), a_iUnk);
+        return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), a_iUnk);
     case 0x58: {
         static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
         AZombieMotorView *pMotor = static_cast<AZombieMotorView *>(static_cast<AMotorComponent *>(static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor));
-        pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
-        return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1), 0x58);
+        pMotor->m_fSpeed = pMotor->m_vVelocity.MagnitudeXZ();
+        return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), 0x58);
     }
     case 0x59:
         ((AGhostPirate *)((TUINT8 *)m_pOwner - 0x10))->SetStunned(1);
-        return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1), 0x59);
+        return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), 0x59);
     case 0x57: {
         ((AGhostPirate *)((TUINT8 *)m_pOwner - 0x10))->SetGhostly(1);
         (static_cast<TUnk7F0DAF60Entity *>(m_pOwner))->m_iUnk468 = 1;
         (static_cast<TUnk7F0DAF60Entity *>(m_pOwner))->m_fUnk15C = AGhostPirateData::ms_pSingleton->m_fUnk14;
         TVector4 vPoint;
-        if (static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->FindPointAroundTarget(&vPoint, AGhostPirateData::ms_pSingleton->m_fUnk1C, -1, 0, 1, 0, 0) != 0) {
+        if (static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->FindPointAroundTarget(&vPoint, AGhostPirateData::ms_pSingleton->m_fAroundTargetDistance, -1, 0, 1, 0, 0) != 0) {
             m_fAttackTimeLeft = GetRepathTime();
             return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
         }
@@ -107,7 +107,7 @@ void AGhostPirateSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         if (m_fAttackTimeLeft <= 0.0f) {
             m_fAttackTimeLeft = GetRepathTime();
             TVector4 vPoint;
-            if (static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->FindPointAroundTarget(&vPoint, AGhostPirateData::ms_pSingleton->m_fUnk1C, -1, 0, 1, 0, 0) != 0)
+            if (static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->FindPointAroundTarget(&vPoint, AGhostPirateData::ms_pSingleton->m_fAroundTargetDistance, -1, 0, 1, 0, 0) != 0)
                 static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart(m_pManager->GetSchedule(), 0x57);
             else
                 OnTaskFailed(0x57);
@@ -168,13 +168,13 @@ TFLOAT AGhostPirateSchedule::GetAttackWaitTime()
 {
     TUnk7F0DAF60Entity *pEntity = static_cast<TUnk7F0DAF60Entity *>(m_pOwner);
     if (pEntity->m_iUnk174 == 0xF)
-        return AGhostPirateData::ms_pSingleton->m_fUnk10;
+        return AGhostPirateData::ms_pSingleton->m_fAttackWaitTime;
     return AGhostSchedule::GetAttackWaitTime();
 }
 
 void *AGhostPirateSchedule::GetScheduleData(TINT a_iUnk)
 {
-    TINT iBase = s_oAGhostPirateScheduleTable.m_iUnk0;
+    TINT iBase = s_oAGhostPirateScheduleTable.m_iFirstId;
     TBOOL bFound = a_iUnk >= iBase && a_iUnk < iBase + 1;
     if (bFound)
         return &s_oAGhostPirateScheduleTable.m_aRecords[a_iUnk - iBase];

@@ -37,14 +37,14 @@ void AFrontEndMainMenuState::DeinitialiseClass() {}
 
 AFrontEndMainMenuState::AFrontEndMainMenuState(TBOOL a_bUnk)
 {
-    m_bUnk70 = a_bUnk;
+    m_bShowsCredits = a_bUnk;
     m_pScreen = TNULL;
-    m_iUnk5C = 0;
+    m_iStartingLevel = 0;
     m_pPicture = TNULL;
     m_pPlasma = TNULL;
     m_iLevel = -1;
     m_fIdleTime = 0.0f;
-    m_iUnk74 = 1;
+    m_iStopsSounds = 1;
     AGameLoader::Unk7F00FCF4();
     void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
@@ -61,7 +61,7 @@ void AFrontEndMainMenuState::OnInsertion()
 {
     AFrontEndState::OnInsertion();
     Unk7F006DFC();
-    if (m_bUnk70) {
+    if (m_bShowsCredits) {
         m_pScreen = new ACreditsScreen(this, 1);
         m_pScreen->Open();
     } else {
@@ -125,7 +125,7 @@ TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
             goto parent;
     }
 
-    if (m_iUnk5C != TFALSE) {
+    if (m_iStartingLevel != TFALSE) {
         AJoinManager::ms_pSingleton->ClearJoined();
         if (m_iLevel == 14 || m_iLevel == 4 || m_iLevel == 17) {
             AFrontEndPreLevelMovieState *pPre = new AFrontEndPreLevelMovieState(TFALSE);
@@ -162,9 +162,9 @@ void AFrontEndMainMenuState::OnActivate()
     m_pPlasma->SetDimensions(fWidth, fHeight);
     pRoot->AddChildHead(m_pPlasma);
     m_pPlasma->Tick(0.0f);
-    AGUISystemView::ms_pSingleton->m_uiUnkD0 = 0xF;
+    AGUISystemView::ms_pSingleton->m_uiVisibilityMask = 0xF;
     PrintMemInfo("FE", TNULL);
-    m_iUnk74 = 1;
+    m_iStopsSounds = 1;
 }
 
 void AFrontEndMainMenuState::OnDeactivate()
@@ -182,7 +182,7 @@ void AFrontEndMainMenuState::OnDeactivate()
     }
 
     TBOOL bSound = (ASoundManagerView::ms_pSingleton != TNULL);
-    if (bSound == TTRUE && m_iUnk74 == 1)
+    if (bSound == TTRUE && m_iStopsSounds == 1)
         ASoundManagerView::ms_pSingleton->Unk05();
 
     AFrontEndState::OnDeactivate();
@@ -260,7 +260,7 @@ void AFrontEndMainMenuState::SetMenu(AMainMenuScreen *a_pMenu)
 void AFrontEndMainMenuState::StartLevel(TINT a_iUnk)
 {
     m_iLevel = a_iUnk;
-    m_iUnk5C = 1;
+    m_iStartingLevel = 1;
 }
 
 TClass AFrontEndMainMenuState::ms_oClass("AFrontEndMainMenuState", &AFrontEndState::ms_oClass, AFrontEndMainMenuState::CreateTObject, AFrontEndMainMenuState::CreateTObjectInPlace,

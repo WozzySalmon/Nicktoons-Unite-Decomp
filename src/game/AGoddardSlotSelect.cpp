@@ -24,7 +24,7 @@ AGoddardSlotSelect::AGoddardSlotSelect()
     m_iStep144 = 0;
     m_pMenu148 = TNULL;
     m_pElement14C = TNULL;
-    m_iUnk350 = 0;
+    m_iSavedSlotState = 0;
     m_iAnswer = 2;
 
     void *pMap = AInputMapManagerView::ms_pSingleton->GetInputMap(
@@ -104,13 +104,13 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
         } else {
             m_iAnswer = 2;
             TUtil::MemCopy(&m_pSaveFile->m_pSaveData->GetSlot(m_iSlot64)->m_oData, g_oTheApp.m_pProgress, 0x38);
-            m_iUnk350 = m_pSaveFile->m_pSaveData->GetSlot(m_iSlot64)->m_iState;
+            m_iSavedSlotState = m_pSaveFile->m_pSaveData->GetSlot(m_iSlot64)->m_iState;
             m_pSaveFile->m_pSaveData->GetSlot(m_iSlot64)->m_iState = 1;
             // Take the slots, but keep the options.
             AGameSettings oOptions = g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings;
             g_oTheApp.m_pSaveFile->CopyFrom(m_pSaveFile);
             g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings = oOptions;
-            g_oTheApp.m_unk70 = m_iSlot64;
+            g_oTheApp.m_iSaveSlot = m_iSlot64;
             ASavePrompt *pMenu = new ASavePrompt(&m_iAnswer5C, g_oTheApp.m_pSaveFile);
             pMenu->SaveGame();
             AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
@@ -122,7 +122,7 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
         case 0:
             m_pMenu148->Show(1);
             m_iStep144 = 0;
-            m_pSaveFile->m_pSaveData->GetSlot(m_iSlot64)->m_iState = m_iUnk350;
+            m_pSaveFile->m_pSaveData->GetSlot(m_iSlot64)->m_iState = m_iSavedSlotState;
             break;
         case 2:
             m_pState140->DeleteMemory();

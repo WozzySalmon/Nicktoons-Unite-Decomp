@@ -38,9 +38,9 @@ AGhostGeneric::AGhostGeneric()
         m_iWeaponBone2 = pModel->GetBone(sSecondLocator);
     }
 
-    m_uiUnk420 = 0x30E62EFF;
-    m_fUnk424 = 0.9f;
-    m_iUnk414 = 1;
+    m_uiRibbonColour = 0x30E62EFF;
+    m_fRibbonScale = 0.9f;
+    m_iCanPossess = 1;
     m_iUnk410 = 0;
 
     pChar->m_pAnimD0->GetModelRef()->SetCallback(&AGhostGeneric::UpdateAttachmentsCallback, this);

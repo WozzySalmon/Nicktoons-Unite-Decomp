@@ -58,8 +58,8 @@ public:
     struct VoiceInstruction : Instruction {
         TINT m_iSound;      // 0x10
         TINT m_iSoundType;  // 0x14
-        TINT m_iUnk18;      // 0x18
-        TINT m_iUnk1C;      // 0x1C
+        TINT m_iEnabled;      // 0x18
+        TINT m_iShowsText;      // 0x1C
         const TCHAR *m_szName; // 0x20
     };
     struct MessageInstruction {
@@ -100,7 +100,7 @@ public:
         TFLOAT m_fX;        // 0xC
         TFLOAT m_fY;        // 0x10
         TFLOAT m_fZ;        // 0x14
-        TINT m_iUnk18;      // 0x18
+        TINT m_iStopAtTarget;      // 0x18
     };
     // Event 1 for the actors: a turn by an angle in degrees over a time.
     struct TurnInstruction {
@@ -126,10 +126,10 @@ public:
         const TCHAR *m_szName; // 0xC
         TFLOAT m_fTime;     // 0x10
         TINT m_iUnk14;      // 0x14
-        TINT m_aUnk18[6];   // 0x18..0x2F
+        TINT m_aCharacters[6];   // 0x18..0x2F
         void *m_apUnk30[6]; // 0x30..0x47
-        TINT m_iUnk48;      // 0x48
-        TINT m_iUnk4C;      // 0x4C
+        TINT m_iTimedBySound;      // 0x48
+        TINT m_iVoice;      // 0x4C
     };
     struct MiniGameInstruction {
         TINT m_iType;       // 0x0
@@ -147,9 +147,9 @@ public:
         TINT m_aUnk10;      // 0x10
         TINT m_iSoundType;  // 0x14
         TINT m_iUnk18;      // 0x18
-        TINT m_iUnk1C;      // 0x1C
+        TINT m_iShowsText;      // 0x1C
         TUINT8 m_aUnk20[0x28]; // 0x20..0x47
-        TINT m_iUnk48;      // 0x48
+        TINT m_iTimedBySound;      // 0x48
     };
 
     typedef void (ASSeq::*StartFunction)(TINT);
@@ -215,10 +215,10 @@ public:
     ASSeqController *m_pController;   // 0x30
     TBOOL m_bStarted;                 // 0x34
     TINT m_iUnk38;                    // 0x38
-    TBOOL m_bUnk3C;                   // 0x3C
-    TFLOAT m_fUnk40;                  // 0x40
+    TBOOL m_bWasPlayed;                   // 0x3C
+    TFLOAT m_fPlayTime;                  // 0x40
     void *m_pUnk44;                   // 0x44
-    TBOOL m_bUnk48;                   // 0x48
+    TBOOL m_bEndsLevel;                   // 0x48
     TBOOL m_bStopping;                   // 0x4C, waiting for the fade after Stop
     void (*m_pFinishedCallback)(ASSeq *, void *); // 0x50
     void *m_pOnFinishedUserData;      // 0x54

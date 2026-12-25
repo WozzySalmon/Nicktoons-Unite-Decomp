@@ -108,17 +108,17 @@ APlankton::APlankton()
     , m_iDashToTarget(1)
     , m_iDashToCentre(1)
     , m_iBombStuck(0)
-    , m_fUnk44C(ABossData::ms_pSingleton->m_pTuning->m_fPlanktonWaitTime)
+    , m_fMoveDelay(ABossData::ms_pSingleton->m_pTuning->m_fPlanktonWaitTime)
     , m_iMoveCount(0)
     , m_vDestination(TVector4::VEC_ZERO)
     , m_v4D0(TVector4::VEC_ZERO)
     , m_pAlarmLight(TNULL)
     , m_iAlarmOn(0)
-    , m_fUnk4F8(0.0f)
+    , m_fGrenadeDelay(0.0f)
     , m_fGrenadeTime(0.0f)
     , m_iNextGrenade(0)
     , m_vBeamDirection(TVector4::VEC_ZERO)
-    , m_fUnk6A0(1.3f)
+    , m_fBeamTurnDelay(1.3f)
     , m_pStuckBomb(TNULL)
     , m_fBeamCharge(1.0f)
     , m_fMinionTime(0.01f)
@@ -158,8 +158,8 @@ APlankton::APlankton()
     m_oComponents.m_pMotor->SetEnabled(0);
     CreateVoice();
     Unk7F0C3BF4(0x260);
-    SetIdleSound(AVoiceData::ms_pSingleton->m_pPlankton->m_iUnk00, AVoiceData::ms_pSingleton->m_pPlankton->m_fUnk04,
-                AVoiceData::ms_pSingleton->m_pPlankton->m_fUnk08);
+    SetIdleSound(AVoiceData::ms_pSingleton->m_pPlankton->m_iIdleChance, AVoiceData::ms_pSingleton->m_pPlankton->m_fMinIdleDelay,
+                AVoiceData::ms_pSingleton->m_pPlankton->m_fMaxIdleDelay);
     TModel *pModel;
     {
         TRef<AModelInstance> oRef(GetModelRef(this));
@@ -298,9 +298,9 @@ TINT APlankton::ChooseDestination()
     case 0:
         m_vDestination = m_v4D0;
         if (TVector4::DistanceSq(m_vTranslation, m_vDestination) > 0.25f) {
-            m_fUnk44C = ABossData::ms_pSingleton->m_pTuning->m_fPlanktonWaitTime;
+            m_fMoveDelay = ABossData::ms_pSingleton->m_pTuning->m_fPlanktonWaitTime;
             if (ASSeqController::ms_pSingleton->IsPlaying() == 0)
-                SayMaybe(0x264, AVoiceData::ms_pSingleton->m_pPlankton->m_iUnk14);
+                SayMaybe(0x264, AVoiceData::ms_pSingleton->m_pPlankton->m_iSayChance3);
             return 1;
         }
         break;
@@ -449,7 +449,7 @@ TINT APlankton::UpdateMoveState()
 {
     switch (m_iMoveState) {
     case 0:
-        if (m_fUnk44C < 0.0f) {
+        if (m_fMoveDelay < 0.0f) {
             TFLOAT fHealth = (TFLOAT)m_iHealth;
             TFLOAT fHalf = (TFLOAT)m_iMaxHealth * 0.5f;
             m_iMoveState = (fHealth < fHalf) ? 1 : 2;
@@ -483,7 +483,7 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
         return;
     if (lbl_80195B10)
         Unk7F1080C8();
-    m_fUnk44C -= a_fDeltaTime;
+    m_fMoveDelay -= a_fDeltaTime;
     for (TINT i = 0; i < 2; i++)
         m_aShockwaves[i].Update(a_fDeltaTime);
     UpdateWaveScroll(a_fDeltaTime);
@@ -508,8 +508,8 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
             AParticleManager::ms_pSingleton->StartEffect(g_strFleabotbossDustJumpdown, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         break;
     case 0x68:
-        m_fUnk4F8 -= a_fDeltaTime;
-        if (m_fUnk4F8 > 0.0f)
+        m_fGrenadeDelay -= a_fDeltaTime;
+        if (m_fGrenadeDelay > 0.0f)
             UpdateGrenadeThrow(a_fDeltaTime);
         break;
     case 0x67: {
@@ -519,8 +519,8 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
         TINT aiEyes[2] = { m_iLeftEyeBone, m_iRightEyeBone };
         for (TINT i = 0; i < 2; i++) {
             if (m_aBeams[i].IsRunning()) {
-                m_fUnk6A0 -= a_fDeltaTime;
-                if (m_fUnk6A0 <= 0.0f)
+                m_fBeamTurnDelay -= a_fDeltaTime;
+                if (m_fBeamTurnDelay <= 0.0f)
                     m_vBeamDirection.RotateY(a_fDeltaTime * 0.7f);
                 const TVector4 &rcPosition = m_vTranslation;
                 TVector4 vEnd(rcPosition);
@@ -530,7 +530,7 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
                 avStarts[i] = aMatrices[i].GetTranslation();
                 m_aBeams[i].Update(avStarts[i], a_fDeltaTime);
             } else {
-                m_fUnk6A0 = 1.3f;
+                m_fBeamTurnDelay = 1.3f;
             }
         }
         break;
@@ -547,7 +547,7 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
     if (m_iSpawningMinions)
         UpdateMinionSpawning(a_fDeltaTime);
     if (m_iMoveState == 0 && !ASSeqController::ms_pSingleton->IsPlaying())
-        SayMaybe(0x262, AVoiceData::ms_pSingleton->m_pPlankton->m_iUnk0C);
+        SayMaybe(0x262, AVoiceData::ms_pSingleton->m_pPlankton->m_iSayChance1);
 }
 
 void APlankton::Unk7F1080C8() {}
@@ -619,7 +619,7 @@ void APlankton::OnDeath()
     vForward.Multiply(-1.0f);
     m_vKnockDirection = vForward;
     StopBeams();
-    if (!ASSeqController::ms_pSingleton->FindScript(((const TString8 *)s_strL8CS2.m_oString)->m_pBuffer)->m_bUnk3C)
+    if (!ASSeqController::ms_pSingleton->FindScript(((const TString8 *)s_strL8CS2.m_oString)->m_pBuffer)->m_bWasPlayed)
         AGameStateController::ms_pSingleton->Unk7F011918(new ASSeqState(*(const TString8 *)s_strL8CS2.m_oString, 1));
 }
 
@@ -645,7 +645,7 @@ void APlankton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void 
     } else if (pFrame->m_strName == s_strPlanktonFleeDown.m_oString) {
         SetState(0x16, -1.0f);
         if (!ASSeqController::ms_pSingleton->IsPlaying())
-            SayMaybe(0x261, AVoiceData::ms_pSingleton->m_pPlankton->m_iUnk10);
+            SayMaybe(0x261, AVoiceData::ms_pSingleton->m_pPlankton->m_iSayChance2);
     } else if (pFrame->m_strName == s_strPlanktonFleeLand.m_oString) {
         ACameraController::ms_pSingleton->AddShake(2, 0.1f, 0.4f);
         AParticleManager::ms_pSingleton->StartEffect(g_strFleabotbossDustJumpup, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
@@ -757,7 +757,7 @@ void APlankton::UpdateGrenadeThrow(TFLOAT a_fDeltaTime)
 
 void APlankton::ResetGrenadeThrow()
 {
-    m_fUnk4F8 = 1.1f;
+    m_fGrenadeDelay = 1.1f;
     m_fGrenadeTime = 0.275f;
     m_iNextGrenade = 0;
 }

@@ -25,7 +25,7 @@ TObject *AJellyFishHarvesterSchedule::CreateTObjectInPlace(void *a_pPtr) { retur
 void AJellyFishHarvesterSchedule::InitialiseClass()
 {
     const void *pList = s_aiUnkTasksJF;
-    g_oUnk80128CDC.m_iUnk0 = 0x41;
+    g_oUnk80128CDC.m_iFirstId = 0x41;
     g_oUnk80128CDC.Get(0x41)->SetSchedule(0x41, lbl_80197E28, 1, pList, 12, "JFHarvesterSchedule_Face");
     g_oUnk80128CDC.Get(0x42)->SetSchedule(0x42, lbl_80197E30, 1, pList, 12, "JFHarvesterSchedule_Chase");
     g_oUnk80128CDC.Get(0x43)->SetSchedule(0x43, lbl_80197E38, 1, TNULL, 0, "JFHarvesterSchedule_SpitOut");
@@ -87,8 +87,8 @@ void AJellyFishHarvesterSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void *AJellyFishHarvesterSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = TFALSE;
-    if (a_iUnk >= g_oUnk80128CDC.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk80128CDC.m_iUnk0 + 3);
+    if (a_iUnk >= g_oUnk80128CDC.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk80128CDC.m_iFirstId + 3);
     if (bInRange)
         return g_oUnk80128CDC.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);

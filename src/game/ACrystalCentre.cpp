@@ -35,7 +35,7 @@ ACrystalCentre::ACrystalCentre()
 void ACrystalCentre::LoadModelWithTime(const TString8 &a_rModelName, TFLOAT a_fTime)
 {
     ACrystalIce::LoadModel(a_rModelName);
-    m_fUnk190 = a_fTime;
+    m_fScaleFactor = a_fTime;
 }
 
 void ACrystalCentre::Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
@@ -90,7 +90,7 @@ void ACrystalCentre::Tick(TFLOAT a_fTime)
         return;
     }
 
-    AKeyframedValue *pObj144 = &m_oUnk144;
+    AKeyframedValue *pObj144 = &m_oOpacity;
     pObj144->Update(a_fTime);
     TFLOAT fValue = pObj144->m_fValue;
     if (fValue <= 0.0f) {
@@ -98,11 +98,11 @@ void ACrystalCentre::Tick(TFLOAT a_fTime)
         m_iEffectState = 2;
     } else {
         m_oStaticMesh.m_fOpacity = fValue;
-        AKeyframedValue *pObj100 = &m_oUnk100;
+        AKeyframedValue *pObj100 = &m_oGrowScale;
         pObj100->Update(a_fTime);
         TFLOAT fScaled = pObj100->m_fValue;
         TMath::Clip(fScaled, lbl_80198460, 1.0f);
-        fScaled *= m_fUnk190;
+        fScaled *= m_fScaleFactor;
         m_oStaticMesh.m_vScale.Set(fScaled, fScaled, fScaled, 1.0f);
     }
     ANTWorldEntity::Tick(a_fTime);

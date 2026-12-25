@@ -45,7 +45,7 @@ AProjectilePlanktonPulseGrenade::AProjectilePlanktonPulseGrenade()
       m_fScale(-1.0f),
       m_pEffect(TNULL),
       m_oShadow(this, 0xF48723FF, 3.0f),
-      m_fUnk70(0.0f)
+      m_fSpinTime(0.0f)
 {
 }
 
@@ -96,7 +96,7 @@ void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const T
     }
 
     m_fScale = 0.25f;
-    m_fUnk70 = 0.0f;
+    m_fSpinTime = 0.0f;
     m_oShadow.Start();
 }
 
@@ -178,9 +178,9 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
         m_vPosition = oMatrix.GetTranslation();
         ResetLifeTime();
     } else {
-        m_fUnk70 += a_fDeltaTime;
+        m_fSpinTime += a_fDeltaTime;
         if (m_pPulse) {
-            TFLOAT fScale = Unk7F312390(m_fUnk70 * g_fTwoPi * 3.0f);
+            TFLOAT fScale = Unk7F312390(m_fSpinTime * g_fTwoPi * 3.0f);
             SetScale(((AAnimatableObject *)m_pPulse)->GetModelRef()->m_vScale, fScale * 0.25f + 1.0f);
         }
 
@@ -203,13 +203,13 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
             TVector4 vSound = vStart + vDirection * fDistance;
             ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);
 
-            if (pResult->m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
-                TObject &rObject = *pResult->m_pUnk34;
+            if (pResult->m_pObject->IsA(&ANTCharEntity::ms_oClass)) {
+                TObject &rObject = *pResult->m_pObject;
                 ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
                 if (rEntity.GetPhasedOut() == TNULL)
                     rEntity.HandleMessage(m_pShooter ? static_cast<TObject *>(m_pShooter) : TNULL, 0x56, &vSound);
-            } else if (pResult->m_pUnk34->IsA(&AShield::ms_oClass)) {
-                TObject &rObject = *pResult->m_pUnk34;
+            } else if (pResult->m_pObject->IsA(&AShield::ms_oClass)) {
+                TObject &rObject = *pResult->m_pObject;
                 ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
                 rEntity.HandleMessage(m_pShooter ? static_cast<TObject *>(m_pShooter) : TNULL, 0x56, &vSound);
             }
@@ -220,7 +220,7 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
             oIt = oHits.Begin();
             while (oIt != oHits.End()) {
                 ACollisionHitRecord &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
-                ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iUnk10;
+                ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iEntity;
                 if (pEntity == TNULL || pEntity->IsA(&APropPlatform::ms_oClass)) {
                     AShockwaveManager::ms_pSingleton->StartShockwave((ANTCharEntity *)m_pShooter, 0x56, &vSound, 2, 2.0f,
                                               g_pBossData->m_pEffects->m_fGrenadeShockwave1,

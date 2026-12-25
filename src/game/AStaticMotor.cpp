@@ -8,7 +8,7 @@ TDEFINE_CLASS(AStaticMotor, AMotorComponent, 0x10000, 16);
 
 AStaticMotor::AStaticMotor()
 {
-    m_vUnk20 = TVector4::VEC_POSZ;
+    m_vFacing = TVector4::VEC_POSZ;
 }
 
 AStaticMotor::~AStaticMotor()

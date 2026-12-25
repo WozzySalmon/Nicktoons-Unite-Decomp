@@ -21,7 +21,7 @@ APropFleabossGenerator::APropFleabossGenerator()
     , m_oUnk13C(-0.5f, 0.0f)
     , m_oUnk150(-1.0f, 0.0f)
     , m_oUnk164(0.0f, 1.5f)
-    , m_fUnk188(0.0f)
+    , m_fFlickerTime(0.0f)
 {
     TString8 strName;
     for (TINT i = 0; i < 4; i++) {
@@ -157,8 +157,8 @@ void APropFleabossGenerator::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropStatic::Tick(a_fDeltaTime);
 
-    m_fUnk188 += a_fDeltaTime;
-    if (m_fUnk188 >= 0.05f) {
+    m_fFlickerTime += a_fDeltaTime;
+    if (m_fFlickerTime >= 0.05f) {
         TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
         for (TINT i = 0; i < 3; i++) {
             if (m_apModels[i]) {
@@ -166,26 +166,26 @@ void APropFleabossGenerator::Tick(TFLOAT a_fDeltaTime)
                 m_apModels[i]->SetOpacity(fValue);
             }
         }
-        m_fUnk188 = 0.0f;
+        m_fFlickerTime = 0.0f;
     }
 
     if (m_oUnk110) {
         ALinearPair *pUnk = &m_oUnk13C;
         pUnk->ALinearPair::Update(a_fDeltaTime);
         AModelInstance *pModel = m_oUnk110;
-        pModel->SetFXMeshValues(pUnk->m_fUnk0, 0, pUnk->m_fUnk4, 0);
+        pModel->SetFXMeshValues(pUnk->m_fValue1, 0, pUnk->m_fValue2, 0);
     }
     if (m_oUnk114) {
         ALinearPair *pUnk = &m_oUnk150;
         pUnk->ALinearPair::Update(a_fDeltaTime);
         AModelInstance *pModel = m_oUnk114;
-        pModel->SetFXMeshValues(pUnk->m_fUnk0, 0, pUnk->m_fUnk4, 0);
+        pModel->SetFXMeshValues(pUnk->m_fValue1, 0, pUnk->m_fValue2, 0);
     }
     if (m_oUnk128) {
         ALinearPair *pUnk = &m_oUnk164;
         pUnk->ALinearPair::Update(a_fDeltaTime);
         AModelInstance *pModel = m_oUnk128;
-        pModel->SetFXMeshValues(pUnk->m_fUnk0, 0, pUnk->m_fUnk4, 0);
+        pModel->SetFXMeshValues(pUnk->m_fValue1, 0, pUnk->m_fValue2, 0);
     }
 }
 

@@ -26,7 +26,7 @@ AParticleBurst::AParticleBurst(const TPString8 &a_rName, TINT a_iUnk, TFLOAT a_f
 
 void AParticleBurst::StartDelayed(const TMatrix44 &a_rMatrix)
 {
-    m_oUnk10 = a_rMatrix;
+    m_oTransform = a_rMatrix;
     if (m_fDelay == 0.0f)
         Burst();
     else
@@ -36,17 +36,17 @@ void AParticleBurst::StartDelayed(const TMatrix44 &a_rMatrix)
 void AParticleBurst::Burst()
 {
     AParticleSystemGeneric *pSystem = g_pParticleManager->StartEffect(
-        m_strEffect, *(const TVector4 *)&m_oUnk10.m_f41, TVector4::VEC_NEGY, TTRUE);
+        m_strEffect, *(const TVector4 *)&m_oTransform.m_f41, TVector4::VEC_NEGY, TTRUE);
     if (pSystem) {
         AParticleEmitter *pEmitter = pSystem->GetEmitter(m_strEffect);
         TFLOAT fStep = g_fTwoPi / (TFLOAT)(TUINT)m_iCount;
         for (TUINT i = 0; i < (TUINT)m_iCount; i++) {
             AParticle *pParticle = pEmitter->EmitOne();
-            m_oUnk10.RotateZ2(fStep);
+            m_oTransform.RotateZ2(fStep);
             if (pParticle) {
                 TVector4 vVelocity = pParticle->m_vVelocity;
                 TFLOAT fSpeed = vVelocity.Magnitude();
-                vVelocity = *(const TVector4 *)&m_oUnk10.m_f11 * fSpeed;
+                vVelocity = *(const TVector4 *)&m_oTransform.m_f11 * fSpeed;
                 pParticle->m_vVelocity = vVelocity;
             }
         }

@@ -33,10 +33,10 @@ public:
     TINT m_iUnk50;           // 0x50: 13
     TINT m_iUnk54;           // 0x54
     AGameProgress m_oUnk58;   // 0x58..0x8F
-    TINT m_iUnk90;           // 0x90: g_oTheApp's word at 0x70
+    TINT m_iSaveSlot;           // 0x90: g_oTheApp's word at 0x70
     TINT m_iUnk94;           // 0x94
     TINT m_iUnk98;           // 0x98: the constructor's second argument
-    AGoddardSaveState *m_pUnk9C; // 0x9C
+    AGoddardSaveState *m_pSaveState; // 0x9C
     TINT m_iAnswer;           // 0xA0: 1 or 2, set by SetAnswer
     TINT m_iUnkA4;           // 0xA4: unknown (AWeaponUpgradeState allocates 0xA8)
 };
@@ -52,17 +52,17 @@ public:
 
     void Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2);
 
-    TINT m_iUnk50;             // 0x50
-    TINT m_iUnk54;             // 0x54: 13
+    TINT m_iWaitingForAnswer;             // 0x50
+    TINT m_iAnswer;             // 0x54: 13
     AGUIFrame *m_pFrame;    // 0x58
     T2GUITextBox *m_pText;    // 0x5C
     AButtonHint *m_pHint2;    // 0x60
     AButtonHint *m_pHint1;    // 0x64
-    TINT m_iUnk68;             // 0x68
-    TINT m_iUnk6C;             // 0x6C
+    TINT m_iYesCommand;             // 0x68
+    TINT m_iNoCommand;             // 0x6C
 };
 
-// 0x2D4 bytes. m_iUpgrade indexes the upgrade shown; m_strUnk2C8 holds its
+// 0x2D4 bytes. m_iUpgrade indexes the upgrade shown; m_strPictureName holds its
 // name from strpool.dat. The virtual functions after the static initialiser
 // are inline, in the same order as the original's .s file.
 class AWeaponUpgradeInfoState : public ANTGameState {
@@ -80,14 +80,14 @@ public:
     virtual void OnDeactivate();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
 
-    TINT m_iUnk58;               // 0x58
+    TINT m_iCloseRequested;               // 0x58
     T2GUITextBox *m_pText;      // 0x5C
     T2GUIRectangle *m_pTextHolder;      // 0x60
     T2GUIRectangle *m_pPicture;      // 0x64
     AGUIFrame *m_pFrame;      // 0x68
     TWCHAR m_wszText[0x12C];     // 0x6C: formatted name and description
     TINT m_iUpgrade;              // 0x2C4: the upgrade shown
-    TString8 m_strUnk2C8;        // 0x2C8
+    TString8 m_strPictureName;        // 0x2C8
 };
 
 #endif

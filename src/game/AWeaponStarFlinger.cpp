@@ -35,8 +35,8 @@ static TPString8Static s_strCosmoCharging = "cosmo_charging";
 static TPString8Static s_strCosmoCharged = "cosmo_charged";
 
 AWeaponStarFlinger::AWeaponStarFlinger()
-    : m_iState(0), m_pHolder(TNULL), m_pWanda(TNULL), m_pCosmo(TNULL), m_iUnk20(-1),
-      m_iUnk24(-1), m_iUnk28(-1), m_iUnk2C(-1), m_iUnk30(-1)
+    : m_iState(0), m_pHolder(TNULL), m_pWanda(TNULL), m_pCosmo(TNULL), m_iCosmoBone(-1),
+      m_iHandBone(-1), m_iFlingerBone(-1), m_iSpineBone(-1), m_iNozzleBone(-1)
 {
 }
 
@@ -67,10 +67,10 @@ void AWeaponStarFlinger::CreateModels()
     AddNamedAnimation(m_pCosmo, &s_strCosmoCharged.m_oString, 1);
     m_pCosmo->GetModelRef()->Unk7F05D0AC();
 
-    m_iUnk24 = m_pHolder->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
-    m_iUnk28 = m_pHolder->GetModelRef()->GetBone(TString8("ch_flinger", 0));
-    m_iUnk2C = m_pHolder->GetModelRef()->GetBone(TString8("c_spine", 0));
-    m_iUnk30 = m_pCosmo->GetModelRef()->GetBone(TString8("nozzle", 0));
+    m_iHandBone = m_pHolder->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
+    m_iFlingerBone = m_pHolder->GetModelRef()->GetBone(TString8("ch_flinger", 0));
+    m_iSpineBone = m_pHolder->GetModelRef()->GetBone(TString8("c_spine", 0));
+    m_iNozzleBone = m_pCosmo->GetModelRef()->GetBone(TString8("nozzle", 0));
 }
 
 void AWeaponStarFlinger::DestroyModels()
@@ -96,8 +96,8 @@ void AWeaponStarFlinger::Update(TFLOAT a_fDeltaTime)
 void AWeaponStarFlinger::UpdateAttachments()
 {
     if (m_iState != 0) {
-        AttachToBone(m_pCosmo, m_iUnk20);
-        AttachToBone(m_pWanda, m_iUnk2C);
+        AttachToBone(m_pCosmo, m_iCosmoBone);
+        AttachToBone(m_pWanda, m_iSpineBone);
     }
 }
 
@@ -113,7 +113,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 
     TVector4 oPos;
     TMatrix44 oMatrix;
-    m_pCosmo->GetModelRef()->GetBoneMatrix(m_iUnk30, oMatrix);
+    m_pCosmo->GetModelRef()->GetBoneMatrix(m_iNozzleBone, oMatrix);
     oPos = oMatrix.GetTranslation();
     TFLOAT fSpeed = AGameplayData::ms_pSingleton->m_pEffects->m_fStarSpeed;
     TVector4 oDirection = a_rVec * fSpeed;
@@ -184,7 +184,7 @@ void AWeaponStarFlinger::AttachToBone(AAnimatableObject *a_pData, TINT a_iIndex)
 TVector4 AWeaponStarFlinger::GetMuzzlePosition()
 {
     TMatrix44 oMatrix;
-    m_pCosmo->GetModelRef()->GetBoneMatrix(m_iUnk30, oMatrix);
+    m_pCosmo->GetModelRef()->GetBoneMatrix(m_iNozzleBone, oMatrix);
     TVector4 vResult = oMatrix.GetTranslation();
     return vResult;
 }
@@ -206,12 +206,12 @@ void AWeaponStarFlinger::SetFlingerState(TINT a_iState)
             m_pWanda->SetVisible(1);
             m_pCosmo->PlayAnimation(s_strCosmoIdle.m_oString);
             m_pWanda->PlayAnimation(s_strWandaIdle.m_oString);
-            m_iUnk20 = m_iUnk24;
+            m_iCosmoBone = m_iHandBone;
             break;
         case 1:
             m_pCosmo->PlayAnimation(s_strCosmoIdle.m_oString);
             m_pWanda->PlayAnimation(s_strWandaIdle.m_oString);
-            m_iUnk20 = m_iUnk28;
+            m_iCosmoBone = m_iFlingerBone;
             break;
         case 0:
             m_pCosmo->SetVisible(0);

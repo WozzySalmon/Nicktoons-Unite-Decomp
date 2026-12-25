@@ -111,17 +111,17 @@ void APickupSphere::Deactivate()
     m_iEffectRunning = 0;
     APickup2::Deactivate();
     m_aModels[0]->SetVisible(0);
-    m_aModels[0]->SetPosition(m_vUnk140);
+    m_aModels[0]->SetPosition(m_vStartPosition);
     if (RefDiffers(0, &m_aModels[1])) {
         m_aModels[1]->SetVisible(0);
-        m_aModels[1]->SetPosition(m_vUnk140);
+        m_aModels[1]->SetPosition(m_vStartPosition);
     }
     AGroundParticle *pObj = &m_oGroundParticle;
     TBOOL bUnk = (pObj->m_pParticle != TNULL) ? TTRUE : TFALSE;
     if (bUnk != 0)
         pObj->ReleaseParticle();
 
-    if (g_pPickupGlowEmitter != TNULL && (m_ucEntityBits & 0x10) != 0 && m_iUnk158 == 0) {
+    if (g_pPickupGlowEmitter != TNULL && (m_ucEntityBits & 0x10) != 0 && m_iFrozen == 0) {
         g_iNumPickupGlows--;
         if (g_iNumPickupGlows == 0) {
             g_pPickupGlowEmitter->m_pData->m_pSystem->Kill();
@@ -132,7 +132,7 @@ void APickupSphere::Deactivate()
 
 void APickupSphere::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk158 != 0)
+    if (m_iFrozen != 0)
         return;
 
     if ((m_ucEntityBits & 0x10) == 0 && m_iPickupState != 2 && m_iPickupState != 4)
@@ -177,7 +177,7 @@ void APickupSphere::UpdateSpherePosition(TFLOAT a_fUnk)
 void APickupSphere::SetPosition(const TVector4 &a_rcPosition)
 {
     m_vBasePosition = a_rcPosition;
-    m_vBasePosition.y -= m_fUnk110;
+    m_vBasePosition.y -= m_fHeightOffset;
     TVector4 vPos = m_vBasePosition;
     vPos.y += m_oHover.m_fValue;
     APickup2::SetPosition(vPos);
@@ -186,8 +186,8 @@ void APickupSphere::SetPosition(const TVector4 &a_rcPosition)
 
 void APickupSphere::PostCreate()
 {
-    m_vUnk140 = m_vBasePosition;
-    m_vUnk140.y += m_fUnk110;
+    m_vStartPosition = m_vBasePosition;
+    m_vStartPosition.y += m_fHeightOffset;
 }
 
 void APickupSphere::OnCollected()

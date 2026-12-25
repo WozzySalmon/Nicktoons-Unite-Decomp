@@ -49,26 +49,26 @@ public:
     TFLOAT m_fColourSpeed;           // 0x54: its speed
     TUINT32 m_uiColourNow;         // 0x58: the colour now
     TUINT32 m_uiBaseColour;         // 0x5C: the base colour
-    TUINT32 m_uiUnk60;         // 0x60
-    TFLOAT m_fUnk64;           // 0x64
-    TFLOAT m_fUnk68;           // 0x68
-    TINT m_iUnk6C;             // 0x6C
+    TUINT32 m_uiTargetColour;         // 0x60
+    TFLOAT m_fColourDelayTime;           // 0x64
+    TFLOAT m_fColourDelay;           // 0x68
+    TINT m_iColourAnimating;             // 0x6C
     TINT m_iFadesAlpha;             // 0x70: 1 when the alpha is faded as well
-    TFLOAT m_fUnk74;           // 0x74
+    TFLOAT m_fMaxAlpha;           // 0x74
     TINT m_iAlphaRunning;             // 0x78: the alpha animation is running
-    TFLOAT m_fUnk7C;           // 0x7C
+    TFLOAT m_fAlphaDelayTime;           // 0x7C
     TFLOAT m_fAlphaSpeed;           // 0x80: its speed
-    TFLOAT m_fUnk84;           // 0x84
+    TFLOAT m_fAlphaDelay;           // 0x84
     TINT m_iFadesDown;             // 0x88: 1 fades down
-    TFLOAT m_fUnk8C;           // 0x8C
-    TINT m_iUnk90;             // 0x90
+    TFLOAT m_fPulseScale;           // 0x8C
+    TINT m_iPulseGrowing;             // 0x90
     TINT m_iPulsing;             // 0x94: the second animation is running
-    TINT m_iUnk98;             // 0x98
-    TFLOAT m_fUnk9C;           // 0x9C
-    TFLOAT m_fUnkA0;           // 0xA0
-    TFLOAT m_fUnkA4;           // 0xA4
-    TFLOAT m_fUnkA8;           // 0xA8
-    TFLOAT m_fUnkAC;           // 0xAC
+    TINT m_iPulseStops;             // 0x98
+    TFLOAT m_fPulseStopScale;           // 0x9C
+    TFLOAT m_fPulseSpeed;           // 0xA0
+    TFLOAT m_fPulseMax;           // 0xA4
+    TFLOAT m_fPulseMin;           // 0xA8
+    TFLOAT m_fRestScale;           // 0xAC
     AGUIFader *m_pOwner;    // 0xB0: the owner
 };
 

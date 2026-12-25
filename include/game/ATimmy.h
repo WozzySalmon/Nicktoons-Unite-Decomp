@@ -81,23 +81,23 @@ public:
     TINT m_iHandBone;                 // 0x544: bone "c_r_locator"
     TINT m_iForearmBone;                 // 0x548: bone "c_r_forearm"
     TINT m_iUnk54C;                 // 0x54C
-    TINT m_iUnk550;                 // 0x550
+    TINT m_iCharged;                 // 0x550
     AWeaponStarFlinger *m_pWeapon554; // 0x554
     AWeaponCleftBoyWonder *m_pWeapon558; // 0x558
     AWeaponFreezeRay *m_pWeapon55C; // 0x55C
     AWeaponRemedy *m_pRemedy560;    // 0x560
     ATimmyWeapon *m_pActiveWeapon;       // 0x564
-    TINT m_iUnk568;                 // 0x568
+    TINT m_iChargeState;                 // 0x568
     TINT m_iComboStep;                 // 0x56C
-    TFLOAT m_fUnk570;               // 0x570
-    TFLOAT m_fUnk574;               // 0x574
-    TINT m_iUnk578;                 // 0x578
+    TFLOAT m_fComboTime;               // 0x570
+    TFLOAT m_fRemedyTime;               // 0x574
+    TINT m_iTurningValve;                 // 0x578
     void *m_pValve;                // 0x57C: the valve being used
-    TVector4 m_vUnk580;             // 0x580..0x58F
+    TVector4 m_vValveTarget;             // 0x580..0x58F
     TINT m_iBone590;                // 0x590: bone "ch_r_locator"
     TINT m_iShownModel;                 // 0x594: index into m_apModel598
     TRef<AModelInstance> m_aModel598[2]; // 0x598, 0x59C, counted
-    TINT m_iUnk5A0;                 // 0x5A0
+    TINT m_iWeaponBeforeRemedy;                 // 0x5A0
     TUINT8 m_aUnk5A4[0xC];          // 0x5A4..0x5AF (size 0x5B0)
 };
 

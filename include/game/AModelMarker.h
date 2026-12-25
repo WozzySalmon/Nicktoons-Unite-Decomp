@@ -27,7 +27,7 @@ public:
 
     TFLOAT m_fSizeFactor;              // 0x30: the model's size factor
     AAnimatableObject *m_pAnimatable;  // 0x34
-    ANamedAnimation *m_pUnk38;       // 0x38
+    ANamedAnimation *m_pDefaultAnimation;       // 0x38
 };
 
 #endif

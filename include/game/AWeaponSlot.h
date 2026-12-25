@@ -18,13 +18,13 @@ public:
     // so it is not a constructor.
     void SetUp(TINT a_iUnk0, const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk14, TINT a_iUnk20);
 
-    TINT m_iUnk0;          // 0x0
-    TString8 m_oUnk4;      // 0x4
-    TINT m_iUnk10;         // 0x10
-    TINT m_iUnk14;         // 0x14
-    TINT m_iUnk18;         // 0x18
-    TINT m_iUnk1C;         // 0x1C
-    TINT m_iUnk20;         // 0x20
+    TINT m_iUnlocked;          // 0x0
+    TString8 m_oName;      // 0x4
+    TINT m_iWeapon;         // 0x10
+    TINT m_iSlot;         // 0x14
+    TINT m_iUses;         // 0x18
+    TINT m_iLevel;         // 0x1C
+    TINT m_iSelectable;         // 0x20
 };
 
 // The red-black tree wrapper at block+0x260. Its constructor and destructor
@@ -96,11 +96,11 @@ public:
 class TUnk7F196C18 {
 public:
     TUnk7F196C18() {}
-    TUnk7F196C18(TCHAR *a_pzName, TINT a_iIndex) : m_pzUnk0(a_pzName), m_iUnk4(a_iIndex) {}
-    TUnk7F196C18(const TUnk7F196C18 &a_rOther) : m_pzUnk0(a_rOther.m_pzUnk0), m_iUnk4(a_rOther.m_iUnk4) {}
+    TUnk7F196C18(TCHAR *a_pzName, TINT a_iIndex) : m_pzName(a_pzName), m_iIndex(a_iIndex) {}
+    TUnk7F196C18(const TUnk7F196C18 &a_rOther) : m_pzName(a_rOther.m_pzName), m_iIndex(a_rOther.m_iIndex) {}
 
-    TCHAR *m_pzUnk0;
-    TINT m_iUnk4;
+    TCHAR *m_pzName;
+    TINT m_iIndex;
 };
 
 // The 0x288-byte block built by fn_7F194918, twice inside the manager.
@@ -120,11 +120,11 @@ public:
     T2Array<AWeaponSlot, 4> m_aGroup1;   // 0x90
     T2Array<AWeaponSlot, 4> m_aGroup2;   // 0x120
     T2Array<AWeaponSlot, 4> m_aGroup3;   // 0x1B0
-    AWeaponSlot *m_apUnk240[4]; // 0x240..0x250
+    AWeaponSlot *m_apGroups[4]; // 0x240..0x250
     // 0x250: each group's first slot by its number (grows by 10).
     TKeyedArray<TINT, AWeaponSlot *> m_oGroups;
     TUnk7F1969A8 m_oWeaponNames;      // 0x260..0x278
-    TINT m_aiUnk278[4];          // 0x278..0x288: 8, 0xC, 7, 0
+    TINT m_aiCurrentWeapons[4];          // 0x278..0x288: 8, 0xC, 7, 0
 };
 
 

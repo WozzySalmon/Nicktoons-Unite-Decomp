@@ -26,13 +26,13 @@ class APropFlyThroughTrigger;
 class AFlyStringStorage {
 public:
     AFlyStringStorage(TFLOAT a_fTime, const TPString8 &a_rString)
-        : m_fUnk5C(a_fTime)
+        : m_fTimeLeft(a_fTime)
     {
         m_String = a_rString;
     }
 
-    TFLOAT m_fUnk58; // 0x58
-    TFLOAT m_fUnk5C; // 0x5C
+    TFLOAT m_fInputDelay; // 0x58
+    TFLOAT m_fTimeLeft; // 0x5C
     TPString8 m_String; // 0x60
 };
 
@@ -61,8 +61,8 @@ public:
     AFlyStringStorage m_oFlyThrough;  // 0x58
     ALetterBoxHudElement m_Hud; // 0x64
     APropFlyThroughTrigger *m_pTrigger; // 0xBC: told when the state ends
-    TINT m_iUnkC0;              // 0xC0
-    TINT m_iUnkC4;              // 0xC4
+    TINT m_iFailed;              // 0xC0
+    TINT m_iSavedHudFlags;              // 0xC4
 };
 
 inline TINT AFlyThroughState::CheckForControllerRemoval() { return 1; }

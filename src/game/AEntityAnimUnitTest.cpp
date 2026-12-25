@@ -63,8 +63,8 @@ void AEntityAnimUnitTest::Tick(TFLOAT a_fDeltaTime)
 
     TVector4 oVector = GetTranslation();
     oVector.y -= fDelta;
-    if (oVector.y < m_fUnkD0 - 4.0f)
-        oVector.y = m_fUnkD0;
+    if (oVector.y < m_fGroundHeight - 4.0f)
+        oVector.y = m_fGroundHeight;
     SetPosition(oVector);
     TVector4 oResult = GetCentre();
     m_pCollision->SetCentre(oResult);

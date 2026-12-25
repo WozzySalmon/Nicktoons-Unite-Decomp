@@ -206,20 +206,20 @@ TFLOAT ACrockerBehaviour::GetStageTime(TINT a_iStage)
 }
 
 ACrockerStages::ACrockerStages()
-    : m_iUnk0(0)
+    : m_iLoaded(0)
 {
 }
 
 void ACrockerStages::LoadStages()
 {
     m_iNumWaypoints = 0;
-    m_iUnk490 = 0;
+    m_iNumNeighbours = 0;
     for (TINT i = 0; i <= 2; i++)
         LoadStage(i);
     m_iStage = 0xCCCCCCCC;
     m_iNumWaypoints = 0xDDDDDDDD;
-    m_iUnk490 = 0xDDDDDDDD;
-    m_iUnk0 = 1;
+    m_iNumNeighbours = 0xDDDDDDDD;
+    m_iLoaded = 1;
 }
 
 void ACrockerStages::LoadStage(TINT a_iStage)
@@ -248,11 +248,11 @@ void ACrockerStages::LoadStage(TINT a_iStage)
     for (TINT i = 0; i < pStage->m_iNumWaypoints; i++) {
         ACrockerStageWaypoint *pCurrent = &pStage->m_pWaypoints[i];
         pCurrent->m_iNumNeighbours = 0;
-        pCurrent->m_piNeighbours = &m_aiNeighbours[m_iUnk490];
+        pCurrent->m_piNeighbours = &m_aiNeighbours[m_iNumNeighbours];
         for (TINT iOffset = -2; iOffset <= 2; iOffset++) {
             TINT iIndex = i + iOffset;
             if (iIndex != i && iIndex >= 0 && iIndex < pStage->m_iNumWaypoints) {
-                m_iUnk490++;
+                m_iNumNeighbours++;
                 TINT *piSlot = &pCurrent->m_piNeighbours[pCurrent->m_iNumNeighbours++];
                 *piSlot = iIndex;
             }

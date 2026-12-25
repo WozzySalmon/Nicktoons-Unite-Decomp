@@ -92,7 +92,7 @@ public:
     ANTCharEntity *m_pReservedFor; // 0x2E0: the ghost it is reserved for
     TFLOAT m_fFidgetTime;         // 0x2E4: the time before the next fidget
     TFLOAT m_fSummonTime;         // 0x2E8: the time before the next summon
-    TFLOAT m_fUnk2EC;         // 0x2EC: the ghost tests this time
+    TFLOAT m_fPossessDelay;         // 0x2EC: the ghost tests this time
     ANTCharEntity *m_pGhost;  // 0x2F0: the possessing ghost
     AZombieBaseSpawn m_oSpawn; // 0x2F4: the enemy to spawn
     TPString8 m_strTarget;    // 0x304

@@ -57,33 +57,33 @@ public:
     // Inline; the linker dropped the unit's out-of-line copy.
     TINT GetUnk410() const TSTRIPPED;
 
-    TINT m_iUnk410;      // 0x410
-    TINT m_iUnk414;      // 0x414
-    TINT m_iUnk418;      // 0x418
-    TINT m_iUnk41C;      // 0x41C
-    TINT m_iUnk420;      // 0x420
+    TINT m_iPhase;      // 0x410
+    TINT m_iShakeStep;      // 0x414
+    TINT m_iStateAnimationPlaying;      // 0x418
+    TINT m_iRecharging;      // 0x41C
+    TINT m_iRightFootBone;      // 0x420
     TINT m_iMainBone;      // 0x424
-    TINT m_iUnk428;      // 0x428
+    TINT m_iHitsSinceLanding;      // 0x428
     TINT m_iDamageLeft;      // 0x42C
     TINT m_iWaypoint;      // 0x430
-    TFLOAT m_fUnk434;    // 0x434
-    TFLOAT m_fUnk438;    // 0x438
-    TFLOAT m_fUnk43C;    // 0x43C
-    TFLOAT m_fUnk440;    // 0x440
-    TFLOAT m_fUnk444;    // 0x444
-    TFLOAT m_fUnk448;    // 0x448
-    TFLOAT m_fUnk44C;    // 0x44C
+    TFLOAT m_fPhaseTime;    // 0x434
+    TFLOAT m_fBombHoldTime;    // 0x438
+    TFLOAT m_fIdleDelay;    // 0x43C
+    TFLOAT m_fShakeTime;    // 0x440
+    TFLOAT m_fJumpTime;    // 0x444
+    TFLOAT m_fHealTimer;    // 0x448
+    TFLOAT m_fShakeStepTime;    // 0x44C
     AFleabotShockwave m_aLegs[2]; // 0x450, 0x4B0
     AProjectileFleabotBossBomb *m_pBomb; // 0x510
     ANTWorldEntity *m_apWaypoints[5]; // 0x514..0x527
-    ANTWorldEntity *m_apUnk528[2];    // 0x528, 0x52C
+    ANTWorldEntity *m_apHomeWaypoints[2];    // 0x528, 0x52C
     AGroundParticle m_oGroundParticle; // 0x530
-    TRef<AModelInstance> m_oUnk5A0; // 0x5A0
+    TRef<AModelInstance> m_oChargeUpEffect; // 0x5A0
     TRef<AModelInstance> m_pImpactModel; // 0x5A4
-    TINT m_iUnk5A8;          // 0x5A8
-    TINT m_iUnk5AC;          // 0x5AC
+    TINT m_iChargeUpBone;          // 0x5A8
+    TINT m_iOriginBone;          // 0x5AC
 };
 
-inline TINT AFleabotBoss::GetUnk410() const { return m_iUnk410; }
+inline TINT AFleabotBoss::GetUnk410() const { return m_iPhase; }
 
 #endif

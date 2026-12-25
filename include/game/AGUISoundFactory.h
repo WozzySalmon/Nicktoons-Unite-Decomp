@@ -40,7 +40,7 @@ public:
 
     typedef TSortedArray<TUnk7F035610, SortResults> SoundArray;
 
-    SoundArray m_oUnk4; // 0x4
+    SoundArray m_oSounds; // 0x4
 };
 
 #endif

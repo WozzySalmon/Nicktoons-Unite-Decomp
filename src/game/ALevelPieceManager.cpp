@@ -54,7 +54,7 @@ public:
 static T2SList<ALoadedPiece> s_oFreeLoaded;
 static T2SList<ALoadingPiece> s_oFreeLoading;
 
-ALevelPieceManager::ALevelPieceManager() : m_oAreas(&g_oGlobalAllocator, 0x40, 0x3C), m_pCurrent(TNULL), m_iUpdateState(0), m_iUnk50(1)
+ALevelPieceManager::ALevelPieceManager() : m_oAreas(&g_oGlobalAllocator, 0x40, 0x3C), m_pCurrent(TNULL), m_iUpdateState(0), m_iPaused(1)
 {
 }
 
@@ -120,7 +120,7 @@ TBOOL ALevelPieceManager::UpdateLoading()
         oCur = oNext;
         oNext++;
         ALoadingPiece *pNode = oCur;
-        if (pNode->m_pEntry->m_iUnk4C == 0) {
+        if (pNode->m_pEntry->m_iFromFile == 0) {
             m_oLoading.Erase(oCur);
             s_oFreeLoading.PushBack(oCur);
             ALoadedPiece *pLoaded = static_cast<ALoadedPiece *>(s_oFreeLoaded.PopBack());
@@ -148,7 +148,7 @@ void ALevelPieceManager::Update(void *a_pUnk)
         return;
     if (m_iUpdateState == 2)
         m_iUpdateState = 1;
-    if (m_iUnk50 != 0)
+    if (m_iPaused != 0)
         return;
     FindVisibleAreas(&m_oVisible, a_pUnk);
     if (m_oVisible.Size() == 0)

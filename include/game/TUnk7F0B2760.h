@@ -16,8 +16,8 @@ public:
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit);
 
     TBOOL m_bBlocked; // 0x4: set when a blocker was hit
-    TINT m_iUnk08;  // 0x8
-    TINT m_iUnk0C;  // 0xC
+    TINT m_iAllowsIntoArea;  // 0x8
+    TINT m_iAllowsOutOfArea;  // 0xC
 };
 
 #endif

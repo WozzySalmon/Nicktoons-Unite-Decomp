@@ -41,7 +41,7 @@ AShieldBob::AShieldBob(void *a_pUnk)
         m_aModel[i]->SetBlendModeAlpha();
         m_aModel[i]->SetFXMaterialFlag(1);
     }
-    m_iUnk170 = 0x4A;
+    m_iHumCue = 0x4A;
 }
 
 

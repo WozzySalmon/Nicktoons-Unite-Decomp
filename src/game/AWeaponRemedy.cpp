@@ -51,18 +51,18 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
     , m_pEffect2(TNULL)
     , m_pEmitter(TNULL)
     , m_pGlowModel(TNULL)
-    , m_oUnk90(
+    , m_oGlowScale(
           AGameplayData::ms_pSingleton->m_pEffects->m_fRemedySwing,
           AGameplayData::ms_pSingleton->m_pEffects->m_fRemedySwingPull,
           30.0f)
     , m_pAnimatable(TNULL)
     , m_pAnimation(TNULL)
-    , m_pUnkB0(TNULL)
-    , m_pUnkB4(TNULL)
+    , m_pLoopAnimation(TNULL)
+    , m_pIdleAnimation(TNULL)
     , m_iRemedyState(0)
-    , m_iUnkC0(0)
-    , m_fUnkC4(0.0f)
-    , m_fUnkC8(0.0f)
+    , m_iActive(0)
+    , m_fHealTime(0.0f)
+    , m_fEffectDelay(0.0f)
 {
 
     AAnimatableObjectManagerView *pManager = AAnimatableObjectManagerView::ms_pSingleton;
@@ -120,8 +120,8 @@ void AWeaponRemedy::OnOpened()
 {
     if (m_iRemedyState == 2) {
         m_iRemedyState = 1;
-        m_fUnkC8 = 0.0f;
-        m_fUnkCC = AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyStartTime;
+        m_fEffectDelay = 0.0f;
+        m_fStartTime = AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyStartTime;
     }
 }
 
@@ -141,18 +141,18 @@ void AWeaponRemedy::CancelRemedy()
 
 void AWeaponRemedy::SetOwner(void *a_pEntity)
 {
-    m_iUnkBC = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
+    m_iLocatorBone = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
     m_pEntity = a_pEntity;
 }
 
 void AWeaponRemedy::SetLocatorBone(TINT a_iUnk)
 {
-    m_iUnkBC = a_iUnk;
+    m_iLocatorBone = a_iUnk;
 }
 
 void AWeaponRemedy::ResetLocatorBone()
 {
-    m_iUnkBC = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
+    m_iLocatorBone = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
 }
 
 void AWeaponRemedy::UpdateGlowBillboard()
@@ -162,11 +162,11 @@ void AWeaponRemedy::UpdateGlowBillboard()
 
 void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnkC0 != 0) {
+    if (m_iActive != 0) {
         TMatrix44 oMat;
         {
             TRef<AModelInstance> oModel(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
-            oModel->GetBoneMatrix(m_iUnkBC, oMat);
+            oModel->GetBoneMatrix(m_iLocatorBone, oMat);
         }
 
         oMat.RotateZ2(g_fPi);
@@ -181,7 +181,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
             m_oGroundParticle.UpdateAt(oMat.GetTranslation(), a_fDeltaTime);
 
         {
-            AOscillatingValue *pGlow = &m_oUnk90;
+            AOscillatingValue *pGlow = &m_oGlowScale;
             pGlow->Update(a_fDeltaTime);
 
             TFLOAT f118 = AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyGlowWidth;
@@ -208,8 +208,8 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
             }
             break;
         case 1: {
-            m_fUnkC4 += a_fDeltaTime;
-            if (m_fUnkC4 >= 0.5f) {
+            m_fHealTime += a_fDeltaTime;
+            if (m_fHealTime >= 0.5f) {
                 TUINT32 uCount;
                 AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(
                     &((ANTWorldEntity *)m_pEntity)->m_vTranslation, 2.0f, &uCount, TNULL, 0, 500, 0);
@@ -220,29 +220,29 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
                         APowerupEffectManager::ms_pSingleton->StartEffect(5, pPlayer);
                         switch (iLevel) {
                         case 0:
-                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pWeapons->m_iRemedyLife1 * m_fUnkC4));
+                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pWeapons->m_iRemedyLife1 * m_fHealTime));
                             break;
                         case 1:
-                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pWeapons->m_iRemedyLife2 * m_fUnkC4));
+                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pWeapons->m_iRemedyLife2 * m_fHealTime));
                             break;
                         case 2:
-                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pWeapons->m_iRemedyLife3 * m_fUnkC4));
+                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pWeapons->m_iRemedyLife3 * m_fHealTime));
                             break;
                         }
                     }
                 }
                 ((APlayerEntity *)m_pEntity)
-                    ->AddEnergy(-(TINT)(AWeaponManager::ms_pSingleton->GetEnergyCost(GetWeaponType(), 1) * m_fUnkC4));
-                m_fUnkC4 = 0.0f;
+                    ->AddEnergy(-(TINT)(AWeaponManager::ms_pSingleton->GetEnergyCost(GetWeaponType(), 1) * m_fHealTime));
+                m_fHealTime = 0.0f;
             }
 
-            m_fUnkC8 -= a_fDeltaTime;
-            if (m_fUnkC8 <= 0.0f) {
+            m_fEffectDelay -= a_fDeltaTime;
+            if (m_fEffectDelay <= 0.0f) {
                 // DEADLOCAL: nothing touches 0x60-0x9F of the original's frame; the
                 // type and name are guesses.
                 TMatrix44 mUnused;
                 TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-                m_fUnkC8 = pRandom->GetFloatMinMax(AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyMinTime,
+                m_fEffectDelay = pRandom->GetFloatMinMax(AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyMinTime,
                                                    AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyMaxTime);
                 TFLOAT fRangeX = AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyRangeX;
                 TFLOAT fRangeZ = AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyRangeZ;
@@ -275,12 +275,12 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
                 m_pEmitter->m_pData->SetVelocity(vDir);
             }
 
-            if (m_fUnkCC > 0.0f) {
-                m_fUnkCC -= a_fDeltaTime;
-                if (m_fUnkCC <= 0.0f)
+            if (m_fStartTime > 0.0f) {
+                m_fStartTime -= a_fDeltaTime;
+                if (m_fStartTime <= 0.0f)
                     m_pEffect2 = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(
                         g_strRemedyRain, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
-                if (m_fUnkCC > 0.0f)
+                if (m_fStartTime > 0.0f)
                     break;
             }
             if (m_pEffect2 != TNULL) {
@@ -298,10 +298,10 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
 
 void AWeaponRemedy::SetRemedyActive(TINT a_iUnk)
 {
-    m_iUnkC0 = a_iUnk;
+    m_iActive = a_iUnk;
     if (a_iUnk == 1) {
         m_pAnimatable->PlayAnimation(g_strAnimIdle);
-        m_fUnkC4 = -AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyStartTime;
+        m_fHealTime = -AGameplayData::ms_pSingleton->m_pEffects->m_fRemedyStartTime;
         return;
     }
     SetRemedyVisible(0);
@@ -342,7 +342,7 @@ void AWeaponRemedy::StartHealBeam()
 
 void AWeaponRemedy::SetRemedyVisible(TINT a_iUnk)
 {
-    if (a_iUnk == 1 && m_iUnkC0 == 1) {
+    if (a_iUnk == 1 && m_iActive == 1) {
         m_pAnimatable->SetVisible(1);
         return;
     }
@@ -353,16 +353,16 @@ void AWeaponRemedy::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
-    m_pUnkB4 = new ANamedAnimation(&g_oGlobalAllocator);
+    m_pIdleAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oUnk;
     oUnk.m_iUnk10 = 0;
-    m_pUnkB4->Create(&g_strAnimIdle, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
-    pSet->AddAnimation(m_pUnkB4);
+    m_pIdleAnimation->Create(&g_strAnimIdle, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
+    pSet->AddAnimation(m_pIdleAnimation);
 
-    m_pUnkB0 = new ANamedAnimation(&g_oGlobalAllocator);
+    m_pLoopAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     oUnk.m_iUnk10 = 0;
-    m_pUnkB0->Create(&g_strAnimLoop, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
-    pSet->AddAnimation(m_pUnkB0);
+    m_pLoopAnimation->Create(&g_strAnimLoop, m_pAnimatable->GetModelRef()->GetSkeleton(), oUnk);
+    pSet->AddAnimation(m_pLoopAnimation);
 
     m_pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     oUnk.m_iUnk10 = 0;

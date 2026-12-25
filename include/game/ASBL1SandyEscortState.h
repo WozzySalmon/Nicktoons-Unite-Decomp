@@ -24,13 +24,13 @@ public:
     void Unk7F01F8B4(const TMatrix44 &a_rcTransform) __asm__("SetShakeMatrix__7ACameraRC9TMatrix44");
 
     TUINT8 m_aUnk00[0x10];  // 0x00..0x0F
-    TVector3 m_vecUnk10;    // 0x10: camera direction
+    TVector3 m_vecRight;    // 0x10: camera direction
     TUINT8 m_aUnk1C[0x14];  // 0x1C..0x2F
-    TVector3 m_vecUnk30;    // 0x30: camera direction
+    TVector3 m_vecForward;    // 0x30: camera direction
     TUINT8 m_aUnk3C[0x4];   // 0x3C..0x3F
     TVector4 m_vecUnk40;    // 0x40
     TUINT8 m_aUnk50[0x48];  // 0x50..0x97
-    TFLOAT m_fUnk98;        // 0x98
+    TFLOAT m_fFOV;        // 0x98
     TUINT8 m_aUnk9C[0x14]; // 0x9C
     TVector4 m_aBoxes[4]; // 0xB0: read by APlayerBehaviour
 };

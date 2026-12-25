@@ -70,9 +70,9 @@ AGhostPirate::AGhostPirate()
     }
 
     m_iUnk410 = 0;
-    m_uiUnk420 = 0xBED5E4FF;
-    m_iUnk414 = 1;
-    m_fUnk424 = 0.4f;
+    m_uiRibbonColour = 0xBED5E4FF;
+    m_iCanPossess = 1;
+    m_fRibbonScale = 0.4f;
 
     TINT iTuning = AGhostPirateData::ms_pSingleton->m_iHealth;
     pChar->m_iHealth = iTuning;
@@ -189,7 +189,7 @@ void AGhostPirate::MeleeSwing()
     m_iTargetIsShield = 0;
 
     TBOOL bHit = MeleeAttack(static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->GetFacing(),
-                             AGhostPirateData::ms_pSingleton->m_fUnk08, Unk7F312390(DegreesToRadians(180.0f)),
+                             AGhostPirateData::ms_pSingleton->m_fMeleeRange, Unk7F312390(DegreesToRadians(180.0f)),
                              0x45, 1, TVector4::VEC_ZERO);
     if (bHit) {
         if (m_iTargetIsShield != 0)
@@ -204,7 +204,7 @@ void AGhostPirate::MeleeSwing()
             TVector2 vScale(0.2f, 0.2f);
             ((AZombieMotorView *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->SetStick(vScale, 0.7f);
             AZombieMotorView *pMotor = (AZombieMotorView *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor;
-            pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
+            pMotor->m_fSpeed = pMotor->m_vVelocity.MagnitudeXZ();
         }
     }
 }
@@ -389,7 +389,7 @@ void AGhostPirate::SetStunned(TINT a_iUnk)
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
 
     if (a_iUnk != 0) {
-        m_fAttackTime = AGhostPirateData::ms_pSingleton->m_fUnk0C;
+        m_fAttackTime = AGhostPirateData::ms_pSingleton->m_fStunnedAttackTime;
         ((AEnemy *)this)->SetStunEffect(1);
         return;
     }

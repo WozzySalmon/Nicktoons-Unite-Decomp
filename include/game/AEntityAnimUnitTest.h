@@ -23,7 +23,7 @@ public:
     static TFLOAT UnkStripped1() TSTRIPPED;
     static void UnkStripped2() TSTRIPPED;
 
-    TFLOAT m_fUnkD0;         // 0xD0: the lower bound of the carried position
+    TFLOAT m_fGroundHeight;         // 0xD0: the lower bound of the carried position
     TUINT8 m_aUnkD4[0xC];    // 0xD4..0xDF
 };
 

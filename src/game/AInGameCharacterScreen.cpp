@@ -67,10 +67,10 @@ void AInGameCharacterScreen::ShowCharacterMessage(const TWCHAR *a_wszText, TINT 
         // The material is read first; each corner's UV pair is copied
         // through TVector2's array constructor (a load and a store per float).
         T2GUIMaterial *pMaterial = pSection->GetMaterial();
-        TVector2 v0(&pSection->m_fUnk1C);
-        TVector2 v1(&pSection->m_fUnk24);
-        TVector2 v2(&pSection->m_fUnk2C);
-        TVector2 v3(&pSection->m_fUnk34);
+        TVector2 v0(&pSection->m_fU0);
+        TVector2 v1(&pSection->m_fU1);
+        TVector2 v2(&pSection->m_fU2);
+        TVector2 v3(&pSection->m_fU3);
         m_pHolder->SetTextureAndUVs(pMaterial, &v0.x, &v1.x, &v2.x, &v3.x);
         m_pHolder->m_uiFlags |= 1;
     }

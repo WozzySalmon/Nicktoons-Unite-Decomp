@@ -35,8 +35,8 @@ AProjectileCrockerSeekerMissile::~AProjectileCrockerSeekerMissile() {}
 
 void AProjectileCrockerSeekerMissile::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_fUnk58 = 0.0f;
-    m_fUnk5C = 0.0f;
+    m_fFlyTime = 0.0f;
+    m_fTrailTime = 0.0f;
     m_vPosition = a_rUnk10;
     m_vVelocity = a_rUnk20;
     m_iActive = 1;
@@ -66,12 +66,12 @@ static inline APlayerEntity &AsPlayer(TObject &a_rObject) { return static_cast<A
 
 void AProjectileCrockerSeekerMissile::Update(TFLOAT a_fDeltaTime)
 {
-    TVector4 oVector(m_pUnk54->m_vTranslation);
-    TVector4 *pVector = m_pUnk54->GetHalfSize();
+    TVector4 oVector(m_pTarget->m_vTranslation);
+    TVector4 *pVector = m_pTarget->GetHalfSize();
     oVector.y -= pVector->y * 0.5f;
 
-    m_fUnk5C += a_fDeltaTime;
-    if (m_fUnk5C > 0.25f)
+    m_fTrailTime += a_fDeltaTime;
+    if (m_fTrailTime > 0.25f)
         StartHoming(oVector);
     TFLOAT fAngle = 450.0f;
     UpdateHoming(a_fDeltaTime, fAngle * 0.0174532942f, 10.0f, oVector, 8.0f);
@@ -109,8 +109,8 @@ void AProjectileCrockerSeekerMissile::Update(TFLOAT a_fDeltaTime)
         }
     }
 
-    m_fUnk58 += a_fDeltaTime;
-    if (m_fUnk58 > g_pBossData->m_pTuning->m_fSeekerMissileTime)
+    m_fFlyTime += a_fDeltaTime;
+    if (m_fFlyTime > g_pBossData->m_pTuning->m_fSeekerMissileTime)
         Finish();
 }
 
@@ -152,7 +152,7 @@ AProjectileCrockerSeekerMissile *AHomingMissile::GetMissile()
 void AHomingMissile::StartHoming(const TVector4 &a_rVector)
 {
     if (m_iHoming == 0) {
-        GetPitchAndYaw(&m_fUnk00, &m_fUnk04, GetMissile()->m_vVelocity, a_rVector,
+        GetPitchAndYaw(&m_fPitch, &m_fYaw, GetMissile()->m_vVelocity, a_rVector,
                     GetMissile()->m_vPosition);
         m_iHoming = 1;
     }
@@ -162,7 +162,7 @@ void AHomingMissile::UpdateHoming(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, const T
 {
     if (m_iHoming != 0) {
         TVector4 oVector(GetMissile()->m_vVelocity);
-        SteerTo(&m_fUnk00, &m_fUnk04, oVector, a_f1, a_f2, a_rVector,
+        SteerTo(&m_fPitch, &m_fYaw, oVector, a_f1, a_f2, a_rVector,
                     GetMissile()->m_vPosition, a_f3, a_f4);
         GetMissile()->m_vVelocity = oVector;
     }

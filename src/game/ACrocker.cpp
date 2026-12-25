@@ -231,7 +231,7 @@ ACrocker::ACrocker()
     , m_iEffectKind(0)
     , m_fRechargeTime(0.0f)
     , m_iPelvisBone(-1)
-    , m_oUnk570(0.0f, 1.33f)
+    , m_oRechargeFade(0.0f, 1.33f)
     , m_iRightFootBone(-1)
     , m_iLeftFootBone(-1)
     , m_pShieldEffectA(TNULL)
@@ -239,7 +239,7 @@ ACrocker::ACrocker()
     , m_oWanderOffset(1.2f, 3.0f, 0.3f, 30.0f)
     , m_bUnk630(TTRUE)
     , m_iUnk634(0)
-    , m_iUnk638(0)
+    , m_iStageComplete(0)
     , m_pWaypoints(TNULL)
     , m_pWaypointSearch(TNULL)
     , m_iSoundCue(-1)
@@ -289,8 +289,8 @@ ACrocker::ACrocker()
     m_oWanderOffset.Reset();
     CreateVoice();
     Unk7F0C3BF4(0x25B);
-    SetIdleSound(AVoiceData::ms_pSingleton->m_pUnkC->m_iUnk00, AVoiceData::ms_pSingleton->m_pUnkC->m_fUnk04,
-                AVoiceData::ms_pSingleton->m_pUnkC->m_fUnk08);
+    SetIdleSound(AVoiceData::ms_pSingleton->m_pCrocker->m_iIdleChance, AVoiceData::ms_pSingleton->m_pCrocker->m_fMinIdleDelay,
+                AVoiceData::ms_pSingleton->m_pCrocker->m_fMaxIdleDelay);
 }
 
 ACrocker::~ACrocker()
@@ -396,12 +396,12 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
         StopWandEffect();
         ((ACrockerBehaviour *)m_oComponents.GetBehaviour())->GetWaypointPosition(vMove);
         vMove -= m_vAimPoint;
-        m_fUnk550 += a_fDeltaTime * 15.0f;
-        if (m_fUnk550 > 10.0f)
-            m_fUnk550 = 10.0f;
+        m_fFlySpeed += a_fDeltaTime * 15.0f;
+        if (m_fFlySpeed > 10.0f)
+            m_fFlySpeed = 10.0f;
         TFLOAT fSpeed = vMove.Magnitude() * 4.0f + 1.0f;
-        if (fSpeed > m_fUnk550)
-            fSpeed = m_fUnk550;
+        if (fSpeed > m_fFlySpeed)
+            fSpeed = m_fFlySpeed;
         vMove.ClampLength(fSpeed * a_fDeltaTime);
         vMove.Add(m_vAimPoint);
         vMove.w = 1.0f;
@@ -412,30 +412,30 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
     case 0x94: {
         m_oWanderOffset.Update(a_fDeltaTime);
         TVector4 vMove = m_vAimDirection;
-        vMove -= m_vUnk5A0;
+        vMove -= m_vFallTarget;
         TFLOAT fSpeed = vMove.Magnitude() + 1.0f;
         if (fSpeed > 6.0f)
             fSpeed = 6.0f;
         vMove.ClampLength(fSpeed * a_fDeltaTime);
-        vMove.Add(m_vUnk5A0);
+        vMove.Add(m_vFallTarget);
         vMove.w = 1.0f;
-        m_vUnk5A0 = vMove;
+        m_vFallTarget = vMove;
 
         // The reference gives the original's copy order (x direct, the rest
         // through a pointer).
-        const TVector4 &rcOffset = m_oWanderOffset.m_vUnk20;
+        const TVector4 &rcOffset = m_oWanderOffset.m_vOffset;
         TVector4 vOffset = rcOffset;
         vOffset.x *= 5.0f;
         TMatrix44 oMatrix = GetTransform();
         TMatrix44::RotateVector(vOffset, oMatrix, vOffset);
         GetModelRef(this)->GetBoneMatrix(m_iRightFootBone, oMatrix);
         TVector4 vUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);
-        m_vUnk600.Add(vUp * a_fDeltaTime * 30.0f);
-        m_vUnk600.ClampLength(10.0f);
+        m_vFallVelocity.Add(vUp * a_fDeltaTime * 30.0f);
+        m_vFallVelocity.ClampLength(10.0f);
         TVector4 vScale;
         vScale.Set(2.0f, 0.5f, 0.5f, 1.0f);
         TMatrix44::RotateVector(vScale, GetTransform(), vScale);
-        TVector4 vVelocity = m_vUnk600;
+        TVector4 vVelocity = m_vFallVelocity;
         vVelocity.y *= 0.5f;
         m_vAimPoint.Add((vVelocity + vScale) * a_fDeltaTime);
         break;
@@ -473,12 +473,12 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
         StopWandEffect();
         GetRechargePoint(vMove);
         vMove -= m_vAimPoint;
-        m_fUnk550 += a_fDeltaTime * 15.0f;
-        if (m_fUnk550 > 10.0f)
-            m_fUnk550 = 10.0f;
+        m_fFlySpeed += a_fDeltaTime * 15.0f;
+        if (m_fFlySpeed > 10.0f)
+            m_fFlySpeed = 10.0f;
         TFLOAT fSpeed = vMove.Magnitude() * 4.0f + 1.0f;
-        if (fSpeed > m_fUnk550)
-            fSpeed = m_fUnk550;
+        if (fSpeed > m_fFlySpeed)
+            fSpeed = m_fFlySpeed;
         vMove.ClampLength(fSpeed * a_fDeltaTime);
         vMove.Add(m_vAimPoint);
         vMove.w = 1.0f;
@@ -489,12 +489,12 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
         StopWandEffect();
         TVector4 vMove = m_vStrafePoint;
         vMove -= m_vAimPoint;
-        m_fUnk550 += a_fDeltaTime * 15.0f;
-        if (m_fUnk550 > 10.0f)
-            m_fUnk550 = 10.0f;
+        m_fFlySpeed += a_fDeltaTime * 15.0f;
+        if (m_fFlySpeed > 10.0f)
+            m_fFlySpeed = 10.0f;
         TFLOAT fSpeed = vMove.Magnitude() * 4.0f + 1.0f;
-        if (fSpeed > m_fUnk550)
-            fSpeed = m_fUnk550;
+        if (fSpeed > m_fFlySpeed)
+            fSpeed = m_fFlySpeed;
         vMove.ClampLength(fSpeed * a_fDeltaTime);
         vMove.Add(m_vAimPoint);
         vMove.w = 1.0f;
@@ -504,7 +504,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
     case 0x9F: {
         TVector4 vMove = m_vStrafePoint + m_vStrafeDirection * m_fStrafeDistance;
         m_vAimPoint = vMove;
-        if (m_iUnk664)
+        if (m_iStrafeStarted)
             m_fStrafeDistance += a_fDeltaTime * 13.0f;
         break;
     }
@@ -535,8 +535,8 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
     m_pCollision->m_vCentre = vPosition;
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
     CheckStageComplete();
-    if (m_fUnk66C > 0.0f)
-        m_fUnk66C -= a_fDeltaTime;
+    if (m_fStageTime > 0.0f)
+        m_fStageTime -= a_fDeltaTime;
 }
 
 // Slot 144: while the boss is busy, it turns to face the arena's centre.
@@ -544,7 +544,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
 // (fneg) where this subtracts it from 0, and orders the stores differently.
 void ACrocker::UpdateFacing(TFLOAT a_fDeltaTime)
 {
-    if (m_bUnk668) {
+    if (m_bFacingLocked) {
         TVector4 vDirection;
         GetPosition(vDirection);
         vDirection.x = 0.0f;
@@ -685,8 +685,8 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
         } else if (pFrame->m_strName == s_strCrockerPowerdrainfireright.m_oString) {
             FireMissile(1);
         } else if (pFrame->m_strName == s_strCrockerStrafebegincharge.m_oString) {
-            m_iUnk664 = 1;
-            SayMaybe(0x25C, AVoiceData::ms_pSingleton->m_pUnkC->m_iUnk0C);
+            m_iStrafeStarted = 1;
+            SayMaybe(0x25C, AVoiceData::ms_pSingleton->m_pCrocker->m_iSayChance1);
         }
         break;
     case 0x99:
@@ -715,7 +715,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
                     ((AProjectileCrockerSpawnGrunt *)pShot)->LaunchAt(vTarget);
                     pShot->m_pUnk40 = this;
                     StartWandEffect(3);
-                    SayMaybe(0x25D, AVoiceData::ms_pSingleton->m_pUnkC->m_iUnk10);
+                    SayMaybe(0x25D, AVoiceData::ms_pSingleton->m_pCrocker->m_iSayChance2);
                 }
             }
         }
@@ -770,7 +770,7 @@ void ACrocker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntr
 // right vector with r10, r11 and r9 instead of r11, r9 and r10.
 void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
 {
-    m_bUnk668 = TTRUE;
+    m_bFacingLocked = TTRUE;
     switch (a_iState) {
     case 0x93:
         // Falls back from the aim point, away from where it faces.
@@ -781,12 +781,12 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
         m_vAimDirection.w = 1.0f;
         m_pHover->Stop();
         m_oWanderOffset.Reset();
-        m_vUnk5A0 = m_vAimPoint;
-        m_vUnk600 = TVector4::VEC_ZERO;
+        m_vFallTarget = m_vAimPoint;
+        m_vFallVelocity = TVector4::VEC_ZERO;
         break;
     case 0x95:
         m_pHover->Start();
-        m_fUnk550 = 0.0f;
+        m_fFlySpeed = 0.0f;
         break;
     case 0x97:
         m_aiPlayerSlots[0] = -1;
@@ -805,7 +805,7 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
         m_iAction = 0;
         m_bUnk630 = TTRUE;
         m_pHover->Start();
-        m_bUnk668 = TFALSE;
+        m_bFacingLocked = TFALSE;
         break;
     case 1: {
         // Flies left or right, whichever side the behaviour's target is on.
@@ -822,7 +822,7 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
             m_iAction = 2;
         else
             m_iAction = 1;
-        m_fUnk550 = 0.0f;
+        m_fFlySpeed = 0.0f;
         m_pHover->Start();
         break;
     }
@@ -842,8 +842,8 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
         TFLOAT fDrop = 5.0f;
         if (m_iStage == 2)
             fDrop += fDrop;
-        m_bUnk668 = TFALSE;
-        m_fUnk63C = m_vTranslation.y - fDrop;
+        m_bFacingLocked = TFALSE;
+        m_fTargetHeight = m_vTranslation.y - fDrop;
         break;
     }
     case 0x9D:
@@ -852,7 +852,7 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
             GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
         RestoreLife();
         SetStageValves(1);
-        m_bUnk668 = TFALSE;
+        m_bFacingLocked = TFALSE;
         break;
     case 0x9E:
         PickStrafeLine(m_vStrafePoint, m_vStrafeDirection);
@@ -861,15 +861,15 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
         break;
     case 0x9F:
         m_fStrafeDistance = 0.0f;
-        m_iUnk664 = 0;
-        m_bUnk668 = TFALSE;
+        m_iStrafeStarted = 0;
+        m_bFacingLocked = TFALSE;
         break;
     case 0xA0:
-        m_bUnk668 = TFALSE;
+        m_bFacingLocked = TFALSE;
         m_fStrafeSpeed = 13.0f;
         break;
     case 0x9C: {
-        m_bUnk668 = TFALSE;
+        m_bFacingLocked = TFALSE;
         SetFacingDirection(TVector4(0.0f, 0.0f, 1.0f, 1.0f));
         MoveBelowRechargePoint();
         break;
@@ -1016,7 +1016,7 @@ void ACrocker::CheckStageComplete()
     FindStageValves(&iCount, apValves);
     TINT iOpen = 0;
     for (TINT i = 0; i < iCount; i++) {
-        if (((APropCrockerValve *)apValves[i])->m_iUnk178 == 1)
+        if (((APropCrockerValve *)apValves[i])->m_iOpened == 1)
             iOpen++;
     }
     if (iOpen < iCount)
@@ -1028,8 +1028,8 @@ void ACrocker::CheckStageComplete()
             new ACrockerCutSceneState(this));
         break;
     case 2:
-        if (m_iUnk638 == 0) {
-            m_iUnk638 = 1;
+        if (m_iStageComplete == 0) {
+            m_iStageComplete = 1;
             TString8 sName("L11_CS2");
             AGameStateController::ms_pSingleton->Unk7F011918(new ASSeqState(sName, 1));
             SetHoverSound(TFALSE);
@@ -1134,7 +1134,7 @@ void ACrocker::SetStageValves(TINT a_iUnk)
         ((APropCrockerValve *)apValves[i])->SetShielded(a_iUnk);
 }
 
-TBOOL ACrocker::HasReachedHeight() const { return m_vAimPoint.y <= m_fUnk63C; }
+TBOOL ACrocker::HasReachedHeight() const { return m_vAimPoint.y <= m_fTargetHeight; }
 
 TBOOL ACrocker::IsAtRechargePoint() const
 {
@@ -1202,9 +1202,9 @@ TBOOL ACrocker::IsAtStrafeEnd() const { return (m_vAimPoint - m_vStrafePoint).Ma
 
 TBOOL ACrocker::IsStrafeDone() const { return m_fStrafeDistance >= 40.0f; }
 
-void ACrocker::SetStageTime(TFLOAT a_fValue) { m_fUnk66C = a_fValue; }
+void ACrocker::SetStageTime(TFLOAT a_fValue) { m_fStageTime = a_fValue; }
 
-TBOOL ACrocker::IsStageTimeUp() const { return m_fUnk66C <= 0.0f; }
+TBOOL ACrocker::IsStageTimeUp() const { return m_fStageTime <= 0.0f; }
 
 // Fires a missile from the wand in a_iHand (0 or 1) along the strafe
 // direction, curving it sideways.
@@ -1263,48 +1263,48 @@ void ACrocker::MoveBelowRechargePoint()
 
 AHoverOffset::AHoverOffset()
 {
-    m_fUnk0 = 0.0f;
-    m_fUnk4 = 0.0f;
-    m_fUnk8 = 0.0f;
-    m_iUnkC = 0;
+    m_fAngle1 = 0.0f;
+    m_fAngle2 = 0.0f;
+    m_fStrength = 0.0f;
+    m_iHovering = 0;
 }
 
 void AHoverOffset::Update(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnkC) {
+    switch (m_iHovering) {
     case 0:
-        m_fUnk8 -= a_fDeltaTime;
-        if (m_fUnk8 < 0.0f)
-            m_fUnk8 = 0.0f;
+        m_fStrength -= a_fDeltaTime;
+        if (m_fStrength < 0.0f)
+            m_fStrength = 0.0f;
         break;
     case 1:
-        m_fUnk8 += a_fDeltaTime;
-        if (m_fUnk8 > 1.0f)
-            m_fUnk8 = 1.0f;
+        m_fStrength += a_fDeltaTime;
+        if (m_fStrength > 1.0f)
+            m_fStrength = 1.0f;
         break;
     }
-    m_fUnk0 += a_fDeltaTime * lbl_801973F8;
+    m_fAngle1 += a_fDeltaTime * lbl_801973F8;
     TFLOAT fTwoPi = g_fPi * 2.0f;
-    if (m_fUnk0 > fTwoPi)
-        m_fUnk0 -= fTwoPi;
-    m_fUnk4 += a_fDeltaTime * lbl_801973FC;
-    if (m_fUnk4 > fTwoPi)
-        m_fUnk4 -= fTwoPi;
+    if (m_fAngle1 > fTwoPi)
+        m_fAngle1 -= fTwoPi;
+    m_fAngle2 += a_fDeltaTime * lbl_801973FC;
+    if (m_fAngle2 > fTwoPi)
+        m_fAngle2 -= fTwoPi;
 }
 
 void AHoverOffset::GetOffset(TVector4 &a_rOut)
 {
-    Unk7F312518(m_fUnk0);
+    Unk7F312518(m_fAngle1);
     a_rOut.x = 0.0f;
-    a_rOut.y = Unk7F312518(m_fUnk4) * m_fUnk8 * 0.4f;
+    a_rOut.y = Unk7F312518(m_fAngle2) * m_fStrength * 0.4f;
     a_rOut.z = 0.0f;
     a_rOut.w = 1.0f;
 }
 
 // Helpers built from the object's state flags.
-void AHoverOffset::Start() { m_iUnkC = 1; }
+void AHoverOffset::Start() { m_iHovering = 1; }
 
-void AHoverOffset::Stop() { m_iUnkC = 0; }
+void AHoverOffset::Stop() { m_iHovering = 0; }
 
 // Slot 6, as ACalamitous's: a scripted sequence takes (a_iUnk1 != 0) or
 // gives back control. Taking it saves the transform and which components
@@ -1318,13 +1318,13 @@ TBOOL ACrocker::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             m_pActorSlot = ASSeqController::ms_pSingleton->TakeSlot();
             SetUnkB8Bit3(this, IsVisible());
             SetState(5, -1.0f);
-            m_pActorSlot->m_oUnk10 = GetTransform();
+            m_pActorSlot->m_oSavedTransform = GetTransform();
             SetVisible(1);
             m_iInstruction = 0;
             TINT i = 0;
             T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
             for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
-                m_pActorSlot->m_oUnk50.SetBit(i, it->m_iEnabled);
+                m_pActorSlot->m_oSavedComponents.SetBit(i, it->m_iEnabled);
                 it->SetEnabled(0);
                 i++;
             }
@@ -1336,12 +1336,12 @@ TBOOL ACrocker::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         TINT i = 0;
         T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
         for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
-            it->SetEnabled(m_pActorSlot->m_oUnk50.IsBitSet(i));
+            it->SetEnabled(m_pActorSlot->m_oSavedComponents.IsBitSet(i));
             i++;
         }
         if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
-            SetMatrix(m_pActorSlot->m_oUnk10);
-            TVector4 vDirection = m_pActorSlot->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
+            SetMatrix(m_pActorSlot->m_oSavedTransform);
+            TVector4 vDirection = m_pActorSlot->m_oSavedTransform.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
             SetFacingDirection(vDirection);
             m_oComponents.m_pMotor->SetFacing(vDirection);
@@ -1371,9 +1371,9 @@ void ACrocker::UpdateRechargeEffect(TFLOAT a_fDeltaTime)
     if (m_oRecharge564 && (m_oRecharge564->m_iFlags & 1)) {
         // A direct (not virtual) call through a reference keeps the
         // member's address in a register, as the original does.
-        ALinearPair &rFade = m_oUnk570;
+        ALinearPair &rFade = m_oRechargeFade;
         rFade.ALinearPair::Update(a_fDeltaTime);
-        m_oRecharge564->SetFXMeshValues(rFade.m_fUnk0, 0, rFade.m_fUnk4, 0);
+        m_oRecharge564->SetFXMeshValues(rFade.m_fValue1, 0, rFade.m_fValue2, 0);
         m_fRechargeTime += a_fDeltaTime;
         TFLOAT fAlpha = 0.0f;
         if (m_fRechargeTime <= 1.0f)
@@ -1518,7 +1518,7 @@ TFLOAT GetStageHeight(const ACrocker *a_pBoss)
 }
 
 ACrockerWaypoints::ACrockerWaypoints()
-    : m_iUnk0(0)
+    : m_iInitialised(0)
 {
 }
 
@@ -1529,17 +1529,17 @@ ACrockerWaypoints::~ACrockerWaypoints()
 
 void InitPointList(ACrockerWaypoints *a_pRecord, const TCHAR *a_szName)
 {
-    if (a_pRecord->m_iUnk0 == 0) {
+    if (a_pRecord->m_iInitialised == 0) {
         a_pRecord->m_iCount = 0;
         FillPointList(a_pRecord, a_szName);
-        a_pRecord->m_iUnk0 = 1;
+        a_pRecord->m_iInitialised = 1;
     }
 }
 
 void ResetPointList(ACrockerWaypoints *a_pRecord)
 {
-    if (a_pRecord->m_iUnk0)
-        a_pRecord->m_iUnk0 = 0;
+    if (a_pRecord->m_iInitialised)
+        a_pRecord->m_iInitialised = 0;
 }
 
 TINT GetNumPoints(const ACrockerWaypoints *a_pRecord) { return a_pRecord->m_iCount; }
@@ -1604,35 +1604,35 @@ TBOOL PickRandomPoint(AWaypointSearch *a_pRecord, TVector4 &a_rOut)
 
 AStrafePointTest::AStrafePointTest(const TVector4 &a_r1, const TVector4 &a_r2, const TVector4 &a_r3)
 {
-    m_vUnk10 = a_r1;
-    m_vUnk20 = a_r2;
-    m_vUnk30 = a_r3;
+    m_vStart = a_r1;
+    m_vEnd = a_r2;
+    m_vHalfSize = a_r3;
 }
 
 // Accepts a position unless the vertical plane through m_vUnk10 and it
 // separates m_vUnk10 from m_vUnk20 by more than the box m_vUnk30 allows.
 TBOOL AStrafePointTest::IsPositionAllowed(const TVector4 &a_rcPosition)
 {
-    TVector4 vDiff = a_rcPosition - m_vUnk10;
+    TVector4 vDiff = a_rcPosition - m_vStart;
     TVector4 vNormal;
     vNormal.CrossProduct(vDiff, TVector4::VEC_POSY);
     vNormal.Normalise();
-    TFLOAT fStart = m_vUnk10.DotProduct3(vNormal);
+    TFLOAT fStart = m_vStart.DotProduct3(vNormal);
     TVector4 vSide;
     vSide.CrossProduct(vNormal, TVector4::VEC_POSY);
-    TFLOAT fSideStart = vSide.DotProduct3(m_vUnk10);
+    TFLOAT fSideStart = vSide.DotProduct3(m_vStart);
     TFLOAT fSideEnd = vSide.DotProduct3(a_rcPosition);
     TVector4 vAbs;
     vAbs.Abs4(vNormal);
-    TFLOAT fExtent = vAbs.DotProduct3(m_vUnk30);
-    if (TMath::Abs(vNormal.DotProduct3(m_vUnk20) - fStart) > fExtent)
+    TFLOAT fExtent = vAbs.DotProduct3(m_vHalfSize);
+    if (TMath::Abs(vNormal.DotProduct3(m_vEnd) - fStart) > fExtent)
         return TTRUE;
     vAbs.Abs4(vSide);
-    fExtent = TMath::Abs(vAbs.DotProduct3(m_vUnk30));
-    TFLOAT fToStart = vSide.DotProduct3(m_vUnk20) - fSideStart;
+    fExtent = TMath::Abs(vAbs.DotProduct3(m_vHalfSize));
+    TFLOAT fToStart = vSide.DotProduct3(m_vEnd) - fSideStart;
     if (TMath::Abs(fToStart) > fExtent)
         return TTRUE;
-    TFLOAT fToEnd = vSide.DotProduct3(m_vUnk20) - fSideEnd;
+    TFLOAT fToEnd = vSide.DotProduct3(m_vEnd) - fSideEnd;
     if (TMath::Abs(fToEnd) > fExtent)
         return TTRUE;
     return fToStart * fToEnd > 0.0f;
@@ -1642,14 +1642,14 @@ TBOOL AStrafePointTest::IsPositionAllowed(const TVector4 &a_rcPosition)
 
 ACrockerCutSceneState::ACrockerCutSceneState(ACrocker *a_pBoss)
 {
-    m_pUnk64 = a_pBoss;
+    m_pBoss = a_pBoss;
 }
 
 ACrockerCutSceneState::~ACrockerCutSceneState() {}
 
 void ACrockerCutSceneState::OnFadeOutDone()
 {
-    StartNextStage(m_pUnk64);
+    StartNextStage(m_pBoss);
 }
 
 void ACrockerCutSceneState::OnFadeInStart()

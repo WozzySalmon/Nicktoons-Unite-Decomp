@@ -27,12 +27,12 @@ public:
 
     ANTWorldEntity *m_pShooter;          // 0x40
     TFLOAT m_fUnk44;                   // 0x44
-    TFLOAT m_fUnk48;                   // 0x48
+    TFLOAT m_fTrailTime;                   // 0x48
     TUINT8 m_aUnk4C[4];                // 0x4C
     TVector4 m_vLastFireCrack;                 // 0x50
-    TINT m_iUnk60;                     // 0x60
+    TINT m_iHasFireCrack;                     // 0x60
     AParticleEmitter *m_pEffect;         // 0x64: the projectile's effect
-    TFLOAT m_fUnk68;                   // 0x68
+    TFLOAT m_fEmitRemainder;                   // 0x68
     TUINT8 m_aUnk6C[4];                // 0x6C
     TMatrix44 m_aMatrices[20];         // 0x70: one per emitted particle
     TINT m_iNextMatrix;                    // 0x570: the next matrix's index

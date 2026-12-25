@@ -42,34 +42,34 @@ public:
     TBOOL IsInsideBox(TVector4 *a_pA, TVector4 *a_pB, TVector4 *a_pC);
 
     TVector4 m_vPropVelocity; // 0x170: zero in the parent's constructor
-    TINT m_iUnk180;     // 0x180: APropBomb's helper searches only when it is set
+    TINT m_iThrown;     // 0x180: APropBomb's helper searches only when it is set
     TFLOAT m_fObjectWeight;   // 0x184: "ObjectWeight"
     TINT m_iDamageEnemies;     // 0x188
     TINT m_iBreakOnThrow;     // 0x18C
-    TFLOAT m_fUnk190;   // 0x190
+    TFLOAT m_fWeight;   // 0x190
     ANTWorldEntity *m_pThrower; // 0x194: the player that threw an APropBomb
     TINT m_iPickupState;     // 0x198: the bomb's pickup state
-    TINT m_iUnk19C;     // 0x19C
-    TINT m_iUnk1A0;     // 0x1A0
-    TINT m_iUnk1A4;     // 0x1A4: APropBomb's helper reports this count
+    TINT m_iIgnoresThrower;     // 0x19C
+    TINT m_iHeldLook;     // 0x1A0
+    TINT m_iRespawns;     // 0x1A4: APropBomb's helper reports this count
     TINT m_iRespawnOnBreak;     // 0x1A8: "RespawnOnBreak"
     TUINT8 m_aUnk1AC[0x4]; // 0x1AC..0x1AF
     TMatrix44 m_oMat1B0; // 0x1B0: the identity matrix
     TINT m_iRespawnState;      // 0x1F0
     TFLOAT m_fRespawnTime;    // 0x1F4
-    TFLOAT m_fUnk1F8;    // 0x1F8
+    TFLOAT m_fDamping;    // 0x1F8
     TINT m_iCanBeThrown;      // 0x1FC: "CanBeThrown"
-    TFLOAT m_fUnk200;    // 0x200
-    TINT m_iUnk204;      // 0x204
+    TFLOAT m_fGroundFriction;    // 0x200
+    TINT m_iOnGround;      // 0x204
     ANTWorldEntity *m_pHitEntity; // 0x208: the entity the bomb hit
     TINT m_iPullingTarget;      // 0x20C: 1 while a target is being pulled in
     ANTWorldEntity *m_pPulledTarget; // 0x210: the target entity
     TUINT8 m_aUnk214[0xC]; // 0x214..0x21F
-    TQuaternion m_qUnk220; // 0x220: the identity quaternion
-    TQuaternion m_qUnk230; // 0x230: the identity quaternion
+    TQuaternion m_qTargetRotation; // 0x220: the identity quaternion
+    TQuaternion m_qStartRotation; // 0x230: the identity quaternion
     TFLOAT m_fPullRate;      // 0x240
     TFLOAT m_fPullTime;      // 0x244
-    TINT m_iUnk248;        // 0x248
+    TINT m_iBroken;        // 0x248
     TUINT8 m_aUnk24C[0x4]; // 0x24C..0x24F
 };
 

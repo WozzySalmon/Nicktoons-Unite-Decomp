@@ -30,12 +30,12 @@ void ABarrier::ProcessParams(AEntityParams *a_pProperties)
     AEntityParam *pMask = a_pProperties->FindParam("CollisionMask");
     if (pMask) {
         TINT iMask = 0;
-        if (pMask->m_iUnk08 == 7) {
-            const char **pArr = pMask->m_pUnk10;
-            for (TINT i = 0; i < pMask->m_iUnk0C; i++)
+        if (pMask->m_iType == 7) {
+            const char **pArr = pMask->m_pNames;
+            for (TINT i = 0; i < pMask->m_iCount; i++)
                 iMask |= GetCollisionMask(pArr[i]);
         } else {
-            iMask = GetCollisionMask((const char *)pMask->m_pUnk10);
+            iMask = GetCollisionMask((const char *)pMask->m_pNames);
         }
         m_pCollision->m_iFlags = iMask;
     } else {

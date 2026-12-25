@@ -18,7 +18,7 @@ AEntityComponentList::AEntityComponentList()
     m_pMoveProbe = TNULL;
     m_pNavigator = TNULL;
     m_pSteer = TNULL;
-    m_pUnk14 = TNULL;
+    m_pActorComponent = TNULL;
 }
 
 void AEntityComponentList::AddComponent(TObject *a_pOwner)
@@ -30,7 +30,7 @@ void AEntityComponentList::AddComponent(TObject *a_pOwner)
         !SetIfClass(&AAIMoveProbe::ms_oClass, a_pOwner, (TObject *&)m_pMoveProbe) &&
         !SetIfClass(&AAINavigator::ms_oClass, a_pOwner, (TObject *&)m_pNavigator) &&
         !SetIfClass(&AAISteer::ms_oClass, a_pOwner, (TObject *&)m_pSteer)) {
-        SetIfClass(&AActorComponent::ms_oClass, a_pOwner, (TObject *&)m_pUnk14);
+        SetIfClass(&AActorComponent::ms_oClass, a_pOwner, (TObject *&)m_pActorComponent);
     }
 }
 

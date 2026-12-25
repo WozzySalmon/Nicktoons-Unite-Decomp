@@ -31,26 +31,26 @@ TDEFINE_CLASS(AParticleEmitBox, AParticleEmitStrategy, 0x10000, 4);
 
 AParticleEmitBox::AParticleEmitBox()
 {
-    m_iUnk18 = 0;
+    m_iEmitFromCenter = 0;
 }
 
 void AParticleEmitBox::LoadProperties(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
-    a_pProperties->GetRequiredPropertyValue(m_fUnk4, g_strWidth);
-    m_fUnk4 *= 0.5f;
-    a_pProperties->GetRequiredPropertyValue(m_fUnk8, g_strLength);
-    m_fUnk8 *= 0.5f;
-    a_pProperties->GetRequiredPropertyValue(m_fUnkC, g_strHeight);
-    m_fUnkC *= 0.5f;
+    a_pProperties->GetRequiredPropertyValue(m_fHalfWidth, g_strWidth);
+    m_fHalfWidth *= 0.5f;
+    a_pProperties->GetRequiredPropertyValue(m_fHalfLength, g_strLength);
+    m_fHalfLength *= 0.5f;
+    a_pProperties->GetRequiredPropertyValue(m_fHalfHeight, g_strHeight);
+    m_fHalfHeight *= 0.5f;
 
-    a_pProperties->GetOptionalPropertyBool(m_iUnk18, g_strEmitFromCenter);
+    a_pProperties->GetOptionalPropertyBool(m_iEmitFromCenter, g_strEmitFromCenter);
 
     PPropertyValueArray *pAngles = a_pProperties->GetOptionalProperty(g_strHalfAngle, PPropertyValue::TYPE_ARRAY)->GetArray();
     TFLOAT fAngle0 = pAngles->GetValue(0)->GetFloat();
     TFLOAT fAngle1 = pAngles->GetValue(1)->GetFloat();
     // The original's degree-to-radian constant is 0x3C8EFA36.
-    m_fUnk10 = fAngle0 * 0.017453294f;
-    m_fUnk14 = fAngle1 * 0.017453294f;
+    m_fMinAngle = fAngle0 * 0.017453294f;
+    m_fMaxAngle = fAngle1 * 0.017453294f;
 }
 
 void AParticleEmitBox::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
@@ -69,11 +69,11 @@ void AParticleEmitBox::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TV
     TVector4 vUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);
 
     *a_pPosition = a_pEmitter->m_pData->m_pSystem->m_vPosition;
-    *a_pPosition += vRight * pRandom->GetFloatMinMax(-m_fUnk4, m_fUnk4);
-    *a_pPosition += vUp * pRandom->GetFloatMinMax(-m_fUnk8, m_fUnk8);
-    *a_pPosition += vVelocity * pRandom->GetFloatMinMax(-m_fUnkC, m_fUnkC);
+    *a_pPosition += vRight * pRandom->GetFloatMinMax(-m_fHalfWidth, m_fHalfWidth);
+    *a_pPosition += vUp * pRandom->GetFloatMinMax(-m_fHalfLength, m_fHalfLength);
+    *a_pPosition += vVelocity * pRandom->GetFloatMinMax(-m_fHalfHeight, m_fHalfHeight);
 
-    if (m_iUnk18 == 1) {
+    if (m_iEmitFromCenter == 1) {
         if (TVector4::DistanceSq(*a_pPosition, a_pEmitter->m_pData->m_pSystem->m_vPosition) == 0.0f) {
             *a_pDirection = vVelocity;
         } else {
@@ -82,7 +82,7 @@ void AParticleEmitBox::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TV
         }
     } else {
         TVector4 vResult = TVector4::VEC_ZERO;
-        if (m_fUnk10 == 0.0f && m_fUnk14 == 0.0f) {
+        if (m_fMinAngle == 0.0f && m_fMaxAngle == 0.0f) {
             vResult = vVelocity;
         } else {
             TFLOAT fDot = TVector4::DotProduct3(vVelocity, s_oCameraDirection);
@@ -96,8 +96,8 @@ void AParticleEmitBox::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TV
                 vAxis.Normalise();
             }
 
-            TFLOAT fMinAngle = m_fUnk10;
-            TFLOAT fMaxAngle = m_fUnk14;
+            TFLOAT fMinAngle = m_fMinAngle;
+            TFLOAT fMaxAngle = m_fMaxAngle;
             TFLOAT fAngle;
             if (fMinAngle == fMaxAngle)
                 fAngle = fMinAngle;

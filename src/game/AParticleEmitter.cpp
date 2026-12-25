@@ -79,8 +79,8 @@ AParticleEmitterType::AParticleEmitterType()
     m_pSkeleton = TNULL;
     m_uiStartColour = 0xFFFFFFFF;
     m_uiEndColour = 0xFFFFFFFF;
-    m_uiUnk6C = 0xFFFFFFFF;
-    m_uiUnk70 = 0xFFFFFFFF;
+    m_uiBaseStartColour = 0xFFFFFFFF;
+    m_uiBaseEndColour = 0xFFFFFFFF;
     m_oAffectors.Clear();
 }
 
@@ -219,9 +219,9 @@ void AParticleEmitterType::Create(const PProperties *a_pProperties)
                 TMath::Clip(iG, 0, 255);
                 TMath::Clip(iB, 0, 255);
                 TMath::Clip(iA, 0, 255);
-                m_uiUnk6C = (TUINT32(iR) << 24) | (TUINT32(iG) << 16) | (TUINT32(iB) << 8) | TUINT32(iA);
+                m_uiBaseStartColour = (TUINT32(iR) << 24) | (TUINT32(iG) << 16) | (TUINT32(iB) << 8) | TUINT32(iA);
             } else {
-                m_uiUnk6C = 0xFFFFFFFF;
+                m_uiBaseStartColour = 0xFFFFFFFF;
             }
 
             if (pArray->Size() == 8) {
@@ -237,13 +237,13 @@ void AParticleEmitterType::Create(const PProperties *a_pProperties)
                 TMath::Clip(iG, 0, 255);
                 TMath::Clip(iB, 0, 255);
                 TMath::Clip(iA, 0, 255);
-                m_uiUnk70 = (TUINT32(iR) << 24) | (TUINT32(iG) << 16) | (TUINT32(iB) << 8) | TUINT32(iA);
+                m_uiBaseEndColour = (TUINT32(iR) << 24) | (TUINT32(iG) << 16) | (TUINT32(iB) << 8) | TUINT32(iA);
             } else {
-                m_uiUnk70 = m_uiUnk6C;
+                m_uiBaseEndColour = m_uiBaseStartColour;
             }
 
-            m_uiStartColour = m_uiUnk6C;
-            m_uiEndColour = m_uiUnk70;
+            m_uiStartColour = m_uiBaseStartColour;
+            m_uiEndColour = m_uiBaseEndColour;
         }
     }
 
@@ -322,8 +322,8 @@ void AParticleEmitterType::TintColours(TUINT32 a_uiColour)
     TFLOAT fG = (TFLOAT)(TINT)((a_uiColour >> 16) & 0xFF) * (1.0f / 255.0f);
     TFLOAT fB = (TFLOAT)(TINT)((a_uiColour >> 8) & 0xFF) * (1.0f / 255.0f);
 
-    m_uiStartColour = TintColour(m_uiUnk6C, fR, fG, fB);
-    m_uiEndColour = TintColour(m_uiUnk70, fR, fG, fB);
+    m_uiStartColour = TintColour(m_uiBaseStartColour, fR, fG, fB);
+    m_uiEndColour = TintColour(m_uiBaseEndColour, fR, fG, fB);
 
     AffectorVector::Iterator it;
     AffectorVector::Iterator itBegin;
@@ -335,7 +335,7 @@ void AParticleEmitterType::TintColours(TUINT32 a_uiColour)
 }
 
 AParticleEmitterData::AParticleEmitterData()
-    : m_pType(TNULL), m_iUnk8(0), m_iUnk10(1), m_iInBox(0), m_fAge(0.0f), m_fEmitTime(0.0f), m_fEmitInterval(0.0f),
+    : m_pType(TNULL), m_iUnk8(0), m_iInView(1), m_iInBox(0), m_fAge(0.0f), m_fEmitTime(0.0f), m_fEmitInterval(0.0f),
       m_iKilled(0), m_iEndTrail(0), m_iStopEmitting(1), m_iNumAlive(0), m_iNumUpdated(0), m_iNumVisible(0), m_iRenderCount(0)
 {
     for (TINT i = 0; i < 2; i++)
@@ -346,7 +346,7 @@ void AParticleEmitterData::Reset()
 {
     m_pType = TNULL;
     m_iUnk8 = 0;
-    m_iUnk10 = 1;
+    m_iInView = 1;
     m_iInBox = 0;
     m_fAge = 0.0f;
     m_fEmitTime = 0.0f;
@@ -591,19 +591,19 @@ void AParticleEmitter::Render()
         if (fMaxDistSq < 0.0f)
             fMaxDistSq = 0.0f;
         if (fMaxDistSq == 0.0f) {
-            m_pData->m_iUnk10 = 0;
+            m_pData->m_iInView = 0;
         } else {
             fRadius = Unk7F312088(fMaxDistSq);
             if (m_pData->m_pType->m_uiFlags & 0x10) {
                 TVector4 vOrigin = m_pData->m_pSystem->m_vPosition;
                 m_pData->m_vMeanPosition.Add(vOrigin);
-                m_pData->m_iUnk10 = IsInView(&m_pData->m_vMeanPosition, fRadius);
+                m_pData->m_iInView = IsInView(&m_pData->m_vMeanPosition, fRadius);
             } else {
-                m_pData->m_iUnk10 = IsInView(&m_pData->m_vMeanPosition, fRadius);
+                m_pData->m_iInView = IsInView(&m_pData->m_vMeanPosition, fRadius);
             }
         }
     } else {
-        m_pData->m_iUnk10 = 1;
+        m_pData->m_iInView = 1;
     }
 
     // DEADLOCAL: the original's frame has 64 unused bytes here, before the
@@ -617,7 +617,7 @@ void AParticleEmitter::Render()
     if (iCount > m_pData->m_iRenderCount)
         iCount = m_pData->m_iRenderCount;
 
-    if (m_oParticleList.Count() == 0 || m_pData->m_iUnk10 == 0 || iCount == 0 || m_pData->m_iNumUpdated == 0)
+    if (m_oParticleList.Count() == 0 || m_pData->m_iInView == 0 || iCount == 0 || m_pData->m_iNumUpdated == 0)
         return;
 
     TINT iDone = 0;

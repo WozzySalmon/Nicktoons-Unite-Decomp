@@ -126,7 +126,7 @@ void APickupMega::Deactivate()
 
 void APickupMega::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk158 == 0 && ((m_ucEntityBits & 0x10) != 0 || m_iPickupState == 2 || m_iPickupState == 4)) {
+    if (m_iFrozen == 0 && ((m_ucEntityBits & 0x10) != 0 || m_iPickupState == 2 || m_iPickupState == 4)) {
         APickupSphere::Tick(a_fDeltaTime);
         m_pAnimatable->GetModelRef()->SetPosition(m_vTranslation);
         m_pAnimatable->Update(a_fDeltaTime);

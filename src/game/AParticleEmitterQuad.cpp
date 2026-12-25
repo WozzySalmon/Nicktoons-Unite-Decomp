@@ -110,11 +110,11 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
         pParticle->SetPosition(vPosition + m_pData->m_pSystem->m_vDirection * 0.005f);
     } else {
         TVector4 vRandom;
-        vRandom.Multiply(m_pData->m_avUnk50[0], pRandom->GetFloat());
+        vRandom.Multiply(m_pData->m_avEmitAxes[0], pRandom->GetFloat());
         TVector4 vRandom2;
-        vRandom2.Multiply(m_pData->m_avUnk50[1], pRandom->GetFloat());
+        vRandom2.Multiply(m_pData->m_avEmitAxes[1], pRandom->GetFloat());
         vRandom.Lerp4(vRandom, vRandom2, pRandom->GetFloat());
-        vRandom.Add(m_pData->m_avUnk20[0]);
+        vRandom.Add(m_pData->m_avEmitPositions[0]);
         pParticle->SetPositionRef(vRandom);
     }
 

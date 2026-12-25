@@ -34,8 +34,8 @@ public:
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit);
 
     ACarryableProp *m_pOwner; // 0x4: the prop (APropInteractable or APropPickupable)
-    ANTWorldEntity *m_pUnk8;   // 0x8
-    TINT m_iUnkC;              // 0xC
+    ANTWorldEntity *m_pThrower;   // 0x8
+    TINT m_iHitThrower;              // 0xC
 };
 
 inline AThrownPropFunctor::~AThrownPropFunctor()
@@ -43,7 +43,7 @@ inline AThrownPropFunctor::~AThrownPropFunctor()
 }
 
 inline AThrownPropFunctor::AThrownPropFunctor(ACarryableProp *a_pOwner)
-    : m_pOwner(a_pOwner), m_pUnk8(TNULL), m_iUnkC(0)
+    : m_pOwner(a_pOwner), m_pThrower(TNULL), m_iHitThrower(0)
 {
 }
 

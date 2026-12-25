@@ -77,7 +77,7 @@ void APropBubblePlatform::ProcessParams(AEntityParams *a_pProperties)
     APropPlatform::ProcessParams(a_pProperties);
 
     m_pTramp = new APropTramp(TPString8::Create(TStringPools::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->GetModelName(), TNULL), this);
-    m_pTramp->m_fUnk190 = 1.0f;
+    m_pTramp->m_fBounceSpeed = 1.0f;
     m_pTramp->SetVisible(0);
     SetHalfSize(s_vAPropBubblePlatformUnk);
 }

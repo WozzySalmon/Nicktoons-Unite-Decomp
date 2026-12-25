@@ -10,7 +10,7 @@ TDEFINE_CLASS(APropSectionRespawnPoint, APropTrigger, 0x10000, 16);
 
 APropSectionRespawnPoint::APropSectionRespawnPoint()
 {
-    m_iUnk100 = 0;
+    m_iReached = 0;
     m_vRespawnPoint = TVector4::VEC_ZERO;
 }
 
@@ -19,13 +19,13 @@ APropSectionRespawnPoint::~APropSectionRespawnPoint() {}
 void APropSectionRespawnPoint::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TObject *pObject = &a_rObject;
-    if (m_iUnk100 == 0 && AcceptsObject(a_rObject))
+    if (m_iReached == 0 && AcceptsObject(a_rObject))
     {
         TClass *pClass = &ANTWorldEntity::ms_oClass;
         if (pObject->GetClass()->IsA(pClass))
         {
             OnTriggered(static_cast<ANTWorldEntity *>(pObject), 0);
-            m_iUnk100 = 1;
+            m_iReached = 1;
         }
     }
 }

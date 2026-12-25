@@ -47,7 +47,7 @@ TObject *ACalamitousSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a
 void ACalamitousSchedule::InitialiseClass()
 {
     const void *pList = s_aiCalamitousTasks;
-    g_oUnk80129E44.m_iUnk0 = 0x9F;
+    g_oUnk80129E44.m_iFirstId = 0x9F;
     g_oUnk80129E44.Get(0x9F)->SetSchedule(0x9F, s_aStage1Tasks, 5, pList, 3, "Calamitous_Stage1");
     g_oUnk80129E44.Get(0xA0)->SetSchedule(0xA0, s_aStage2Tasks, 4, pList, 3, "Calamitous_Stage2");
     g_oUnk80129E44.Get(0xA1)->SetSchedule(0xA1, s_aStage3Tasks, 3, pList, 3, "Calamitous_Stage3");
@@ -78,37 +78,37 @@ TBOOL ACalamitousSchedule::StartTask(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0xae:
-        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0xae))
+        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0xae))
             break;
         ((ANTWorldEntity *)m_pOwner)->SetState(0xa2, -1.0f);
         break;
     case 0xad:
-        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, a_iUnk))
+        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, a_iUnk))
             break;
         ((ANTWorldEntity *)m_pOwner)->SetState(0xa1, -1.0f);
         break;
     case 0xab:
-        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0xab))
+        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0xab))
             break;
         ((ANTWorldEntity *)m_pOwner)->SetState(0xa3, -1.0f);
         break;
     case 0xac:
-        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0xac))
+        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0xac))
             break;
         ((ANTWorldEntity *)m_pOwner)->SetState(0xa4, -1.0f);
         break;
     case 0xaf:
-        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, a_iUnk))
+        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, a_iUnk))
             break;
         ((ANTWorldEntity *)m_pOwner)->SetState(0xa5, -1.0f);
         break;
     case 0xb0:
-        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0xb0))
+        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0xb0))
             break;
         ((ANTWorldEntity *)m_pOwner)->SetState(0xa6, -1.0f);
         break;
     case 0xb1:
-        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0xb1))
+        if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0xb1))
             break;
         ((ANTWorldEntity *)m_pOwner)->SetState(0xa9, -1.0f);
         break;
@@ -179,8 +179,8 @@ TFLOAT ACalamitousSchedule::UnkStrippedConstant()
 void *ACalamitousSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80129E44.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk80129E44.m_iUnk0 + 8);
+    if (a_iUnk >= g_oUnk80129E44.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk80129E44.m_iFirstId + 8);
     if (bInRange)
         return g_oUnk80129E44.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);

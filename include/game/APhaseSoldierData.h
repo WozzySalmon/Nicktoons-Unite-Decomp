@@ -24,9 +24,9 @@ struct TUnk80195B64B {
 };
 
 struct APhaseSoldierData {
-    TUnk80195B64A *m_pUnk0; // 0x0
-    TUnk80195B64A *m_pUnk4; // 0x4
-    TUnk80195B64B *m_pUnk8; // 0x8
+    TUnk80195B64A *m_pTuning; // 0x0
+    TUnk80195B64A *m_pBehaviour; // 0x4
+    TUnk80195B64B *m_pAttack; // 0x8
 };
 
 extern APhaseSoldierData *g_pPhaseSoldierData __asm__("g_pPhaseSoldierData");

@@ -36,18 +36,18 @@ TDEFINE_CLASS(APropBreakable, APropPickupable, 0x10000, 16);
 
 APropBreakable::APropBreakable()
     : APropPickupable(1, 1),
-      m_fUnk250(4.0f),
-      m_fUnk254(7.0f),
+      m_fMinThrowSpeed(4.0f),
+      m_fMaxThrowSpeed(7.0f),
       m_str258(),
       m_iHitPoints(1),
       m_pHitListener(TNULL),
       m_oVec270(&g_oGlobalAllocator, 4, 4),
       m_pBreakAnimation(TNULL),
-      m_iUnk28C(0),
-      m_iUnk290(0),
+      m_iBreakRequested(0),
+      m_iPreviousBreakRequested(0),
       m_bPickupable(TTRUE)
 {
-    m_iUnk298 = 0x11D;
+    m_iBreakSound = 0x11D;
     m_ucEntityBits |= 0x80;
     m_iMaterialKind = 0xC;
     m_iHitPointsLeft = m_iHitPoints;
@@ -68,7 +68,7 @@ void APropBreakable::ProcessParams(AEntityParams *a_pProperties)
 
     TPString8 oString;
     a_pProperties->GetString(oString, "Type");
-    m_iUnk260 = PickRandomPickup(GetPickupKind(oString.GetString8().m_pBuffer));
+    m_iPickup = PickRandomPickup(GetPickupKind(oString.GetString8().m_pBuffer));
     a_pProperties->GetString(oString, "DebrisType");
     m_iMaterialKind = GetMaterialKind(oString.GetString8().m_pBuffer);
 
@@ -84,8 +84,8 @@ void APropBreakable::CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector
     APropPickupable::CreateAt((TVector4 *)&oMatrix, &oVec, a_szModel, 1, 1);
 
     PickRandomPickup(GetPickupKind("empty"));
-    m_iUnk260 = 2;
-    m_iUnk298 = 0x11C;
+    m_iPickup = 2;
+    m_iBreakSound = 0x11C;
     m_iHitPoints = a_iUnk;
     m_iHitPointsLeft = a_iUnk;
     m_str258 = g_strExplosionBarrel;
@@ -109,8 +109,8 @@ void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
     // Each kind of hit counts once while its timer runs.
     ADamageTimer oEntry;
-    oEntry.m_iUnk0 = a_iUnk;
-    oEntry.m_fUnk4 = 0.75f;
+    oEntry.m_iAttacker = a_iUnk;
+    oEntry.m_fTime = 0.75f;
     T2DynamicVector<ADamageTimer>::Iterator itFound = m_oVec270.Find(oEntry);
     if (m_oVec270.End() == itFound) {
         m_oVec270.PushBack(oEntry);
@@ -128,7 +128,7 @@ void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     case 0x1C: {
         TINT iResult = Unk7F0846C4();
         if (iResult == 1)
-            m_iUnk28C = iResult;
+            m_iBreakRequested = iResult;
         return;
     }
     case 0x6A:
@@ -141,15 +141,15 @@ void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
     }
     if (m_iHitPointsLeft <= 0 && m_iHitPoints > 0 && Unk7F0846C4() == 0) {
-        m_iUnk28C = 1;
+        m_iBreakRequested = 1;
         HitOwner((ANTWorldEntity *)a_pUnk, a_iUnk);
     }
 }
 
 void APropBreakable::Break()
 {
-    if (m_iUnk298 != -1)
-        ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk298, m_vTranslation.AsVector3(), -1.0f);
+    if (m_iBreakSound != -1)
+        ASoundManager::ms_pSingleton->PlayCue3D(m_iBreakSound, m_vTranslation.AsVector3(), -1.0f);
 
     SetVisible(0);
     TVector4 vDir = TVector4::VEC_ZERO;
@@ -160,7 +160,7 @@ void APropBreakable::Break()
     if (m_iMaterialKind != 0xC) {
         AProjectileDebris *aDebris[10];
         for (TINT i = 0; i < 10; i++) {
-            vDir = GetRandomThrowVelocity(2, m_fUnk250, m_fUnk254, 4);
+            vDir = GetRandomThrowVelocity(2, m_fMinThrowSpeed, m_fMaxThrowSpeed, 4);
             aDebris[i] = (AProjectileDebris *)AProjectileManager::ms_pSingleton->Fire(7, vPos, vDir);
             if (aDebris[i]) {
                 aDebris[i]->SetMaterial(m_iMaterialKind, TVector4(1.0f, 1.0f, 1.0f, 1.0f));
@@ -190,7 +190,7 @@ void APropBreakable::HitOwner(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 void APropBreakable::DropPickup()
 {
     TVector4 vUnk = GetRandomThrowVelocity(2, 3.0f, 6.0f, 4);
-    ANTWorldEntity *pPickup = ARewardPickups::ms_pSingleton->TakePickup(m_iUnk260);
+    ANTWorldEntity *pPickup = ARewardPickups::ms_pSingleton->TakePickup(m_iPickup);
     if (pPickup) {
         // Slot 74 is the pickup's: it is passed this and the offset.
         APickup2 *pAnimated = static_cast<APickup2 *>(pPickup);
@@ -211,12 +211,12 @@ TBOOL APropBreakable::SetHitListener(APropHitListener *a_pTarget)
 void APropBreakable::Tick(TFLOAT a_fDeltaTime)
 {
     APropPickupable::Tick(a_fDeltaTime);
-    TINT iState = m_iUnk28C;
+    TINT iState = m_iBreakRequested;
     if (iState == 1) {
         if (m_pBreakAnimation != 0) {
-            if (m_iUnk290 == 0) {
+            if (m_iPreviousBreakRequested == 0) {
                 m_pAnimD0->PlayAnimation(g_strAnimShake);
-                m_iUnk290 = iState;
+                m_iPreviousBreakRequested = iState;
             }
             TBOOL bReady = m_pAnimD0->m_oAnimations.GetMainAnimation() != TNULL;
             if (!bReady) {
@@ -229,8 +229,8 @@ void APropBreakable::Tick(TFLOAT a_fDeltaTime)
         }
     }
     for (TINT i = 0; i < m_oVec270.Size(); i++) {
-        m_oVec270.At(i).m_fUnk4 -= a_fDeltaTime;
-        if (m_oVec270.At(i).m_fUnk4 <= 0.0f) {
+        m_oVec270.At(i).m_fTime -= a_fDeltaTime;
+        if (m_oVec270.At(i).m_fTime <= 0.0f) {
             m_oVec270.Erase(m_oVec270.Find(m_oVec270.At(i)));
         }
     }
@@ -240,8 +240,8 @@ TFLOAT APropBreakable::UnkStrippedZero2() { return 0.0f; }
 
 void APropBreakable::ResetPickupState()
 {
-    m_iUnk290 = 0;
-    m_iUnk28C = 0;
+    m_iPreviousBreakRequested = 0;
+    m_iBreakRequested = 0;
     RestoreHealth();
     APropPickupable::ResetPickupState();
 }

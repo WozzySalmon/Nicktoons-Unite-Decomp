@@ -36,7 +36,7 @@ public:
     void UpdateSize();
     void GetSize(TFLOAT &a_rfX, TFLOAT &a_rfY);
 
-    TINT m_iUnk18;                     // 0x18
+    TINT m_iCounterShown;                     // 0x18
     T2GUIRectangle *m_pFrame;           // 0x1C: the frame, parent of the others
     T2GUIRectangle *m_pBackground;           // 0x20: the background
     AGUIFadingPicture *m_pIcon;           // 0x24: the icon
@@ -51,7 +51,7 @@ public:
         {
             m_iUnk00 = 0;
             m_pFont = TNULL;
-            m_pUnk08 = TNULL;
+            m_pIcon = TNULL;
             m_iX = 2;
             m_iY = 2;
             m_uiColour = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
@@ -59,7 +59,7 @@ public:
 
         TINT m_iUnk00;            // 0x0 (0x30)
         T2GUIFont *m_pFont;       // 0x4 (0x34)
-        T2GUITextureSection *m_pUnk08;   // 0x8 (0x38): set by UpdateCounter
+        T2GUITextureSection *m_pIcon;   // 0x8 (0x38): set by UpdateCounter
         TUINT8 m_aUnk0C[0x8];     // 0xC (0x3C)
         TINT m_iX;                // 0x14 (0x44): the count's position in the frame
         TINT m_iY;                // 0x18 (0x48)
@@ -67,12 +67,12 @@ public:
         TUINT32 m_uiColour;       // 0x24 (0x54)
     } m_oStyle;
     TUINT8 m_aUnk58[0x4];              // 0x58
-    TINT m_iUnk5C;                     // 0x5C
+    TINT m_iFadingOut;                     // 0x5C
     TFLOAT m_fFadeTime;                   // 0x60: a timer
     TWCHAR m_wszText[0x40];            // 0x64: the count's text
-    TINT m_iUnkE4;                     // 0xE4
+    TINT m_iTokens;                     // 0xE4
     TVector2 m_vFramePosition;                 // 0xE8: the frame's position (OnAttach)
-    TINT m_iUnkF0;                     // 0xF0
+    TINT m_iComplete;                     // 0xF0
 };
 
 #endif

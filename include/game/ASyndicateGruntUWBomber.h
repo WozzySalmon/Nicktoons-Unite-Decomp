@@ -27,7 +27,7 @@ inline TINT ASyndicateGruntUWBomber::GetEnemyType() { return 5; }
 
 inline TFLOAT ASyndicateGruntUWBomber::GetAttackMemoryTime()
 {
-    return g_pGruntData->m_pUnk4->m_fUnk8;
+    return g_pGruntData->m_pMemory->m_fUnk8;
 }
 
 #endif

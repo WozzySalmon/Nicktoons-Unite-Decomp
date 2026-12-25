@@ -42,10 +42,10 @@ struct TUnk7F013228Node {
 
 // The two-word controller records in the state's list at 0x2C8.
 struct AControllerRecord {
-    AControllerRecord(TInputDeviceController *a_pDevice, TINT a_iUnk) : m_pDevice(a_pDevice), m_iUnk04(a_iUnk) {}
+    AControllerRecord(TInputDeviceController *a_pDevice, TINT a_iUnk) : m_pDevice(a_pDevice), m_iState(a_iUnk) {}
 
     TInputDeviceController *m_pDevice; // 0x0
-    TINT m_iUnk04;                     // 0x4
+    TINT m_iState;                     // 0x4
 };
 
 // The state's list of up to 10 record pointers at 0x2C8: the index of the
@@ -101,12 +101,12 @@ public:
 
     AGUIMessagePrompt *m_pPrompt;       // 0x58
     T2GUIRectangle *m_pBackground;       // 0x5C
-    TINT m_iUnk60;                // 0x60
-    TINT m_iUnk64;                // 0x64
+    TINT m_iKind;                // 0x60
+    TINT m_iWasInGame;                // 0x64
     TUINT16 m_uiUnk68;            // 0x68
     TUINT8 m_aUnk6A[0x256];       // 0x6A..0x2BF
-    TINT m_iUnk2C0;               // 0x2C0
-    TINT m_iUnk2C4;               // 0x2C4
+    TINT m_iResumesOnReturn;               // 0x2C0
+    TINT m_iSoundWasPaused;               // 0x2C4
     TUnk7F013FC0List m_oRecords;  // 0x2C8
 };
 

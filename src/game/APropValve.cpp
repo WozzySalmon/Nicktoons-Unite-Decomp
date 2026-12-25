@@ -59,7 +59,7 @@ void APropValve::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
             && static_cast<APlayerEntity &>(rObject).m_iWeapon == 2) {
             if (m_pValveAnimation) {
                 m_pAnimD0->PlayAnimation(s_strAPropValveValveOpen.m_oString);
-                m_fUnk180 = 1.0f;
+                m_fUseDelay = 1.0f;
             }
             APropSwitch::HandleMessage(a_pUnk, a_iKey, a_pOut);
             m_iSwitched = 1;

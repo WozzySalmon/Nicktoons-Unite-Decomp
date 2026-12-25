@@ -86,7 +86,7 @@ TObject *AGhostSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr
 AGhostSchedule::AGhostSchedule()
 {
     m_fUnk5C = 0.0f;
-    m_fUnk60 = 0.0f;
+    m_fArriveDistanceSq = 0.0f;
     m_fUnk64 = 0.0f;
     m_iUnk58 = 0;
     m_vEnemyPosition = TVector4::VEC_ZERO;
@@ -114,7 +114,7 @@ AAIBehaviour *AGhostSchedule::GetBehaviour()
 void AGhostSchedule::InitialiseClass()
 {
     const void *pList = s_aiUnkTasksGhost;
-    g_oUnk801288B0.m_iUnk0 = 0x30;
+    g_oUnk801288B0.m_iFirstId = 0x30;
     g_oUnk801288B0.Get(0x30)->SetSchedule(0x30, s_aAGhostScheduleSwingAttackTasks, 5, pList, 0xB, "GHOSTSCHEDULE_SwingAttack");
     g_oUnk801288B0.Get(0x31)->SetSchedule(0x31, s_aAGhostScheduleChargeAttackTasks, 3, pList, 0xB, "GHOSTSCHEDULE_ChargeAttack");
     g_oUnk801288B0.Get(0x32)->SetSchedule(0x32, s_aAGhostScheduleSideStepTasks, 2, s_aiSideStepTasks, 9, "GHOSTSCHEDULE_SideStep");
@@ -227,7 +227,7 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(a_iUnk, TFALSE);
         return;
     case 0x4F:
-        switch (GetGhost()->m_iUnk428) {
+        switch (GetGhost()->m_iFloatStep) {
         case -1:
             OnTaskFailed(0x4F);
             return;
@@ -288,7 +288,7 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0x47: {
         TVector4 vTarget = ((ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->m_vTranslation;
-        if (TVector4::DistanceSqXZ(vTarget, static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation) <= m_fUnk60)
+        if (TVector4::DistanceSqXZ(vTarget, static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation) <= m_fArriveDistanceSq)
             OnTaskFinished(0x47, TFALSE);
         else
             AEnemySchedule::UpdateTask(4, a_fDeltaTime);
@@ -375,9 +375,9 @@ TFLOAT AGhostSchedule::GetAttackWaitTime()
     TINT iState = GetGhost()->m_iWeapon;
     switch (iState) {
     case 13:
-        return AGhostData::ms_pSingleton->m_pUnk4->m_fUnk2C;
+        return AGhostData::ms_pSingleton->m_pAttack->m_fUnk2C;
     case 12:
-        return AGhostData::ms_pSingleton->m_pUnk4->m_fUnk30;
+        return AGhostData::ms_pSingleton->m_pAttack->m_fUnk30;
     default:
         return 0.5f;
     }
@@ -386,8 +386,8 @@ TFLOAT AGhostSchedule::GetAttackWaitTime()
 void *AGhostSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk801288B0.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk801288B0.m_iUnk0 + 9);
+    if (a_iUnk >= g_oUnk801288B0.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk801288B0.m_iFirstId + 9);
     if (bInRange)
         return g_oUnk801288B0.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);

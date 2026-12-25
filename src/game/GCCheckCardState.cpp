@@ -43,16 +43,16 @@ GCSaveLoadState *GCCheckCardState::RunStep(TFLOAT a_fDeltaTime)
 
     switch (m_iStep) {
     case 0:
-        m_pSKU->m_iUnk90 = 0;
-        m_pSKU->m_iUnk94 = 0;
-        m_pSKU->m_iUnmountResult = fn_80033654(0, &m_pSKU->m_iUnk90, &m_pSKU->m_iUnk94);
+        m_pSKU->m_iCardSize = 0;
+        m_pSKU->m_iSectorSize = 0;
+        m_pSKU->m_iUnmountResult = fn_80033654(0, &m_pSKU->m_iCardSize, &m_pSKU->m_iSectorSize);
         if (m_pSKU->m_iUnmountResult == -1)
             break;
         if (IsResetPressed()) {
             m_iStep = 4;
         } else if (m_pSKU->m_iUnmountResult != 0) {
             m_iStep = 3;
-        } else if (m_pSKU->m_iUnk94 != 0x2000) {
+        } else if (m_pSKU->m_iSectorSize != 0x2000) {
             m_pSKU->m_iUnmountResult = -2;
             m_iStep = 3;
         } else if (!m_pSKU->m_bUnmount) {

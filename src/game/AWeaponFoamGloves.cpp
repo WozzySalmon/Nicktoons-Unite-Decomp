@@ -31,8 +31,8 @@ TFLOAT s_fFoamGlovesAimCache;
 TINT s_iFoamGlovesAimInitialised;
 
 AWeaponFoamGloves::AWeaponFoamGloves()
-    : m_fGloveScale(1.0f), m_iUnk24(0), m_iUnk3C(0), m_pRightRibbon(TNULL), m_pLeftRibbon(TNULL), m_pEmitter(TNULL),
-      m_fLeftScale(1.0f), m_fRightScale(1.0f), m_iUnk54(-1), m_iUnk68(0), m_fScaleSpeed(1.0f)
+    : m_fGloveScale(1.0f), m_iPunching(0), m_iInflating(0), m_pRightRibbon(TNULL), m_pLeftRibbon(TNULL), m_pEmitter(TNULL),
+      m_fLeftScale(1.0f), m_fRightScale(1.0f), m_iMainLocatorBone(-1), m_iEffectsActive(0), m_fScaleSpeed(1.0f)
 {
     void *pBuffer = TMalloc(0x800, TNULL, TNULL, -1);
     for (TINT i = 0; i < 32; i++)
@@ -98,18 +98,18 @@ void AWeaponFoamGloves::SetOwner(void *a_pEntity)
     ANTWorldEntityAnimated *pEntity = static_cast<ANTWorldEntityAnimated *>(a_pEntity);
     {
         TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
-        m_iUnk18 = oRef.Get()->GetBone(TString8("c_r_hand", 0));
+        m_iRightHandBone = oRef.Get()->GetBone(TString8("c_r_hand", 0));
     }
     {
         TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
-        m_iUnk1C = oRef.Get()->GetBone(TString8("ch_l_locator", 0));
+        m_iLeftHandBone = oRef.Get()->GetBone(TString8("ch_l_locator", 0));
     }
     {
         TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
-        m_iUnk54 = oRef.Get()->GetBone(TString8("ch_main_locator", 0));
+        m_iMainLocatorBone = oRef.Get()->GetBone(TString8("ch_main_locator", 0));
     }
-    m_iUnk10 = m_pRightGlove->GetBone(TString8("karateglove_r_locator", 0));
-    m_iUnk14 = m_pLeftGlove->GetBone(TString8("karateglove_l_locator", 0));
+    m_iRightGloveBone = m_pRightGlove->GetBone(TString8("karateglove_r_locator", 0));
+    m_iLeftGloveBone = m_pLeftGlove->GetBone(TString8("karateglove_l_locator", 0));
     m_pRightRibbon = new AMissileEffect(a_pEntity, 0x26, &g_strJumpSlamBob, &g_strDustRing, -0xB1, 1.0f);
     m_pLeftRibbon = new AMissileEffect(a_pEntity, 0x26, &g_strJumpSlamBob, &g_strDustRing, -0xB1, 1.0f);
     m_pEntity = a_pEntity;
@@ -156,12 +156,12 @@ void AWeaponFoamGloves::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     TINT iKind = iEquipped == 2 ? 0x25 : 0x24;
     HitEntitiesInFront(a_rVec, AGameplayData::ms_pSingleton->m_pAiming->m_fGlovesReach, iKind, s_fFoamGlovesAimCache);
     ReleaseGloves();
-    m_iUnk24 = 0;
+    m_iPunching = 0;
 }
 
 void AWeaponFoamGloves::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk3C == 1) {
+    if (m_iInflating == 1) {
         if (m_afTrailTimes[0] > 0.0f) {
             m_fRightScale = m_fScaleSpeed * a_fDeltaTime + m_fRightScale;
             if (m_fRightScale > 2.5f)
@@ -180,7 +180,7 @@ void AWeaponFoamGloves::Update(TFLOAT a_fDeltaTime)
         if (m_fLeftScale < 1.0f)
             m_fLeftScale = 1.0f;
     }
-    if (m_iUnk24 != 0) {
+    if (m_iPunching != 0) {
         m_fGloveScale += a_fDeltaTime;
         if (m_fGloveScale > 2.0f)
             m_fGloveScale = 2.0f;
@@ -225,7 +225,7 @@ void AWeaponFoamGloves::UpdateGloves()
     TMatrix44 oBase = TMatrix44::IDENTITY;
     {
         TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
-        oRef.Get()->GetBoneLocalMatrix(m_iUnk18, oBone);
+        oRef.Get()->GetBoneLocalMatrix(m_iRightHandBone, oBone);
     }
     {
         oBase.Translate(0.026f, 0.048f, 0.002f);
@@ -239,7 +239,7 @@ void AWeaponFoamGloves::UpdateGloves()
     m_pRightGlove->SetMatrix(oOut);
     {
         TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
-        oRef.Get()->GetBoneLocalMatrix(m_iUnk1C, oBone);
+        oRef.Get()->GetBoneLocalMatrix(m_iLeftHandBone, oBone);
     }
     {
         TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
@@ -251,13 +251,13 @@ void AWeaponFoamGloves::UpdateGloves()
 
 void AWeaponFoamGloves::StartInflating(TBOOL a_bUnk1, TBOOL a_bUnk2, TFLOAT a_fUnk)
 {
-    m_iUnk3C = 1;
+    m_iInflating = 1;
     if (a_bUnk2)
         InflateGlove(0);
     if (a_bUnk1)
         InflateGlove(1);
     m_fScaleSpeed = a_fUnk;
-    m_iUnk68 = 1;
+    m_iEffectsActive = 1;
 }
 
 void AWeaponFoamGloves::InflateGlove(TINT a_iIndex)
@@ -275,7 +275,7 @@ void AWeaponFoamGloves::UpdateInflateEffects(TFLOAT a_fDeltaTime)
     TMatrix44 oBone;
     {
         TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());
-        oRef.Get()->GetBoneMatrix(m_iUnk54, oBone);
+        oRef.Get()->GetBoneMatrix(m_iMainLocatorBone, oBone);
     }
     for (TINT i = 0; i <= 1; i++) {
         if (m_afTrailTimes[i] > 0.0f) {
@@ -291,7 +291,7 @@ void AWeaponFoamGloves::UpdateInflateEffects(TFLOAT a_fDeltaTime)
                     m_apTrailModels[i]->SetOpacity(fTimer * 6.6666665f);
                 else
                     m_apTrailModels[i]->SetOpacity(1.0f);
-                if (m_iUnk68 == 1 && m_apTrailModels[i]) {
+                if (m_iEffectsActive == 1 && m_apTrailModels[i]) {
                     if (i == 1) {
                         TMatrix44 oMatrix = TMatrix44::IDENTITY;
                         MirrorMatrix(oBone, oMatrix);
@@ -307,11 +307,11 @@ void AWeaponFoamGloves::UpdateInflateEffects(TFLOAT a_fDeltaTime)
 
 void AWeaponFoamGloves::ReleaseGloves()
 {
-    m_iUnk68 = 0;
-    if (m_iUnk3C == 0)
+    m_iEffectsActive = 0;
+    if (m_iInflating == 0)
         return;
-    m_iUnk3C = 0;
-    if (m_iUnk24 == 0)
+    m_iInflating = 0;
+    if (m_iPunching == 0)
         return;
 
     AWeaponManager *pWeapons = AWeaponManager::ms_pSingleton;

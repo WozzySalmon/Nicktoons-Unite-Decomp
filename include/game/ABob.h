@@ -95,18 +95,18 @@ public:
     class ASoakSlamShockwave *m_pSlamShockwave; // 0x558: the soak-slam shockwave (its bomb hit)
     TINT m_iSoaked;    // 0x55C: 0 or 1 (soaked)
     AAnimatableObject *m_pSoakedModel; // 0x560: the soaked model
-    TINT m_iUnk564;    // 0x564
-    TINT m_iUnk568;    // 0x568
+    TINT m_iFloatingUp;    // 0x564
+    TINT m_iFloatingDown;    // 0x568
     TINT m_iUnk56C;    // 0x56C
     TINT m_aiDripBones[8]; // 0x570..0x58F: drip joint names
     TFLOAT m_fSoakTimer;  // 0x590: the soak timer
     AParticleEmitter *m_pDripEmitter; // 0x594: the drip emitter (DripWater takes a particle from it)
-    TINT m_iUnk598;    // 0x598
+    TINT m_iCanSoakAttack;    // 0x598
     TFLOAT m_fSoakLevel;  // 0x59C: the soak level
     TINT m_iLastKarate;    // 0x5A0: the last random karate animation
-    TINT m_iUnk5A4;    // 0x5A4
-    TINT m_iUnk5A8;    // 0x5A8
-    TINT m_iUnk5AC;    // 0x5AC
+    TINT m_iKarateHit;    // 0x5A4
+    TINT m_iCharged;    // 0x5A8
+    TINT m_iWeaponBeforeSoak;    // 0x5AC
     TINT m_iBobVibration;    // 0x5B0
     TUINT8 m_aUnk5B4[0xC]; // 0x5B4..0x5BF (the TClass size is 0x5C0)
 };

@@ -16,15 +16,15 @@ public:
     void Reset();
     void Update(TFLOAT a_fDelta);
 
-    TFLOAT m_fUnk00;              // 0x00
-    TFLOAT m_fUnk04;              // 0x04
-    TFLOAT m_fUnk04Squared;              // 0x08: m_fUnk04 squared
-    TFLOAT m_fUnk0C;              // 0x0C
-    TFLOAT m_fUnk10;              // 0x10: 1 / the fourth argument
+    TFLOAT m_fRange;              // 0x00
+    TFLOAT m_fMaxSpeed;              // 0x04
+    TFLOAT m_fMaxSpeedSq;              // 0x08: m_fMaxSpeed squared
+    TFLOAT m_fPushStrength;              // 0x0C
+    TFLOAT m_fStepTime;              // 0x10: 1 / the fourth argument
     TUINT8 m_aUnk14[0xC];         // 0x14..0x1F
-    TVector4 m_vUnk20;            // 0x20
-    TVector4 m_vUnk30;            // 0x30
-    TFLOAT m_fUnk40;              // 0x40
+    TVector4 m_vOffset;            // 0x20
+    TVector4 m_vVelocity;            // 0x30
+    TFLOAT m_fTimeSinceStep;              // 0x40
 };
 
 #endif

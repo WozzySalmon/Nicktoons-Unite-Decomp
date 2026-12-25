@@ -29,8 +29,8 @@ public:
     void SpawnAt(const TVector4 &a_rPosition);
 
     // 0x0: the empty TSingleton base still takes 4 bytes
-    TFLOAT m_fUnk04;      // 0x4
-    TFLOAT m_fUnk08;      // 0x8
+    TFLOAT m_fSpawnTime;      // 0x4
+    TFLOAT m_fFrameTime;      // 0x8
     TUnk7F1FFB9CPair m_aPair0C[15]; // 0xC..0x83
     TINT m_iActive;        // 0x84: active
     TINT m_iCurrentType;        // 0x88: current type

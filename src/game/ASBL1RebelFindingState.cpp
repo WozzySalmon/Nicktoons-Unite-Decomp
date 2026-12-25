@@ -37,9 +37,9 @@ void ASBL1RebelFindingState::OnInsertion()
 {
     ASubquestItemManager::ms_pSingleton->m_iCurrentItem = 0;
     ASubquestItemManager::ms_pSingleton->ClearTokens();
-    AWorldStateView::ms_pSingleton->m_pUnk60->Show();
-    AWorldStateView::ms_pSingleton->m_pUnk60->UpdateCounter();
-    AWorldStateView::ms_pSingleton->m_pUnk60->ShowCounter(1);
+    AWorldStateView::ms_pSingleton->m_pCounter->Show();
+    AWorldStateView::ms_pSingleton->m_pCounter->UpdateCounter();
+    AWorldStateView::ms_pSingleton->m_pCounter->ShowCounter(1);
 
     T2SList<ANTWorldEntity>::Iterator it = ANTEntityManager::ms_pSingleton->m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = ANTEntityManager::ms_pSingleton->m_oEntities.End();
@@ -92,7 +92,7 @@ void ASBL1RebelFindingState::ResetState()
 TBOOL ASBL1RebelFindingState::AreAllRebelsFound()
 {
     for (TINT i = 0; i < m_vecRebels.Size(); i++) {
-        if (m_vecRebels.At(i)->m_iUnk2F0 == 0)
+        if (m_vecRebels.At(i)->m_iFound == 0)
             return TFALSE;
     }
     return TTRUE;
@@ -116,8 +116,8 @@ void ASBL1RebelFindingState::UpdateEndTimer(TFLOAT a_fDeltaTime)
     m_fTimer -= a_fDeltaTime;
     if (m_fTimer <= 0.0f) {
         m_vecRebels.Clear();
-        AWorldStateView::ms_pSingleton->m_pUnk60->ShowCounter(0);
-        m_bUnk58 = TFALSE;
+        AWorldStateView::ms_pSingleton->m_pCounter->ShowCounter(0);
+        m_bRunning = TFALSE;
     }
 }
 
@@ -130,7 +130,7 @@ void ASBL1RebelFindingState::StopOtherMiniGames()
             if (((AGameState *)it)->GetClass()->IsA(&AMiniGameState::ms_oClass)) {
                 AGameState *pState = it;
                 if (pState != this)
-                    ((AMiniGameState *)pState)->m_bUnk58 = TFALSE;
+                    ((AMiniGameState *)pState)->m_bRunning = TFALSE;
             }
         }
     }

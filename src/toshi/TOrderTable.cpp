@@ -214,7 +214,7 @@ TRenderPacket *TRegMaterial::AddRenderPacket(TMesh *a_pMesh)
     m_pLastRenderPacket->SetNextPacket(pPreviousPacket);
     m_pOrderTable->UseMaterial(this);
     m_pLastRenderPacket->SetMesh(a_pMesh);
-    m_pLastRenderPacket->m_pUnk54 = a_pMesh->m_pMaterial;
+    m_pLastRenderPacket->m_pMaterial = a_pMesh->m_pMaterial;
     return m_pLastRenderPacket;
 }
 

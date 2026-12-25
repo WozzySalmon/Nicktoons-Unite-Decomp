@@ -21,10 +21,10 @@ ACrystalFire::ACrystalFire()
 {
     m_pParticle = 0;
 
-    m_oUnk100.AddKey(8.0f, 1.0f);
-    m_oUnk100.AddKey(-2.67f, 0.0f);
-    m_oUnk144.AddKey(-0.4f, 0.9f);
-    m_oUnk144.AddKey(-3.6f, 0.0f);
+    m_oGrowScale.AddKey(8.0f, 1.0f);
+    m_oGrowScale.AddKey(-2.67f, 0.0f);
+    m_oOpacity.AddKey(-0.4f, 0.9f);
+    m_oOpacity.AddKey(-3.6f, 0.0f);
 }
 
 void ACrystalFire::LoadModel(const TString8 &a_rModelName)
@@ -49,22 +49,22 @@ void ACrystalFire::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection,
 
     m_pParticle = a_pParticle;
     a_pParticle->m_vPosition = vPosition;
-    m_oUnk190.LookAtDirection(a_rcDirection, TVector4::VEC_POSX);
+    m_oFireTransform.LookAtDirection(a_rcDirection, TVector4::VEC_POSX);
     const TFLOAT fTwoPi = g_fTwoPi;
-    m_oUnk190.RotateZ2(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
-    m_oUnk190.GetTranslation() = vPosition;
-    m_pParticle->m_pMatrix = &m_oUnk190;
+    m_oFireTransform.RotateZ2(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
+    m_oFireTransform.GetTranslation() = vPosition;
+    m_pParticle->m_pMatrix = &m_oFireTransform;
 
     AEffectTuning *pUnk34 = AGameplayData::ms_pSingleton->m_pEffects;
     TFLOAT fMin = pUnk34->m_fCrystalFireMin;
     TFLOAT fMax = pUnk34->m_fCrystalFireMax;
-    m_fUnk1D4 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+    m_fScaleFactor = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
 }
 
 void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iActive) {
-        AKeyframedValue *pUnk144 = &m_oUnk144;
+        AKeyframedValue *pUnk144 = &m_oOpacity;
 
         pUnk144->Update(a_fDeltaTime);
         TFLOAT fValue = pUnk144->m_fValue;
@@ -85,9 +85,9 @@ void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
             pParticle->m_uiColour = ((TINT)(fR * 255.0f) << 24) | ((TINT)(fG * 255.0f) << 16) |
                                     ((TINT)(fB * 255.0f) << 8) | (TINT)(fValue * 255.0f);
 
-            AKeyframedValue *pUnk100 = &m_oUnk100;
+            AKeyframedValue *pUnk100 = &m_oGrowScale;
             pUnk100->Update(a_fDeltaTime);
-            TFLOAT fColour = pUnk100->m_fValue * m_fUnk1D4;
+            TFLOAT fColour = pUnk100->m_fValue * m_fScaleFactor;
             if (g_fUnk0 > fColour)
                 fColour = g_fUnk0;
             m_oStaticMesh.m_vScale.Set(fColour, fColour, fColour, 1.0f);

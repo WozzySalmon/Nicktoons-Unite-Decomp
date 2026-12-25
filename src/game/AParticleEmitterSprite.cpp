@@ -73,11 +73,11 @@ AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
         pParticle->SetPositionRef(vPosition);
     } else {
         TVector4 vRandom;
-        vRandom.Multiply(m_pData->m_avUnk50[0], pRandom->GetFloat());
+        vRandom.Multiply(m_pData->m_avEmitAxes[0], pRandom->GetFloat());
         TVector4 vScaled;
-        vScaled.Multiply(m_pData->m_avUnk50[1], pRandom->GetFloat());
+        vScaled.Multiply(m_pData->m_avEmitAxes[1], pRandom->GetFloat());
         vRandom.Lerp4(vRandom, vScaled, pRandom->GetFloat());
-        vRandom.Add(m_pData->m_avUnk20[0]);
+        vRandom.Add(m_pData->m_avEmitPositions[0]);
         pParticle->SetPositionRef(vRandom);
     }
 

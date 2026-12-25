@@ -74,7 +74,7 @@ void APropWater::Create(const TVector4 &a_rcPosition, const TVector4 &a_rcColour
     m_iInfiniteWater = a_iInfinite;
     m_pCollision->m_vHalfSize = a_rcColour;
     m_pCollision->m_iFlags = 0;
-    m_oUnk164.Set(a_f2, a_f3);
+    m_oSurfaceScroll.Set(a_f2, a_f3);
     SetPosition(a_rcPosition);
     SetVisible(0);
     TVector4 v(0.0f, 0.0f, 0.0f, m_fEntityRadius);
@@ -119,14 +119,14 @@ void APropWater::Tick(TFLOAT a_fDelta)
     if (m_iFrozen == 0) {
         if (m_ucEntityBits & 0x10) {
             if (m_oStaticMesh.GetModel()->HasFXMaterial() == 1) {
-                m_oUnk164.Update(a_fDelta);
-                m_oStaticMesh.GetModel()->SetFXMeshValues(m_oUnk164.m_fUnk0, 0, m_oUnk164.GetValue2(), 0);
+                m_oSurfaceScroll.Update(a_fDelta);
+                m_oStaticMesh.GetModel()->SetFXMeshValues(m_oSurfaceScroll.m_fValue1, 0, m_oSurfaceScroll.GetValue2(), 0);
             }
             for (TINT i = 0; i < 3; i++) {
                 if (m_aRef178[i]) {
                     if (m_aRef178[i]->HasFXMaterial() == 1) {
-                        m_aUnk184[i].Update(a_fDelta);
-                        m_aRef178[i]->SetFXMeshValues(m_aUnk184[i].m_fUnk0, 0, m_aUnk184[i].GetValue2(), 0);
+                        m_aLayerScrolls[i].Update(a_fDelta);
+                        m_aRef178[i]->SetFXMeshValues(m_aLayerScrolls[i].m_fValue1, 0, m_aLayerScrolls[i].GetValue2(), 0);
                     }
                 }
             }
@@ -182,7 +182,7 @@ void APropWater::ProcessParams(AEntityParams *a_pProperties)
     TFLOAT fV = fDefault;
     a_pProperties->GetFloat(fDefault, "UVScroll1_U");
     a_pProperties->GetFloat(fV, "UVScroll1_V");
-    m_oUnk164.Set(fDefault, fV);
+    m_oSurfaceScroll.Set(fDefault, fV);
 
     TPString8 sModel;
     TString8 sName((T2Allocator *)TNULL);
@@ -204,7 +204,7 @@ void APropWater::ProcessParams(AEntityParams *a_pProperties)
         a_pProperties->GetFloat(fDefault, sName);
         sName.Format("UVScroll%d_V", i + 2);
         a_pProperties->GetFloat(fV, sName);
-        m_aUnk184[i].Set(fDefault, fV);
+        m_aLayerScrolls[i].Set(fDefault, fV);
     }
     const TCHAR *szLevel;
     a_pProperties->GetValue(szLevel, "WaterLevel");

@@ -31,10 +31,10 @@ public:
     // constant stays in .rodata before the vtable.
     TSTRIPPED TFLOAT StrippedNegOne();
 
-    ANamedAnimation *m_pUnk150; // 0x150
-    ANamedAnimation *m_pUnk154; // 0x154
+    ANamedAnimation *m_pFlinchAnimation; // 0x150
+    ANamedAnimation *m_pDestroyedAnimation; // 0x154
     TFLOAT m_fHitTime;        // 0x158
-    TINT m_iUnk15C;          // 0x15C
+    TINT m_iDestroyed;          // 0x15C
 };
 
 inline const TCHAR *ACalamitousTurret::UnkStripped() { return ""; }

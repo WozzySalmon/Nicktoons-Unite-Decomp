@@ -18,14 +18,14 @@
 ABossBarHudElement::ABossBarHudElement(void *a_pUnk)
     : APictureHudElement((TUINT32)a_pUnk)
 {
-    m_pUnk7C = (ANTCharEntity *)a_pUnk;
+    m_pTrackedCharacter = (ANTCharEntity *)a_pUnk;
     m_uiBarColour = 0x28FF19FF;
     m_iBackgroundColour = 0x7F;
     m_pBar = TNULL;
-    m_vUnk90 = TVector2::VEC_ZERO;
-    m_fUnk98 = 0.0f;
-    m_fUnk9C = 0.0f;
-    m_fUnkA0 = 0.0f;
+    m_vBarUVSize = TVector2::VEC_ZERO;
+    m_fBarWidth = 0.0f;
+    m_fBarX = 0.0f;
+    m_fBarY = 0.0f;
     m_oRectA8.Set(0, 0, 0, 0);
     m_pBackground = TNULL;
 }
@@ -48,7 +48,7 @@ void ABossBarHudElement::SetBackgroundColour(TINT a_iColour)
 
 TBOOL ABossBarHudElement::OnAttach()
 {
-    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pUnk28;
+    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pHudLayer;
     TFLOAT fRootW, fRootH;
     pRoot->GetDimensions(fRootW, fRootH);
     TINT iRootW = (TINT)fRootW;
@@ -73,8 +73,8 @@ TBOOL ABossBarHudElement::OnAttach()
     TVector2 vUV0, vUV1, vUV2, vUV3;
     m_pBar->GetPicture()->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
     TVector2 vSpan(vUV1.x - vUV0.x, vUV1.y - vUV0.y);
-    m_vUnk90 = vSpan;
-    m_fUnk98 = (TFLOAT)(pBarSection->m_iRight - pBarSection->m_iLeft);
+    m_vBarUVSize = vSpan;
+    m_fBarWidth = (TFLOAT)(pBarSection->m_iRight - pBarSection->m_iLeft);
     m_pBar->SetEnabled(TTRUE);
     m_pBar->m_uiFlags &= ~1;
 
@@ -93,9 +93,9 @@ TBOOL ABossBarHudElement::OnAttach()
     pRoot->AddChildTail(m_pBar);
     iRootW += m_oRectA8.m_iWidth;
     iY += m_oRectA8.m_iHeight;
-    m_fUnk9C = (TFLOAT)iRootW;
-    m_fUnkA0 = (TFLOAT)iY;
-    m_pBar->SetTransform(m_fUnk9C, m_fUnkA0, 0.0f);
+    m_fBarX = (TFLOAT)iRootW;
+    m_fBarY = (TFLOAT)iY;
+    m_pBar->SetTransform(m_fBarX, m_fBarY, 0.0f);
     return APictureHudElement::OnAttach();
 }
 
@@ -146,8 +146,8 @@ void ABossBarHudElement::ShowElement(TINT a_iUnk)
 
 void ABossBarHudElement::Update(TFLOAT a_fDeltaTime)
 {
-    if (IsElementShown() == (void *)1 && m_pUnk7C != TNULL && m_pBar != TNULL)
-        SetBarFraction((TFLOAT)m_pUnk7C->m_iHealth / (TFLOAT)m_pUnk7C->m_iMaxHealth);
+    if (IsElementShown() == (void *)1 && m_pTrackedCharacter != TNULL && m_pBar != TNULL)
+        SetBarFraction((TFLOAT)m_pTrackedCharacter->m_iHealth / (TFLOAT)m_pTrackedCharacter->m_iMaxHealth);
     APictureHudElement::Update(a_fDeltaTime);
 }
 
@@ -156,16 +156,16 @@ void ABossBarHudElement::SetBarFraction(TFLOAT a_fFraction)
     T2GUIRectangle *pPicture = m_pBar->GetPicture();
     TVector2 vUV0, vUV1, vUV2, vUV3;
     pPicture->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
-    TVector2 vOffset(m_vUnk90.x * a_fFraction, m_vUnk90.y * a_fFraction);
+    TVector2 vOffset(m_vBarUVSize.x * a_fFraction, m_vBarUVSize.y * a_fFraction);
     vUV0 = TVector2(vUV1.x - vOffset.x, vUV1.y - vOffset.y);
     vUV3 = TVector2(vUV2.x - vOffset.x, vUV2.y - vOffset.y);
     m_pBar->GetPicture()->SetUV(&vUV0, &vUV1, &vUV2, &vUV3);
-    TFLOAT fWidth = m_fUnk98 * a_fFraction;
+    TFLOAT fWidth = m_fBarWidth * a_fFraction;
     TFLOAT fPictureW, fPictureH;
     m_pBar->GetPicture()->GetDimensions(fPictureW, fPictureH);
     T2GUITransform *pTransform = &m_pBar->m_oTransform;
-    TFLOAT fY = m_fUnkA0;
-    pTransform->m_aVectors[2].x = m_fUnk9C + m_fUnk98 - fWidth;
+    TFLOAT fY = m_fBarY;
+    pTransform->m_aVectors[2].x = m_fBarX + m_fBarWidth - fWidth;
     pTransform->m_aVectors[2].y = fY;
     m_pBar->GetPicture()->SetDimensions(fWidth, fPictureH);
 }

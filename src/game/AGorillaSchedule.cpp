@@ -24,7 +24,7 @@ void AGorillaSchedule::InitialiseClass()
     static const AAITask s_aRecoilTasks[5] = {
         {7, 0.0f}, {9, 0.8f}, {0x99, 1.67f}, {0, 0.0f}, {5, 3.0f},
     };
-    g_oUnk8012C884.m_iUnk0 = 0x88;
+    g_oUnk8012C884.m_iFirstId = 0x88;
     g_oUnk8012C884.Get(0x88)->SetSchedule(0x88, s_aRecoilTasks, 5, &lbl_801981B0, 1, "GorillaSchedule_Recoil");
 }
 
@@ -42,7 +42,7 @@ TBOOL AGorillaSchedule::StartTask(TINT a_iUnk)
     case 0xF:
     case 0x99: {
         AAIBehaviour *pBehaviour = (AAIBehaviour *)m_pBehaviour;
-        return pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, iId);
+        return pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, iId);
     }
     default:
         return AAISchedule::StartTask(iId);
@@ -74,11 +74,11 @@ void AGorillaSchedule::OnTaskFailed(TINT a_iUnk)
 TBOOL AGorillaSchedule::HasTaskTimedOut()
 {
     TBOOL bResult = 0;
-    TFLOAT fValue = m_pManager->m_ppTasks ? (*m_pManager->m_ppTasks)[m_pManager->m_iUnk0].m_fUnk4 : 0.0f;
+    TFLOAT fValue = m_pManager->m_ppTasks ? (*m_pManager->m_ppTasks)[m_pManager->m_iTaskIndex].m_fTimeLimit : 0.0f;
 
     if (fValue > 0.0f) {
         TFLOAT fLimit = m_pManager->m_fTaskTime;
-        TFLOAT fCurrent = m_pManager->m_ppTasks ? (*m_pManager->m_ppTasks)[m_pManager->m_iUnk0].m_fUnk4 : 0.0f;
+        TFLOAT fCurrent = m_pManager->m_ppTasks ? (*m_pManager->m_ppTasks)[m_pManager->m_iTaskIndex].m_fTimeLimit : 0.0f;
         if (fLimit > fCurrent)
             bResult = 1;
     }
@@ -88,8 +88,8 @@ TBOOL AGorillaSchedule::HasTaskTimedOut()
 void *AGorillaSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk8012C884.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk8012C884.m_iUnk0 + 1);
+    if (a_iUnk >= g_oUnk8012C884.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk8012C884.m_iFirstId + 1);
     if (bInRange)
         return g_oUnk8012C884.Get(a_iUnk);
     return AAISchedule::GetScheduleData(a_iUnk);

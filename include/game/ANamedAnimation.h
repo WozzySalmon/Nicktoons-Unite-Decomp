@@ -86,9 +86,9 @@ public:
     TFLOAT m_fWeight;                 // 0x20: the weight
     TFLOAT m_fSpeed;                 // 0x24: the speed
     TFLOAT m_fDuration;                 // 0x28: the animation's duration, read by APropGoddard's timer
-    T2Allocator *m_pUnk2C;           // 0x2C
+    T2Allocator *m_pAllocator;           // 0x2C
     BreakpointList m_oBreakpoints;   // 0x30
-    TINT m_iUnk44;                   // 0x44
+    TINT m_iOwnedBySet;                   // 0x44
 };
 
 #endif

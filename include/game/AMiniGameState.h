@@ -3,7 +3,7 @@
 
 #include "game/ANTGameState.h"
 
-// The base of the mini-game states (0x5C bytes). While m_bUnk58 is set
+// The base of the mini-game states (0x5C bytes). While m_bRunning is set
 // (from the start), OnUpdate stops when the pure Unk27 returns TFALSE
 // (the derived classes' Unk27 use the frame time).
 // OnUpdate is inline, emitted after the static initialiser. The code is
@@ -18,12 +18,12 @@ public:
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual TBOOL UpdateGame(TFLOAT a_fDeltaTime) = 0;
 
-    TBOOL m_bUnk58; // 0x58
+    TBOOL m_bRunning; // 0x58
 };
 
 inline TBOOL AMiniGameState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_bUnk58 && !UpdateGame(a_fDeltaTime))
+    if (m_bRunning && !UpdateGame(a_fDeltaTime))
         return TFALSE;
 
     return ANTGameState::OnUpdate(a_fDeltaTime);

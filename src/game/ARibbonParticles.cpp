@@ -16,7 +16,7 @@ ARibbonParticles::ARibbonParticles()
     m_uiCapacity = 0;
     m_usTailFadePoints = 0;
     m_usHeadFadePoints = 0;
-    m_iUnk84 = 0;
+    m_iFinishing = 0;
     m_uiCount = 0;
     m_fAgeRate = 0.4f;
     m_fWidth = 0.2f;
@@ -39,7 +39,7 @@ void ARibbonParticles::SetCount(TINT a_iCount)
     if (!m_oAges.SetCount(m_uiCapacity))
         m_uiCapacity = (TUINT16)m_oAges.GetCapacity();
     m_uiCount = 0;
-    m_uiUnk2 = 0;
+    m_uiRenderCount = 0;
 }
 
 // Ages the points from the tail to the head; the first one still alive
@@ -91,8 +91,8 @@ TBOOL ARibbonParticles::Update(TFLOAT a_fDeltaTime)
         TUINT uiCount = (m_uiHead >= m_uiTail) ? m_uiHead - m_uiTail : m_uiCapacity - m_uiTail + m_uiHead;
         m_uiCount = uiCount;
     }
-    m_uiUnk2 = m_uiCount;
-    if (m_iUnk84 == 1 && m_uiUnk2 == 0)
+    m_uiRenderCount = m_uiCount;
+    if (m_iFinishing == 1 && m_uiRenderCount == 0)
         return TFALSE;
     return TTRUE;
 }
@@ -140,12 +140,12 @@ void ARibbonParticles::SetFlag(TUINT16 a_usFlag, TBOOL a_bSet)
 // first m_usUnk74 points and out over the last m_usUnk76.
 void ARibbonParticles::Render()
 {
-    if (m_uiUnk2 <= 1)
+    if (m_uiRenderCount <= 1)
         return;
     TINT iDone = 0;
     TINT iFlip = 0;
     TINT iPoint = 0;
-    TUINT uiVertsLeft = GetDataSize(m_uiUnk2);
+    TUINT uiVertsLeft = GetDataSize(m_uiRenderCount);
     AParticleQuadBatch *pBatch;
     while (!iDone) {
         TINT iMin = GetDataSize(2);
@@ -192,7 +192,7 @@ void ARibbonParticles::Render()
             if (iPoint < iFadeIn)
                 fAlpha = TMath::Lerp(0.0f, 1.0f, (TFLOAT)iPoint / (TFLOAT)iFadeIn);
             TINT iFadeOut = m_usHeadFadePoints;
-            TINT iCount = m_uiUnk2;
+            TINT iCount = m_uiRenderCount;
             if (iPoint + iFadeOut > iCount) {
                 TFLOAT fFade = TMath::Lerp(1.0f, 0.0f, ((TFLOAT)iPoint + 1.0f + (TFLOAT)iFadeOut - (TFLOAT)iCount) / (TFLOAT)iFadeOut);
                 if (fFade < fAlpha)
@@ -250,7 +250,7 @@ void ARibbonParticles::Render()
 
 void ARibbonParticles::SetAlphaScale(TFLOAT a_fUnk) { m_fAlphaScale = a_fUnk; }
 
-void ARibbonParticles::Finish() { m_iUnk84 = 1; }
+void ARibbonParticles::Finish() { m_iFinishing = 1; }
 
 void ARibbonParticles::SetPosition(TINT a_iIndex, const TVector4 &a_rPosition) { m_oPositions[a_iIndex] = a_rPosition; }
 

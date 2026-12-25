@@ -163,8 +163,8 @@ static TSTRIPPED void AModelInstance_StrippedUnitA(TFLOAT *a_pValues)
 AModelInstance::AModelInstance(AModel *a_pModel, TModelSceneObjectView *a_pTransform, TINT a_iUnk)
     : m_pSceneObject(a_pTransform), m_oEmitter8(this), m_iFlags(0), m_pModel(a_pModel),
       m_vScale(1.0f, 1.0f, 1.0f, 1.0f), m_fTurn(0.0f), m_vFacing(0.0f, 0.0f, 0.0f, 0.0f),
-      m_vUnk50(0.0f, 0.0f, 0.0f, 1.0f), m_vAmbientColour(0.0f, 0.0f, 0.0f, 1.0f),
-      m_vUnk70(0.0f, 0.0f, 0.0f, 1.0f), m_vUnk80(0.0f, 0.0f, 0.0f, 1.0f)
+      m_vHitColour(0.0f, 0.0f, 0.0f, 1.0f), m_vAmbientColour(0.0f, 0.0f, 0.0f, 1.0f),
+      m_vSunDirection(0.0f, 0.0f, 0.0f, 1.0f), m_vSunColour(0.0f, 0.0f, 0.0f, 1.0f)
 {
     m_aiUnk98[0] = 0;
     m_aiUnk98[1] = 0;
@@ -815,5 +815,5 @@ void AModelInstance::BlendToState(TINT a_iState, TFLOAT a_fTime)
 // Sets the model cache's 0x48 flag.
 void AModelInstance::MarkModelUsed()
 {
-    m_pModel->m_iUnk48 = 1;
+    m_pModel->m_iUsed = 1;
 }

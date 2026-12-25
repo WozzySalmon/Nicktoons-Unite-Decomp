@@ -14,7 +14,7 @@ class ACounterHudElement;
 class TUnk80195958Inner {
 public:
     TUINT8 m_aUnk00[0x8];
-    TUINT m_uiUnk08; // 0x08: the level
+    TUINT m_uiLevel; // 0x08: the level
     TUINT8 m_aUnk0C[0x54];
     AWorldStateView *m_pUnk60; // 0x60: the object the callback is called on
     void (*m_pfUnk64)(void *, const TWCHAR *, TINT, TFLOAT); // 0x64
@@ -23,21 +23,21 @@ public:
 // The object in lbl_80195958. Only the members the decompiled units read.
 class AWorldStateView : public AGameState {
 public:
-    TUnk80195958Inner *m_pUnk58; // 0x58
+    TUnk80195958Inner *m_pLevelWorld; // 0x58
     TUINT8 m_aUnk5C[4];          // 0x5C..0x5F
-    ACounterHudElement *m_pUnk60;      // 0x60: ATriggerCounter's counter HUD
+    ACounterHudElement *m_pCounter;      // 0x60: ATriggerCounter's counter HUD
     TUINT8 m_aUnk64[0x24];       // 0x64..0x87
-    TINT m_iUnk88;               // 0x88
+    TINT m_iLevelCompleted;               // 0x88
     TUINT8 m_aUnk8C[4];          // 0x8C..0x8F
-    TINT m_iUnk90;               // 0x90
+    TINT m_iShowWeaponUpgrades;               // 0x90
     TINT m_iUnk94;               // 0x94
     // APropGoddard's state 4 decrements it and the animation's state 3
     // increments it before playing.
-    TINT m_iUnk98;               // 0x98
-    TFLOAT m_fUnk9C;             // 0x9C: ACalamitousBehaviour sets this to 1.0f
+    TINT m_iActiveGoddards;               // 0x98
+    TFLOAT m_fEndDelay;             // 0x9C: ACalamitousBehaviour sets this to 1.0f
     TUINT8 m_aUnkA0[0xC];        // 0xA0..0xAB
-    void *m_pUnkAC;              // 0xAC
-    void *m_pUnkB0;              // 0xB0
+    void *m_pLetterBox;              // 0xAC
+    void *m_pScrew;              // 0xB0
     TUINT8 m_aUnkB4[0x124 - 0xB4];
     TINT m_iUnk124;              // 0x124
 

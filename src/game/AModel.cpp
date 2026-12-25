@@ -92,8 +92,8 @@ AModel::AModel(TINT a_iFromFile, const TString8 &a_rPath, const TString8 &a_rNam
     m_vUnk2C = TVector3::VEC_ZERO;
     m_vUnk38 = TVector3::VEC_ZERO;
     m_pCollision = TNULL;
-    m_iUnk48 = 0;
-    m_iUnk4C = a_iFromFile;
+    m_iUsed = 0;
+    m_iFromFile = a_iFromFile;
     m_iUnk50 = a_iFromFile;
     if (a_iFromFile == 0) {
         m_pModel = LoadModel(a_rPath);
@@ -115,8 +115,8 @@ AModel::AModel(TFile *a_pFile, const TString8 &a_rPath)
     m_vUnk2C = TVector3::VEC_ZERO;
     m_vUnk38 = TVector3::VEC_ZERO;
     m_pCollision = TNULL;
-    m_iUnk48 = 0;
-    m_iUnk4C = 0;
+    m_iUsed = 0;
+    m_iFromFile = 0;
     m_iUnk50 = 0;
     m_pModel = LoadModel(a_pFile, a_rPath);
     g_iNextModelNumber++;
@@ -138,8 +138,8 @@ AModel::~AModel()
 // Lets go of the collision entity (and makes it again if it was asked for).
 void AModel::UpdateCollision()
 {
-    if (m_iUnk4C != 0) {
-        m_iUnk4C = 0;
+    if (m_iFromFile != 0) {
+        m_iFromFile = 0;
         CreateCollision();
     }
 }

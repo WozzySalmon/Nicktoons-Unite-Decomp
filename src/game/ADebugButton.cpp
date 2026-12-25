@@ -21,7 +21,7 @@ ADebugButton::ADebugButton(const void *a_pStyle, void *a_pFont)
 {
     m_bClicked = 0;
     m_bPressed = 0;
-    m_bUnkD4 = 1;
+    m_bVisible = 1;
     m_pText = new T2GUITextBox();
     Unk7F2AE9D0(m_pText, m_pFont, 0.0f);
     m_pText->m_iPivot = m_pText->m_iAnchor = 1;
@@ -52,7 +52,7 @@ void ADebugButton::SetText(const TWCHAR *a_wszText)
 
 void ADebugButton::SetVisible(TBOOL a_bVisible)
 {
-    m_bUnkD4 = a_bVisible;
+    m_bVisible = a_bVisible;
     if (a_bVisible != 0) {
         m_pText->m_iColour = -1;
         return;
@@ -77,7 +77,7 @@ void ADebugButton::Tick(TFLOAT a_fDeltaTime)
     fY -= vPoint.y;
     vPoint.Set(fX, fY);
     m_bPressed = IsPointInside(&vPoint.x);
-    if (m_bUnkD4) {
+    if (m_bVisible) {
         switch (m_bClicked) {
         case 0:
             if (m_bPressed) {

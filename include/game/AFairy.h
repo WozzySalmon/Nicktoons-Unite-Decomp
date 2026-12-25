@@ -27,7 +27,7 @@ public:
 
     TBOOL HasArrived(TFLOAT a_fDeltaTime);
 
-    TINT m_iUnk170;                    // 0x170
+    TINT m_iCanInteract;                    // 0x170
     ANamedAnimation *m_pAnim174;          // 0x174: the "anim_dest" animation
     TRef<AModelInstance> m_pGlowModel;    // 0x178: the counted "fx_fairyglow" model
     TINT m_iSpineBone;                    // 0x17C: the "c_spine" bone

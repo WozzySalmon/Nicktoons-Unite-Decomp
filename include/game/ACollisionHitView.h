@@ -27,7 +27,7 @@ public:
 class ACollisionHitView {
 public:
     TUINT8 m_aUnk00[0x34];
-    TObject *m_pUnk34; // 0x34
+    TObject *m_pObject; // 0x34
     TUINT8 m_aUnk38[4]; // 0x38
     TINT m_iUnk3C;     // 0x3C: 1 or 2 makes AProjectileWaterSpray call the hit object
 };

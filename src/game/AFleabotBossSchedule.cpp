@@ -56,7 +56,7 @@ TObject *AFleabotBossSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (
 void AFleabotBossSchedule::InitialiseClass()
 {
     const void *pList = s_aiScheduleTasks;
-    g_oUnk801295F4.m_iUnk0 = 0x66;
+    g_oUnk801295F4.m_iFirstId = 0x66;
     g_oUnk801295F4.Get(0x66)->SetSchedule(0x66, s_aTurnTasks, 2, pList, 12, "FleabotBoss_Turn");
     g_oUnk801295F4.Get(0x67)->SetSchedule(0x67, s_aMissileTasks, 2, pList, 12, "FleabotBoss_Missile");
     g_oUnk801295F4.Get(0x69)->SetSchedule(0x69, s_aRechargeTasks, 2, &lbl_80197E50, 1, "FleabotBoss_Recharge");
@@ -129,11 +129,11 @@ TBOOL AFleabotBossSchedule::StartTask(TINT a_iUnk)
     case 0x9:
     case 0xA:
     case 0xB:
-        if (!m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, a_iUnk))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, a_iUnk))
             ((ANTWorldEntity *)m_pOwner)->SetState(3, -1.0f);
         return TTRUE;
     case 0x10:
-        if (!m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x10))
+        if (!m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x10))
             ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
         return TTRUE;
     default:
@@ -148,7 +148,7 @@ void AFleabotBossSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x8C: {
         // As in OnTaskFinished: a cast adds a null check.
         AFleabotBoss *pBoss = (AFleabotBoss *)((TUINT8 *)pThis->m_pOwner - 0x10);
-        if (pBoss->m_iUnk418 == 0 && ((ANTWorldEntity *)pThis->m_pOwner)->GetState() == 0x63)
+        if (pBoss->m_iStateAnimationPlaying == 0 && ((ANTWorldEntity *)pThis->m_pOwner)->GetState() == 0x63)
             pThis->OnTaskFinished(a_iUnk, 0);
         if (pThis->IsTaskTimeUp())
             pThis->OnTaskFinished(a_iUnk, 0);
@@ -173,8 +173,8 @@ void AFleabotBossSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void *AFleabotBossSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk801295F4.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk801295F4.m_iUnk0 + 5);
+    if (a_iUnk >= g_oUnk801295F4.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk801295F4.m_iFirstId + 5);
     if (bInRange)
         return g_oUnk801295F4.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);

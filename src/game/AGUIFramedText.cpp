@@ -66,13 +66,13 @@ void ShakeTextCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY);
 AGUIFramedText::AGUIFramedText()
     : m_pFont(TNULL)
 {
-    m_fUnkD0 = 0.0f;
-    m_fUnkE0 = 0.5f;
+    m_fMargin = 0.0f;
+    m_fTextScale = 0.5f;
     m_fSelectedScale = 0.75f;
     m_iSelected = 0;
     m_pwszCopy = TNULL;
     m_iFixedColour = 0;
-    m_iUnkE8 = 0;
+    m_iFixedHeight = 0;
 }
 
 AGUIFramedText::~AGUIFramedText()
@@ -91,16 +91,16 @@ AGUIFramedText::~AGUIFramedText()
 void AGUIFramedText::SetText(AMenuFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fMargin,
                            TFLOAT a_fScale, TFLOAT a_fScaleSelected)
 {
-    m_fUnkE0 = a_fScale;
+    m_fTextScale = a_fScale;
     m_fSelectedScale = a_fScaleSelected;
-    m_fUnkD0 = a_fMargin;
-    m_fUnkDC = a_fWidth;
+    m_fMargin = a_fMargin;
+    m_fTextWidth = a_fWidth;
     m_pFont = a_pFont;
     T2GUITextBox *pText = &m_oText;
     Unk7F2AE9D0(pText, a_pFont, a_fWidth);
     pText->SetColour(Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f));
     pText->SetText(a_wszText);
-    pText->SetScale(m_fUnkE0);
+    pText->SetScale(m_fTextScale);
     m_pFrame = new AGUIAnimatedPicture(3, 0.05f);
     T2GUITextureSection *pEntry = Unk7F2AECAC("zap1");
     m_pFrame->SetPictureSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
@@ -123,7 +123,7 @@ void AGUIFramedText::SetText(AMenuFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *
     m_pwszCopy = TStringManager::String16Duplicate(a_wszText, -1);
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
-    m_pFrame->SetDimensions(m_fUnkDC, fHeight);
+    m_pFrame->SetDimensions(m_fTextWidth, fHeight);
 }
 
 void AGUIFramedText::Highlight()
@@ -133,7 +133,7 @@ void AGUIFramedText::Highlight()
     pText->m_iHeightDirty = 1;
     if (m_iFixedColour == 0)
         pText->m_iColour = -1;
-    pText->m_fWidth = m_fUnkDC * m_fSelectedScale;
+    pText->m_fWidth = m_fTextWidth * m_fSelectedScale;
     pText->m_iHeightDirty = 1;
     m_pFrame->RemoveFromParent();
     AGUIAnimatedPicture *pFrame = m_pFrame;
@@ -158,9 +158,9 @@ void AGUIFramedText::Unhighlight()
     for (TINT i = 0; i < 2; i++)
         m_apKnob[i]->RemoveFromParent();
     T2GUITextBox *pText = &m_oText;
-    pText->m_fTextScale = m_fUnkE0;
+    pText->m_fTextScale = m_fTextScale;
     pText->m_iHeightDirty = 1;
-    pText->m_fWidth = m_fUnkDC;
+    pText->m_fWidth = m_fTextWidth;
     if (m_iFixedColour == 0) {
         if (m_bEnabled != 0)
             pText->m_iColour = 0xFF00FF;
@@ -201,12 +201,12 @@ void ShakeTextCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
 
 TFLOAT AGUIFramedText::Unk17()
 {
-    return m_iUnkE8 != 0 ? m_fUnkD0 : Unk7F2AD200(m_pFont) + m_fUnkD0;
+    return m_iFixedHeight != 0 ? m_fMargin : Unk7F2AD200(m_pFont) + m_fMargin;
 }
 
 TFLOAT AGUIFramedText::Unk18()
 {
-    return m_iUnkE8 != 0 ? m_fUnkD0 : Unk7F2AD200(m_pFont) + m_fUnkD0;
+    return m_iFixedHeight != 0 ? m_fMargin : Unk7F2AD200(m_pFont) + m_fMargin;
 }
 
 void AGUIFramedText::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)

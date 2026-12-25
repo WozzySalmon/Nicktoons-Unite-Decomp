@@ -14,16 +14,16 @@ class AEntityParams;
 // One 8-byte entry of the damage-timer vector at APropBreakable+0x270: an
 // attack kind and its remaining lifetime.
 struct ADamageTimer {
-    ADamageTimer() : m_fUnk4(0.0f) {}
+    ADamageTimer() : m_fTime(0.0f) {}
     ADamageTimer(TINT a_iKey, TFLOAT a_fTime)
-        : m_iUnk0(a_iKey), m_fUnk4(a_fTime)
+        : m_iAttacker(a_iKey), m_fTime(a_fTime)
     {
     }
 
-    TBOOL operator==(const ADamageTimer &a_rOther) const { return m_iUnk0 == a_rOther.m_iUnk0; }
+    TBOOL operator==(const ADamageTimer &a_rOther) const { return m_iAttacker == a_rOther.m_iAttacker; }
 
-    TINT m_iUnk0;  // 0x0
-    TFLOAT m_fUnk4; // 0x4
+    TINT m_iAttacker;  // 0x0
+    TFLOAT m_fTime; // 0x4
 };
 
 // Placeholder for the enemy-like object whose slot 179 the breaking and
@@ -70,20 +70,20 @@ public:
     const TCHAR *UnkStrippedString() TSTRIPPED;
     TFLOAT UnkStrippedZero2() TSTRIPPED;
 
-    TFLOAT m_fUnk250; // 0x250
-    TFLOAT m_fUnk254; // 0x254
+    TFLOAT m_fMinThrowSpeed; // 0x250
+    TFLOAT m_fMaxThrowSpeed; // 0x254
     TPString8 m_str258; // 0x258
     TINT m_iMaterialKind; // 0x25C
-    TINT m_iUnk260; // 0x260
+    TINT m_iPickup; // 0x260
     TINT m_iHitPoints; // 0x264
     TINT m_iHitPointsLeft; // 0x268
     APropHitListener *m_pHitListener; // 0x26C
     T2DynamicVector<ADamageTimer> m_oVec270; // 0x270
     ANamedAnimation *m_pBreakAnimation; // 0x288
-    TINT m_iUnk28C; // 0x28C
-    TINT m_iUnk290; // 0x290
+    TINT m_iBreakRequested; // 0x28C
+    TINT m_iPreviousBreakRequested; // 0x290
     TBOOL m_bPickupable; // 0x294
-    TINT m_iUnk298; // 0x298
+    TINT m_iBreakSound; // 0x298
     TUINT8 m_aPad29C[4]; // 0x29C
 };
 

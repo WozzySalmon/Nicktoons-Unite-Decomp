@@ -30,8 +30,8 @@ TObject *ASyndicateGruntBehaviour::CreateTObjectInPlace(void *a_pPtr) { return n
 
 ASyndicateGruntBehaviour::ASyndicateGruntBehaviour()
 {
-    m_fUnkCC = 4.0f;
-    m_fUnk18 = 0.0f;
+    m_fNearDistance = 4.0f;
+    m_fThinkDelay = 0.0f;
     m_iTargetRequestState = 0;
 }
 
@@ -49,16 +49,16 @@ void ASyndicateGruntBehaviour::DeinitialiseClass()
 
 void ASyndicateGruntBehaviour::SelectSchedule()
 {
-    if (m_fUnk18 > 0.0f)
+    if (m_fThinkDelay > 0.0f)
         return;
     if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == 0) {
         GetUnstuck();
-        m_fUnk18 = 0.2f;
+        m_fThinkDelay = 0.2f;
         return;
     }
     if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
         return;
-    if (static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pOwner - 0x10))->m_iUnk40C == 1) {
+    if (static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pOwner - 0x10))->m_iWantsRetreat == 1) {
         ChooseRetreat();
         return;
     }
@@ -94,7 +94,7 @@ void ASyndicateGruntBehaviour::SelectSchedule()
 
 void ASyndicateGruntBehaviour::ChooseRetreat()
 {
-    static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pOwner - 0x10))->m_iUnk40C = 0;
+    static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pOwner - 0x10))->m_iWantsRetreat = 0;
     if (((ANTWorldEntity *)m_pOwner)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x23) == 0) {
         TINT iResult = GetRangeZone(GetSelectedEnemyDistanceSq());
         TINT iSchedule;
@@ -169,7 +169,7 @@ TINT ASyndicateGruntBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TI
     AAIEnemyNode *pNode = (AAIEnemyNode *)FindPlayerNode(a_iUnk2);
     if (pNode != TNULL) {
         if (CountAttackers((ANTCharEntity *)GetSelectedEnemy()) <= 1)
-            static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pOwner - 0x10))->m_iUnk40C = 1;
+            static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pOwner - 0x10))->m_iWantsRetreat = 1;
         SetSelectedEnemy(pNode);
     }
     return 0;
@@ -183,7 +183,7 @@ TBOOL ASyndicateGruntBehaviour::GetRetreatPosition(TVector4 *a_pOut, TINT a_iUnk
     *a_pOut = ((ANTWorldEntity *)m_pOwner)->m_vTranslation - pTarget->m_vTranslation;
     a_pOut->y = 0.0f;
     a_pOut->NormaliseXZ();
-    a_pOut->Multiply(g_pGruntData->m_pUnk10->m_fUnk8);
+    a_pOut->Multiply(g_pGruntData->m_pAttack->m_fUnk8);
     a_pOut->Add(((ANTWorldEntity *)m_pOwner)->m_vTranslation);
     return 1;
 }
@@ -208,7 +208,7 @@ AAIEnemyNode *ASyndicateGruntBehaviour::ChooseEnemy()
             TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation,
                                                     it->m_pEnemy->m_vTranslation);
             if (g_oUnk80128060.GetCount(it->m_pEnemy) <= 3) {
-                TFLOAT fRadius = g_pGruntData->m_pUnk4->m_fUnk0;
+                TFLOAT fRadius = g_pGruntData->m_pMemory->m_fUnk0;
                 if (fDistance < fRadius * fRadius)
                     return it;
             }
@@ -245,14 +245,14 @@ TBOOL ASyndicateGruntBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, 
         a_iUnk = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
     switch (a_iUnk) {
     case 7:
-        *a_pf1 = g_pGruntData->m_pUnkC->m_fUnk0;
-        *a_pf2 = g_pGruntData->m_pUnkC->m_fUnk4;
-        *a_pf3 = g_pGruntData->m_pUnkC->m_fUnk8;
+        *a_pf1 = g_pGruntData->m_pRanges->m_fUnk0;
+        *a_pf2 = g_pGruntData->m_pRanges->m_fUnk4;
+        *a_pf3 = g_pGruntData->m_pRanges->m_fUnk8;
         return 1;
     case 6:
-        *a_pf1 = g_pGruntData->m_pUnkC->m_fUnk14;
-        *a_pf2 = g_pGruntData->m_pUnkC->m_fUnk18;
-        *a_pf3 = g_pGruntData->m_pUnkC->m_fUnk1C;
+        *a_pf1 = g_pGruntData->m_pRanges->m_fUnk14;
+        *a_pf2 = g_pGruntData->m_pRanges->m_fUnk18;
+        *a_pf3 = g_pGruntData->m_pRanges->m_fUnk1C;
         return 1;
     }
     return AEnemyBehaviour::GetPreferredRange(a_pf1, a_pf2, a_pf3, -1);
@@ -268,19 +268,19 @@ TINT ASyndicateGruntBehaviour::GetRangeZone(TFLOAT a_fDistance)
 {
     TFLOAT fOuter;
     TFLOAT fInner;
-    TINT iMode = static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pOwner - 0x10))->m_iUnk400;
+    TINT iMode = static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pOwner - 0x10))->m_iGruntType;
     switch (iMode) {
     case 2:
-        fInner = g_pGruntData->m_pUnkC->m_fUnk38;
-        fOuter = g_pGruntData->m_pUnkC->m_fUnk48;
+        fInner = g_pGruntData->m_pRanges->m_fUnk38;
+        fOuter = g_pGruntData->m_pRanges->m_fUnk48;
         break;
     case 1:
-        fInner = g_pGruntData->m_pUnkC->m_fUnk60;
-        fOuter = g_pGruntData->m_pUnkC->m_fUnk70;
+        fInner = g_pGruntData->m_pRanges->m_fUnk60;
+        fOuter = g_pGruntData->m_pRanges->m_fUnk70;
         break;
     default:
-        fInner = g_pGruntData->m_pUnkC->m_fUnk10;
-        fOuter = g_pGruntData->m_pUnkC->m_fUnk20;
+        fInner = g_pGruntData->m_pRanges->m_fUnk10;
+        fOuter = g_pGruntData->m_pRanges->m_fUnk20;
     }
     if (a_fDistance < 0.0f)
         return -1;

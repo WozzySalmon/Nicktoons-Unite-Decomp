@@ -389,9 +389,9 @@ TINT AAIMoveProbe::TestGroundStep(const TVector4 &a_rvStart, const TVector4 &a_r
         }
     } else {
         m_oObstruction.m_pObject = pObstruction;
-        m_oObstruction.m_fUnk20 = 0.0f;
+        m_oObstruction.m_fDistance = 0.0f;
         m_oObstruction.m_vNormal = vBlockNormal;
-        m_oObstruction.m_fUnk24 = 0.0f;
+        m_oObstruction.m_fHeight = 0.0f;
         return -3;
     }
     return 1;
@@ -572,7 +572,7 @@ void AAIObstruction::Reset()
 {
     m_pObject = TNULL;
     m_vNormal = TVector4::VEC_ZERO;
-    m_fUnk24 = m_fUnk20 = -1.0f;
+    m_fHeight = m_fDistance = -1.0f;
     m_strGroup = TPString8();
 }
 
@@ -651,16 +651,16 @@ TINT AAIMoveProbe::CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, 
                                                   pIgnored, TNULL, iFlags, iMask, 1);
         if (pHit != TNULL) {
             if (IsEntityObject(pHit)) {
-                m_oObstruction.m_fUnk20 = TVector4::DistanceXZ(a_rvStart, vPosition);
-                m_oObstruction.m_fUnk24 = 0.0f;
+                m_oObstruction.m_fDistance = TVector4::DistanceXZ(a_rvStart, vPosition);
+                m_oObstruction.m_fHeight = 0.0f;
                 m_oObstruction.m_pObject = pHit;
                 m_oObstruction.m_vNormal = vNormal;
                 return PROBERESULT_PushableObject;
             }
             if (oTrajectory.GetTime() < oTrajectory.GetTotalTime() * s_fJumpLandTime ||
                 vNormal.y > -g_fProbeGroundCos || fDistance <= fLength * 0.5f) {
-                m_oObstruction.m_fUnk20 = TVector4::DistanceXZ(a_rvStart, vPosition);
-                m_oObstruction.m_fUnk24 = -1.0f;
+                m_oObstruction.m_fDistance = TVector4::DistanceXZ(a_rvStart, vPosition);
+                m_oObstruction.m_fHeight = -1.0f;
                 m_oObstruction.m_pObject = pHit;
                 m_oObstruction.m_vNormal = vNormal;
                 return PROBERESULT_Wall;
@@ -695,10 +695,10 @@ TINT AAIMoveProbe::CheckFlyMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, T
     if (pHit == TNULL)
         return PROBERESULT_Clear;
 
-    m_oObstruction.m_fUnk20 = fDistance;
+    m_oObstruction.m_fDistance = fDistance;
     m_oObstruction.m_pObject = pHit;
     m_oObstruction.m_vNormal = vNormal;
-    m_oObstruction.m_fUnk24 = 0.0f;
+    m_oObstruction.m_fHeight = 0.0f;
     TINT iKind = pHit->m_iOwnerKind;
     if (iKind == 0)
         return 0;

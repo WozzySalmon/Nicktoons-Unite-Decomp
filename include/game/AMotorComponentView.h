@@ -29,7 +29,7 @@ public:
     TUINT8 m_aUnk28[0x10]; // 0x28..0x37
     TINT m_iUnk38;        // 0x38: animation mask
     TUINT8 m_aUnk3C[0x44]; // 0x3C..0x7F
-    TINT m_iUnk80;        // 0x80: 2 for an enemy that walks on the wall (AEnemy)
+    TINT m_iMoveMode;        // 0x80: 2 for an enemy that walks on the wall (AEnemy)
 };
 
 
@@ -57,7 +57,7 @@ public:
     AAIMoveProbe *GetMoveProbe() const { return m_pMoveProbe; }
     AAINavigator *GetNavigator() const { return m_pNavigator; }
     APlayerBehaviour *GetBehaviour() const { return m_pBehaviour; }
-    AAIBehaviour *GetUnk14() const { return m_pUnk14; }
+    AAIBehaviour *GetUnk14() const { return m_pActorComponent; }
 
     AMotorComponentView *m_pMotor;       // 0x0 (entity 0x9C)
     APlayerBehaviour *m_pBehaviour;   // 0x4 (entity 0xA0): the AAIBehaviour
@@ -66,7 +66,7 @@ public:
     AAISteer *m_pSteer;           // 0x10 (entity 0xAC)
     // 0x14 (entity 0xB0): AddComponent stores an AActorComponent here, but the
     // AI code reads it as an AAIBehaviour (m_iUnk10, AAIBehaviour::StartAlert).
-    AAIBehaviour *m_pUnk14;
+    AAIBehaviour *m_pActorComponent;
 };
 
 #endif

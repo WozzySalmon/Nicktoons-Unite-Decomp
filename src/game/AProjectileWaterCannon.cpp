@@ -21,7 +21,7 @@
 TDEFINE_CLASS(AProjectileWaterCannon, AProjectile, 0x10000, 16);
 
 AProjectileWaterCannon::AProjectileWaterCannon()
-    : AProjectile(0x15), m_iUnk40(0), m_pEffect(TNULL), m_pModel(TNULL), m_fUnk4C(0.0f),
+    : AProjectile(0x15), m_iUnk40(0), m_pEffect(TNULL), m_pModel(TNULL), m_fSplashOpacity(0.0f),
       m_fTimeLeft(0.0f), m_iStage(0)
 {
 }
@@ -122,7 +122,7 @@ void AProjectileWaterCannon::HitPlayersNearby(const TVector4 &a_rPosition)
             m_pModel->SetMatrix(mtx);
             m_pModel->SetOpacity(0.0f);
             m_pModel->SetVisible(1);
-            m_fUnk4C = 1.0f - fDistance * 0.33333334f;
+            m_fSplashOpacity = 1.0f - fDistance * 0.33333334f;
         }
         else {
             m_pModel->SetVisible(0);
@@ -187,7 +187,7 @@ void AProjectileWaterCannon::UpdateSplash(TFLOAT a_fDeltaTime)
     if (fTimeLeft > fMin) {
         TFLOAT fValue = fTimeLeft - fMin;
         if (fTimeLeft < fMid)
-            m_pModel->SetOpacity((fValue / (fMid - fMin)) * m_fUnk4C);
+            m_pModel->SetOpacity((fValue / (fMid - fMin)) * m_fSplashOpacity);
         else
             m_pModel->SetOpacity(1.0f);
 

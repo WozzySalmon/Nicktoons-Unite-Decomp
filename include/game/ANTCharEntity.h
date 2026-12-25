@@ -207,24 +207,24 @@ public:
     TINT m_iMoveProbeFlags;                // 0x164
     TFLOAT m_fTimeSinceAttack;              // 0x168
     ANTWorldEntity *m_pAttackTarget;     // 0x16C
-    void *m_pUnk170;               // 0x170: the Doomsday trooper's behaviour
+    void *m_pEnemyBehaviour;               // 0x170: the Doomsday trooper's behaviour
     TINT m_iWeapon;          // 0x174: a state ATimmyBehaviour switches on
     TFLOAT m_fHitCooldown;        // 0x178: the escort's event cooldown
     TINT m_iMaxHealth;          // 0x17C (AEnemy's 0x18C)
     TINT m_iHealth;          // 0x180 (AEnemy's 0x190)
     class AHudElement *m_pMessageBox; // 0x184: a message box on the HUD
-    TINT m_iUnk188;          // 0x188
+    TINT m_iHasHealthBar;          // 0x188
     TUINT8 m_aUnk18C[4];     // 0x18C..0x18F
     TINT m_iUnk190;          // 0x190
     TUINT8 m_aUnk194[0x18];  // 0x194..0x1AB
-    TINT m_iUnk1AC;          // 0x1AC: decremented by AGhostRat's helper
+    TINT m_iChasers;          // 0x1AC: decremented by AGhostRat's helper
     TUINT8 m_aUnk1B0[0x60];  // 0x1B0..0x20F
     TGenericListener m_oListener210; // 0x210..0x223: the model's event listener
-    void *m_pUnk224;          // 0x224
-    TFLOAT m_fUnk228;        // 0x228
+    void *m_pPhasedOut;          // 0x224
+    TFLOAT m_fHoverTime;        // 0x228
     TINT m_iInDeathZone;          // 0x22C: set to 1 on a character in a death zone
-    TFLOAT m_fUnk230;        // 0x230: counted down by slot 132
-    TFLOAT m_fUnk234;        // 0x234
+    TFLOAT m_fShrunkTime;        // 0x230: counted down by slot 132
+    TFLOAT m_fTurnElapsed;        // 0x234
     TFLOAT m_fStartScale;        // 0x238: the scale slot 132 starts from
     TFLOAT m_fTargetScale;        // 0x23C: the scale it moves to
     TFLOAT m_fCurrentScale;        // 0x240 (0x250 in AEnemy's 0x10-based entities): the current scale
@@ -234,10 +234,10 @@ public:
     TUINT8 m_aUnk264[0x270 - 0x264]; // 0x264..0x26F
     TVector4 m_vKnockback;      // 0x270..0x27F: the offset to the target
     TINT m_iKnockbackKind;          // 0x280: Jack clears it in slot 140
-    TINT m_iUnk284;          // 0x284
+    TINT m_iPlayerControlled;          // 0x284
     TINT m_iUnk288;          // 0x288
     TINT m_iUnk28C;          // 0x28C
-    TFLOAT m_fUnk290;        // 0x290
+    TFLOAT m_fPendingLifeTimer;        // 0x290
     TINT m_iPendingLife; // 0x294: life still to be added (or taken, below 0) a step at a time
     // The two weapon-swing trails (made by ANTCharEntity::EnableTrail, sampled by
     // UpdateTrail): their state blocks and their lists of samples. Both are
@@ -246,8 +246,8 @@ public:
     // APropPlayerTeleport and AProjectileVlad test the second state.
     T2Array<TUnkTrailState *, 2> m_apTrails; // 0x298
     T2Array<T2SList<AWeaponTrail> *, 2> m_apTrailPoints; // 0x2A0
-    TFLOAT m_fUnk2A8;        // 0x2A8
-    TFLOAT m_fUnk2AC;        // 0x2AC
+    TFLOAT m_fInvulnerableDuration;        // 0x2A8
+    TFLOAT m_fInvulnerableTime;        // 0x2AC
     TINT m_iUnk2B0;          // 0x2B0
     TINT m_iPossessed;          // 0x2B4: blocks AGhostRat's interrupt
     // The entity whose component list AGiantClam walks (its TObject
@@ -256,8 +256,8 @@ public:
     TINT m_iUnk2BC;          // 0x2BC
     TINT m_iTargetBone;          // 0x2C0: Goddard copies a bone index here
     TINT m_iCallingForHelp;          // 0x2C4
-    TFLOAT m_fUnk2C8;        // 0x2C8
-    TINT m_iUnk2CC;          // 0x2CC: set with m_iInDeathZone by ADeathZone
+    TFLOAT m_fHitFlashTime;        // 0x2C8
+    TINT m_iDeathZoneTint;          // 0x2CC: set with m_iInDeathZone by ADeathZone
     TVector4 m_vTeleportPosition;      // 0x2D0: APropPlayerTeleport's new position
 
     // A by-value parameter: the caller copies the position to the stack

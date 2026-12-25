@@ -51,10 +51,10 @@ public:
     // APropDoorElectric's electric beams reflect this position.
     TVector4 m_vFacing;     // 0x40..0x4F
     // ACalamitousTurret clears this vector when its timer expires.
-    TVector4 m_vUnk50;     // 0x50
+    TVector4 m_vHitColour;     // 0x50
     TVector4 m_vAmbientColour;     // 0x60: the model's aim position
-    TVector4 m_vUnk70;     // 0x70: AMultiViewportManager reads these two
-    TVector4 m_vUnk80;     // 0x80
+    TVector4 m_vSunDirection;     // 0x70: AMultiViewportManager reads these two
+    TVector4 m_vSunColour;     // 0x80
     TVector4 *m_pvScale;    // 0x90: set to 0x20 (the transform object's hook)
     AModelInstance *m_pUnk94; // 0x94
     TINT m_aiUnk98[6];     // 0x98..0xAF
@@ -174,7 +174,7 @@ inline void AModelInstance::SetScale(const TVector4 &a_rVec)
 
 inline void AModelInstance::SetUnk50(const TVector4 &a_rVec)
 {
-    m_vUnk50 = a_rVec;
+    m_vHitColour = a_rVec;
 }
 
 inline void AModelInstance::SetAmbientColour(const TVector4 &a_rVec)
@@ -184,12 +184,12 @@ inline void AModelInstance::SetAmbientColour(const TVector4 &a_rVec)
 
 inline void AModelInstance::SetUnk70(const TVector4 &a_rVec)
 {
-    m_vUnk70 = a_rVec;
+    m_vSunDirection = a_rVec;
 }
 
 inline void AModelInstance::SetUnk80(const TVector4 &a_rVec)
 {
-    m_vUnk80 = a_rVec;
+    m_vSunColour = a_rVec;
 }
 
 // The same value in x, y and z of the vector at 0x20 and 1 in w (the glow

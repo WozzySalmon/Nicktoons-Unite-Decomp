@@ -45,10 +45,10 @@ public:
     void SetIdleMode(TINT a_iState);
     static void UpdateAttachmentsCallback(void *a_pArg);
 
-    TINT m_iUnk400;                // 0x400: locator bone name
-    TINT m_iUnk404;                // 0x404
-    TINT m_iUnk408;                // 0x408: 0, 1 or 3
-    TINT m_iUnk40C;                // 0x40C
+    TINT m_iRightHandBone;                // 0x400: locator bone name
+    TINT m_iLeftHandBone;                // 0x404
+    TINT m_iIdleMode;                // 0x408: 0, 1 or 3
+    TINT m_iAttackHit;                // 0x40C
     APhaseSoldierSummon m_oSummon; // 0x410..0x5FF
     TINT m_iTargetCount600;        // 0x600
     TINT m_aiTargets604[4];        // 0x604..0x613

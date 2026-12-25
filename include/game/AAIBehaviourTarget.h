@@ -10,7 +10,7 @@ inline TBOOL AAIBehaviour::IsUnkC4AtZero() const
 {
     TBOOL bResult = TFALSE;
     if (m_pSelectedEnemy != TNULL)
-        bResult = m_pSelectedEnemy->m_fUnk0C == 0.0f;
+        bResult = m_pSelectedEnemy->m_fTimeSinceSeen == 0.0f;
     return bResult;
 }
 

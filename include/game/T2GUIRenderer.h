@@ -34,7 +34,7 @@ public:
     virtual void RenderTriStrip(TVector2 *a_pVertices, TVector2 *a_pUVs, TUINT32 a_uiCount) = 0;
 
     T2GUITransform m_oTransform; // 0x0
-    TINT m_iUnk18;               // 0x18
+    TINT m_iColour;               // 0x18
 };
 
 #endif

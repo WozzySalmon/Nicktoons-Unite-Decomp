@@ -59,7 +59,7 @@ extern TPString8 g_strTime __asm__("g_strTime");
 
 AAnimatableObjectManager::AAnimatableObjectManager()
 {
-    m_iUnk14 = 0;
+    m_iPaused = 0;
     m_pTrb18 = TNULL;
     m_pMain1C = TNULL;
 }
@@ -195,7 +195,7 @@ void AAnimatableObjectManager::RemoveAllTypes()
 
 void AAnimatableObjectManager::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk14 != 0)
+    if (m_iPaused != 0)
         return;
     T2DList<AAnimatableObject>::Iterator it = m_oList04.Begin(), end = m_oList04.End();
     while (it != end) {

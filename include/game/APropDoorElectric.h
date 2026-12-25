@@ -5,7 +5,7 @@
 #include "game/AElectricBeam.h"
 
 // A static prop with three electric beams (0x1B0 bytes). The beams are at
-// +0x110, 0x34 bytes apart; m_iUnk1AC says whether the beams have been
+// +0x110, 0x34 bytes apart; m_iSwitchedOff says whether the beams have been
 // switched on. The code is in src/game/APropDoorElectric.cpp.
 class APropDoorElectric : public AWorldPropStatic {
     TDECLARE_CLASS();
@@ -30,7 +30,7 @@ public:
     static const TVector4 ms_vUnk;
 
     AElectricBeam m_aBeams[3]; // 0x110
-    TINT m_iUnk1AC;            // 0x1AC
+    TINT m_iSwitchedOff;            // 0x1AC
 };
 
 #endif

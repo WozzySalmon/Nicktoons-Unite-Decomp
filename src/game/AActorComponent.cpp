@@ -9,11 +9,11 @@ TDEFINE_CLASS(AActorComponent, ANTEntityComponent, 0x10000, 16);
 
 AActorComponent::AActorComponent()
 {
-    m_iUnk18 = 0;
-    m_fUnk1C = 0.0f;
-    m_fUnk20 = 0.0f;
-    m_fUnk24 = 0.0f;
-    m_iUnk44 = 0;
+    m_iTurning = 0;
+    m_fTurnTime = 0.0f;
+    m_fTurnAngle = 0.0f;
+    m_fTurnDuration = 0.0f;
+    m_iMoving = 0;
 }
 
 AActorComponent::~AActorComponent()
@@ -22,28 +22,28 @@ AActorComponent::~AActorComponent()
 
 void AActorComponent::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk18) {
-        m_fUnk1C += a_fDeltaTime;
+    if (m_iTurning) {
+        m_fTurnTime += a_fDeltaTime;
         TMatrix44 oTransform = ((ANTWorldEntity *)m_pOwner)->GetTransform();
-        oTransform.RotateY2((m_fUnk20 * 0.017453294f / m_fUnk24) * a_fDeltaTime);
+        oTransform.RotateY2((m_fTurnAngle * 0.017453294f / m_fTurnDuration) * a_fDeltaTime);
         ((ANTWorldEntity *)m_pOwner)->SetMatrix(oTransform);
         ((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->SetFacing(oTransform.AsBasisVector4(BASISVECTOR_FORWARD));
-        if (m_fUnk1C >= m_fUnk24)
-            m_iUnk18 = 0;
+        if (m_fTurnTime >= m_fTurnDuration)
+            m_iTurning = 0;
     }
-    if (m_iUnk44) {
-        if (m_iUnk40)
+    if (m_iMoving) {
+        if (m_iStopAtTarget)
             ((ANTWorldEntity *)m_pOwner)->SetState(0, -1.0f);
         else
             ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
 
         ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pOwner;
-        TVector2 oDelta = TVector2(m_vUnk30.x, m_vUnk30.z) -
+        TVector2 oDelta = TVector2(m_vMoveTarget.x, m_vMoveTarget.z) -
                           TVector2(pOwner->m_vTranslation.x, pOwner->m_vTranslation.z);
         if (oDelta.MagnitudeSq() < 0.040000003f) {
             pOwner->SetState(2, -1.0f);
             ((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->StopImmediate();
-            m_iUnk44 = 0;
+            m_iMoving = 0;
             return;
         }
         oDelta.Normalize();
@@ -55,15 +55,15 @@ void AActorComponent::Tick(TFLOAT a_fDeltaTime)
 // Inline: GCC emits them after the static initialiser.
 inline void AActorComponent::StartMove(TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TINT a_iUnk)
 {
-    m_vUnk30.Set(a_fUnk1, a_fUnk2, a_fUnk3, 1.0f);
-    m_iUnk40 = a_iUnk;
-    m_iUnk44 = 1;
+    m_vMoveTarget.Set(a_fUnk1, a_fUnk2, a_fUnk3, 1.0f);
+    m_iStopAtTarget = a_iUnk;
+    m_iMoving = 1;
 }
 
 inline void AActorComponent::StartTurn(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
-    m_fUnk20 = a_fUnk1;
-    m_fUnk24 = a_fUnk2;
-    m_fUnk1C = 0.0f;
-    m_iUnk18 = 1;
+    m_fTurnAngle = a_fUnk1;
+    m_fTurnDuration = a_fUnk2;
+    m_fTurnTime = 0.0f;
+    m_iTurning = 1;
 }

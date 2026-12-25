@@ -34,11 +34,11 @@ private:
 
 public:
     TUINT8 m_aUnk30[0x4];       // 0x30
-    TOrderTable m_oUnk34;      // 0x34
-    TOrderTable m_oUnk48;      // 0x48
-    TOrderTable m_oUnk5C;      // 0x5C
+    TOrderTable m_oOpaqueOrderTable;      // 0x34
+    TOrderTable m_oAlphaOrderTable;      // 0x48
+    TOrderTable m_oLateOrderTable;      // 0x5C
     TINT m_iUnk70;              // 0x70
-    AFXMaterial *m_pUnk74;      // 0x74
+    AFXMaterial *m_pDefaultMaterial;      // 0x74
     TFLOAT m_fUnk78;            // 0x78
     TUINT8 m_aUnk7C[4];         // 0x7C
 };
@@ -73,11 +73,11 @@ public:
     void SetUVOffset(TFLOAT a_fUnk0, TINT a_iIndex, TFLOAT a_fUnk1);
     void SetUVWrap(TINT a_iIndex, TINT a_iUnk);
 
-    void *m_pUnk54;             // 0x54
-    TVector2 m_aUnk58[5];       // 0x58
-    TINT m_aUnk80[5];           // 0x80
-    TINT m_iUnk94;              // 0x94
-    TFLOAT m_fUnk98;            // 0x98
+    void *m_pOrderTable;             // 0x54
+    TVector2 m_aUVOffsets[5];       // 0x58
+    TINT m_aUVWrap[5];           // 0x80
+    TINT m_iUVMode;              // 0x94
+    TFLOAT m_fFade;            // 0x98
 };
 
 class AFXMeshHAL : public AFXMesh {
@@ -91,7 +91,7 @@ public:
 
     TBOOL Create(void *a_pUnk);
 
-    void *m_pUnk20;             // 0x20
+    void *m_pMeshData;             // 0x20
     TUINT8 m_aUnk24[0x4];       // 0x24
 };
 

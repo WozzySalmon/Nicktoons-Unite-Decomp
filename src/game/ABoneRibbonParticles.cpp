@@ -41,7 +41,7 @@ TBOOL ABoneRibbonParticles::Update(TFLOAT a_fDeltaTime)
 {
     TMatrix44 oMatrix;
     m_pModel->GetBoneMatrix(m_iBone, oMatrix);
-    m_vUnk10 = *(TVector4 *)&oMatrix.m_f41;
+    m_vEmitPosition = *(TVector4 *)&oMatrix.m_f41;
     m_vDirection = *(TVector4 *)&oMatrix.m_f31;
     return AInterpRibbonParticles::Update(a_fDeltaTime);
 }

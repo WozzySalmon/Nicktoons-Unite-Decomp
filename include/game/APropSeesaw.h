@@ -46,8 +46,8 @@ public:
     // The 0x10-byte entries of the lists at 0x19C and 0x1A0.
     struct SNode : T2GenericSList::Node {
         ANTWorldEntity *m_pEntity; // 0x4
-        TFLOAT m_fUnk8;            // 0x8
-        TFLOAT m_fUnkC;            // 0xC
+        TFLOAT m_fPosition;            // 0x8
+        TFLOAT m_fImpactSpeed;            // 0xC
     };
 
     void CreateAnimations();
@@ -55,7 +55,7 @@ public:
 
     TFLOAT m_fTurnSpeed;             // 0x170
     TFLOAT m_fSeesawPosition;             // 0x174
-    TFLOAT m_fUnk178;             // 0x178
+    TFLOAT m_fAnimationDuration;             // 0x178
     TFLOAT m_fUnk17C;             // 0x17C
     TFLOAT m_fUnk180;             // 0x180
     ANamedAnimation *m_pSeesawAnimation;      // 0x184

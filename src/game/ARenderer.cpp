@@ -184,7 +184,7 @@ ARenderer::ARenderer()
       m_iUnk24(0), m_iUnk30(0), m_oEmitter(this)
 {
     m_bRenderWorld = TTRUE;
-    m_pUnk48 = TNULL;
+    m_pFreedBlock = TNULL;
     m_pSky = TNULL;
     m_iUnk54 = 0;
     m_iDialogAnswered = 0;
@@ -320,9 +320,9 @@ TBOOL ARenderer::CreateShaders()
     TINT iB = pLight->m_aucFogColour[2];
     TRenderContext *pContext = m_pViewport->m_pRenderCtx;
     SetFogColour(pContext, iR, iG, iB);
-    pContext->SetFogDistance(m_fFogEnd * pLight->m_fFogScale, m_fFogEnd * pLight->m_fUnk14);
+    pContext->SetFogDistance(m_fFogEnd * pLight->m_fFogScale, m_fFogEnd * pLight->m_fFogEndScale);
     TBOOL bFog = TTRUE;
-    if (pLight->m_ucUnk30 == 0)
+    if (pLight->m_ucFogEnabled == 0)
         bFog = TFALSE;
     if (bFog)
         pContext->m_eFlags |= TRenderContext::FLAG_FOG;
@@ -349,7 +349,7 @@ void ARenderer::DestroyLoadingScreen()
 // object, the model loader, the keyframe library manager and the shaders.
 void ARenderer::Shutdown()
 {
-    TFree(m_pUnk48);
+    TFree(m_pFreedBlock);
     if (m_pSky)
         delete m_pSky;
     m_pSky = TNULL;
@@ -432,9 +432,9 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         rFog.w = 0.0f;
         rFog.y = (TFLOAT)iG * (1.0f / 255.0f);
         rFog.z = (TFLOAT)iB * (1.0f / 255.0f);
-        pContext->SetFogDistance(m_fFogEnd * pLight->m_fFogScale, m_fFogEnd * pLight->m_fUnk14);
+        pContext->SetFogDistance(m_fFogEnd * pLight->m_fFogScale, m_fFogEnd * pLight->m_fFogEndScale);
         TBOOL bFog = TTRUE;
-        if (pLight->m_ucUnk30 == 0)
+        if (pLight->m_ucFogEnabled == 0)
             bFog = TFALSE;
         if (bFog)
             pContext->m_eFlags |= TRenderContext::FLAG_FOG;
@@ -443,9 +443,9 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         TBOOL bSeq = TTRUE;
         if (ASSeqController::ms_pSingleton == TNULL)
             bSeq = TFALSE;
-        if (bSeq && ASSeqController::ms_pSingleton->m_iUnk7C != 0)
-            pContext->SetFogDistance(m_fFogEnd * ASSeqController::ms_pSingleton->m_fUnk80,
-                                     m_fFogEnd * ASSeqController::ms_pSingleton->m_fUnk84);
+        if (bSeq && ASSeqController::ms_pSingleton->m_iOverridesFog != 0)
+            pContext->SetFogDistance(m_fFogEnd * ASSeqController::ms_pSingleton->m_fFogStart,
+                                     m_fFogEnd * ASSeqController::ms_pSingleton->m_fFogEnd);
         m_pViewport->SetBackgroundColor(pLight->m_aucSource1[0], pLight->m_aucSource1[1], pLight->m_aucSource1[2], 0x80);
         UpdateFrustumPlanes();
         TBOOL bUnk1 = TTRUE;
@@ -465,7 +465,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         if (bModels)
             UpdateMeshes(AStaticMeshManager::ms_pSingleton);
         ATerrainInterface::ms_pSingleton->UpdateSections();
-        if (m_pSky != TNULL && g_pLightingData->m_ucUnk31 != 0) {
+        if (m_pSky != TNULL && g_pLightingData->m_ucShowsSky != 0) {
             m_pSky->Update(a_fDeltaTime);
             Render(m_pSky);
         }

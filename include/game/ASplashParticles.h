@@ -53,7 +53,7 @@ public:
     void GetFrameUVs(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3, TUINT a_uiFrame, TINT a_iLayout);
 
     TUINT16 m_usCount;     // 0x0
-    TUINT16 m_usUnk2;      // 0x2
+    TUINT16 m_usRenderCount;      // 0x2
     TUINT8 m_aUnk4[0xC];   // 0x4
     TVector4 m_vPosition;  // 0x10
     TINT m_iUnk20;         // 0x20
@@ -117,17 +117,17 @@ public:
     TVector4 m_vDirection;        // 0x80
     TFLOAT m_fSpawnRadius;              // 0x90
     TFLOAT m_fSpeed;              // 0x94
-    TFLOAT m_fUnk98;              // 0x98
+    TFLOAT m_fGravityScale;              // 0x98
     TINT m_iUnk9C;                // 0x9C
     TVector4 m_vColourStart;      // 0xA0
     TVector4 m_vColourEnd;        // 0xB0
-    TFLOAT m_fUnkC0;              // 0xC0
+    TFLOAT m_fDuration;              // 0xC0
     TINT m_iUnkC4;                // 0xC4
     TFLOAT m_fSpawnDuration;              // 0xC8
     TUINT16 m_usMaxCount;            // 0xCC
-    TUINT16 m_usUnkCE;            // 0xCE
-    TFLOAT m_fUnkD0;              // 0xD0
-    TFLOAT m_fUnkD4;              // 0xD4
+    TUINT16 m_usFirstNew;            // 0xCE
+    TFLOAT m_fEndSizeSpread;              // 0xD0
+    TFLOAT m_fStartSizeSpread;              // 0xD4
     TFLOAT m_fAgeSpread;              // 0xD8
     TFLOAT m_fVelocitySpread;              // 0xDC
     TFLOAT m_fSpeedSpread;              // 0xE0

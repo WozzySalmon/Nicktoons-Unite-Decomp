@@ -84,7 +84,7 @@ static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity
 }
 
 APhaseSoldier::APhaseSoldier()
-    : AEnemy(s_strPhaseSoldier.m_oString), m_iUnk40C(0), m_oSummon(this)
+    : AEnemy(s_strPhaseSoldier.m_oString), m_iAttackHit(0), m_oSummon(this)
 {
     CreateBaseComponents();
     CreateAIComponents();
@@ -99,17 +99,17 @@ APhaseSoldier::APhaseSoldier()
     SetPlayerControlled(0);
     SetHalfSize(TVector4(0.2f, 0.6f, 0.2f, 1.0f));
 
-    pChar->m_fSpeed = g_pPhaseSoldierData->m_pUnk0->m_fUnk8;
-    pChar->m_fMoveSpeed = g_pPhaseSoldierData->m_pUnk0->m_fUnkC;
+    pChar->m_fSpeed = g_pPhaseSoldierData->m_pTuning->m_fUnk8;
+    pChar->m_fMoveSpeed = g_pPhaseSoldierData->m_pTuning->m_fUnkC;
 
     TRef<AModelInstance> oModelRef = pChar->m_pAnimD0->GetModelRef();
-    m_iUnk404 = oModelRef->GetBone(TString8("ch_l_locator"));
-    m_iUnk400 = oModelRef->GetBone(TString8("ch_r_locator"));
+    m_iLeftHandBone = oModelRef->GetBone(TString8("ch_l_locator"));
+    m_iRightHandBone = oModelRef->GetBone(TString8("ch_r_locator"));
     oModelRef->SetPhase1();
     m_oEnemyFlags.Set(1, TFALSE);
     m_oEnemyFlags.Set(2, TFALSE);
     AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
-    m_iHealth = pChar->m_iMaxHealth = g_pPhaseSoldierData->m_pUnk0->m_iUnk0;
+    m_iHealth = pChar->m_iMaxHealth = g_pPhaseSoldierData->m_pTuning->m_iUnk0;
     SetIdleMode(0);
     oModelRef->SetCallback(UpdateAttachmentsCallback, this);
 }
@@ -140,7 +140,7 @@ void APhaseSoldier::CreateSchedule()
 void APhaseSoldier::Reset(TINT a_iUnk)
 {
     AEnemy::Reset(a_iUnk);
-    m_iUnk40C = 0;
+    m_iAttackHit = 0;
     APhaseSoldierBehaviour *pBehaviour = GetSoldierBehaviour();
     pBehaviour->ClearClones();
     if (a_iUnk != 0)
@@ -158,7 +158,7 @@ void APhaseSoldier::Tick(TFLOAT a_fDeltaTime)
     ANTCharEntity *pChar = this;
     AEnemy *pEnemy = this;
     if (pEnemy->GetState() == 0x41) {
-        pEnemy->MeleeAttack(GetFacing(), g_pPhaseSoldierData->m_pUnk8->m_fUnk0, Unk7F311134(g_pPhaseSoldierData->m_pUnk8->m_fUnk4), 0x4C, 1, TVector4::VEC_ZERO);
+        pEnemy->MeleeAttack(GetFacing(), g_pPhaseSoldierData->m_pAttack->m_fUnk0, Unk7F311134(g_pPhaseSoldierData->m_pAttack->m_fUnk4), 0x4C, 1, TVector4::VEC_ZERO);
     }
     APhaseSoldierSummon *pSummon = &m_oSummon;
     TBOOL bActive = pSummon->m_iPhase != 0;
@@ -171,7 +171,7 @@ void APhaseSoldier::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     switch (a_iUnk) {
     case 6:
     case 7:
-        if (m_iUnk408 != 3) {
+        if (m_iIdleMode != 3) {
             SetIdleMode(3);
             AAISchedule *pSchedule = this->FindComponent<AAISchedule>();
             pSchedule->StartSchedule(4);
@@ -181,7 +181,7 @@ void APhaseSoldier::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         AEnemy::HandleMessage(a_pUnk, 0x68, a_pOut);
         break;
     }
-    if (m_iUnk408 == 3
+    if (m_iIdleMode == 3
         || (a_pUnk != TNULL && ((TObject *)a_pUnk)->IsA(&ANTCharEntity::ms_oClass)
             && (static_cast<ANTCharEntity *>(static_cast<TObject *>(a_pUnk)))->GetPhasedOut())) {
         AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
@@ -286,7 +286,7 @@ void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
         if (pFrame->m_strName == s_strPunchImpact.m_oString) {
             TMatrix44 oMatrix;
             TVector4 oDir;
-            GetModelRef(this)->GetBoneMatrix(m_iUnk400, oMatrix);
+            GetModelRef(this)->GetBoneMatrix(m_iRightHandBone, oMatrix);
             ANTCharEntity *pChar = this;
             oDir = oMatrix.AsBasisVector3(BASISVECTOR_RIGHT);
             oDir.NormaliseXZ();
@@ -294,7 +294,7 @@ void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
             TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(5, oMatrix.GetTranslation(), oDir);
             if (pProjectile != TNULL)
                 pProjectile->m_pUnkA4 = pChar;
-            pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk404, oMatrix);
+            pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iLeftHandBone, oMatrix);
             oDir = oMatrix.AsBasisVector3(BASISVECTOR_RIGHT);
             oDir.NormaliseXZ();
             oDir.Multiply(5.0f);
@@ -303,9 +303,9 @@ void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
                 pProjectile->m_pUnkA4 = pChar;
         }
         if (pFrame->m_strName == s_strImpactStartPS.m_oString) {
-            m_iUnk40C = 1;
+            m_iAttackHit = 1;
         } else if (pFrame->m_strName == s_strImpactEnd.m_oString) {
-            m_iUnk40C = 0;
+            m_iAttackHit = 0;
         } else if (pFrame->m_strName == s_strShockwave.m_oString) {
             AShockwaveManager::ms_pSingleton->StartShockwave(this, 0x4E, &m_vTranslation, 1, 1.0f, 16.0f, -90.0f, 0.35f);
         } else if (pFrame->m_strName == s_strSoundImpactPS.m_oString) {
@@ -320,7 +320,7 @@ void APhaseSoldier::SetIdleMode(TINT a_iState)
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
         oRef->SetOpacity(1.0f);
     }
-    m_iUnk408 = a_iState;
+    m_iIdleMode = a_iState;
     switch (a_iState) {
     case 1:
         if (m_pAnimD0->IsPlayingAnimation(s_strIdle1.m_oString) == 0 && m_pAnimD0->IsPlayingAnimation(s_strIdleLP.m_oString) == 1) {
@@ -353,7 +353,7 @@ void *APhaseSoldier::GetPhasedOut()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     if (static_cast<AEnemy *>(this)->GetState() != 0x42)
-        return pChar->m_pUnk224;
+        return pChar->m_pPhasedOut;
     return TNULL;
 }
 
@@ -385,9 +385,9 @@ void APhaseSoldier::UpdateAttachments()
                 TRef<AModelInstance> oRef = pChar->m_pAnimD0->GetModelRef();
                 TVector4 vPos = TVector4::VEC_ZERO;
                 TMatrix44 oMatrix;
-                oRef->GetBoneMatrix(m_iUnk404, oMatrix);
+                oRef->GetBoneMatrix(m_iLeftHandBone, oMatrix);
                 vPos.Add(oMatrix.GetTranslation());
-                oRef->GetBoneMatrix(m_iUnk400, oMatrix);
+                oRef->GetBoneMatrix(m_iRightHandBone, oMatrix);
                 vPos.Add(oMatrix.GetTranslation());
                 vPos /= 2.0f;
                 m_oSummon.SetPosition(vPos);
@@ -413,7 +413,7 @@ inline TBOOL APhaseSoldier::CanBeLaunched() { return TTRUE; }
 
 inline void APhaseSoldier::StartHitCooldown()
 {
-    m_fHitCooldown = g_pPhaseSoldierData->m_pUnk0->m_fUnk10;
+    m_fHitCooldown = g_pPhaseSoldierData->m_pTuning->m_fUnk10;
 }
 
 // The original's last function constant, -1.0f, is read by no code: a

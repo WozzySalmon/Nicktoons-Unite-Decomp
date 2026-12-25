@@ -26,11 +26,11 @@ AEnemyTrigger::AEnemyTrigger()
     , m_strStopper()
     , m_iTriggerState(0)
     , m_iEnemyWavesCount(1)
-    , m_iUnk108(0)
-    , m_iUnk10C(0)
-    , m_iUnk110(0)
+    , m_iWavesTriggered(0)
+    , m_iTriggered(0)
+    , m_iNumEntries(0)
     , m_fSpawnTime(0.01f)
-    , m_iUnk118(1)
+    , m_iSpawnedInWave(1)
     , m_iCurrentWave(0)
 {
     AEnemyTriggerPair *pPair = m_aPairs.GetArray();
@@ -55,7 +55,7 @@ void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
 
     TINT iState = m_iTriggerState;
     if (iState == 1) {
-        if (m_iUnk10C == 0)
+        if (m_iTriggered == 0)
             UpdateSpawning(a_fDeltaTime);
     } else if (iState == 2) {
         TBOOL bAllDead = 1;
@@ -80,8 +80,8 @@ void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
         }
         if (bAllDead == 1) {
             m_iTriggerState = 0;
-            m_iUnk108++;
-            if (m_iUnk108 < m_iEnemyWavesCount) {
+            m_iWavesTriggered++;
+            if (m_iWavesTriggered < m_iEnemyWavesCount) {
                 m_iTriggerState = 1;
             } else if (m_bTriggerOnce == 1) {
                 m_iTriggerState = 3;
@@ -97,21 +97,21 @@ void AEnemyTrigger::UpdateSpawning(TFLOAT a_fDeltaTime)
     TFLOAT fTime = m_fSpawnTime - a_fDeltaTime;
     m_fSpawnTime = fTime;
     if (fTime <= 0.0f) {
-        TINT iCount = m_iUnk118;
+        TINT iCount = m_iSpawnedInWave;
         TFLOAT fDenom = (TFLOAT)(double)iCount;
         m_fSpawnTime = AGameplayData::ms_pSingleton->m_pGeneral->m_fEnemySpawnTime / fDenom;
-        m_iUnk118 = iCount + 1;
+        m_iSpawnedInWave = iCount + 1;
         AEnemyTriggerEntry *pWave = &m_oWaves[m_iCurrentWave];
         TINT iState = pWave->m_iState;
         if (iState == 0 || iState == 4 || iState == 3 ||
-            (iState == 2 && (m_bTriggerOnce == 0 || m_iUnk108 < m_iEnemyWavesCount))) {
+            (iState == 2 && (m_bTriggerOnce == 0 || m_iWavesTriggered < m_iEnemyWavesCount))) {
             SpawnEnemy(&m_aPairs[m_iCurrentWave], pWave);
         }
         m_iCurrentWave++;
-        if (m_iCurrentWave >= m_iUnk110) {
+        if (m_iCurrentWave >= m_iNumEntries) {
             m_iTriggerState = 2;
             m_fSpawnTime = 0.01f;
-            m_iUnk118 = 1;
+            m_iSpawnedInWave = 1;
             m_iCurrentWave = 0;
         }
     }
@@ -128,7 +128,7 @@ void AEnemyTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         }
         if (iCompare == 0) {
             m_bTriggerOnce = 1;
-            m_iUnk10C = 1;
+            m_iTriggered = 1;
         }
     }
     // A switch over the four states: its decision tree (> 2, >= 1, == 0)
@@ -150,9 +150,9 @@ void AEnemyTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 void AEnemyTrigger::SpawnEnemy(AEnemyTriggerPair *a_pPair, AEnemyTriggerEntry *a_pWave)
 {
     AEnemy *pEnemy = (AEnemy *)AEnemyManager::ms_pSingleton->SpawnEnemy(
-        a_pWave->m_iEnemy, a_pWave->m_vUnk10, a_pWave->m_qUnk20,
-        a_pWave->m_ucUnk30, a_pWave->m_ucUnk31, a_pWave->m_pUnk40,
-        a_pWave->m_ucUnk32, a_pWave->m_pUnk38, 1);
+        a_pWave->m_iEnemy, a_pWave->m_vPosition, a_pWave->m_qRotation,
+        a_pWave->m_ucUnk30, a_pWave->m_ucUnk31, a_pWave->m_pNextWaypoint,
+        a_pWave->m_ucPickup, a_pWave->m_pTarget, 1);
     AEnemyTriggerPair *pPair = a_pPair;
     pPair->m_pEnemy = pEnemy;
     if (pPair->m_pWave == TNULL)
@@ -198,18 +198,18 @@ void AEnemyTrigger::ProcessParams(AEntityParams *a_pProperties)
 
         AEnemyTriggerEntry oEntry;
         oEntry.m_iEnemy = GetEnemyType(pClass);
-        oEntry.m_qUnk20.MatToQuat(*pDesc->m_pMatrix);
-        oEntry.m_vUnk10 = *pDesc->m_pVector;
+        oEntry.m_qRotation.MatToQuat(*pDesc->m_pMatrix);
+        oEntry.m_vPosition = *pDesc->m_pVector;
         oEntry.m_ucUnk30 = 1;
         oEntry.m_ucUnk31 = 1;
 
-        pDesc->GetString(oEntry.m_strUnk34, "Target");
-        pDesc->GetString((const char *&)oEntry.m_pUnk40, "NextWaypoint");
+        pDesc->GetString(oEntry.m_strTargetName, "Target");
+        pDesc->GetString((const char *&)oEntry.m_pNextWaypoint, "NextWaypoint");
 
         if (szPickupType != TNULL) {
-            oEntry.m_ucUnk32 = (TINT8)PickRandomPickup(GetPickupKind(szPickupType));
+            oEntry.m_ucPickup = (TINT8)PickRandomPickup(GetPickupKind(szPickupType));
         }
-        m_iUnk110++;
+        m_iNumEntries++;
         m_oWaves.PushBack(oEntry);
     }
 
@@ -225,21 +225,21 @@ void AEnemyTrigger::PostCreate()
 {
     for (TINT i = 0; i < m_oWaves.Size(); i++) {
         // The wave's name, then the entity it names.
-        if (m_oWaves.Data()[i].m_pUnk40 != TNULL)
-            m_oWaves.Data()[i].m_pUnk40 = ANTWorldEntity::FindEntity(
-                TPString8::Create(TStringPools::GetTPString8Pool(), (const TCHAR *)m_oWaves.Data()[i].m_pUnk40, 0));
-        void *pEntity = m_oWaves.Data()[i].m_pUnk40;
+        if (m_oWaves.Data()[i].m_pNextWaypoint != TNULL)
+            m_oWaves.Data()[i].m_pNextWaypoint = ANTWorldEntity::FindEntity(
+                TPString8::Create(TStringPools::GetTPString8Pool(), (const TCHAR *)m_oWaves.Data()[i].m_pNextWaypoint, 0));
+        void *pEntity = m_oWaves.Data()[i].m_pNextWaypoint;
         if (pEntity == TNULL && m_szNextWaypoint != 0) {
             ANTWorldEntity *pFound =
                 ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_szNextWaypoint, 0));
             if (pFound != TNULL)
-                m_oWaves.Data()[i].m_pUnk40 = pFound;
+                m_oWaves.Data()[i].m_pNextWaypoint = pFound;
         }
-        if (!((const TString8 *)m_oWaves.Data()[i].m_strUnk34)->IsEmpty())
-            m_oWaves.Data()[i].m_pUnk38 = ANTWorldEntity::FindEntity(TPString8::Create(
-                TStringPools::GetTPString8Pool(), ((const TString8 *)m_oWaves.Data()[i].m_strUnk34)->m_pBuffer, 0));
+        if (!((const TString8 *)m_oWaves.Data()[i].m_strTargetName)->IsEmpty())
+            m_oWaves.Data()[i].m_pTarget = ANTWorldEntity::FindEntity(TPString8::Create(
+                TStringPools::GetTPString8Pool(), ((const TString8 *)m_oWaves.Data()[i].m_strTargetName)->m_pBuffer, 0));
         else
-            m_oWaves.Data()[i].m_pUnk38 = TNULL;
+            m_oWaves.Data()[i].m_pTarget = TNULL;
     }
     m_szNextWaypoint = 0;
 }

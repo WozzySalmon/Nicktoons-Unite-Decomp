@@ -30,8 +30,8 @@ void APropTransporter::ProcessParams(AEntityParams *a_pProperties)
     ATriggerUtil::ProcessParams(a_pProperties);
 
     const AEntityParam *pPoint = a_pProperties->FindParam("DestinationPoint");
-    if (pPoint && pPoint->m_iUnk08 == 7) {
-        const TFLOAT *pValues = (const TFLOAT *)pPoint->m_pUnk10;
+    if (pPoint && pPoint->m_iType == 7) {
+        const TFLOAT *pValues = (const TFLOAT *)pPoint->m_pNames;
         TVector4 vPoint;
         vPoint.x = pValues[0];
         vPoint.y = pValues[1];

@@ -74,7 +74,7 @@ public:
     TINT m_iSnap;           // 0x178
     TUINT8 m_aUnk17C[4];      // 0x17C
     TVector4 m_vUnk180;       // 0x180
-    TFLOAT m_fUnk190;         // 0x190
+    TFLOAT m_fSpeed;         // 0x190
     TINT m_iEntry;           // 0x194
     TINT m_iMoving;           // 0x198
     TUINT8 m_aUnk19C[4];      // 0x19C
@@ -86,20 +86,20 @@ public:
     TVector4 m_vStep;       // 0x1E0
     TINT m_iUnk1F0;           // 0x1F0
     TINT m_iNumSteps;           // 0x1F4
-    TINT m_iUnk1F8;           // 0x1F8
-    TINT m_iUnk1FC;           // 0x1FC
+    TINT m_iTurningBack;           // 0x1F8
+    TINT m_iWaiting;           // 0x1FC
     TFLOAT m_fWaypointDelay;         // 0x200
-    TFLOAT m_fUnk204;         // 0x204
+    TFLOAT m_fWaitTime;         // 0x204
     TINT m_iTriggerOnce;           // 0x208
     TINT m_iUnk20C;           // 0x20C
     TFLOAT m_fRotated;         // 0x210
     TFLOAT m_fRotationDuration;         // 0x214
     TFLOAT m_fRotationAngle;         // 0x218
     TFLOAT m_fRotationTime;         // 0x21C
-    TINT m_iUnk220;           // 0x220
-    TINT m_iUnk224;           // 0x224
-    TINT m_iUnk228;           // 0x228
-    TINT m_iUnk22C;           // 0x22C
+    TINT m_iRotationStarted;           // 0x220
+    TINT m_iRotationDone;           // 0x224
+    TINT m_iWaitDone;           // 0x228
+    TINT m_iBlocked;           // 0x22C
     // The path's points. Its Size() is instanced in game/AJellyFish.cpp,
     // Clear() and PushBack() here.
     T2DynamicVector<TUnk7F14E150> m_oEntries; // 0x230

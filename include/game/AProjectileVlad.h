@@ -41,9 +41,9 @@ public:
     TUINT8 m_aUnk58[4];                 // 0x58
     TRef<AModelInstance> m_aModel5C[2]; // 0x5C
     TFLOAT m_afSpreadTimes[2];              // 0x64
-    TFLOAT m_afUnk6C[2];              // 0x6C
+    TFLOAT m_afRingScales[2];              // 0x6C
     AParticleSystemGeneric *m_pSpawnEffect;        // 0x74: the spawn effect
-    AProjectileShadow m_oUnk78;            // 0x78
+    AProjectileShadow m_oShadow;            // 0x78
     TFLOAT m_fChargeTime;                  // 0x88: the charge time
     TUINT8 m_aUnk8C[4];               // 0x8C
 };

@@ -72,11 +72,11 @@ public:
     TFLOAT m_fPodTime;                // 0x18C
     TINT m_iAbilityOwner;                  // 0x190: the ability group
     APlayerEntity *m_pPlayer194;     // 0x194
-    TFLOAT m_fUnk198;                // 0x198
+    TFLOAT m_fBobTime;                // 0x198
     TINT m_iUnk19C;                  // 0x19C
-    TVector4 m_vUnk1A0;              // 0x1A0
-    TINT m_iUnk1B0;                  // 0x1B0
-    TINT m_iUnk1B4;                  // 0x1B4
+    TVector4 m_vUsePosition;              // 0x1A0
+    TINT m_iOldStateHidden;                  // 0x1B0
+    TINT m_iNewStateShown;                  // 0x1B4
     TINT m_iHintID;                  // 0x1B8: the "HintID" index
     AAnimatableObject *m_pAnim1BC;   // 0x1BC
     AModelInstance *m_pModel1C0;     // 0x1C0
@@ -89,7 +89,7 @@ public:
     TUINT8 m_aPad254[0xC];           // 0x254..0x25F
     TPString8 m_pStr260;             // 0x260
     TPString8 m_pStr264;             // 0x264
-    ALinearPair m_oUnk268;          // 0x268..0x27B
+    ALinearPair m_oGlowScroll;          // 0x268..0x27B
     ALinearPair m_oScroll;          // 0x27C..0x28F
 };
 

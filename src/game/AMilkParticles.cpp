@@ -25,24 +25,24 @@ public:
     // Moves a_rBase along the curve at a_fTime (clamped to m_fUnk140).
     TVector4 GetCurvePosition(TFLOAT a_fTime, const TVector4 &a_rAxis, const TVector4 &a_rBase);
 
-    TVector4 m_vUnk120;      // 0x120
-    TVector4 m_vUnk130;      // 0x130
-    TFLOAT m_fUnk140;        // 0x140
-    TFLOAT m_fUnk144;        // 0x144
-    TFLOAT m_fUnk148;        // 0x148
-    TINT m_iUnk14C;          // 0x14C
+    TVector4 m_vStartCurve;      // 0x120
+    TVector4 m_vEndCurve;      // 0x130
+    TFLOAT m_fCurveTime;        // 0x140
+    TFLOAT m_fStartScale;        // 0x144
+    TFLOAT m_fEndScale;        // 0x148
+    TINT m_iCurved;          // 0x14C
     TINT m_iLastCount;          // 0x150
     TUINT8 m_aUnk154[0xC];   // 0x154
-    TVector4 m_vUnk160;      // 0x160
-    TVector4 m_vUnk170;      // 0x170
-    TVector4 m_vUnk180;      // 0x180
-    TVector4 m_vUnk190;      // 0x190
+    TVector4 m_vCornerAxis2;      // 0x160
+    TVector4 m_vCornerAxis0;      // 0x170
+    TVector4 m_vCornerAxis3;      // 0x180
+    TVector4 m_vCornerAxis1;      // 0x190
     TFLOAT m_fUnk1A0;        // 0x1A0
     TUnkFloatPages m_oSpawnTimes; // 0x1A4
     TUINT8 m_aUnk1B4[0xC];   // 0x1B4
 };
 
-AMilkParticles::AMilkParticles() : m_iUnk14C(0), m_iLastCount(0), m_fUnk1A0(-1.0f), m_oSpawnTimes(4, 10) {}
+AMilkParticles::AMilkParticles() : m_iCurved(0), m_iLastCount(0), m_fUnk1A0(-1.0f), m_oSpawnTimes(4, 10) {}
 
 AMilkParticles::~AMilkParticles() {}
 
@@ -61,24 +61,24 @@ void AMilkParticles::Reset()
 
 void AMilkParticles::CopyViewCorners()
 {
-    m_vUnk160 = g_pUnk7F221854View->m_aCorners[2];
-    m_vUnk170 = g_pUnk7F221854View->m_aCorners[0];
-    m_vUnk180 = g_pUnk7F221854View->m_aCorners[3];
-    m_vUnk190 = g_pUnk7F221854View->m_aCorners[1];
-    m_vUnk160.Normalise();
-    m_vUnk170.Normalise();
-    m_vUnk180.Normalise();
-    m_vUnk190.Normalise();
+    m_vCornerAxis2 = g_pUnk7F221854View->m_aCorners[2];
+    m_vCornerAxis0 = g_pUnk7F221854View->m_aCorners[0];
+    m_vCornerAxis3 = g_pUnk7F221854View->m_aCorners[3];
+    m_vCornerAxis1 = g_pUnk7F221854View->m_aCorners[1];
+    m_vCornerAxis2.Normalise();
+    m_vCornerAxis0.Normalise();
+    m_vCornerAxis3.Normalise();
+    m_vCornerAxis1.Normalise();
 }
 
 TVector4 AMilkParticles::GetCurvePosition(TFLOAT a_fTime, const TVector4 &a_rAxis, const TVector4 &a_rBase)
 {
-    if (a_fTime > m_fUnk140)
-        a_fTime = m_fUnk140;
-    TFLOAT fT = a_fTime / m_fUnk140;
-    TFLOAT fCurve = TMath::Lerp(m_fUnk144, m_fUnk148, fT);
+    if (a_fTime > m_fCurveTime)
+        a_fTime = m_fCurveTime;
+    TFLOAT fT = a_fTime / m_fCurveTime;
+    TFLOAT fCurve = TMath::Lerp(m_fStartScale, m_fEndScale, fT);
     TVector4 vLerp;
-    vLerp.Lerp4(m_vUnk120, m_vUnk130, fT);
+    vLerp.Lerp4(m_vStartCurve, m_vEndCurve, fT);
     vLerp *= TMath::Abs(TVector4::DotProduct3(a_rAxis, vLerp));
     vLerp = vLerp * (fCurve - 1.0f);
     vLerp.Multiply(0.5f);
@@ -111,11 +111,11 @@ TBOOL AMilkParticles::Update(TFLOAT a_fDelta)
 // APagedParticles::Unk15 with the corners moved along the curve.
 void AMilkParticles::Render()
 {
-    if (m_usUnk2 == 0)
+    if (m_usRenderCount == 0)
         return;
     TINT iSize;
     TINT iDone = 0;
-    TUINT16 uiVerticesLeft = AParticleQuadBatch::GetQuadVertices(m_usUnk2);
+    TUINT16 uiVerticesLeft = AParticleQuadBatch::GetQuadVertices(m_usRenderCount);
     TUINT i = 0;
     TINT iFrame = 0;
     TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
@@ -130,8 +130,8 @@ void AMilkParticles::Render()
         iSize = ((pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices) >> 2) & 0x3FFF;
         if (iSize == 0)
             return;
-        if (iSize + (TINT)i >= (TINT)m_usUnk2) {
-            iSize = m_usUnk2 - i;
+        if (iSize + (TINT)i >= (TINT)m_usRenderCount) {
+            iSize = m_usRenderCount - i;
             iDone = 1;
         }
         uiVerticesLeft -= AParticleQuadBatch::GetQuadVertices(iSize);
@@ -182,12 +182,12 @@ void AMilkParticles::Render()
             vCorner1.Multiply(g_pUnk7F221854View->m_aCorners[2], fSize);
             vCorner2.Multiply(g_pUnk7F221854View->m_aCorners[1], fSize);
             vCorner3.Multiply(g_pUnk7F221854View->m_aCorners[3], fSize);
-            if (m_iUnk14C != 0) {
+            if (m_iCurved != 0) {
                 TFLOAT fTime = m_fTime - m_oSpawnTimes[i];
-                vCorner0 = GetCurvePosition(fTime, m_vUnk170, vCorner0);
-                vCorner1 = GetCurvePosition(fTime, m_vUnk160, vCorner1);
-                vCorner2 = GetCurvePosition(fTime, m_vUnk190, vCorner2);
-                vCorner3 = GetCurvePosition(fTime, m_vUnk190, vCorner3);
+                vCorner0 = GetCurvePosition(fTime, m_vCornerAxis0, vCorner0);
+                vCorner1 = GetCurvePosition(fTime, m_vCornerAxis2, vCorner1);
+                vCorner2 = GetCurvePosition(fTime, m_vCornerAxis1, vCorner2);
+                vCorner3 = GetCurvePosition(fTime, m_vCornerAxis1, vCorner3);
             }
             TVector4 &rPos = m_oPositions[i];
             i++;

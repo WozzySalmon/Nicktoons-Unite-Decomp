@@ -44,8 +44,8 @@ public:
     // instance comes right after Clear (it returned the first list's size).
     TINT UnkStripped() TSTRIPPED;
 
-    Vector m_oUnk4;  // 0x4: loaded for a level
-    Vector m_oUnk1C; // 0x1C
+    Vector m_oLevelBanks;  // 0x4: loaded for a level
+    Vector m_oCommonBanks; // 0x1C
 };
 
 #endif

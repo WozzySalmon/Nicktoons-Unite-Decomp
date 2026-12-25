@@ -38,16 +38,16 @@ public:
     TFLOAT m_fTimeLeft;         // 0x0C
     TFLOAT m_fSize;         // 0x10
     TFLOAT m_fGrowth;         // 0x14
-    TINT m_iUnk18;           // 0x18
+    TINT m_iPhase;           // 0x18
     TINT m_iMask1C;          // 0x1C: the collision mask
-    AParticleBurst m_oUnk20;   // 0x20..0x73
+    AParticleBurst m_oDustRing;   // 0x20..0x73
     TUINT8 m_aUnk74[0xC];    // 0x74..0x7F
-    TINT m_iUnk80;           // 0x80
+    TINT m_iStartColour;           // 0x80
     TFLOAT m_fScale;         // 0x84
     TFLOAT m_fDuration;         // 0x88
-    TFLOAT m_fUnk8C;         // 0x8C
-    TFLOAT m_fUnk90;         // 0x90
-    TFLOAT m_fUnk94;         // 0x94
+    TFLOAT m_fGrowDuration;         // 0x8C
+    TFLOAT m_fSpeed;         // 0x90
+    TFLOAT m_fHeight;         // 0x94
     TUINT8 m_aUnk98[0x8];    // 0x98..0x9F
 };
 

@@ -65,9 +65,9 @@ ABeamEffect::ABeamEffect()
 void ABeamEffect::Create(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
 {
     m_oEffect.Set(g_strPlanktonLaserFlash, g_strPlanktonLaserExplosion, 1.0f, 2.0f);
-    m_fUnk7C = a_f1;
-    m_fUnk80 = a_f2;
-    m_fUnk84 = a_f3;
+    m_fGrowDuration = a_f1;
+    m_fHoldDuration = a_f2;
+    m_fFadeDuration = a_f3;
     for (TINT i = 0; i < 3; i++) {
         {
             AModelManager *pManager = g_pModelManager;
@@ -109,7 +109,7 @@ void ABeamEffect::Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd)
 {
     m_vEnd = a_rEnd;
     m_iPhase = 1;
-    m_fPhaseTime = m_fUnk7C;
+    m_fPhaseTime = m_fGrowDuration;
     m_vUnk90 = a_rStart;
     TVector4 vDirection = m_vEnd - a_rStart;
     TFLOAT fLength = vDirection.Magnitude();
@@ -153,7 +153,7 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         a_rStart, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
         vHitPosition = a_rStart + vDirection * fLength;
-        ANTCharEntity *pEntity = (ANTCharEntity *)((TUINT8 *)pHit->m_pUnk34 - 0x18);
+        ANTCharEntity *pEntity = (ANTCharEntity *)((TUINT8 *)pHit->m_pObject - 0x18);
         pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), 0x60, &vHitPosition);
     }
 
@@ -162,7 +162,7 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
     case 1:
         if (m_fPhaseTime <= 0.0f) {
             m_iPhase = 2;
-            m_fPhaseTime = m_fUnk80;
+            m_fPhaseTime = m_fHoldDuration;
             m_oEffect.Init(m_vEnd, TVector4::VEC_NEGY, 1);
             TVector4 vPosition = m_vEnd;
             vPosition.y += -0.02f;
@@ -176,7 +176,7 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
     case 2:
         if (m_fPhaseTime <= 0.0f) {
             m_iPhase = 3;
-            m_fPhaseTime = m_fUnk84;
+            m_fPhaseTime = m_fFadeDuration;
         }
         MoveHitEffects();
         break;
@@ -197,7 +197,7 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
     StretchModels(a_rStart, a_fDeltaTime);
     switch (m_iPhase) {
     case 1: {
-        TFLOAT fFade = 1.0f - m_fPhaseTime / m_fUnk7C;
+        TFLOAT fFade = 1.0f - m_fPhaseTime / m_fGrowDuration;
         for (TINT i = 0; i < m_iCount; i++) {
             m_aoModels[i][0]->SetOpacity(fFade);
             m_aoModels[i][1]->SetOpacity(fFade);
@@ -208,7 +208,7 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         m_oEffect.Update(a_fDeltaTime);
         break;
     default: {
-        TFLOAT fFade = m_fPhaseTime / m_fUnk84;
+        TFLOAT fFade = m_fPhaseTime / m_fFadeDuration;
         for (TINT i = 0; i < m_iCount; i++) {
             m_aoModels[i][0]->SetOpacity(fFade);
             m_aoModels[i][1]->SetOpacity(fFade);
@@ -251,7 +251,7 @@ void ABeamEffect::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
             m_aoModels[i][j]->SetScale(vScale);
             m_aoModels[i][j]->SetBillboardUp(vDirection);
             m_aoModels[i][j]->SetPosition(vPosition);
-            m_aoModels[i][j]->SetFXMeshValues(pValue->m_fUnk0, 0, pValue->m_fUnk4, 0);
+            m_aoModels[i][j]->SetFXMeshValues(pValue->m_fValue1, 0, pValue->m_fValue2, 0);
             pValue++;
         }
     }

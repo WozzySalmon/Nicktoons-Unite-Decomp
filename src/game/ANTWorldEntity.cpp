@@ -47,7 +47,7 @@ ANTWorldEntity::ANTWorldEntity()
     : m_pCollision(TNULL), m_iCollisionFlags(0x41), m_pActorSlot(TNULL), m_fCameraDistanceSq(g_fMaxFloat), m_pIceCube(TNULL),
       m_pMarker(TNULL), m_pMarker2(TNULL), m_qRotation(g_oIdentityQuat), m_vTranslation(TVector4::VEC_ZERO),
       m_vEntityHalfSize(TVector4::VEC_ZERO), m_fEntityRadius(0.0f), m_iEntityState(2), m_fTimeInState(0.0f), m_fStateDuration(-1.0f), m_uiQueryStamp(0),
-      m_pHashRefs(TNULL), m_ucEntityBits(4), m_pUnkBCList(TNULL), m_fTurnTime(0.0f), m_iTouchKnockback(0), m_iTouchDamage(0), m_iLOD(2)
+      m_pHashRefs(TNULL), m_ucEntityBits(4), m_pSeeThroughNode(TNULL), m_fTurnTime(0.0f), m_iTouchKnockback(0), m_iTouchDamage(0), m_iLOD(2)
 {
     AEntityHash::ms_pSingleton->InsertEntity(this, 0);
 }
@@ -91,10 +91,10 @@ void ANTWorldEntity::UpdateComponentTimers(TFLOAT a_fDeltaTime)
     for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.Begin(); it != end; it++) {
         ANTEntityComponent *pComponent = it;
         if (pComponent->m_iEnabled == 1) {
-            pComponent->m_fUnk14 += a_fDeltaTime;
-            if (pComponent->m_fUnk14 >= pComponent->m_fUnk08) {
-                pComponent->Tick(pComponent->m_fUnk14);
-                pComponent->m_fUnk14 = 0.0f;
+            pComponent->m_fTimeSinceTick += a_fDeltaTime;
+            if (pComponent->m_fTimeSinceTick >= pComponent->m_fTickInterval) {
+                pComponent->Tick(pComponent->m_fTimeSinceTick);
+                pComponent->m_fTimeSinceTick = 0.0f;
             }
         }
     }
@@ -279,7 +279,7 @@ TBOOL ANTWorldEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             m_ucEntityBits |= 8;
         else
             m_ucEntityBits &= ~8;
-        m_pActorSlot->m_oUnk10 = GetTransform();
+        m_pActorSlot->m_oSavedTransform = GetTransform();
         SetState(5, -1.0f);
         m_iInstruction = 0;
         SetVisible(1);
@@ -289,8 +289,8 @@ TBOOL ANTWorldEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     }
     m_iInstruction = a_iUnk1;
     if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
-        SetMatrix(m_pActorSlot->m_oUnk10);
-        TVector4 vForward = m_pActorSlot->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
+        SetMatrix(m_pActorSlot->m_oSavedTransform);
+        TVector4 vForward = m_pActorSlot->m_oSavedTransform.AsBasisVector4(BASISVECTOR_FORWARD);
         vForward.w = 1.0f;
         SetFacing(vForward, TVector4::VEC_NEGY);
     }
@@ -403,7 +403,7 @@ TINT ANTWorldEntity::AddMarker(ATargetMarker *a_pMarker)
         m_pMarker->SetUnk1C((TINT)this);
         return 1;
     }
-    if (m_pMarker2 == TNULL && m_pMarker->m_iUnk20 != a_pMarker->m_iUnk20) {
+    if (m_pMarker2 == TNULL && m_pMarker->m_iKind != a_pMarker->m_iKind) {
         m_pMarker2 = a_pMarker;
         m_pMarker->SetUnk14(1);
         m_pMarker2->SetUnk14(1);
@@ -417,7 +417,7 @@ TINT ANTWorldEntity::AddMarker(ATargetMarker *a_pMarker)
 TBOOL ANTWorldEntity::HasMarker(TINT a_iKind)
 {
     TBOOL bHas = TFALSE;
-    if ((m_pMarker && m_pMarker->m_iUnk20 == a_iKind) || (m_pMarker2 && m_pMarker2->m_iUnk20 == a_iKind))
+    if ((m_pMarker && m_pMarker->m_iKind == a_iKind) || (m_pMarker2 && m_pMarker2->m_iKind == a_iKind))
         bHas = TTRUE;
     return bHas;
 }
@@ -425,7 +425,7 @@ TBOOL ANTWorldEntity::HasMarker(TINT a_iKind)
 ATargetMarker *ANTWorldEntity::RemoveMarker(TINT a_iKind)
 {
     ATargetMarker *pMarker = m_pMarker;
-    if (pMarker && pMarker->m_iUnk20 == a_iKind) {
+    if (pMarker && pMarker->m_iKind == a_iKind) {
         if (m_pMarker2) {
             m_pMarker = m_pMarker2;
             m_pMarker->SetUnk14(0);
@@ -436,7 +436,7 @@ ATargetMarker *ANTWorldEntity::RemoveMarker(TINT a_iKind)
         return pMarker;
     }
     pMarker = m_pMarker2;
-    if (pMarker && pMarker->m_iUnk20 == a_iKind) {
+    if (pMarker && pMarker->m_iKind == a_iKind) {
         m_pMarker2 = TNULL;
         m_pMarker->SetUnk14(0);
         return pMarker;

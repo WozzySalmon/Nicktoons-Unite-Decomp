@@ -26,14 +26,14 @@
 #include "game/AFreeCamera.h"
 
 ACounterHudElement::ACounterHudElement()
-    : AHudElement(0x100), m_iUnk18(0), m_pFrame(TNULL), m_pBackground(TNULL), m_pIcon(TNULL)
+    : AHudElement(0x100), m_iCounterShown(0), m_pFrame(TNULL), m_pBackground(TNULL), m_pIcon(TNULL)
 {
-    m_iUnk5C = 0;
+    m_iFadingOut = 0;
     m_fFadeTime = 0.0f;
-    m_iUnkE4 = 0;
+    m_iTokens = 0;
     m_vFramePosition.x = 0.0f;
     m_vFramePosition.y = 0.0f;
-    m_iUnkF0 = 0;
+    m_iComplete = 0;
     m_pCount = TNULL;
     m_pCountShadow = TNULL;
     Unk7F0124B0(m_wszText, 0x40, 0x5E, PPropertyValue(0));
@@ -71,7 +71,7 @@ TBOOL ACounterHudElement::OnAttach()
     m_pIcon->SetPicture(pSection);
     TFLOAT fScale = 1.75f;
     m_pIcon->SetFlag(1, TFALSE);
-    m_pIcon->m_fUnk84 = AHudData::ms_pSingleton->m_pCounter->m_fUnk00;
+    m_pIcon->m_fAlphaDelay = AHudData::ms_pSingleton->m_pCounter->m_fUnk00;
     m_pIcon->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pCounter->m_fUnk04;
     T2GUITransform &rTransform = m_pIcon->m_oTransform;
     T2GUITransform oScale;
@@ -86,7 +86,7 @@ TBOOL ACounterHudElement::OnAttach()
     m_pCountShadow->RemoveFromParent();
     m_pCountShadow->SetAttachment(3, 3);
     m_pCount->RemoveFromParent();
-    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pUnk28;
+    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pHudLayer;
     m_pCount->SetAttachment(3, 3);
     m_pBackground->RemoveFromParent();
     m_pBackground->SetAttachment(2, 2);
@@ -141,8 +141,8 @@ void ACounterHudElement::OnDetach()
 TBOOL ACounterHudElement::Show()
 {
     ShowCounter(1);
-    TUnk7F015928::ms_pSingleton->m_iUnk8 = 1;
-    if (m_iUnkF0 == 1)
+    TUnk7F015928::ms_pSingleton->m_iCounterShown = 1;
+    if (m_iComplete == 1)
         ShowComplete(1);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
@@ -151,12 +151,12 @@ TBOOL ACounterHudElement::Show()
 void ACounterHudElement::Hide()
 {
     ShowCounter(0);
-    TUnk7F015928::ms_pSingleton->m_iUnk8 = 0;
+    TUnk7F015928::ms_pSingleton->m_iCounterShown = 0;
     AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(AWorldStateView::ms_pSingleton->m_HUDParams.m_uiFlags & 0xFFFFFEFF);
     if (m_pIcon != TNULL) {
-        TINT iSaved = m_iUnkF0;
+        TINT iSaved = m_iComplete;
         ShowComplete(0);
-        m_iUnkF0 = iSaved;
+        m_iComplete = iSaved;
     }
     m_bCurrentlyVisible = TFALSE;
 }
@@ -164,7 +164,7 @@ void ACounterHudElement::Hide()
 void ACounterHudElement::ShowCounter(TINT a_iValue)
 {
     if (m_pCount && m_pCountShadow && m_pBackground) {
-        m_iUnk18 = a_iValue;
+        m_iCounterShown = a_iValue;
         if (a_iValue == 1) {
             m_pBackground->Show();
             m_pCount->Show();
@@ -182,7 +182,7 @@ void ACounterHudElement::ShowCounter(TINT a_iValue)
 
 void ACounterHudElement::ShowComplete(TINT a_iValue)
 {
-    m_iUnkF0 = a_iValue;
+    m_iComplete = a_iValue;
     if (a_iValue == 1) {
         m_pCount->SetFlag(1, TFALSE);
         m_pCountShadow->SetFlag(1, TFALSE);
@@ -195,7 +195,7 @@ void ACounterHudElement::ShowComplete(TINT a_iValue)
 
 void ACounterHudElement::StartFadeOut(TINT a_iValue)
 {
-    m_iUnk5C = a_iValue;
+    m_iFadingOut = a_iValue;
     m_fFadeTime = AHudData::ms_pSingleton->m_pCounter->m_fUnk00;
     if (m_pIcon)
         m_pIcon->SetAlphaAnimation(a_iValue, 0, 1);
@@ -214,7 +214,7 @@ void ACounterHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
     fAlpha -= a_fDeltaTime * AHudData::ms_pSingleton->m_pCounter->m_fUnk04;
     TMath::Clip(fAlpha, 0.0f, 1.0f);
     if (fAlpha <= 0.0f) {
-        m_iUnk5C = 0;
+        m_iFadingOut = 0;
         Hide();
         return;
     }
@@ -241,9 +241,9 @@ void ACounterHudElement::SetCounterText(const TWCHAR *a_wszText)
 
 void ACounterHudElement::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk18 != 1)
+    if (m_iCounterShown != 1)
         return;
-    TBOOL bRaised = TUnk7F015928::ms_pSingleton->m_iUnk4 == 1 && TUnk7F015928::ms_pSingleton->m_iUnk8 == 1;
+    TBOOL bRaised = TUnk7F015928::ms_pSingleton->m_iPictureShown == 1 && TUnk7F015928::ms_pSingleton->m_iCounterShown == 1;
     if (bRaised == TTRUE) {
         T2GUITransform &rTransform = m_pFrame->m_oTransform;
         rTransform.SetTranslation(m_vFramePosition.x, m_vFramePosition.y + AHudData::ms_pSingleton->m_pCounter->m_fUnk08);
@@ -255,7 +255,7 @@ void ACounterHudElement::Update(TFLOAT a_fDeltaTime)
         if (m_fFadeTime >= 0.0f)
             return;
     }
-    if (m_iUnk5C == 1)
+    if (m_iFadingOut == 1)
         UpdateFadeOut(a_fDeltaTime);
 }
 
@@ -263,15 +263,15 @@ void ACounterHudElement::UpdateCounter()
 {
     AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(AWorldStateView::ms_pSingleton->m_HUDParams.m_uiFlags | 0x100);
     if (ASubquestItemManager::IsSingletonCreated() == TTRUE) {
-        m_iUnkE4 = ASubquestItemManager::ms_pSingleton->GetTokenTotal();
-        Unk7F0124B0(m_wszText, 0x40, 0x5E, PPropertyValue(m_iUnkE4));
+        m_iTokens = ASubquestItemManager::ms_pSingleton->GetTokenTotal();
+        Unk7F0124B0(m_wszText, 0x40, 0x5E, PPropertyValue(m_iTokens));
         SetCounterText(m_wszText);
-        m_oStyle.m_pUnk08 = ASubquestItemManager::ms_pSingleton->GetIcon();
+        m_oStyle.m_pIcon = ASubquestItemManager::ms_pSingleton->GetIcon();
         m_oStyle.m_uiColour = ASubquestItemManager::ms_pSingleton->GetIconColour();
-        if (m_oStyle.m_pUnk08) {
-            m_pBackground->Create((TFLOAT)(m_oStyle.m_pUnk08->m_iRight - m_oStyle.m_pUnk08->m_iLeft),
-                                  (TFLOAT)(m_oStyle.m_pUnk08->m_iBottom - m_oStyle.m_pUnk08->m_iTop));
-            m_pBackground->SetMaterial(m_oStyle.m_pUnk08);
+        if (m_oStyle.m_pIcon) {
+            m_pBackground->Create((TFLOAT)(m_oStyle.m_pIcon->m_iRight - m_oStyle.m_pIcon->m_iLeft),
+                                  (TFLOAT)(m_oStyle.m_pIcon->m_iBottom - m_oStyle.m_pIcon->m_iTop));
+            m_pBackground->SetMaterial(m_oStyle.m_pIcon);
         }
         if (m_pCount && m_pCountShadow)
             m_pCount->m_iColour = m_oStyle.m_uiColour;
@@ -281,7 +281,7 @@ void ACounterHudElement::UpdateCounter()
         m_pCountShadow->SetAlpha(1.0f);
         if (m_pIcon)
             m_pIcon->m_oPicture.SetAlpha(1.0f);
-        m_iUnk5C = 0;
+        m_iFadingOut = 0;
         m_fFadeTime = 0.0f;
     }
 }

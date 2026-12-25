@@ -32,9 +32,9 @@ static inline TINT16 GetSequenceId(TSkeleton *a_pSkeleton, const TCHAR *a_szName
 
 ANamedAnimation::ANamedAnimation(T2Allocator *a_pAllocator)
     : m_iSequence(-1), m_iOverlay(0), m_iStatic(0), m_iLoop(1), m_fBlendOut(0.3f), m_fBlendIn(0.3f), m_fWeight(1.0f),
-      m_fSpeed(1.0f), m_pUnk2C(a_pAllocator), m_oBreakpoints(a_pAllocator, 2, 2)
+      m_fSpeed(1.0f), m_pAllocator(a_pAllocator), m_oBreakpoints(a_pAllocator, 2, 2)
 {
-    m_iUnk44 = 0;
+    m_iOwnedBySet = 0;
 }
 
 ANamedAnimation::~ANamedAnimation()

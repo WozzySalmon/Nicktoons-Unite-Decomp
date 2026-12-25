@@ -44,17 +44,17 @@ public:
     AParticleSystemGeneric *m_pEffect2;       // 0x84
     AParticleEmitter *m_pEmitter;       // 0x88
     TRef<AModelInstance> m_pGlowModel;   // 0x8C
-    AOscillatingValue m_oUnk90;           // 0x90
+    AOscillatingValue m_oGlowScale;           // 0x90
     AAnimatableObject *m_pAnimatable;     // 0xA8
     ANamedAnimation *m_pAnimation;          // 0xAC
-    ANamedAnimation *m_pUnkB0;          // 0xB0
-    ANamedAnimation *m_pUnkB4;          // 0xB4
+    ANamedAnimation *m_pLoopAnimation;          // 0xB0
+    ANamedAnimation *m_pIdleAnimation;          // 0xB4
     TINT m_iRemedyState;                   // 0xB8
-    TINT m_iUnkBC;                   // 0xBC
-    TINT m_iUnkC0;                   // 0xC0
-    TFLOAT m_fUnkC4;                 // 0xC4
-    TFLOAT m_fUnkC8;                 // 0xC8
-    TFLOAT m_fUnkCC;                 // 0xCC
+    TINT m_iLocatorBone;                   // 0xBC
+    TINT m_iActive;                   // 0xC0
+    TFLOAT m_fHealTime;                 // 0xC4
+    TFLOAT m_fEffectDelay;                 // 0xC8
+    TFLOAT m_fStartTime;                 // 0xCC
 };
 
 #endif

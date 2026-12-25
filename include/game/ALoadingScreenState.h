@@ -98,7 +98,7 @@ public:
     AMainThreadJob *m_pCurrentJob; // 0x14
     TFileStream m_FileStream; // 0x18
     void *m_pUnk410;
-    TINT m_iUnk414;
+    TINT m_iCancelled;
 };
 
 // AJoinManager is declared in include/game/AJoinManager.h.
@@ -141,20 +141,20 @@ public:
     virtual void OnDeactivate();
 
     ALevelWorld *m_pLevelWorld;         // 0x58
-    TUnk5C m_oUnk5C;           // 0x5C
-    TINT m_iUnkAC;                      // 0xAC
+    TUnk5C m_oLoadParams;           // 0x5C
+    TINT m_iCreatesPlayers;                      // 0xAC
     TClass *m_pClassB0;                 // 0xB0
     AGUIBackdrop *m_pPictureB4;         // 0xB4
     T2GUIRectangle *m_pIconB8;         // 0xB8
     T2GUIRectangle *m_pIconBC;         // 0xBC
     T2GUIRectangle *m_pIconC0;         // 0xC0
-    TINT m_iUnkC4;                      // 0xC4
+    TINT m_iTextureLibrary;                      // 0xC4
     T2GUITextureSection *m_pEntryC8;   // 0xC8
     T2GUITextureSection *m_pEntryCC;   // 0xCC: the first icon's texture section
     T2GUITextBox *m_pTextD0;         // 0xD0
     T2GUITextBox *m_pTextD4;         // 0xD4
-    TINT m_iUnkD8;                      // 0xD8
-    TINT m_iUnkDC;                      // 0xDC
+    TINT m_iSavedFlagD0;                      // 0xD8
+    TINT m_iSavedJoinMode;                      // 0xDC
 };
 
 inline ALoadingScreenState::ALoadingScreenState()

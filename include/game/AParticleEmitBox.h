@@ -19,12 +19,12 @@ public:
     virtual void LoadProperties(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
     virtual void PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition);
 
-    TFLOAT m_fUnk4;   // 0x4
-    TFLOAT m_fUnk8;   // 0x8
-    TFLOAT m_fUnkC;   // 0xC
-    TFLOAT m_fUnk10;  // 0x10
-    TFLOAT m_fUnk14;  // 0x14
-    TINT m_iUnk18;    // 0x18
+    TFLOAT m_fHalfWidth;   // 0x4
+    TFLOAT m_fHalfLength;   // 0x8
+    TFLOAT m_fHalfHeight;   // 0xC
+    TFLOAT m_fMinAngle;  // 0x10
+    TFLOAT m_fMaxAngle;  // 0x14
+    TINT m_iEmitFromCenter;    // 0x18
 };
 
 #endif

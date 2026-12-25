@@ -61,7 +61,7 @@ APropBomb::APropBomb()
 {
     m_iFuseKind = 0;
     m_fBombScale = 0.0f;
-    m_fUnk274 = 1.0f;
+    m_fSplashOpacity = 1.0f;
     m_vBombHalfSize.Set(0.2f, 0.2f, 0.2f, 1.0f);
     SetHalfSize(m_vBombHalfSize);
     CreateModel(g_strUnk80196BE4);
@@ -127,7 +127,7 @@ void APropBomb::StartFuse(TINT a_iUnk)
         m_iBombState = 1;
     }
     m_vPropVelocity = TVector4::VEC_ZERO;
-    m_iUnk204 = 0;
+    m_iOnGround = 0;
     m_iPickupState = 1;
     SetInHash(TTRUE);
     SetHalfSize(m_vBombHalfSize);
@@ -293,7 +293,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
                     m_aRefs268[1]->SetOpacity(0.0f);
                     m_aRefs268[1]->SetVisible(1);
                 }
-                m_fUnk274 = 1.0f - fDistance * 0.33333334f;
+                m_fSplashOpacity = 1.0f - fDistance * 0.33333334f;
             } else {
                 m_aRefs268[0]->SetVisible(0);
                 m_aRefs268[1]->SetVisible(0);
@@ -336,7 +336,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         if (m_fFuseTime > fStart) {
             TFLOAT fTime = m_fFuseTime - fStart;
             if (m_fFuseTime < fEnd)
-                m_aRefs268[0]->SetOpacity(fTime / (fEnd - fStart) * m_fUnk274);
+                m_aRefs268[0]->SetOpacity(fTime / (fEnd - fStart) * m_fSplashOpacity);
             else
                 m_aRefs268[0]->SetOpacity(1.0f);
             TFLOAT fRatio = fTime / -fStart;
@@ -346,7 +346,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             m_aRefs268[0]->m_vScale = TVector4(fScale, fScale, fScale, 1.0f);
             if (m_iFuseKind != 0 && m_fFuseTime < fStart2) {
                 if (m_fFuseTime < fEnd2)
-                    m_aRefs268[1]->SetOpacity(fTime / (fEnd2 - fStart) * m_fUnk274);
+                    m_aRefs268[1]->SetOpacity(fTime / (fEnd2 - fStart) * m_fSplashOpacity);
                 else
                     m_aRefs268[1]->SetOpacity(1.0f);
                 fRatio = fTime / (fStart2 - fStart);
@@ -371,7 +371,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
 
 void APropBomb::HitEntitiesInFlight()
 {
-    if (m_iUnk180 == 0)
+    if (m_iThrown == 0)
         return;
     if (m_vPropVelocity.MagnitudeSq() <= 0.01f)
         return;

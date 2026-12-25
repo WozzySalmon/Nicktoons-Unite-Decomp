@@ -26,7 +26,7 @@ public:
     void EmitDrip();
 
     void *m_pEffect;          // 0xD0
-    TFLOAT m_fUnkD4;          // 0xD4
+    TFLOAT m_fNextDripTime;          // 0xD4
     TFLOAT m_fInitSpeed;      // 0xD8, "InitSpeed"
     TFLOAT m_fGravity;        // 0xDC, "Gravity"
     TFLOAT m_fFriction;       // 0xE0, "Friction"

@@ -9,8 +9,8 @@
 AGUIPictureEntry::AGUIPictureEntry()
 {
     m_pPicture = TNULL;
-    m_iUnk5C = 0;
-    m_fUnk60 = 0.0f;
+    m_iHighlighted = 0;
+    m_fMargin = 0.0f;
 }
 
 AGUIPictureEntry::~AGUIPictureEntry()
@@ -25,7 +25,7 @@ AGUIPictureEntry::~AGUIPictureEntry()
 
 void AGUIPictureEntry::CreatePicture(const AGUIPictureEntryRecord *a_pRecord)
 {
-    m_fUnk60 = a_pRecord->m_fUnkC;
+    m_fMargin = a_pRecord->m_fMargin;
     m_pPicture = new T2GUIRectangle();
     m_pPicture->Create(a_pRecord->m_fWidth, a_pRecord->m_fHeight);
     SetMaterial(m_pPicture, a_pRecord->m_pMaterial);
@@ -39,14 +39,14 @@ void AGUIPictureEntry::Highlight()
     T2GUIRectangle *pPicture = m_pPicture;
     pPicture->RemoveFromParent();
     AddChildTail(m_pPicture);
-    m_iUnk5C = 1;
+    m_iHighlighted = 1;
 }
 
 void AGUIPictureEntry::Unhighlight()
 {
     T2GUIRectangle *pPicture = m_pPicture;
     pPicture->RemoveFromParent();
-    m_iUnk5C = 0;
+    m_iHighlighted = 0;
 }
 
 void AGUIPictureEntry::SetEnabled(TBOOL a_bEnabled)
@@ -61,12 +61,12 @@ void AGUIPictureEntry::Render()
 
 TFLOAT AGUIPictureEntry::Unk17()
 {
-    return m_fUnk60;
+    return m_fMargin;
 }
 
 TFLOAT AGUIPictureEntry::Unk18()
 {
-    return m_fUnk60;
+    return m_fMargin;
 }
 
 void AGUIPictureEntry::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)

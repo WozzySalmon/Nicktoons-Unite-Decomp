@@ -38,11 +38,11 @@ public:
 
     APlayerEntity *m_pOwner;   // 0x4C
     T2GUIRectangle *m_pRoot;    // 0x50: the holder of the others
-    AHudCharacterIcon *m_pUnk54;    // 0x54
-    AHudIcon *m_pUnk58;    // 0x58
-    AHudIcon *m_pUnk5C;    // 0x5C
+    AHudCharacterIcon *m_pCharacterIcon;    // 0x54
+    AHudIcon *m_pHealthIcon;    // 0x58
+    AHudIcon *m_pEnergyIcon;    // 0x5C
     T2GUIRectangle *m_pBarHolder;    // 0x60: the holder of the two bars
-    AHudWeaponIcon *m_pUnk64;    // 0x64
+    AHudWeaponIcon *m_pWeaponIcon;    // 0x64
     T2GUIRectangle *m_pWeaponHolder;    // 0x68: the holder of AHudWeaponIcon
     AGUIFadingText *m_pName;     // 0x6C: the player's name
     AMenuFont *m_pFont;     // 0x70

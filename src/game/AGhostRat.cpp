@@ -67,8 +67,8 @@ AGhostRat::AGhostRat()
 
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
 
-    GetChar().m_fSpeed = g_pGhostRatData->m_fUnk4;
-    GetChar().m_fMoveSpeed = g_pGhostRatData->m_fUnk8;
+    GetChar().m_fSpeed = g_pGhostRatData->m_fSpeed;
+    GetChar().m_fMoveSpeed = g_pGhostRatData->m_fMoveSpeed;
     GetChar().GetAnimatable()->GetModelRef()->SetPhase1();
     ANTCharEntity *pChar2 = static_cast<ANTCharEntity *>(this);
     AShadowManagerView::ms_pSingleton->AddShadow(pChar2, 0.85f);
@@ -139,7 +139,7 @@ void AGhostRat::Reset(TINT a_iUnk)
     AEnemy::Reset(a_iUnk);
     static_cast<ANTCharEntity *>(this)->SetPhasedOut(a_iUnk);
     if (a_iUnk != 0) {
-        m_fChaseTime = g_pGhostRatData->m_fUnkC;
+        m_fChaseTime = g_pGhostRatData->m_fChaseTime;
         m_pChased = TNULL;
     }
     FindComponent<AGhostRatSchedule>()->StartSchedule(0x5C);
@@ -212,7 +212,7 @@ TBOOL AGhostRat::CanSteal()
     if (m_fChaseTime <= 0.0f) {
         if (m_pChased != TNULL) {
             TFLOAT fDistance = TVector4::DistanceXZ(m_vTranslation, m_pChased->m_vTranslation);
-            bResult = fDistance <= g_pGhostRatData->m_fUnk18 * g_pGhostRatData->m_fUnk18;
+            bResult = fDistance <= g_pGhostRatData->m_fStealRange * g_pGhostRatData->m_fStealRange;
         }
     }
     return bResult;
@@ -225,14 +225,14 @@ void AGhostRat::Disappear()
     pChar->m_iMoveProbeFlags = GetMoveProbeFlags() & ~4;
     NotifyRemoved();
 
-    m_pChased->m_iUnk1AC -= (m_pChased->m_iUnk1AC > 0 ? 1 : 0);
+    m_pChased->m_iChasers -= (m_pChased->m_iChasers > 0 ? 1 : 0);
 }
 
 void AGhostRat::Unk7F0F7FA0()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
 
-    m_fChaseTime = g_pGhostRatData->m_fUnkC;
+    m_fChaseTime = g_pGhostRatData->m_fChaseTime;
     pChar->m_iMoveProbeFlags = GetMoveProbeFlags() & ~4;
 }
 

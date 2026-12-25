@@ -24,9 +24,9 @@ void ACalamitousBehaviour::InitialiseClass() {}
 void ACalamitousBehaviour::DeinitialiseClass() {}
 
 ACalamitousBehaviour::ACalamitousBehaviour()
-    : m_iUnk120(0)
+    : m_iAttacksTried(0)
 {
-    m_iUnk128 = 0;
+    m_iDefeated = 0;
 }
 
 ACalamitousBehaviour::~ACalamitousBehaviour() {}
@@ -45,7 +45,7 @@ void ACalamitousBehaviour::SelectSchedule()
             return;
         }
     }
-    if (m_fUnk18 > 0.0f)
+    if (m_fThinkDelay > 0.0f)
         return;
 
     UpdateEnvironment();
@@ -67,13 +67,13 @@ void ACalamitousBehaviour::SelectSchedule()
         iSchedule = 0x9F;
         break;
     }
-    m_iUnk120++;
+    m_iAttacksTried++;
     iUsed = CountUnusedCharacters();
     if (iUsed <= 1)
         iUsed++;
-    if (m_iUnk120 >= iUsed) {
+    if (m_iAttacksTried >= iUsed) {
         iSchedule = 0xA6;
-        m_iUnk120 = 0;
+        m_iAttacksTried = 0;
     }
     ((ANTWorldEntity *)m_pOwner)->FindComponent<ACalamitousSchedule>()->StartSchedule(iSchedule);
 }
@@ -85,7 +85,7 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const T
 {
     ACalamitous *pEntity = (ACalamitous *)((TUINT8 *)m_pOwner - 0x10);
     ANTCharEntity *pChar = (ANTCharEntity *)m_pOwner;
-    if (m_iUnk128 != 0)
+    if (m_iDefeated != 0)
         return;
     if (pChar->m_iHealth + pChar->m_iPendingLife > 0)
         return;
@@ -138,12 +138,12 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const T
     }
 
     if (CountUnusedCharacters() == 0) {
-        AWorldStateView::ms_pSingleton->m_fUnk9C = 1.0f;
-        m_iUnk128 = 1;
+        AWorldStateView::ms_pSingleton->m_fEndDelay = 1.0f;
+        m_iDefeated = 1;
     }
     pEntity->PlayTurretDestroyed();
     pEntity->FindComponent<ACalamitousSchedule>()->StartSchedule(0xA6);
-    m_iUnk120 = 0;
+    m_iAttacksTried = 0;
 }
 
 TFLOAT ACalamitousBehaviour::UnkStripped() { return -1.0f; }

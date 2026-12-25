@@ -19,8 +19,8 @@ TObject *AGhostRatBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_
 
 AGhostRatBehaviour::AGhostRatBehaviour()
 {
-    m_fUnkCC = 4.0f;
-    m_fUnk18 = 0.0f;
+    m_fNearDistance = 4.0f;
+    m_fThinkDelay = 0.0f;
 }
 
 AGhostRatBehaviour::~AGhostRatBehaviour() {}
@@ -30,7 +30,7 @@ void AGhostRatBehaviour::DeinitialiseClass() {}
 
 void AGhostRatBehaviour::SelectSchedule()
 {
-    if (m_fUnk18 > 0.0f)
+    if (m_fThinkDelay > 0.0f)
         return;
 
     AMotorComponent *pMotor = ((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor;

@@ -50,13 +50,13 @@ public:
     AGUIMenuSlider *m_pMusicVolume;  // 0x128: the music's volume
     AGUIMenuToggle *m_pSpeakerToggle;  // 0x12C
     AGUIMenuToggle *m_pVibrationToggle;  // 0x130
-    TFLOAT m_fUnk134;         // 0x134
-    TFLOAT m_fUnk138;         // 0x138
-    TFLOAT m_fUnk13C;         // 0x13C
-    TINT m_iUnk140;           // 0x140
-    TINT m_iUnk144;           // 0x144
-    TINT m_iUnk148;           // 0x148
-    TINT m_iUnk14C;           // 0x14C
+    TFLOAT m_fUpdateTime;         // 0x134
+    TFLOAT m_fOldMusicVolume;         // 0x138
+    TFLOAT m_fOldSoundVolume;         // 0x13C
+    TINT m_iFirstUpdate;           // 0x140
+    TINT m_iOpenedFromPause;           // 0x144
+    TINT m_iOldSpeakerOption;           // 0x148
+    TINT m_iOldVibrationOption;           // 0x14C
 };
 
 // The save/load object the options screen opens (0xB0 bytes, vtable
@@ -92,10 +92,10 @@ public:
     TINT m_iPlayerState;              // 0x124
     AGUIFadingText *m_pMessage;     // 0x128: the message
     TFLOAT m_fStateTime;            // 0x12C
-    TINT m_iUnk130;              // 0x130
+    TINT m_iMode;              // 0x130
     TWCHAR m_wszPlayerName[0x40];    // 0x134: the player's name line
-    TINT m_iUnk1B4;              // 0x1B4
-    TINT m_iUnk1B8;              // 0x1B8
+    TINT m_iPlayer;              // 0x1B4
+    TINT m_iSavedHudFlags;              // 0x1B8
 };
 
 // The in-game menu's third screen (vtable lbl_80099358; named after its

@@ -81,7 +81,7 @@ private:
     TFLOAT m_fUnkA0;                    // 0xA0
     TUINT8 m_aUnkA4[0x3C];              // 0xA4..0xDF
     TFLOAT m_fSteerEndTime;             // 0xE0
-    TFLOAT m_fUnkE4;                    // 0xE4
+    TFLOAT m_fTimeSincePathBuilt;                    // 0xE4
 public:
     TUINT8 m_uiFlags;                   // 0xE8
     TUINT8 m_aUnkE9[0x7];               // 0xE9..0xEF

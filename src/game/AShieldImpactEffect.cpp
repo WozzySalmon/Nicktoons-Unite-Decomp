@@ -7,7 +7,7 @@
 AShieldImpactEffect::AShieldImpactEffect(TFLOAT a_fUnk)
     : AShieldEffect(TString8("fx_dpshieldimpact"), a_fUnk)
 {
-    m_iUnkC = 0x44;
+    m_iHitSound = 0x44;
 }
 
 AShieldImpactEffect::~AShieldImpactEffect()

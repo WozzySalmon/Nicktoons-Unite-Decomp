@@ -62,7 +62,7 @@ APhaseSoldierBehaviour *APhaseSoldierSchedule::GetSoldierBehaviour()
 void APhaseSoldierSchedule::InitialiseClass()
 {
     const void *pList = s_aiUnkTasksPS;
-    g_oUnk80129028.m_iUnk0 = 0x45;
+    g_oUnk80129028.m_iFirstId = 0x45;
     const char *pName = "PSOLDIERSCHEDULE_Summon";
     g_oUnk80129028.Get(0x45)->SetSchedule(0x45, s_aPhaseSoldierSummonTasks, 8, pList, 10, pName);
     g_oUnk80129028.Get(0x46)->SetSchedule(0x46, s_aPhaseSoldierTeleportTasks, 3, pList, 10, "PSOLDIERSCHEDULE_Teleport");
@@ -91,14 +91,14 @@ TBOOL APhaseSoldierSchedule::StartTask(TINT a_iUnk)
     case 0x64:
     {
         APhaseSoldier *pSoldier = (APhaseSoldier *)((TUINT8 *)m_pOwner - 0x10);
-        if (pSoldier->m_iUnk408 != 3)
+        if (pSoldier->m_iIdleMode != 3)
             pSoldier->SetIdleMode(3);
     }
         return 1;
     case 0x65:
     {
         APhaseSoldier *pSoldier = (APhaseSoldier *)((TUINT8 *)m_pOwner - 0x10);
-        if (pSoldier->m_iUnk408 != 0)
+        if (pSoldier->m_iIdleMode != 0)
             pSoldier->SetIdleMode(0);
     }
         return 1;
@@ -130,7 +130,7 @@ void APhaseSoldierSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0x68: {
         APhaseSoldierBehaviour *pUnk = GetSoldierBehaviour();
-        if (pUnk->IsEnemyClose() == 0 && GetSoldierBehaviour()->m_iUnk130 <= g_pPhaseSoldierData->m_pUnk4->m_iUnk0) {
+        if (pUnk->IsEnemyClose() == 0 && GetSoldierBehaviour()->m_iAttackCount <= g_pPhaseSoldierData->m_pBehaviour->m_iUnk0) {
             OnTaskFailed(0x68);
             return;
         }
@@ -150,8 +150,8 @@ void APhaseSoldierSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void *APhaseSoldierSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80129028.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk80129028.m_iUnk0 + 4);
+    if (a_iUnk >= g_oUnk80129028.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk80129028.m_iFirstId + 4);
     if (bInRange)
         return g_oUnk80129028.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);

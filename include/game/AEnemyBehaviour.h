@@ -128,10 +128,10 @@ public:
     void Unk7F0C2D54(TVector4 *a_pOut, const TVector4 *a_pPoint, TINT a_iUnk1, TINT a_iUnk2);
     void OnLureEnded();
 
-    TFLOAT m_fUnkE0;                  // 0xE0: a timer (slot 9 counts it down)
+    TFLOAT m_fReselectTime;                  // 0xE0: a timer (slot 9 counts it down)
     T2Array<AEnemyBehaviourTask, 5> m_aTasks; // 0xE4: the last tasks, oldest first
     TINT m_iNumTasks;                 // 0x10C
-    TFLOAT m_fUnk110;                 // 0x110: set by fn_7F0C2AF8
+    TFLOAT m_fPreferredDistance;                 // 0x110: set by fn_7F0C2AF8
     TUINT8 m_aUnk114[0x120 - 0x114];  // 0x114..0x11F
 };
 

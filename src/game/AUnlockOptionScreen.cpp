@@ -38,11 +38,11 @@ void AUnlockOptionScreen::Open()
     oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x104);
     oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x106);
     oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x105);
-    oEntry.m_fUnk20 = 450.0f;
+    oEntry.m_fPictureWidth = 450.0f;
     oEntry.m_fWidth = pLook->m_fUnk40;
-    oEntry.m_fUnk28 = pLook->m_fUnk4C;
-    oEntry.m_fUnk18 = pLook->m_fUnk44;
-    oEntry.m_fUnk1C = pLook->m_fUnk48;
+    oEntry.m_fMargin = pLook->m_fUnk4C;
+    oEntry.m_fTextScale = pLook->m_fUnk44;
+    oEntry.m_fHeightScale = pLook->m_fUnk48;
     m_pToggle = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_aEntries[0]);
     ShowValue();
 

@@ -56,7 +56,7 @@ public:
     void SetIdleSound(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2);
 
     ASandyHudBar *m_pHudElement;  // 0x2E0
-    TINT m_iUnk2E4;               // 0x2E4
+    TINT m_iIntroOver;               // 0x2E4
     ACharacterVoice *m_pHelper;      // 0x2E8
     TUINT8 m_aUnk2EC[0x4];        // 0x2EC..0x2EF
 };

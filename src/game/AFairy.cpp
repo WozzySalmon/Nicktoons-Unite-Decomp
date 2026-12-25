@@ -34,7 +34,7 @@ TDEFINE_CLASS(AFairy, AWorldPropAnimated, 0x10000, 16);
 static TPString8Static s_strAnimDestAFairy = "anim_dest";
 
 AFairy::AFairy()
-    : m_iUnk170(1), m_pAnim174(TNULL), m_pGlowModel(TNULL), m_iSpineBone(-1),
+    : m_iCanInteract(1), m_pAnim174(TNULL), m_pGlowModel(TNULL), m_iSpineBone(-1),
       m_fAnimationTime(0.0f), m_fGlowTime(0.0f), m_pGlowEffect(TNULL)
 {
     SetVisible(1);
@@ -105,7 +105,7 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
     TMatrix44 oMatrix;
     m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iSpineBone, oMatrix);
 
-    if (m_iUnk170 == 0 && HasArrived(a_fDeltaTime)) {
+    if (m_iCanInteract == 0 && HasArrived(a_fDeltaTime)) {
         if (m_pGlowModel)
             m_pGlowModel->SetVisible(0);
         SetVisible(0);
@@ -155,8 +155,8 @@ void AFairy::PreRenderUpdate()
 
 void AFairy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (m_iUnk170 == 1 && a_iUnk == 0x8E) {
-        m_iUnk170 = 0;
+    if (m_iCanInteract == 1 && a_iUnk == 0x8E) {
+        m_iCanInteract = 0;
         m_pAnimD0->KillAllAnimations();
         m_pAnimD0->PlayAnimation(s_strAnimDestAFairy.m_oString);
     }
@@ -184,7 +184,7 @@ void AFairy::OnVisibilityChanged(TBOOL a_bOn)
 
 TBOOL AFairy::CanInteract()
 {
-    return m_iUnk170;
+    return m_iCanInteract;
 }
 
 TBOOL AFairy::HasArrived(TFLOAT a_fDeltaTime)

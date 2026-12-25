@@ -212,7 +212,7 @@ TINT GetSpawnLimit(TINT a_iUnk)
 ACalamitous::ACalamitous()
     : AEnemyBoss(s_strACalamitousBoss.m_oString)
     , m_iCharacter(0)
-    , m_vecUnk440(TVector4::VEC_ZERO)
+    , m_vecCharacterPosition(TVector4::VEC_ZERO)
     , m_oFistAttack(this)
     , m_pCollision854(TNULL)
     , m_vBasePosition(m_vTranslation)
@@ -232,7 +232,7 @@ ACalamitous::ACalamitous()
         m_iHealth = iHealth;
         for (TINT i = 0; i < 4; i++) {
             m_aiCharacterHealth[i] = m_iMaxHealth;
-            m_aiUnk47C[i] = 0;
+            m_aiGeneratorsOn[i] = 0;
             m_afTurretTimes[i] = 0.0f;
         }
     }
@@ -288,8 +288,8 @@ ACalamitous::ACalamitous()
     pChar->ANTWorldEntity::AddMarker(new AModelMarker(5, s_strACalamitousInteraction.m_oString, 1.0f));
     CreateVoice();
     Unk7F0C3BF4(0x267);
-    SetIdleSound(AVoiceData::ms_pSingleton->m_pUnk8->m_iUnk00, AVoiceData::ms_pSingleton->m_pUnk8->m_fUnk04,
-                AVoiceData::ms_pSingleton->m_pUnk8->m_fUnk08);
+    SetIdleSound(AVoiceData::ms_pSingleton->m_pCalamitous->m_iIdleChance, AVoiceData::ms_pSingleton->m_pCalamitous->m_fMinIdleDelay,
+                AVoiceData::ms_pSingleton->m_pCalamitous->m_fMaxIdleDelay);
 }
 
 ACalamitous::~ACalamitous()
@@ -309,7 +309,7 @@ void ACalamitous::PostCreate()
 {
     m_vBasePosition = m_vTranslation;
     ANTWorldEntityAnimated::PostCreate();
-    m_iUnk86C = 0;
+    m_iCharacterChanges = 0;
 
     TString8 oName((T2Allocator *)TNULL);
     APropShieldGenerator *pGenerator;
@@ -319,32 +319,32 @@ void ACalamitous::PostCreate()
         TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
     pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))OnGeneratorDestroyed;
     pGenerator->m_iUnk1D8 = (TINT)this;
-    pGenerator->m_iUnk1CC = (TINT)OnGeneratorToggled;
-    pGenerator->m_iUnk1D0 = (TINT)this;
+    pGenerator->m_iToggledCallback = (TINT)OnGeneratorToggled;
+    pGenerator->m_iToggledOwner = (TINT)this;
 
     oName.Format("generator_02");
     pGenerator = (APropShieldGenerator *)ANTWorldEntity::FindEntity(
         TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
     pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))OnGeneratorDestroyed;
     pGenerator->m_iUnk1D8 = (TINT)this;
-    pGenerator->m_iUnk1CC = (TINT)OnGeneratorToggled;
-    pGenerator->m_iUnk1D0 = (TINT)this;
+    pGenerator->m_iToggledCallback = (TINT)OnGeneratorToggled;
+    pGenerator->m_iToggledOwner = (TINT)this;
 
     oName.Format("generator_03");
     pGenerator = (APropShieldGenerator *)ANTWorldEntity::FindEntity(
         TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
     pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))OnGeneratorDestroyed;
     pGenerator->m_iUnk1D8 = (TINT)this;
-    pGenerator->m_iUnk1CC = (TINT)OnGeneratorToggled;
-    pGenerator->m_iUnk1D0 = (TINT)this;
+    pGenerator->m_iToggledCallback = (TINT)OnGeneratorToggled;
+    pGenerator->m_iToggledOwner = (TINT)this;
 
     oName.Format("generator_04");
     pGenerator = (APropShieldGenerator *)ANTWorldEntity::FindEntity(
         TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
     pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))OnGeneratorDestroyed;
     pGenerator->m_iUnk1D8 = (TINT)this;
-    pGenerator->m_iUnk1CC = (TINT)OnGeneratorToggled;
-    pGenerator->m_iUnk1D0 = (TINT)this;
+    pGenerator->m_iToggledCallback = (TINT)OnGeneratorToggled;
+    pGenerator->m_iToggledOwner = (TINT)this;
 
     m_vLowPosition = m_vBasePosition;
     m_vHighPosition = m_vLowPosition;
@@ -396,10 +396,10 @@ void ACalamitous::Tick(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 4; i++)
         m_apTurret[i]->Tick(a_fDeltaTime);
-    if (g_oTheApp.m_unkBC == 1)
+    if (g_oTheApp.m_iPR == 1)
         return;
 
-    m_fUnk418 -= a_fDeltaTime;
+    m_fHitDelay -= a_fDeltaTime;
     ((AAttackSlots *)&m_aUnk304[0xC])->UpdateSlots(a_fDeltaTime);
     if (GetState() == 0xA1 || GetState() == 0xA9 || GetState() == 0xA2)
         UpdateFacing(a_fDeltaTime);
@@ -433,8 +433,8 @@ void ACalamitous::MoveToCurrentCharacter()
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         oModel->GetBoneMatrix(m_aiTurretBones[m_iCharacter], oMatrix);
     }
-    oMatrix.GetTranslation(m_vecUnk440);
-    SetPosition(m_vecUnk440);
+    oMatrix.GetTranslation(m_vecCharacterPosition);
+    SetPosition(m_vecCharacterPosition);
 }
 
 void ACalamitous::UpdateAttachments()
@@ -461,14 +461,14 @@ void ACalamitous::UpdateAttachmentsCallback(void *a_pArg)
 // always hears about it.
 void ACalamitous::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (m_fUnk418 <= 0.0f && IsPlayerAttack(a_iUnk) && GetState() != 0xA1 && GetState() != 0xA2 &&
+    if (m_fHitDelay <= 0.0f && IsPlayerAttack(a_iUnk) && GetState() != 0xA1 && GetState() != 0xA2 &&
         GetState() != 0xA9 && !((TObject *)a_pUnk)->IsA(&ACalamitous::ms_oClass)) {
         TBOOL bShieldUp = m_apShield[m_iCharacter]->IsUp();
         if (bShieldUp) {
             m_apShield[m_iCharacter]->HandleMessage(a_pUnk, a_iUnk, a_pOut);
         } else {
             TINT iCharacter = m_iCharacter;
-            m_fUnk418 = 0.5f;
+            m_fHitDelay = 0.5f;
             m_aiCharacterHealth[iCharacter] -= GetAttackDamage(a_iUnk);
             if (m_aiCharacterHealth[m_iCharacter] < 0)
                 m_aiCharacterHealth[m_iCharacter] = 0;
@@ -502,7 +502,7 @@ void ACalamitous::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
             s_strACalamitousCrockerOut.m_oString == pFrame->m_strName ||
             s_strACalamitousPlanktonOut.m_oString == pFrame->m_strName ||
             s_strACalamitousCalamitousOut.m_oString == pFrame->m_strName) {
-            m_iUnk86C = 0;
+            m_iCharacterChanges = 0;
             if (IsChangingCharacter(this) || GetBehaviour(this)->m_oUsedAttacks.IsBitSet(m_iCharacter)) {
                 ANTCharEntity *pChar = this;
                 TBOOL bUsed = GetBehaviour(this)->m_oUsedAttacks.IsBitSet(m_iCharacter);
@@ -527,14 +527,14 @@ void ACalamitous::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
                 m_pAnimD0->PlayAnimation(s_strACalamitousCalamitousIn.m_oString);
                 break;
             }
-            m_iUnk874 = 1;
+            m_iOutAnimationDone = 1;
         } else if (s_strACalamitousVladIn.m_oString == pFrame->m_strName ||
                    s_strACalamitousCrockerIn.m_oString == pFrame->m_strName ||
                    s_strACalamitousPlanktonIn.m_oString == pFrame->m_strName ||
                    s_strACalamitousCalamitousIn.m_oString == pFrame->m_strName) {
             if (GetState() == 0xA2) {
-                if (m_iUnk874 != 0)
-                    m_iUnk860 = 1;
+                if (m_iOutAnimationDone != 0)
+                    m_iStateFinished = 1;
             } else {
                 SetState(2, -1.0f);
                 ANTCharEntity *pChar = this;
@@ -561,23 +561,23 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
         UpdateShields(0.0f);
         break;
     case 0xA2: {
-        m_iUnk874 = 0;
-        m_fUnk410 = 0.0f;
+        m_iOutAnimationDone = 0;
+        m_fGrenadeTime = 0.0f;
         TFLOAT fTwoPi = g_fTwoPi;
-        m_fUnk414 = g_pBossData->m_pTuning->m_fFirstShrinkRayTime;
-        m_iUnk860 = 0;
-        m_fUnk870 = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
+        m_fNextGrenadeTime = g_pBossData->m_pTuning->m_fFirstShrinkRayTime;
+        m_iStateFinished = 0;
+        m_fRandomFacing = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
         break;
     }
     case 0xA1:
         ((ACalamitousWalkBar *)m_pBossBar)->Unk7F01A118();
         break;
     case 0xA3:
-        m_iUnk860 = 0;
-        m_iUnk86C++;
+        m_iStateFinished = 0;
+        m_iCharacterChanges++;
         if (m_iCharacter == 0) {
-            if (m_iUnk86C > 1)
-                m_iUnk860 = 1;
+            if (m_iCharacterChanges > 1)
+                m_iStateFinished = 1;
             m_iShotsFired = 0;
             m_fShotTime = 0.4f;
             AimAtPlayer(0.0f, g_pBossData->m_pAttackRanges->m_fCalamitousAimMax);
@@ -595,7 +595,7 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
         }
         break;
     case 0xA4:
-        m_iUnk860 = 0;
+        m_iStateFinished = 0;
         if (m_iCharacter == 0) {
             m_iLastTarget = -1;
             m_fShotTime = 2.0f;
@@ -608,7 +608,7 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
         } else if (m_iCharacter == 1) {
             m_iLastTarget = -1;
             m_fShotTime = 2.0f;
-            m_iUnk460 = 0;
+            m_iTurretShots = 0;
         } else {
             m_iLastTarget = -1;
             m_fShotTime = 2.0f;
@@ -688,7 +688,7 @@ void ACalamitous::UpdateFacing(TFLOAT a_fDeltaTime)
         if (GetState() == 0xA2) {
             vDirection.y = 0.0f;
             vDirection.w = 1.0f;
-            TMath::SinCos(m_fUnk870, vDirection.z, vDirection.x);
+            TMath::SinCos(m_fRandomFacing, vDirection.z, vDirection.x);
         } else {
             const TVector4 &rPosition = m_vBasePosition;
             vDirection = ACameraController::ms_pSingleton->GetLookAtCopy() - rPosition;
@@ -701,8 +701,8 @@ void ACalamitous::UpdateFacing(TFLOAT a_fDeltaTime)
         vTuning.y = 0.1f;
         vTuning.z = 9.0f;
         vTuning.w = 18.0f;
-        if (TurnToDirection(vDirection, a_fDeltaTime, m_fUnk234, 0.05f, vTuning.x, vTuning.y, vTuning.z, vTuning.w) == 1)
-            m_fUnk234 = 0.0f;
+        if (TurnToDirection(vDirection, a_fDeltaTime, m_fTurnElapsed, 0.05f, vTuning.x, vTuning.y, vTuning.z, vTuning.w) == 1)
+            m_fTurnElapsed = 0.0f;
     }
     TRef<AModelInstance> oModel(GetModelRef(this));
     oModel->SetPositionAndDirection(m_vBasePosition, GetFacing());
@@ -764,7 +764,7 @@ void ACalamitous::FireTurretShot()
     APlayerEntity *pPlayer = FindClosestFreePlayer();
     TVector4 vToPlayer = pPlayer->m_vTranslation - vPosition;
     if (vToPlayer.MagnitudeSq() > g_pBossData->m_pAttackRanges->m_fCalamitousNear * g_pBossData->m_pAttackRanges->m_fCalamitousNear) {
-        m_iUnk860 = 1;
+        m_iStateFinished = 1;
     } else {
         TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(0x1A, vPosition, vDirection);
         if (pShot) {
@@ -787,7 +787,7 @@ void ACalamitous::UpdateShields(TFLOAT a_fDeltaTime)
         }
         if (m_afShieldTimes[i] == 0.0f &&
             !GetBehaviour(this)->m_oUsedAttacks.IsBitSet(i)) {
-            if (m_aiUnk47C[i] == 1) {
+            if (m_aiGeneratorsOn[i] == 1) {
                 m_afTurretTimes[i] -= a_fDeltaTime;
                 if (m_afTurretTimes[i] < 0.0f) {
                     if (m_apShield[i]->IsUp() == TTRUE)
@@ -866,11 +866,11 @@ void ACalamitous::UpdateTurretFire(TFLOAT a_fDeltaTime)
         }
         break;
     case 1:
-        if (GetState() != 0xA3 && GetState() == 0xA4 && m_iUnk460 <= 2) {
+        if (GetState() != 0xA3 && GetState() == 0xA4 && m_iTurretShots <= 2) {
             if (m_fShotTime > 0.0f) {
                 m_fShotTime -= a_fDeltaTime;
                 if (m_fShotTime <= 0.0f) {
-                    m_iUnk460++;
+                    m_iTurretShots++;
                     m_fShotTime = 0.8f;
                     LobPulseGrenade();
                 }
@@ -884,7 +884,7 @@ void ACalamitous::UpdateTurretFire(TFLOAT a_fDeltaTime)
                 if (m_fShotTime <= 0.0f)
                     StartTurretLaser(a_fDeltaTime);
             } else if (m_oShrinkRay.m_iState != 1) {
-                m_iUnk860 = 1;
+                m_iStateFinished = 1;
             }
         }
         break;
@@ -1033,7 +1033,7 @@ void ACalamitous::LobAirBlastGrenade()
     TFLOAT fAngle = DegreesToRadians(60.0f);
     APlayerEntity *pTarget = PickTargetPlayer(fAngle, g_pBossData->m_pAttackRanges->m_fCalamitousTargetMin1, 100.0f);
     if (pTarget == TNULL) {
-        m_iUnk860 = 1;
+        m_iStateFinished = 1;
         return;
     }
     TVector4 vDirection;
@@ -1069,7 +1069,7 @@ void ACalamitous::FireTurretAtPlayer()
     TFLOAT fAngle = DegreesToRadians(60.0f);
     APlayerEntity *pTarget = PickTargetPlayer(fAngle, 0.0f, g_pBossData->m_pAttackRanges->m_fCalamitousTargetMax);
     if (pTarget == TNULL) {
-        m_iUnk860 = 1;
+        m_iStateFinished = 1;
         return;
     }
     TVector4 vDirection;
@@ -1095,7 +1095,7 @@ void ACalamitous::LobPulseGrenade()
     TFLOAT fAngle = DegreesToRadians(60.0f);
     APlayerEntity *pTarget = PickTargetPlayer(fAngle, g_pBossData->m_pAttackRanges->m_fCalamitousTargetMin2, 100.0f);
     if (pTarget == TNULL) {
-        m_iUnk860 = 1;
+        m_iStateFinished = 1;
         return;
     }
     TVector4 vDirection;
@@ -1209,7 +1209,7 @@ void ACalamitous::OnGeneratorToggled(ANTWorldEntity *a_pGenerator, TINT a_iOn, A
     if (iCharacter == -1)
         return;
 
-    a_pBoss->m_aiUnk47C[iCharacter] = a_iOn;
+    a_pBoss->m_aiGeneratorsOn[iCharacter] = a_iOn;
     if (a_iOn == 0 && a_pBoss->m_apShield[iCharacter]->IsUp() == TFALSE)
         a_pBoss->m_apShield[iCharacter]->Raise();
     else
@@ -1325,13 +1325,13 @@ TBOOL ACalamitous::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             m_pActorSlot = ASSeqController::ms_pSingleton->TakeSlot();
             SetUnkB8Bit3(this, IsVisible());
             SetState(5, -1.0f);
-            m_pActorSlot->m_oUnk10 = GetTransform();
+            m_pActorSlot->m_oSavedTransform = GetTransform();
             SetVisible(1);
             m_iInstruction = 0;
             TINT i = 0;
             T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
             for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
-                m_pActorSlot->m_oUnk50.SetBit(i, it->m_iEnabled);
+                m_pActorSlot->m_oSavedComponents.SetBit(i, it->m_iEnabled);
                 it->SetEnabled(0);
                 i++;
             }
@@ -1343,12 +1343,12 @@ TBOOL ACalamitous::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         TINT i = 0;
         T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
         for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
-            it->SetEnabled(m_pActorSlot->m_oUnk50.IsBitSet(i));
+            it->SetEnabled(m_pActorSlot->m_oSavedComponents.IsBitSet(i));
             i++;
         }
         if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
-            SetMatrix(m_pActorSlot->m_oUnk10);
-            TVector4 vDirection = m_pActorSlot->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
+            SetMatrix(m_pActorSlot->m_oSavedTransform);
+            TVector4 vDirection = m_pActorSlot->m_oSavedTransform.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
             SetFacingDirection(vDirection);
             m_oComponents.m_pMotor->SetFacing(vDirection);
@@ -1394,9 +1394,9 @@ void ACalamitous::AimAtPlayer(TFLOAT a_fMinRange, TFLOAT a_fMaxRange)
     APlayerEntity *pTarget = PickTargetPlayer(DegreesToRadians(60.0f), 0.0f, 100.0f);
     TVector4 vToTarget = pTarget->m_vTranslation - vPosition;
     if (vToTarget.MagnitudeSq() > a_fMaxRange * a_fMaxRange)
-        m_iUnk860 = 1;
+        m_iStateFinished = 1;
     if (vToTarget.MagnitudeSq() <= a_fMinRange * a_fMinRange)
-        m_iUnk860 = 1;
+        m_iStateFinished = 1;
     m_fShotAngle = Unk7F3115AC(vToTarget.z, vToTarget.x);
     m_fTargetDistance = vToTarget.Magnitude();
 }
@@ -1405,15 +1405,15 @@ void ACalamitous::UpdateShrinkRayGrenades(TFLOAT a_fDeltaTime)
 {
     if (GetState() != 0xA2)
         return;
-    m_fUnk410 += a_fDeltaTime;
-    if (m_fUnk410 < m_fUnk414)
+    m_fGrenadeTime += a_fDeltaTime;
+    if (m_fGrenadeTime < m_fNextGrenadeTime)
         return;
     do {
         DropAirBlastGrenade();
         TFLOAT fMin = g_pBossData->m_pTuning->m_fMinShrinkRayTime;
         TFLOAT fMax = g_pBossData->m_pTuning->m_fMaxShrinkRayTime;
-        m_fUnk414 += ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fMin, fMax);
-    } while (m_fUnk410 >= m_fUnk414);
+        m_fNextGrenadeTime += ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fMin, fMax);
+    } while (m_fGrenadeTime >= m_fNextGrenadeTime);
 }
 
 // Drops an air-blast grenade from the shrink ray's position (m_vecUnk880)
@@ -1560,7 +1560,7 @@ inline TINT ACalamitous::GetEnemyType() { return 0x1A; }
 
 inline TVector4 ACalamitous::GetCentre()
 {
-    return m_vecUnk440;
+    return m_vecCharacterPosition;
 }
 
 inline TFLOAT ACalamitous::GetBossHealthFraction() { return m_fShownHealthFraction; }

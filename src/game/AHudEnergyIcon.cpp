@@ -84,9 +84,9 @@ AHudEnergyIcon::~AHudEnergyIcon()
 void AHudEnergyIcon::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_pOwner) {
-        SetFraction(m_iIndex, (TFLOAT)m_pOwner->m_iEnergy / (TFLOAT)m_pOwner->m_iUnk2E0);
+        SetFraction(m_iIndex, (TFLOAT)m_pOwner->m_iEnergy / (TFLOAT)m_pOwner->m_iMaxEnergy);
         TFLOAT fEnergy = (TFLOAT)m_pOwner->m_iEnergy;
-        TFLOAT fMax = (TFLOAT)m_pOwner->m_iUnk2E0;
+        TFLOAT fMax = (TFLOAT)m_pOwner->m_iMaxEnergy;
         TBOOL bBelowHalf = fEnergy < fMax * 0.5f;
         TBOOL bBelowQuarter = fEnergy < fMax * 0.25f;
         if (m_iAboveHalf == 1) {

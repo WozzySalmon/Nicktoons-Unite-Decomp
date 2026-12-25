@@ -29,7 +29,7 @@ public:
     TFLOAT UnkStripped1() TSTRIPPED;
     TFLOAT UnkStripped2() TSTRIPPED;
 
-    ANTWorldEntity *m_pUnk40;        // 0x40
+    ANTWorldEntity *m_pThrower;        // 0x40
     AParticleSystemGeneric *m_pSplashEffect1;          // 0x44: the first splash effect
     AParticle *m_apSprayParticles[2];          // 0x48: the two spray particles
     AParticleSystemGeneric *m_pSplashEffect2;       // 0x50: the second splash effect

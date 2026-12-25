@@ -44,7 +44,7 @@ AShieldDanny::AShieldDanny(void *a_pUnk)
     oMatrix.RotateZ2(2.0f * g_fPi * (1.0f / 3.0f));
     oMatrix.RotateX2(g_fPi * (-2.0f / 3.0f));
     p2->SetUp(oMatrix, 2.0f / 3.0f, 1.0f);
-    m_iUnk170 = 0x43;
+    m_iHumCue = 0x43;
 }
 
 AShieldDanny::~AShieldDanny()

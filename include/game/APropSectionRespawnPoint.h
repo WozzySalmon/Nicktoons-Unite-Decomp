@@ -18,7 +18,7 @@ public:
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34, second base slot 2
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    TINT m_iUnk100;              // 0x100
+    TINT m_iReached;              // 0x100
     TUINT8 m_aUnk104[0xC];       // 0x104
     TVector4 m_vRespawnPoint;        // 0x110
 };

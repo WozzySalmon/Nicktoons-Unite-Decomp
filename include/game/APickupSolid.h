@@ -43,10 +43,10 @@ public:
 
     ARibbonParticlesEffectView *m_pRibbon;  // 0x180
     TINT m_iBlinking;           // 0x184
-    TINT m_iUnk188;           // 0x188
+    TINT m_iBlinkVisible;           // 0x188
     TFLOAT m_fBlinkTime;         // 0x18C
     TFLOAT m_fBlinkTimeLeft;         // 0x190
-    TFLOAT m_fUnk194;         // 0x194
+    TFLOAT m_fBlinkDelay;         // 0x194
     TINT m_iBlinksLeft;           // 0x198
     TUINT8 m_aUnk19C[4];      // 0x19C..0x19F
 };

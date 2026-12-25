@@ -23,7 +23,7 @@ TDEFINE_CLASS_NORUNTIME(AWeaponGhostPhaseable, AWeapon, 0x10000, 1);
 AWeaponGhostPhaseable::AWeaponGhostPhaseable(const TPString8 &a_rModelName)
 {
     AModelManager *pManager = g_pModelManager;
-    m_iUnk14 = 0x41;
+    m_iCollisionMask = 0x41;
     {
         TString8 oName(a_rModelName.GetString8().m_pBuffer, 0);
         m_pWeaponModel = pManager->CreateInstance(oName);
@@ -32,7 +32,7 @@ AWeaponGhostPhaseable::AWeaponGhostPhaseable(const TPString8 &a_rModelName)
     m_pWeaponModel->m_iFlags &= ~8;
     m_pWeaponModel->SetBlendModeAlpha();
     m_pWeaponModel->SetVisible(1);
-    m_pUnk18 = new TUnk7F069724();
+    m_pRayCallback = new TUnk7F069724();
 }
 
 AWeaponGhostPhaseable::~AWeaponGhostPhaseable()
@@ -40,8 +40,8 @@ AWeaponGhostPhaseable::~AWeaponGhostPhaseable()
     AModelInstance *pModel = m_pWeaponModel;
     m_pWeaponModel = TNULL;
     g_pModelManager->DestroyInstance(pModel);
-    if (m_pUnk18)
-        delete (TUnk7F069724 *)m_pUnk18;
+    if (m_pRayCallback)
+        delete (TUnk7F069724 *)m_pRayCallback;
 }
 
 void AWeaponGhostPhaseable::Update(TFLOAT a_fDeltaTime)
@@ -50,20 +50,20 @@ void AWeaponGhostPhaseable::Update(TFLOAT a_fDeltaTime)
 
 void AWeaponGhostPhaseable::SetGhostly(TBOOL a_bUnk)
 {
-    m_bUnk10 = a_bUnk;
-    if (m_bUnk10 == TFALSE) {
+    m_bGhostly = a_bUnk;
+    if (m_bGhostly == TFALSE) {
         TINT iUnk14 = 0x41;
         AModelInstance *pModel = m_pWeaponModel;
         pModel->m_iFlags &= ~8;
-        ((TUnk7F069724 *)m_pUnk18)->m_iUnk04 = a_bUnk;
-        m_iUnk14 = iUnk14;
+        ((TUnk7F069724 *)m_pRayCallback)->m_iGhostly = a_bUnk;
+        m_iCollisionMask = iUnk14;
     }
     else {
         TINT iValue = 1;
         TINT iUnk14 = 0x10;
         AModelInstance *pModel = m_pWeaponModel;
         pModel->m_iFlags |= 8;
-        ((TUnk7F069724 *)m_pUnk18)->m_iUnk04 = iValue;
-        m_iUnk14 = iUnk14;
+        ((TUnk7F069724 *)m_pRayCallback)->m_iGhostly = iValue;
+        m_iCollisionMask = iUnk14;
     }
 }

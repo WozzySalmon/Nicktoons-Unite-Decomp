@@ -31,13 +31,13 @@ public:
     T2GenericSList::Node *GetListNode() TSTRIPPED; // the list node is at +4
 
     // Set by the constructor.
-    TFLOAT m_fUnk08; // 0x08: 1/60
+    TFLOAT m_fTickInterval; // 0x08: 1/60
     // 0x0C: TNULL at first. An object whose vtable pointer is at 0x14
     // (AGndMotorComponent calls its virtual functions), perhaps the entity
     // that owns the component.
     void *m_pOwner;
     TINT m_iEnabled;   // 0x10: 1, set by SetEnabled
-    TFLOAT m_fUnk14; // 0x14: 0
+    TFLOAT m_fTimeSinceTick; // 0x14: 0
 };
 
 // The inline virtual functions, defined outside the class so that they can

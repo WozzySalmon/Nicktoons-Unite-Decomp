@@ -19,9 +19,9 @@ public:
     virtual void Update(TFLOAT a_fDeltaTime); // does nothing
     void SetGhostly(TBOOL a_bUnk);
 
-    TBOOL m_bUnk10; // 0x10
-    TINT m_iUnk14;  // 0x14: 0x41 at first
-    void *m_pUnk18; // 0x18: an 8-byte object
+    TBOOL m_bGhostly; // 0x10
+    TINT m_iCollisionMask;  // 0x14: 0x41 at first
+    void *m_pRayCallback; // 0x18: an 8-byte object
 };
 
 #endif

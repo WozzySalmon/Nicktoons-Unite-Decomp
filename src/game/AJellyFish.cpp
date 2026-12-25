@@ -51,11 +51,11 @@ AJellyFish::AJellyFish()
     ResetComponents();
     APropPlatform::SetHalfSize(TVector4(0.64f, 1.0f, 0.64f, 1.0f));
     m_fEntityRadius = 1.0f;
-    m_fUnk190 = 0.9f;
+    m_fSpeed = 0.9f;
     SetStage(0);
 
     m_pTramp = new APropTramp(TPString8::Create(TStringPools::GetTPString8Pool(), "jellyfish_giant", TNULL), 0);
-    m_pTramp->m_fUnk190 = 3.5f;
+    m_pTramp->m_fBounceSpeed = 3.5f;
     m_pTramp->SetVisible(0);
     m_pTramp->SetInHash(0);
     m_pTramp->m_pCollision->m_iFlags = lbl_80197CF8;
@@ -254,7 +254,7 @@ void AJellyFish::UpdateFacing(TFLOAT a_fDeltaTime)
 
 void AJellyFish::StartMove(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVector4 &a_rOut)
 {
-    APropPlatform::GetStep(a_rFrom, a_rTo, &a_rOut, m_fUnk190);
+    APropPlatform::GetStep(a_rFrom, a_rTo, &a_rOut, m_fSpeed);
 
     m_vMoveFrom = a_rFrom;
     m_vMoveTo = a_rTo;

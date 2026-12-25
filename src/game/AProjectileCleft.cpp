@@ -75,8 +75,8 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
     if (bHit == TTRUE) {
         if (m_pEffect != TNULL) {
             m_pEffect->m_pData->m_pSystem->SetPosition(vHit);
-            m_fUnk68 = m_pEffect->m_pData->m_pType->m_afEmitRate[0] * a_fDeltaTime + m_fUnk68;
-            TINT iCount = (TINT)m_fUnk68;
+            m_fEmitRemainder = m_pEffect->m_pData->m_pType->m_afEmitRate[0] * a_fDeltaTime + m_fEmitRemainder;
+            TINT iCount = (TINT)m_fEmitRemainder;
             if (iCount > 0) {
                 for (TINT i = 0; i < iCount; i++) {
                     AParticle *pParticle = m_pEffect->EmitOne();
@@ -86,7 +86,7 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
                             m_iNextMatrix = 0;
                     }
                 }
-                m_fUnk68 -= (TFLOAT)iCount;
+                m_fEmitRemainder -= (TFLOAT)iCount;
             }
             m_pEffect->FaceCamera();
         }
@@ -96,7 +96,7 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
         vDirection.Negate3();
         vDirection.Multiply(0.2f);
 
-        if (m_iUnk60 == 1) {
+        if (m_iHasFireCrack == 1) {
             TVector4 vOffset = (vHit + vDirection) - m_vLastFireCrack;
             TFLOAT fDistance = vOffset.NormaliseMag();
             if (fDistance > 0.8f * 0.8f) {
@@ -110,15 +110,15 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
             TVector4 vTarget = vHit + vDirection;
             m_vLastFireCrack = vTarget;
             ACrystalPool::ms_pSingleton->SpawnFireCrack(m_vLastFireCrack, vNormal, vDelta);
-            m_iUnk60 = 1;
+            m_iHasFireCrack = 1;
         }
     }
 
-    m_fUnk48 -= a_fDeltaTime;
-    if (m_fUnk48 > 0.0f)
+    m_fTrailTime -= a_fDeltaTime;
+    if (m_fTrailTime > 0.0f)
         return;
 
-    m_fUnk48 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(AGameplayData::ms_pSingleton->m_pEffects->m_fCleftCrackMin, AGameplayData::ms_pSingleton->m_pEffects->m_fCleftCrackMax);
+    m_fTrailTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(AGameplayData::ms_pSingleton->m_pEffects->m_fCleftCrackMin, AGameplayData::ms_pSingleton->m_pEffects->m_fCleftCrackMax);
 
     if (bHit == TTRUE) {
         vDelta.Negate3(vDelta);
@@ -134,15 +134,15 @@ void AProjectileCleft::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
     m_vVelocity = a_rUnk20;
     m_iActive = 1;
     ResetLifeTime();
-    m_iUnk60 = 0;
+    m_iHasFireCrack = 0;
     m_vLastFireCrack = a_rUnk10;
-    m_fUnk48 = 0.0f;
+    m_fTrailTime = 0.0f;
 
     AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         g_strCleftguyFragments, a_rUnk10, TVector4::VEC_NEGY, TTRUE);
     if (pEffect != TNULL) {
         m_pEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strCleftguyFragments);
-        m_fUnk68 = 0.0f;
+        m_fEmitRemainder = 0.0f;
         m_iNextMatrix = 0;
         for (TINT i = 0; i <= 0x13; i++)
             m_aMatrices[i] = TMatrix44::IDENTITY;

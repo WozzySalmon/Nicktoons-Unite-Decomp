@@ -33,7 +33,7 @@ TObject *APopperSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPt
 void APopperSchedule::InitialiseClass()
 {
     const void *pList = s_aiUnkTasksPopper;
-    g_oUnk801296F8.m_iUnk0 = 0x6c;
+    g_oUnk801296F8.m_iFirstId = 0x6c;
     g_oUnk801296F8.Get(0x6c)->SetSchedule(0x6c, s_aTurnTasksPopper, 2, pList, 12, "Popper_Turn");
     g_oUnk801296F8.Get(0x6e)->SetSchedule(0x6e, s_aSlowMissileTasks, 3, pList, 12, "Popper_SlowMissile");
     g_oUnk801296F8.Get(0x6d)->SetSchedule(0x6d, s_aFastMissileTasks, 3, pList, 12, "Popper_FastMissile");
@@ -48,17 +48,17 @@ TBOOL APopperSchedule::StartTask(TINT a_iUnk)
     switch (a_iUnk) {
     case 0x8e:
         if (m_pBehaviour->HandleTaskStart(
-                m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x8e) == 0)
+                m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x8e) == 0)
             static_cast<ANTWorldEntity *>(m_pOwner)->SetState(0x67, -1.0f);
         return TTRUE;
     case 0x8f:
         if (m_pBehaviour->HandleTaskStart(
-                m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x8f) == 0)
+                m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x8f) == 0)
             static_cast<ANTWorldEntity *>(m_pOwner)->SetState(0x68, -1.0f);
         return TTRUE;
     case 0x8d:
         if (m_pBehaviour->HandleTaskStart(
-                m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x8d) == 0)
+                m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x8d) == 0)
             static_cast<ANTWorldEntity *>(m_pOwner)->SetState(0x69, -1.0f);
         return TTRUE;
     case 9:
@@ -99,7 +99,7 @@ void APopperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
         if (pEnemy->IsKnockedDown() != 0) {
             if (m_pManager->m_fTaskTime > 0.67f) {
-                OnTaskFinished(m_pManager->m_ppTasks != TNULL ? (*m_pManager->m_ppTasks)[m_pManager->m_iUnk0].m_iUnk0 : -1, 0);
+                OnTaskFinished(m_pManager->m_ppTasks != TNULL ? (*m_pManager->m_ppTasks)[m_pManager->m_iTaskIndex].m_iTask : -1, 0);
             }
         } else {
             AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
@@ -117,7 +117,7 @@ void APopperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 
 void *APopperSchedule::GetScheduleData(TINT a_iUnk)
 {
-    TINT iBase = g_oUnk801296F8.m_iUnk0;
+    TINT iBase = g_oUnk801296F8.m_iFirstId;
     TBOOL bInRange = 0;
 
     if (a_iUnk >= iBase)

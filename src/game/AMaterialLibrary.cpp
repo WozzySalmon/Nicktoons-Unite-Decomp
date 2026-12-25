@@ -90,7 +90,7 @@ AMaterialLibrary::~AMaterialLibrary()
 void AMaterialLibrary::Clear()
 {
     for (TINT i = 0; i < m_oTextures.Size(); i++) {
-        m_oTextures.m_pData[i].m_oUnk00.Destroy();
+        m_oTextures.m_pData[i].m_oTexture.Destroy();
         m_oTextures.m_pData[i].m_oName = "";
     }
     m_oTextures.m_pData = TNULL;
@@ -133,7 +133,7 @@ TBOOL AMaterialLibrary::CreateTextures(void *a_pTextures)
         if (AMaterialLibraryManagerList::ms_iUnk801958BC == 0 || AMaterialLibraryManagerList::ms_pSingleton->FindTexture(pDesc->m_szName, TNULL, TNULL) == TNULL) {
             AMaterialLibraryTexture *pTexture = &m_oTextures.m_pData[++iTexture];
             pTexture->m_oName = pDesc->m_szName;
-            pTexture->m_oUnk00.Init(pDesc);
+            pTexture->m_oTexture.Init(pDesc);
         }
     }
     return TTRUE;

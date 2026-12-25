@@ -33,10 +33,10 @@ public:
     TRef<AModelInstance> m_pModel; // 0x44: its counted model instance
     TINT m_iAlive;                // 0x48: 1 while the debris is alive
     TINT m_iBounces;                // 0x4C: bounce count
-    TVector4 m_vUnk50;            // 0x50
+    TVector4 m_vScale;            // 0x50
     TFLOAT m_fSpin;              // 0x60: model spin
-    TFLOAT m_fUnk64;              // 0x64
-    TFLOAT m_fUnk68;              // 0x68
+    TFLOAT m_fAngleY;              // 0x64
+    TFLOAT m_fAngleZ;              // 0x68
     TFLOAT m_fFade;              // 0x6C: model fade, clamped to [0, 1]
 };
 

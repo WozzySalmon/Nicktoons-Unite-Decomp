@@ -50,12 +50,12 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bBackground) : SaveLoad
     ms_pSingleton = this;
     m_iResult = 0;
     m_bUnmount = TFALSE;
-    m_iUnk90 = 0;
-    m_iUnk94 = 0;
-    m_iUnk9C = 0;
-    m_iUnkA0 = 0;
+    m_iCardSize = 0;
+    m_iSectorSize = 0;
+    m_iFreeBytes = 0;
+    m_iFreeFiles = 0;
     m_iUnmountResult = -3;
-    m_iUnk98 = -1;
+    m_iFileNumber = -1;
     fn_80031BF0();
     LoadFile("Data/Icons/icon.tpl", &m_pIcon, &m_uiIconSize);
     LoadFile("Data/Icons/banner.tpl", &m_pBanner, &m_uiBannerSize);

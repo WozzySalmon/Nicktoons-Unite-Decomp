@@ -43,9 +43,9 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 TDEFINE_CLASS(AProjectileDoodleBob, TObject, 0x10000, 16);
 
 AProjectileDoodleBob::AProjectileDoodleBob()
-    : AProjectile(0x12), m_pThrower(TNULL), m_vUnk60(TVector4::VEC_ZERO), m_vUnk70(TVector4::VEC_ZERO),
-      m_fUnk80(0.0f), m_iUnk84(0), m_pLure(TNULL), m_vUnk90(TVector4::VEC_ZERO),
-      m_vUnkA0(TVector4::VEC_ZERO), m_fUnkB0(0.0f)
+    : AProjectile(0x12), m_pThrower(TNULL), m_vDirection(TVector4::VEC_ZERO), m_vStartPosition(TVector4::VEC_ZERO),
+      m_fTurnAngle(0.0f), m_iUnk84(0), m_pLure(TNULL), m_vLandPosition(TVector4::VEC_ZERO),
+      m_vSwitchPosition(TVector4::VEC_ZERO), m_fTrailTime(0.0f)
 {
     m_oFlagsB4.Clear();
 
@@ -112,8 +112,8 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
     if (m_oFlagsB4.IsSet(0) == TTRUE) {
         ResetLifeTime();
         if (m_pLure == TNULL) {
-            m_fUnk54 -= a_fDeltaTime;
-            if (m_fUnk54 <= 0.0f) {
+            m_fBounceTime -= a_fDeltaTime;
+            if (m_fBounceTime <= 0.0f) {
                 if (!m_oFlagsB4.IsSet(2)) {
                     SpawnDoodle();
                     m_oFlagsB4.Set(2, TTRUE);
@@ -129,7 +129,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
                 m_pLure->m_iFadePhase = 1;
                 m_oFlagsB4.Set(4, TFALSE);
             }
-            if (m_pLure->m_iUnk6C == 1) {
+            if (m_pLure->m_iPreviousFadePhase == 1) {
                 Finish();
                 return;
             }
@@ -141,20 +141,20 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
             ApplyGravity(a_fDeltaTime);
         } else {
             AddGravity(m_vVelocity, pInner->m_fDoodleGravity, a_fDeltaTime);
-            TVector4 vDirection = m_vUnk60;
-            vDirection.RotateY(m_fUnk80);
+            TVector4 vDirection = m_vDirection;
+            vDirection.RotateY(m_fTurnAngle);
             AddForwardVelocity(m_vVelocity, vDirection, pInner->m_fDoodleImpulse, a_fDeltaTime);
             AddRandomVelocity(m_vVelocity, pInner->m_fDoodleSpread, a_fDeltaTime);
-            m_fUnkB0 += a_fDeltaTime;
-            if (m_fUnkB0 > 0.2f) {
-                m_fUnkB0 = 0.0f;
-                if (FindSwitchBelow(m_vUnkA0, pInner->m_fDoodleSwitchRadius))
+            m_fTrailTime += a_fDeltaTime;
+            if (m_fTrailTime > 0.2f) {
+                m_fTrailTime = 0.0f;
+                if (FindSwitchBelow(m_vSwitchPosition, pInner->m_fDoodleSwitchRadius))
                     m_oFlagsB4.Set(3, TTRUE);
                 else
                     m_oFlagsB4.Set(3, TFALSE);
             }
             if (m_oFlagsB4.IsSet(3) == TTRUE && m_vVelocity.y > -AGameplayData::ms_pSingleton->m_pGeneral->m_fDoodleSwitchFall)
-                AimVelocityAt(m_vVelocity, m_vUnkA0);
+                AimVelocityAt(m_vVelocity, m_vSwitchPosition);
         }
 
         TVector4 vPrev = m_vPosition;
@@ -186,7 +186,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
         pHit = ACollisionManager2::ms_pSingleton->CollideRay(vPrev, vDirection, fDistance, &oHits, TNULL, TNULL, 0, 0xC1,
                                                         0x27);
         if (pHit) {
-            m_vUnk90 = vPrev + vDirection * fDistance;
+            m_vLandPosition = vPrev + vDirection * fDistance;
             if (pHit->m_iOwnerKind == 0 || pHit->m_pOwner->IsA(&APropSwitchPressure::ms_oClass)) {
                 if (m_oFlagsB4.IsSet(6) == TTRUE) {
                     m_oFlagsB4.Set(6, TFALSE);
@@ -219,8 +219,8 @@ void AProjectileDoodleBob::HideModel()
 
 void AProjectileDoodleBob::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk70 = a_rUnk10;
-    m_vUnk60 = a_rUnk20;
+    m_vStartPosition = a_rUnk10;
+    m_vDirection = a_rUnk20;
     m_oFlagsB4.Set(1, TFALSE);
     {
         TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
@@ -232,7 +232,7 @@ void AProjectileDoodleBob::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     m_vVelocity = a_rUnk20;
     m_iActive = 1;
     ResetLifeTime();
-    m_oFlagsB4.Set(3, FindSwitchBelow(m_vUnkA0, AGameplayData::ms_pSingleton->m_pWeapons->m_fDoodleSwitchRadius));
+    m_oFlagsB4.Set(3, FindSwitchBelow(m_vSwitchPosition, AGameplayData::ms_pSingleton->m_pWeapons->m_fDoodleSwitchRadius));
     m_oFlagsB4.Set(4, TFALSE);
     m_oFlagsB4.Set(5, TFALSE);
     m_oFlagsB4.Set(6, TFALSE);
@@ -281,7 +281,7 @@ void AProjectileDoodleBob::SpawnDoodle()
 {
     m_pLure = ADoodleBobPool::ms_pSingleton->TakeDoodle();
     m_pLure->m_pOwner = this;
-    m_pLure->SetDoodlePosition(m_vUnk90);
+    m_pLure->SetDoodlePosition(m_vLandPosition);
     m_pLure->Start();
     m_pLure->SetBig(m_oFlagsB4.IsSet(5));
 }
@@ -366,7 +366,7 @@ void AProjectileDoodleBob::StartUnfold()
 {
     m_oFlagsB4.Set(0, TTRUE);
     AWeaponTuning *pInner = AGameplayData::ms_pSingleton->m_pWeapons;
-    m_fUnk54 = pInner->m_fDoodleBounceTime;
+    m_fBounceTime = pInner->m_fDoodleBounceTime;
     m_pAnim40->PlayAnimation(g_strOpen);
 
     TMatrix44 oMatrix;
@@ -375,7 +375,7 @@ void AProjectileDoodleBob::StartUnfold()
         oModel->GetMatrix(oMatrix);
     }
     oMatrix.Identity();
-    oMatrix.SetTranslation(m_vUnk90);
+    oMatrix.SetTranslation(m_vLandPosition);
 
     AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
     const TVector4 &rcPos = m_vPosition;

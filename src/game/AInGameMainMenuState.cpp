@@ -40,7 +40,7 @@ AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind)
     ClearCommand(&m_oCommand);
     m_iBackgroundMade = 0;
     m_iFadingIn = 0;
-    m_iUnk90 = 0;
+    m_iBackgroundFadingIn = 0;
     m_pMetalBackground = TNULL;
     m_pPulse = TNULL;
     m_fFadeDelay = 0.0f;
@@ -159,7 +159,7 @@ TBOOL AInGameMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
                 m_fFadeDelay -= a_fDeltaTime;
             else
                 UpdateBackgroundFade(a_fDeltaTime);
-        } else if (m_iUnk90 == 0) {
+        } else if (m_iBackgroundFadingIn == 0) {
             m_pPlasma->SetAlpha(1.0f);
         } else {
             m_pPlasma->SetAlpha(AHudData::ms_pSingleton->m_pMenu->m_fBackgroundAlpha);
@@ -228,7 +228,7 @@ TBOOL AInGameMainMenuState::OnDeviceInserted(void *a_pInputEvent)
 TBOOL AInGameMainMenuState::OnDeviceRemoved(void *a_pUnk)
 {
     if (m_pMenu && m_iKind == 5 && AJoinManager::IsSingletonCreated() == TTRUE &&
-        AJoinManager::ms_pSingleton->m_iUnkEC == 0 && HasFreePlayer(static_cast<TObject *>(a_pUnk)) == TTRUE)
+        AJoinManager::ms_pSingleton->m_iJoinMode == 0 && HasFreePlayer(static_cast<TObject *>(a_pUnk)) == TTRUE)
         return m_pMenu->OnDeviceRemoved(a_pUnk);
     if (m_iKind != 0) {
         TryJoin(static_cast<TObject *>(a_pUnk), this);
@@ -275,7 +275,7 @@ void AInGameMainMenuState::StartBackgroundFade(TINT a_iFadeIn)
 {
     m_iBackgroundMade = 1;
     m_iFadingIn = a_iFadeIn;
-    m_iUnk90 = a_iFadeIn;
+    m_iBackgroundFadingIn = a_iFadeIn;
     if (a_iFadeIn == 1)
         m_fFadeDelay = AHudData::ms_pSingleton->m_pMenu->m_fBackgroundDelay;
     else

@@ -14,10 +14,10 @@ public:
     void Start();
     void Stop();
 
-    TFLOAT m_fUnk0;
-    TFLOAT m_fUnk4;
-    TFLOAT m_fUnk8;
-    TINT m_iUnkC;
+    TFLOAT m_fAngle1;
+    TFLOAT m_fAngle2;
+    TFLOAT m_fStrength;
+    TINT m_iHovering;
 };
 
 #endif

@@ -47,7 +47,7 @@ ACrystalPool::ACrystalPool()
     }
     for (TINT i = 0; i < 0x20; i++) {
         ACrystalFireCrack *pCrack = static_cast<ACrystalFireCrack *>(ANTEntityManager::ms_pSingleton->CreateEntity(&ACrystalFireCrack::ms_oClass));
-        m_apUnk204[i] = pCrack;
+        m_apFireCracks[i] = pCrack;
         pCrack->LoadModel(TString8("fx_cleftguycrack"));
     }
 }
@@ -91,7 +91,7 @@ void ACrystalPool::Update(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < 0x60; i++)
         m_apIce[i]->Tick(a_fDeltaTime);
     for (TINT i = 0; i < 0x20; i++)
-        m_apUnk204[i]->Tick(a_fDeltaTime);
+        m_apFireCracks[i]->Tick(a_fDeltaTime);
 
     if (m_pEmitter) {
         for (TINT i = 0; i < 0x20; i++)
@@ -147,8 +147,8 @@ ACrystalFire *ACrystalPool::FindFreeFire()
 ACrystalFireCrack *ACrystalPool::FindFreeFireCrack()
 {
     for (TINT i = 0; i < 0x20; i++) {
-        if (!m_apUnk204[i]->m_iActive)
-            return m_apUnk204[i];
+        if (!m_apFireCracks[i]->m_iActive)
+            return m_apFireCracks[i];
     }
     return TNULL;
 }

@@ -41,7 +41,7 @@ class ATerrainSection : public T2SList<ATerrainSection>::Node, public TObject {
 public:
     void DisableFade();
 
-    AModelInstanceView *m_pUnk08; // 0x8
+    AModelInstanceView *m_pModel; // 0x8
     TDECLARE_CLASS();
 
 public:
@@ -92,7 +92,7 @@ public:
     TFLOAT m_fUnk4C;               // 0x4C
     T2SList<TUnk7F045FB4> m_llModels50; // 0x50
     TINT m_iUnk54;                 // 0x54
-    TBOOL m_bUnk58;                // 0x58
+    TBOOL m_bSectionsChanged;                // 0x58
 
 };
 

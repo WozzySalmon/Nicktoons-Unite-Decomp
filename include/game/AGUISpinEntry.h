@@ -48,28 +48,28 @@ public:
     // Scales the entry by a_fScale about its position.
     void SetEntryScale(TFLOAT a_fScale);
 
-    T2GUIRectangle *m_pUnk64;    // 0x64
-    T2GUIRectangle *m_pUnk68;    // 0x68
-    T2GUIRectangle *m_pUnk6C;    // 0x6C
-    T2GUIRectangle *m_pUnk70;    // 0x70
-    T2GUIRectangle *m_pUnk74;    // 0x74
-    T2GUIRectangle *m_pUnk78;    // 0x78
-    AGUISpinEntry *m_pUnk7C;    // 0x7C
-    AGUISpinEntry *m_pUnk80;    // 0x80
-    AGUIMenuButton *m_pUnk84;    // 0x84
-    AGUIMenuButton *m_pUnk88;    // 0x88
+    T2GUIRectangle *m_pLeftFrame;    // 0x64
+    T2GUIRectangle *m_pLeftHalf;    // 0x68
+    T2GUIRectangle *m_pIcon;    // 0x6C
+    T2GUIRectangle *m_pRightHalf;    // 0x70
+    T2GUIRectangle *m_pRightTop;    // 0x74
+    T2GUIRectangle *m_pRightBottom;    // 0x78
+    AGUISpinEntry *m_pLeftEntry;    // 0x7C
+    AGUISpinEntry *m_pRightEntry;    // 0x80
+    AGUIMenuButton *m_pName;    // 0x84
+    AGUIMenuButton *m_pTitle;    // 0x88
     TFLOAT m_fUnk8C;           // 0x8C
     TFLOAT m_fUnk90;           // 0x90
     TINT m_iSelected;             // 0x94: selected
     TFLOAT m_fAlpha;           // 0x98: the alpha when not selected
     T2GUIRectangle *m_pUnk9C;    // 0x9C
     AGUIFrame *m_pFrame;    // 0xA0: the frame
-    TWCHAR *m_wszUnkA4;        // 0xA4: text copies
-    TWCHAR *m_wszUnkA8;        // 0xA8
+    TWCHAR *m_wszNameText;        // 0xA4: text copies
+    TWCHAR *m_wszTitleText;        // 0xA8
     TFLOAT m_fScale;           // 0xAC: the pulse's scale
     TINT m_iGrowing;           // 0xB0
     TINT m_iPulsing;           // 0xB4
-    TINT m_iUnkB8;             // 0xB8
+    TINT m_iShouldPulse;             // 0xB8
 };
 
 // What AGUISpinEntry::Init builds the entry from (0x30 bytes; the save slot
@@ -80,21 +80,21 @@ struct AGUISpinEntryRecord {
     AGUISpinEntryRecord()
     {
         m_pSection = TNULL;
-        m_uiUnk0C = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
+        m_uiColour = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
         m_fScale = 0.9f;
         m_fScaleSelected = 1.0f;
-        m_fUnk20 = 0.0f;
+        m_fMargin = 0.0f;
     }
 
     const T2GUITextureSection *m_pSection; // 0x00: a picture beside the texts (or none)
     AMenuFont *m_pFont;          // 0x04: the first text's font
     AMenuFont *m_pFont2;         // 0x08: the second text's
-    TUINT32 m_uiUnk0C;              // 0x0C: the texts' colours
-    TUINT32 m_uiUnk10;              // 0x10
+    TUINT32 m_uiColour;              // 0x0C: the texts' colours
+    TUINT32 m_uiSelectedColour;              // 0x10
     const TWCHAR *m_wszText;        // 0x14
     const TWCHAR *m_wszText2;       // 0x18
     TFLOAT m_fWidth;                // 0x1C
-    TFLOAT m_fUnk20;                // 0x20
+    TFLOAT m_fMargin;                // 0x20
     TFLOAT m_fAlpha;                // 0x24: the alpha when not selected
     TFLOAT m_fScale;                // 0x28: the texts' scales
     TFLOAT m_fScaleSelected;        // 0x2C
@@ -127,7 +127,7 @@ public:
     T2GUIRectangle *m_pPictureBox;   // 0x60: a clear box of its size
     AGUIMenuButton *m_pText1;   // 0x64: the first text
     AGUIMenuButton *m_pText2;   // 0x68: the second
-    TFLOAT m_fUnk6C;          // 0x6C
+    TFLOAT m_fMargin;          // 0x6C
     TINT m_iSelected;            // 0x70: selected
     TFLOAT m_fAlpha;          // 0x74: the alpha when not selected
     TUINT32 m_uiColour;       // 0x78: the picture's colour when not selected
@@ -175,10 +175,10 @@ public:
     AGUIPicture *m_pTrack;    // 0x80: the track
     AGUIPicture *m_pTrackEnds;    // 0x84: the track's ends
     AGUIPicture *m_pTrackRightEnd;    // 0x88
-    TFLOAT m_fUnk8C; // 0x8C
+    TFLOAT m_fEntryMargin; // 0x8C
     TINT m_iSelected;             // 0x90: selected
     TFLOAT m_fTrackLength;           // 0x94: the track's length
-    TFLOAT m_fUnk98;           // 0x98
+    TFLOAT m_fKnobHeight;           // 0x98
     TFLOAT m_fKnobMin;           // 0x9C: the knob's left end
     TFLOAT m_fKnobMax;           // 0xA0: its right end
     TFLOAT m_fValue;           // 0xA4
@@ -218,13 +218,13 @@ public:
     T2GUITextBox m_oText;             // 0x64
     AGUIAnimatedPicture *m_pFrame;           // 0xC8
     TINT m_iSelected;                    // 0xCC: selected
-    TFLOAT m_fUnkD0;                  // 0xD0
+    TFLOAT m_fMargin;                  // 0xD0
     TWCHAR *m_pwszCopy;               // 0xD4
     TINT m_iFixedColour;                    // 0xD8: the colour is fixed
-    TFLOAT m_fUnkDC;                  // 0xDC
-    TFLOAT m_fUnkE0;                  // 0xE0
+    TFLOAT m_fTextWidth;                  // 0xDC
+    TFLOAT m_fTextScale;                  // 0xE0
     TFLOAT m_fSelectedScale;                  // 0xE4
-    TINT m_iUnkE8;                    // 0xE8
+    TINT m_iFixedHeight;                    // 0xE8
 };
 
 #endif

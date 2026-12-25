@@ -60,7 +60,7 @@ AAIBehaviour *AZombieSchedule::GetBehaviour() { return m_pBehaviour; }
 
 void AZombieSchedule::InitialiseClass()
 {
-    g_oUnk8012C6D8.m_iUnk0 = 0x7F;
+    g_oUnk8012C6D8.m_iFirstId = 0x7F;
     g_oUnk8012C6D8.Get(0x7F)->SetSchedule(0x7F, s_aAZombieScheduleRecoilTasks, 2, lbl_801981A4, 2, "ZombieSchedule_Recoil");
     g_oUnk8012C6D8.Get(0x80)->SetSchedule(0x80, s_aAZombieScheduleExorcisedTasks, 5, lbl_801981A4, 2, "ZombieSchedule_Exorcised");
     g_oUnk8012C6D8.Get(0x81)->SetSchedule(0x81, s_aAZombieScheduleWanderTasks, 3, lbl_801981A4, 2, "ZombieSchedule_Wander");
@@ -80,11 +80,11 @@ TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
     case 0x95:
     case 0x96:
     case 0x97: {
-        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, a_iUnk);
     }
     case 0x26: {
         ((AZombieBase *)GetZombie())->SetStunned(1);
-        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x26);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x26);
     }
     case 0x21: {
         if (GetBehaviour()->GetSelectedEnemy() != TNULL) {
@@ -97,14 +97,14 @@ TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
     }
     case 0x98: {
         if (((AZombieBase *)GetZombie())->IsSummonSpaceFree())
-            return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x98);
+            return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x98);
         return 0;
     }
     case 0xF: {
         TFLOAT fMin = 2.0f;
         TFLOAT fMax = 5.0f;
         m_fDelay = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
-        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, a_iUnk);
     }
     case 0: {
         // DEADLOCAL: the original's goal is at 0x18 in the frame and nothing
@@ -176,8 +176,8 @@ void AZombieSchedule::FinishTask(TINT a_iUnk)
 void *AZombieSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk8012C6D8.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk8012C6D8.m_iUnk0 + 8);
+    if (a_iUnk >= g_oUnk8012C6D8.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk8012C6D8.m_iFirstId + 8);
     if (bInRange)
         return g_oUnk8012C6D8.Get(a_iUnk);
     return AAISchedule::GetScheduleData(a_iUnk);

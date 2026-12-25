@@ -19,18 +19,18 @@ struct AAIScheduleRecord {
 
 template <int N>
 struct AAIScheduleTable {
-    AAIScheduleTable() { m_iUnk0 = -1; }
+    AAIScheduleTable() { m_iFirstId = -1; }
 
-    AAIScheduleRecord *Get(TINT a_iId) { AAIScheduleRecord *p = m_aRecords; return &p[a_iId - m_iUnk0]; }
+    AAIScheduleRecord *Get(TINT a_iId) { AAIScheduleRecord *p = m_aRecords; return &p[a_iId - m_iFirstId]; }
 
-    TINT m_iUnk0;
+    TINT m_iFirstId;
     AAIScheduleRecord m_aRecords[N];
 };
 
 // A schedule's task list: pairs of a task id and a float (2.3f, 1.0f, ...).
 struct AAITask {
-    TINT m_iUnk0;
-    TFLOAT m_fUnk4;
+    TINT m_iTask;
+    TFLOAT m_fTimeLimit;
 };
 
 // The manager object AAISchedule keeps at 0x18, built by fn_7F1C2810 (0x14
@@ -41,9 +41,9 @@ struct AAIScheduleManager {
     // Slot 0 of its vtable (lbl_80098388): adds to the current task's time.
     virtual void Update(TFLOAT a_fDelta);
 
-    TINT m_iUnk0;                  // 0x0
+    TINT m_iTaskIndex;                  // 0x0
     const AAITask **m_ppTasks; // 0x4: points to the task table
-    TINT m_iUnk8;                  // 0x8
+    TINT m_iSchedule;                  // 0x8
     TFLOAT m_fTaskTime;                // 0xC
 
     // AJellyFishHarvesterSchedule's slot 17 reads the pair at m_iUnk0
@@ -76,12 +76,12 @@ inline TFLOAT AAIScheduleManager::GetTaskTime() const
 
 inline TINT AAIScheduleManager::GetCurrentTask() const
 {
-    return m_ppTasks != TNULL ? (*m_ppTasks)[m_iUnk0].m_iUnk0 : -1;
+    return m_ppTasks != TNULL ? (*m_ppTasks)[m_iTaskIndex].m_iTask : -1;
 }
 
 inline TINT AAIScheduleManager::GetSchedule() const
 {
-    return m_ppTasks != TNULL ? m_iUnk8 : -1;
+    return m_ppTasks != TNULL ? m_iSchedule : -1;
 }
 
 inline const TINT *AAIScheduleManager::GetRecord() const
@@ -91,7 +91,7 @@ inline const TINT *AAIScheduleManager::GetRecord() const
 
 inline TBOOL AAIScheduleManager::IsLastTask() const
 {
-    return m_ppTasks != TNULL ? m_iUnk0 == ((const TINT *)m_ppTasks)[1] - 1 : TFALSE;
+    return m_ppTasks != TNULL ? m_iTaskIndex == ((const TINT *)m_ppTasks)[1] - 1 : TFALSE;
 }
 
 #endif

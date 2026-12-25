@@ -50,14 +50,14 @@ AFXShaderHAL::~AFXShaderHAL()
 
 TBOOL AFXShaderHAL::Create()
 {
-    m_oUnk34.Create(this, -0x172);
-    m_oUnk48.Create(this, 0x5DC);
-    m_oUnk5C.Create(this, 0x898);
+    m_oOpaqueOrderTable.Create(this, -0x172);
+    m_oAlphaOrderTable.Create(this, 0x5DC);
+    m_oLateOrderTable.Create(this, 0x898);
     m_iUnk70 = 0;
     Validate();
     TShader::Create();
-    m_pUnk74 = CreateMaterial("no_mat");
-    m_pUnk74->Create(AFXMaterial::BLENDMODE_DEFAULT);
+    m_pDefaultMaterial = CreateMaterial("no_mat");
+    m_pDefaultMaterial->Create(AFXMaterial::BLENDMODE_DEFAULT);
     return TTRUE;
 }
 
@@ -87,8 +87,8 @@ void AFXShaderHAL::Flush()
     Unk8003DFD0(1, 4, 5, 0xF);
     Unk8003A67C();
     Unk80039F8C();
-    m_oUnk34.Render();
-    m_oUnk48.Render();
+    m_oOpaqueOrderTable.Render();
+    m_oAlphaOrderTable.Render();
     Unk8003E0B0(1);
 }
 
@@ -126,13 +126,13 @@ void AFXShaderHAL::EndFlush()
 }
 
 AFXMaterialHAL::AFXMaterialHAL()
-    : m_pUnk54(TNULL)
+    : m_pOrderTable(TNULL)
 {
-    m_iUnk94 = 0;
-    m_fUnk98 = 0.0f;
+    m_iUVMode = 0;
+    m_fFade = 0.0f;
     for (TINT i = 0; i < 5; i++) {
-        m_aUnk58[i].Set(0.0f, 0.0f);
-        m_aUnk80[i] = 0;
+        m_aUVOffsets[i].Set(0.0f, 0.0f);
+        m_aUVWrap[i] = 0;
     }
 }
 
@@ -151,14 +151,14 @@ void AFXMaterialHAL::OnDestroy()
 
 void AFXMaterialHAL::SetOrderTable(void *a_pUnk, TINT /*a_iUnk*/)
 {
-    if (a_pUnk != m_pUnk54) {
-        if (m_pUnk54 != TNULL) {
-            ((TOrderTable *)m_pUnk54)->DeregisterMaterial(m_pRegMaterial);
+    if (a_pUnk != m_pOrderTable) {
+        if (m_pOrderTable != TNULL) {
+            ((TOrderTable *)m_pOrderTable)->DeregisterMaterial(m_pRegMaterial);
         }
         if (a_pUnk != TNULL) {
             ((TOrderTable *)a_pUnk)->RegisterMaterial(this);
         }
-        m_pUnk54 = a_pUnk;
+        m_pOrderTable = a_pUnk;
     }
 }
 
@@ -167,22 +167,22 @@ void AFXMaterialHAL::SetBlendMode(AFXMaterial::BLENDMODE a_eBlendMode)
 {
     switch (a_eBlendMode) {
     case 0:
-        SetOrderTable(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oUnk34, 0);
+        SetOrderTable(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oOpaqueOrderTable, 0);
         break;
     case 1:
-        SetOrderTable(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oUnk48, 0);
+        SetOrderTable(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oAlphaOrderTable, 0);
         break;
     case 2:
-        SetOrderTable(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oUnk5C, 0);
+        SetOrderTable(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oLateOrderTable, 0);
         break;
     case 3:
-        SetOrderTable(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oUnk48, 0);
+        SetOrderTable(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oAlphaOrderTable, 0);
         break;
     case 4:
-        SetOrderTable(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oUnk48, 0);
+        SetOrderTable(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oAlphaOrderTable, 0);
         break;
     case 5:
-        SetOrderTable(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oUnk48, 0);
+        SetOrderTable(&static_cast<AFXShaderHAL *>(AFXShader::GetSingleton())->m_oAlphaOrderTable, 0);
         break;
     }
     AFXMaterial::SetBlendMode(a_eBlendMode);
@@ -190,18 +190,18 @@ void AFXMaterialHAL::SetBlendMode(AFXMaterial::BLENDMODE a_eBlendMode)
 
 void AFXMaterialHAL::SetUVMode(TINT a_iUnk)
 {
-    m_iUnk94 = a_iUnk;
+    m_iUVMode = a_iUnk;
 }
 
 void AFXMaterialHAL::SetUVOffset(TFLOAT a_fUnk0, TINT a_iIndex, TFLOAT a_fUnk1)
 {
-    m_aUnk58[a_iIndex].x = a_fUnk0;
-    m_aUnk58[a_iIndex].y = a_fUnk1;
+    m_aUVOffsets[a_iIndex].x = a_fUnk0;
+    m_aUVOffsets[a_iIndex].y = a_fUnk1;
 }
 
 void AFXMaterialHAL::SetUVWrap(TINT a_iIndex, TINT a_iUnk)
 {
-    m_aUnk80[a_iIndex] = a_iUnk;
+    m_aUVWrap[a_iIndex] = a_iUnk;
 }
 
 void AFXMaterialHAL::PreRender()
@@ -209,11 +209,11 @@ void AFXMaterialHAL::PreRender()
     TTexture *pTexture1 = m_pTextures[1];
     TTexture *pTexture = m_pTextures[0];
 
-    if (pTexture1 == TNULL && m_fUnk98 <= 0.0f) {
+    if (pTexture1 == TNULL && m_fFade <= 0.0f) {
         Unk8003D640(0, 0);
         pTexture->Bind(0, 0);
     } else {
-        TINT iFade = (TINT)(m_fUnk98 * 255.0f);
+        TINT iFade = (TINT)(m_fFade * 255.0f);
         GXColor oFade = { (TUINT8)iFade, (TUINT8)iFade, (TUINT8)iFade, (TUINT8)iFade };
         Unk8003D824(1, oFade);
         pTexture->Bind(0, 0);
@@ -237,7 +237,7 @@ void AFXMaterialHAL::PreRender()
     }
 
     Unk8003BE80(1);
-    switch (m_iUnk94) {
+    switch (m_iUVMode) {
     case 0:
         Unk8003BEBC(0, 0, 0, 1, 1, 0, 2);
         Unk8003BEBC(2, 1, 0, 1, 1, 2, 2);
@@ -258,7 +258,7 @@ void AFXMaterialHAL::PreRender()
         Unk8003BEBC(2, 0, 1, 1, 1, 0, 2);
     }
 
-    if (m_aUnk80[0] == 0) {
+    if (m_aUVWrap[0] == 0) {
         Unk8003A21C(1);
         Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
     } else {
@@ -269,7 +269,7 @@ void AFXMaterialHAL::PreRender()
         TVector4 vUnused1;
         TVector4 vUnused2;
         TVector4 vUnused3;
-        Unk8001FB64(&afMatrix[0][0], m_aUnk58[0].x, m_aUnk58[0].y, 0.0f);
+        Unk8001FB64(&afMatrix[0][0], m_aUVOffsets[0].x, m_aUVOffsets[0].y, 0.0f);
         Unk8003E58C(&afMatrix[0][0], 0x1E, 1);
         Unk8003A21C(1);
         Unk80039F9C(0, 1, 4, 0x1E, 0, 0x7D);
@@ -341,12 +341,12 @@ void LoadMatrices(TUnk7F050818 *p)
         Unk8003E4B8(&s_aUnk800EF8D0[b], i * 3);
         Unk8003E508(&s_aUnk800FE8D0[b], i * 3);
     }
-    Unk8003E2D0(p->m_iUnk0, p->m_iUnk4);
+    Unk8003E2D0(p->m_iDisplayList, p->m_iDisplayListSize);
 }
 
 AFXMeshHAL::AFXMeshHAL()
 {
-    m_pUnk20 = TNULL;
+    m_pMeshData = TNULL;
 }
 
 TBOOL AFXMeshHAL::Render()
@@ -376,7 +376,7 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
 
     TBOOL bAlpha = TTRUE;
     AFXMeshHAL *pMesh = (AFXMeshHAL *)pPacket->m_pMesh;
-    if (!(pPacket->m_pUnk54->m_Flags & 8))
+    if (!(pPacket->m_pMaterial->m_Flags & 8))
         bAlpha = TFALSE;
     if (bAlpha)
         Unk8003E1E4(1, pPacket->m_ucAlpha);
@@ -419,21 +419,21 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
     Unk8003BCB0(2, oWhite);
     Unk8003BD98(4, oWhite);
 
-    TUnk7F050A5C *pData = (TUnk7F050A5C *)pMesh->m_pUnk20;
+    TUnk7F050A5C *pData = (TUnk7F050A5C *)pMesh->m_pMeshData;
     Unk8003972C();
     Unk80038EA4(0, 1);
-    Unk80038EA4(9, pData->m_iUnk1D);
-    Unk80038EA4(0xA, pData->m_iUnk1E);
-    Unk80038EA4(0xB, pData->m_iUnk20);
-    Unk80038EA4(0xD, pData->m_iUnk1F);
-    Unk80039764(0, 9, 1, 3, pData->m_iUnk1C);
+    Unk80038EA4(9, pData->m_iPositionStride);
+    Unk80038EA4(0xA, pData->m_iColourStride);
+    Unk80038EA4(0xB, pData->m_iNormalStride);
+    Unk80038EA4(0xD, pData->m_iUVStride);
+    Unk80039764(0, 9, 1, 3, pData->m_iPositionFraction);
     Unk80039764(0, 0xA, 0, 1, 6);
     Unk80039764(0, 0xB, 1, 3, 0);
     Unk80039764(0, 0xD, 1, 3, 8);
-    Unk80039F48(9, (const void *)pData->m_iUnk0, 6);
-    Unk80039F48(0xA, (const void *)pData->m_iUnk4, 3);
-    Unk80039F48(0xB, (const void *)pData->m_iUnkC, 2);
-    Unk80039F48(0xD, (const void *)pData->m_iUnk8, 4);
+    Unk80039F48(9, (const void *)pData->m_iPositions, 6);
+    Unk80039F48(0xA, (const void *)pData->m_iColours, 3);
+    Unk80039F48(0xB, (const void *)pData->m_iNormals, 2);
+    Unk80039F48(0xD, (const void *)pData->m_iUVs, 4);
 
     const TMatrix44 &rModelView = pPacket->m_oModelViewMatrix;
     TSkeletonInstance *pSkeleton = (TSkeletonInstance *)pPacket->m_uiSkeletonInstance;
@@ -457,16 +457,16 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
 TBOOL AFXMeshHAL::Create(void *a_pUnk)
 {
     Validate();
-    m_pUnk20 = a_pUnk;
+    m_pMeshData = a_pUnk;
     TINT i = 0;
-    TINT count = ((TUnk7F050A5C *)m_pUnk20)->m_iCount;
+    TINT count = ((TUnk7F050A5C *)m_pMeshData)->m_iCount;
     if (i < count) {
         do {
-            TUnk7F050A5C *pData = (TUnk7F050A5C *)m_pUnk20;
+            TUnk7F050A5C *pData = (TUnk7F050A5C *)m_pMeshData;
             TUnk7F050818 *pNode = &pData->m_pNodes[i];
-            Unk80015714((void *)pNode->m_iUnk0, (unsigned int)pNode->m_iUnk4);
+            Unk80015714((void *)pNode->m_iDisplayList, (unsigned int)pNode->m_iDisplayListSize);
             i++;
-        } while (i < ((TUnk7F050A5C *)m_pUnk20)->m_iCount);
+        } while (i < ((TUnk7F050A5C *)m_pMeshData)->m_iCount);
     }
     m_State |= 1;
     return TTRUE;

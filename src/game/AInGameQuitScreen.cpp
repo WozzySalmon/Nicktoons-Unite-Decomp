@@ -104,7 +104,7 @@ void AInGameQuitScreen::Open()
     TUINT32 uiTitle = (TINT)(pColours->m_afQuitSubtitleColour[0] * 255.0f) << 24 | (TINT)(pColours->m_afQuitSubtitleColour[1] * 255.0f) << 16 |
                       (TINT)(pColours->m_afQuitSubtitleColour[2] * 255.0f) << 8 | 0xFF;
     m_pMenu->SetSubtitle(T2Locale::ms_pSingleton->GetString(0x172), uiTitle, pColours->m_fSubtitleScale);
-    m_pMenu->m_pHighlightBar->m_iUnkB0 = 1;
+    m_pMenu->m_pHighlightBar->m_iKeepsWidth = 1;
     AInGameMenuScreen::Open();
     if (m_pMenu->m_pHintRow)
         m_pMenu->m_pHintRow->SetAttachment(5, 2);

@@ -23,8 +23,8 @@ public:
 
     TRef<AModelInstance> m_apModels[2]; // 0x0, 0x4
     TRef<AModelInstance> m_pGlowModel;    // 0x8
-    TFLOAT m_fUnkC;                  // 0xC
-    TFLOAT m_fUnk10;                 // 0x10
+    TFLOAT m_fTurnSpeed1;                  // 0xC
+    TFLOAT m_fTurnSpeed2;                 // 0x10
 };
 
 #endif

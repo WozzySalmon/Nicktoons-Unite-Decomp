@@ -25,8 +25,8 @@ public:
 
 class APopperData {
 public:
-    TUnk80195B70Inner *m_pUnk0; // 0x0
-    TUnk80195B70Inner *m_pUnk4; // 0x4
+    TUnk80195B70Inner *m_pTuning; // 0x0
+    TUnk80195B70Inner *m_pRanges; // 0x4
 
     static APopperData *ms_pSingleton __asm__("g_pPopperData");
 };

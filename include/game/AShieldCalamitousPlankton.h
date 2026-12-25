@@ -27,7 +27,7 @@ public:
     TFLOAT UnkStrippedNegOne() TSTRIPPED;
     TFLOAT UnkStrippedZero() TSTRIPPED;
 
-    TVector4 m_vUnk180; // 0x180..0x18F
+    TVector4 m_vOffset; // 0x180..0x18F
 };
 
 #endif

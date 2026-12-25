@@ -31,10 +31,10 @@ APropIgnitableBreakable::APropIgnitableBreakable()
       m_strFireType(g_strFireTorch), m_strSmokeType(g_strSmokeTorch), m_fSmokeOffset(0.3f), m_pFireEffect(TNULL),
       m_pSmokeEffect(TNULL), m_iFlameBone(-1), m_bAnimationPlayed(0), m_iSoundHandle(-1), m_iTriggerOnce(1), m_iHasTriggered(0)
 {
-    m_fUnk254 = m_vEntityHalfSize.y;
-    m_fUnk250 = m_vEntityHalfSize.x;
+    m_fMaxThrowSpeed = m_vEntityHalfSize.y;
+    m_fMinThrowSpeed = m_vEntityHalfSize.x;
     m_fObjectWeight = 0.0f;
-    m_iUnk204 = 1;
+    m_iOnGround = 1;
     m_vPropVelocity = TVector4::VEC_ZERO;
 }
 

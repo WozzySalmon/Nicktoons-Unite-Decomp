@@ -32,7 +32,7 @@ inline ATerrainSection::ATerrainSection(TINT a_iMode)
 {
 }
 inline ATerrainSection::ATerrainSection(AModelInstanceView *a_pEntity, TINT a_iMode)
-    : m_pUnk08(a_pEntity), m_oUnkC(), m_uiFlags28DF(1), m_pCollisionSet28E0(TNULL), m_oList28E4(), m_oFilter2900(static_cast<TObject *>(this), a_iMode), m_pNode2950(TNULL)
+    : m_pModel(a_pEntity), m_oUnkC(), m_uiFlags28DF(1), m_pCollisionSet28E0(TNULL), m_oList28E4(), m_oFilter2900(static_cast<TObject *>(this), a_iMode), m_pNode2950(TNULL)
 {
     m_sName28D0[0] = '\0';
 }
@@ -64,7 +64,7 @@ ATerrainInterface::ATerrainInterface()
     : m_bUnk30(Unk7F29C820())
 {
     m_iUnk54 = 0;
-    m_bUnk58 = 0;
+    m_bSectionsChanged = 0;
     CreateStaticCache();
 }
 
@@ -244,7 +244,7 @@ ATerrainSection *ATerrainInterface::CreateSection(AModelInstanceView *a_pEntity,
         a_pEntity->m_pSkeleton04->m_pfnUnk08 = TNULL;
     }
     pSection->m_uiFlags28DF |= 1;
-    ATerrainInterface::GetSingleton()->m_bUnk58 = 1;
+    ATerrainInterface::GetSingleton()->m_bSectionsChanged = 1;
     if (a_szName2 != TNULL)
         TStringManager::String8Copy(pSection->m_sName28D0, a_szName2, 14);
     m_llSections3C.PushBack(pSection);
@@ -254,8 +254,8 @@ ATerrainSection *ATerrainInterface::CreateSection(AModelInstanceView *a_pEntity,
 void ATerrainInterface::UpdateSections()
 {
     TRenderInterface::GetSingleton()->GetCurrentContext();
-    if (m_bUnk58 == 1)
-        m_bUnk58 = 0;
+    if (m_bSectionsChanged == 1)
+        m_bSectionsChanged = 0;
     T2SList<ATerrainSection>::Iterator it(m_llSections3C.Begin());
     T2SList<ATerrainSection>::Iterator end(m_llSections3C.End());
     while (it != end) {
@@ -272,11 +272,11 @@ static TSTRIPPED TFLOAT ATerrainInterface_StrippedC(TBOOL a_bFlag) { return a_bF
 
 void ATerrainSection::DisableFade()
 {
-    m_pUnk08->EnableSkeletonUpdate();
-    AModelInstanceView *pEntity = m_pUnk08;
+    m_pModel->EnableSkeletonUpdate();
+    AModelInstanceView *pEntity = m_pModel;
     pEntity->GetFadeDistances().y = 1.0f;
     pEntity->EnableOpacity();
-    AModelInstanceView *pEntity2 = m_pUnk08;
+    AModelInstanceView *pEntity2 = m_pModel;
     pEntity2->GetFadeParams().x = 10000000.0f;
     pEntity2->GetFadeParams().y = 10000001.0f;
     pEntity2->GetFadeDistances().x = 1.0f;

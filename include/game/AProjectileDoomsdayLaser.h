@@ -41,19 +41,19 @@ public:
     ANamedAnimation *m_pMissileAnimation;        // 0x48
     AParticleEmitter *m_pTrail;     // 0x4C
     TFLOAT m_fSpiralAngle;               // 0x50
-    TFLOAT m_fUnk54;               // 0x54
-    TFLOAT m_fUnk58;               // 0x58
+    TFLOAT m_fSpiralOffset;               // 0x54
+    TFLOAT m_fStartDelay;               // 0x58
     TUINT8 m_aUnk5C[4];            // 0x5C
     TMatrix44 m_mStart;            // 0x60
     TFLOAT m_fSpiralDistance;               // 0xA0
-    ANTCharEntity *m_pUnkA4;       // 0xA4
-    TINT m_iUnkA8;                 // 0xA8
+    ANTCharEntity *m_pShooter;       // 0xA4
+    TINT m_iShotState;                 // 0xA8
     TFLOAT m_fTime;               // 0xAC
-    TVector4 m_vUnkB0;             // 0xB0
+    TVector4 m_vLastPosition;             // 0xB0
     TINT m_iUnkC0;                 // 0xC0
     TINT m_iUnkC4;                 // 0xC4
     TINT m_iUnkC8;                 // 0xC8
-    AProjectileShadow m_oUnkCC;         // 0xCC
+    AProjectileShadow m_oShadow;         // 0xCC
     TUINT8 m_aUnkDC[4];            // 0xDC
 };
 

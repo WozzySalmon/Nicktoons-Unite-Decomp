@@ -39,7 +39,7 @@ public:
     AParticleSystemGeneric *m_pFlameEffect;     // 0x48: the effect the particle comes from
     ADoubleRingEffect m_oUnk4C;      // 0x4C
     TFLOAT m_fTimeLeft;            // 0x58: 4 at FireFrom, counts down in Update
-    AProjectileShadow m_oUnk5C;      // 0x5C
+    AProjectileShadow m_oShadow;      // 0x5C
     TINT m_iToggle;              // 0x6C: toggled on each Update
 };
 

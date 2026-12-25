@@ -23,8 +23,8 @@ extern TPString8 g_strQBackHair __asm__("g_strQBackHair");
 TDEFINE_CLASS(AWeaponQuarterBackGear, AWeapon, 0x10000, 4);
 
 AWeaponQuarterBackGear::AWeaponQuarterBackGear()
-    : m_fUnk10(0.0f), m_bUnk14(TFALSE), m_fUnk18(0.0f), m_bUnk1C(TFALSE),
-      m_fUnk20(0.0f), m_fUnk28(0.0f), m_pHelmet(TNULL), m_fUnk44(0.0f)
+    : m_fUnk10(0.0f), m_bRunning(TFALSE), m_fRunTime(0.0f), m_bDashing(TFALSE),
+      m_fDashTime(0.0f), m_fDashEnergyTime(0.0f), m_pHelmet(TNULL), m_fDustTime(0.0f)
 {
     AModelManager *pManager = g_pModelManager;
     {
@@ -72,18 +72,18 @@ void AWeaponQuarterBackGear::SetVisible(TBOOL a_bUnk)
 
 void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk24 == 1) {
-        if (m_bUnk14 == 1) {
-            if (m_fUnk18 > 0.0f) {
-                m_fUnk18 -= a_fDeltaTime;
+    if (m_iEquipped == 1) {
+        if (m_bRunning == 1) {
+            if (m_fRunTime > 0.0f) {
+                m_fRunTime -= a_fDeltaTime;
                 AGndMotorComponent *pMotor = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>();
-                if (pMotor->m_iUnk16C != 0) {
+                if (pMotor->m_iHitWall != 0) {
                     ACameraController::ms_pSingleton->AddShake(2, 0.1f, 0.5f);
-                    m_bUnk14 = TFALSE;
+                    m_bRunning = TFALSE;
                     ((AJimmy *)m_pEntity)->EndGearCharge(1);
 
                     TVector4 vDirection = ((AJimmy *)m_pEntity)->GetFacing();
-                    TVector4 vNormal = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>()->m_vUnk170;
+                    TVector4 vNormal = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>()->m_vWallNormal;
                     TFLOAT fDot = TVector4::DotProduct3(vDirection, vNormal);
                     TVector4 vReflected = vNormal;
                     vReflected *= fDot + fDot;
@@ -94,38 +94,38 @@ void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
                         AGameplayData::ms_pSingleton->m_pGeneral->m_fGearAttackTime * 0.5f, -15.0f);
                     Rumble(1, 2, 2);
                 }
-                else if (m_fUnk18 <= 0.0f) {
+                else if (m_fRunTime <= 0.0f) {
                     ((ANTWorldEntity *)m_pEntity)->SetState(0x88, -1.0f);
                     TVector4 vDirection = ((ANTWorldEntity *)m_pEntity)->GetFacing();
                     StartDash(vDirection, TTRUE);
-                    m_fUnk18 = AGameplayData::ms_pSingleton->m_pGeneral->m_fGearAttackTime;
+                    m_fRunTime = AGameplayData::ms_pSingleton->m_pGeneral->m_fGearAttackTime;
                 }
             }
         }
 
-        if (m_bUnk1C == 1) {
-            if (m_fUnk20 > 0.0f) {
-                m_fUnk20 -= a_fDeltaTime;
+        if (m_bDashing == 1) {
+            if (m_fDashTime > 0.0f) {
+                m_fDashTime -= a_fDeltaTime;
                 AGndMotorComponent *pMotor = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>();
-                if (pMotor->m_iUnk16C != 0) {
+                if (pMotor->m_iHitWall != 0) {
                     ACameraController::ms_pSingleton->AddShake(2, 0.1f, 0.5f);
-                    m_bUnk1C = TFALSE;
-                    m_fUnk20 = -1.0f;
+                    m_bDashing = TFALSE;
+                    m_fDashTime = -1.0f;
                 }
             }
             else {
-                m_bUnk1C = TFALSE;
+                m_bDashing = TFALSE;
             }
         }
     }
 
     if (((APlayerEntity *)m_pEntity)->GetState() == 0x87 || ((APlayerEntity *)m_pEntity)->GetState() == 0x88) {
-        if (m_fUnk28 > 0.0f) {
-            m_fUnk28 = 0.0f;
+        if (m_fDashEnergyTime > 0.0f) {
+            m_fDashEnergyTime = 0.0f;
         }
         else {
             TryDashAtTarget();
-            m_fUnk28 = 1.0f / AGameplayData::ms_pSingleton->m_pGeneral->m_fGearDashSpeed;
+            m_fDashEnergyTime = 1.0f / AGameplayData::ms_pSingleton->m_pGeneral->m_fGearDashSpeed;
         }
         UpdateDashDust(a_fDeltaTime);
     }
@@ -133,8 +133,8 @@ void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
 
 void AWeaponQuarterBackGear::StartDash(const TVector4 &a_rDirection, TBOOL a_bUnk)
 {
-    m_bUnk1C = TTRUE;
-    m_fUnk20 = AGameplayData::ms_pSingleton->m_pGeneral->m_fGearAttackTime;
+    m_bDashing = TTRUE;
+    m_fDashTime = AGameplayData::ms_pSingleton->m_pGeneral->m_fGearAttackTime;
     TVector4 vDirection = a_rDirection;
     vDirection.Multiply(AGameplayData::ms_pSingleton->m_pGeneral->m_fGearDashSpeed);
     StopCharge();
@@ -160,15 +160,15 @@ void AWeaponQuarterBackGear::StartDash(const TVector4 &a_rDirection, TBOOL a_bUn
 
 void AWeaponQuarterBackGear::StartRun()
 {
-    m_bUnk14 = TTRUE;
-    if (m_fUnk18 == 0.0f)
-        m_fUnk18 = AGameplayData::ms_pSingleton->m_pGeneral->m_fGearAttackTime;
+    m_bRunning = TTRUE;
+    if (m_fRunTime == 0.0f)
+        m_fRunTime = AGameplayData::ms_pSingleton->m_pGeneral->m_fGearAttackTime;
 }
 
 void AWeaponQuarterBackGear::ResetGear()
 {
     m_fUnk10 = 0.0f;
-    m_fUnk18 = 0.0f;
+    m_fRunTime = 0.0f;
     m_fEnergyOwed = 0.0f;
     StopRun();
     StopCharge();
@@ -181,8 +181,8 @@ void AWeaponQuarterBackGear::StopRun()
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGroundTraction(AGameplayData::ms_pSingleton->m_pGround->m_fGroundTraction);
     ((APlayerEntity *)m_pEntity)->m_fMoveSpeed = m_fSavedSpeed;
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetFaceVelocity(1);
-    m_bUnk14 = TFALSE;
-    m_bUnk1C = TFALSE;
+    m_bRunning = TFALSE;
+    m_bDashing = TFALSE;
 }
 
 void AWeaponQuarterBackGear::TryDashAtTarget()
@@ -195,7 +195,7 @@ void AWeaponQuarterBackGear::TryDashAtTarget()
         TVector4 vForward = ((APlayerEntity *)m_pEntity)->GetFacing();
         if (vForward.GetAngleBetweenVector(vDirection) <= fLimit) {
             TINT iType = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xB), 0xB);
-            if (m_bUnk14 == 1) {
+            if (m_bRunning == 1) {
                 switch (iType) {
                 case 1:
                     pTarget->HandleMessage(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
@@ -234,7 +234,7 @@ void AWeaponQuarterBackGear::TryDashAtTarget()
 
 void AWeaponQuarterBackGear::SetEquipped(TINT a_iUnk)
 {
-    m_iUnk24 = a_iUnk;
+    m_iEquipped = a_iUnk;
     SetVisible(a_iUnk);
     PlayWearAnimation(a_iUnk);
     if (a_iUnk == 0)
@@ -281,12 +281,12 @@ void AWeaponQuarterBackGear::UpdateHelmet()
 
 void AWeaponQuarterBackGear::UpdateDashDust(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk44 >= 0.0f) {
-        m_fUnk44 -= a_fDeltaTime;
+    if (m_fDustTime >= 0.0f) {
+        m_fDustTime -= a_fDeltaTime;
     } else {
         AParticleManager::ms_pSingleton->StartEffect(g_strDustPuff,
             ((ANTWorldEntity *)m_pEntity)->m_vTranslation, TVector4::VEC_NEGY, TTRUE);
-        m_fUnk44 = 0.1f;
+        m_fDustTime = 0.1f;
     }
 }
 
@@ -294,11 +294,11 @@ TBOOL AWeaponQuarterBackGear::HasEnergyLeft()
 {
     if (m_pEntity != TNULL && ((APlayerEntity *)m_pEntity)->m_iWeapon == 2) {
         TBOOL bUnk = TFALSE;
-        if (((APlayerEntity *)m_pEntity)->m_iUnk2F8 != 0 ||
+        if (((APlayerEntity *)m_pEntity)->m_iInfiniteEnergy != 0 ||
             ((APlayerEntity *)m_pEntity)->m_iUnk2E8 != 0 || g_iInfinitePower != 0)
             bUnk = TTRUE;
         if (bUnk == TFALSE) {
-            TBOOL bResult = ((APlayerEntity *)m_pEntity)->m_iEnergy + ((APlayerEntity *)m_pEntity)->m_iUnk2F4 <= 0;
+            TBOOL bResult = ((APlayerEntity *)m_pEntity)->m_iEnergy + ((APlayerEntity *)m_pEntity)->m_iPendingEnergy <= 0;
             return !bResult;
         }
     }

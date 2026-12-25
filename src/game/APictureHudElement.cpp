@@ -126,7 +126,7 @@ void APictureHudElement::ShowElement(TINT a_iUnk)
                 m_pPair34->m_pShadow->Show();
         }
         if (TUnk7F015928::IsSingletonCreated() == TTRUE)
-            TUnk7F015928::ms_pSingleton->m_iUnk4 = TTRUE;
+            TUnk7F015928::ms_pSingleton->m_iPictureShown = TTRUE;
     } else {
         if (m_pShown && m_pShown->IsVisible() == TTRUE)
             m_pShown->SetFlag(1, TFALSE);
@@ -137,7 +137,7 @@ void APictureHudElement::ShowElement(TINT a_iUnk)
                 m_pPair34->m_pShadow->SetFlag(1, TFALSE);
         }
         if (TUnk7F015928::IsSingletonCreated() == TTRUE)
-            TUnk7F015928::ms_pSingleton->m_iUnk4 = TFALSE;
+            TUnk7F015928::ms_pSingleton->m_iPictureShown = TFALSE;
     }
 }
 
@@ -156,7 +156,7 @@ void APictureHudElement::AddPicture(const TCHAR *a_szName, TINT a_iX, TINT a_iY)
     pPicture->SetFlag(1, TFALSE);
     pPicture->RemoveFromParent();
     pPicture->SetAttachment(0, 0);
-    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pUnk28;
+    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pHudLayer;
     pRoot->AddChildTail(pPicture);
     TFLOAT fRootW, fRootH;
     pRoot->GetDimensions(fRootW, fRootH);
@@ -199,11 +199,11 @@ void APictureHudElement::AddText(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TI
     oPair.m_pShadow->SetFlag(1, TFALSE);
 
     oPair.m_pShadow->RemoveFromParent();
-    T2GUIElement *pParent = AInGameHud::ms_pSingleton->m_pUnk28;
+    T2GUIElement *pParent = AInGameHud::ms_pSingleton->m_pHudLayer;
     oPair.m_pShadow->SetAttachment(0, 0);
     pParent->AddChildTail(oPair.m_pShadow);
     oPair.m_pText->RemoveFromParent();
-    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pUnk28;
+    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pHudLayer;
     oPair.m_pText->SetAttachment(0, 0);
     pRoot->AddChildTail(oPair.m_pText);
 

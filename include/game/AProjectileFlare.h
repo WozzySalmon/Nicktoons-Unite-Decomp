@@ -44,15 +44,15 @@ public:
     TVector4 m_vFlamePosition;                // 0x60
     ADoubleRingEffect m_oRings;            // 0x70
     TINT m_iFlareState;                    // 0x7C
-    TFLOAT m_fUnk80;                  // 0x80
-    TINT m_iUnk84;                    // 0x84
+    TFLOAT m_fBoostTime;                  // 0x80
+    TINT m_iHitSomething;                    // 0x84
     AProjectileShadow m_oShadow;            // 0x88
     TUINT8 m_aUnk98[8];               // 0x98..0x9F
-    TVector4 m_vUnkA0;                // 0xA0
-    TINT m_iUnkB0;                    // 0xB0
-    TINT m_iUnkB4;                    // 0xB4
+    TVector4 m_vDirection;                // 0xA0
+    TINT m_iLevel;                    // 0xB0
+    TINT m_iHasTarget;                    // 0xB4
     TUINT8 m_aUnkB8[8];               // 0xB8..0xBF
-    TVector4 m_vUnkC0;                // 0xC0
+    TVector4 m_vTargetPosition;                // 0xC0
 };
 
 #endif

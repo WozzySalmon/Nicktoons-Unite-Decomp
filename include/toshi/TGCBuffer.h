@@ -80,7 +80,7 @@ public:
     virtual void Destroy();
     virtual void Unk28();
 
-    TUINT32 m_uiUnk1C; // 0x1C
+    TUINT32 m_uiAlignment; // 0x1C
     TUINT32 m_uiUnk20; // 0x20
 };
 

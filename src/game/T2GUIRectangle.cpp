@@ -51,7 +51,7 @@ void T2GUIRectangle::SetUV(const TVector2 *a_pUV0, const TVector2 *a_pUV1, const
 void T2GUIRectangle::SetMaterial(const T2GUITextureSection *a_pEntry)
 {
     m_pTexture = a_pEntry->m_pMaterial;
-    const TFLOAT *pf = &a_pEntry->m_fUnk20;
+    const TFLOAT *pf = &a_pEntry->m_fV0;
     TVector2 *pDst = m_aUV;
     for (TINT i = 0; i < 4; i++) {
         pDst->Set(pf[-1], pf[0]);

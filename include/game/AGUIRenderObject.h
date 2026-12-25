@@ -69,7 +69,7 @@ public:
     TINT EndGUI();
 
     TUINT8 m_aUnk00[4];            // 0x0
-    AGUIRenderObject *m_pUnk4;    // 0x4
+    AGUIRenderObject *m_pRenderObject;    // 0x4
 };
 
 // AGUIRenderObject (0x40 bytes): a TResource with an object at 0x2c that
@@ -96,7 +96,7 @@ public:
     AGUIRenderHandler m_oUnk2C;          // 0x2c
     TViewport *m_pViewport;      // 0x34
     TGUIScreenView *m_pScreen;       // 0x38
-    TUINT32 m_uiUnk3C;             // 0x3c
+    TUINT32 m_uiIndex;             // 0x3c
 };
 
 #endif

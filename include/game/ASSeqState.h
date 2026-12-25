@@ -55,27 +55,27 @@ public:
     // 0x58: the empty TSingleton base (the sequence state being played)
     TString8 m_strSequence;              // 0x5C
     ALetterBoxHudElement m_oLetterBox; // 0x68
-    TINT m_iUnkC0;                  // 0xC0
+    TINT m_iJustInserted;                  // 0xC0
     ASSeq *m_pSequence;                // 0xC4: the sequence being played
-    TFLOAT m_fUnkC8;                // 0xC8
-    TFLOAT m_fUnkCC;                // 0xCC
+    TFLOAT m_fSavedFarClip;                // 0xC8
+    TFLOAT m_fPlayTime;                // 0xCC
     AHudTimer m_oTimer;          // 0xD0
     TINT m_iSequenceMode;                 // 0x12C: the sequence mode (0 or 1)
-    T2GUIElement *m_pUnk130;      // 0x130
-    T2GUIElement *m_pUnk134;      // 0x134
+    T2GUIElement *m_pLeftIcons;      // 0x130
+    T2GUIElement *m_pRightIcons;      // 0x134
     TINT m_aiTextureLibraries[4];             // 0x138
     TINT m_aiPictureShown[4];             // 0x148
     T2GUIRectangle m_aPictures[4];      // 0x158
     T2GUIRectangle m_oCrossHair;         // 0x318
-    TINT m_iUnk388;                 // 0x388
+    TINT m_iClearsEnemies;                 // 0x388
     AGUIMessagePrompt *m_pPrompt;        // 0x38C
-    TINT m_iUnk390;                 // 0x390
-    TINT m_iUnk394;                 // 0x394
-    TINT m_iUnk398;                 // 0x398
+    TINT m_iStarted;                 // 0x390
+    TINT m_iTextShown;                 // 0x394
+    TINT m_iTextStays;                 // 0x398
     TFLOAT m_fSkipDelay;               // 0x39C
-    TINT m_iUnk3A0;                 // 0x3A0
-    TINT m_iUnk3A4;                 // 0x3A4
-    TFLOAT m_fUnk3A8;               // 0x3A8
+    TINT m_iSavedHudFlags;                 // 0x3A0
+    TINT m_iWaitingForMusic;                 // 0x3A4
+    TFLOAT m_fMusicWaitTime;               // 0x3A8
 };
 
 inline TINT ASSeqState::CheckForControllerRemoval() { return 1; }

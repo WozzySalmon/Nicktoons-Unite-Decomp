@@ -65,8 +65,8 @@ APropSeesaw::APropSeesaw()
         SNode *pNode = (SNode *)TMalloc(sizeof(SNode));
         pNode->m_pNext = pNode;
         pNode->m_pEntity = TNULL;
-        pNode->m_fUnk8 = 0.0f;
-        pNode->m_fUnkC = 0.0f;
+        pNode->m_fPosition = 0.0f;
+        pNode->m_fImpactSpeed = 0.0f;
         m_oList19C.List()->PushBack(pNode);
     }
 }
@@ -150,13 +150,13 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
     for (; it != itEnd; it++) {
         pNode = it;
         TFLOAT fWeight = g_fUnk80195BF0 * 9.8f;
-        fTotal += pNode->m_fUnk8 * fWeight * a_fDeltaTime;
-        if (pNode->m_fUnkC > 0.0f) {
-            TFLOAT fTime = pNode->m_fUnkC / a_fDeltaTime;
+        fTotal += pNode->m_fPosition * fWeight * a_fDeltaTime;
+        if (pNode->m_fImpactSpeed > 0.0f) {
+            TFLOAT fTime = pNode->m_fImpactSpeed / a_fDeltaTime;
             if (fTime > g_fUnk80195BF4) {
                 fTime -= g_fUnk80195BF4;
                 fTime = TMath::Min(g_fUnk80195BF8, fTime);
-                if (pNode->m_fUnk8 < 0.0f)
+                if (pNode->m_fPosition < 0.0f)
                     fTime = -fTime;
                 fTotal += fTime;
             }
@@ -176,9 +176,9 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
     // Pushes the ones on the side going down.
     while (!m_oList1A0.List()->IsEmpty()) {
         pNode = (SNode *)m_oList1A0.List()->PopBack();
-        if ((pNode->m_fUnk8 < 0.0f && m_fTurnSpeed >= 0.0f) ||
-            (pNode->m_fUnk8 >= 0.0f && m_fTurnSpeed < 0.0f)) {
-            TFLOAT fScale = TMath::Min(g_fUnk80195C04, TMath::Abs(m_fTurnSpeed * pNode->m_fUnk8));
+        if ((pNode->m_fPosition < 0.0f && m_fTurnSpeed >= 0.0f) ||
+            (pNode->m_fPosition >= 0.0f && m_fTurnSpeed < 0.0f)) {
+            TFLOAT fScale = TMath::Min(g_fUnk80195C04, TMath::Abs(m_fTurnSpeed * pNode->m_fPosition));
             TVector4 oVec;
             AMotorComponentView *pMotor = pNode->m_pEntity->m_oComponents.m_pMotor;
             TVector4 oPos;
@@ -198,7 +198,7 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
 
     AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
     if (pAnim)
-        pAnim->SetTime(m_fSeesawPosition * m_fUnk178);
+        pAnim->SetTime(m_fSeesawPosition * m_fAnimationDuration);
 }
 
 void APropSeesaw::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
@@ -243,12 +243,12 @@ void APropSeesaw::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2,
         oInverse.InvertOrthogonal(GetTransform());
         TVector4 oVec = *a_pUnk;
         TMatrix44::TransformVector(oVec, oInverse, oVec);
-        pNode->m_fUnk8 = oVec.x;
+        pNode->m_fPosition = oVec.x;
 
         AMotorComponentView *pMotor = static_cast<ANTWorldEntity &>(a_rObject).m_oComponents.m_pMotor;
         TVector4 oOut;
         pMotor->GetVelocity(oOut);
-        pNode->m_fUnkC = 2.0f * oOut.y;
+        pNode->m_fImpactSpeed = 2.0f * oOut.y;
     }
 }
 
@@ -266,7 +266,7 @@ void APropSeesaw::ProcessParams(AEntityParams *a_pProperties)
     CreateAnimations();
 
     AToshiAnimationRef *pAnim = m_pAnimD0->PlayAnimation(g_strAnimMove);
-    m_fUnk178 = pAnim->GetDuration();
+    m_fAnimationDuration = pAnim->GetDuration();
     pAnim->SetSpeed(0.0f);
     pAnim->SetTime(0.0f);
     pAnim->SetWeight(1.0f);

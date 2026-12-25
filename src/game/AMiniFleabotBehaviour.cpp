@@ -42,11 +42,11 @@ void AMiniFleabotBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 
 void AMiniFleabotBehaviour::SelectSchedule()
 {
-    if (m_fUnk18 > 0.0f)
+    if (m_fThinkDelay > 0.0f)
         return;
 
     if (!((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround()) {
-        m_fUnk18 = 0.2f;
+        m_fThinkDelay = 0.2f;
         return;
     }
     if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
@@ -69,7 +69,7 @@ void AMiniFleabotBehaviour::SelectSchedule()
             vForward = ((ANTWorldEntity *)m_pOwner)->GetFacing();
             vForward.NormaliseXZ();
             TFLOAT fAngle = vForward.GetAngleBetweenVector(vDir);
-            TUnk80195B58Data *pData = g_pMiniFleabotData->m_pUnk4;
+            TUnk80195B58Data *pData = g_pMiniFleabotData->m_pRanges;
             if (fDistance >= pData->m_fUnk8 || fDistance < pData->m_fUnk4 || fAngle > 0.3f * g_fPi)
                 iSchedule = 0x64;
             else
@@ -84,12 +84,12 @@ void AMiniFleabotBehaviour::SelectSchedule()
 void AMiniFleabotBehaviour::OnLureStarted()
 {
     AEnemyBehaviour::OnLureStarted();
-    ((AMiniFleabot *)((TUINT8 *)m_pOwner - 0x10))->m_iUnk404 = 1;
+    ((AMiniFleabot *)((TUINT8 *)m_pOwner - 0x10))->m_iJumpsToLure = 1;
 }
 
 inline TFLOAT AMiniFleabotBehaviour::GetSightRange()
 {
-    return g_pMiniFleabotData->m_pUnk4->m_fUnk0;
+    return g_pMiniFleabotData->m_pRanges->m_fUnk0;
 }
 
 TFLOAT AMiniFleabotBehaviour::StrippedNegOne() { return -1.0f; }

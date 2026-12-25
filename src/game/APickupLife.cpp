@@ -115,7 +115,7 @@ void APickupLife::SetPosition(const TVector4 &a_rcPosition)
 
 void APickupLife::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk158 == 0) {
+    if (m_iFrozen == 0) {
         TINT iFlag = m_ucEntityBits & 0x10;
         if (iFlag == 0)
             return;

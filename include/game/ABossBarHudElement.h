@@ -63,15 +63,15 @@ public:
     // Scales the bar to a_fFraction of its length (fn_7F017674).
     void SetBarFraction(TFLOAT a_fFraction);
 
-    ANTCharEntity *m_pUnk7C;     // 0x7C
+    ANTCharEntity *m_pTrackedCharacter;     // 0x7C
     AGUIPicture *m_pBar;      // 0x80: the bar
     AGUIPicture *m_pBackground;      // 0x84: the background
     TUINT32 m_uiBarColour;           // 0x88: the bar's colour index
     TINT m_iBackgroundColour;              // 0x8C: the background's colour index
-    TVector2 m_vUnk90;           // 0x90
-    TFLOAT m_fUnk98;             // 0x98
-    TFLOAT m_fUnk9C;             // 0x9C
-    TFLOAT m_fUnkA0;             // 0xA0
+    TVector2 m_vBarUVSize;           // 0x90
+    TFLOAT m_fBarWidth;             // 0x98
+    TFLOAT m_fBarX;             // 0x9C
+    TFLOAT m_fBarY;             // 0xA0
     TINT m_iUnkA4;               // 0xA4: not used here
     ABossBarRect m_oRectA8;     // 0xA8
 };

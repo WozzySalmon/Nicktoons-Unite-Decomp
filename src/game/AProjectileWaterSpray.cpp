@@ -41,7 +41,7 @@ void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
     vNormal.Normalise();
     vNormal.w = 1.0f;
     TVector4 vDirection = vNormal;
-    vDirection.Add(m_vUnk50);
+    vDirection.Add(m_vOwnerVelocity);
     vDirection.Normalise();
     AParticle *pParticle = m_pParticle;
     for (TINT i = 0; i < 4; i++)
@@ -67,7 +67,7 @@ void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
             it = oHits.Begin();
             for (; it != oHits.End(); ++it) {
                 ACollisionHitRecord *pHit = &it.m_pHits->m_aHits[it.m_iIndex];
-                if (pHit->m_iUnk10 == 0) {
+                if (pHit->m_iEntity == 0) {
                     TVector4 vSurface = GetHitNormal(pHit);
                     if (TMath::Abs(vSurface.DotProduct3(TVector4::VEC_NEGY)) >= 0.75f) {
                         AWaterSplashManager::ms_pSingleton->StartSplash(vHit, vSurface, 0, 0.5f);
@@ -125,7 +125,7 @@ void AProjectileWaterSpray::SetUp(AParticle *a_pParticle, void *a_pEntity,
     m_pSource = (TUnk7F063540Source *)a_pEntity;
     m_fUnk44 = a_fUnk44;
     m_pParticle = a_pParticle;
-    m_vUnk50 = a_rVec;
+    m_vOwnerVelocity = a_rVec;
     m_iUnk64 = a_iUnk64;
     a_pParticle->m_vPosition = m_vPosition;
 }

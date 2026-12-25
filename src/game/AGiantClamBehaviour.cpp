@@ -26,8 +26,8 @@ void AGiantClamBehaviour::DeinitialiseClass() {}
 
 AGiantClamBehaviour::AGiantClamBehaviour()
 {
-    m_fUnkCC = 5.5f;
-    m_fUnk18 = 0.3f;
+    m_fNearDistance = 5.5f;
+    m_fThinkDelay = 0.3f;
 }
 
 AGiantClamBehaviour::~AGiantClamBehaviour() {}
@@ -74,7 +74,7 @@ TINT AGiantClamBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
 
 void AGiantClamBehaviour::SelectSchedule()
 {
-    if (m_fUnk18 > 0.0f)
+    if (m_fThinkDelay > 0.0f)
         return;
 
     if (((AGiantClam *)((TUINT8 *)m_pOwner - 0x10))->m_pVictim != TNULL) {

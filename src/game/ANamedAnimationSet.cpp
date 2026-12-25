@@ -47,7 +47,7 @@ ANamedAnimationSet::~ANamedAnimationSet()
             break;
         Map::Iterator it = m_oMap.Begin();
         ANamedAnimation *pAnimation = it->m_Second;
-        pAnimation->m_iUnk44 = 0;
+        pAnimation->m_iOwnedBySet = 0;
         delete pAnimation;
         m_oMap.Remove(it);
     }
@@ -64,7 +64,7 @@ void ANamedAnimationSet::RemoveAnimation(ANamedAnimation *a_pAnimation)
     Map::Iterator it = m_oMap.Find(a_pAnimation->m_oName);
     Map::Iterator oEnd = m_oMap.End();
     TBOOL bValid = it != oEnd;
-    if (bValid && it->m_Second->m_iUnk44 == 0)
+    if (bValid && it->m_Second->m_iOwnedBySet == 0)
         m_oMap.Remove(it);
 }
 
@@ -95,12 +95,12 @@ TBOOL ANamedAnimationSet::CreateAnimation(const PProperties *a_pProperties, TSke
     TPString8 strName;
     a_pProperties->GetRequiredPropertyValue(strName, g_strName);
     ANamedAnimation *pAnimation = new ANamedAnimation(m_pAllocator);
-    pAnimation->m_iUnk44 = 1;
+    pAnimation->m_iOwnedBySet = 1;
     TBOOL bResult = pAnimation->CreateFromProperties(a_pProperties, a_pSkeleton);
     if (bResult) {
         m_oMap.Insert(strName, pAnimation);
     } else {
-        pAnimation->m_iUnk44 = bResult;
+        pAnimation->m_iOwnedBySet = bResult;
         delete pAnimation;
     }
     return bResult;

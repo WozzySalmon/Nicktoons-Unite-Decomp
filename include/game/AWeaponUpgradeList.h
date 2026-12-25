@@ -40,18 +40,18 @@ public:
     T2GUITextBox *m_pName;        // 0x4C: the name
     T2GUITextBox *m_pLevel;        // 0x50: the level text
     T2GUIRectangle *m_pPicture;        // 0x54: the picture
-    T2GUIRectangle *m_pUnk58;        // 0x58
-    T2GUIRectangle *m_apUnk5C[3];    // 0x5C
-    T2GUIRectangle *m_apUnk68[3];    // 0x68
-    TVector2 m_aUnk74[3];          // 0x74
-    TFLOAT m_fUnk8C;               // 0x8C
-    TString16 m_strUnk90;          // 0x90
+    T2GUIRectangle *m_pHighlightBar;        // 0x58
+    T2GUIRectangle *m_apProgressBars[3];    // 0x5C
+    T2GUIRectangle *m_apBarFrames[3];    // 0x68
+    TVector2 m_aBarSizes[3];          // 0x74
+    TFLOAT m_fPulseAngle;               // 0x8C
+    TString16 m_strLevelString;          // 0x90
     TINT m_iWeapon;                 // 0x9C: the weapon
-    TINT m_iUnkA0;                 // 0xA0
+    TINT m_iDisabled;                 // 0xA0
     AWeaponUpgradeList *m_pList;        // 0xA4: the list
-    TString8 m_strUnkA8;           // 0xA8
-    TINT m_iUnkB4;                 // 0xB4
-    TINT m_iUnkB8;                 // 0xB8
+    TString8 m_strPictureName;           // 0xA8
+    TINT m_iStartLevel;                 // 0xB4
+    TINT m_iLevel;                 // 0xB8
 };
 
 // The base of the upgrade lists (0xCC bytes): it owns a row of items
@@ -95,25 +95,25 @@ public:
     TINT m_iColourB;                 // 0x60
     TFLOAT m_fWidth;               // 0x64
     TFLOAT m_fHeight;              // 0x68
-    TINT m_iUnk6C;                 // 0x6C
-    TINT m_iUnk70;                 // 0x70
+    TINT m_iAnchor;                 // 0x6C
+    TINT m_iPivot;                 // 0x70
     AGUIFrame *m_pFrame;        // 0x74
     T2GUIElement *m_pHolder;      // 0x78
-    T2GUIElement *m_pUnk7C;      // 0x7C
-    T2GUIElement *m_pUnk80;      // 0x80
-    T2GUIRectangle *m_pUnk84;        // 0x84
-    T2GUITextBox *m_pUnk88;        // 0x88
-    T2GUITextBox *m_pUnk8C;        // 0x8C
-    T2GUIRectangle *m_apUnk90[2];    // 0x90
-    T2GUITextBox *m_pUnk98;        // 0x98
-    TINT m_iUnk9C;                 // 0x9C
-    T2GUITextBox *m_pUnkA0;        // 0xA0
-    TString16 m_strUnkA4;          // 0xA4
+    T2GUIElement *m_pHeader;      // 0x7C
+    T2GUIElement *m_pItemHolder;      // 0x80
+    T2GUIRectangle *m_pCharacterPicture;        // 0x84
+    T2GUITextBox *m_pTitleText;        // 0x88
+    T2GUITextBox *m_pHintText;        // 0x8C
+    T2GUIRectangle *m_apArrows[2];    // 0x90
+    T2GUITextBox *m_pCursorText;        // 0x98
+    TINT m_iHasPlayer;                 // 0x9C
+    T2GUITextBox *m_pTokensText;        // 0xA0
+    TString16 m_strTokensString;          // 0xA4
     TINT m_iController;                 // 0xB0
     TINT m_iUnkB4;                 // 0xB4
-    TINT m_iUnkB8;                 // 0xB8
-    TFLOAT m_fUnkBC;               // 0xBC
-    TFLOAT m_fUnkC0;               // 0xC0
+    TINT m_iFadeState;                 // 0xB8
+    TFLOAT m_fFadeTime;               // 0xBC
+    TFLOAT m_fAlpha;               // 0xC0
     TINT m_iSelected;                 // 0xC4
 };
 

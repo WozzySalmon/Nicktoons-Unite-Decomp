@@ -26,7 +26,7 @@ public:
     ANTWorldGameState();
     virtual ~ANTWorldGameState();
 
-    TUnkANTWorldGameState58 *m_pUnk58; // 0x58
+    TUnkANTWorldGameState58 *m_pLevelWorld; // 0x58
 };
 
 #endif

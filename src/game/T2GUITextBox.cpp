@@ -13,7 +13,7 @@ TFLOAT Unk7F2AD2C0(void *a_pFont, void *a_pText, TFLOAT a_fWidth, TFLOAT a_fScal
 void Unk7F2AD4A8(void *a_pFont, void *a_pText, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight,
                  TINT a_iColour, TFLOAT a_fScale, TINT a_iUnk58, void *a_pUnk) __asm__("DrawTextWrapped__9T2GUIFontPCUsffffifiPFiPfPf_v");
 
-T2GUITextBox::T2GUITextBox() : m_wszText(TNULL), m_iFont(0), m_fTextScale(1.0f), m_iUnk58(1), m_iFixedSize(0)
+T2GUITextBox::T2GUITextBox() : m_wszText(TNULL), m_iFont(0), m_fTextScale(1.0f), m_iAlignment(1), m_iFixedSize(0)
 {
 }
 
@@ -67,7 +67,7 @@ void T2GUITextBox::RenderWithCallback(void *a_pUnk)
         GetDimensions(fWidth, fHeight);
         vecPos.x -= fWidth * 0.5f;
         vecPos.y -= fHeight * 0.5f;
-        Unk7F2AD4A8((void *)m_iFont, m_wszText, vecPos.x, vecPos.y, fWidth, fHeight, m_iColour, m_fTextScale, m_iUnk58, a_pUnk);
+        Unk7F2AD4A8((void *)m_iFont, m_wszText, vecPos.x, vecPos.y, fWidth, fHeight, m_iColour, m_fTextScale, m_iAlignment, a_pUnk);
     }
 }
 

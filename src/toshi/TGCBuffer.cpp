@@ -129,7 +129,7 @@ TGCImmediateBuffer::TGCImmediateBuffer(TUINT a_uiSize, TUINT a_uiAlignment, TBOO
 {
     TUINT uiSize = (a_uiSize + 0x1F) & ~0x1F;
     m_uiFlags = a_bFlag;
-    m_uiUnk1C = a_uiAlignment;
+    m_uiAlignment = a_uiAlignment;
     m_pData = TNULL;
     m_uiUnk0C = 0;
     m_uiUnk20 = 0;

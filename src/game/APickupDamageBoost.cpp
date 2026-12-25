@@ -33,7 +33,7 @@ APickupDamageBoost::APickupDamageBoost()
 
 void APickupDamageBoost::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk158 != 0)
+    if (m_iFrozen != 0)
         return;
     if (!(m_ucEntityBits & 0x10) && m_iPickupState != 2 && m_iPickupState != 4)
         return;

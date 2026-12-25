@@ -57,8 +57,8 @@ TBOOL ASkinShaderHAL::Create()
     m_iUnk98 = 0;
     Validate();
     TShader::Create();
-    m_pUnk9C = CreateMaterial("no_mat");
-    m_pUnk9C->Create(ASkinMaterialHAL::BLENDMODE_DEFAULT);
+    m_pDefaultMaterial = CreateMaterial("no_mat");
+    m_pDefaultMaterial->Create(ASkinMaterialHAL::BLENDMODE_DEFAULT);
     return TTRUE;
 }
 
@@ -407,7 +407,7 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
     Unk8003A2EC();
     Unk80039F8C();
 
-    ASkinMaterialHAL *pMaterial = static_cast<ASkinMaterialHAL *>(pPacket->m_pUnk54);
+    ASkinMaterialHAL *pMaterial = static_cast<ASkinMaterialHAL *>(pPacket->m_pMaterial);
     ASkinMeshHAL *pMesh = static_cast<ASkinMeshHAL *>(pPacket->m_pMesh);
 
     if (pMaterial->m_iUnk60 == 0) {
@@ -472,17 +472,17 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
 
     TUnk7F049C5CTex *pTex = pMesh->m_pMeshData;
     Unk80038EA4(0, 1);
-    Unk80038EA4(9, pTex->m_bUnk1D);
-    Unk80038EA4(0xA, pTex->m_bUnk1E);
-    Unk80038EA4(0xD, pTex->m_bUnk1F);
+    Unk80038EA4(9, pTex->m_bPositionStride);
+    Unk80038EA4(0xA, pTex->m_bNormalStride);
+    Unk80038EA4(0xD, pTex->m_bUVStride);
 
     TUnk7F049C5CTex *pData = pMesh->m_pMeshData;
-    Unk80039764(0, 9, 1, 3, pData->m_bUnk1C);
+    Unk80039764(0, 9, 1, 3, pData->m_bPositionFraction);
     Unk80039764(0, 0xA, 0, 1, 6);
     Unk80039764(0, 0xD, 1, 3, 8);
-    Unk80039F48(9, pData->m_iUnk00, 6);
-    Unk80039F48(0xA, pData->m_iUnk04, 3);
-    Unk80039F48(0xD, pData->m_iUnk08, 4);
+    Unk80039F48(9, pData->m_iPositions, 6);
+    Unk80039F48(0xA, pData->m_iNormals, 3);
+    Unk80039F48(0xD, pData->m_iUVs, 4);
 
     const TMatrix44 &rModelView = pPacket->m_oModelViewMatrix;
     TSkeletonInstance *pSkeleton = (TSkeletonInstance *)pPacket->m_uiSkeletonInstance;
@@ -518,8 +518,8 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
 
     Unk80015744(s_aSkinMatrices, iNum * 0x30);
     Unk80015744(s_aSkinEndMatrices, iNum * 0x30);
-    for (TINT i = 0; i < pData->m_iUnk10; i++)
-        pData->m_pUnk0C[i].LoadMatrices();
+    for (TINT i = 0; i < pData->m_iNumMatrices; i++)
+        pData->m_pMatrices[i].LoadMatrices();
 }
 
 TBOOL ASkinMeshHAL::Create(TUnk7F049C5CTex *a_pData)
@@ -529,8 +529,8 @@ TBOOL ASkinMeshHAL::Create(TUnk7F049C5CTex *a_pData)
 
     // The original re-reads m_pUnk20 (not the argument) on every
     // iteration: the loop's base and count come from the member.
-    for (TINT i = 0; i < m_pMeshData->m_iUnk10; i++) {
-        TUnk7F049A14Entry *pEntry = &m_pMeshData->m_pUnk0C[i];
+    for (TINT i = 0; i < m_pMeshData->m_iNumMatrices; i++) {
+        TUnk7F049A14Entry *pEntry = &m_pMeshData->m_pMatrices[i];
         Unk80015714(pEntry->m_pData, pEntry->m_uiSize);
     }
     return TMesh::Create();

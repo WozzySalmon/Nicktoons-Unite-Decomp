@@ -27,13 +27,13 @@ public:
     AAnimatableObject *m_pModel; // 0x4: the model holder
     TINT m_iActive;            // 0x8: activated
     ANamedAnimation *m_pAnimations;   // 0xC: the named animation sets
-    ANamedAnimation *m_pUnk10;   // 0x10
+    ANamedAnimation *m_pLureAnimation;   // 0x10
     TUINT8 m_aUnk14[0xC];     // 0x14..0x1F
     TMatrix44 m_oMatrix20 __attribute__((aligned(16))); // 0x20..0x5F (the original's matrix is 16-aligned, so the class is 0x90 bytes); its translation row is at 0x50
     AGeneralTuning *m_pData; // 0x60: the level settings
     TFLOAT m_fTimeLeft;          // 0x64: time left before the enemies are gathered
     TFLOAT m_fGatherTime;          // 0x68: time since the last gathering
-    TINT m_iUnk6C;            // 0x6C
+    TINT m_iPreviousFadePhase;            // 0x6C
     TINT m_iHasLured;            // 0x70
     TINT m_iState;            // 0x74: state (2, 3 or 4)
     TINT m_iFadePhase;            // 0x78: the fading-to-black phase

@@ -20,7 +20,7 @@ public:
     void LoadModelWithTime(const TString8 &a_rModelName, TFLOAT a_fTime);
     void Hide();
 
-    TFLOAT m_fUnk190;                     // 0x190
+    TFLOAT m_fScaleFactor;                     // 0x190
     TUINT8 m_aUnk194[0xC];                // 0x194
     TMatrix44 m_mtx1A0;                   // 0x1A0
     TINT m_iEffectState;                       // 0x1E0

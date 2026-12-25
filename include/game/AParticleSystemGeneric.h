@@ -118,7 +118,7 @@ public:
     AParticleEmitterMesh m_oMeshEmitter;   // 0x134
     AParticleEmitterSprite m_oSpriteEmitter; // 0x154
     TINT m_bRunning;                       // 0x174
-    TINT m_bUnk178;                        // 0x178: the type has systems to pool
+    TINT m_bPooled;                        // 0x178: the type has systems to pool
     TINT m_bFinished;                      // 0x17C: Update's emitter is done
     AModelInstance *m_pModel;              // 0x180: the model followed
     TINT m_iBone;                          // 0x184

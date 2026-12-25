@@ -22,7 +22,7 @@ public:
     void SetVisible(TBOOL a_bUnk);
     virtual void FireFlare(const TVector4 &a_rDirection, const TVector4 *a_pOffset);
 
-    TINT m_iUnk10;              // 0x10
+    TINT m_iCharged;              // 0x10
     TINT m_iNozzleBone;              // 0x14: the joint found by the "nozzle" name
     TRef<AModelInstance> m_pGoggles; // 0x18: the goggles model
 };

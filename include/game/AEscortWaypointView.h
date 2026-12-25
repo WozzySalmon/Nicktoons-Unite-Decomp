@@ -9,8 +9,8 @@
 class AEscortWaypointView : public ANTWorldEntity {
 public:
     TUINT8 m_aUnkD0[0x8];   // 0xD0
-    AEscortWaypointView *m_pUnkD8; // 0xD8
-    AEscortWaypointView *m_pUnkDC; // 0xDC
+    AEscortWaypointView *m_pNextWaypoint; // 0xD8
+    AEscortWaypointView *m_pTriggerTarget; // 0xDC
 };
 
 #endif

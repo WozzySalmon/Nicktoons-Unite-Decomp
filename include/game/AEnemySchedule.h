@@ -58,7 +58,7 @@ public:
 
     TFLOAT m_fTaskTime;   // 0x40: task override / random delay
     TFLOAT m_fAttackTimeLeft;   // 0x44: the current attack's remaining time
-    TFLOAT m_fUnk48;   // 0x48
+    TFLOAT m_fRepathTime;   // 0x48
     TUINT8 m_aUnk4C[0x8]; // 0x4C..0x53
     TINT m_iKnockbackTask;     // 0x54: the task chosen by StartKnockbackTask
 };

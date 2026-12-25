@@ -20,7 +20,7 @@ AShieldPopper::AShieldPopper(void *a_pOwner)
 {
     for (TINT i = 0; i < 3; i++)
         m_apEffects[i] = new APopperShieldEffect();
-    m_iUnk170 = 0xA0;
+    m_iHumCue = 0xA0;
 }
 
 AShieldPopper::~AShieldPopper()

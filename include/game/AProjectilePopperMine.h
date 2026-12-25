@@ -36,12 +36,12 @@ public:
     TFLOAT UnkStripped1() TSTRIPPED;
 
     TFLOAT m_fSpread;                // 0x40: random spread, in radians
-    TFLOAT m_fUnk44;                // 0x44
-    TFLOAT m_fUnk48;                // 0x48
+    TFLOAT m_fSpinSpeedX;                // 0x44
+    TFLOAT m_fSpinSpeedY;                // 0x48
     TRef<AModelInstance> m_pBody;  // 0x4C: the mine's body
     TRef<AModelInstance> m_pPulse;  // 0x50: the pulse
     TRef<AModelInstance> m_pGlow;  // 0x54: the glow
-    TINT m_iUnk58;                  // 0x58: 0 or 1, picked by FireFrom
+    TINT m_iDropped;                  // 0x58: 0 or 1, picked by FireFrom
     TINT m_iMineState;                  // 0x5C: the state machine
     TFLOAT m_fMineTime;                // 0x60: the arming/explosion timer
     TFLOAT m_fPulseTime;                // 0x64: the pulse timer

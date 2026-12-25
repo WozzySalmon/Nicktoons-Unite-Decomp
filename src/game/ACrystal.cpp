@@ -24,13 +24,13 @@ TSTRIPPED TFLOAT ACrystal::UnkStripped1() { return 0.0f; }
 TDEFINE_CLASS(ACrystal, ANTWorldEntityStaticMesh, 0x10000, 16);
 
 ACrystal::ACrystal()
-    : m_oUnk100(0.0f), m_oUnk144(1.0f)
+    : m_oGrowScale(0.0f), m_oOpacity(1.0f)
 {
     m_iActive = 0;
 }
 
 ACrystal::ACrystal(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
-    : m_oUnk100(a_fUnk1), m_oUnk144(a_fUnk2)
+    : m_oGrowScale(a_fUnk1), m_oOpacity(a_fUnk2)
 {
     m_iActive = 0;
 }
@@ -52,22 +52,22 @@ void ACrystal::StartGrowing()
     TVector4 vColour(0.001f, 0.001f, 0.001f, 1.0f);
     m_oStaticMesh.m_vScale = vColour;
     SetVisible(1);
-    m_oUnk100.Reset();
-    m_oUnk144.Reset();
+    m_oGrowScale.Reset();
+    m_oOpacity.Reset();
     m_iActive = 1;
 }
 
 void ACrystal::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iActive) {
-        AKeyframedValue *pUnk144 = &m_oUnk144;
+        AKeyframedValue *pUnk144 = &m_oOpacity;
         pUnk144->Update(a_fDeltaTime);
         TFLOAT fValue = pUnk144->m_fValue;
         if (fValue <= 0.0f) {
             m_iActive = 0;
             SetVisible(0);
         } else {
-            AKeyframedValue *pUnk100 = &m_oUnk100;
+            AKeyframedValue *pUnk100 = &m_oGrowScale;
             m_oStaticMesh.m_fOpacity = fValue;
             pUnk100->Update(a_fDeltaTime);
             TFLOAT fNew = pUnk100->m_fValue;

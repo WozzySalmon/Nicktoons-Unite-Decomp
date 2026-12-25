@@ -32,13 +32,13 @@ static const TINT s_aPhaseShiftValues[16][3] = {
 
 void AWeaponSlot::SetUp(TINT a_iUnk0, const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk14, TINT a_iUnk20)
 {
-    m_iUnk0 = a_iUnk0;
-    m_oUnk4 = a_szName;
-    m_iUnk10 = a_iUnk10;
-    m_iUnk14 = a_iUnk14;
-    m_iUnk18 = 0;
-    m_iUnk1C = 0;
-    m_iUnk20 = a_iUnk20;
+    m_iUnlocked = a_iUnk0;
+    m_oName = a_szName;
+    m_iWeapon = a_iUnk10;
+    m_iSlot = a_iUnk14;
+    m_iUses = 0;
+    m_iLevel = 0;
+    m_iSelectable = a_iUnk20;
 }
 
 AWeaponSet::AWeaponSet()
@@ -49,26 +49,26 @@ AWeaponSet::AWeaponSet()
     m_aGroup0[1].SetUp(0, "ShrinkAScope", 9, 1, 0);
     m_aGroup0[2].SetUp(0, "NeutronFlare", 10, 3, 1);
     m_aGroup0[3].SetUp(0, "QuarterBackGear", 11, 2, 1);
-    m_apUnk240[0] = m_aGroup0.GetArray();
+    m_apGroups[0] = m_aGroup0.GetArray();
     m_aGroup1[0].SetUp(1, "PocketPoofer", 12, 0, 1);
     m_aGroup1[1].SetUp(0, "ToyZapper", 13, 1, 0);
     m_aGroup1[2].SetUp(0, "SuperSizer", 14, 2, 1);
     m_aGroup1[3].SetUp(0, "SlowTime", 15, 3, 1);
-    m_apUnk240[1] = m_aGroup1.GetArray();
+    m_apGroups[1] = m_aGroup1.GetArray();
     m_aGroup2[0].SetUp(0, "BubbleBlower", 4, 1, 1);
     m_aGroup2[1].SetUp(0, "SoakSponge", 5, 2, 0);
     m_aGroup2[2].SetUp(0, "KrabbyPattyThrower", 6, 3, 1);
     m_aGroup2[3].SetUp(1, "FoamGlovesOfDoom", 7, 0, 1);
-    m_apUnk240[2] = m_aGroup2.GetArray();
+    m_apGroups[2] = m_aGroup2.GetArray();
     m_aGroup3[0].SetUp(1, "GhostPunch", 0, 0, 1);
     m_aGroup3[1].SetUp(0, "OverShadow", 1, 3, 0);
     m_aGroup3[2].SetUp(0, "PhaseShift", 2, 1, 1);
     m_aGroup3[3].SetUp(0, "SplitKick", 3, 2, 1);
-    m_apUnk240[3] = m_aGroup3.GetArray();
-    m_aiUnk278[0] = 8;
-    m_aiUnk278[1] = 0xC;
-    m_aiUnk278[2] = 7;
-    m_aiUnk278[3] = 0;
+    m_apGroups[3] = m_aGroup3.GetArray();
+    m_aiCurrentWeapons[0] = 8;
+    m_aiCurrentWeapons[1] = 0xC;
+    m_aiCurrentWeapons[2] = 7;
+    m_aiCurrentWeapons[3] = 0;
 }
 
 AWeaponSet &AWeaponSet::CopyFrom(const AWeaponSet &a_rOther)
@@ -80,11 +80,11 @@ AWeaponSet &AWeaponSet::CopyFrom(const AWeaponSet &a_rOther)
         m_aGroup3[i] = a_rOther.m_aGroup3[i];
     }
     for (TINT i = 0; i < 4; i++)
-        m_aiUnk278[i] = a_rOther.m_aiUnk278[i];
-    m_apUnk240[0] = &m_aGroup0[0];
-    m_apUnk240[1] = &m_aGroup1[0];
-    m_apUnk240[2] = &m_aGroup2[0];
-    m_apUnk240[3] = &m_aGroup3[0];
+        m_aiCurrentWeapons[i] = a_rOther.m_aiCurrentWeapons[i];
+    m_apGroups[0] = &m_aGroup0[0];
+    m_apGroups[1] = &m_aGroup1[0];
+    m_apGroups[2] = &m_aGroup2[0];
+    m_apGroups[3] = &m_aGroup3[0];
     return *this;
 }
 
@@ -92,8 +92,8 @@ AWeaponSet &AWeaponSet::CopyFrom(const AWeaponSet &a_rOther)
 
 AWeaponManager::AWeaponManager()
 {
-    m_iUnk514 = 0;
-    m_iUnk518 = 0;
+    m_iLoading = 0;
+    m_iUnlockAllCheat = 0;
     InitWeapons();
     InitNames();
     SaveState();
@@ -107,28 +107,28 @@ AWeaponManager::~AWeaponManager()
 
 void AWeaponManager::SaveState()
 {
-    m_oUnk28C.CopyFrom(m_oWeapons);
+    m_oSavedWeapons.CopyFrom(m_oWeapons);
 }
 
 void AWeaponManager::RestoreState()
 {
-    m_oWeapons.CopyFrom(m_oUnk28C);
+    m_oWeapons.CopyFrom(m_oSavedWeapons);
     StoreToSave();
 }
 
 void AWeaponManager::SetUnlocked(TINT a_iWeapon, TINT a_iGroup, TINT a_iValue)
 {
     AWeaponSlot *p = GetWeapons(a_iGroup);
-    p[GetWeaponSlotOf(a_iWeapon)].m_iUnk0 = a_iValue;
+    p[GetWeaponSlotOf(a_iWeapon)].m_iUnlocked = a_iValue;
     StoreToSave();
 }
 
 TINT AWeaponManager::GetCurrentSlot(TINT a_iPlayer)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    TINT *pWeapons = m_oWeapons.m_aiUnk278;
+    TINT *pWeapons = m_oWeapons.m_aiCurrentWeapons;
     TINT *pWeapon = &pWeapons[a_iPlayer];
-    return p[GetWeaponSlotOf(*pWeapon)].m_iUnk14;
+    return p[GetWeaponSlotOf(*pWeapon)].m_iSlot;
 }
 
 AWeaponSlot *AWeaponManager::GetWeapons(TINT a_iPlayer)
@@ -151,13 +151,13 @@ TINT AWeaponManager::GetNextSlot(TINT a_iPlayer, TINT a_iGroup)
     AWeaponSlot *p = GetWeapons(a_iPlayer);
     TINT i;
     for (i = a_iGroup + 1; i <= 3; i++) {
-        if (p[i].m_iUnk0 == 1 && p[i].m_iUnk20 == 1)
+        if (p[i].m_iUnlocked == 1 && p[i].m_iSelectable == 1)
             break;
     }
     if (i > 3)
         i = 0;
     for (; i <= 3; i++) {
-        if (p[i].m_iUnk0 == 1 && p[i].m_iUnk20 == 1)
+        if (p[i].m_iUnlocked == 1 && p[i].m_iSelectable == 1)
             break;
     }
     return i;
@@ -168,13 +168,13 @@ TINT AWeaponManager::GetPreviousSlot(TINT a_iPlayer, TINT a_iGroup)
     TINT i = a_iGroup - 1;
     AWeaponSlot *p = GetWeapons(a_iPlayer);
     for (; i >= 0; i--) {
-        if (p[i].m_iUnk0 == 1 && p[i].m_iUnk20 == 1)
+        if (p[i].m_iUnlocked == 1 && p[i].m_iSelectable == 1)
             break;
     }
     if (i < 0)
         i = 3;
     for (; i >= 0; i--) {
-        if (p[i].m_iUnk0 == 1 && p[i].m_iUnk20 == 1)
+        if (p[i].m_iUnlocked == 1 && p[i].m_iSelectable == 1)
             break;
     }
     return i;
@@ -182,7 +182,7 @@ TINT AWeaponManager::GetPreviousSlot(TINT a_iPlayer, TINT a_iGroup)
 
 void AWeaponManager::SelectNext(TINT a_iPlayer)
 {
-    TINT *pWeapons = m_oWeapons.m_aiUnk278;
+    TINT *pWeapons = m_oWeapons.m_aiCurrentWeapons;
     TINT *p = &pWeapons[a_iPlayer];
     *p = GetWeaponAt(a_iPlayer, GetNextSlot(a_iPlayer, GetWeaponSlotOf(*p)));
     StoreToSave();
@@ -190,7 +190,7 @@ void AWeaponManager::SelectNext(TINT a_iPlayer)
 
 void AWeaponManager::SelectPrevious(TINT a_iPlayer)
 {
-    TINT *pWeapons = m_oWeapons.m_aiUnk278;
+    TINT *pWeapons = m_oWeapons.m_aiCurrentWeapons;
     TINT *p = &pWeapons[a_iPlayer];
     *p = GetWeaponAt(a_iPlayer, GetPreviousSlot(a_iPlayer, GetWeaponSlotOf(*p)));
     StoreToSave();
@@ -198,7 +198,7 @@ void AWeaponManager::SelectPrevious(TINT a_iPlayer)
 
 void AWeaponManager::SelectFirst(TINT a_iPlayer)
 {
-    TINT *pWeapons = m_oWeapons.m_aiUnk278;
+    TINT *pWeapons = m_oWeapons.m_aiCurrentWeapons;
     TINT *pWeapon = &pWeapons[a_iPlayer];
     *pWeapon = GetWeaponInSlot(a_iPlayer, 0);
     StoreToSave();
@@ -237,10 +237,10 @@ void AWeaponManager::InitNames()
 void AWeaponManager::UnlockAll()
 {
     for (TINT i = 0; i < 4; i++) {
-        m_oWeapons.m_aGroup0[i].m_iUnk0 = 1;
-        m_oWeapons.m_aGroup0[i + 4].m_iUnk0 = 1;
-        m_oWeapons.m_aGroup0[i + 8].m_iUnk0 = 1;
-        m_oWeapons.m_aGroup0[i + 12].m_iUnk0 = 1;
+        m_oWeapons.m_aGroup0[i].m_iUnlocked = 1;
+        m_oWeapons.m_aGroup0[i + 4].m_iUnlocked = 1;
+        m_oWeapons.m_aGroup0[i + 8].m_iUnlocked = 1;
+        m_oWeapons.m_aGroup0[i + 12].m_iUnlocked = 1;
     }
     StoreToSave();
 }
@@ -248,10 +248,10 @@ void AWeaponManager::UnlockAll()
 TINT AWeaponManager::SetAllLevels(TINT a_iValue)
 {
     for (TINT i = 0; i < 4; i++) {
-        m_oWeapons.m_aGroup0[i].m_iUnk1C = a_iValue;
-        m_oWeapons.m_aGroup0[i + 4].m_iUnk1C = a_iValue;
-        m_oWeapons.m_aGroup0[i + 8].m_iUnk1C = a_iValue;
-        m_oWeapons.m_aGroup0[i + 12].m_iUnk1C = a_iValue;
+        m_oWeapons.m_aGroup0[i].m_iLevel = a_iValue;
+        m_oWeapons.m_aGroup0[i + 4].m_iLevel = a_iValue;
+        m_oWeapons.m_aGroup0[i + 8].m_iLevel = a_iValue;
+        m_oWeapons.m_aGroup0[i + 12].m_iLevel = a_iValue;
     }
     StoreToSave();
     return 1;
@@ -260,19 +260,19 @@ TINT AWeaponManager::SetAllLevels(TINT a_iValue)
 TINT AWeaponManager::GetSlot(TINT a_iPlayer, TINT a_iWeapon)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    return p[GetWeaponSlotOf(a_iWeapon)].m_iUnk14;
+    return p[GetWeaponSlotOf(a_iWeapon)].m_iSlot;
 }
 
 TINT AWeaponManager::IsUnlocked(TINT a_iPlayer, TINT a_iWeapon)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    return p[GetWeaponSlotOf(a_iWeapon)].m_iUnk0;
+    return p[GetWeaponSlotOf(a_iWeapon)].m_iUnlocked;
 }
 
 TINT AWeaponManager::GetUses(TINT a_iPlayer, TINT a_iWeapon)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    return p[GetWeaponSlotOf(a_iWeapon)].m_iUnk18;
+    return p[GetWeaponSlotOf(a_iWeapon)].m_iUses;
 }
 
 TINT AWeaponManager::GetLevel(TINT a_iPlayer, TINT a_iWeapon)
@@ -280,13 +280,13 @@ TINT AWeaponManager::GetLevel(TINT a_iPlayer, TINT a_iWeapon)
     if (a_iPlayer == 5 || a_iWeapon == 0x11)
         return 0;
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    return p[GetWeaponSlotOf(a_iWeapon)].m_iUnk1C;
+    return p[GetWeaponSlotOf(a_iWeapon)].m_iLevel;
 }
 
 TINT AWeaponManager::GetWeaponAt(TINT a_iPlayer, TINT a_iGroup)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    return p[a_iGroup].m_iUnk10;
+    return p[a_iGroup].m_iWeapon;
 }
 
 TINT AWeaponManager::GetWeaponBySlot(TINT a_iWeapon)
@@ -294,8 +294,8 @@ TINT AWeaponManager::GetWeaponBySlot(TINT a_iWeapon)
     for (TINT i = 0; i < 4; i++) {
         AWeaponSlot *p = GetWeapons(i);
         for (TINT j = 0; j < 4; j++) {
-            if (a_iWeapon == p[j].m_iUnk14)
-                return p[j].m_iUnk10;
+            if (a_iWeapon == p[j].m_iSlot)
+                return p[j].m_iWeapon;
         }
     }
     return 0x11;
@@ -305,8 +305,8 @@ TINT AWeaponManager::GetWeaponInSlot(TINT a_iPlayer, TINT a_iWeapon)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
     for (TINT i = 0; i < 4; i++) {
-        if (a_iWeapon == p[i].m_iUnk14)
-            return p[i].m_iUnk10;
+        if (a_iWeapon == p[i].m_iSlot)
+            return p[i].m_iWeapon;
     }
     return 0x11;
 }
@@ -314,22 +314,22 @@ TINT AWeaponManager::GetWeaponInSlot(TINT a_iPlayer, TINT a_iWeapon)
 void AWeaponManager::SetUses(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    p[GetWeaponSlotOf(a_iWeapon)].m_iUnk18 = a_iValue;
+    p[GetWeaponSlotOf(a_iWeapon)].m_iUses = a_iValue;
     StoreToSave();
 }
 
 TINT AWeaponManager::AddUses(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    p[GetWeaponSlotOf(a_iWeapon)].m_iUnk18 += a_iValue;
+    p[GetWeaponSlotOf(a_iWeapon)].m_iUses += a_iValue;
     StoreToSave();
-    return p[GetWeaponSlotOf(a_iWeapon)].m_iUnk18;
+    return p[GetWeaponSlotOf(a_iWeapon)].m_iUses;
 }
 
 void AWeaponManager::SetLevel(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    p[GetWeaponSlotOf(a_iWeapon)].m_iUnk1C = a_iValue;
+    p[GetWeaponSlotOf(a_iWeapon)].m_iLevel = a_iValue;
     StoreToSave();
 }
 
@@ -392,7 +392,7 @@ TINT AWeaponManager::GetEnergyCost(TINT a_iWeapon, TINT a_iFlag)
 
 void AWeaponManager::StoreToSave()
 {
-    if (m_iUnk514 != 0 || g_oTheApp.m_pProgress == TNULL)
+    if (m_iLoading != 0 || g_oTheApp.m_pProgress == TNULL)
         return;
     TINT i = 0;
     TUINT8 *pState = g_oTheApp.m_pProgress->m_auiWeapons;
@@ -409,27 +409,27 @@ void AWeaponManager::StoreToSave()
 
 void AWeaponManager::LoadFromSave(const AGameProgress *a_pSave)
 {
-    m_iUnk514 = 1;
+    m_iLoading = 1;
     for (TINT i = 0; i <= 0xF; i++) {
         AWeaponSlot *p = GetWeapons(GetWeaponOwner(i));
         TUINT8 value;
         if (a_pSave->m_auiWeapons[i] == 3) {
-            p[GetWeaponSlotOf(i)].m_iUnk0 = 0;
+            p[GetWeaponSlotOf(i)].m_iUnlocked = 0;
             value = 0;
         } else {
-            p[GetWeaponSlotOf(i)].m_iUnk0 = 1;
+            p[GetWeaponSlotOf(i)].m_iUnlocked = 1;
             value = a_pSave->m_auiWeapons[i];
         }
         UpgradeWeapon(i, value);
         SetUses(GetWeaponOwner(i), i, a_pSave->m_auiWeaponTimers[i]);
     }
-    m_iUnk514 = 0;
+    m_iLoading = 0;
 }
 
 void AWeaponManager::UpgradeWeapon(TINT a_iWeapon, TINT a_iValue)
 {
     AWeaponSlot *p = GetWeapons(GetWeaponOwner(a_iWeapon));
-    p[GetWeaponSlotOf(a_iWeapon)].m_iUnk1C = a_iValue;
+    p[GetWeaponSlotOf(a_iWeapon)].m_iLevel = a_iValue;
     StoreToSave();
 }
 
@@ -437,7 +437,7 @@ void AWeaponManager::SetUnlockAllCheat(TINT a_iValue)
 {
     if (a_iValue != 0)
         UnlockAll();
-    m_iUnk518 = a_iValue;
+    m_iUnlockAllCheat = a_iValue;
 }
 
 // ---------------------------------------------------------------- helper classes
@@ -498,14 +498,14 @@ TUnk7F196928::Iterator TUnk7F196928::InsertValue(const TUnk7F196C18 &a_rValue)
         T2RedBlackTreeNode<TUnk7F196C18> *pCurrent = (T2RedBlackTreeNode<TUnk7F196C18> *)a_pTree->m_oRoot.m_pLeft;
         while (pCurrent != (T2RedBlackTreeNode<TUnk7F196C18> *)&ms_oNil) {
             pInsertTo = pCurrent;
-            pCurrent = (T2RedBlackTreeNode<TUnk7F196C18> *)(TStringManager::String8CompareNoCase(pCurrent->m_Value.m_pzUnk0, pValue->m_pzUnk0, -1) > 0
+            pCurrent = (T2RedBlackTreeNode<TUnk7F196C18> *)(TStringManager::String8CompareNoCase(pCurrent->m_Value.m_pzName, pValue->m_pzName, -1) > 0
                                                 ? pCurrent->m_pLeft
                                                 : pCurrent->m_pRight);
         }
     }
     pNode->m_pParent = (T2GenericRedBlackTreeNode *)pInsertTo;
     if (pInsertTo == (T2RedBlackTreeNode<TUnk7F196C18> *)&a_pTree->m_oRoot ||
-        TStringManager::String8CompareNoCase(pInsertTo->m_Value.m_pzUnk0, pValue->m_pzUnk0, -1) > 0)
+        TStringManager::String8CompareNoCase(pInsertTo->m_Value.m_pzName, pValue->m_pzName, -1) > 0)
         pInsertTo->m_pLeft = (T2GenericRedBlackTreeNode *)pNode;
     else
         pInsertTo->m_pRight = (T2GenericRedBlackTreeNode *)pNode;

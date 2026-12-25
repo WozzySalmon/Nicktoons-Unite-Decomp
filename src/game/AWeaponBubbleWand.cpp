@@ -137,11 +137,11 @@ void AWeaponBubbleWand::SetWandMatrix(const TMatrix44 &a_rcTransform)
 
 TBOOL AWeaponBubbleWand::IsBlocked(TVector4 &a_rOut)
 {
-    a_rOut.w = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk54;
+    a_rOut.w = AGameplayData::ms_pSingleton->m_pWeapons->m_fBubbleCheckDistance;
     TVector4 oNegY = TVector4::VEC_NEGY;
     return ACollisionManager2::ms_pSingleton->CollideSphere(
         &a_rOut,
-        &AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk54,
+        &AGameplayData::ms_pSingleton->m_pWeapons->m_fBubbleCheckDistance,
         &oNegY,
         static_cast<ANTWorldEntity *>(m_pEntity)->m_pCollision,
         TNULL, 0, 0xC1, 0x27) != TNULL;

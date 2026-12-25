@@ -27,7 +27,7 @@ public:
     TSTRIPPED TFLOAT UnkStrippedMinusOne();
     TSTRIPPED TFLOAT UnkStrippedZero();
 
-    TVector4 m_vecUnk1A0; // 0x1A0
+    TVector4 m_vecOffset; // 0x1A0
 };
 
 #endif

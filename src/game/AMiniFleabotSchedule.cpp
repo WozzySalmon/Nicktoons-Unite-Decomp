@@ -30,7 +30,7 @@ TObject *AMiniFleabotSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObj
 void AMiniFleabotSchedule::InitialiseClass()
 {
     const void *pList = s_aiMiniFleabotTasks;
-    g_oUnk80129520.m_iUnk0 = 0x63;
+    g_oUnk80129520.m_iFirstId = 0x63;
     g_oUnk80129520.Get(0x63)->SetSchedule(0x63, s_aMiniFleabotMoveTasks, 3, pList, 10, "MiniFleabot_Missile");
     g_oUnk80129520.Get(0x64)->SetSchedule(0x64, s_aMiniFleabotMissileTasks, 3, pList, 10, "MiniFleabot_Move");
 }
@@ -38,7 +38,7 @@ void AMiniFleabotSchedule::InitialiseClass()
 void AMiniFleabotSchedule::DeinitialiseClass() {}
 
 AMiniFleabotSchedule::AMiniFleabotSchedule()
-    : m_fWaitTime(1.0f), m_iUnk5C(0)
+    : m_fWaitTime(1.0f), m_iNumWaits(0)
 {
 }
 
@@ -69,20 +69,20 @@ TBOOL AMiniFleabotSchedule::StartTask(TINT a_iUnk)
     case 4:
     case 0x86: {
         ((ANTWorldEntity *)m_pOwner)->SetState(0x60, -1.0f);
-        TFLOAT fMin = g_pMiniFleabotData->m_pUnk0->m_fUnk10;
-        TFLOAT fMax = g_pMiniFleabotData->m_pUnk0->m_fUnkC;
+        TFLOAT fMin = g_pMiniFleabotData->m_pTuning->m_fUnk10;
+        TFLOAT fMax = g_pMiniFleabotData->m_pTuning->m_fUnkC;
         TFLOAT fValue = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
-        TINT iCount = m_iUnk5C;
+        TINT iCount = m_iNumWaits;
         m_fWaitTime = fValue;
-        m_fWaitTime = fValue + g_pMiniFleabotData->m_pUnk0->m_fUnk14 * (TFLOAT)iCount;
-        m_iUnk5C = iCount + 1;
+        m_fWaitTime = fValue + g_pMiniFleabotData->m_pTuning->m_fUnk14 * (TFLOAT)iCount;
+        m_iNumWaits = iCount + 1;
         return TTRUE;
     }
     case 0x87: {
-        m_iUnk5C = 0;
+        m_iNumWaits = 0;
         ((ANTWorldEntity *)m_pOwner)->SetState(0x65, -1.0f);
-        TFLOAT fMin = g_pMiniFleabotData->m_pUnk0->m_fUnk1C;
-        TFLOAT fMax = g_pMiniFleabotData->m_pUnk0->m_fUnk18;
+        TFLOAT fMin = g_pMiniFleabotData->m_pTuning->m_fUnk1C;
+        TFLOAT fMax = g_pMiniFleabotData->m_pTuning->m_fUnk18;
         m_fWaitTime = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         return TTRUE;
     }
@@ -99,12 +99,12 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     switch (a_iUnk) {
     case 4:
     case 0x86:
-        if (((AMiniFleabot *)((TUINT8 *)m_pOwner - 0x10))->m_iUnk400 == 0
+        if (((AMiniFleabot *)((TUINT8 *)m_pOwner - 0x10))->m_iJumping == 0
             && ((ANTWorldEntity *)m_pOwner)->GetState() == 0x63)
             OnTaskFinished(a_iUnk, 0);
         // fall through
     case 0x87:
-        if (m_pManager->m_fTaskTime > g_pMiniFleabotData->m_pUnk0->m_fUnk20)
+        if (m_pManager->m_fTaskTime > g_pMiniFleabotData->m_pTuning->m_fUnk20)
             OnTaskFinished(a_iUnk, 0);
         return;
     case 0x10:
@@ -115,7 +115,7 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         AAIScheduleManager *pManager = m_pManager;
         if (pManager->m_fTaskTime > m_fWaitTime) {
             OnTaskFinished(pManager->m_ppTasks != TNULL
-                            ? (*pManager->m_ppTasks)[pManager->m_iUnk0].m_iUnk0 : -1, 0);
+                            ? (*pManager->m_ppTasks)[pManager->m_iTaskIndex].m_iTask : -1, 0);
         }
         return;
     }
@@ -131,8 +131,8 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void *AMiniFleabotSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80129520.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk80129520.m_iUnk0 + 2);
+    if (a_iUnk >= g_oUnk80129520.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk80129520.m_iFirstId + 2);
     if (bInRange)
         return g_oUnk80129520.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);

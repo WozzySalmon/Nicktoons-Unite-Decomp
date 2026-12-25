@@ -62,7 +62,7 @@ void ALineEffect::Create(const TString8 &a_rName1, const TString8 &a_rName2, con
                                TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
 {
     m_oEffect.Set(a_rEffectName, a_f1, a_f2);
-    m_fUnk84 = a_f3;
+    m_fFadeDuration = a_f3;
     for (TINT i = 0; i < 3; i++) {
         m_aoModels[i][0] = g_pModelManager->CreateInstance(a_rName1);
         m_aoModels[i][1] = g_pModelManager->CreateInstance(a_rName2);
@@ -94,13 +94,13 @@ void ALineEffect::Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd)
     m_vEnd = a_rEnd;
     m_iPhase = 1;
     m_fPhaseTime = 1.0f;
-    m_vUnk90 = a_rStart;
+    m_vStart = a_rStart;
     PlaceModels();
 }
 
 void ALineEffect::PlaceModels()
 {
-    TVector4 vDirection = m_vEnd - m_vUnk90;
+    TVector4 vDirection = m_vEnd - m_vStart;
     TFLOAT fLength = vDirection.Magnitude();
     m_iCount = TMath::FloorToInt(fLength * 0.33333334f);
     if (m_iCount == 0)
@@ -110,7 +110,7 @@ void ALineEffect::PlaceModels()
     vDirection.Multiply(1.0f / fLength);
     TMatrix44 mTransform = TMatrix44::IDENTITY;
     mTransform.LookAtDirection(vDirection, TVector4::VEC_NEGY);
-    *(TVector4 *)&mTransform.m_f41 = m_vUnk90;
+    *(TVector4 *)&mTransform.m_f41 = m_vStart;
     for (TINT i = 0; i < m_iCount; i++) {
         TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
         for (TINT j = 0; j < 2; j++) {
@@ -132,7 +132,7 @@ void ALineEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
     case 1:
         if (m_fPhaseTime <= 0.0f) {
             m_iPhase = 2;
-            m_fPhaseTime = m_fUnk84;
+            m_fPhaseTime = m_fFadeDuration;
             TVector4 vDirection = m_vEnd - a_rStart;
             vDirection.Multiply(1.0f / vDirection.Magnitude());
             vDirection.Negate3(vDirection);
@@ -158,7 +158,7 @@ void ALineEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         break;
     }
 
-    m_vUnk90 = a_rStart;
+    m_vStart = a_rStart;
     PlaceModels();
     StretchModels(a_rStart, a_fDeltaTime);
     switch (m_iPhase) {
@@ -208,7 +208,7 @@ void ALineEffect::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
             m_aoModels[i][j]->SetScale(vScale);
             m_aoModels[i][j]->SetBillboardUp(vDirection);
             m_aoModels[i][j]->SetPosition(vPosition);
-            m_aoModels[i][j]->SetFXMeshValues(pValue->m_fUnk0, 0, pValue->m_fUnk4, 0);
+            m_aoModels[i][j]->SetFXMeshValues(pValue->m_fValue1, 0, pValue->m_fValue2, 0);
             pValue++;
         }
     }

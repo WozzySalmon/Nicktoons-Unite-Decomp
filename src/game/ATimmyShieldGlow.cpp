@@ -18,7 +18,7 @@ T2DList<ATimmyShieldSpark> g_oShieldTimmySparkPool;
 ATimmyShieldGlow::ATimmyShieldGlow()
     : AShieldEffect(TString8("fx_ttshieldimpact", TNULL), 1.0f), m_fTimeLeft(0.0f), m_pSparkEmitter(TNULL)
 {
-    m_iUnkC = 0x3E;
+    m_iHitSound = 0x3E;
 }
 
 ATimmyShieldGlow::~ATimmyShieldGlow()
@@ -97,8 +97,8 @@ void ATimmyShieldGlow::Update(TFLOAT a_fDeltaTime)
                 TVector4 vOffset = vDirection * lbl_80198388;
                 pParticle->SetPosition(vBase + vOffset);
                 ATimmyShieldSpark *pEntry = g_oShieldTimmySparkPool.PopBack();
-                pEntry->m_pUnk8 = pParticle;
-                pEntry->m_vUnk10 = vOffset;
+                pEntry->m_pParticle = pParticle;
+                pEntry->m_vOffset = vOffset;
                 m_oSparks.PushBack(pEntry);
             }
         }
@@ -112,7 +112,7 @@ void ATimmyShieldGlow::SetPosition(const TVector4 &a_rcPosition)
     GetModelPosition(m_refModel0, vBase);
     T2DList<ATimmyShieldSpark>::Iterator it = m_oSparks.Begin();
     while (it != m_oSparks.End()) {
-        AParticle *pParticle = it->m_pUnk8;
+        AParticle *pParticle = it->m_pParticle;
         TINT iExpired = pParticle->m_fLifeTime != -1.0f
             ? (TINT)(pParticle->m_fAge >= pParticle->m_fLifeTime) : 0;
         if (iExpired != 0 || pParticle->m_pEmitter != m_pSparkEmitter) {
@@ -121,7 +121,7 @@ void ATimmyShieldGlow::SetPosition(const TVector4 &a_rcPosition)
             it = m_oSparks.Erase(itCopy);
             g_oShieldTimmySparkPool.PushBack((ATimmyShieldSpark *)pNode);
         } else {
-            pParticle->SetPosition(vBase + it->m_vUnk10);
+            pParticle->SetPosition(vBase + it->m_vOffset);
             ++it;
         }
     }

@@ -31,7 +31,7 @@ APropAnemone::APropAnemone()
     m_pAnimation2 = TNULL;
     m_pFound = TNULL;
     m_iAlive = 0;
-    m_fUnk190 = 2.0f;
+    m_fBounceSpeed = 2.0f;
 }
 
 APropAnemone::~APropAnemone()

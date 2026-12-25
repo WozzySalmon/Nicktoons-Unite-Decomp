@@ -30,9 +30,9 @@ public:
 
     TRef<AModelInstance> m_pModel110; // 0x110: "tt_clprisin"
     TRef<AModelInstance> m_pModel114; // 0x114: "tt_clprisfl"
-    TFLOAT m_fUnk118;            // 0x118
-    ALinearPair m_oUnk11C;      // 0x11C
-    ALinearPair m_oUnk130;      // 0x130
+    TFLOAT m_fSpinTime;            // 0x118
+    ALinearPair m_oGlowScroll;      // 0x11C
+    ALinearPair m_oBeamScroll;      // 0x130
     TINT m_iSound144;            // 0x144
     TUINT8 m_aUnk148[8];         // 0x148
 };

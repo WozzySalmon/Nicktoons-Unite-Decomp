@@ -36,24 +36,24 @@ public:
     void UpdateStampBox();
 
     TINT m_iStamperState;                                        // 0x170
-    TINT m_iUnk174;                                        // 0x174
+    TINT m_iStamperType;                                        // 0x174
     TFLOAT m_fStampDelay;                                      // 0x178
-    TFLOAT m_fUnk17C;                                      // 0x17C
+    TFLOAT m_fStampTime;                                      // 0x17C
     ANamedAnimation *m_pStampAnimation1;                               // 0x180
     ANamedAnimation *m_pStampAnimation2;                               // 0x184
     TUINT8 m_aUnk188[0x8];                                 // 0x188
     TVector4 m_vUnk190;                                    // 0x190
     T2DynamicVector<ANTWorldEntity *> m_oHitEntities;            // 0x1A0
     T2DynamicVector<TUnk1B8> m_oRespawning;                     // 0x1B8
-    ACollisionHitPool m_oUnk1D0;                                 // 0x1D0
-    TINT m_iUnk200;                                         // 0x200
+    ACollisionHitPool m_oHitPool;                                 // 0x1D0
+    TINT m_iStamperBone;                                         // 0x200
     TUINT8 m_aUnk204[0xC];                                  // 0x204
     TVector4 m_vRespawnPoint;                                     // 0x210
     TFLOAT m_fRespawnDelay;                                       // 0x220
     TFLOAT m_fStampAnimSpeed;                                       // 0x224
-    TINT m_iUnk228;                                         // 0x228
+    TINT m_iSound;                                         // 0x228
     TFLOAT m_fStampSoundDelay;                                       // 0x22C
-    TFLOAT m_fUnk230;                                       // 0x230
+    TFLOAT m_fSkippedTime;                                       // 0x230
     TUINT8 m_aUnk234[0xC];                                  // 0x234
 };
 

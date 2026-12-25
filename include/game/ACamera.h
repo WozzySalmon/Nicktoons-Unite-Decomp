@@ -346,23 +346,23 @@ public:
     TBOOL ClampToScreenX(TINT *a_pValue, TINT a_iUnk);
     TBOOL ClampToScreenY(TINT *a_pValue, TINT a_iUnk);
 
-    TINT m_iUnk18;                // 0x18
-    TFLOAT m_fUnk1C;              // 0x1C
-    TFLOAT m_fUnk20;              // 0x20
-    TINT m_iUnk24;                // 0x24
+    TINT m_iFadingOut;                // 0x18
+    TFLOAT m_fFadeOutDelay;              // 0x1C
+    TFLOAT m_fHeightScale;              // 0x20
+    TINT m_iCharacter;                // 0x24
     AGUIFadingText *m_pElement28;   // 0x28
-    TINT m_iUnk2C;                // 0x2C
-    TINT m_iUnk30;                // 0x30
-    TINT m_iUnk34;                // 0x34
+    TINT m_iMarkerShown;                // 0x2C
+    TINT m_iTextShown;                // 0x30
+    TINT m_iArrowShown;                // 0x34
     TINT m_iUnk38;                // 0x38
     TUnk7F01DBCCRect *m_pArrowRect;   // 0x3C: set by the owner
-    TUnk7F01DBCCRect *m_pUnk40;   // 0x40
+    TUnk7F01DBCCRect *m_pSecondArrowRect;   // 0x40
     AGUIPicture *m_pElement44;  // 0x44
     AGUIPicture *m_pElement48;  // 0x48
-    const TINT *m_piUnk4C;        // 0x4C: [0] an offset, [2] the scroll limit
-    TINT m_iUnk50;                // 0x50
-    TINT m_iUnk54;                // 0x54
-    class ALargeFont *m_pUnk58; // 0x58
+    const TINT *m_piArrowLayout;        // 0x4C: [0] an offset, [2] the scroll limit
+    TINT m_iBobDirection;                // 0x50
+    TINT m_iBobOffset;                // 0x54
+    class ALargeFont *m_pFont; // 0x58
 };
 
 // "Vlad": the walk-bar derived class built by fn_7F01F00C.

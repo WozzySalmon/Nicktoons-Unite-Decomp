@@ -22,10 +22,10 @@ ADoomsdayTrooperBehaviour::~ADoomsdayTrooperBehaviour() {}
 
 void ADoomsdayTrooperBehaviour::SelectSchedule()
 {
-    if (m_fUnk18 > 0.0f)
+    if (m_fThinkDelay > 0.0f)
         return;
     if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == TFALSE) {
-        m_fUnk18 = 0.2f;
+        m_fThinkDelay = 0.2f;
         return;
     }
     if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
@@ -182,15 +182,15 @@ ADoomsdayTrooperBehaviour::TUnkAttackId ADoomsdayTrooperBehaviour::ChooseAttack(
     ADoomsdayTrooper *pEnemy = static_cast<ADoomsdayTrooper *>(pEnemyBase);
     TINT iFlag = pEnemy->TakeKnockbackFlag();
     TUnk80195AFCObject *pTuning = g_pDoomsdayTrooperData->m_pUnkC;
-    TFLOAT fSmall = pTuning->m_fUnk10;
-    TFLOAT fLarge = pTuning->m_fUnk38 + 5.0f;
+    TFLOAT fSmall = pTuning->m_fNearDistance;
+    TFLOAT fLarge = pTuning->m_fChargeMaxDistance + 5.0f;
     TINT iResult = iRoll;
     if (a_fUnk <= fSmall * fSmall) {
         iResult = 8;
         if (iFlag != 0)
             iResult = 9;
     } else if (a_fUnk <= fLarge * fLarge) {
-        if (a_fUnk >= pTuning->m_fUnk20 * pTuning->m_fUnk20 && pEnemy->IsShieldedType() != 1) {
+        if (a_fUnk >= pTuning->m_fChargeMinDistance * pTuning->m_fChargeMinDistance && pEnemy->IsShieldedType() != 1) {
             iResult = 8;
             if (iRoll <= 0x40)
                 iResult = 10;
@@ -215,19 +215,19 @@ TBOOL ADoomsdayTrooperBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2,
         iState = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
     switch (iState) {
     case 10:
-        *a_pf1 = g_pDoomsdayTrooperData->m_pUnkC->m_fUnk14;
-        *a_pf2 = g_pDoomsdayTrooperData->m_pUnkC->m_fUnk18;
-        *a_pf3 = g_pDoomsdayTrooperData->m_pUnkC->m_fUnk1C;
+        *a_pf1 = g_pDoomsdayTrooperData->m_pUnkC->m_fPreferredMin2;
+        *a_pf2 = g_pDoomsdayTrooperData->m_pUnkC->m_fPreferredMax2;
+        *a_pf3 = g_pDoomsdayTrooperData->m_pUnkC->m_fPreferredTolerance2;
         return TTRUE;
     case 8:
-        *a_pf1 = g_pDoomsdayTrooperData->m_pUnkC->m_fUnk28;
-        *a_pf2 = g_pDoomsdayTrooperData->m_pUnkC->m_fUnk2C;
-        *a_pf3 = g_pDoomsdayTrooperData->m_pUnkC->m_fUnk30;
+        *a_pf1 = g_pDoomsdayTrooperData->m_pUnkC->m_fPreferredMin3;
+        *a_pf2 = g_pDoomsdayTrooperData->m_pUnkC->m_fPreferredMax3;
+        *a_pf3 = g_pDoomsdayTrooperData->m_pUnkC->m_fPreferredTolerance3;
         return TTRUE;
     case 9:
-        *a_pf1 = g_pDoomsdayTrooperData->m_pUnkC->m_afUnk0[0];
-        *a_pf2 = g_pDoomsdayTrooperData->m_pUnkC->m_afUnk0[1];
-        *a_pf3 = g_pDoomsdayTrooperData->m_pUnkC->m_afUnk0[2];
+        *a_pf1 = g_pDoomsdayTrooperData->m_pUnkC->m_afPreferredRange1[0];
+        *a_pf2 = g_pDoomsdayTrooperData->m_pUnkC->m_afPreferredRange1[1];
+        *a_pf3 = g_pDoomsdayTrooperData->m_pUnkC->m_afPreferredRange1[2];
         return TTRUE;
     default:
         return AEnemyBehaviour::GetPreferredRange(a_pf1, a_pf2, a_pf3, -1);
@@ -238,7 +238,7 @@ void ADoomsdayTrooperBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
     if (a_iUnk == 0x19 && a_pUnk == (void *)1) {
         m_iLastAttack = (TINT)a_pUnk;
-        m_fUnk18 = 1.0f;
+        m_fThinkDelay = 1.0f;
     }
 }
 

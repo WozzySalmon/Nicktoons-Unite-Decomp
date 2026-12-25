@@ -20,8 +20,8 @@ ABarHudElement::~ABarHudElement()
 
 TBOOL ABarHudElement::OnAttach()
 {
-    SetCentreX(m_fUnk18);
-    SetY(m_fUnk1C);
+    SetCentreX(m_fX);
+    SetY(m_fY);
     return TTRUE;
 }
 
@@ -34,17 +34,17 @@ static TSTRIPPED TFLOAT ABarHudElement_StrippedConstants(TBOOL a_bUnk)
 
 void ABarHudElement::SetCentreX(TFLOAT a_fValue)
 {
-    m_fUnk18 = a_fValue - (TFLOAT)m_iUnk74 * 0.5f;
+    m_fX = a_fValue - (TFLOAT)m_iFrameWidth * 0.5f;
 }
 
 // An unread int-to-float conversion constant, from another removed function.
 static TSTRIPPED TFLOAT ABarHudElement_StrippedToFloat(TINT a_iValue) { return (TFLOAT)a_iValue; }
 
-void ABarHudElement::SetY(TFLOAT a_fValue) { m_fUnk1C = a_fValue; }
-void ABarHudElement::SetBarScaleX(TFLOAT a_fValue) { m_fUnk7C = a_fValue; }
-void ABarHudElement::SetBarScaleY(TFLOAT a_fValue) { m_fUnk80 = a_fValue; }
-void ABarHudElement::SetFrameScaleX(TFLOAT a_fValue) { m_fUnk84 = a_fValue; }
-void ABarHudElement::SetFrameScaleY(TFLOAT a_fValue) { m_fUnk88 = a_fValue; }
+void ABarHudElement::SetY(TFLOAT a_fValue) { m_fY = a_fValue; }
+void ABarHudElement::SetBarScaleX(TFLOAT a_fValue) { m_fFrameWidthScale = a_fValue; }
+void ABarHudElement::SetBarScaleY(TFLOAT a_fValue) { m_fBarWidthScale = a_fValue; }
+void ABarHudElement::SetFrameScaleX(TFLOAT a_fValue) { m_fFrameHeightScale = a_fValue; }
+void ABarHudElement::SetFrameScaleY(TFLOAT a_fValue) { m_fBarHeightScale = a_fValue; }
 
 void ABarHudElement::SetFrameColour(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4)
 {
@@ -92,7 +92,7 @@ void ABarHudElement::ResetColours()
 
 void ABarHudElement::SetFlashing(TINT a_iValue)
 {
-    m_iUnk20 = a_iValue;
+    m_iFlashing = a_iValue;
     if (a_iValue == 0) {
         ResetBarColour();
         m_oColour90.m_uiAlpha = (TUINT8)a_iValue;
@@ -131,7 +131,7 @@ void ABarHudElement::UpdateFadeOut()
     m_oColour90.Get(f, f1, f2, f3);
     TFLOAT fLow, fLow1, fLow2, fLow3;
     m_oColour8C.Get(fLow, fLow1, fLow2, fLow3);
-    if (m_fUnkA4 > m_fUnkA0) {
+    if (m_fShownTime > m_fFadeDelay) {
         f = f - 0.02f;
         fLow = fLow - 0.02f;
         TMath::Clip(f, 0.0f, 1.0f);
@@ -151,9 +151,9 @@ void ABarHudElement::SetShown(TINT a_iValue)
         ResetColours();
     } else {
         m_oColour8C.m_uiAlpha = m_oColour90.m_uiAlpha = 0;
-        m_iUnk20 = m_iUnk9C = 0;
+        m_iFlashing = m_iFadingOut = 0;
     }
-    m_iUnkA8 = a_iValue;
+    m_iShown = a_iValue;
 }
 
 void ABarHudElement::OnDetach()
@@ -163,7 +163,7 @@ void ABarHudElement::OnDetach()
 TBOOL ABarHudElement::Show()
 {
     AGUIScreenView *pUnk = AGUISystemView::ms_pSingleton->m_pUnk4;
-    m_oListener.Connect(&pUnk->m_oUnkC0, this, DrawCallback, 0);
+    m_oListener.Connect(&pUnk->m_oDrawEmitter, this, DrawCallback, 0);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
 }
@@ -184,16 +184,16 @@ TBOOL ABarHudElement::Draw(void *a_pOwner, TINT *a_pData)
     if (*a_pData != 0)
         return TTRUE;
     TGUIDisplayContext *pContext = ((AGUISystemView *)a_pOwner)->m_pUnkCC;
-    if (m_iUnk20 == 1 && m_iUnkA8 == 1)
+    if (m_iFlashing == 1 && m_iShown == 1)
         UpdateFlash();
-    if (m_iUnk9C == 1)
+    if (m_iFadingOut == 1)
         UpdateFadeOut();
-    m_iUnk74 = (TINT)((TFLOAT)m_iUnk64 * m_fUnk7C);
-    m_iUnk6C = (TINT)((TFLOAT)m_iUnk5C * m_fUnk84);
-    m_iUnk78 = (TINT)((TFLOAT)m_iUnk68 * m_fUnk80);
-    m_iUnk70 = (TINT)((TFLOAT)m_iUnk60 * m_fUnk88);
-    m_oRect3C.Set((TINT)m_fUnk18, (TINT)m_fUnk1C, m_iUnk74, m_iUnk6C);
-    m_oRect4C.Set((TINT)m_fUnk18, (TINT)m_fUnk1C, m_iUnk78, m_iUnk70);
+    m_iFrameWidth = (TINT)((TFLOAT)m_iFrameBaseWidth * m_fFrameWidthScale);
+    m_iFrameHeight = (TINT)((TFLOAT)m_iFrameBaseHeight * m_fFrameHeightScale);
+    m_iBarWidth = (TINT)((TFLOAT)m_iBarBaseWidth * m_fBarWidthScale);
+    m_iBarHeight = (TINT)((TFLOAT)m_iBarBaseHeight * m_fBarHeightScale);
+    m_oRect3C.Set((TINT)m_fX, (TINT)m_fY, m_iFrameWidth, m_iFrameHeight);
+    m_oRect4C.Set((TINT)m_fX, (TINT)m_fY, m_iBarWidth, m_iBarHeight);
     pContext->DrawFilledRectangle(m_oRect3C, m_oColour8C);
     pContext->DrawFilledRectangle(m_oRect4C, m_oColour90);
     return TTRUE;
@@ -201,8 +201,8 @@ TBOOL ABarHudElement::Draw(void *a_pOwner, TINT *a_pData)
 
 void ABarHudElement::Update(TFLOAT a_fDeltaTime)
 {
-    TFLOAT f = m_fUnkA4 + a_fDeltaTime;
-    m_fUnkA4 = f;
+    TFLOAT f = m_fShownTime + a_fDeltaTime;
+    m_fShownTime = f;
     f = GetScreenX();
     SetCentreX(f);
     f = GetScreenY();

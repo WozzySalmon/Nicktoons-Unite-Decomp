@@ -38,7 +38,7 @@ void AGoddardISDSchedule::InitialiseClass()
 };
 
     const void *pList = s_aiGoddardTasks;
-    g_oUnk80128E84.m_iUnk0 = 0x4A;
+    g_oUnk80128E84.m_iFirstId = 0x4A;
     g_oUnk80128E84.Get(0x4B)->SetSchedule(0x4B, s_aPulseTasks, 4, pList, 9, "GoddardISD_PulseAttack");
     g_oUnk80128E84.Get(0x4C)->SetSchedule(0x4C, s_aBeamTasks, 4, pList, 9, "GoddardISD_BeamAttack");
     g_oUnk80128E84.Get(0x4D)->SetSchedule(0x4D, s_aClawTasks, 4, pList, 9, "GoddardISD_ClawAttack");
@@ -57,7 +57,7 @@ TBOOL AGoddardISDSchedule::StartTask(TINT a_iUnk)
     case 0x73:
     case 0x74:
     case 0x75:
-        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, a_iUnk);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, a_iUnk);
     case 0xB:
         OnTaskFinished(0xB, 0);
         return TTRUE;
@@ -100,7 +100,7 @@ void AGoddardISDSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
     switch (a_iUnk) {
     case 0x73: {
         ANTCharEntity &oEntity = *static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pOwner));
-        static_cast<AGoddardISD &>(oEntity).m_iUnk400 = 0;
+        static_cast<AGoddardISD &>(oEntity).m_iClawActive = 0;
         break;
     }
     case 0x10: {
@@ -132,8 +132,8 @@ TFLOAT AGoddardISDSchedule::GetAttackWaitTime()
 void *AGoddardISDSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80128E84.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk80128E84.m_iUnk0 + 4);
+    if (a_iUnk >= g_oUnk80128E84.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk80128E84.m_iFirstId + 4);
     if (bInRange)
         return g_oUnk80128E84.Get(a_iUnk);
     return AEnemySchedule::GetScheduleData(a_iUnk);

@@ -42,10 +42,10 @@ void ATriggerCounter::ProcessParams(AEntityParams *a_pProperties)
     m_iStartCounter = m_iCounter;
     a_pProperties->GetIntAsBool(m_bShowCounterHud, "ShowCounterHud");
     AEntityParam *pProperty = a_pProperties->FindParam("StartTargets");
-    if (pProperty && pProperty->m_iUnk08 == 7) {
-        const TCHAR **pNames = pProperty->m_pUnk10;
+    if (pProperty && pProperty->m_iType == 7) {
+        const TCHAR **pNames = pProperty->m_pNames;
         TINT iCount = 0;
-        while (iCount < pProperty->m_iUnk0C && iCount + 1 <= 0x20) {
+        while (iCount < pProperty->m_iCount && iCount + 1 <= 0x20) {
             m_aStartTargets[iCount] = pNames[iCount];
             iCount++;
         }
@@ -84,7 +84,7 @@ void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
             ASubquestItemManager::ms_pSingleton->m_iCurrentItem = m_iCounterType;
             ASubquestItemManager::ms_pSingleton->ClearTokens();
             if (m_bShowCounterHud) {
-                AWorldStateView::ms_pSingleton->m_pUnk60->ShowComplete(0);
+                AWorldStateView::ms_pSingleton->m_pCounter->ShowComplete(0);
                 ShowCounterHud(1);
             }
             TINT i = 0;
@@ -109,15 +109,15 @@ void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         if (i < 16)
             m_astrTriggerNames[i] = TPString8(a_pUnk->m_strEntityName).GetString();
         m_iCounter--;
-        APlayerManager::ms_pSingleton->GetPlayer(0)->m_iUnk4DC++;
+        APlayerManager::ms_pSingleton->GetPlayer(0)->m_iTokens++;
         if (m_bShowCounterHud)
-            AWorldStateView::ms_pSingleton->m_pUnk60->UpdateCounter();
+            AWorldStateView::ms_pSingleton->m_pCounter->UpdateCounter();
         if (m_iCounter == 0) {
             ATriggerUtil::TriggerAllTargets(this);
             if (!HasHud())
                 ShowCounterHud(0);
             else if (m_bShowCounterHud)
-                AWorldStateView::ms_pSingleton->m_pUnk60->ShowComplete(1);
+                AWorldStateView::ms_pSingleton->m_pCounter->ShowComplete(1);
         }
     }
 }
@@ -142,7 +142,7 @@ TBOOL ATriggerCounter::HasHud()
 void ATriggerCounter::ShowCounterHud(TBOOL a_bShow)
 {
     m_bShowCounterHud = a_bShow;
-    ACounterHudElement *pHud = AWorldStateView::ms_pSingleton->m_pUnk60;
+    ACounterHudElement *pHud = AWorldStateView::ms_pSingleton->m_pCounter;
     if (a_bShow) {
         pHud->UpdateCounter();
         pHud->ShowCounter(1);

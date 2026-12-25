@@ -97,7 +97,7 @@ void AModelManager::UnloadAll()
     while (it != m_oModels.End()) {
         oCurrent = it;
         ++it;
-        while (oCurrent->m_Second->m_iUnk4C != 0)
+        while (oCurrent->m_Second->m_iFromFile != 0)
             ;
         DeleteModel(oCurrent->m_Second);
     }
@@ -212,7 +212,7 @@ void AModelManager::UnloadModel(const TString8 &a_rName)
             // Spin until the entry's load is done (the original's do-while:
             // an empty while puts a redundant test in front of the loop).
             do {
-            } while (pEntry->m_iUnk4C != 0);
+            } while (pEntry->m_iFromFile != 0);
             DeleteModel(pEntry);
             m_oModels.Remove(it);
         }
@@ -226,7 +226,7 @@ void AModelManager::Update(TFLOAT a_fUnk)
     it = m_oModels.Begin();
     oEnd = m_oModels.End();
     while (it != oEnd) {
-        if (it->m_Second->m_iUnk4C == 0)
+        if (it->m_Second->m_iFromFile == 0)
             it->m_Second->UpdateInstances(a_fUnk);
         ++it;
     }
@@ -241,14 +241,14 @@ void AModelManager::Render()
     oEnd = m_oModels.End();
     while (it != oEnd) {
         AModel *pEntry = it->m_Second;
-        if (pEntry->m_iUnk4C == 0 && pEntry->m_iUnk48 == 1)
+        if (pEntry->m_iFromFile == 0 && pEntry->m_iUsed == 1)
             pEntry->RenderInstances();
         ++it;
     }
     it = m_oModels.Begin();
     while (it != oEnd) {
         AModel *pEntry = it->m_Second;
-        if (pEntry->m_iUnk4C == 0 && pEntry->m_iUnk48 == 0)
+        if (pEntry->m_iFromFile == 0 && pEntry->m_iUsed == 0)
             pEntry->RenderInstances();
         ++it;
     }

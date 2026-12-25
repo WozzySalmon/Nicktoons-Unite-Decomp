@@ -18,9 +18,9 @@ TDEFINE_CLASS(ACrystalFireCrack, ACrystal, 0x10000, 16);
 ACrystalFireCrack::ACrystalFireCrack()
     : ACrystal(0.0f, 1.0f)
 {
-    m_oUnk100.AddKey(8.0f, 1.0f);
-    m_oUnk100.AddKey(-0.75f, 0.0f);
-    m_oUnk144.AddKey(-1.0f, 0.0f);
+    m_oGrowScale.AddKey(8.0f, 1.0f);
+    m_oGrowScale.AddKey(-0.75f, 0.0f);
+    m_oOpacity.AddKey(-1.0f, 0.0f);
 }
 
 void ACrystalFireCrack::LoadModel(const TString8 &a_rModelName)
@@ -49,8 +49,8 @@ void ACrystalFireCrack::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirec
 void ACrystalFireCrack::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iActive) {
-        AKeyframedValue *pUnk144 = &m_oUnk144;
-        AKeyframedValue *pUnk100 = &m_oUnk100;
+        AKeyframedValue *pUnk144 = &m_oOpacity;
+        AKeyframedValue *pUnk100 = &m_oGrowScale;
 
         pUnk144->Update(a_fDeltaTime);
         m_oStaticMesh.m_fOpacity = pUnk144->m_fValue;

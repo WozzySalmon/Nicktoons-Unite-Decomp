@@ -63,14 +63,14 @@ void T2GUITextureSectionManager::CreateMaterials()
                 pSection->m_pMaterial = (T2GUIMaterial *)pMaterial;
                 TFLOAT fInvWidth = 1.0f / (TFLOAT)pRenderer->GetWidth(pMaterial);
                 TFLOAT fInvHeight = 1.0f / (TFLOAT)pRenderer->GetHeight(pSection->m_pMaterial);
-                pSection->m_fUnk1C = (TFLOAT)pSection->m_iLeft * fInvWidth;
-                pSection->m_fUnk20 = (TFLOAT)pSection->m_iTop * fInvHeight;
-                pSection->m_fUnk24 = (TFLOAT)pSection->m_iRight * fInvWidth;
-                pSection->m_fUnk28 = (TFLOAT)pSection->m_iTop * fInvHeight;
-                pSection->m_fUnk2C = (TFLOAT)pSection->m_iRight * fInvWidth;
-                pSection->m_fUnk30 = (TFLOAT)pSection->m_iBottom * fInvHeight;
-                pSection->m_fUnk34 = (TFLOAT)pSection->m_iLeft * fInvWidth;
-                pSection->m_fUnk38 = (TFLOAT)pSection->m_iBottom * fInvHeight;
+                pSection->m_fU0 = (TFLOAT)pSection->m_iLeft * fInvWidth;
+                pSection->m_fV0 = (TFLOAT)pSection->m_iTop * fInvHeight;
+                pSection->m_fU1 = (TFLOAT)pSection->m_iRight * fInvWidth;
+                pSection->m_fV1 = (TFLOAT)pSection->m_iTop * fInvHeight;
+                pSection->m_fU2 = (TFLOAT)pSection->m_iRight * fInvWidth;
+                pSection->m_fV2 = (TFLOAT)pSection->m_iBottom * fInvHeight;
+                pSection->m_fU3 = (TFLOAT)pSection->m_iLeft * fInvWidth;
+                pSection->m_fV3 = (TFLOAT)pSection->m_iBottom * fInvHeight;
             }
         }
         pSection++;
@@ -107,14 +107,14 @@ void T2GUITextureSectionManager::UpdateMaterials()
                 pSection->m_pMaterial = (T2GUIMaterial *)pMaterial;
                 TFLOAT fInvWidth = 1.0f / (TFLOAT)pRenderer->GetWidth(pMaterial);
                 TFLOAT fInvHeight = 1.0f / (TFLOAT)pRenderer->GetHeight(pSection->m_pMaterial);
-                pSection->m_fUnk1C = (TFLOAT)pSection->m_iLeft * fInvWidth;
-                pSection->m_fUnk20 = (TFLOAT)pSection->m_iTop * fInvHeight;
-                pSection->m_fUnk24 = (TFLOAT)pSection->m_iRight * fInvWidth;
-                pSection->m_fUnk28 = (TFLOAT)pSection->m_iTop * fInvHeight;
-                pSection->m_fUnk2C = (TFLOAT)pSection->m_iRight * fInvWidth;
-                pSection->m_fUnk30 = (TFLOAT)pSection->m_iBottom * fInvHeight;
-                pSection->m_fUnk34 = (TFLOAT)pSection->m_iLeft * fInvWidth;
-                pSection->m_fUnk38 = (TFLOAT)pSection->m_iBottom * fInvHeight;
+                pSection->m_fU0 = (TFLOAT)pSection->m_iLeft * fInvWidth;
+                pSection->m_fV0 = (TFLOAT)pSection->m_iTop * fInvHeight;
+                pSection->m_fU1 = (TFLOAT)pSection->m_iRight * fInvWidth;
+                pSection->m_fV1 = (TFLOAT)pSection->m_iTop * fInvHeight;
+                pSection->m_fU2 = (TFLOAT)pSection->m_iRight * fInvWidth;
+                pSection->m_fV2 = (TFLOAT)pSection->m_iBottom * fInvHeight;
+                pSection->m_fU3 = (TFLOAT)pSection->m_iLeft * fInvWidth;
+                pSection->m_fV3 = (TFLOAT)pSection->m_iBottom * fInvHeight;
             }
             pSection++;
         }

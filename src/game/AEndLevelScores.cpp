@@ -32,26 +32,26 @@ AEndLevelScores::AEndLevelScores(TFLOAT a_fSpacing)
     pEntry = &m_aEntries[0];
     pEntry->m_pPlayer = GetPlayer(0);
     if (pEntry->m_pPlayer) {
-        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_iPlayerIndex);
-        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iCharacterId);
+        pEntry->m_fPlayerScale = GetScale(pEntry->m_pPlayer->m_iPlayerIndex);
+        pEntry->m_iTokens = GetTokens(pEntry->m_pPlayer->m_iCharacterId);
     }
     pEntry = &m_aEntries[1];
     pEntry->m_pPlayer = GetPlayer(1);
     if (pEntry->m_pPlayer) {
-        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_iPlayerIndex);
-        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iCharacterId);
+        pEntry->m_fPlayerScale = GetScale(pEntry->m_pPlayer->m_iPlayerIndex);
+        pEntry->m_iTokens = GetTokens(pEntry->m_pPlayer->m_iCharacterId);
     }
     pEntry = &m_aEntries[2];
     pEntry->m_pPlayer = GetPlayer(2);
     if (pEntry->m_pPlayer) {
-        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_iPlayerIndex);
-        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iCharacterId);
+        pEntry->m_fPlayerScale = GetScale(pEntry->m_pPlayer->m_iPlayerIndex);
+        pEntry->m_iTokens = GetTokens(pEntry->m_pPlayer->m_iCharacterId);
     }
     pEntry = &m_aEntries[3];
     pEntry->m_pPlayer = GetPlayer(3);
     if (pEntry->m_pPlayer) {
-        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_iPlayerIndex);
-        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iCharacterId);
+        pEntry->m_fPlayerScale = GetScale(pEntry->m_pPlayer->m_iPlayerIndex);
+        pEntry->m_iTokens = GetTokens(pEntry->m_pPlayer->m_iCharacterId);
     }
 
     CreateItems();
@@ -76,14 +76,14 @@ void AEndLevelScores::CreateItems()
         TINT iBest = i + 1;
         TINT iBestValue = -1;
         for (TINT j = i + 1; j < 4; j++) {
-            if (m_aEntries[j].m_iUnk8 > iBestValue) {
-                iBestValue = m_aEntries[j].m_iUnk8;
+            if (m_aEntries[j].m_iTokens > iBestValue) {
+                iBestValue = m_aEntries[j].m_iTokens;
                 iBest = j;
             }
         }
         Entry &rEntry = m_aEntries[i];
         Entry &rBest = m_aEntries[iBest];
-        if (rBest.m_iUnk8 > rEntry.m_iUnk8) {
+        if (rBest.m_iTokens > rEntry.m_iTokens) {
             Entry oTemp;
             oTemp = rEntry;
             rEntry = rBest;
@@ -93,7 +93,7 @@ void AEndLevelScores::CreateItems()
 
     for (TINT k = 0; k < 4; k++) {
         if (m_aEntries[k].m_pPlayer) {
-            AEndLevelScoreRow *pItem = new AEndLevelScoreRow(m_aEntries[k].m_pPlayer, m_aEntries[k].m_fUnk4, m_aEntries[k].m_iUnk8);
+            AEndLevelScoreRow *pItem = new AEndLevelScoreRow(m_aEntries[k].m_pPlayer, m_aEntries[k].m_fPlayerScale, m_aEntries[k].m_iTokens);
             pItem->SetAttachment(6, 0);
             m_oItems.PushBack(pItem);
         }

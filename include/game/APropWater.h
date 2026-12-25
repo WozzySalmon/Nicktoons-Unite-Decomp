@@ -73,9 +73,9 @@ public:
     TFLOAT m_fLevelSpeed; // 0x158: height gained or lost per second
     TINT m_iToggle;                    // 0x15C: toggle
     TINT m_iFrozen;                    // 0x160: frozen
-    ALinearPair m_oUnk164;             // 0x164
+    ALinearPair m_oSurfaceScroll;             // 0x164
     TRef<AModelInstance> m_aRef178[3];  // 0x178
-    ALinearPair m_aUnk184[3];          // 0x184
+    ALinearPair m_aLayerScrolls[3];          // 0x184
 }; // 0x1C0
 
 #endif

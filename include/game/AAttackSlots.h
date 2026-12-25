@@ -12,10 +12,10 @@
 class AAttackSlots {
 public:
     struct Entry {
-        Entry() : m_vUnk00(TVector4::VEC_ZERO), m_fUnk10(0.0f), m_pOwner(TNULL) {}
+        Entry() : m_vPosition(TVector4::VEC_ZERO), m_fTakenTime(0.0f), m_pOwner(TNULL) {}
 
-        TVector4 m_vUnk00 __attribute__((aligned(16))); // 0x00
-        TFLOAT m_fUnk10;    // 0x10
+        TVector4 m_vPosition __attribute__((aligned(16))); // 0x00
+        TFLOAT m_fTakenTime;    // 0x10
         void *m_pOwner;     // 0x14: the entity holding the slot (AAIBehaviour passes its owner)
         TUINT8 m_aUnk18[8]; // 0x18..0x1F
     }; // 0x20

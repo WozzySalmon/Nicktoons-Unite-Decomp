@@ -33,9 +33,9 @@ TDEFINE_CLASS(APropTutorial, AWorldPropAnimated, 0x10000, 16);
 
 APropTutorial::APropTutorial()
     : AWorldPropAnimated(TPString8::Create(TStringPools::GetTPString8Pool(), "QuestionMark")),
-      m_oUnk1F0(0.1f, 0.016f, 30.0f)
+      m_oBob(0.1f, 0.016f, 30.0f)
 {
-    m_fUnk220 = 0.0f;
+    m_fHintTime = 0.0f;
     m_pMarkedEntity = 0;
     m_pFollowParticle = 0;
 
@@ -106,10 +106,10 @@ void APropTutorial::Tick(TFLOAT a_fDeltaTime)
     AGroundParticle *pObj = &m_oGroundParticle;
     TBOOL bUnk = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
     if (bUnk) {
-        AOscillatingValue *pGlow = &m_oUnk1F0;
+        AOscillatingValue *pGlow = &m_oBob;
         pGlow->Update(a_fDeltaTime);
 
-        TVector4 v = m_vUnk210;
+        TVector4 v = m_vBasePosition;
         v.y += pGlow->m_fValue;
 
         TMatrix44 m = GetTransform();
@@ -125,7 +125,7 @@ void APropTutorial::Tick(TFLOAT a_fDeltaTime)
     if (m_pMarkedEntity && TVector4::DistanceSq(m_pMarkedEntity->m_vTranslation, m_vTranslation) >= 25.0f) {
         m_pMarkedEntity = TNULL;
         AWorldStateView::ms_pSingleton->HideMessage();
-        m_fUnk220 = 0.0f;
+        m_fHintTime = 0.0f;
     }
 
     UpdateGlow();
@@ -166,11 +166,11 @@ void APropTutorial::UpdateGlow()
 
 void APropTutorial::SetPosition(const TVector4 &a_rcPosition)
 {
-    m_vUnk210 = a_rcPosition;
-    m_vUnk210.y += -0.35f;
+    m_vBasePosition = a_rcPosition;
+    m_vBasePosition.y += -0.35f;
 
-    TVector4 v = m_vUnk210;
-    v.y += m_oUnk1F0.m_fValue;
+    TVector4 v = m_vBasePosition;
+    v.y += m_oBob.m_fValue;
     AWorldPropAnimated::SetPosition(v);
 }
 
@@ -194,7 +194,7 @@ void APropTutorial::ShowHint()
         AHudData::ms_pSingleton->m_pMessageBox->m_fTutorialTime, 0);
 
     ASoundManagerView::ms_pSingleton->PlayCue(5);
-    m_fUnk220 = AHudData::ms_pSingleton->m_pMessageBox->m_fTutorialTime;
+    m_fHintTime = AHudData::ms_pSingleton->m_pMessageBox->m_fTutorialTime;
 }
 
 void APropTutorial::ProcessParams(AEntityParams *a_pProperties)

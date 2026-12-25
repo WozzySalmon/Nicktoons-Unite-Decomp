@@ -17,7 +17,7 @@ AVideoHudElement::~AVideoHudElement() {}
 
 TBOOL AVideoHudElement::Unk03() { return TTRUE; }
 void AVideoHudElement::Unk04() {}
-void AVideoHudElement::Show() { m_uiUnk0C = 1; }
-void AVideoHudElement::Hide() { m_uiUnk0C = 0; }
+void AVideoHudElement::Show() { m_uiShown = 1; }
+void AVideoHudElement::Hide() { m_uiShown = 0; }
 void AVideoHudElement::Unk07() {}
 void AVideoHudElement::Unk08() {}

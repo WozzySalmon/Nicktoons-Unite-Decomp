@@ -38,7 +38,7 @@ public:
     ALinearPair m_oUnk150;           // 0x150
     ALinearPair m_oUnk164;           // 0x164
     TINT m_aiDummyBones[4];               // 0x178..0x184: "dummy0%d" bones
-    TFLOAT m_fUnk188;                 // 0x188
+    TFLOAT m_fFlickerTime;                 // 0x188
     TUINT8 m_aUnk18C[4];              // 0x18C..0x18F
 };
 

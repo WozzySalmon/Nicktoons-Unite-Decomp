@@ -16,7 +16,7 @@
 TDEFINE_CLASS(AWeaponUpgradeState, ANTGameState, 0, 4);
 
 AWeaponUpgradeState::AWeaponUpgradeState()
-    : m_pMetalBackground(TNULL), m_pUnk5C(TNULL), m_pPanel(TNULL), m_iUnk64(0), m_iPage(2), m_fUpgradeMeter(0.0f), m_iLastPage(2), m_iSavedHudFlags(0)
+    : m_pMetalBackground(TNULL), m_pBackground(TNULL), m_pPanel(TNULL), m_iUnk64(0), m_iPage(2), m_fUpgradeMeter(0.0f), m_iLastPage(2), m_iSavedHudFlags(0)
 {
     TBOOL bCreated = TTRUE;
     if (APlayerManager::ms_pSingleton == TNULL)
@@ -49,14 +49,14 @@ TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
 
-    if (m_pUnk5C != TNULL) {
+    if (m_pBackground != TNULL) {
         m_fUpgradeMeter += 2.0f * a_fDeltaTime;
         Unk7F28FBE8(&m_fUpgradeMeter);
 
         TFLOAT fValue = (Unk7F312390(m_fUpgradeMeter) + 1.0f) * 0.5f;
         TFLOAT fFloor = 0.2f;
         fValue = TMath::Max(fFloor, fValue);
-        m_pUnk5C->m_iColour = Unk7F211480Colour(fValue, 1.0f, fValue, 1.0f);
+        m_pBackground->m_iColour = Unk7F211480Colour(fValue, 1.0f, fValue, 1.0f);
     }
 
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -74,9 +74,9 @@ void AWeaponUpgradeState::OnInsertion()
     m_pMetalBackground->CreateMetalBackground();
     g_pT2GUI->m_pRootElement->AddChildHead(m_pMetalBackground);
 
-    m_pUnk5C = new T2GUIPolygon();
-    m_pUnk5C->CreateMetalOverlay(&m_fUpgradeMeter);
-    g_pT2GUI->m_pRootElement->InsertChildAfter(m_pUnk5C, m_pMetalBackground);
+    m_pBackground = new T2GUIPolygon();
+    m_pBackground->CreateMetalOverlay(&m_fUpgradeMeter);
+    g_pT2GUI->m_pRootElement->InsertChildAfter(m_pBackground, m_pMetalBackground);
 
     m_pPanel = new TUnk7F1D06E4(this);
 
@@ -88,12 +88,12 @@ void AWeaponUpgradeState::OnInsertion()
     m_iSavedHudFlags = (TINT)AWorldStateView::ms_pSingleton->m_HUDParams.m_uiFlags;
     AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(0);
 
-    AMusicManager::ms_pSingleton->m_iUnk44 = 0;
+    AMusicManager::ms_pSingleton->m_iPlaysNext = 0;
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame"), 1);
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"), 1);
 
     if (AAnimatableObjectManagerView::IsSingletonCreated())
-        AAnimatableObjectManagerView::ms_pSingleton->m_iUnk14 = 1;
+        AAnimatableObjectManagerView::ms_pSingleton->m_iPaused = 1;
 
     AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();
     AWeaponManager::ms_pSingleton->SaveState();
@@ -109,10 +109,10 @@ void AWeaponUpgradeState::OnRemoval()
         m_pMetalBackground = TNULL;
     }
 
-    if (m_pUnk5C != TNULL) {
-        m_pUnk5C->RemoveFromParent();
-        delete m_pUnk5C;
-        m_pUnk5C = TNULL;
+    if (m_pBackground != TNULL) {
+        m_pBackground->RemoveFromParent();
+        delete m_pBackground;
+        m_pBackground = TNULL;
     }
 
     if (m_pPanel != TNULL) {
@@ -123,19 +123,19 @@ void AWeaponUpgradeState::OnRemoval()
 
     AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(m_iSavedHudFlags);
 
-    AMusicManager::ms_pSingleton->m_iUnk44 = 1;
+    AMusicManager::ms_pSingleton->m_iPlaysNext = 1;
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame"), 0);
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"), 0);
 
     if (AAnimatableObjectManagerView::IsSingletonCreated())
-        AAnimatableObjectManagerView::ms_pSingleton->m_iUnk14 = 0;
+        AAnimatableObjectManagerView::ms_pSingleton->m_iPaused = 0;
 
     AGameState::OnRemoval();
 }
 
 void AWeaponUpgradeState::OnActivate()
 {
-    AGUISystemView::ms_pSingleton->m_iUnkD0 = 2;
+    AGUISystemView::ms_pSingleton->m_iVisibilityMask = 2;
     AGameState::OnActivate();
     g_oTheApp.SetUnk74(0);
 }

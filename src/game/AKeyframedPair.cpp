@@ -40,6 +40,6 @@ void AKeyframedPair::Update(TFLOAT a_fDelta)
         m_fElapsed -= m_fDuration;
         m_iIndex = (m_iIndex + 1) % m_oVector.Size();
     }
-    m_fUnk0 = m_oVector.At(m_iIndex).m_fFirst;
-    m_fUnk4 = m_oVector.At(m_iIndex).m_fSecond;
+    m_fValue1 = m_oVector.At(m_iIndex).m_fFirst;
+    m_fValue2 = m_oVector.At(m_iIndex).m_fSecond;
 }

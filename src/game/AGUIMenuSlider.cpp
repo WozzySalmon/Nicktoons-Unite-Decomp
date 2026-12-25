@@ -19,10 +19,10 @@ AGUIMenuSlider::AGUIMenuSlider()
     m_pTrack = TNULL;
     m_pTrackEnds = TNULL;
     m_pTrackRightEnd = TNULL;
-    m_fUnk8C = 0.0f;
+    m_fEntryMargin = 0.0f;
     m_iSelected = 0;
     m_fTrackLength = 0.0f;
-    m_fUnk98 = 0.0f;
+    m_fKnobHeight = 0.0f;
     m_fValue = 0.0f;
 }
 
@@ -97,16 +97,16 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
 {
     TFLOAT fHeight = a_pRecord->m_pFont->GetLineHeight() * a_pRecord->m_fScale;
     m_pFont = a_pRecord->m_pFont;
-    m_iKnobSelectedColour = a_pRecord->m_uiUnk24;
-    m_iKnobColour = a_pRecord->m_uiUnk1C;
+    m_iKnobSelectedColour = a_pRecord->m_uiKnobSelectedColour;
+    m_iKnobColour = a_pRecord->m_uiKnobColour;
     AGUIPictureEntryRecord oBar;
     oBar.m_pMaterial = a_pRecord->m_pSection00;
-    oBar.m_uiColour = a_pRecord->m_uiUnk28;
-    oBar.m_fWidth = a_pRecord->m_fUnk30;
+    oBar.m_uiColour = a_pRecord->m_uiBarColour;
+    oBar.m_fWidth = a_pRecord->m_fBarWidth;
     oBar.m_fHeight = fHeight;
     CreatePicture(&oBar);
     m_wszLabel = TStringManager::String16Duplicate(a_pRecord->m_wszLabel, -1);
-    m_fUnk8C = a_pRecord->m_fUnk14;
+    m_fEntryMargin = a_pRecord->m_fMargin;
 
     m_pTrack = new AGUIPicture();
     m_pTrack->SetSize(a_pRecord->m_pSection08->GetWidth(), a_pRecord->m_pSection08->GetHeight());
@@ -144,10 +144,10 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     TFLOAT fKnobWidth, fKnobHeight;
     m_pKnob->GetPicture()->GetDimensions(fKnobWidth, fKnobHeight);
     m_fTrackLength = fTrackWidth;
-    m_fUnk98 = fKnobHeight;
-    if (a_pRecord->m_fUnk30 != -1.0f) {
-        m_pTrack->GetPicture()->SetDimensions(a_pRecord->m_fUnk2C, fTrackHeight);
-        m_fTrackLength = a_pRecord->m_fUnk2C;
+    m_fKnobHeight = fKnobHeight;
+    if (a_pRecord->m_fBarWidth != -1.0f) {
+        m_pTrack->GetPicture()->SetDimensions(a_pRecord->m_fTrackLength, fTrackHeight);
+        m_fTrackLength = a_pRecord->m_fTrackLength;
     }
 
     TFLOAT fLeftWidth, fLeftHeight;
@@ -158,7 +158,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     m_pTrack->GetDimensions(fWidth, fBarHeight);
 
     m_pTrackHolder = new T2GUIRectangle();
-    m_pTrackHolder->Create(fLeftWidth + fWidth + fRightWidth, m_fUnk98);
+    m_pTrackHolder->Create(fLeftWidth + fWidth + fRightWidth, m_fKnobHeight);
     TFLOAT fKnobStart = 0.0f;
     m_pTrackHolder->SetAttachment(3, 3);
     m_pTrackHolder->m_uiFlags |= 1;
@@ -168,7 +168,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     m_fKnobMin = fKnobStart;
     m_fKnobMax = fWidth;
 
-    TFLOAT fLabelWidth = a_pRecord->m_fUnk30 * AHudData::ms_pSingleton->m_pMenu->m_fUnk08;
+    TFLOAT fLabelWidth = a_pRecord->m_fBarWidth * AHudData::ms_pSingleton->m_pMenu->m_fUnk08;
     m_pLabelHolder = new T2GUIRectangle();
     m_pLabelHolder->Create(fLabelWidth, fHeight);
     m_pLabelHolder->m_iColour = 0;
@@ -181,11 +181,11 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
         oText.m_pFont = a_pRecord->m_pFont;
         oText.m_wszText = m_wszLabel;
         oText.m_fWidth = a_pRecord->m_pFont->GetWidth(m_wszLabel, 1.0f);
-        oText.m_uiUnk20 = a_pRecord->m_uiUnk24;
-        oText.m_uiUnk14 = a_pRecord->m_uiUnk18;
-        oText.m_uiUnk18 = a_pRecord->m_uiUnk1C;
-        oText.m_uiUnk1C = a_pRecord->m_uiUnk20;
-        oText.m_fScale = a_pRecord->m_fUnk44;
+        oText.m_uiChosenColour = a_pRecord->m_uiKnobSelectedColour;
+        oText.m_uiSelectedColour = a_pRecord->m_uiUnk18;
+        oText.m_uiColour = a_pRecord->m_uiKnobColour;
+        oText.m_uiDisabledColour = a_pRecord->m_uiUnk20;
+        oText.m_fScale = a_pRecord->m_fTextScale;
         oText.m_fSelectedScale = a_pRecord->m_fScale;
         m_pLabel->Create(&oText);
         m_pLabel->SetAttachment(3, 3);
@@ -195,7 +195,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     m_pLabelHolder->AddChildTail(m_pLabel);
 
     m_pValueHolder = new T2GUIRectangle();
-    m_pValueHolder->Create(a_pRecord->m_fUnk30 * (1.0f - AHudData::ms_pSingleton->m_pMenu->m_fUnk08), fHeight);
+    m_pValueHolder->Create(a_pRecord->m_fBarWidth * (1.0f - AHudData::ms_pSingleton->m_pMenu->m_fUnk08), fHeight);
     m_pValueHolder->m_iColour = 0;
     m_pValueHolder->SetAttachment(5, 5);
     m_pValueHolder->m_uiFlags |= 1;
@@ -206,12 +206,12 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
         AGUIMenuButtonRecord oText;
         oText.m_pFont = a_pRecord->m_pFont;
         oText.m_wszText = m_wszValue;
-        oText.m_fWidth = a_pRecord->m_fUnk34;
-        oText.m_uiUnk20 = a_pRecord->m_uiUnk24;
-        oText.m_uiUnk14 = a_pRecord->m_uiUnk18;
-        oText.m_uiUnk18 = a_pRecord->m_uiUnk1C;
-        oText.m_uiUnk1C = a_pRecord->m_uiUnk20;
-        oText.m_fScale = a_pRecord->m_fUnk44;
+        oText.m_fWidth = a_pRecord->m_fTextWidth;
+        oText.m_uiChosenColour = a_pRecord->m_uiKnobSelectedColour;
+        oText.m_uiSelectedColour = a_pRecord->m_uiUnk18;
+        oText.m_uiColour = a_pRecord->m_uiKnobColour;
+        oText.m_uiDisabledColour = a_pRecord->m_uiUnk20;
+        oText.m_fScale = a_pRecord->m_fTextScale;
         oText.m_fSelectedScale = a_pRecord->m_fScale;
         m_pValueText->Create(&oText);
         m_pValueText->SetAttachment(5, 5);
@@ -221,7 +221,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     m_pValueHolder->AddChildTail(m_pValueText);
 
     m_pHolder = new T2GUIRectangle();
-    m_pHolder->Create(a_pRecord->m_fUnk30, fHeight);
+    m_pHolder->Create(a_pRecord->m_fBarWidth, fHeight);
     m_pHolder->SetAttachment(4, 4);
     m_pHolder->m_uiFlags |= 1;
     m_pHolder->m_iColour = 0;
@@ -263,10 +263,10 @@ void AGUIMenuSlider::SetEnabled(TBOOL a_bEnabled) { AGUIPictureEntry::SetEnabled
 void AGUIMenuSlider::Render() { AGUIPictureEntry::Render(); }
 
 
-TFLOAT AGUIMenuSlider::Unk17() { return m_fUnk8C; }
+TFLOAT AGUIMenuSlider::Unk17() { return m_fEntryMargin; }
 
 
-TFLOAT AGUIMenuSlider::Unk18() { return m_fUnk8C; }
+TFLOAT AGUIMenuSlider::Unk18() { return m_fEntryMargin; }
 
 
 void AGUIMenuSlider::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)

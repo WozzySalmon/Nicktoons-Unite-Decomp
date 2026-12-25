@@ -65,7 +65,7 @@ TColor lbl_8019750C __asm__("lbl_8019750C") = 0x7F;
 
 // The message box (include/game/AMessageBoxHudElement.h).
 AMessageBoxHudElement::AMessageBoxHudElement()
-    : AHudElement(0x40), m_iShown(0), m_fWidth(0.0f), m_fUnk2F4(50.0f)
+    : AHudElement(0x40), m_iShown(0), m_fWidth(0.0f), m_fTextY(50.0f)
 {
     FindSections();
     m_pTitle = TNULL;
@@ -211,8 +211,8 @@ void AMessageBoxHudElement::CreateBack(AMessageBoxBack *a_pBack)
         a_pBack->m_pElement = new T2GUIPolygon();
         a_pBack->m_pElement->CreateBuffers(4);
         a_pBack->m_pElement->m_pMaterial = a_pBack->m_pSection->GetMaterial();
-        a_pBack->m_fUnk44 = a_pBack->m_pSection->GetWidth();
-        a_pBack->m_fUnk44 = a_pBack->m_pSection->GetHeight();
+        a_pBack->m_fWidth = a_pBack->m_pSection->GetWidth();
+        a_pBack->m_fWidth = a_pBack->m_pSection->GetHeight();
         AttachBack(*a_pBack);
     }
 }
@@ -253,8 +253,8 @@ void AMessageBoxHudElement::LayOutFrame()
                                        pData->m_pMessageBox->m_fUnk2C,
                                    fHeight + pData->m_pMessageBox->m_fTop);
 
-    m_oFrame.m_oBack.m_vUnk0C.x = 0.0f;
-    m_oFrame.m_oBack.m_vUnk0C.y = 0.0f;
+    m_oFrame.m_oBack.m_vPosition.x = 0.0f;
+    m_oFrame.m_oBack.m_vPosition.y = 0.0f;
 
     TVector2 *pPositions = (TVector2 *)m_oFrame.m_oBack.m_pElement->m_pFloats54;
     TVector2 v0 = vTopLeft + TVector2(-pData->m_pMessageBox->m_fUnk08,
@@ -272,14 +272,14 @@ void AMessageBoxHudElement::LayOutFrame()
 
     T2GUITextureSection *pSection = m_oFrame.m_oBack.m_pSection;
     TFLOAT *pUVs = m_oFrame.m_oBack.m_pElement->m_pFloats58;
-    pUVs[0] = pSection->m_fUnk1C;
-    pUVs[1] = pSection->m_fUnk20;
-    pUVs[2] = pSection->m_fUnk24;
-    pUVs[3] = pSection->m_fUnk28;
-    pUVs[4] = pSection->m_fUnk34;
-    pUVs[5] = pSection->m_fUnk38;
-    pUVs[6] = pSection->m_fUnk2C;
-    pUVs[7] = pSection->m_fUnk30;
+    pUVs[0] = pSection->m_fU0;
+    pUVs[1] = pSection->m_fV0;
+    pUVs[2] = pSection->m_fU1;
+    pUVs[3] = pSection->m_fV1;
+    pUVs[4] = pSection->m_fU3;
+    pUVs[5] = pSection->m_fV3;
+    pUVs[6] = pSection->m_fU2;
+    pUVs[7] = pSection->m_fV2;
     m_oFrame.m_oBack.m_pElement->m_iSizeValid = 0;
 
     m_oFrame.m_oCorner0.m_vOffset = vTopLeft;
@@ -372,7 +372,7 @@ void AMessageBoxHudElement::PlacePiece(AMessageBoxPiece a_oPiece)
 void AMessageBoxHudElement::PlaceBack(AMessageBoxBack a_oBack)
 {
     if (a_oBack.m_pElement)
-        a_oBack.m_pElement->SetTransform(a_oBack.m_vUnk0C.x, a_oBack.m_vUnk0C.y, a_oBack.m_fUnk08);
+        a_oBack.m_pElement->SetTransform(a_oBack.m_vPosition.x, a_oBack.m_vPosition.y, a_oBack.m_fRotation);
 }
 
 void AMessageBoxHudElement::SetBoxText(const TWCHAR *a_wszText)
@@ -395,7 +395,7 @@ void AMessageBoxHudElement::SetText(const TWCHAR *a_wszText, TINT a_iPriority)
     TUnk8019565C30 *pHud = AHudData::ms_pSingleton->m_pMessageBox;
     TFLOAT fScreenWidth, fScreenHeight;
     AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
-    m_fUnk2F4 = 50.0f;
+    m_fTextY = 50.0f;
 
     switch (a_iPriority) {
         case 0:
@@ -407,7 +407,7 @@ void AMessageBoxHudElement::SetText(const TWCHAR *a_wszText, TINT a_iPriority)
                                          ((TINT)(pHud->m_fUnk50 * 255.0f) << 8) | 0xFF;
             TFLOAT fWidth, fHeight;
             m_pTitle->GetDimensions(fWidth, fHeight);
-            m_fUnk2F4 = fScreenHeight * 0.5f - fHeight * 0.5f - AHudData::ms_pSingleton->m_pMessageBox->m_fTop;
+            m_fTextY = fScreenHeight * 0.5f - fHeight * 0.5f - AHudData::ms_pSingleton->m_pMessageBox->m_fTop;
             break;
         }
         case -2000:
@@ -455,7 +455,7 @@ void AMessageBoxHudElement::UpdateTitleSize()
     TFLOAT fScreenWidth, fScreenHeight;
     AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
     m_fTitleX = fScreenWidth * 0.5f;
-    m_fTitleY = fScreenHeight - fHeight - m_fUnk2F4 - AHudData::ms_pSingleton->m_pMessageBox->m_fTop;
+    m_fTitleY = fScreenHeight - fHeight - m_fTextY - AHudData::ms_pSingleton->m_pMessageBox->m_fTop;
     m_pTitle->SetTransform(m_fTitleX, m_fTitleY, 0.0f);
 
     TFLOAT fX = m_fTitleX - fWidth * 0.5f;
@@ -499,7 +499,7 @@ void AMessageBoxHudElement::OnDetach()
 TBOOL AMessageBoxHudElement::Show()
 {
     AGUIScreenView *pScreen = AGUISystemView::ms_pSingleton->m_pUnk4;
-    m_oListener.Connect(&pScreen->m_oUnkC0, this, EventCallback, 0);
+    m_oListener.Connect(&pScreen->m_oDrawEmitter, this, EventCallback, 0);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
 }

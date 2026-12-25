@@ -21,7 +21,7 @@ public:
     TINT m_iGreen;    // 0x18
     TINT m_iBlue;    // 0x1C
     TINT m_iAlpha;    // 0x20
-    TUINT32 m_uiUnk24; // 0x24
+    TUINT32 m_uiBaseColour; // 0x24
     TUINT32 m_uiColour; // 0x28
 };
 

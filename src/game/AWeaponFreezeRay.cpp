@@ -24,7 +24,7 @@ TPString8Static g_oAWeaponFreezeRayName = "timmyfreeze";
 extern TPString8 g_strGloveSnowflake __asm__("g_strGloveSnowflake");
 
 AWeaponFreezeRay::AWeaponFreezeRay()
-    : m_pEffect20(TNULL), m_iUnk24(0)
+    : m_pEffect20(TNULL), m_iVisible(0)
 {
     m_pAnimatable = CreateModel(&g_oAWeaponFreezeRayName.m_oString);
     m_pAnimatable->GetModelRef()->Unk7F05D0AC();
@@ -74,11 +74,11 @@ void AWeaponFreezeRay::AttachTo(void *a_pUnk)
 
 void AWeaponFreezeRay::SetVisible(TBOOL a_bUnk)
 {
-    if (m_iUnk24 == a_bUnk)
+    if (m_iVisible == a_bUnk)
         return;
     m_pSnowflake->SetVisible(a_bUnk);
     m_pGlowModel->SetVisible(a_bUnk);
-    m_iUnk24 = a_bUnk;
+    m_iVisible = a_bUnk;
     if (a_bUnk) {
         TMatrix44 oMatrix;
         m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iNozzleBone, oMatrix);
@@ -169,4 +169,4 @@ TVector4 AWeaponFreezeRay::GetMuzzlePosition()
 
 inline TINT AWeaponFreezeRay::GetWeaponType() { return 0xF; }
 inline void *AWeaponFreezeRay::GetWeaponModel() { return m_pAnimatable; }
-inline TBOOL AWeaponFreezeRay::IsVisible() { return (TBOOL)m_iUnk24; }
+inline TBOOL AWeaponFreezeRay::IsVisible() { return (TBOOL)m_iVisible; }

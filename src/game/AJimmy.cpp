@@ -128,7 +128,7 @@ AJimmy::AJimmy()
     , m_iHandBone(-1)
     , m_iHeadBone(-1)
     , m_pShrinkGun(TNULL)
-    , m_fUnk55C(0.0f)
+    , m_fOverchargeTime(0.0f)
     , m_iUnk560(0)
     , m_fShrinkGunTime(0.0f)
 {
@@ -163,8 +163,8 @@ AJimmy::AJimmy()
     m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strActorName = "jimmy";
     AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
-    m_iUnk3BC = -1;
-    m_iUnk3CC = 0x82;
+    m_iIdleCue = -1;
+    m_iOutOfEnergyCue = 0x82;
     m_iVoiceCue = 0x8B;
 }
 
@@ -247,9 +247,9 @@ void AJimmy::Tick(TFLOAT a_fDeltaTime)
         m_pShrinkGun->GetAimDirection(vTarget);
         m_oComponents.m_pMotor->SetFacing(vTarget);
     }
-    if (m_fUnk55C > 0.0f) {
-        m_fUnk55C -= a_fDeltaTime;
-        if (m_fUnk55C <= 0.0f) {
+    if (m_fOverchargeTime > 0.0f) {
+        m_fOverchargeTime -= a_fDeltaTime;
+        if (m_fOverchargeTime <= 0.0f) {
             m_pShrinkGun->GetMaxTargets();
             SetState(7, -1.0f);
             m_oComponents.m_pMotor->StopImmediate();
@@ -259,7 +259,7 @@ void AJimmy::Tick(TFLOAT a_fDeltaTime)
     }
     if (GetState() == 0x89)
         m_oComponents.m_pMotor->SetMovementLocked(1);
-    if (m_pQuarterBackGear && m_pQuarterBackGear->m_bUnk14 == TTRUE && !m_pQuarterBackGear->HasEnergyLeft())
+    if (m_pQuarterBackGear && m_pQuarterBackGear->m_bRunning == TTRUE && !m_pQuarterBackGear->HasEnergyLeft())
         EndGearCharge(0);
     if (m_fShrinkGunTime > 0.0f) {
         m_fShrinkGunTime -= a_fDeltaTime;
@@ -303,7 +303,7 @@ void AJimmy::UpdateWeaponAttachments()
 
 void AJimmy::UpdateJumpStates(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk31C != 2) {
+    if (m_iAttackState != 2) {
         ANTCharEntity::UpdateJumpStates(a_fDeltaTime);
     }
 }
@@ -318,7 +318,7 @@ TBOOL AJimmy::SetWeapon(TINT a_iState)
     if (m_pPossessedCharacter != TNULL)
         EndPossession();
     if (m_pWeaponInUse != TNULL) {
-        if (m_pQuarterBackGear->m_iUnk24 == 1 && (a_iState == 1 || a_iState == 2)) {
+        if (m_pQuarterBackGear->m_iEquipped == 1 && (a_iState == 1 || a_iState == 2)) {
             if (m_pWeaponInUse == m_pShrinkGun)
                 m_pWeaponInUse->SetVisible(0);
         } else {
@@ -331,7 +331,7 @@ TBOOL AJimmy::SetWeapon(TINT a_iState)
         StopWeaponAnimations();
         if (m_iWeapon == 1 && m_pAnimD0->IsPlayingAnimation(g_strShrinkerCharged.m_oString)) {
             m_pAnimD0->StopAnimation(g_strShrinkerCharged.m_oString);
-            m_fUnk55C = 0.0f;
+            m_fOverchargeTime = 0.0f;
         }
     }
     switch (a_iState) {
@@ -346,7 +346,7 @@ TBOOL AJimmy::SetWeapon(TINT a_iState)
     case 1:
         m_pWeaponInUse = m_pShrinkGun;
         UpdateWeaponAttachments();
-        QueueVoice(0x87, AVoiceData::ms_pSingleton->m_pUnk0->m_fUnk10);
+        QueueVoice(0x87, AVoiceData::ms_pSingleton->m_pPlayers->m_fJimmyWeaponDelay);
         break;
     case 3:
         m_pWeaponInUse = m_pFlareGun;
@@ -406,11 +406,11 @@ void AJimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
                     TVector4 vTarget = m_pAttackTarget->m_vTranslation;
                     m_pFlareGun->FireFlare(vDirection, &vTarget);
                 }
-                m_pFlareGun->m_iUnk10 = 0;
+                m_pFlareGun->m_iCharged = 0;
                 bHandled = TTRUE;
             }
         } else if (g_strEndAirBlower.m_oString == pFrame->m_strName) {
-            m_iUnk31C = 0;
+            m_iAttackState = 0;
             bHandled = TTRUE;
             m_oComponents.m_pMotor->SetMaxSpeed(m_fMoveSpeed * m_fSpeedBoost + m_fMoveSpeed);
             ResetCharge();
@@ -451,8 +451,8 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     }
 
     if (pFrame->m_strName == g_strAirBlastCharging.m_oString) {
-        if (m_iUnk380 == 0) {
-            m_iUnk31C = 1;
+        if (m_iCharging == 0) {
+            m_iAttackState = 1;
             m_pAnimD0->PlayAnimation(g_strAirBlastFire.m_oString);
         } else {
             OnWeaponCharged();
@@ -469,7 +469,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         bHandled = TTRUE;
         PlayWeaponAnimation(GetState(), -1.0f);
     } else if (pFrame->m_strName == g_strQBackFire01.m_oString || pFrame->m_strName == g_strQBackFire02.m_oString) {
-        if (m_pQuarterBackGear->m_bUnk14 == TTRUE) {
+        if (m_pQuarterBackGear->m_bRunning == TTRUE) {
             bHandled = TTRUE;
             m_pAnimD0->PlayAnimation(g_strQBackFire02.m_oString);
         } else {
@@ -477,9 +477,9 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             bHandled = TTRUE;
         }
     } else if (pFrame->m_strName == g_strQBackCharging.m_oString) {
-        if (m_iUnk380 == 0) {
+        if (m_iCharging == 0) {
             if (m_iUnk560 == 0) {
-                m_iUnk31C = 1;
+                m_iAttackState = 1;
                 m_pQuarterBackGear->StopCharge();
                 m_pAnimD0->PlayAnimation(g_strQBackFire01.m_oString);
                 SetState(0x87, -1.0f);
@@ -500,13 +500,13 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         if (m_pAttackTarget != TNULL) {
             // The shrink gun ignores the vector.
             m_pShrinkGun->Fire(*(const TVector4 *)TNULL, TFALSE);
-            m_iUnk388 = 0;
+            m_iFiringShrinker = 0;
             m_pAttackTarget = TNULL;
         }
         bHandled = TTRUE;
         m_pAnimD0->PlayAnimation(g_strShrinkerFireLp.m_oString);
     } else if (pFrame->m_strName == g_strShrinkerFireLp.m_oString) {
-        m_iUnk31C = 0;
+        m_iAttackState = 0;
         bHandled = TTRUE;
         m_oComponents.m_pMotor->SetMaxSpeed(m_fMoveSpeed * m_fSpeedBoost + m_fMoveSpeed);
         SetWeapon(m_iNextWeapon);
@@ -516,28 +516,28 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         bHandled = TTRUE;
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         m_oComponents.m_pMotor->SetFaceVelocity(1);
-        m_iUnk31C = 0;
+        m_iAttackState = 0;
         ReturnToIdle(1);
         SetWeapon(m_iNextWeapon);
     } else if (pFrame->m_strName == g_strShrinkerCharging.m_oString) {
-        if (m_iUnk380 == 0 && m_pAttackTarget != TNULL) {
-            m_iUnk31C = 1;
+        if (m_iCharging == 0 && m_pAttackTarget != TNULL) {
+            m_iAttackState = 1;
             m_pAnimD0->PlayAnimation(g_strShrinkerFire.m_oString);
-            m_iUnk388 = 1;
+            m_iFiringShrinker = 1;
             SetState(0x84, -1.0f);
             m_oComponents.m_pMotor->StopImmediate();
             m_oComponents.m_pMotor->SetSteeringEnabled(0);
             m_oComponents.m_pMotor->SetFaceVelocity(0);
-        } else if (FindComponent<APlayerInputComponent>()->m_iShoulderHeld == 1) {
+        } else if (FindComponent<APlayerInputComponent>()->m_iActionHeld == 1) {
             OnWeaponCharged();
         }
         bHandled = TTRUE;
     } else if (pFrame->m_strName == g_strShrinkerCharged.m_oString) {
         if (!((AAnimatableObject *)a_pBreakpoint)->IsPlayingAnimation(g_strShrinkerOverload.m_oString) && m_pAttackTarget != TNULL) {
-            m_iUnk31C = 1;
+            m_iAttackState = 1;
             m_pAnimD0->PlayAnimation(g_strShrinkerFire.m_oString);
-            m_iUnk388 = 1;
-            m_fUnk55C = 0.0f;
+            m_iFiringShrinker = 1;
+            m_fOverchargeTime = 0.0f;
             SetState(0x84, -1.0f);
             m_oComponents.m_pMotor->StopImmediate();
             m_oComponents.m_pMotor->SetSteeringEnabled(0);
@@ -545,36 +545,36 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         }
         bHandled = TTRUE;
     } else if (pFrame->m_strName == g_strAirBlastCharged.m_oString) {
-        if (m_iUnk31C == 2) {
-            m_iUnk31C = 1;
+        if (m_iAttackState == 2) {
+            m_iAttackState = 1;
             m_pAnimD0->PlayAnimation(g_strAirBlastFireCharged.m_oString);
         }
     } else if (g_strFlareGunCharged.m_oString == pFrame->m_strName) {
-        if (m_iUnk31C == 2) {
-            m_iUnk31C = 1;
+        if (m_iAttackState == 2) {
+            m_iAttackState = 1;
             m_pAnimD0->PlayAnimation(g_strFlareGunFire.m_oString);
         }
         bHandled = TTRUE;
     } else if (g_strFlareGunCharging.m_oString == pFrame->m_strName) {
-        if (m_iUnk380 == 0) {
-            m_iUnk31C = 1;
+        if (m_iCharging == 0) {
+            m_iAttackState = 1;
             m_pAnimD0->PlayAnimation(g_strFlareGunFire.m_oString);
         } else {
             OnWeaponCharged();
         }
         bHandled = TTRUE;
     } else if (g_strFlareGunFire.m_oString == pFrame->m_strName) {
-        m_iUnk31C = 0;
+        m_iAttackState = 0;
         SetState(2, -1.0f);
         bHandled = TTRUE;
         ResetCharge();
         PlayWeaponAnimation(GetState(), -1.0f);
     } else if (g_strAmusingAb01.m_oString == pFrame->m_strName) {
-        m_iUnk524 = 0;
+        m_iPlayingIdle = 0;
         bHandled = TTRUE;
         PlayWeaponAnimation(GetState(), 1.0f);
     } else if (g_strAmusingFg01.m_oString == pFrame->m_strName) {
-        m_iUnk524 = 0;
+        m_iPlayingIdle = 0;
         bHandled = TTRUE;
         PlayWeaponAnimation(GetState(), 1.0f);
     }
@@ -594,10 +594,10 @@ void AJimmy::OnWeaponCharged()
     }
     case 3:
         m_pAnimD0->PlayAnimation(g_strFlareGunCharged.m_oString);
-        m_pFlareGun->m_iUnk10 = 1;
+        m_pFlareGun->m_iCharged = 1;
         break;
     case 1:
-        m_fUnk55C = AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkGunCharge;
+        m_fOverchargeTime = AGameplayData::ms_pSingleton->m_pWeapons->m_fShrinkGunCharge;
         m_pAnimD0->PlayAnimation(g_strShrinkerCharged.m_oString);
         if (m_iNextWeapon == 2)
             StartGear();
@@ -617,19 +617,19 @@ void AJimmy::OnWeaponCharged()
 void AJimmy::StopActions(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     if (IsDead() == 0 && IsShielding() == 0) {
-        if (m_iUnk380 != 0) {
+        if (m_iCharging != 0) {
             if (m_iWeapon == 0 || m_iWeapon == 2) {
                 m_pAirBlaster->StopCharge();
                 m_pQuarterBackGear->ResetGear();
                 m_fMoveSpeed = 3.0f;
                 m_oComponents.m_pMotor->SetMaxSpeed(3.0f);
             }
-            m_iUnk380 = 0;
+            m_iCharging = 0;
         }
-        if (m_pQuarterBackGear->m_bUnk1C == TTRUE)
+        if (m_pQuarterBackGear->m_bDashing == TTRUE)
             EndGearCharge(0);
-        m_fUnk384 = 0.0f;
-        m_iUnk31C = 0;
+        m_fChargeTime = 0.0f;
+        m_iAttackState = 0;
         m_pAnimD0->StopAnimation(g_strAirBlastCharged.m_oString);
         m_pAnimD0->StopAnimation(g_strAirBlastCharging.m_oString);
         APlayerEntity::StopActions(a_iUnk1, a_iUnk2, a_iUnk3);
@@ -899,8 +899,8 @@ void AJimmy::StopWeaponAnimations()
 void AJimmy::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     TINT iState = GetState();
-    if (m_pHeldProp == TNULL && m_iUnk524 == 0 && iState != 0x16 && iState != 0x14 &&
-        m_oComponents.m_pUnk14->m_iEnabled == 0)
+    if (m_pHeldProp == TNULL && m_iPlayingIdle == 0 && iState != 0x16 && iState != 0x14 &&
+        m_oComponents.m_pActorComponent->m_iEnabled == 0)
         PlayWeaponAnimation(iState, -1.0f);
     if (m_iWeapon == 2)
         PlayWeaponAnimation(iState, -1.0f);
@@ -916,7 +916,7 @@ void AJimmy::Attack(TINT a_iUnk)
         m_pAnimD0->StopAnimation(g_strAirBlastCharging.m_oString);
         m_pAnimD0->StopAnimation(g_strAirBlastCharged.m_oString);
         if (!IsPlayerControlled() || a_iUnk == 0) {
-            m_iUnk31C = 1;
+            m_iAttackState = 1;
             StopBlasterAnimations();
             m_pAnimD0->PlayAnimation(g_strAirBlastFire.m_oString);
         }
@@ -925,9 +925,9 @@ void AJimmy::Attack(TINT a_iUnk)
         m_pAnimD0->StopAnimation(g_strShrinkerCharging.m_oString);
         m_pAnimD0->StopAnimation(g_strShrinkerCharged.m_oString);
         if (!IsPlayerControlled() || a_iUnk == 0) {
-            m_iUnk31C = 1;
+            m_iAttackState = 1;
             m_pAnimD0->PlayAnimation(g_strShrinkerFire.m_oString);
-            m_iUnk388 = 1;
+            m_iFiringShrinker = 1;
             SetState(0x84, -1.0f);
             m_oComponents.m_pMotor->StopImmediate();
             m_oComponents.m_pMotor->SetSteeringEnabled(0);
@@ -938,7 +938,7 @@ void AJimmy::Attack(TINT a_iUnk)
         m_pAnimD0->StopAnimation(g_strFlareGunCharging.m_oString);
         m_pAnimD0->StopAnimation(g_strFlareGunCharged.m_oString);
         if (!IsPlayerControlled() || a_iUnk == 0) {
-            m_iUnk31C = 1;
+            m_iAttackState = 1;
             StopFlareGunAnimations();
             m_pAnimD0->PlayAnimation(g_strFlareGunFire.m_oString);
         }
@@ -948,7 +948,7 @@ void AJimmy::Attack(TINT a_iUnk)
             break;
         m_pAnimD0->StopAnimation(g_strQBackCharging.m_oString);
         if (!IsPlayerControlled() || a_iUnk == 0) {
-            m_iUnk31C = 1;
+            m_iAttackState = 1;
             m_pQuarterBackGear->StopCharge();
             m_pAnimD0->PlayAnimation(g_strQBackFire01.m_oString);
             SetState(0x87, -1.0f);
@@ -978,7 +978,7 @@ void AJimmy::PickTarget(TINT a_iUnk)
 
 void AJimmy::PlayChargeAnimation()
 {
-    m_iUnk31C = 2;
+    m_iAttackState = 2;
     switch (m_iWeapon) {
     case 0:
         m_pAirBlaster->StartCharge();
@@ -1014,7 +1014,7 @@ TBOOL AJimmy::CanAttack(TINT a_iUnk)
 void AJimmy::SetVisible(TINT a_iUnk)
 {
     APlayerEntity::SetVisible(a_iUnk);
-    if (m_oComponents.m_pUnk14->m_iEnabled == 0)
+    if (m_oComponents.m_pActorComponent->m_iEnabled == 0)
         SetWeaponVisible(a_iUnk);
 }
 
@@ -1036,38 +1036,38 @@ void AJimmy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void AJimmy::UpdateAttackState()
 {
-    if (m_iUnk31C == 2) {
+    if (m_iAttackState == 2) {
         switch (m_iWeapon) {
         case 0:
             if (!m_pAnimD0->IsPlayingAnimation(g_strAirBlastCharged.m_oString) &&
                 !m_pAnimD0->IsPlayingAnimation(g_strAirBlastCharging.m_oString))
-                m_iUnk31C = 0;
+                m_iAttackState = 0;
             break;
         case 3:
             if (!m_pAnimD0->IsPlayingAnimation(g_strFlareGunCharged.m_oString) &&
                 !m_pAnimD0->IsPlayingAnimation(g_strFlareGunCharging.m_oString))
-                m_iUnk31C = 0;
+                m_iAttackState = 0;
             break;
         case 2:
             if (!m_pAnimD0->IsPlayingAnimation(g_strQBackCharging.m_oString))
-                m_iUnk31C = 0;
+                m_iAttackState = 0;
             break;
         }
-    } else if (m_iUnk31C == 1) {
+    } else if (m_iAttackState == 1) {
         switch (m_iWeapon) {
         case 0:
             if (!m_pAnimD0->IsPlayingAnimation(g_strAirBlastFire.m_oString) &&
                 !m_pAnimD0->IsPlayingAnimation(g_strAirBlastFireCharged.m_oString))
-                m_iUnk31C = 0;
+                m_iAttackState = 0;
             break;
         case 3:
             if (!m_pAnimD0->IsPlayingAnimation(g_strFlareGunFire.m_oString))
-                m_iUnk31C = 0;
+                m_iAttackState = 0;
             break;
         case 2:
             if (!m_pAnimD0->IsPlayingAnimation(g_strQBackFire01.m_oString) &&
                 !m_pAnimD0->IsPlayingAnimation(g_strQBackFire02.m_oString))
-                m_iUnk31C = 0;
+                m_iAttackState = 0;
             break;
         }
     }
@@ -1077,10 +1077,10 @@ void AJimmy::OnDeath()
 {
     m_pAnimD0->KillAllAnimations();
     PlayWeaponAnimation(GetState(), -1.0f);
-    m_iUnk31C = 0;
-    m_iUnk380 = 0;
-    m_fUnk384 = 0.0f;
-    m_fUnk55C = 0.0f;
+    m_iAttackState = 0;
+    m_iCharging = 0;
+    m_fChargeTime = 0.0f;
+    m_fOverchargeTime = 0.0f;
     if (m_iWeapon == 1)
         SetWeapon(m_iNextWeapon);
     APlayerEntity::OnDeath();
@@ -1115,7 +1115,7 @@ void AJimmy::StopAttack()
         m_pAnimD0->StopAnimation(g_strShrinkerCharged.m_oString);
         m_pShrinkGun->StopCharge();
         SetWeapon(m_iNextWeapon);
-        m_fUnk55C = 0.0f;
+        m_fOverchargeTime = 0.0f;
         break;
     case 2:
         m_pAnimD0->StopAnimation(g_strQBackCharging.m_oString);
@@ -1159,14 +1159,14 @@ void AJimmy::UpdateAttackButton(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         if (m_iWeapon == 2) {
-            if (m_pQuarterBackGear->m_bUnk14 == TTRUE)
+            if (m_pQuarterBackGear->m_bRunning == TTRUE)
                 EndGearCharge(1);
             if (GetState() == 0x89) {
-                m_iUnk390 = 0;
+                m_iAttackOnRelease = 0;
                 m_pAnimD0->StopAnimation(g_strQBackCharging.m_oString);
-                m_iUnk380 = 0;
-                m_fUnk384 = 0.0f;
-                m_iUnk31C = a_iUnk;
+                m_iCharging = 0;
+                m_fChargeTime = 0.0f;
+                m_iAttackState = a_iUnk;
                 m_pQuarterBackGear->StopCharge();
                 m_pAnimD0->PlayAnimation(g_strQBackFire01.m_oString);
                 SetState(0x87, -1.0f);
@@ -1180,7 +1180,7 @@ void AJimmy::UpdateAttackButton(TINT a_iUnk)
                 m_iUnk560 = a_iUnk;
             }
         }
-    } else if (m_fUnk55C > 0.0f) {
+    } else if (m_fOverchargeTime > 0.0f) {
         SetWeapon(m_iNextWeapon);
     }
     APlayerEntity::UpdateAttackButton(a_iUnk);
@@ -1241,7 +1241,7 @@ TBOOL AJimmy::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
                 m_pQuarterBackGear->PlayWearAnimation(0);
                 break;
             }
-            if (m_pQuarterBackGear->m_bUnk14 || m_pQuarterBackGear->m_bUnk1C) {
+            if (m_pQuarterBackGear->m_bRunning || m_pQuarterBackGear->m_bDashing) {
                 EndGearCharge(0);
                 m_pQuarterBackGear->ResetGear();
             }
@@ -1277,7 +1277,7 @@ TBOOL AJimmy::IsKnockedBack()
 TBOOL AJimmy::CanSwitchWeapon()
 {
     TBOOL bBusy = TFALSE;
-    if (m_pQuarterBackGear->m_bUnk1C || m_pQuarterBackGear->m_bUnk14)
+    if (m_pQuarterBackGear->m_bDashing || m_pQuarterBackGear->m_bRunning)
         bBusy = TTRUE;
     TBOOL bResult = TFALSE;
     TBOOL bShrinkGun = m_iWeapon == 1;
@@ -1288,7 +1288,7 @@ TBOOL AJimmy::CanSwitchWeapon()
 
 void AJimmy::EndGearCharge(TINT a_iUnk)
 {
-    m_iUnk31C = 0;
+    m_iAttackState = 0;
     m_pAnimD0->StopAnimation(g_strQBackFire01.m_oString);
     m_pAnimD0->StopAnimation(g_strQBackFire02.m_oString);
     m_oComponents.m_pMotor->SetFaceVelocity(1);
@@ -1297,7 +1297,7 @@ void AJimmy::EndGearCharge(TINT a_iUnk)
     m_oComponents.m_pMotor->Unk7F0BABF8(0);
     SetState(0xF, -1.0f);
     if (a_iUnk == 1) {
-        m_iUnk390 = 0;
+        m_iAttackOnRelease = 0;
         m_pQuarterBackGear->ResetGear();
     } else {
         m_pQuarterBackGear->StopRun();
@@ -1309,7 +1309,7 @@ void AJimmy::EndGearCharge(TINT a_iUnk)
 
 void AJimmy::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
 {
-    if (m_iWeapon == 2 && a_iUnk == 0x88 && m_pQuarterBackGear->m_bUnk14) {
+    if (m_iWeapon == 2 && a_iUnk == 0x88 && m_pQuarterBackGear->m_bRunning) {
         AGeneralTuning *pInner = AGameplayData::ms_pSingleton->m_pGeneral;
         TFLOAT fX = pInner->m_fGearTurnX;
         TFLOAT fY = pInner->m_fGearTurnY;
@@ -1324,7 +1324,7 @@ void AJimmy::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
 
 TFLOAT AJimmy::GetTurnTolerance()
 {
-    if (m_iWeapon == 2 && GetState() == 0x88 && m_pQuarterBackGear->m_bUnk14)
+    if (m_iWeapon == 2 && GetState() == 0x88 && m_pQuarterBackGear->m_bRunning)
         return 3.12f;
     return 0.05f;
 }
@@ -1342,7 +1342,7 @@ TINT AJimmy::HasQuarterBackGear()
 
 TBOOL AJimmy::CanUseSpecial()
 {
-    if (!HasQuarterBackGear() || m_iUnk31C != 0 || (GetState() != 2 && !IsMoveState(GetState())))
+    if (!HasQuarterBackGear() || m_iAttackState != 0 || (GetState() != 2 && !IsMoveState(GetState())))
         return TFALSE;
     if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(9), 9) > 0) {
         TINT iEnergy = m_iEnergy;

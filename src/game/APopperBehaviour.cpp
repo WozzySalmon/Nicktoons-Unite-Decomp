@@ -31,10 +31,10 @@ void APopperBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 
 void APopperBehaviour::SelectSchedule()
 {
-    if (m_fUnk18 > 0.0f)
+    if (m_fThinkDelay > 0.0f)
         return;
     if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == 0) {
-        m_fUnk18 = 0.2f;
+        m_fThinkDelay = 0.2f;
         return;
     }
     if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
@@ -60,15 +60,15 @@ void APopperBehaviour::SelectSchedule()
             iSchedule = 0x6C;
         } else {
             APopperData *pTable = APopperData::ms_pSingleton;
-            if (m_fCountdown < 0.0f && fDistSq >= pTable->m_pUnk4->m_fUnk8 * pTable->m_pUnk4->m_fUnk8) {
+            if (m_fCountdown < 0.0f && fDistSq >= pTable->m_pRanges->m_fUnk8 * pTable->m_pRanges->m_fUnk8) {
                 iSchedule = 0x6E;
-                m_fCountdown = pTable->m_pUnk0->m_fUnk24;
-            } else if (fDistSq >= pTable->m_pUnk4->m_fUnk4 * pTable->m_pUnk4->m_fUnk4) {
+                m_fCountdown = pTable->m_pTuning->m_fUnk24;
+            } else if (fDistSq >= pTable->m_pRanges->m_fUnk4 * pTable->m_pRanges->m_fUnk4) {
                 iSchedule = 0xD;
-            } else if (fDistSq < pTable->m_pUnk4->m_fUnk8 * pTable->m_pUnk4->m_fUnk8) {
+            } else if (fDistSq < pTable->m_pRanges->m_fUnk8 * pTable->m_pRanges->m_fUnk8) {
                 if (m_fCountdown < 0.0f) {
                     iSchedule = 0x6E;
-                    m_fCountdown = pTable->m_pUnk0->m_fUnk4;
+                    m_fCountdown = pTable->m_pTuning->m_fUnk4;
                 } else {
                     iSchedule = 1;
                     if (ARandom::GetSingleton()->m_oRandom.GetInt(3) <= 1)
@@ -113,5 +113,5 @@ TClass APopperBehaviour::ms_oClass("APopperBehaviour", &AEnemyBehaviour::ms_oCla
 // Inline: emitted after the static initialiser.
 inline TFLOAT APopperBehaviour::GetSightRange()
 {
-    return APopperData::ms_pSingleton->m_pUnk4->m_fUnk0;
+    return APopperData::ms_pSingleton->m_pRanges->m_fUnk0;
 }

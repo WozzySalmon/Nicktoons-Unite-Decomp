@@ -23,7 +23,7 @@ TDEFINE_CLASS(AProjectileFlareFalling, AProjectile, 0x10000, 16);
 
 AProjectileFlareFalling::AProjectileFlareFalling()
     : AProjectile(0xC), m_iFalling(0), m_pFlame(TNULL), m_pFlameEffect(TNULL),
-      m_oUnk4C(), m_oUnk5C(this, 0xFFD3FCFF, 3.0f), m_iToggle(0)
+      m_oUnk4C(), m_oShadow(this, 0xFFD3FCFF, 3.0f), m_iToggle(0)
 {
 }
 
@@ -47,7 +47,7 @@ void AProjectileFlareFalling::FireFrom(const TVector4 &a_rUnk10, const TVector4 
             m_pFlame->m_fSize = 1.5625f;
         }
     }
-    m_oUnk5C.Start();
+    m_oShadow.Start();
 }
 
 void AProjectileFlareFalling::Update(TFLOAT a_fDeltaTime)
@@ -91,7 +91,7 @@ void AProjectileFlareFalling::Update(TFLOAT a_fDeltaTime)
     if (m_pFlame) {
         m_pFlame->m_vPosition = m_vPosition;
     }
-    m_oUnk5C.UpdateBelowOwner();
+    m_oShadow.UpdateBelowOwner();
     IgniteNearby(5.0f);
 }
 
@@ -133,7 +133,7 @@ void AProjectileFlareFalling::Finish()
         m_pFlameEffect->Kill();
         m_pFlameEffect = TNULL;
     }
-    m_oUnk5C.Stop();
+    m_oShadow.Stop();
     m_iFalling = 0;
 }
 

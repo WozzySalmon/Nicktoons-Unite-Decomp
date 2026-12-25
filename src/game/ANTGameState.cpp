@@ -35,7 +35,7 @@ TBOOL ANTGameState::OnDeviceRemoved(void *a_pUnk)
 
 TBOOL ANTGameState::OnDeviceInserted(void *a_pInputEvent)
 {
-    if (AJoinManager::IsSingletonCreated() && !AJoinManager::ms_pSingleton->m_iUnkEC) {
+    if (AJoinManager::IsSingletonCreated() && !AJoinManager::ms_pSingleton->m_iJoinMode) {
         ADeviceCommand oCommand = AInputDeviceManager::ms_pSingleton->GetCommandFor(static_cast<TInputDevice *>(a_pInputEvent));
         AJoinManager::ms_pSingleton->AddJoined(&oCommand);
     }
@@ -43,7 +43,7 @@ TBOOL ANTGameState::OnDeviceInserted(void *a_pInputEvent)
     ADeviceCommand oCommand = MakeNoDeviceCommand(a_pInputEvent);
 
     if (oCommand.m_pDevice == TNULL && oCommand.m_iCommand == 6) {
-        if (AJoinManager::IsSingletonCreated() && !AJoinManager::ms_pSingleton->m_iUnkEC) {
+        if (AJoinManager::IsSingletonCreated() && !AJoinManager::ms_pSingleton->m_iJoinMode) {
             AInGameMainMenuState *pState = new AInGameMainMenuState(5, oCommand);
             pState->SetInputEvent(a_pInputEvent);
             AGameStateController::ms_pSingleton->PushState(pState);

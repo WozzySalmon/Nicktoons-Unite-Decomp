@@ -61,13 +61,13 @@ static inline TUINT32 PackColourBytes(TUINT8 a_uiR, TUINT8 a_uiG, TUINT8 a_uiB, 
 AWeaponUpgradeList::AWeaponUpgradeList(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60,
                            TFLOAT a_fWidth, TFLOAT a_fHeight)
     : m_ppItems(TNULL), m_iCount(0), m_iColourA(a_iUnk5C), m_iColourB(a_iUnk60), m_fWidth(a_fWidth),
-      m_fHeight(a_fHeight), m_iUnk6C(a_iUnk6C), m_iUnk70(a_iUnk70), m_pFrame(TNULL), m_pHolder(TNULL),
-      m_pUnk7C(TNULL), m_pUnk80(TNULL), m_pUnk84(TNULL), m_pUnk88(TNULL), m_pUnk8C(TNULL),
-      m_pUnk98(TNULL), m_iUnk9C(0), m_pUnkA0(TNULL), m_iController(0), m_iUnkB4(0), m_iUnkB8(0),
-      m_fUnkBC(0.0f), m_fUnkC0(0.0f), m_iSelected(0)
+      m_fHeight(a_fHeight), m_iAnchor(a_iUnk6C), m_iPivot(a_iUnk70), m_pFrame(TNULL), m_pHolder(TNULL),
+      m_pHeader(TNULL), m_pItemHolder(TNULL), m_pCharacterPicture(TNULL), m_pTitleText(TNULL), m_pHintText(TNULL),
+      m_pCursorText(TNULL), m_iHasPlayer(0), m_pTokensText(TNULL), m_iController(0), m_iUnkB4(0), m_iFadeState(0),
+      m_fFadeTime(0.0f), m_fAlpha(0.0f), m_iSelected(0)
 {
     for (TINT i = 1; i >= 0; i--)
-        m_apUnk90[i] = TNULL;
+        m_apArrows[i] = TNULL;
 }
 
 AWeaponUpgradeList::~AWeaponUpgradeList()
@@ -79,39 +79,39 @@ AWeaponUpgradeList::~AWeaponUpgradeList()
     }
     delete[] m_ppItems;
 
-    if (m_pUnk84) {
-        m_pUnk84->RemoveFromParent();
-        delete m_pUnk84;
+    if (m_pCharacterPicture) {
+        m_pCharacterPicture->RemoveFromParent();
+        delete m_pCharacterPicture;
     }
     for (TINT i = 0; i < 2; i++) {
-        if (m_apUnk90[i]) {
-            m_apUnk90[i]->RemoveFromParent();
-            delete m_apUnk90[i];
+        if (m_apArrows[i]) {
+            m_apArrows[i]->RemoveFromParent();
+            delete m_apArrows[i];
         }
     }
-    if (m_pUnk98) {
-        m_pUnk98->RemoveFromParent();
-        delete m_pUnk98;
+    if (m_pCursorText) {
+        m_pCursorText->RemoveFromParent();
+        delete m_pCursorText;
     }
-    if (m_pUnk88) {
-        m_pUnk88->RemoveFromParent();
-        delete m_pUnk88;
+    if (m_pTitleText) {
+        m_pTitleText->RemoveFromParent();
+        delete m_pTitleText;
     }
-    if (m_pUnk8C) {
-        m_pUnk8C->RemoveFromParent();
-        delete m_pUnk8C;
+    if (m_pHintText) {
+        m_pHintText->RemoveFromParent();
+        delete m_pHintText;
     }
-    if (m_pUnkA0) {
-        m_pUnkA0->RemoveFromParent();
-        delete m_pUnkA0;
+    if (m_pTokensText) {
+        m_pTokensText->RemoveFromParent();
+        delete m_pTokensText;
     }
-    if (m_pUnk7C) {
-        m_pUnk7C->RemoveFromParent();
-        delete m_pUnk7C;
+    if (m_pHeader) {
+        m_pHeader->RemoveFromParent();
+        delete m_pHeader;
     }
-    if (m_pUnk80) {
-        m_pUnk80->RemoveFromParent();
-        delete m_pUnk80;
+    if (m_pItemHolder) {
+        m_pItemHolder->RemoveFromParent();
+        delete m_pItemHolder;
     }
     if (m_pFrame) {
         m_pFrame->RemoveFromParent();
@@ -132,7 +132,7 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     if (iCharacter == 4) {
         iColourA = g_uiUnk801974B8;
         iColourB = g_uiUnk801974BC;
-        m_iUnk9C = 0;
+        m_iHasPlayer = 0;
         m_iController = 0;
     } else {
         // A second pointer to the manager (reusing pPlayers gives the
@@ -141,74 +141,74 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
         m_iController = pManager->m_aiControllers[GetPlayerIndex()];
         iColourB = APlayerManager::ms_pSingleton->GetColour(iCharacter);
         m_iUnkB4 = 1;
-        m_iUnk9C = 1;
+        m_iHasPlayer = 1;
     }
 
     m_pHolder = new T2GUIElement();
     a_pParent->AddChildTail(m_pHolder);
     m_pHolder->SetDimensions(m_fWidth, m_fHeight);
-    m_pHolder->SetAttachment(m_iUnk6C, m_iUnk70);
+    m_pHolder->SetAttachment(m_iAnchor, m_iPivot);
 
     m_pFrame = new AGUIFrame(iColourA, iColourB, 0, 1, (const TCHAR **)g_apszFrameStyle);
     m_pHolder->AddChildTail(m_pFrame);
 
     T2GUITextureSection *pEntry = Unk7F2AECAC(GetPictureName());
-    m_pUnk84 = new T2GUIRectangle();
-    m_pUnk84->Create((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
-    SetMaterial(m_pUnk84, pEntry);
-    m_pUnk84->m_iPivot = m_pUnk84->m_iAnchor = 0;
-    m_pUnk84->SetTransform(0.0f, -(TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop) * 0.25f, 0.0f);
-    m_pHolder->AddChildTail(m_pUnk84);
+    m_pCharacterPicture = new T2GUIRectangle();
+    m_pCharacterPicture->Create((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
+    SetMaterial(m_pCharacterPicture, pEntry);
+    m_pCharacterPicture->m_iPivot = m_pCharacterPicture->m_iAnchor = 0;
+    m_pCharacterPicture->SetTransform(0.0f, -(TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop) * 0.25f, 0.0f);
+    m_pHolder->AddChildTail(m_pCharacterPicture);
 
-    m_pUnk7C = new T2GUIElement();
-    m_pUnk7C->SetDimensions(m_fWidth - (TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft) - 20.0f, 80.0f);
-    m_pUnk7C->m_iPivot = m_pUnk7C->m_iAnchor = 2;
-    m_pUnk7C->SetTransform(-13.0f, -7.0f, 0.0f);
-    m_pHolder->AddChildTail(m_pUnk7C);
+    m_pHeader = new T2GUIElement();
+    m_pHeader->SetDimensions(m_fWidth - (TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft) - 20.0f, 80.0f);
+    m_pHeader->m_iPivot = m_pHeader->m_iAnchor = 2;
+    m_pHeader->SetTransform(-13.0f, -7.0f, 0.0f);
+    m_pHolder->AddChildTail(m_pHeader);
     TFLOAT fWidth, fHeight;
     TFLOAT fListWidth = m_fWidth * 0.9f;
-    m_pUnk7C->GetDimensions(fWidth, fHeight);
+    m_pHeader->GetDimensions(fWidth, fHeight);
 
-    m_pUnk80 = new T2GUIElement();
-    m_pUnk80->SetDimensions(fListWidth, m_fHeight - fHeight);
-    m_pUnk80->m_iPivot = m_pUnk80->m_iAnchor = 1;
+    m_pItemHolder = new T2GUIElement();
+    m_pItemHolder->SetDimensions(fListWidth, m_fHeight - fHeight);
+    m_pItemHolder->m_iPivot = m_pItemHolder->m_iAnchor = 1;
     TFLOAT fOffset = 15.0f;
-    m_pUnk80->SetTransform(0.0f, fHeight - fOffset, 0.0f);
-    m_pHolder->AddChildTail(m_pUnk80);
+    m_pItemHolder->SetTransform(0.0f, fHeight - fOffset, 0.0f);
+    m_pHolder->AddChildTail(m_pItemHolder);
 
     static const TWCHAR *s_wszUnk65 = T2Locale::ms_pSingleton->GetString(0x65);
 
-    m_pUnk88 = new T2GUITextBox();
-    Unk7F2AE9D0(m_pUnk88, AMenuFont::ms_pUnk801956C8, 10.0f);
-    m_pUnk88->SetScale(0.6f);
-    m_pUnk88->m_iPivot = m_pUnk88->m_iAnchor = 0;
-    m_pUnk88->SetTransform(0.0f, fOffset, 0.0f);
-    m_pUnk7C->AddChildTail(m_pUnk88);
-    m_oStack.Push((T2GUIElement *const *)&m_pUnk88);
+    m_pTitleText = new T2GUITextBox();
+    Unk7F2AE9D0(m_pTitleText, AMenuFont::ms_pUnk801956C8, 10.0f);
+    m_pTitleText->SetScale(0.6f);
+    m_pTitleText->m_iPivot = m_pTitleText->m_iAnchor = 0;
+    m_pTitleText->SetTransform(0.0f, fOffset, 0.0f);
+    m_pHeader->AddChildTail(m_pTitleText);
+    m_oStack.Push((T2GUIElement *const *)&m_pTitleText);
 
     static const TWCHAR *s_wszUnk174 = T2Locale::ms_pSingleton->GetString(0x174);
 
-    m_pUnk8C = new T2GUITextBox();
-    Unk7F2AE9D0(m_pUnk8C, AMenuFont::ms_pUnk801956C8, 10.0f);
-    m_pUnk8C->SetScale(0.6f);
-    m_pUnk8C->m_iPivot = m_pUnk8C->m_iAnchor = 6;
-    m_pUnk8C->SetTransform(0.0f, -10.0f, 0.0f);
+    m_pHintText = new T2GUITextBox();
+    Unk7F2AE9D0(m_pHintText, AMenuFont::ms_pUnk801956C8, 10.0f);
+    m_pHintText->SetScale(0.6f);
+    m_pHintText->m_iPivot = m_pHintText->m_iAnchor = 6;
+    m_pHintText->SetTransform(0.0f, -10.0f, 0.0f);
     // Yellow from floats: the inlined 0.0f argument stays in a register
     // (f31) that m_pUnkA0's position below reuses.
-    m_pUnk8C->m_iColour = Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f);
-    m_pUnk7C->AddChildTail(m_pUnk8C);
-    m_oStack.Push((T2GUIElement *const *)&m_pUnk8C);
+    m_pHintText->m_iColour = Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f);
+    m_pHeader->AddChildTail(m_pHintText);
+    m_oStack.Push((T2GUIElement *const *)&m_pHintText);
 
-    m_strUnkA4.Format(TS16_LITERAL("\000%\000d\000"), 200);
+    m_strTokensString.Format(TS16_LITERAL("\000%\000d\000"), 200);
 
-    m_pUnkA0 = new T2GUITextBox();
-    Unk7F2AE9D0(m_pUnkA0, AMenuFont::ms_pUnk801956C8, 10.0f);
-    m_pUnkA0->SetScale(0.6f);
-    m_pUnkA0->m_iPivot = m_pUnkA0->m_iAnchor = 8;
-    m_pUnkA0->SetTransform(0.0f, -10.0f, 0.0f);
-    m_pUnkA0->m_iColour = Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f);
-    m_pUnk7C->AddChildTail(m_pUnkA0);
-    m_oStack.Push((T2GUIElement *const *)&m_pUnkA0);
+    m_pTokensText = new T2GUITextBox();
+    Unk7F2AE9D0(m_pTokensText, AMenuFont::ms_pUnk801956C8, 10.0f);
+    m_pTokensText->SetScale(0.6f);
+    m_pTokensText->m_iPivot = m_pTokensText->m_iAnchor = 8;
+    m_pTokensText->SetTransform(0.0f, -10.0f, 0.0f);
+    m_pTokensText->m_iColour = Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f);
+    m_pHeader->AddChildTail(m_pTokensText);
+    m_oStack.Push((T2GUIElement *const *)&m_pTokensText);
 
     TINT iAnchorA, iAnchorB;
     if (a_bUnk) {
@@ -221,67 +221,67 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     T2GUITextureSection *pIcon = Unk7F2AECAC("LocationIcon");
     TVector2 vUV0, vUV1, vUV2, vUV3;
 
-    m_apUnk90[0] = new T2GUIRectangle();
-    m_apUnk90[0]->Create((TFLOAT)(pIcon->m_iRight - pIcon->m_iLeft), (TFLOAT)(pIcon->m_iBottom - pIcon->m_iTop));
-    SetMaterial(m_apUnk90[0], pIcon);
-    m_apUnk90[0]->SetAttachment(iAnchorA, iAnchorB);
-    m_pHolder->AddChildTail(m_apUnk90[0]);
-    m_oStack.Push((T2GUIElement *const *)&m_apUnk90[0]);
-    m_apUnk90[0]->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
-    m_apUnk90[0]->SetUV(&vUV2, &vUV3, &vUV0, &vUV1);
+    m_apArrows[0] = new T2GUIRectangle();
+    m_apArrows[0]->Create((TFLOAT)(pIcon->m_iRight - pIcon->m_iLeft), (TFLOAT)(pIcon->m_iBottom - pIcon->m_iTop));
+    SetMaterial(m_apArrows[0], pIcon);
+    m_apArrows[0]->SetAttachment(iAnchorA, iAnchorB);
+    m_pHolder->AddChildTail(m_apArrows[0]);
+    m_oStack.Push((T2GUIElement *const *)&m_apArrows[0]);
+    m_apArrows[0]->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
+    m_apArrows[0]->SetUV(&vUV2, &vUV3, &vUV0, &vUV1);
 
-    m_apUnk90[1] = new T2GUIRectangle();
-    m_apUnk90[1]->Create((TFLOAT)(pIcon->m_iRight - pIcon->m_iLeft), (TFLOAT)(pIcon->m_iBottom - pIcon->m_iTop));
-    SetMaterial(m_apUnk90[1], pIcon);
-    m_apUnk90[1]->SetAttachment(iAnchorA, iAnchorB);
-    m_pHolder->AddChildTail(m_apUnk90[1]);
-    m_oStack.Push((T2GUIElement *const *)&m_apUnk90[1]);
+    m_apArrows[1] = new T2GUIRectangle();
+    m_apArrows[1]->Create((TFLOAT)(pIcon->m_iRight - pIcon->m_iLeft), (TFLOAT)(pIcon->m_iBottom - pIcon->m_iTop));
+    SetMaterial(m_apArrows[1], pIcon);
+    m_apArrows[1]->SetAttachment(iAnchorA, iAnchorB);
+    m_pHolder->AddChildTail(m_apArrows[1]);
+    m_oStack.Push((T2GUIElement *const *)&m_apArrows[1]);
 
-    m_pUnk98 = new T2GUITextBox();
+    m_pCursorText = new T2GUITextBox();
     AMenuFont *pFont = AMenuFont::ms_pUnk801956C4;
-    Unk7F2AE9D0(m_pUnk98, pFont, pFont->GetWidth(lbl_80198208, 1.0f));
-    m_pUnk98->SetText(lbl_80198208);
-    m_pUnk98->SetAttachment(iAnchorA, iAnchorB);
-    m_pHolder->AddChildTail(m_pUnk98);
-    m_oStack.Push((T2GUIElement *const *)&m_pUnk98);
+    Unk7F2AE9D0(m_pCursorText, pFont, pFont->GetWidth(lbl_80198208, 1.0f));
+    m_pCursorText->SetText(lbl_80198208);
+    m_pCursorText->SetAttachment(iAnchorA, iAnchorB);
+    m_pHolder->AddChildTail(m_pCursorText);
+    m_oStack.Push((T2GUIElement *const *)&m_pCursorText);
 
     CreateItems();
     ScrollTo(m_iSelected);
     SetPanelAlpha(0.0f);
     SetTitle(GetTitle());
     SetHint(GetCharacterTitle());
-    SetCaption(m_strUnkA4.GetString(0));
+    SetCaption(m_strTokensString.GetString(0));
 }
 
 void AWeaponUpgradeList::SetTitle(const TWCHAR *a_wszText)
 {
-    T2GUITextBox *pText = m_pUnk88;
+    T2GUITextBox *pText = m_pTitleText;
     pText->m_wszText = (void *)a_wszText;
     pText->m_iHeightDirty = 1;
     TFLOAT fWidth = AMenuFont::ms_pUnk801956C8->GetWidth(a_wszText, 0.6f);
-    T2GUITextBox *pText2 = m_pUnk88;
+    T2GUITextBox *pText2 = m_pTitleText;
     pText2->m_fWidth = fWidth;
     pText2->m_iHeightDirty = 1;
 }
 
 void AWeaponUpgradeList::SetHint(const TWCHAR *a_wszText)
 {
-    T2GUITextBox *pText = m_pUnk8C;
+    T2GUITextBox *pText = m_pHintText;
     pText->m_wszText = (void *)a_wszText;
     pText->m_iHeightDirty = 1;
     TFLOAT fWidth = AMenuFont::ms_pUnk801956C8->GetWidth(a_wszText, 0.6f);
-    T2GUITextBox *pText2 = m_pUnk8C;
+    T2GUITextBox *pText2 = m_pHintText;
     pText2->m_fWidth = fWidth;
     pText2->m_iHeightDirty = 1;
 }
 
 void AWeaponUpgradeList::SetCaption(const TWCHAR *a_wszText)
 {
-    T2GUITextBox *pText = m_pUnkA0;
+    T2GUITextBox *pText = m_pTokensText;
     pText->m_wszText = (void *)a_wszText;
     pText->m_iHeightDirty = 1;
     TFLOAT fWidth = AMenuFont::ms_pUnk801956C8->GetWidth(a_wszText, 0.6f);
-    T2GUITextBox *pText2 = m_pUnkA0;
+    T2GUITextBox *pText2 = m_pTokensText;
     pText2->m_fWidth = fWidth;
     pText2->m_iHeightDirty = 1;
 }
@@ -295,10 +295,10 @@ TINT AWeaponUpgradeList::GetTokenCount()
 
 void AWeaponUpgradeList::StartPanelFadeOut()
 {
-    if (m_iUnkB8 == 5) {
-        m_iUnkB8 = 3;
-        m_fUnkBC = 0.0f;
-        m_fUnkC0 = GetWantedAlpha();
+    if (m_iFadeState == 5) {
+        m_iFadeState = 3;
+        m_fFadeTime = 0.0f;
+        m_fAlpha = GetWantedAlpha();
         SetPanelAlpha(1.0f);
     }
 }
@@ -316,83 +316,83 @@ void TUnk7F1D1780::SetAlpha(TFLOAT a_fAlpha)
 void AWeaponUpgradeList::Tick(TFLOAT a_fDeltaTime)
 {
     const TFLOAT fPulseBase = 0.9f;
-    if (m_iUnk9C == 1) {
+    if (m_iHasPlayer == 1) {
         TINT iLevel = GetTokenCount();
-        m_strUnkA4.Format(TS16_LITERAL("\000%\000d\000"), iLevel);
-        SetCaption(m_strUnkA4.GetString(0));
+        m_strTokensString.Format(TS16_LITERAL("\000%\000d\000"), iLevel);
+        SetCaption(m_strTokensString.GetString(0));
         if (iLevel <= 0) {
-            m_pUnkA0->m_iColour = MakeColour(0xE5, 0x33, 0x33, (TINT)(m_fUnkC0 * 255.0f));
+            m_pTokensText->m_iColour = MakeColour(0xE5, 0x33, 0x33, (TINT)(m_fAlpha * 255.0f));
         } else {
-            m_pUnkA0->m_iColour = MakeColour(0xFF, 0xFF, 0, (TINT)(m_fUnkC0 * 255.0f));
+            m_pTokensText->m_iColour = MakeColour(0xFF, 0xFF, 0, (TINT)(m_fAlpha * 255.0f));
         }
         APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         SetPanelColours(-1, pPlayers->GetColour(GetCharacter()));
         for (TINT i = 0; i < 2; i++)
-            m_apUnk90[i]->Show();
+            m_apArrows[i]->Show();
     } else {
         SetCaption(TNULL);
         SetHint(TS16_LITERAL("\000-\000"));
-        m_pUnkA0->m_iColour = 0xE53333FF;
+        m_pTokensText->m_iColour = 0xE53333FF;
         SetPanelColours(g_uiUnk801974B8, g_uiUnk801974BC);
         for (TINT i = 0; i < 2; i++)
-            m_apUnk90[i]->m_uiFlags &= ~1;
+            m_apArrows[i]->m_uiFlags &= ~1;
     }
-    m_pUnk98->m_uiFlags &= ~1;
+    m_pCursorText->m_uiFlags &= ~1;
     m_pFrame->SetColourA(m_iColourA);
     m_pFrame->SetColourB(m_iColourB);
     TUnk7F1D1780 oColour;
     oColour.m_uiValue = m_iColourB;
-    oColour.SetAlpha(m_fUnkC0);
+    oColour.SetAlpha(m_fAlpha);
     for (TINT i = 0; i < m_iCount; i++)
         ((T2GUIElement *)m_ppItems[i])->m_iColour = oColour.m_uiValue;
     const TFLOAT fZero = 0.0f;
     if (m_iSelected >= 0 && m_iSelected < m_iCount)
         SelectItem(m_iSelected);
 
-    switch (m_iUnkB8) {
+    switch (m_iFadeState) {
     case 0:
-        m_fUnkBC += a_fDeltaTime * 8.0f;
-        if (m_fUnkBC > g_fUnk801974C0) {
-            m_fUnkBC = g_fUnk801974C0;
-            m_iUnkB8 = 2;
-            m_fUnkC0 = fZero;
+        m_fFadeTime += a_fDeltaTime * 8.0f;
+        if (m_fFadeTime > g_fUnk801974C0) {
+            m_fFadeTime = g_fUnk801974C0;
+            m_iFadeState = 2;
+            m_fAlpha = fZero;
             m_pHolder->SetDimensions(m_fWidth, m_fHeight);
         } else {
-            TFLOAT fOffset = (Unk7F312518(m_fUnkBC) - fPulseBase) * m_fWidth * 0.75f;
+            TFLOAT fOffset = (Unk7F312518(m_fFadeTime) - fPulseBase) * m_fWidth * 0.75f;
             m_pHolder->SetDimensions(m_fWidth + fOffset, m_fHeight + fOffset);
         }
         break;
     case 2:
-        m_fUnkC0 += a_fDeltaTime * 4.0f;
-        if (m_fUnkC0 > GetWantedAlpha()) {
-            m_fUnkC0 = GetWantedAlpha();
-            m_iUnkB8 = 5;
-            m_fUnkBC = fZero;
+        m_fAlpha += a_fDeltaTime * 4.0f;
+        if (m_fAlpha > GetWantedAlpha()) {
+            m_fAlpha = GetWantedAlpha();
+            m_iFadeState = 5;
+            m_fFadeTime = fZero;
         }
-        SetPanelAlpha(m_fUnkC0);
+        SetPanelAlpha(m_fAlpha);
         break;
     case 5:
-        m_fUnkC0 = GetWantedAlpha();
-        SetPanelAlpha(m_fUnkC0);
+        m_fAlpha = GetWantedAlpha();
+        SetPanelAlpha(m_fAlpha);
         break;
     case 3:
-        m_fUnkC0 -= a_fDeltaTime * 4.0f;
-        if (m_fUnkC0 < fZero) {
-            m_fUnkC0 = fZero;
-            m_iUnkB8 = 1;
-            m_fUnkBC = g_fUnk801974C0;
+        m_fAlpha -= a_fDeltaTime * 4.0f;
+        if (m_fAlpha < fZero) {
+            m_fAlpha = fZero;
+            m_iFadeState = 1;
+            m_fFadeTime = g_fUnk801974C0;
         }
-        SetPanelAlpha(m_fUnkC0);
+        SetPanelAlpha(m_fAlpha);
         break;
     case 1:
-        m_fUnkBC -= a_fDeltaTime * 8.0f;
-        if (m_fUnkBC < fZero) {
-            m_fUnkBC = fZero;
-            m_iUnkB8 = 4;
-            m_fUnkC0 = GetWantedAlpha();
+        m_fFadeTime -= a_fDeltaTime * 8.0f;
+        if (m_fFadeTime < fZero) {
+            m_fFadeTime = fZero;
+            m_iFadeState = 4;
+            m_fAlpha = GetWantedAlpha();
         }
         {
-            TFLOAT fOffset = (Unk7F312518(m_fUnkBC) - fPulseBase) * m_fWidth * 0.75f;
+            TFLOAT fOffset = (Unk7F312518(m_fFadeTime) - fPulseBase) * m_fWidth * 0.75f;
             m_pHolder->SetDimensions(m_fWidth + fOffset, m_fHeight + fOffset);
         }
         break;
@@ -427,28 +427,28 @@ void AWeaponUpgradeList::ScrollTo(TINT a_iSelected)
     if (iSelected >= m_iCount - 1)
         a_iSelected = m_iCount - 2;
     TFLOAT fWidth, fHeight;
-    m_pUnk80->GetDimensions(fWidth, fHeight);
+    m_pItemHolder->GetDimensions(fWidth, fHeight);
     fHeight = 0.0f;
     TFLOAT fY = -8.0f;
     TFLOAT fArrowWidth, fArrowHeight;
-    m_pUnk98->GetDimensions(fArrowWidth, fArrowHeight);
+    m_pCursorText->GetDimensions(fArrowWidth, fArrowHeight);
     TINT k = 0;
     for (TINT j = a_iSelected; j <= a_iSelected + 1 && j < m_iCount; j++, k++) {
         T2GUIElement *pItem = (T2GUIElement *)m_ppItems[j];
         pItem->m_iPivot = pItem->m_iAnchor = 0;
         ((T2GUIElement *)m_ppItems[j])->SetDimensions(fWidth, 48.0f);
         ((T2GUIElement *)m_ppItems[j])->SetTransform(0.0f, fHeight, 0.0f);
-        m_pUnk80->AddChildTail((T2GUIElement *)m_ppItems[j]);
-        m_apUnk90[k]->SetTransform(0.0f, fY, 0.0f);
+        m_pItemHolder->AddChildTail((T2GUIElement *)m_ppItems[j]);
+        m_apArrows[k]->SetTransform(0.0f, fY, 0.0f);
         fHeight += 50.0f;
         fY += fArrowHeight + 50.0f;
     }
-    const TFLOAT *pfRect = (const TFLOAT *)&m_apUnk90[0]->m_oTransform;
+    const TFLOAT *pfRect = (const TFLOAT *)&m_apArrows[0]->m_oTransform;
     fWidth = pfRect[4];
     fHeight = pfRect[5];
-    fY = m_apUnk90[1]->m_oTransform.m_aVectors[2].y;
-    m_pUnk98->SetTransform(0.0f, fY - (fHeight + fY) * 0.5f - fArrowHeight, 0.0f);
-    m_pUnk98->m_iUnk58 = 1;
+    fY = m_apArrows[1]->m_oTransform.m_aVectors[2].y;
+    m_pCursorText->SetTransform(0.0f, fY - (fHeight + fY) * 0.5f - fArrowHeight, 0.0f);
+    m_pCursorText->m_iAlignment = 1;
 
     static TUINT32 s_uiColourA = MakeColour(0xFF, 0xFF, 0xFF, 0xFF);
     static TUINT32 s_uiColourB = MakeColour(0x33, 0x33, 0x33, 0x7F);
@@ -462,12 +462,12 @@ void AWeaponUpgradeList::ScrollTo(TINT a_iSelected)
             }
         }
         TUINT32 uiColour;
-        m_apUnk90[0]->m_iColour = s_uiColourB;
+        m_apArrows[0]->m_iColour = s_uiColourB;
         if (bFound)
             uiColour = s_uiColourA;
         else
             uiColour = s_uiColourB;
-        m_apUnk90[1]->m_iColour = uiColour;
+        m_apArrows[1]->m_iColour = uiColour;
     } else if (a_iSelected == m_iCount - 1 || a_iSelected == m_iCount - 2) {
         TBOOL bFound = TFALSE;
         for (TINT i = m_iCount - 1; i >= 0; i--) {
@@ -477,17 +477,17 @@ void AWeaponUpgradeList::ScrollTo(TINT a_iSelected)
             }
         }
         TUINT32 uiColour;
-        m_apUnk90[1]->m_iColour = s_uiColourB;
+        m_apArrows[1]->m_iColour = s_uiColourB;
         if (bFound)
             uiColour = s_uiColourA;
         else
             uiColour = s_uiColourB;
-        m_apUnk90[0]->m_iColour = uiColour;
+        m_apArrows[0]->m_iColour = uiColour;
     } else {
-        m_apUnk90[1]->m_iColour = s_uiColourA;
-        m_apUnk90[0]->m_iColour = s_uiColourA;
+        m_apArrows[1]->m_iColour = s_uiColourA;
+        m_apArrows[0]->m_iColour = s_uiColourA;
     }
-    m_pUnk98->m_iColour = -1;
+    m_pCursorText->m_iColour = -1;
     SelectItem(iSelected);
 }
 
@@ -511,7 +511,7 @@ TBOOL AWeaponUpgradeList::ProcessCommand(TINT a_iCommand, const TInputInterface:
 {
     if (IsOwner(a_pEvent)) {
         if (a_pEvent->m_eEventType == 0 || a_pEvent->m_eEventType == 2) {
-            if (m_iUnk9C == 1 && m_iUnkB8 == 5) {
+            if (m_iHasPlayer == 1 && m_iFadeState == 5) {
                 switch (a_iCommand) {
                 case 0x11: {
                     TBOOL bMoved = TFALSE;
@@ -582,7 +582,7 @@ TBOOL AWeaponUpgradeList::ProcessCommand(TINT a_iCommand, const TInputInterface:
                     AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
                     if (pManager->GetLevel(AWeaponManager::GetWeaponOwner(iWeapon), iWeapon) != 2) {
                         AWeaponUpgradeInfoState *pInfo = new AWeaponUpgradeInfoState();
-                        pInfo->SetWeapon(iWeapon, m_ppItems[m_iSelected]->m_strUnkA8.m_pBuffer);
+                        pInfo->SetWeapon(iWeapon, m_ppItems[m_iSelected]->m_strPictureName.m_pBuffer);
                         AGameStateController::ms_pSingleton->Unk7F011918(pInfo);
                         return TTRUE;
                     }
@@ -602,9 +602,9 @@ void AWeaponUpgradeList::ClearPlayer()
     m_ppItems[m_iSelected]->SetSelected(TFALSE, 0);
     m_iController = 0;
     m_iUnkB4 = 0;
-    m_iUnk9C = 2;
+    m_iHasPlayer = 2;
     for (TINT i = 0; i < m_iCount; i++) {
-        m_ppItems[i]->m_iUnkA0 = 1;
+        m_ppItems[i]->m_iDisabled = 1;
         m_ppItems[i]->UpdateUpgradeBars();
     }
 }
@@ -614,19 +614,19 @@ void AWeaponUpgradeList::SetPlayer(TINT a_iController)
     APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     m_iController = a_iController;
     m_iUnkB4 = 1;
-    m_iUnk9C = 1;
+    m_iHasPlayer = 1;
     TINT iCharacter = pPlayers->GetCharacterOfController(a_iController);
     m_pFrame->SetColourA(m_iColourA);
     m_pFrame->SetColourB(pPlayers->GetColour(iCharacter));
     m_iSelected = 0;
     for (TINT i = 0; i < m_iCount; i++) {
-        m_ppItems[i]->m_iUnkA0 = 0;
+        m_ppItems[i]->m_iDisabled = 0;
         m_ppItems[i]->UpdateUpgradeBars();
     }
     ScrollTo(m_iSelected);
     SetTitle(GetTitle());
     SetHint(GetCharacterTitle());
-    SetCaption(m_strUnkA4.GetString(0));
+    SetCaption(m_strTokensString.GetString(0));
 }
 
 void AWeaponUpgradeList::SetPanelColours(TINT a_iColourA, TINT a_iColourB)
@@ -668,7 +668,7 @@ TBOOL AWeaponUpgradeList::CanUpgradeSelected()
 
 TFLOAT AWeaponUpgradeList::GetWantedAlpha()
 {
-    if (m_iUnk9C == 1)
+    if (m_iHasPlayer == 1)
         return 1.0f;
     return 0.5f;
 }
@@ -676,12 +676,12 @@ TFLOAT AWeaponUpgradeList::GetWantedAlpha()
 // --- AWeaponUpgradeItem ---
 
 AWeaponUpgradeItem::AWeaponUpgradeItem(AWeaponUpgradeList *a_pOwner)
-    : m_pName(TNULL), m_pLevel(TNULL), m_pPicture(TNULL), m_pUnk58(TNULL), m_fUnk8C(0.0f),
-      m_iUnkA0(0), m_pList(a_pOwner), m_iUnkB4(0), m_iUnkB8(0)
+    : m_pName(TNULL), m_pLevel(TNULL), m_pPicture(TNULL), m_pHighlightBar(TNULL), m_fPulseAngle(0.0f),
+      m_iDisabled(0), m_pList(a_pOwner), m_iStartLevel(0), m_iLevel(0)
 {
     for (TINT i = 0; i < 3; i++) {
-        m_apUnk5C[i] = TNULL;
-        m_apUnk68[i] = TNULL;
+        m_apProgressBars[i] = TNULL;
+        m_apBarFrames[i] = TNULL;
     }
 }
 
@@ -699,25 +699,25 @@ AWeaponUpgradeItem::~AWeaponUpgradeItem()
         m_pLevel->RemoveFromParent();
         delete m_pLevel;
     }
-    if (m_pUnk58) {
-        m_pUnk58->RemoveFromParent();
-        delete m_pUnk58;
+    if (m_pHighlightBar) {
+        m_pHighlightBar->RemoveFromParent();
+        delete m_pHighlightBar;
     }
     for (TINT i = 0; i < 3; i++) {
-        if (m_apUnk5C[i]) {
-            m_apUnk5C[i]->RemoveFromParent();
-            delete m_apUnk5C[i];
+        if (m_apProgressBars[i]) {
+            m_apProgressBars[i]->RemoveFromParent();
+            delete m_apProgressBars[i];
         }
-        if (m_apUnk68[i]) {
-            m_apUnk68[i]->RemoveFromParent();
-            delete m_apUnk68[i];
+        if (m_apBarFrames[i]) {
+            m_apBarFrames[i]->RemoveFromParent();
+            delete m_apBarFrames[i];
         }
     }
 }
 
 TBOOL AWeaponUpgradeItem::IsFullyUpgraded()
 {
-    return m_iUnkB8 > 2;
+    return m_iLevel > 2;
 }
 
 // Two pointers in .sdata; their strings sit here in .rodata.
@@ -734,11 +734,11 @@ const TWCHAR *g_pwszUnk80195D24 __asm__("lbl_80195D24") = TS16_LITERAL("\000?\00
 // one after the static initialiser, with its 0.75f).
 static inline void UpdateLevelText(AWeaponUpgradeItem *a_pThis)
 {
-    const TWCHAR *pText = a_pThis->m_strUnk90.GetString(0);
+    const TWCHAR *pText = a_pThis->m_strLevelString.GetString(0);
     T2GUITextBox *pLabel = a_pThis->m_pLevel;
     pLabel->m_wszText = (void *)pText;
     pLabel->m_iHeightDirty = 1;
-    TFLOAT fWidth = AMenuFont::ms_pUnk801956C8->GetWidth(a_pThis->m_strUnk90.GetString(0), 0.75f);
+    TFLOAT fWidth = AMenuFont::ms_pUnk801956C8->GetWidth(a_pThis->m_strLevelString.GetString(0), 0.75f);
     pLabel = a_pThis->m_pLevel;
     pLabel->m_fWidth = fWidth;
     pLabel->m_iHeightDirty = 1;
@@ -746,9 +746,9 @@ static inline void UpdateLevelText(AWeaponUpgradeItem *a_pThis)
 
 void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TINT a_iUnkA0)
 {
-    m_iUnkA0 = a_iUnkA0;
+    m_iDisabled = a_iUnkA0;
     m_iWeapon = a_iUnk9C;
-    m_strUnkA8 = a_szName;
+    m_strPictureName = a_szName;
     T2GUITextureSection *pEntry = Unk7F2AECAC(a_szName);
 
     m_pPicture = new T2GUIRectangle();
@@ -768,7 +768,7 @@ void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk
         m_pName->SetText(wszName);
     else
         m_pName->SetText(g_pwszUnk80195D24);
-    m_pName->m_iUnk58 = 0;
+    m_pName->m_iAlignment = 0;
     TFLOAT fWidth = AMenuFont::ms_pSingleton->GetWidth(wszName, 0.75f);
     m_pName->SetLayoutWidth(TMath::Min(fWidth, AMenuFont::ms_pSingleton->GetWidth(g_pwszUnk80195D20, 0.75f)));
     AddChildTail(m_pName);
@@ -781,47 +781,47 @@ void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk
         const TFLOAT fFrameHeight = 16.0f;
         const TFLOAT fBarWidth = 40.0f;
         const TFLOAT fBarHeight = 12.0f;
-        m_apUnk5C[i] = new T2GUIRectangle();
-        m_apUnk5C[i]->Create(fBarWidth, fBarHeight);
-        SetMaterial(m_apUnk5C[i], pBar);
-        m_apUnk5C[i]->m_iPivot = m_apUnk5C[i]->m_iAnchor = 3;
-        m_apUnk5C[i]->SetTransform(fX + 2.0f, fY, 0.0f);
-        m_apUnk5C[i]->SetColour(g_uiUnk801974C4);
-        m_aUnk74[i].Set(fBarWidth, fBarHeight);
+        m_apProgressBars[i] = new T2GUIRectangle();
+        m_apProgressBars[i]->Create(fBarWidth, fBarHeight);
+        SetMaterial(m_apProgressBars[i], pBar);
+        m_apProgressBars[i]->m_iPivot = m_apProgressBars[i]->m_iAnchor = 3;
+        m_apProgressBars[i]->SetTransform(fX + 2.0f, fY, 0.0f);
+        m_apProgressBars[i]->SetColour(g_uiUnk801974C4);
+        m_aBarSizes[i].Set(fBarWidth, fBarHeight);
 
-        m_apUnk68[i] = new T2GUIRectangle();
-        m_apUnk68[i]->Create(fFrameWidth, fFrameHeight);
-        SetMaterial(m_apUnk68[i], pBar);
-        m_apUnk68[i]->m_iPivot = m_apUnk68[i]->m_iAnchor = 3;
-        m_apUnk68[i]->SetTransform(fX, fY, 0.0f);
-        m_apUnk68[i]->SetColour(g_uiUnk801974C8);
+        m_apBarFrames[i] = new T2GUIRectangle();
+        m_apBarFrames[i]->Create(fFrameWidth, fFrameHeight);
+        SetMaterial(m_apBarFrames[i], pBar);
+        m_apBarFrames[i]->m_iPivot = m_apBarFrames[i]->m_iAnchor = 3;
+        m_apBarFrames[i]->SetTransform(fX, fY, 0.0f);
+        m_apBarFrames[i]->SetColour(g_uiUnk801974C8);
         fX += 46.0f;
-        AddChildTail(m_apUnk5C[i]);
-        AddChildTail(m_apUnk68[i]);
+        AddChildTail(m_apProgressBars[i]);
+        AddChildTail(m_apBarFrames[i]);
     }
-    m_strUnk90.Format(TS16_LITERAL("\000-\000"));
+    m_strLevelString.Format(TS16_LITERAL("\000-\000"));
 
     m_pLevel = new T2GUITextBox();
     Unk7F2AE9D0(m_pLevel, AMenuFont::ms_pUnk801956C8, 10.0f);
     m_pLevel->SetScale(0.75f);
     m_pLevel->SetAttachment(5, 5);
     m_pLevel->m_iColour = -1;
-    m_pLevel->m_iUnk58 = 1;
+    m_pLevel->m_iAlignment = 1;
     UpdateLevelText(this);
     AddChildTail(m_pLevel);
 
     TINT iWeapon = m_iWeapon;
     AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
-    m_iUnkB8 = m_iUnkB4 = pManager->GetLevel(AWeaponManager::GetWeaponOwner(iWeapon), iWeapon) + 1;
+    m_iLevel = m_iStartLevel = pManager->GetLevel(AWeaponManager::GetWeaponOwner(iWeapon), iWeapon) + 1;
     UpdateUpgradeBars();
 
     T2GUITextureSection *pHighlight = Unk7F2AECAC("HighlightBar");
-    m_pUnk58 = new T2GUIRectangle();
-    m_pUnk58->Create((TFLOAT)(pHighlight->m_iRight - pHighlight->m_iLeft), (TFLOAT)(pHighlight->m_iBottom - pHighlight->m_iTop));
-    SetMaterial(m_pUnk58, pHighlight);
-    m_pUnk58->m_iPivot = m_pUnk58->m_iAnchor = 4;
-    m_pUnk58->SetFlag(1, m_iUnkA0 == 0);
-    AddChildHead(m_pUnk58);
+    m_pHighlightBar = new T2GUIRectangle();
+    m_pHighlightBar->Create((TFLOAT)(pHighlight->m_iRight - pHighlight->m_iLeft), (TFLOAT)(pHighlight->m_iBottom - pHighlight->m_iTop));
+    SetMaterial(m_pHighlightBar, pHighlight);
+    m_pHighlightBar->m_iPivot = m_pHighlightBar->m_iAnchor = 4;
+    m_pHighlightBar->SetFlag(1, m_iDisabled == 0);
+    AddChildHead(m_pHighlightBar);
     TFLOAT fW, fH;
     GetDimensions(fW, fH);
     SetDimensions(fW, 48.0f);
@@ -829,9 +829,9 @@ void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk
 
 TBOOL AWeaponUpgradeItem::AddUpgradeTokens(TINT a_iAmount)
 {
-    if (m_iUnkB8 <= 2) {
+    if (m_iLevel <= 2) {
         AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
-        TINT iTotal = pManager->GetPhaseShiftValue(m_iWeapon, m_iUnkB8);
+        TINT iTotal = pManager->GetPhaseShiftValue(m_iWeapon, m_iLevel);
         TINT iWeapon = m_iWeapon;
         AWeaponManager *pManager2 = AWeaponManager::ms_pSingleton;
         TINT iHave = pManager2->GetUses(AWeaponManager::GetWeaponOwner(iWeapon), iWeapon);
@@ -848,8 +848,8 @@ TBOOL AWeaponUpgradeItem::AddUpgradeTokens(TINT a_iAmount)
                 AWeaponManager *pManager4 = AWeaponManager::ms_pSingleton;
                 pManager4->SetUses(m_pList->GetPlayerIndex(), m_iWeapon, 0);
                 AWeaponManager *pManager5 = AWeaponManager::ms_pSingleton;
-                pManager5->SetLevel(m_pList->GetPlayerIndex(), m_iWeapon, m_iUnkB8);
-                m_iUnkB8 = m_iUnkB8 + 1;
+                pManager5->SetLevel(m_pList->GetPlayerIndex(), m_iWeapon, m_iLevel);
+                m_iLevel = m_iLevel + 1;
                 ASoundManager::ms_pSingleton->PlayCue(0xAA);
                 TInputDevice *pDevice = (TInputDevice *)m_pList->m_iController;
                 if (pDevice)
@@ -864,57 +864,57 @@ TBOOL AWeaponUpgradeItem::AddUpgradeTokens(TINT a_iAmount)
 
 void AWeaponUpgradeItem::UpdateUpgradeBars()
 {
-    if ((TUINT32)m_iUnkB8 <= 2) {
+    if ((TUINT32)m_iLevel <= 2) {
         TINT i = 0;
-        for (i = 0; i < m_iUnkB8; i++) {
-            m_apUnk5C[i]->SetDimensions(m_aUnk74[i].x, m_aUnk74[i].y);
-            m_apUnk5C[i]->m_iColour = g_uiUnk801974C4;
-            m_apUnk68[i]->m_iColour = g_uiUnk801974C8;
+        for (i = 0; i < m_iLevel; i++) {
+            m_apProgressBars[i]->SetDimensions(m_aBarSizes[i].x, m_aBarSizes[i].y);
+            m_apProgressBars[i]->m_iColour = g_uiUnk801974C4;
+            m_apBarFrames[i]->m_iColour = g_uiUnk801974C8;
         }
-        TINT iTotal = AWeaponManager::ms_pSingleton->GetPhaseShiftValue(m_iWeapon, m_iUnkB8);
+        TINT iTotal = AWeaponManager::ms_pSingleton->GetPhaseShiftValue(m_iWeapon, m_iLevel);
         TINT iHave = AWeaponManager::ms_pSingleton->GetUses(m_pList->GetPlayerIndex(), m_iWeapon);
         TFLOAT fRatio = (TFLOAT)iHave / (TFLOAT)iTotal;
         if (i <= 2) {
-            m_apUnk5C[i]->SetDimensions(m_aUnk74[i].x * fRatio, m_aUnk74[i].y);
+            m_apProgressBars[i]->SetDimensions(m_aBarSizes[i].x * fRatio, m_aBarSizes[i].y);
             TUnk7F1D1780 oColour;
             oColour.m_uiValue = g_uiUnk801974C4;
             oColour.SetAlpha(0.5f);
-            m_apUnk5C[i]->m_iColour = oColour.m_uiValue;
-            m_apUnk68[i]->m_iColour = g_uiUnk801974C8;
+            m_apProgressBars[i]->m_iColour = oColour.m_uiValue;
+            m_apBarFrames[i]->m_iColour = g_uiUnk801974C8;
         }
         TINT iRemaining = iTotal - iHave;
         for (i++; i <= 2; i++) {
-            m_apUnk5C[i]->SetDimensions(0.0f, m_aUnk74[i].y);
-            m_apUnk68[i]->m_iColour = g_uiUnk801974C8;
+            m_apProgressBars[i]->SetDimensions(0.0f, m_aBarSizes[i].y);
+            m_apBarFrames[i]->m_iColour = g_uiUnk801974C8;
         }
         if (IsWeaponUnlocked())
-            m_strUnk90.Format(TS16_LITERAL("\000%\000d\000"), iRemaining);
+            m_strLevelString.Format(TS16_LITERAL("\000%\000d\000"), iRemaining);
         else
-            m_strUnk90.Format(TS16_LITERAL("\000?\000?\000?\000"));
+            m_strLevelString.Format(TS16_LITERAL("\000?\000?\000?\000"));
         UpdateLevelText(this);
     } else {
         for (TINT i = 0; i <= 2; i++)
-            m_apUnk5C[i]->SetDimensions(m_aUnk74[i].x, m_aUnk74[i].y);
-        m_strUnk90.Format(TS16_LITERAL("\000\000"));
+            m_apProgressBars[i]->SetDimensions(m_aBarSizes[i].x, m_aBarSizes[i].y);
+        m_strLevelString.Format(TS16_LITERAL("\000\000"));
         UpdateLevelText(this);
     }
 }
 
 void AWeaponUpgradeItem::SetSelected(TBOOL a_bSelected, TUINT32 a_uiColour)
 {
-    if (m_pUnk58) {
+    if (m_pHighlightBar) {
         TBOOL bShow = TFALSE;
         if (a_bSelected)
-            bShow = m_iUnkA0 == 0;
-        m_pUnk58->SetFlag(1, bShow);
-        if (a_bSelected && m_iUnkA0 == 0) {
+            bShow = m_iDisabled == 0;
+        m_pHighlightBar->SetFlag(1, bShow);
+        if (a_bSelected && m_iDisabled == 0) {
             TFLOAT fWidth, fHeight;
             GetDimensions(fWidth, fHeight);
-            m_pUnk58->SetDimensions(fWidth, fHeight);
-            m_pUnk58->m_iColour = a_uiColour;
-            m_fUnk8C = 0.0f;
+            m_pHighlightBar->SetDimensions(fWidth, fHeight);
+            m_pHighlightBar->m_iColour = a_uiColour;
+            m_fPulseAngle = 0.0f;
         } else {
-            m_fUnk8C = 0.0f;
+            m_fPulseAngle = 0.0f;
         }
     }
 }
@@ -940,22 +940,22 @@ void AWeaponUpgradeItem::Render()
     }
     UpdateUpgradeBars();
     for (TINT i = 0; i < 3; i++) {
-        TUINT32 uiA = m_apUnk5C[i]->m_iColour;
+        TUINT32 uiA = m_apProgressBars[i]->m_iColour;
         iR = uiA >> 24;
         iG = (uiA >> 16) & 0xFF;
         iB = (uiA >> 8) & 0xFF;
         iAlphaChild = uiA & 0xFF;
-        m_apUnk5C[i]->m_iColour = PackColourBytes(iR, iG, iB, TMath::Min(iAlphaChild, iAlpha));
+        m_apProgressBars[i]->m_iColour = PackColourBytes(iR, iG, iB, TMath::Min(iAlphaChild, iAlpha));
 
-        TUINT32 uiB = m_apUnk68[i]->m_iColour;
+        TUINT32 uiB = m_apBarFrames[i]->m_iColour;
         iR = uiB >> 24;
         iG = (uiB >> 16) & 0xFF;
         iB = (uiB >> 8) & 0xFF;
         iAlphaChild = uiB & 0xFF;
-        m_apUnk68[i]->m_iColour = PackColourBytes(iR, iG, iB, TMath::Min(iAlphaChild, iAlpha));
+        m_apBarFrames[i]->m_iColour = PackColourBytes(iR, iG, iB, TMath::Min(iAlphaChild, iAlpha));
     }
     TFLOAT fAlpha = iAlpha * 0.003921569f;
-    if (m_iUnkA0 != 0)
+    if (m_iDisabled != 0)
         m_pLevel->m_iColour = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(fAlpha * 255.0f));
     else
         m_pLevel->m_iColour = MakeColour(0xFF, 0xFF, 0, (TINT)(fAlpha * 255.0f));
@@ -964,12 +964,12 @@ void AWeaponUpgradeItem::Render()
 
 void AWeaponUpgradeItem::Tick(TFLOAT a_fDeltaTime)
 {
-    T2GUIRectangle *pElement = m_pUnk58;
-    if (pElement->IsVisible() && m_iUnkA0 == 0) {
-        m_fUnk8C += a_fDeltaTime * 4.0f;
-        TMath::NormaliseAngle(m_fUnk8C);
+    T2GUIRectangle *pElement = m_pHighlightBar;
+    if (pElement->IsVisible() && m_iDisabled == 0) {
+        m_fPulseAngle += a_fDeltaTime * 4.0f;
+        TMath::NormaliseAngle(m_fPulseAngle);
     } else {
-        m_fUnk8C = 0.0f;
+        m_fPulseAngle = 0.0f;
     }
     T2GUIElement::Tick(a_fDeltaTime);
 }

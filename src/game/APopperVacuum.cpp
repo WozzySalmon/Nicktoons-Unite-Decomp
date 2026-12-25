@@ -123,10 +123,10 @@ void APopperVacuum::Update(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVector4 
         ALinearPair *pScale2 = &m_aScales[1];
         m_aScales[0].Update(a_fDeltaTime);
         m_aScales[1].Update(a_fDeltaTime);
-        m_pModel1->SetFXMeshValues(0.0f, 0, pScale1->m_fUnk4, 0);
+        m_pModel1->SetFXMeshValues(0.0f, 0, pScale1->m_fValue2, 0);
         m_pModel1->SetPosition(*a_pPosition);
         m_pModel1->SetDirection(*a_pDirection);
-        m_pModel2->SetFXMeshValues(0.0f, 0, pScale2->m_fUnk4, 0);
+        m_pModel2->SetFXMeshValues(0.0f, 0, pScale2->m_fValue2, 0);
         m_pModel2->SetPosition(*a_pPosition);
         m_pModel2->SetDirection(*a_pDirection);
         m_oBurst.Update(a_fDeltaTime);

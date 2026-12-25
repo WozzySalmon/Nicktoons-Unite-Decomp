@@ -17,7 +17,7 @@ AAssetStreaming::AAssetStreaming()
     : m_pCurrentJob(TNULL)
 {
     m_pUnk410 = TNULL;
-    m_iUnk414 = 1;
+    m_iCancelled = 1;
     m_FileStream.Create(0x8000, 10, TThread::FLAGS_NONE);
 }
 
@@ -120,8 +120,8 @@ void TUnk7F23F36C::Process()
     TUnk7F23F2D8::Process();
     AAssetStreaming *pQueue = AAssetStreaming::ms_pSingleton;
     pQueue->AddActiveJob(&m_oStep6C);
-    if (m_pUnk80 != TNULL)
-        pQueue->AddActiveJob(m_pUnk80);
+    if (m_pNextStep != TNULL)
+        pQueue->AddActiveJob(m_pNextStep);
 }
 
 // fn_7F23F3BC

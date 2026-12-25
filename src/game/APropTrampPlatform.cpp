@@ -21,7 +21,7 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(APropTrampPlatform, APropLift, 0x10000, 16);
 
-APropTrampPlatform::APropTrampPlatform() : m_pTramp(TNULL), m_pTrampAnimation(TNULL), m_fUnk278(3.5f), m_iLiftPattern(1)
+APropTrampPlatform::APropTrampPlatform() : m_pTramp(TNULL), m_pTrampAnimation(TNULL), m_fBounceSpeed(3.5f), m_iLiftPattern(1)
 {
     SetVisible(0);
 }
@@ -64,7 +64,7 @@ void APropTrampPlatform::Bounce()
     m_pAnimD0->PlayAnimation(g_strAnimBounce);
     AToshiAnimationRef *pAnimation = m_pAnimD0->m_oAnimations.GetMainAnimation();
     if (pAnimation != TNULL)
-        pAnimation->SetSpeed(m_fUnk278);
+        pAnimation->SetSpeed(m_fBounceSpeed);
 }
 
 void APropTrampPlatform::ProcessParams(AEntityParams *a_pProperties)

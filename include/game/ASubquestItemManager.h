@@ -17,27 +17,27 @@ struct TUnk80195D08Info {
 // An entry of the table (0xC bytes), sorted by its number.
 struct ASubquestItem {
     ASubquestItem() {}
-    ASubquestItem(TINT a_iNumber) : m_iUnk0(a_iNumber) {}
-    ASubquestItem(TINT a_iNumber, const TUnk80195D08Info &a_rcInfo) : m_iUnk0(a_iNumber), m_oUnk4(a_rcInfo) {}
+    ASubquestItem(TINT a_iNumber) : m_iNumber(a_iNumber) {}
+    ASubquestItem(TINT a_iNumber, const TUnk80195D08Info &a_rcInfo) : m_iNumber(a_iNumber), m_oInfo(a_rcInfo) {}
     ~ASubquestItem() {}
     // Member by member: the info's two words are then copied after the
     // number is stored (ASubquestItemManager::InitItems's inserts).
     ASubquestItem &operator=(const ASubquestItem &a_rcOther)
     {
-        m_iUnk0 = a_rcOther.m_iUnk0;
-        m_oUnk4 = a_rcOther.m_oUnk4;
+        m_iNumber = a_rcOther.m_iNumber;
+        m_oInfo = a_rcOther.m_oInfo;
         return *this;
     }
 
-    TINT m_iUnk0;             // 0x0
-    TUnk80195D08Info m_oUnk4; // 0x4
+    TINT m_iNumber;             // 0x0
+    TUnk80195D08Info m_oInfo; // 0x4
 };
 
 // Orders the entries by their numbers.
 struct TUnk80195D08EntrySort {
     TINT operator()(const ASubquestItem &a_rcA, const ASubquestItem &a_rcB) const
     {
-        return a_rcA.m_iUnk0 - a_rcB.m_iUnk0;
+        return a_rcA.m_iNumber - a_rcB.m_iNumber;
     }
 };
 

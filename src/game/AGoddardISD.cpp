@@ -62,8 +62,8 @@ void AGoddardISD::DeinitialiseClass() {}
 AGoddardISD::AGoddardISD()
     : AEnemy(s_strGoddardisd.m_oString)
 {
-    m_iUnk400 = 0;
-    m_iUnk418 = -1;
+    m_iClawActive = 0;
+    m_iBeamState = -1;
     m_oLaser.Unk7F1DC898();
     m_pModel4F0 = TNULL;
     m_iSound4F4 = -1;
@@ -221,7 +221,7 @@ void AGoddardISD::UpdateAttack(TFLOAT a_fDeltaTime)
         oModel->GetBoneMatrix(m_iBone408, oBoneMatrix);
     }
     TVector4 vStart = oBoneMatrix.GetTranslation();
-    switch (m_iUnk418) {
+    switch (m_iBeamState) {
     case 0: {
         TVector4 vTarget;
         ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.m_pBehaviour->GetSelectedEnemy();
@@ -308,7 +308,7 @@ void AGoddardISD::StopBeam()
     AShadowManagerView *pUnk = &m_oLaser;
     TBOOL bActive = pUnk->m_iUnk6C != 0;
     if (bActive != 0) {
-        m_iUnk418 = -1;
+        m_iBeamState = -1;
         m_oLaser.Stop();
     }
 }
@@ -344,7 +344,7 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     case 5:
     case 6:
     case 7:
-        if (m_iUnk404 != 0)
+        if (m_iImmune != 0)
             return;
         // fall through
     case 0x68:
@@ -356,7 +356,7 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     case 0x1A:
     case 0x1B:
     case 0x1C:
-        if (m_iUnk404 != 0) {
+        if (m_iImmune != 0) {
             StopBeam();
             SetImmuneShield(0);
             return;
@@ -374,8 +374,8 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     }
     TVector4 vDirection;
     TVector4 vFacing;
-    if (m_iUnk404 == 0) {
-        ANTCharEntity *pTarget = static_cast<AEnemyBehaviour *>(m_pUnk170)->FindPlayerEntity(a_iState);
+    if (m_iImmune == 0) {
+        ANTCharEntity *pTarget = static_cast<AEnemyBehaviour *>(m_pEnemyBehaviour)->FindPlayerEntity(a_iState);
         if (pTarget != TNULL)
             vDirection = pTarget->m_vTranslation - GetTranslation();
         else
@@ -396,7 +396,7 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 
 void AGoddardISD::SetImmuneShield(TINT a_iUnk)
 {
-    m_iUnk404 = a_iUnk;
+    m_iImmune = a_iUnk;
     if (m_pModel4F0 != TNULL) {
         m_pModel4F0->SetVisible(a_iUnk);
         m_pModel4F0->SetInHash(a_iUnk);
@@ -424,11 +424,11 @@ void AGoddardISD::PlayStateAnimation(TINT a_iState)
 {
     switch (a_iState) {
     case 0x49: PlayLoopingAnimation(s_strGoddardPulse.m_oString); break;
-    case 0x4B: PlayLoopingAnimation(s_strGoddardClaw.m_oString); m_iUnk400 = 1; break;
+    case 0x4B: PlayLoopingAnimation(s_strGoddardClaw.m_oString); m_iClawActive = 1; break;
     case 0x4D: PlayLoopingAnimation(s_strGoddardSpawnOut.m_oString); break;
     case 0x4C: PlayLoopingAnimation(s_strGoddardSpawn.m_oString); break;
     case 0x83: PlayLoopingAnimation(s_strDeath.m_oString); break;
-    case 0x4A: PlayLoopingAnimation(s_strGoddardBeam.m_oString); m_iUnk418 = 0; break;
+    case 0x4A: PlayLoopingAnimation(s_strGoddardBeam.m_oString); m_iBeamState = 0; break;
     case 0x1F: AEnemy::PlayStateAnimation(2); break;
     case 0x1E: AEnemy::PlayStateAnimation(3); break;
     default: AEnemy::PlayStateAnimation(a_iState); break;
@@ -451,7 +451,7 @@ void AGoddardISD::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
             break;
         case 0x4B:
             if (pFrame->m_strName.GetPtr() == s_strImpactStart.m_oString.GetPtr()) {
-                m_iUnk400 = 1;
+                m_iClawActive = 1;
                 TINT iBone = 0x46;
                 if (pEntity->m_iPossessed != 0)
                     iBone = 0x34;
@@ -462,12 +462,12 @@ void AGoddardISD::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
         case 0x4A:
             if (pFrame->m_strName.GetPtr() == s_strShootBeam.m_oString.GetPtr()) {
                 FireAtTarget();
-                m_iUnk418 = 1;
+                m_iBeamState = 1;
             } else if (pFrame->m_strName.GetPtr() == s_strShootMove.m_oString.GetPtr()) {
-                m_iUnk418 = 2;
+                m_iBeamState = 2;
             } else if (pFrame->m_strName.GetPtr() == s_strShootEnd.m_oString.GetPtr()) {
-                m_iUnk400 = 0;
-                m_iUnk418 = 3;
+                m_iClawActive = 0;
+                m_iBeamState = 3;
                 // The original copies the motor's vector and never uses it.
                 TVector4 vUnused = pEntity->m_oComponents.GetMotor()->GetFacing();
             }
@@ -482,9 +482,9 @@ void AGoddardISD::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity *pEntity = this;
     if (pEntity->m_pAnimD0->IsPlayingAnimation(s_strGoddardBeam.m_oString) != 0) {
-        if (m_iUnk418 == 1)
+        if (m_iBeamState == 1)
             pEntity->m_pAnimD0->SetAnimationSpeed(s_strGoddardBeam.m_oString, 0.05f / g_pGoddardISDData->m_pUnk4->m_afUnk0[3]);
-        else if (m_iUnk418 == 2)
+        else if (m_iBeamState == 2)
             pEntity->m_pAnimD0->SetAnimationSpeed(s_strGoddardBeam.m_oString, 0.3f / g_pGoddardISDData->m_pUnk4->m_afUnk0[4]);
         else
             pEntity->m_pAnimD0->SetAnimationSpeed(s_strGoddardBeam.m_oString, 1.0f);
@@ -499,7 +499,7 @@ void AGoddardISD::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
         ANTCharEntity *pEntity = this;
         if (pEntity->m_iPossessed != 0)
             SetState(2, -1.0f);
-        m_iUnk400 = 0;
+        m_iClawActive = 0;
     } else if (pFrame->m_strName.GetPtr() == s_strGoddardPulse.m_oString.GetPtr()) {
         ANTCharEntity *pEntity = this;
         if (pEntity->m_iPossessed != 0 && pEntity->m_pAnimD0->m_oAnimations.GetMainAnimation() == 0)
@@ -521,7 +521,7 @@ inline TFLOAT AGoddardISD::GetChargeTime() { return -1.0f; }
 inline TINT AGoddardISD::CanBeFrozen()
 {
     TINT iResult = 0;
-    if (m_iUnk404 == 0 && AEnemy::CanBeFrozen() != 0)
+    if (m_iImmune == 0 && AEnemy::CanBeFrozen() != 0)
         iResult = 1;
     return iResult;
 }

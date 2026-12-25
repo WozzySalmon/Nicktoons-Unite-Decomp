@@ -53,12 +53,12 @@ void ANTWorldEntityStaticMesh::ProcessParams(AEntityParams *a_pProperties)
 
 TINT ANTWorldEntityStaticMesh::IsVisible()
 {
-    return m_oStaticMesh.m_iUnk20;
+    return m_oStaticMesh.m_iVisible;
 }
 
 void ANTWorldEntityStaticMesh::SetVisible(TINT a_iUnk)
 {
-    m_oStaticMesh.m_iUnk20 = a_iUnk;
+    m_oStaticMesh.m_iVisible = a_iUnk;
 }
 
 void ANTWorldEntityStaticMesh::SetMatrix(const TMatrix44 &a_rcTransform)

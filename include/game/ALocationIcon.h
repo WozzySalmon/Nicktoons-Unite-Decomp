@@ -31,13 +31,13 @@ public:
 
     T2GUIPolygon *m_pFrame;   // 0x4C
     T2GUIRectangle *m_pIcon;    // 0x50
-    TFLOAT m_fUnk54;          // 0x54
-    TFLOAT m_fUnk58;          // 0x58
+    TFLOAT m_fIconWidth;          // 0x54
+    TFLOAT m_fIconHeight;          // 0x58
     ANTWorldEntity *m_pOwner; // 0x5C
     TFLOAT m_fIconSize;          // 0x60
     TFLOAT m_fIconScale;          // 0x64
-    TFLOAT m_fUnk68;          // 0x68
-    TINT m_iUnk6C;            // 0x6C
+    TFLOAT m_fVisibilityCheckTime;          // 0x68
+    TINT m_iEnabled;            // 0x6C
 };
 
 #endif

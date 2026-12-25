@@ -21,7 +21,7 @@ public:
     virtual TFLOAT GetMarkerHeight();                                          // slot 69
     virtual TINT GetPortrait();                                            // slot 96
 
-    TINT m_iUnk4C0;            // 0x4C0
+    TINT m_iHasFollowerEffect;            // 0x4C0
     TINT m_iSpineBone;            // 0x4C4: -1, or the model's "c__spine" bone
     TUINT8 m_aUnk4C8[8];       // 0x4C8..0x4CF
 };

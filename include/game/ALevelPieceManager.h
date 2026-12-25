@@ -85,7 +85,7 @@ public:
     ALevelArea *m_pCurrent;                 // 0x44
     TINT m_iUpdateState;                            // 0x48: 0 before the first update, 2 just after a change
     T2SList<ALoadingPiece> m_oLoading;  // 0x4C: the pieces that are loading
-    TINT m_iUnk50;                            // 0x50
+    TINT m_iPaused;                            // 0x50
 
     static ALevelPieceManager *ms_pSingleton __asm__("lbl_80195C50");
 };

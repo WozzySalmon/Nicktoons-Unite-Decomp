@@ -34,23 +34,23 @@ void APropGlowStatic::ProcessParams(AEntityParams *a_pProperties)
     TFLOAT fChangeAcc;
 
     a_pProperties->GetValue(fMin, "MinGlow");
-    AGlowController *pGlow = &m_oUnk110;
+    AGlowController *pGlow = &m_oGlowController;
     a_pProperties->GetValue(fMax, "MaxGlow");
-    m_fUnk128 = (fMin + fMax) * 0.5f;
+    m_fMeanGlow = (fMin + fMax) * 0.5f;
     a_pProperties->GetValue(fChangeAcc, "GlowChangeAcc");
     pGlow->Init((fMax - fMin) * 0.5f, fChangeAcc, 30.0f);
 
-    TFLOAT fGlow = m_fUnk128 + pGlow->m_fGlow;
+    TFLOAT fGlow = m_fMeanGlow + pGlow->m_fGlow;
     TMath::Clip(fGlow, 0.05f, 1.0f);
     m_oStaticMesh.SetUpMeshOpacity(fGlow);
 }
 
 void APropGlowStatic::Tick(TFLOAT a_fDelta)
 {
-    AGlowController *pGlow = &m_oUnk110;
+    AGlowController *pGlow = &m_oGlowController;
     pGlow->Update(a_fDelta);
 
-    TFLOAT fGlow = m_fUnk128 + pGlow->m_fGlow;
+    TFLOAT fGlow = m_fMeanGlow + pGlow->m_fGlow;
     TMath::Clip(fGlow, 0.05f, 1.0f);
     m_oStaticMesh.SetMeshOpacity(fGlow);
     AWorldPropStatic::Tick(a_fDelta);

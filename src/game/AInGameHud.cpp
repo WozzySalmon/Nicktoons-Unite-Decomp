@@ -85,7 +85,7 @@ AInGameHud::AInGameHud()
 {
     m_fFlashTime = 0.0f;
     m_pRoot = TNULL;
-    m_pUnk28 = TNULL;
+    m_pHudLayer = TNULL;
     m_aiEnergyFlashing[0] = 0;
     m_aiEnergyFlashing[1] = 0;
     m_aiEnergyFlashing[3] = 0;
@@ -101,11 +101,11 @@ AInGameHud::AInGameHud()
     m_pRoot->m_uiVisibilityMask = 1;
     pRoot->AddChildTail(m_pRoot);
 
-    m_pUnk28 = new T2GUIElement();
-    m_pUnk28->SetDimensions(AHudData::ms_pSingleton->m_pBars->m_fUnk21C, AHudData::ms_pSingleton->m_pBars->m_fUnk220);
-    m_pUnk28->SetAttachment(2, 2);
-    m_pUnk28->m_uiVisibilityMask = 1;
-    pRoot->AddChildTail(m_pUnk28);
+    m_pHudLayer = new T2GUIElement();
+    m_pHudLayer->SetDimensions(AHudData::ms_pSingleton->m_pBars->m_fUnk21C, AHudData::ms_pSingleton->m_pBars->m_fUnk220);
+    m_pHudLayer->SetAttachment(2, 2);
+    m_pHudLayer->m_uiVisibilityMask = 1;
+    pRoot->AddChildTail(m_pHudLayer);
 
     InitWeaponIcons();
     InitCharacterIcons();
@@ -123,11 +123,11 @@ AInGameHud::~AInGameHud()
             delete m_pRoot;
         m_pRoot = TNULL;
     }
-    if (m_pUnk28) {
-        m_pUnk28->RemoveFromParent();
-        if (m_pUnk28)
-            delete m_pUnk28;
-        m_pUnk28 = TNULL;
+    if (m_pHudLayer) {
+        m_pHudLayer->RemoveFromParent();
+        if (m_pHudLayer)
+            delete m_pHudLayer;
+        m_pHudLayer = TNULL;
     }
 }
 

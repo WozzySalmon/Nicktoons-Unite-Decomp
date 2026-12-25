@@ -55,7 +55,7 @@ TPString8Static s_strASSeqControllerId = s_strASSeqControllerIdText;
 ASSeqController::ASSeqController()
     : m_vecScripts(&g_oGlobalAllocator, 8, 8), m_vecPlaying(&g_oGlobalAllocator, 2, 2), m_iNumActors(0),
       m_apActors(TNULL), m_puiActorBits(TNULL), m_vecActors(&g_oGlobalAllocator, 4, 4), m_pFade(TNULL),
-      m_bUnk60(TFALSE), m_iUnk70(0), m_iUnk74(-1), m_iUnk78(-1), m_iUnk7C(0), m_oTree(&g_oGlobalAllocator)
+      m_bStartNextSequence(TFALSE), m_iUnk70(0), m_iFirstActor(-1), m_iLastActor(-1), m_iOverridesFog(0), m_oTree(&g_oGlobalAllocator)
 {
     m_vecScripts.Clear();
     m_vecPlaying.Clear();
@@ -73,9 +73,9 @@ ASSeqController::~ASSeqController()
 
 void ASSeqController::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_bUnk60) {
-        m_bUnk60 = TFALSE;
-        AGameStateController::ms_pSingleton->Unk7F011918(new ASSeqState(m_strUnk64, 0));
+    if (m_bStartNextSequence) {
+        m_bStartNextSequence = TFALSE;
+        AGameStateController::ms_pSingleton->Unk7F011918(new ASSeqState(m_strNextSequence, 0));
         return;
     }
     if (!m_vecPlaying.IsEmpty()) {
@@ -122,7 +122,7 @@ void ASSeqController::DeleteScripts()
 
     DestroyActors();
     m_oTree.Clear();
-    m_iUnk7C = 0;
+    m_iOverridesFog = 0;
     m_iUnk70 = 0;
 }
 
@@ -304,7 +304,7 @@ void ASSeqController::TakeActor(TINT a_iActor, TINT a_iUnk)
 void ASSeqController::FindActors()
 {
     for (TINT i = 0; i < m_iNumActors; i++) {
-        if (i >= m_iUnk74 && i <= m_iUnk78) {
+        if (i >= m_iFirstActor && i <= m_iLastActor) {
             SetActor(i, static_cast<ANTWorldEntity *>(ACameraController::ms_pSingleton), 0);
         } else if (i == 0) {
             SetActor(i, TNULL, 0);
@@ -351,9 +351,9 @@ void ASSeqController::LoadList(const TCHAR *a_szFileName)
             oValue.m_strMesh = "";
         m_oTree.Insert(iIndex, oValue);
         if (oId.GetString8().Compare("SS_CAM_START", -1) == 0)
-            m_iUnk74 = iIndex;
+            m_iFirstActor = iIndex;
         else if (oId.GetString8().Compare("SS_CAM_END", -1) == 0)
-            m_iUnk78 = iIndex;
+            m_iLastActor = iIndex;
     }
 
     delete pReader;
@@ -470,8 +470,8 @@ void ASSeqController::RemoveUnusedActors()
 ASSeqActorSlot *ASSeqController::TakeSlot()
 {
     for (TINT i = 0; i < 16; i++) {
-        if (m_aActorSlots[i].m_iUnk04 == 0) {
-            m_aActorSlots[i].m_iUnk04 = 1;
+        if (m_aActorSlots[i].m_iTaken == 0) {
+            m_aActorSlots[i].m_iTaken = 1;
             return &m_aActorSlots[i];
         }
     }
@@ -481,8 +481,8 @@ ASSeqActorSlot *ASSeqController::TakeSlot()
 void ASSeqController::FreeSlot(ASSeqActorSlot *a_pSlot)
 {
     for (TINT i = 0; i < 16; i++) {
-        if (m_aActorSlots[i].m_cUnk00 == a_pSlot->m_cUnk00) {
-            m_aActorSlots[i].m_iUnk04 = 0;
+        if (m_aActorSlots[i].m_cId == a_pSlot->m_cId) {
+            m_aActorSlots[i].m_iTaken = 0;
             break;
         }
     }
@@ -491,8 +491,8 @@ void ASSeqController::FreeSlot(ASSeqActorSlot *a_pSlot)
 void ASSeqController::OnScriptEnded(ASSeq *a_pScript)
 {
     if (TStringManager::String8CompareNoCase(a_pScript->GetName(), "L1_CS1") == 0) {
-        m_bUnk60 = 1;
-        m_strUnk64 = "L1_CS_TXT1";
+        m_bStartNextSequence = 1;
+        m_strNextSequence = "L1_CS_TXT1";
     }
 }
 

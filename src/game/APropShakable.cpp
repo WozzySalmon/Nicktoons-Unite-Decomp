@@ -67,7 +67,7 @@ APropShakable::APropShakable()
       m_pShakeAnimation(TNULL),
       m_strType(g_strEmpty),
       m_iNoOfPickups(0),
-      m_iUnk17C(0),
+      m_iShaking(0),
       m_pListener(TNULL),
       m_oVector(&g_oGlobalAllocator, 4, 4),
       m_fShakeTime(0.0f),
@@ -75,7 +75,7 @@ APropShakable::APropShakable()
       m_iNumToSpawn(0)
 {
     m_strParticleSystemType.m_oRef.m_pPtr = TNULL;
-    m_iUnk1B8 = 0;
+    m_iWasShaken = 0;
     m_iTriggerOnce = 0;
     m_iPickupType = 10;
     m_ucEntityBits |= 0x80;
@@ -125,13 +125,13 @@ void APropShakable::LoadTargets(AEntityParams *a_pProperties)
         if (!pClass)
             continue;
         TUnk7F16B0DC record;
-        record.m_iUnk0 = GetEnemyType(pClass);
-        record.m_qUnk20.MatToQuat(*pTarget->m_pMatrix);
-        record.m_vUnk10 = *pTarget->m_pVector;
-        pTarget->GetBool((TBOOL &)record.m_ucUnk30, "MinPickups");
-        pTarget->GetBool((TBOOL &)record.m_ucUnk31, "MaxPickups");
-        pTarget->GetString(record.m_strUnk34, "Target");
-        record.m_ucUnk32 = (TUINT8)m_iPickupType;
+        record.m_iEnemyType = GetEnemyType(pClass);
+        record.m_qRotation.MatToQuat(*pTarget->m_pMatrix);
+        record.m_vPosition = *pTarget->m_pVector;
+        pTarget->GetBool((TBOOL &)record.m_ucMinPickups, "MinPickups");
+        pTarget->GetBool((TBOOL &)record.m_ucMaxPickups, "MaxPickups");
+        pTarget->GetString(record.m_strTargetName, "Target");
+        record.m_ucPickupType = (TUINT8)m_iPickupType;
         m_iNumToSpawn++;
         m_oVector.PushBack(record);
     }
@@ -147,10 +147,10 @@ void APropShakable::LoadTargets(AEntityParams *a_pProperties)
 void APropShakable::PostCreate()
 {
     for (TINT i = 0; i < m_oVector.Size(); i++) {
-        if (!m_oVector.At(i).m_strUnk34.IsEmpty()) {
-            m_oVector.Data()[i].m_pUnk38 = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_oVector.At(i).m_strUnk34.GetString(), TNULL));
+        if (!m_oVector.At(i).m_strTargetName.IsEmpty()) {
+            m_oVector.Data()[i].m_pTarget = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_oVector.At(i).m_strTargetName.GetString(), TNULL));
         } else {
-            m_oVector.At(i).m_pUnk38 = TNULL;
+            m_oVector.At(i).m_pTarget = TNULL;
         }
     }
     AWorldPropAnimated::PostCreate();
@@ -165,11 +165,11 @@ void APropShakable::Tick(TFLOAT a_fDeltaTime)
 
 void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (m_iTriggerOnce != 0 && !(m_iTriggerOnce == 1 && m_iUnk1B8 == 0))
+    if (m_iTriggerOnce != 0 && !(m_iTriggerOnce == 1 && m_iWasShaken == 0))
         return;
     if (m_pShakeAnimation)
         m_pAnimD0->PlayAnimation(g_strAnimShake);
-    if (m_iUnk17C == 0 && IsPlayerAttack(a_iUnk)) {
+    if (m_iShaking == 0 && IsPlayerAttack(a_iUnk)) {
         APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iUnk));
         TVector4 vecDir = pPlayer->GetTranslation() - GetTranslation();
@@ -187,7 +187,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 pSpawned->Throw((ACollisionManager2 *)this, vecTo);
             }
         }
-        m_iUnk17C = 1;
+        m_iShaking = 1;
     } else if (m_iNumSpawned < m_iNumToSpawn) {
         if (m_fShakeTime > 0.0f)
             return;
@@ -203,8 +203,8 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         }
         TUnk7F16B0DC *pRecord = &itStart.Value();
         m_apSpawnedEnemies[m_iNumSpawned] = reinterpret_cast<TUnk7F16A9E8 *>(AEnemyManager::ms_pSingleton->SpawnEnemy(
-            pRecord->m_iUnk0, pRecord->m_vUnk10, pRecord->m_qUnk20, (TINT8)pRecord->m_ucUnk30,
-            (TINT8)pRecord->m_ucUnk31, TNULL, (TINT8)pRecord->m_ucUnk32, pRecord->m_pUnk38, 0));
+            pRecord->m_iEnemyType, pRecord->m_vPosition, pRecord->m_qRotation, (TINT8)pRecord->m_ucMinPickups,
+            (TINT8)pRecord->m_ucMaxPickups, TNULL, (TINT8)pRecord->m_ucPickupType, pRecord->m_pTarget, 0));
         if (m_apSpawnedEnemies[m_iNumSpawned]) {
             m_apSpawnedEnemies[m_iNumSpawned]->m_pUnk400 = this;
             m_apSpawnedEnemies[m_iNumSpawned]->AddTarget(GetFirstTarget());
@@ -224,7 +224,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         reinterpret_cast<AGhost *>(m_pListener)->OnShieldHit((TINT)a_pUnk, a_iUnk, a_pOut);
         ClaimBy(TNULL);
     }
-    m_iUnk1B8 = 1;
+    m_iWasShaken = 1;
 }
 
 void APropShakable::CreateAnimations()

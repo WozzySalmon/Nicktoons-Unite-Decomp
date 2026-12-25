@@ -19,7 +19,7 @@ public:
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2);       // slot 43
     virtual void Unk7F1505B0();                                            // slot 84
 
-    TFLOAT m_fUnk260;        // 0x260: 0.67
+    TFLOAT m_fScale;        // 0x260: 0.67
     TUINT8 m_aUnk264[0xC];   // 0x264..0x26F
 };
 

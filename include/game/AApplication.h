@@ -157,7 +157,7 @@ public:
     // 0x0: the empty TSingleton base still takes 4 bytes
     T2DList<AAnimatableObject> m_oList04; // 0x4: the object's node is at +4
     T2DList<AAnimatableObjectType> m_oList0C;      // 0xC
-    TINT m_iUnk14;            // 0x14, set from AApplication::SetUnk78
+    TINT m_iPaused;            // 0x14, set from AApplication::SetUnk78
     TTRB *m_pTrb18;           // 0x18
     Data *m_pMain1C; // 0x1C, the TRB symbol "Main"
 };
@@ -185,10 +185,10 @@ public:
     TINT m_unk24[(0x180 - 0x24) / 4];
 };
 struct AGameSettings {
-    TFLOAT m_fUnk0;  // 0x00
-    TFLOAT m_fUnk4;  // 0x04
-    TUINT8 m_iUnk8;  // 0x08
-    TUINT8 m_bUnk9;  // 0x09
+    TFLOAT m_fSoundVolume;  // 0x00
+    TFLOAT m_fMusicVolume;  // 0x04
+    TUINT8 m_iSpeakerMode;  // 0x08
+    TUINT8 m_bVibration;  // 0x09
 
     void SetDefaults();
     void SetSoundVolume(TFLOAT a_fValue);
@@ -239,7 +239,7 @@ public:
     ASaveSlot *GetSlot(TINT a_iIndex) { return &m_aSlots[a_iIndex]; }
 
     TINT m_iUnk0;                   // 0x0
-    TUINT m_uiUnk4;                 // 0x4
+    TUINT m_uiSize;                 // 0x4
     TUINT m_uiChecksum;                 // 0x8
     ASaveSlot m_aSlots[3]; // 0xC..0xBF
     AGameSettings m_oSettings;        // 0xC0 (0xC bytes: AFB8's screen copies it)
@@ -329,7 +329,7 @@ public:
     TINT m_iUnk30;
     TGenericEmitter m_oEmitter; // 0x34
     TGenericDList m_oList;      // 0x40
-    void *m_pUnk48; // 0x48: a block freed at shutdown
+    void *m_pFreedBlock; // 0x48: a block freed at shutdown
     ASkyDome *m_pSky; // 0x4C: the 0x1B0-byte object
     TBOOL m_bRenderWorld; // 0x50: TFALSE while a movie plays (the front end's movie states)
     TINT m_iUnk54;
@@ -384,7 +384,7 @@ public:
     static TBOOL OnUnk7CEvent(AApplication *a_pApp, void *a_pUnk, bool *a_pData);
     static TBOOL InitialiseClassCallback(TClass *a_pClass, void *a_pData);
 
-    TINT m_unk1C;
+    TINT m_iFirstUpdateDone;
     ALoadingIcon *m_pLoadingIcon;
     ARenderer *m_pRenderer;
     AVibratorManager *m_pVibrators;
@@ -405,14 +405,14 @@ public:
     TUnk7F0516D4 *m_pMoviePlayer;
     ASaveFile *m_pSaveFile;
     AGameProgress *m_pProgress;
-    TINT m_unk70;
-    TINT m_unk74, m_unk78, m_unk7C;
-    TFLOAT m_unk80;  // the longest frame time OnUpdate passes on
-    TFLOAT m_fUnk84; // not set by the constructor
-    TINT m_unk88, m_unk8C, m_unk90, m_unk94, m_unk98, m_unk9C, m_unkA0;
+    TINT m_iSaveSlot;
+    TINT m_unk74, m_unk78, m_iInitialised;
+    TFLOAT m_fMaxFrameTime;  // the longest frame time OnUpdate passes on
+    TFLOAT m_fTotalTime; // not set by the constructor
+    TINT m_unk88, m_iWidth, m_iHeight, m_iFullscreen, m_iView, m_iScripted, m_iScript;
     TString8 m_strScriptPath; // set by -script: the script path without its first character
     TString8 m_strScriptName; // set by -script: the script's file name without folder and extension
-    TINT m_unkBC, m_unkC0, m_unkC4, m_unkC8, m_unkCC;
+    TINT m_iPR, m_iStartLevel, m_iFontLibrary, m_iDialogLibrary, m_iHudLibrary;
     ADebugDisplay *m_pDebugDisplay;
     TGenericListener m_unkD4;
 };

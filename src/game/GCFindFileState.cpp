@@ -30,10 +30,10 @@ GCSaveLoadState *GCFindFileState::RunStep(TFLOAT a_fDeltaTime)
 
     GCSaveLoadState::RunStep(a_fDeltaTime);
 
-    m_pSKU->m_iUnk98 = -1;
+    m_pSKU->m_iFileNumber = -1;
     m_pSKU->m_iUnmountResult = fn_80034C50(0, g_szSaveFileName, &oFile);
     if (m_pSKU->m_iUnmountResult == 0) {
-        m_pSKU->m_iUnk98 = oFile.m_iFileNo;
+        m_pSKU->m_iFileNumber = oFile.m_iFileNo;
         m_pSKU->m_iUnmountResult = fn_80034D6C(&oFile);
     }
     if (m_pSKU->m_iUnmountResult != 0 && m_pSKU->m_iUnmountResult != -4) {
@@ -57,9 +57,9 @@ GCSaveLoadState *GCFindFileState::RunStep(TFLOAT a_fDeltaTime)
         }
     }
 
-    m_pSKU->m_iUnk9C = 0;
-    m_pSKU->m_iUnkA0 = 0;
-    m_pSKU->m_iUnmountResult = fn_80031E28(0, &m_pSKU->m_iUnk9C, &m_pSKU->m_iUnkA0);
+    m_pSKU->m_iFreeBytes = 0;
+    m_pSKU->m_iFreeFiles = 0;
+    m_pSKU->m_iUnmountResult = fn_80031E28(0, &m_pSKU->m_iFreeBytes, &m_pSKU->m_iFreeFiles);
 
     switch (m_pSKU->m_iMode) {
     case 0:
@@ -68,10 +68,10 @@ GCSaveLoadState *GCFindFileState::RunStep(TFLOAT a_fDeltaTime)
             m_pSKU->m_iResult = -6;
             delete this;
             return new GCFinishedState(0);
-        } else if (m_pSKU->m_iUnk98 >= 0) {
+        } else if (m_pSKU->m_iFileNumber >= 0) {
             delete this;
             return new GCLoadFileState();
-        } else if (m_pSKU->m_iUnk9C < g_iSaveFileBytes || m_pSKU->m_iUnkA0 <= 0) {
+        } else if (m_pSKU->m_iFreeBytes < g_iSaveFileBytes || m_pSKU->m_iFreeFiles <= 0) {
             m_pSKU->m_iResult = -4;
             delete this;
             return new GCMessageState(0x3BD, 1, 0, 0);
@@ -86,10 +86,10 @@ GCSaveLoadState *GCFindFileState::RunStep(TFLOAT a_fDeltaTime)
             m_pSKU->m_iResult = -6;
             delete this;
             return new GCSaveFinishedState(0, 1);
-        } else if (m_pSKU->m_iUnk98 >= 0) {
+        } else if (m_pSKU->m_iFileNumber >= 0) {
             delete this;
             return new GCSaveFileState(0);
-        } else if (m_pSKU->m_iUnk9C < g_iSaveFileBytes || m_pSKU->m_iUnkA0 <= 0) {
+        } else if (m_pSKU->m_iFreeBytes < g_iSaveFileBytes || m_pSKU->m_iFreeFiles <= 0) {
             m_pSKU->m_iResult = -4;
             delete this;
             return new GCMessageState(0x3C6, 0, 0, 0);
@@ -102,10 +102,10 @@ GCSaveLoadState *GCFindFileState::RunStep(TFLOAT a_fDeltaTime)
             m_pSKU->m_iResult = -6;
             delete this;
             return new GCFinishedState(0);
-        } else if (m_pSKU->m_iUnk98 >= 0) {
+        } else if (m_pSKU->m_iFileNumber >= 0) {
             delete this;
             return new GCLoadFileState();
-        } else if (m_pSKU->m_iUnk9C < g_iSaveFileBytes || m_pSKU->m_iUnkA0 <= 0) {
+        } else if (m_pSKU->m_iFreeBytes < g_iSaveFileBytes || m_pSKU->m_iFreeFiles <= 0) {
             m_pSKU->m_iResult = -4;
             delete this;
             return new GCMessageState(0x3C6, 0, 0, 1);
@@ -119,10 +119,10 @@ GCSaveLoadState *GCFindFileState::RunStep(TFLOAT a_fDeltaTime)
             m_pSKU->m_iResult = -6;
             delete this;
             return new GCFinishedState(0);
-        } else if (m_pSKU->m_iUnk98 >= 0) {
+        } else if (m_pSKU->m_iFileNumber >= 0) {
             delete this;
             return new GCLoadFileState();
-        } else if (m_pSKU->m_iUnk9C < g_iSaveFileBytes || m_pSKU->m_iUnkA0 <= 0) {
+        } else if (m_pSKU->m_iFreeBytes < g_iSaveFileBytes || m_pSKU->m_iFreeFiles <= 0) {
             m_pSKU->m_iResult = -4;
             delete this;
             return new GCMessageState(0x3C6, 0, 1, 0);
@@ -136,7 +136,7 @@ GCSaveLoadState *GCFindFileState::RunStep(TFLOAT a_fDeltaTime)
             m_pSKU->m_iResult = -6;
             delete this;
             return new GCFinishedState(0);
-        } else if (m_pSKU->m_iUnk98 >= 0) {
+        } else if (m_pSKU->m_iFileNumber >= 0) {
             delete this;
             return new GCLoadFileState();
         } else {

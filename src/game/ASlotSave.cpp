@@ -12,7 +12,7 @@ ASlotSave::ASlotSave(AGoddardSaveState *a_pState, ASaveFile *a_pMemory)
     : SaveLoadSKU(a_pMemory, 1)
 {
     m_pSaveState = a_pState;
-    m_pUnkB0 = a_pMemory;
+    m_pSaveFile = a_pMemory;
 }
 
 void ASlotSave::OnRemoval()
@@ -22,7 +22,7 @@ void ASlotSave::OnRemoval()
     switch (m_iResult) {
     case 1: {
         AGoddardSlotSelect *pSelect = new AGoddardSlotSelect();
-        pSelect->Init(m_pSaveState, m_pUnkB0);
+        pSelect->Init(m_pSaveState, m_pSaveFile);
         AGameStateController::ms_pSingleton->Unk7F011918(pSelect);
         break;
     }

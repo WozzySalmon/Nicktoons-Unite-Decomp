@@ -58,7 +58,7 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
     m_pChin->GetModelRef()->Unk7F05D0AC();
     TRef<AModelInstance> oChin = m_pChin->GetModelRef();
     m_iFingerBone = oChin->GetBone(TString8("c_chin_finger02", 0));
-    m_pUnk44 = new TUnk7F069724();
+    m_pRayCallback = new TUnk7F069724();
     m_pShot = new AMissileEffect(TNULL, 0x15, &g_strJumpSlamCleft, &g_strDustRing, -0xB1, 1.0f);
     for (TINT i = 0; i < 4; i++) {
         m_aTrails[i] = g_pModelManager->CreateInstance(TString8("fx_ttchintrail", 0));
@@ -83,8 +83,8 @@ AWeaponCleftBoyWonder::~AWeaponCleftBoyWonder()
 {
     if (m_pShot)
         delete m_pShot;
-    if (m_pUnk44)
-        delete m_pUnk44;
+    if (m_pRayCallback)
+        delete m_pRayCallback;
     DestroyModel(m_pChin);
     for (TINT i = 0; i < 4; i++) {
         if (m_aTrails[i]) {

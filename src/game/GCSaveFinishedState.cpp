@@ -12,12 +12,12 @@ GCSaveFinishedState::GCSaveFinishedState(TBOOL a_bSucceeded, TINT a_iUnk)
     m_fTime = 0.0f;
     m_bSucceeded = a_bSucceeded;
     if (a_bSucceeded) {
-        if (m_pSKU->m_iUnk98 >= 0 && a_iUnk)
+        if (m_pSKU->m_iFileNumber >= 0 && a_iUnk)
             m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3DB), 5.0f);
         else
             m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3CA), 5.0f);
     } else {
-        TINT iText = m_pSKU->m_iUnk98 >= 0 ? 0x3DC : 0x3C9;
+        TINT iText = m_pSKU->m_iFileNumber >= 0 ? 0x3DC : 0x3C9;
         m_pSKU->ShowText(TNULL, 5.0f);
         Ask2(iText, 3, 1, 3, -1, -1, 0x3BE);
     }

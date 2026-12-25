@@ -68,7 +68,7 @@ void AInGamePauseScreen::Open()
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x16A), (void (*)(void *))OnEntry2, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
     m_pMenu->AddTextEntry(m_wszName, TNULL, &m_pSelf, AMenuFont::ms_pSingleton, 0.0f, -1.0f);
-    m_pMenu->AddTextEntry(m_wszUnk98, TNULL, &m_pSelf, AMenuFont::ms_pSingleton, 0.0f, -1.0f);
+    m_pMenu->AddTextEntry(m_wszTitleText, TNULL, &m_pSelf, AMenuFont::ms_pSingleton, 0.0f, -1.0f);
     m_pMenu->SetEntryColour(3, -1, 1);
     m_pMenu->SetEntryColour(4, -1, 1);
     TUnk8019565C38 *pLayout = AHudData::ms_pSingleton->m_pPlayerIcons;

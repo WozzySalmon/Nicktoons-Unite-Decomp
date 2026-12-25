@@ -24,20 +24,20 @@ TDEFINE_CLASS_NORUNTIME(APickup2, AWorldPropStatic, 0x10000, 1);
 APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk110)
 {
     AStaticMesh *pUnk = &m_oStaticMesh;
-    m_fUnk110 = a_fUnk110;
+    m_fHeightOffset = a_fUnk110;
     m_vVelocity = TVector4::VEC_ZERO;
     m_iPickupState = 0;
     m_iUnk134 = 0;
-    m_vUnk140 = TVector4::VEC_ZERO;
+    m_vStartPosition = TVector4::VEC_ZERO;
     m_fRespawnTime = 0.0f;
     m_fRespawn = -1.0f;
     m_uiCue = -1;
-    m_fUnk168 = 0.0f;
-    m_iUnk16C = 4;
-    m_iUnk158 = 0;
+    m_fSpeed = 0.0f;
+    m_iCharacter = 4;
+    m_iFrozen = 0;
     m_pCollector = TNULL;
-    m_pUnk170 = TNULL;
-    m_iUnk160 = a_iUnk160;
+    m_pCollisionManager = TNULL;
+    m_iMessage = a_iUnk160;
 
     APickupTuning *pInner = AGameplayData::ms_pSingleton->m_pPickups;
     TFLOAT fRadius = pInner->m_fSearchRadius;
@@ -65,14 +65,14 @@ APickup2::~APickup2()
 void APickup2::Activate()
 {
     m_vVelocity = TVector4::VEC_ZERO;
-    m_iUnk16C = 4;
+    m_iCharacter = 4;
     m_iPickupState = 0;
     m_iUnk134 = 0;
     m_fRespawnTime = 0.0f;
-    m_iUnk158 = 0;
+    m_iFrozen = 0;
     m_pCollector = TNULL;
-    m_pUnk170 = TNULL;
-    m_fUnk168 = 0.0f;
+    m_pCollisionManager = TNULL;
+    m_fSpeed = 0.0f;
 }
 
 void APickup2::Deactivate()
@@ -89,7 +89,7 @@ void APickup2::ProcessParams(AEntityParams *a_pProperties)
 
 void APickup2::PostCreate()
 {
-    GetPosition(m_vUnk140);
+    GetPosition(m_vStartPosition);
 }
 
 void APickup2::SetHalfSize(const TVector4 &a_rcColour)
@@ -110,7 +110,7 @@ static inline void ScaleVector(TVector4 &a_rResult, const TVector4 &a_rcVector, 
 
 void APickup2::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk158 != 0)
+    if (m_iFrozen != 0)
         return;
 
     ANTWorldEntity::Tick(a_fDeltaTime);
@@ -133,7 +133,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
                 m_pCollector = APlayerManager::ms_pSingleton->GetClosestPlayerWithin(
                     m_vTranslation, TTRUE, TTRUE, lbl_80195BC0);
                 if (m_pCollector != TNULL)
-                    m_iUnk16C = m_pCollector->m_iCharacterId;
+                    m_iCharacter = m_pCollector->m_iCharacterId;
             }
             return;
         }
@@ -142,7 +142,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
             vDir.Normalise();
             TVector4 vMove;
             TVector4 vVelocity;
-            ScaleVector(vVelocity, vDir, m_fUnk168);
+            ScaleVector(vVelocity, vDir, m_fSpeed);
             ScaleVector(vMove, vVelocity, a_fDeltaTime);
             TFLOAT fDistance = vMove.Magnitude();
             TINT iHit;
@@ -153,7 +153,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
             } else {
                 TVector4 vNew = m_vTranslation + vMove;
                 APickup2::SetPosition(vNew);
-                m_fUnk168 += AGameplayData::ms_pSingleton->m_pPickups->m_fAcceleration * a_fDeltaTime;
+                m_fSpeed += AGameplayData::ms_pSingleton->m_pPickups->m_fAcceleration * a_fDeltaTime;
             }
         }
     }
@@ -161,7 +161,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
 
 void APickup2::CollectByPlayer()
 {
-    APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->FindByCharacter(m_iUnk16C);
+    APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->FindByCharacter(m_iCharacter);
     if (pPlayer != TNULL) {
         OnTouched(static_cast<TObject &>(*pPlayer), TNULL, TNULL, TNULL);
         if (pPlayer->IsPlayerControlled() != 0) {
@@ -197,7 +197,7 @@ void APickup2::OnCollected()
         m_iPickupState = 4;
         m_fRespawnTime = m_fRespawn;
         m_pCollector = TNULL;
-        SetPosition(m_vUnk140);
+        SetPosition(m_vStartPosition);
     } else {
         SetInHash(TFALSE);
         Deactivate();
@@ -206,7 +206,7 @@ void APickup2::OnCollected()
 
 void APickup2::Throw(ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset)
 {
-    m_pUnk170 = a_pUnk;
+    m_pCollisionManager = a_pUnk;
     m_iPickupState = 2;
     TVector4 *pVelocity = &m_vVelocity;
     m_vVelocity.x += a_rOffset.x;
@@ -226,8 +226,8 @@ void APickup2::UpdateFall(TFLOAT a_fDeltaTime)
     TINT iOut;
 
     void *pHit = pWorld->CollideSweptAABB(
-            GetCentre() + TVector4(0.0f, m_fUnk110, 0.0f), *GetHalfSize(), vScaled, &fMag, &vResult, 0.0f, &iOut,
-            reinterpret_cast<TUnk7F063540Source *>(m_pUnk170)->m_pUnk20,
+            GetCentre() + TVector4(0.0f, m_fHeightOffset, 0.0f), *GetHalfSize(), vScaled, &fMag, &vResult, 0.0f, &iOut,
+            reinterpret_cast<TUnk7F063540Source *>(m_pCollisionManager)->m_pUnk20,
             TNULL, 8, -0xB1, 0x27);
     if (pHit != TNULL) {
         if (m_vVelocity.Magnitude() <= 1.5f) {
@@ -252,7 +252,7 @@ TSTRIPPED TFLOAT APickup2::UnkStripped() { return -1.0f; }
 void APickup2::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TObject *pObject = &a_rObject;
-    if (m_iUnk158 != 0 || m_iPickupState == 4 || pObject == TNULL)
+    if (m_iFrozen != 0 || m_iPickupState == 4 || pObject == TNULL)
         return;
 
     TClass *pCharClass = &ANTCharEntity::ms_oClass;
@@ -265,7 +265,7 @@ void APickup2::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, vo
         return;
     if (((ANTCharEntity *)pEntity)->IsPlayerControlled() == 1) {
         TObject *pThisObject = this;
-        pEntity->HandleMessage(pThisObject, m_iUnk160, TNULL);
+        pEntity->HandleMessage(pThisObject, m_iMessage, TNULL);
         OnCollected();
     }
 }
@@ -282,7 +282,7 @@ void APickup2::SetPickupFrozen(TINT a_iUnk)
         CollectByPlayer();
 
     TINT iState = m_iPickupState;
-    m_iUnk158 = a_iUnk;
+    m_iFrozen = a_iUnk;
     TBOOL bSet = TFALSE;
     if (iState != 4 && iState != 1)
         bSet = TTRUE;

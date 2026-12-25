@@ -19,7 +19,7 @@ TDEFINE_CLASS(ABoxGhost, AActorTokenMiniGame, 0x10000, 16);
 ABoxGhost::ABoxGhost()
     : AActorTokenMiniGame(s_strActorBoxGhost.m_oString)
 {
-    m_iUnk4C0 = 0;
+    m_iHasFollowerEffect = 0;
 
     m_iSpineBone = m_pAnimD0->GetModelRef()->FindBone(TString8("c__spine"));
 }
@@ -29,13 +29,13 @@ void ABoxGhost::Tick(TFLOAT a_fDeltaTime)
     AActorTokenMiniGame::Tick(a_fDeltaTime);
 
     if ((m_ucEntityBits >> 4) & 1) {
-        if (m_iUnk4C0 == 0) {
+        if (m_iHasFollowerEffect == 0) {
             AFollowerEffectManager::ms_pSingleton->AddFollower(this, GetHalfSize()->y * 1.75f);
-            m_iUnk4C0 = 1;
+            m_iHasFollowerEffect = 1;
         }
-    } else if (m_iUnk4C0 == 1) {
+    } else if (m_iHasFollowerEffect == 1) {
         AFollowerEffectManager::ms_pSingleton->RemoveFollower(this);
-        m_iUnk4C0 = 0;
+        m_iHasFollowerEffect = 0;
     }
 }
 

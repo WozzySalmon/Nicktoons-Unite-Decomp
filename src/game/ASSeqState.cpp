@@ -34,13 +34,13 @@ TDEFINE_CLASS_NORUNTIME(ASSeqState, ANTGameState, 0x10000, 1);
 template <> ASSeqState *TSingleton<ASSeqState>::ms_pSingleton = TNULL;
 
 ASSeqState::ASSeqState(const TString8 &a_rName, TINT a_iUnk)
-    : m_strSequence(a_rName.m_pBuffer, TNULL), m_oLetterBox(0.5625f, 0.5f), m_iUnkC0(0), m_pSequence(TNULL),
-      m_iSequenceMode(0), m_iUnk388(a_iUnk), m_iUnk390(0), m_iUnk394(0), m_iUnk398(0), m_fSkipDelay(0.0f),
-      m_iUnk3A0(0), m_iUnk3A4(1), m_fUnk3A8(0.0f)
+    : m_strSequence(a_rName.m_pBuffer, TNULL), m_oLetterBox(0.5625f, 0.5f), m_iJustInserted(0), m_pSequence(TNULL),
+      m_iSequenceMode(0), m_iClearsEnemies(a_iUnk), m_iStarted(0), m_iTextShown(0), m_iTextStays(0), m_fSkipDelay(0.0f),
+      m_iSavedHudFlags(0), m_iWaitingForMusic(1), m_fMusicWaitTime(0.0f)
 {
     APlayerManager::ms_pSingleton->RespawnDead();
-    m_pUnk134 = TNULL;
-    m_pUnk130 = TNULL;
+    m_pRightIcons = TNULL;
+    m_pLeftIcons = TNULL;
     for (TINT i = 0; i < 4; i++) {
         m_aiPictureShown[i] = 0;
         m_aPictures[i].SetFlag(1, TFALSE);
@@ -75,11 +75,11 @@ TBOOL ASSeqState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
 
 void ASSeqState::ClearTextSlots()
 {
-    if (m_iUnk394) {
-        m_iUnk394 = 0;
+    if (m_iTextShown) {
+        m_iTextShown = 0;
         m_pPrompt->SetFlag(1, TFALSE);
-        m_pUnk134 = TNULL;
-        m_pUnk130 = TNULL;
+        m_pRightIcons = TNULL;
+        m_pLeftIcons = TNULL;
         for (TINT i = 0; i < 4; i++) {
             m_aiPictureShown[i] = 0;
             m_aPictures[i].RemoveFromParent();
@@ -111,27 +111,27 @@ void ASSeqState::OnInsertion()
 {
     SetVibrationDisabled(1);
     AWorldStateView::ms_pSingleton->HideMessage();
-    m_iUnk3A0 = m_HUDParams.m_uiFlags;
+    m_iSavedHudFlags = m_HUDParams.m_uiFlags;
     TFLOAT fWidth, fHeight;
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     pRoot->GetDimensions(fWidth, fHeight);
     m_oTimer.SetAttachment(7, 7);
     m_oTimer.Unk7F2AC9D8(fWidth, fHeight * 0.125f);
-    if (g_oTheApp.m_unkBC)
+    if (g_oTheApp.m_iPR)
         m_oTimer.Unk7F2AC9D8(fWidth, fHeight * 0.1f);
     m_oTimer.CreateText(fWidth * 0.9f);
     pRoot->AddChildTail(&m_oTimer);
 
     ASSeqController *pController = ASSeqController::ms_pSingleton;
     m_pSequence = pController->StartScript(m_strSequence.m_pBuffer);
-    if (m_pSequence && m_iUnk388)
-        m_pSequence->m_bUnk48 = m_iUnk388;
+    if (m_pSequence && m_iClearsEnemies)
+        m_pSequence->m_bEndsLevel = m_iClearsEnemies;
 
-    m_fUnkC8 = ACameraController::ms_pSingleton->m_pCamera->m_fUnk98;
+    m_fSavedFarClip = ACameraController::ms_pSingleton->m_pCamera->m_fFOV;
     m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(g_strDialogInputMap);
-    m_fUnkCC = 0.0f;
+    m_fPlayTime = 0.0f;
     AEnemyManager::ms_pSingleton->SetAllFrozen(1);
-    m_iUnkC0 = 1;
+    m_iJustInserted = 1;
     AMusicManager::ms_pSingleton->SetPausedOverTime(1, 1.0f);
     AGameState::OnInsertion();
 
@@ -153,7 +153,7 @@ void ASSeqState::OnInsertion()
     pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
     if (pEntity)
         pEntity->SetVisible(0);
-    if (!g_oTheApp.m_unkBC)
+    if (!g_oTheApp.m_iPR)
         pController->m_pFade->Reset(TTRUE);
 }
 
@@ -165,7 +165,7 @@ void ASSeqState::OnRemoval()
         AWorldStateView::ms_pSingleton->SetColourIndex(1);
         SetColour(1, 0xFF);
     }
-    m_HUDParams.SetFlags(m_iUnk3A0);
+    m_HUDParams.SetFlags(m_iSavedHudFlags);
 
     TPString8 sName = TPString8::Create(TStringPools::GetTPString8Pool(), "Godray");
     ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
@@ -185,7 +185,7 @@ void ASSeqState::OnRemoval()
     pOverlay->Unk7F2AC218();
     pOverlay->m_pParent = TNULL;
     AEnemyManager::ms_pSingleton->SetAllFrozen(0);
-    ACameraController::ms_pSingleton->m_pCamera->m_fUnk98 = m_fUnkC8;
+    ACameraController::ms_pSingleton->m_pCamera->m_fFOV = m_fSavedFarClip;
     AHudElementManager::ms_pSingleton->RemoveMessageBox(&m_oLetterBox);
     AMusicManager::ms_pSingleton->SetPausedOverTime(0, 1.0f);
     SetVibrationDisabled(0);
@@ -196,7 +196,7 @@ void ASSeqState::OnActivate()
 {
     AGameState::OnActivate();
     m_HUDParams.SetFlags(0x20);
-    AGUISystemView::ms_pSingleton->m_iUnkD0 = 8;
+    AGUISystemView::ms_pSingleton->m_iVisibilityMask = 8;
     SetVibrationDisabled(1);
 }
 
@@ -211,8 +211,8 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
     APlayerManager::ms_pSingleton->m_oColourMarkers.ShowAll(0);
     if (m_fSkipDelay > 0.0f)
         m_fSkipDelay -= a_fDeltaTime;
-    if (m_iUnk388 && !m_iUnk390) {
-        m_iUnk390 = 1;
+    if (m_iClearsEnemies && !m_iStarted) {
+        m_iStarted = 1;
         AEnemyManager::ms_pSingleton->RemoveAllOfType(0);
         AEnemyManager::ms_pSingleton->RemoveAllOfType(1);
         AEnemyManager::ms_pSingleton->RemoveAllOfType(2);
@@ -239,18 +239,18 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
     if (AAssetStreaming::ms_pSingleton->HasJobs()) {
-        m_iUnk3A4 = 1;
+        m_iWaitingForMusic = 1;
         return TFALSE;
     }
     AMusicManager *pMusic = AMusicManager::ms_pSingleton;
-    if (AMusicManager::IsSingletonCreated() == TTRUE && m_iUnk3A4 == 1 && pMusic->IsPaused() == 0) {
-        m_iUnk3A4 = 0;
+    if (AMusicManager::IsSingletonCreated() == TTRUE && m_iWaitingForMusic == 1 && pMusic->IsPaused() == 0) {
+        m_iWaitingForMusic = 0;
         pMusic->SetPausedOverTime(1, 1.0f);
     }
-    if (m_iUnkC0 == 1) {
+    if (m_iJustInserted == 1) {
         ASSeqFade *pFade = ASSeqController::ms_pSingleton->m_pFade;
         TBOOL bFadingIn = !pFade->IsOver() && pFade->m_bFadingIn == TTRUE;
-        if (bFadingIn == TTRUE || g_oTheApp.m_unkBC) {
+        if (bFadingIn == TTRUE || g_oTheApp.m_iPR) {
             const TCHAR *szName = m_strSequence.m_pBuffer;
             if (m_strSequence.CompareNoCase("L1_CS1", -1) == 0) {
                 AWorldStateView::ms_pSingleton->SetColourIndex(1);
@@ -260,7 +260,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
                 AWorldStateView::ms_pSingleton->SetColourIndex(0);
                 SetColour(1, 0);
             }
-            m_iUnkC0 = 0;
+            m_iJustInserted = 0;
             m_HUDParams.SetFlags(0x20);
             AHudElementManager::ms_pSingleton->AddMessageBox(&m_oLetterBox);
         }
@@ -277,12 +277,12 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
     if (ASSeqController::ms_pSingleton->m_pFade->IsFadedOut() && !IsMessageShown())
-        m_fUnk3A8 += a_fDeltaTime;
+        m_fMusicWaitTime += a_fDeltaTime;
     else
-        m_fUnk3A8 = 0.0f;
-    if (m_fUnk3A8 > 5.0f)
-        m_pSequence->Stop(m_iUnk388);
-    m_fUnkCC += a_fDeltaTime;
+        m_fMusicWaitTime = 0.0f;
+    if (m_fMusicWaitTime > 5.0f)
+        m_pSequence->Stop(m_iClearsEnemies);
+    m_fPlayTime += a_fDeltaTime;
     m_oTimer.UpdateTime(a_fDeltaTime);
     return AGameState::OnUpdate(a_fDeltaTime);
 }
@@ -298,7 +298,7 @@ void ASSeqState::ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPr
         m_pPrompt->Show();
         m_fMessageTime = a_fTime;
         // 500 seconds means "until hidden": HideMessage then clears the slots.
-        m_iUnk398 = (a_fTime == 500.0f);
+        m_iTextStays = (a_fTime == 500.0f);
     }
 }
 
@@ -307,11 +307,11 @@ void ASSeqState::HideMessage()
     if (m_iSequenceMode == 0) {
         m_oTimer.ResetTime();
     } else if (m_iSequenceMode == 1) {
-        if (m_iUnk398 == 1) {
-            m_iUnk394 = 0;
+        if (m_iTextStays == 1) {
+            m_iTextShown = 0;
             m_pPrompt->SetFlag(1, TFALSE);
-            m_pUnk134 = TNULL;
-            m_pUnk130 = TNULL;
+            m_pRightIcons = TNULL;
+            m_pLeftIcons = TNULL;
             for (TINT i = 0; i < 4; i++) {
                 m_aiPictureShown[i] = 0;
                 m_aPictures[i].RemoveFromParent();
@@ -326,7 +326,7 @@ void ASSeqState::HideMessage()
             m_oCrossHair.m_oTransform.SetIdentity();
             Unk7F2AEFB4();
         } else if (m_pPrompt->IsVisible()) {
-            m_iUnk394 = 1;
+            m_iTextShown = 1;
             m_pPrompt->SetPromptEnabled(1);
         }
     }
@@ -370,12 +370,12 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
     // store per float).
     if (a_iUnk == 0) {
         T2GUIMaterial *pMaterial = pEntry->GetMaterial();
-        TVector2 vUV0(&pEntry->m_fUnk1C);
-        TVector2 vUV1(&pEntry->m_fUnk24);
-        TVector2 vUV2(&pEntry->m_fUnk2C);
-        TVector2 vUV3(&pEntry->m_fUnk34);
+        TVector2 vUV0(&pEntry->m_fU0);
+        TVector2 vUV1(&pEntry->m_fU1);
+        TVector2 vUV2(&pEntry->m_fU2);
+        TVector2 vUV3(&pEntry->m_fU3);
         pIcon->SetTextureAndUVs(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
-        if (m_pUnk130 == TNULL) {
+        if (m_pLeftIcons == TNULL) {
             pIcon->m_iAnchor = a_iUnk;
             pIcon->m_iPivot = 6;
             m_pPrompt->m_pContent->AddChildTail(pIcon);
@@ -384,17 +384,17 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
             pIcon->m_iAnchor = 5;
             pIcon->m_iPivot = 3;
             pIcon->GetTransform().SetTranslation(-25.0f, 0.0f);
-            m_pUnk130->AddChildTail(pIcon);
+            m_pLeftIcons->AddChildTail(pIcon);
         }
-        m_pUnk130 = pIcon;
+        m_pLeftIcons = pIcon;
     } else {
         T2GUIMaterial *pMaterial = pEntry->GetMaterial();
-        TVector2 vUV0(&pEntry->m_fUnk24);
-        TVector2 vUV1(&pEntry->m_fUnk1C);
-        TVector2 vUV2(&pEntry->m_fUnk34);
-        TVector2 vUV3(&pEntry->m_fUnk2C);
+        TVector2 vUV0(&pEntry->m_fU1);
+        TVector2 vUV1(&pEntry->m_fU0);
+        TVector2 vUV2(&pEntry->m_fU3);
+        TVector2 vUV3(&pEntry->m_fU2);
         pIcon->SetTextureAndUVs(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
-        if (m_pUnk134 == TNULL) {
+        if (m_pRightIcons == TNULL) {
             pIcon->m_iAnchor = 2;
             pIcon->m_iPivot = 8;
             m_pPrompt->m_pContent->AddChildTail(pIcon);
@@ -403,9 +403,9 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
             pIcon->m_iAnchor = 3;
             pIcon->m_iPivot = 5;
             pIcon->GetTransform().SetTranslation(fIconOffset, 0.0f);
-            m_pUnk134->AddChildTail(pIcon);
+            m_pRightIcons->AddChildTail(pIcon);
         }
-        m_pUnk134 = pIcon;
+        m_pRightIcons = pIcon;
     }
     pIcon->m_uiFlags |= 1u;
     if ((TUINT)(a_iCharacter - 5) <= 3U) {
@@ -414,17 +414,17 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
                     (TFLOAT)(TINT)(pEntry->m_iBottom - pEntry->m_iTop));
         if (a_iUnk == 0) {
             T2GUIMaterial *pMaterial = pEntry->GetMaterial();
-            TVector2 vUV0(&pEntry->m_fUnk1C);
-            TVector2 vUV1(&pEntry->m_fUnk24);
-            TVector2 vUV2(&pEntry->m_fUnk2C);
-            TVector2 vUV3(&pEntry->m_fUnk34);
+            TVector2 vUV0(&pEntry->m_fU0);
+            TVector2 vUV1(&pEntry->m_fU1);
+            TVector2 vUV2(&pEntry->m_fU2);
+            TVector2 vUV3(&pEntry->m_fU3);
             m_oCrossHair.SetTextureAndUVs(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         } else {
             T2GUIMaterial *pMaterial = pEntry->GetMaterial();
-            TVector2 vUV0(&pEntry->m_fUnk24);
-            TVector2 vUV1(&pEntry->m_fUnk1C);
-            TVector2 vUV2(&pEntry->m_fUnk34);
-            TVector2 vUV3(&pEntry->m_fUnk2C);
+            TVector2 vUV0(&pEntry->m_fU1);
+            TVector2 vUV1(&pEntry->m_fU0);
+            TVector2 vUV2(&pEntry->m_fU3);
+            TVector2 vUV3(&pEntry->m_fU2);
             m_oCrossHair.SetTextureAndUVs(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         }
         T2GUIRectangle *pHair = &m_oCrossHair;
@@ -511,7 +511,7 @@ const TCHAR *ASSeqState::GetPortraitFile(TINT a_iCharacter)
 void ASSeqState::SetVibrationDisabled(TINT a_iValue)
 {
     if (AVibrationManager::IsSingletonCreated() == TTRUE)
-        AVibrationManager::ms_pSingleton->m_iUnk408 = a_iValue;
+        AVibrationManager::ms_pSingleton->m_iDisabled = a_iValue;
 }
 
 TBOOL ASSeqState::OnDeviceRemoved(void *a_pUnk)

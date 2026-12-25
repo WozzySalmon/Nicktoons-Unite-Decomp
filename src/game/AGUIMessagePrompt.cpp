@@ -29,7 +29,7 @@ extern const TCHAR *g_apszFrameStyle[] __asm__("g_apszFrameStyle");
 
 AGUIMessagePrompt::AGUIMessagePrompt()
     : AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.75f), 1, 0, g_apszFrameStyle),
-      m_iUnkBC(0), m_iEnabled(0), m_fTime(0.0f), m_iUnkD8(0)
+      m_iBlinks(0), m_iEnabled(0), m_fTime(0.0f), m_iBlinkOn(0)
 {
     m_pFont = AMenuFont::ms_pSingleton;
     TFLOAT fWidth, fHeight;
@@ -42,7 +42,7 @@ AGUIMessagePrompt::AGUIMessagePrompt()
     m_pContent->AddChildTail(m_pTextBox);
     m_pText = new T2GUITextBox();
     m_pText->SetAttachment(8, 2);
-    m_pText->m_iUnk58 = 2;
+    m_pText->m_iAlignment = 2;
     m_pTextBox->AddChildTail(m_pText);
 }
 
@@ -67,7 +67,7 @@ void AGUIMessagePrompt::SetMessage(const TWCHAR *a_wszText, TINT a_iBlink)
     m_pTextBox->GetDimensions(fBoxWidth, fBoxHeight);
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     TFLOAT fTextWidth, fTextHeight;
-    m_iUnkBC = a_iBlink;
+    m_iBlinks = a_iBlink;
     fTextWidth = 0.0f;
     fTextHeight = 0.0f;
     if (a_iBlink != 0) {
@@ -116,7 +116,7 @@ void AGUIMessagePrompt::SetPromptEnabled(TINT a_iEnabled)
 
 void AGUIMessagePrompt::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnkBC == 0)
+    if (m_iBlinks == 0)
         return;
     if (m_iEnabled == 0)
         return;
@@ -126,12 +126,12 @@ void AGUIMessagePrompt::Tick(TFLOAT a_fDeltaTime)
         TFLOAT *pPos = (TFLOAT *)((TUINT8 *)m_pText + 0xC);
         TFLOAT fX = pPos[4];
         TFLOAT fY = pPos[5];
-        if (m_iUnkD8 == 0) {
-            m_iUnkD8 = 1;
+        if (m_iBlinkOn == 0) {
+            m_iBlinkOn = 1;
             pPos[4] = fX;
             pPos[5] = fY + 2.0f;
         } else {
-            m_iUnkD8 = 0;
+            m_iBlinkOn = 0;
             pPos[4] = fX;
             pPos[5] = fY - 2.0f;
         }

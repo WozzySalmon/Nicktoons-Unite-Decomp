@@ -60,13 +60,13 @@ public:
     void SetCollisionMask(TINT a_iUnk);
     void SetStrike(TINT a_iUnk);
 
-    ATwinParticleEffect m_unk10;
-    ATwinParticleEffect m_unk20;
-    TFLOAT m_fUnk30; // -1.0f
+    ATwinParticleEffect m_oLeftFistEffect;
+    ATwinParticleEffect m_oRightFistEffect;
+    TFLOAT m_fChargeTime; // -1.0f
     TINT m_iStrike;
     TUINT8 m_aUnk38[8];
     TVector4 m_vec40;
-    TINT m_iUnk50; // 0xC1, or 0x10
+    TINT m_iCollisionMask; // 0xC1, or 0x10
     AProjectileGhostFist *m_pHit; // 0x54, from AProjectileManager::Fire
     TINT m_iUnk58;
     TUINT8 m_aUnk5C[4];

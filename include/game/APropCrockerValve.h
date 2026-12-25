@@ -27,19 +27,19 @@ public:
     // GCC writes these inline virtual functions after the static
     // initialiser, in this order.
     // fn_7F1296AC stores its argument.
-    virtual void OnFrozen(TINT a_iUnk) { m_iUnk180 = a_iUnk; } // slot 58
-    virtual TBOOL IsAttackableProp() { return !m_iUnk178; } // slot 47
-    virtual TINT IsDead() { return m_iUnk178 == 1; } // slot 45
-    virtual TINT CanBeFrozen() { return m_iUnk17C; } // slot 56
+    virtual void OnFrozen(TINT a_iUnk) { m_iFrozen = a_iUnk; } // slot 58
+    virtual TBOOL IsAttackableProp() { return !m_iOpened; } // slot 47
+    virtual TINT IsDead() { return m_iOpened == 1; } // slot 45
+    virtual TINT CanBeFrozen() { return m_iCanFreeze; } // slot 56
 
     // A member the original linker stripped (see the .cpp).
     TFLOAT UnkStripped() TSTRIPPED;
 
     AShieldCalamitousCrocker *m_pValveShield; // 0x170
     TFLOAT m_fUnk174; // 0x174
-    TINT m_iUnk178; // 0x178
-    TINT m_iUnk17C; // 0x17C
-    TINT m_iUnk180; // 0x180
+    TINT m_iOpened; // 0x178
+    TINT m_iCanFreeze; // 0x17C
+    TINT m_iFrozen; // 0x180
     TFLOAT m_fChargeAngle; // 0x184
     TUINT8 m_aUnk188[0x8]; // 0x188..0x18F
 };

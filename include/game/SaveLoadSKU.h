@@ -77,11 +77,11 @@ public:
     TUINT m_uiIconSize;            // 0x84
     TBOOL m_bUnmount;              // 0x88
     TINT m_iUnmountResult;         // 0x8C
-    TINT m_iUnk90;                 // 0x90
-    TINT m_iUnk94;                 // 0x94
-    TINT m_iUnk98;                 // 0x98
-    TINT m_iUnk9C;                 // 0x9C
-    TINT m_iUnkA0;                 // 0xA0
+    TINT m_iCardSize;                 // 0x90
+    TINT m_iSectorSize;                 // 0x94
+    TINT m_iFileNumber;                 // 0x98
+    TINT m_iFreeBytes;                 // 0x9C
+    TINT m_iFreeFiles;                 // 0xA0
     T2GUIRectangle *m_pBackground;   // 0xA4
     AButtonHint *m_pButtonHint;        // 0xA8
 

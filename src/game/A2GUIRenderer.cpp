@@ -146,12 +146,12 @@ void A2GUIRenderer::SetTransform(const T2GUITransform &a_rTransform)
 void A2GUIRenderer::RenderRectangle(const TVector2 &a_rMin, const TVector2 &a_rMax, const TVector2 &a_rUV0,
                                    const TVector2 &a_rUV1)
 {
-    m_pShader->SetColourWord(m_iUnk18);
+    m_pShader->SetColourWord(m_iColour);
     m_pShader->RenderRectangle(a_rMin, a_rUV0, a_rMax, a_rUV1, 0.0f);
 }
 
 void A2GUIRenderer::RenderTriStrip(TVector2 *a_pVertices, TVector2 *a_pUVs, TUINT32 a_uiCount)
 {
-    m_pShader->SetColourWord(m_iUnk18);
+    m_pShader->SetColourWord(m_iColour);
     m_pShader->RenderTriStrip(a_pVertices, a_pUVs, a_uiCount);
 }

@@ -150,12 +150,12 @@ inline TUnk801958E8Singleton::TUnk801958E8Singleton()
 // The trace returns a list of 0x14-byte records. Each record has a four-word
 // header before the hit data; the list iterators below point at the headers.
 struct ACollisionHitRecord {
-    ACollisionHitRecord() : m_iUnk0(0), m_iUnk4(-1), m_iUnk8(-1), m_fUnkC(-1.0f), m_iUnk10(0) {}
-    TINT m_iUnk0;
-    TINT m_iUnk4;
-    TINT m_iUnk8;
-    TFLOAT m_fUnkC;
-    TINT m_iUnk10;
+    ACollisionHitRecord() : m_iModelInstance(0), m_iMesh(-1), m_iTriangle(-1), m_fDistance(-1.0f), m_iEntity(0) {}
+    TINT m_iModelInstance;
+    TINT m_iMesh;
+    TINT m_iTriangle;
+    TFLOAT m_fDistance;
+    TINT m_iEntity;
 };
 
 struct TUnk7F0649Node {

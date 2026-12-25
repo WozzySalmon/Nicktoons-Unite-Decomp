@@ -36,14 +36,14 @@ public:
     TINT m_iRight;
     TINT m_iBottom;
     T2GUIMaterial *m_pMaterial;  // 0x18
-    TFLOAT m_fUnk1C;
-    TFLOAT m_fUnk20;
-    TFLOAT m_fUnk24;
-    TFLOAT m_fUnk28;
-    TFLOAT m_fUnk2C;
-    TFLOAT m_fUnk30;
-    TFLOAT m_fUnk34;
-    TFLOAT m_fUnk38;
+    TFLOAT m_fU0;
+    TFLOAT m_fV0;
+    TFLOAT m_fU1;
+    TFLOAT m_fV1;
+    TFLOAT m_fU2;
+    TFLOAT m_fV2;
+    TFLOAT m_fU3;
+    TFLOAT m_fV3;
 };
 
 #endif

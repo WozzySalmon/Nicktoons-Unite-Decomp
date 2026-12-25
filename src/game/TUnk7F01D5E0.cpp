@@ -55,7 +55,7 @@ void TUnk7F01D5E0::OnDetach()
 
 TBOOL TUnk7F01D5E0::Show()
 {
-    m_oListener.Connect(&AGUISystemView::ms_pSingleton->m_pUnk4->m_oUnkC0, this, (TGenericListener::t_Callback)&TUnk7F01D5E0::Unk7F01D908, 0);
+    m_oListener.Connect(&AGUISystemView::ms_pSingleton->m_pUnk4->m_oDrawEmitter, this, (TGenericListener::t_Callback)&TUnk7F01D5E0::Unk7F01D908, 0);
     m_pElement->m_uiFlags |= 1;
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;

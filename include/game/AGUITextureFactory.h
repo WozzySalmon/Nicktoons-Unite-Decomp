@@ -122,7 +122,7 @@ public:
     TBOOL IsAlphaBinary(const TUINT8 *a_pData, TINT a_iUnk, TINT a_iRows, TINT a_iColumns, TINT a_iStride);
 
     TArray<Texture *> m_oTextures; // 0x4
-    TString8 m_oUnk14;             // 0x14
+    TString8 m_oBasePath;             // 0x14
     void *m_pDisplayContext;       // 0x20
 };
 

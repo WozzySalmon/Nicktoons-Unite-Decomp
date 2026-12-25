@@ -52,12 +52,12 @@ void AEnemyBehaviour::DeinitialiseClass()
         delete ms_pLOSCallback;
 }
 
-AEnemyBehaviour::AEnemyBehaviour() : m_fUnkE0(0.0f), m_iNumTasks(0) {}
+AEnemyBehaviour::AEnemyBehaviour() : m_fReselectTime(0.0f), m_iNumTasks(0) {}
 
 void AEnemyBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
     AAIBehaviour::Tick(a_fDeltaTime);
-    m_fUnkE0 -= a_fDeltaTime;
+    m_fReselectTime -= a_fDeltaTime;
 }
 
 TINT AEnemyBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
@@ -118,7 +118,7 @@ AAIEnemyNode *AEnemyBehaviour::ChooseEnemy()
             continue;
         if (pUnk != TNULL && pOwnerUnk == TNULL)
             continue;
-        if (it->m_fUnk0C != 0.0f)
+        if (it->m_fTimeSinceSeen != 0.0f)
             continue;
         if (pChar->IsPlayerControlled() || rObject.IsA(&AFriendEntity::ms_oClass)) {
             TFLOAT fDist = TVector4::DistanceSq(vPos, it->m_pEnemy->m_vTranslation);
@@ -197,7 +197,7 @@ inline TBOOL AEnemyBehaviour::NeedsNewTarget()
 TBOOL AEnemyBehaviour::NeedsNewEnemy()
 {
     TBOOL bResult = TFALSE;
-    if ((!m_oEnemies.IsEmpty() && GetSelectedEnemy() != TNULL && m_fUnkE0 <= 0.0f) || NeedsNewTarget())
+    if ((!m_oEnemies.IsEmpty() && GetSelectedEnemy() != TNULL && m_fReselectTime <= 0.0f) || NeedsNewTarget())
         bResult = TTRUE;
     return bResult;
 }
@@ -526,7 +526,7 @@ TBOOL AEnemyBehaviour::IsAtPreferredRange(ANTWorldEntity *a_pTarget, TFLOAT *a_p
         }
     } else {
         *a_pfOut = a_fUnk;
-        m_fUnk110 = a_fUnk;
+        m_fPreferredDistance = a_fUnk;
         if (GetDistanceSqTo(a_pTarget) < a_fUnk * a_fUnk)
             return TTRUE;
     }
@@ -539,7 +539,7 @@ TVector4 AEnemyBehaviour::GetGroundPosition(ANTWorldEntity *a_pTarget)
     AMotorComponentView *pMotor = a_pTarget->m_oComponents.m_pMotor;
     TBOOL bOnGround = pMotor->IsOnGround();
     if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && !bOnGround)
-        bOnGround = a_pTarget->m_oComponents.m_pMotor->m_iUnk80 == 2;
+        bOnGround = a_pTarget->m_oComponents.m_pMotor->m_iMoveMode == 2;
     if (!bOnGround) {
         TFLOAT fDist = 6.0f;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vPos, TVector4::VEC_POSY, fDist,
@@ -606,8 +606,8 @@ TClass AEnemyBehaviour::ms_oClass("AEnemyBehaviour", &AAIBehaviour::ms_oClass, A
                                   AEnemyBehaviour::DeinitialiseClass, 0x10000, sizeof(AEnemyBehaviour), 16);
 
 inline TFLOAT AEnemyBehaviour::GetSelectedEnemyDistanceSq() { return GetDistanceSqTo((ANTWorldEntity *)GetSelectedEnemy()); }
-inline TFLOAT AEnemyBehaviour::GetWantedDistanceSq() { return m_fUnk110 * m_fUnk110; }
-inline void AEnemyBehaviour::Unk7F0C35D4() { m_fUnkE0 = 12.0f; }
+inline TFLOAT AEnemyBehaviour::GetWantedDistanceSq() { return m_fPreferredDistance * m_fPreferredDistance; }
+inline void AEnemyBehaviour::Unk7F0C35D4() { m_fReselectTime = 12.0f; }
 inline TBOOL AEnemyBehaviour::TurnsToAttacker() { return TTRUE; }
 inline TINT AEnemyBehaviour::GetNumPointsAroundTarget() { return 6; }
 inline TFLOAT AEnemyBehaviour::GetPersonalSpaceFactor() { return 1.75f; }

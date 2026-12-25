@@ -327,7 +327,7 @@ public:
     // Sets the level of detail at 0xCC, calling slot 65 when it changes.
     void SetEntityLOD(TINT a_iDetail) TSTRIPPED;
     TUINT8 m_aUnkB9[0x3];           // 0xB9..0xBB
-    AToshiAnimationInterface *m_pUnkBCList;     // 0xBC: second effect list
+    AToshiAnimationInterface *m_pSeeThroughNode;     // 0xBC: second effect list
     TFLOAT m_fTurnTime;                // 0xC0: the time of the running turn
     TINT m_iTouchKnockback;                  // 0xC4: the "Knockback" index; the fleabot boss compares it with 0x61/0x62
     TINT m_iTouchDamage;                  // 0xC8: "Damage"

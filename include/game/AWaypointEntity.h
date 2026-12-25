@@ -18,16 +18,16 @@ public:
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
 
-    AWaypointEntity *m_pUnkD0; // 0xD0
+    AWaypointEntity *m_pNextInPath; // 0xD0
     TINT m_iLoop;            // 0xD4
     // The name read from the property, then the entity with that name.
     union {
         const TCHAR *m_szNextWaypoint;
-        ANTWorldEntity *m_pUnkD8;
+        ANTWorldEntity *m_pNextWaypoint;
     }; // 0xD8
     union {
         const TCHAR *m_szTriggerTarget;
-        ANTWorldEntity *m_pUnkDC;
+        ANTWorldEntity *m_pTriggerTarget;
     }; // 0xDC
 };
 

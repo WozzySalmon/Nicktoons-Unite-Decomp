@@ -22,8 +22,8 @@ struct AAIObstruction {
     void Set(ACollisionObject *a_pObject, const TVector4 &a_rvNormal, TFLOAT a_fUnk20, TFLOAT a_fUnk24)
     {
         m_vNormal = a_rvNormal;
-        m_fUnk20 = a_fUnk20;
-        m_fUnk24 = a_fUnk24;
+        m_fDistance = a_fUnk20;
+        m_fHeight = a_fUnk24;
         m_pObject = a_pObject;
     }
 
@@ -33,8 +33,8 @@ struct AAIObstruction {
     TUINT8 m_aUnk04[0xC];  // 0x4..0xF
     // 0x10: the obstruction's normal, zero when there is none (AAISteer).
     TVector4 m_vNormal;
-    TFLOAT m_fUnk20;       // 0x20: -1 when reset
-    TFLOAT m_fUnk24;       // 0x24: -1 when reset
+    TFLOAT m_fDistance;       // 0x20: -1 when reset
+    TFLOAT m_fHeight;       // 0x24: -1 when reset
     TPString8 m_strGroup;  // 0x28: the collision group hit
     TUINT8 m_aUnk2C[0x4];  // 0x2C..0x2F
 };

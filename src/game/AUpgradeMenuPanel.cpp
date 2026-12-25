@@ -64,7 +64,7 @@ static inline void AUpgradeMenuPanel_Resize(AUpgradeMenuPanel *a_pThis)
 TFLOAT g_fUnk80197494 __asm__("lbl_80197494") = g_fPi - 0.9f;
 
 AUpgradeMenuPanel::AUpgradeMenuPanel(AWeaponUpgradeState *a_pState)
-    : AUpgradePanel(a_pState), m_iUnk64(13), m_pUnk8C(TNULL), m_fUnkE8(0.0f), m_pFrame(TNULL),
+    : AUpgradePanel(a_pState), m_iAnswer(13), m_pPrompt(TNULL), m_fPulseAngle(0.0f), m_pFrame(TNULL),
       m_ppEntryTexts(TNULL), m_iNumEntries(0), m_iSelected(0), m_pTitleBox(TNULL), m_pTitleText1(TNULL), m_pTitleText2(TNULL),
       m_iPanelState(0), m_fGrowAngle(0.0f)
 {
@@ -74,8 +74,8 @@ AUpgradeMenuPanel::AUpgradeMenuPanel(AWeaponUpgradeState *a_pState)
 
 AUpgradeMenuPanel::~AUpgradeMenuPanel()
 {
-    m_pUnk8C->RemoveFromParent();
-    delete m_pUnk8C;
+    m_pPrompt->RemoveFromParent();
+    delete m_pPrompt;
     m_pTitleText1->RemoveFromParent();
     delete m_pTitleText1;
     m_pTitleText2->RemoveFromParent();
@@ -105,7 +105,7 @@ void AUpgradeMenuPanel::Tick(TFLOAT a_fDeltaTime)
         if (m_fGrowAngle > g_fUnk80197494) {
             m_fGrowAngle = g_fUnk80197494;
             m_iPanelState = 1;
-            m_fUnkE8 = 0.0f;
+            m_fPulseAngle = 0.0f;
             m_pTitleBox->SetDimensions(m_fTitleWidth, m_fTitleHeight);
             m_pFrame->SetDimensions(m_fFrameWidth, m_fFrameHeight);
         } else {
@@ -115,31 +115,31 @@ void AUpgradeMenuPanel::Tick(TFLOAT a_fDeltaTime)
         }
         break;
     case 1:
-        m_fUnkE8 += a_fDeltaTime * 4.0f;
-        if (m_fUnkE8 > 1.0f) {
-            m_fUnkE8 = 1.0f;
+        m_fPulseAngle += a_fDeltaTime * 4.0f;
+        if (m_fPulseAngle > 1.0f) {
+            m_fPulseAngle = 1.0f;
             m_iPanelState = 2;
             m_fGrowAngle = 0.0f;
         }
-        SetStackAlpha(m_fUnkE8);
+        SetStackAlpha(m_fPulseAngle);
         break;
     case 2:
         break;
     case 3:
-        m_fUnkE8 -= a_fDeltaTime * 4.0f;
-        if (m_fUnkE8 < 0.0f) {
-            m_fUnkE8 = 0.0f;
+        m_fPulseAngle -= a_fDeltaTime * 4.0f;
+        if (m_fPulseAngle < 0.0f) {
+            m_fPulseAngle = 0.0f;
             m_iPanelState = 4;
             m_fGrowAngle = g_fUnk80197494;
         }
-        SetStackAlpha(m_fUnkE8);
+        SetStackAlpha(m_fPulseAngle);
         break;
     case 4:
         m_fGrowAngle -= a_fDeltaTime * 8.0f;
         if (m_fGrowAngle < 0.0f) {
             m_fGrowAngle = 0.0f;
             m_iPanelState = 5;
-            m_fUnkE8 = 1.0f;
+            m_fPulseAngle = 1.0f;
         }
         AUpgradeMenuPanel_Resize(this);
         break;
@@ -178,7 +178,7 @@ TBOOL AUpgradeMenuPanel::ProcessCommand(TINT a_iCommand, const TInputInterface::
         }
         case 0xA: {
             ASoundManager::ms_pSingleton->PlayCue(5);
-            m_iUnk64 = GetEntryAnswer(m_iSelected);
+            m_iAnswer = GetEntryAnswer(m_iSelected);
             for (TINT i = 0; i < 1; i++)
                 ASoundManager::ms_pSingleton->Update(fDt);
             return TTRUE;
@@ -263,12 +263,12 @@ void AUpgradeMenuPanel::Layout()
     m_pTitleBox->m_uiFlags &= ~1;
     m_pFrame->m_uiFlags &= ~1;
     AButtonHint *pPrompt = new AButtonHint(10, T2Locale::ms_pSingleton->GetString(0x60), 1.0f);
-    m_pUnk8C = pPrompt;
+    m_pPrompt = pPrompt;
     pPrompt->UpdateIcon();
-    m_pUnk8C->m_iPivot = m_pUnk8C->m_iAnchor = 7;
-    m_pUnk8C->SetTransform(0.0f, 25.0f, 0.0f);
-    m_pFrame->AddChildTail(m_pUnk8C);
-    m_oStack.Push(&m_pUnk8C);
+    m_pPrompt->m_iPivot = m_pPrompt->m_iAnchor = 7;
+    m_pPrompt->SetTransform(0.0f, 25.0f, 0.0f);
+    m_pFrame->AddChildTail(m_pPrompt);
+    m_oStack.Push(&m_pPrompt);
     SetStackAlpha(0.0f);
 }
 

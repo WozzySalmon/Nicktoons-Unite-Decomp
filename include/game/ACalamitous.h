@@ -94,20 +94,20 @@ public:
     ACalamitousTurret *GetTurret(TINT a_iUnk);
     void SetMarkersFlag(TINT a_iUnk);
 
-    TFLOAT m_fUnk410; // 0x410
-    TFLOAT m_fUnk414; // 0x414
-    TFLOAT m_fUnk418; // 0x418
+    TFLOAT m_fGrenadeTime; // 0x410
+    TFLOAT m_fNextGrenadeTime; // 0x414
+    TFLOAT m_fHitDelay; // 0x418
     TINT m_iCharacter;   // 0x41C: the current character (0..3)
     TINT m_aiTurretBones[4]; // 0x420..0x42F: model bone indices
     TINT m_aiMuzzleBones[4]; // 0x430..0x43F: second set of bone indices
-    TVector4 m_vecUnk440; // 0x440..0x44F
+    TVector4 m_vecCharacterPosition; // 0x440..0x44F
     TINT m_aiShotAt[3];  // 0x450..0x45B: players already shot at by the homing gun
     TINT m_iShotsFired;      // 0x45C
-    TINT m_iUnk460;      // 0x460
+    TINT m_iTurretShots;      // 0x460
     TFLOAT m_fShotTime;    // 0x464
     TINT m_iLastTarget;      // 0x468: the player PickTargetPlayer picked last time
     TFLOAT m_afShieldTimes[4]; // 0x46C..0x47B: per-shield time before it can come back
-    TINT m_aiUnk47C[4]; // 0x47C..0x48B
+    TINT m_aiGeneratorsOn[4]; // 0x47C..0x48B
     TFLOAT m_afTurretTimes[4]; // 0x48C..0x49B: turret activation timers
     TFLOAT m_fSpawnTime; // 0x49C: the time to the next enemy spawn
     TFLOAT m_fMoveTime; // 0x4A0: the time in the current move state
@@ -127,12 +127,12 @@ public:
     ACalamitousCollisionEntity *m_pCollision854; // 0x854
     TFLOAT m_fHealthFraction; // 0x858
     TFLOAT m_fShownHealthFraction; // 0x85C
-    TINT m_iUnk860; // 0x860
+    TINT m_iStateFinished; // 0x860
     TFLOAT m_fShotAngle; // 0x864
     TFLOAT m_fTargetDistance; // 0x868: the distance to the target
-    TINT m_iUnk86C; // 0x86C
-    TFLOAT m_fUnk870; // 0x870
-    TINT m_iUnk874; // 0x874
+    TINT m_iCharacterChanges; // 0x86C
+    TFLOAT m_fRandomFacing; // 0x870
+    TINT m_iOutAnimationDone; // 0x874
     TUINT8 m_aUnk878[0x8]; // 0x878..0x87F
     TVector4 m_vBasePosition; // 0x880..0x88F: its own position
 };

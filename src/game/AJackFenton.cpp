@@ -58,7 +58,7 @@ static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0
 
 AJackFenton::AJackFenton()
     : AEnemy(g_strJackfenton), m_iGloveState(0),
-      m_oUnk41C(0.0f, 1.5f), m_oUnk430(0.0f, 1.5f)
+      m_oGloveScroll1(0.0f, 1.5f), m_oGloveScroll2(0.0f, 1.5f)
 {
     static_cast<ANTCharEntity *>(this)->CreateBaseComponents();
     static_cast<ANTCharEntity *>(this)->CreateAIComponents();
@@ -158,7 +158,7 @@ void AJackFenton::Reset(TINT a_iUnk)
 void AJackFenton::Tick(TFLOAT a_fDeltaTime)
 {
     AEnemy::Tick(a_fDeltaTime);
-    if (m_iUnk3D0 != 0)
+    if (m_iFrozen != 0)
         return;
 
     // Each glove grows in over a quarter of a second, stays for one,
@@ -181,10 +181,10 @@ void AJackFenton::Tick(TFLOAT a_fDeltaTime)
         }
         m_aGloves[i]->SetOpacity(fScale);
     }
-    m_oUnk41C.Update(a_fDeltaTime);
-    m_aGloves[0]->SetFXMeshValues(m_oUnk41C.GetValue1(), 0, m_oUnk41C.GetValue2(), 0);
-    m_oUnk430.Update(a_fDeltaTime);
-    m_aGloves[1]->SetFXMeshValues(m_oUnk430.GetValue1(), 0, m_oUnk430.GetValue2(), 0);
+    m_oGloveScroll1.Update(a_fDeltaTime);
+    m_aGloves[0]->SetFXMeshValues(m_oGloveScroll1.GetValue1(), 0, m_oGloveScroll1.GetValue2(), 0);
+    m_oGloveScroll2.Update(a_fDeltaTime);
+    m_aGloves[1]->SetFXMeshValues(m_oGloveScroll2.GetValue1(), 0, m_oGloveScroll2.GetValue2(), 0);
 
     if (IsAttacking() != 0) {
         AExcludeEntityCallback oCallback(this);

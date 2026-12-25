@@ -145,12 +145,12 @@ public:
     TFLOAT m_fObjectWeight; // 0x180, "ObjectWeight"
     ANTWorldEntity *m_pPropThrower; // 0x184
     TUINT8 m_aUnk188[8]; // 0x188..0x18F
-    TVector4 m_vUnk190; // 0x190
+    TVector4 m_vRespawnPosition; // 0x190
     TINT m_iPropState; // 0x1A0: state machine
     TFLOAT m_fRespawn; // 0x1A4, "Respawn"
     TFLOAT m_fRespawnTime; // 0x1A8
-    TFLOAT m_fUnk1AC; // 0x1AC
-    TFLOAT m_fUnk1B0; // 0x1B0
+    TFLOAT m_fDamping; // 0x1AC
+    TFLOAT m_fGroundFriction; // 0x1B0
     TINT16 m_iHitPoints; // 0x1B4, "HitPoints"
     TINT16 m_iHitPointsLeft; // 0x1B6
     TFLOAT m_fSplashDamageRadius; // 0x1B8, "SplashDamageRadius"
@@ -175,8 +175,8 @@ public:
     TINT m_iShrinkState; // 0x200: shrink state
     TUINT8 m_aUnk204[0xC]; // 0x204..0x20F
     TVector4 m_vShrinkScale; // 0x210: shrink scale
-    TFLOAT m_fUnk220; // 0x220
-    TFLOAT m_fUnk224; // 0x224
+    TFLOAT m_fRattleTime; // 0x220
+    TFLOAT m_fRattleDelay; // 0x224
     TUINT8 m_aUnk228[8]; // 0x228..0x22F
     TVector4 m_vShrunkenScale; // 0x230
     TFLOAT m_fScaleProgress; // 0x240
@@ -190,7 +190,7 @@ public:
     TClassVector m_oClasses284; // 0x284, "CanDamageOnAttack"
     TClassVector m_oClasses29C; // 0x29C, "CanAnimateOnAttack"
     TINT m_iCauseDamageOnTouch; // 0x2B4, "CauseDamageOnTouch"
-    TFLOAT m_fUnk2B8; // 0x2B8
+    TFLOAT m_fRandomAnimationDelay; // 0x2B8
     TINT16 m_iNumRandomAnimations; // 0x2BC: number of random animations
     TUINT8 m_aUnk2BE[2]; // 0x2BE..0x2BF
     TString8 m_strRandomAnimation; // 0x2C0
@@ -206,8 +206,8 @@ public:
     ANamedAnimation *m_pAnimation304; // 0x304
     TFLOAT m_fGhostAlphaTime; // 0x308: ghost alpha timer
     ANTWorldEntity *m_pMovingTo; // 0x30C: an entity the prop is moving to (cleared on arrival)
-    TQuaternion m_qUnk310; // 0x310: a rotation read from the transform (PostCreate)
-    TQuaternion m_qUnk320; // 0x320: the same, read first
+    TQuaternion m_qTargetRotation; // 0x310: a rotation read from the transform (PostCreate)
+    TQuaternion m_qStartRotation; // 0x320: the same, read first
     TFLOAT m_fPullRate; // 0x330
     TFLOAT m_fPullTime; // 0x334
     TPString8 m_strAnimationOnFrozen; // 0x338
@@ -217,7 +217,7 @@ public:
     TINT m_iPropMaterial; // 0x348: the material (SetMaterialByName); picks the explosion effect
     TINT m_aiBones34C[4]; // 0x34C..0x35B: the explosion bone indices (-1: the prop's position)
     TINT m_iNumExplosions; // 0x35C: the number of explosions
-    TINT m_iUnk360; // 0x360
+    TINT m_iLastAttack; // 0x360
     TUINT8 m_aUnk364[0xC]; // 0x364..0x36F
 };
 

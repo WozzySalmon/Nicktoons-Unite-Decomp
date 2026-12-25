@@ -29,9 +29,9 @@ void AZombieBehaviour::SelectSchedule()
 {
     // m_pUnk0C is the zombie that owns this behaviour. Its slot 24 gives a
     // state; 3 restarts the timer. AAIBehaviour's slot 36 runs afterwards.
-    if (m_fUnk18 <= 0.0f) {
+    if (m_fThinkDelay <= 0.0f) {
         if (((AZombieBase *)m_pOwner)->GetState() == 3)
-            m_fUnk18 = 0.2f;
+            m_fThinkDelay = 0.2f;
         UpdateEnvironment();
         TBOOL bBusy = ((AZombieBase *)m_pOwner)->m_oSpawn.m_iType != -1 ||
                       ((AZombieBase *)m_pOwner)->m_pGhost != TNULL;

@@ -33,9 +33,9 @@ public:
 
     TINT m_iUnk120;                // 0x120
     T2GUIRectangle *m_pBackdrop;       // 0x124: the backdrop picture
-    TINT m_iUnk128;                // 0x128
+    TINT m_iWaitingForInput;                // 0x128
     AGUIMessagePrompt *m_pPrompt;       // 0x12C
-    TFLOAT m_fUnk130;              // 0x130
+    TFLOAT m_fShownTime;              // 0x130
     TINT m_iPromptShown;                // 0x134
 };
 

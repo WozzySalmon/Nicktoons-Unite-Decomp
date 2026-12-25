@@ -18,7 +18,7 @@ TDEFINE_CLASS(AProjectileGhostWail, AProjectile, 0x10000, 16);
 AProjectileGhostWail::AProjectileGhostWail()
     : AProjectile(0xE), m_pShooter(TNULL), m_oOpacity(0.0f)
 {
-    m_iUnk9C = 0;
+    m_iKind = 0;
     AModelManager *pManager = g_pModelManager;
     {
         TString8 oName("fx_ghostwail", 0);
@@ -57,7 +57,7 @@ void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
     m_fScale += m_fScaleSpeed * a_fDeltaTime;
     TMath::Clip(m_fScale, 0.15f, 2.0f);
     m_pModel->m_vScale.Set(m_fScale, m_fScale, m_fScale, 1.0f);
-    m_fScaleSpeed += m_fScaleSpeed * -m_fUnk94 * a_fDeltaTime;
+    m_fScaleSpeed += m_fScaleSpeed * -m_fScaleDrag * a_fDeltaTime;
 
     TVector4 oQuery(m_vPosition);
     oQuery.w = m_fScale * 0.5f;
@@ -68,7 +68,7 @@ void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
     if (pFound) {
         TObject &rObject = *pFound->m_pOwner;
         ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
-        switch (m_iUnk9C) {
+        switch (m_iKind) {
         case 0:
             rTarget.HandleMessage(static_cast<TObject *>(this), 0x1A, &m_vPosition);
             break;
@@ -102,13 +102,13 @@ void AProjectileGhostWail::SetUp(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFL
 {
     m_pShooter = a_pUnk44;
     m_pModel->SetMatrix(a_rMatrix);
-    m_fUnk94 = a_f94;
+    m_fScaleDrag = a_f94;
     m_fScaleSpeed = a_f90;
     m_oOpacity.ClearKeys();
     m_oOpacity.AddKey(a_fUnk1, a_fTime1);
     m_oOpacity.AddKey(a_fUnk2, a_fTime2);
     m_fUnk98 = a_f98;
-    m_iUnk9C = a_iUnk9C;
+    m_iKind = a_iUnk9C;
 }
 
 void AProjectileGhostWail::Finish()

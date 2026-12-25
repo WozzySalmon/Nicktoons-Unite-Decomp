@@ -22,7 +22,7 @@ AShieldTimmy::AShieldTimmy(void *a_pOwner)
         *pp = new ATimmyShieldGlow;
         ++pp;
     } while (--i);
-    m_iUnk170 = 0x66;
+    m_iHumCue = 0x66;
 }
 
 AShieldTimmy::~AShieldTimmy()
@@ -101,8 +101,8 @@ void AShieldTimmy::Tick(TFLOAT a_fDeltaTime)
                     pParticle->SetPosition(vPosition + vOffset);
 
                     ATimmyImpactSpark *pEntry = g_oShieldTimmyFreeList.PopBack();
-                    pEntry->m_pUnk8 = pParticle;
-                    pEntry->m_vUnk10 = vOffset;
+                    pEntry->m_pParticle = pParticle;
+                    pEntry->m_vOffset = vOffset;
                     m_oList.PushBack(pEntry);
                 }
             }
@@ -118,7 +118,7 @@ void AShieldTimmy::SetPosition(const TVector4 &a_rcPosition)
     vPosition.y += lbl_80198384;
     ATimmySparkList::Iterator it = m_oList.Begin();
     while (it != m_oList.End()) {
-        AParticle *pParticle = it->m_pUnk8;
+        AParticle *pParticle = it->m_pParticle;
         TINT iExpired = pParticle->m_fLifeTime != -1.0f
             ? (TINT)(pParticle->m_fAge >= pParticle->m_fLifeTime) : 0;
         if (iExpired != 0 || pParticle->m_pEmitter != m_pGlowEmitter) {
@@ -127,7 +127,7 @@ void AShieldTimmy::SetPosition(const TVector4 &a_rcPosition)
             it = m_oList.Erase(itCopy);
             g_oShieldTimmyFreeList.PushBack((ATimmyImpactSpark *)pNode);
         } else {
-            pParticle->SetPosition(vPosition + it->m_vUnk10);
+            pParticle->SetPosition(vPosition + it->m_vOffset);
             ++it;
         }
     }

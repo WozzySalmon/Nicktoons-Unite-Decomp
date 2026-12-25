@@ -7,7 +7,7 @@
 
 TDEFINE_CLASS(AGUISoundFactory, TGUISoundFactory, 0x10000, 4);
 
-AGUISoundFactory::AGUISoundFactory() : m_oUnk4(10, 0)
+AGUISoundFactory::AGUISoundFactory() : m_oSounds(10, 0)
 {
 }
 
@@ -29,16 +29,16 @@ static inline AGUISoundFactory::SoundArray::Iterator FindSound(AGUISoundFactory:
 
 TINT16 AGUISoundFactory::GetSoundID(const PPropertyName &a_rcName)
 {
-    SoundArray::Iterator it = FindSound(m_oUnk4, a_rcName);
-    if (!(it == m_oUnk4.End()))
+    SoundArray::Iterator it = FindSound(m_oSounds, a_rcName);
+    if (!(it == m_oSounds.End()))
         return it->m_iUnkA;
     return -1;
 }
 
 TINT16 AGUISoundFactory::Unknown_0x18(const PPropertyName &a_rcName)
 {
-    SoundArray::Iterator it = FindSound(m_oUnk4, a_rcName);
-    if (!(it == m_oUnk4.End()))
+    SoundArray::Iterator it = FindSound(m_oSounds, a_rcName);
+    if (!(it == m_oSounds.End()))
         return it->m_iUnkA;
     return -1;
 }

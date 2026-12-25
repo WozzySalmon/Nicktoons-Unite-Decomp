@@ -12,7 +12,7 @@ TDEFINE_CLASS(ASyndicateGruntBomber, ASyndicateGrunt, 0x10000, 16);
 
 inline TINT ASyndicateGruntBomber::GetEnemyType() { return 2; }
 
-inline TFLOAT ASyndicateGruntBomber::GetAttackMemoryTime() { return g_pGruntData->m_pUnk4->m_fUnk8; }
+inline TFLOAT ASyndicateGruntBomber::GetAttackMemoryTime() { return g_pGruntData->m_pMemory->m_fUnk8; }
 
 ASyndicateGruntBomber::ASyndicateGruntBomber()
     : ASyndicateGrunt(0, 1)

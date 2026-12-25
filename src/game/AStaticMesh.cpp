@@ -90,7 +90,7 @@ AStaticMesh::AStaticMesh(void *a_pUnk4, void *a_pUnk8)
     m_pUnk0 = this;
     m_vScale.Set(1.0f, 1.0f, 1.0f, 1.0f);
     m_fOpacity = 1.0f;
-    m_iUnk20 = 0;
+    m_iVisible = 0;
     m_iVisibility = 0;
     m_pModelInstance = TNULL;
 }
@@ -183,7 +183,7 @@ void AStaticMeshManager::UpdateMeshes()
         T2SList<T2GenericSList::Node>::Iterator itEnd = m_oList4.End();
         for (; it != itEnd; it++) {
             AStaticMesh *pMesh = (AStaticMesh *)it.m_pNode;
-            if (pMesh->m_iUnk20 != 0 && pMesh->m_iVisibility != 0) {
+            if (pMesh->m_iVisible != 0 && pMesh->m_iVisibility != 0) {
                 TMatrix44 mTransform;
                 mTransform.SetFromQuaternion(*(TQuaternion *)pMesh->m_pRotation);
                 mTransform.GetTranslation() = pMesh->m_pTranslation->m_vUnk00;
@@ -273,6 +273,6 @@ void AStaticMeshManager::CullItems(const TPlane *a_pPlanes, TINT a_iNumPlanes)
                 break;
             }
         }
-        pItem->m_iUnk54 = bVisible;
+        pItem->m_iVisible = bVisible;
     }
 }

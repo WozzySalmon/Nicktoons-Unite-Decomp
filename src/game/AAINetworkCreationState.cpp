@@ -428,8 +428,8 @@ TBOOL AAINetworkCreationState::OnQuit(ADebugButton *a_pButton, CallbackData *a_p
 {
     if (m_bEntitiesHidden) {
         for (TINT i = 0; i < m_oHiddenEntities.Size(); i++) {
-            m_oHiddenEntities.At(i).m_pEntity->SetVisible(m_oHiddenEntities.At(i).m_iUnk0);
-            m_oHiddenEntities.At(i).m_pEntity->SetInHash(m_oHiddenEntities.At(i).m_bUnk4);
+            m_oHiddenEntities.At(i).m_pEntity->SetVisible(m_oHiddenEntities.At(i).m_iWasVisible);
+            m_oHiddenEntities.At(i).m_pEntity->SetInHash(m_oHiddenEntities.At(i).m_bWasInHash);
         }
         m_bEntitiesHidden = TFALSE;
         m_oHiddenEntities.Clear();
@@ -618,8 +618,8 @@ void AAINetworkCreationState::OnToggleEntityVisButton(ADebugButton *a_pButton, C
 {
     if ((*a_pData)->m_bEntitiesHidden) {
         for (TINT i = 0; i < (*a_pData)->m_oHiddenEntities.Size(); i++) {
-            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->SetVisible((*a_pData)->m_oHiddenEntities.At(i).m_iUnk0);
-            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->SetInHash((*a_pData)->m_oHiddenEntities.At(i).m_bUnk4);
+            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->SetVisible((*a_pData)->m_oHiddenEntities.At(i).m_iWasVisible);
+            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->SetInHash((*a_pData)->m_oHiddenEntities.At(i).m_bWasInHash);
         }
         (*a_pData)->m_bEntitiesHidden = TFALSE;
         (*a_pData)->m_oHiddenEntities.Clear();
@@ -632,8 +632,8 @@ void AAINetworkCreationState::OnToggleEntityVisButton(ADebugButton *a_pButton, C
             ANTWorldEntity *pEntity = it;
             HiddenEntity oHidden;
             oHidden.m_pEntity = pEntity;
-            oHidden.m_bUnk4 = (pEntity->m_ucEntityBits >> 2) & 1;
-            oHidden.m_iUnk0 = pEntity->IsVisible();
+            oHidden.m_bWasInHash = (pEntity->m_ucEntityBits >> 2) & 1;
+            oHidden.m_iWasVisible = pEntity->IsVisible();
             (*a_pData)->m_oHiddenEntities.PushBack(oHidden);
             pEntity->SetInHash(TFALSE);
             pEntity->SetVisible(0);

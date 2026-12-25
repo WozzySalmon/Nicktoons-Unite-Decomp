@@ -16,7 +16,7 @@
 TDEFINE_CLASS(ADripEmitter, ANTWorldEntity, 0x10000, 16);
 
 ADripEmitter::ADripEmitter()
-    : m_fUnkD4(-1.0f)
+    : m_fNextDripTime(-1.0f)
     , m_fInitSpeed(0.0f)
     , m_fGravity(9.8f)
     , m_fFriction(1.0f)
@@ -72,8 +72,8 @@ void ADripEmitter::Tick(TFLOAT a_fDeltaTime)
     ANTWorldEntity::Tick(a_fDeltaTime);
 
     if ((m_ucEntityBits & 0x10) != 0 && m_bStartOn) {
-        TFLOAT fRemaining = m_fUnkD4 - a_fDeltaTime;
-        m_fUnkD4 = fRemaining;
+        TFLOAT fRemaining = m_fNextDripTime - a_fDeltaTime;
+        m_fNextDripTime = fRemaining;
         if (fRemaining <= 0.0f)
             EmitDrip();
     } else if (m_pEffect) {
@@ -93,7 +93,7 @@ void ADripEmitter::EmitDrip()
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     fRandom = pRandom->GetFloat();
 
-    m_fUnkD4 = fMin + (fMax - fMin) * fRandom;
+    m_fNextDripTime = fMin + (fMax - fMin) * fRandom;
 
     TVector4 oPosition;
     oPosition = m_vTranslation;

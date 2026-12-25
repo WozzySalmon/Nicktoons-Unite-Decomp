@@ -106,7 +106,7 @@ static inline TINT GetPowerOfTwo(TINT a_iValue)
 }
 
 AGUITextureFactory::AGUITextureFactory()
-    : m_oTextures(10, 0), m_oUnk14((T2Allocator *)TNULL)
+    : m_oTextures(10, 0), m_oBasePath((T2Allocator *)TNULL)
 {}
 
 AGUITextureFactory::~AGUITextureFactory()
@@ -261,7 +261,7 @@ TINT16 AGUITextureFactory::AllocatedTextureID()
 TINT AGUITextureFactory::LoadTTexture(const TPString8 &a_rcName, TINT &a_rWidth, TINT &a_rHeight)
 {
     TString8 sPath((T2Allocator *)TNULL);
-    sPath = m_oUnk14 + "/";
+    sPath = m_oBasePath + "/";
     sPath = sPath + a_rcName;
 
     TFile *pFile = TFile::Create(sPath, TFILEMODE_READ);

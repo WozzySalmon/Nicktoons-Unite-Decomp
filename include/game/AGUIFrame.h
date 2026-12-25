@@ -18,8 +18,8 @@ class T2GUITextureSection;
 struct AGUIFrameStyle {
     const TCHAR *m_apszNames[8];  // 0x00
     TINT m_aiCells[8];            // 0x20
-    TFLOAT m_fUnk40;              // 0x40
-    TFLOAT m_fUnk44;              // 0x44
+    TFLOAT m_fInsetX;              // 0x40
+    TFLOAT m_fInsetY;              // 0x44
     TFLOAT m_fBorder;             // 0x48
 };
 
@@ -52,17 +52,17 @@ public:
     T2Array<T2GUIPolygon *, 8> m_apIcon;  // 0x50
     T2Array<T2GUITextureSection *, 8> m_apEntry; // 0x70
     T2GUIPolygon *m_pGlow;      // 0x90: the glow
-    T2GUIPolygon *m_pUnk94;      // 0x94
-    TINT m_iUnk98;               // 0x98
+    T2GUIPolygon *m_pBackground;      // 0x94
+    TINT m_iBorderShift;               // 0x98
     T2GUIElement *m_pContent; // 0x9C: this picture's children
-    TINT m_iUnkA0;
+    TINT m_iFillsParent;
     // The callers pass the style as its name table (g_apszFrameStyle).
     const AGUIFrameStyle *GetStyle() const TSTRIPPED;
 
     const TCHAR **m_ppStyle;     // 0xA4: the style
     TFLOAT m_fBorderScale;           // 0xA8
-    TINT m_iUnkAC;
-    TINT m_iUnkB0;
+    TINT m_iShown;
+    TINT m_iKeepsWidth;
 };
 
 inline const AGUIFrameStyle *AGUIFrame::GetStyle() const

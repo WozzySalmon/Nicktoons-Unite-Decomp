@@ -31,9 +31,9 @@ public:
 
     AAINode *m_pSteerNode; // 0x40: steering node used by the see-saw task
     TUINT8 m_aUnk44[0xC];  // 0x44..0x4F
-    TFLOAT m_fUnk50;       // 0x50: saved owner position
+    TFLOAT m_fStartX;       // 0x50: saved owner position
     TUINT8 m_aUnk54[0x4];  // 0x54..0x57
-    TFLOAT m_fUnk58;       // 0x58: saved owner position
+    TFLOAT m_fStartZ;       // 0x58: saved owner position
     TUINT8 m_aUnk5C[0x4];  // 0x5C..0x5F
 };
 

@@ -104,11 +104,11 @@ TBOOL ACollisionObject::CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_
     if (m_pList != TNULL) {
         bResult = m_pList->CollideRay((TINT)&a_rOrigin, (TINT)&a_rDirection, (TINT)&a_rDistance, (TINT)a_pHits, a_iUnk);
         if (bResult && (TUINT)(m_iOwnerKind - 1) <= 1)
-            ((ACollisionHitList *)a_pHits)->Back()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pOwner;
+            ((ACollisionHitList *)a_pHits)->Back()->m_iEntity = (TINT)(ANTWorldEntity *)m_pOwner;
     } else {
         bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vCentre, m_vHalfSize, a_rDistance);
         if (bResult && (TUINT)(m_iOwnerKind - 1) <= 1)
-            ((ACollisionHitList *)a_pHits)->PushBack()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pOwner;
+            ((ACollisionHitList *)a_pHits)->PushBack()->m_iEntity = (TINT)(ANTWorldEntity *)m_pOwner;
     }
     return bResult;
 }

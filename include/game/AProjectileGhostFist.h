@@ -40,7 +40,7 @@ public:
     void *m_pVictim;               // 0x44: the entity being hit
     TINT m_iUnk48;                // 0x48
     TINT m_iKind;                // 0x4C: the flag selecting the speed and effect name
-    TFLOAT m_fUnk50;              // 0x50
+    TFLOAT m_fSpeedScale;              // 0x50
     TUINT8 m_aUnk54[0xC];         // 0x54
     TMatrix44 m_mtx60;            // 0x60
     TFLOAT m_fSpiralAngle;              // 0xA0
@@ -49,10 +49,10 @@ public:
     TVector4 m_vVictimPosition;            // 0xC0
     ARibbonParticlesEffectView *m_pRibbonEffect; // 0xD0: the ribbon effect
     AParticleEmitter *m_pEffect;    // 0xD4: the particle effect
-    TINT m_iUnkD8;                // 0xD8
-    TFLOAT m_fUnkDC;              // 0xDC
-    TFLOAT m_fUnkE0;              // 0xE0
-    TFLOAT m_fUnkE4;              // 0xE4
+    TINT m_iSpiralBackwards;                // 0xD8
+    TFLOAT m_fSpiralStart;              // 0xDC
+    TFLOAT m_fSpiralEnd;              // 0xE0
+    TFLOAT m_fSpiralSpeed;              // 0xE4
     TUINT8 m_aUnkE8[0x8];         // 0xE8
 };
 

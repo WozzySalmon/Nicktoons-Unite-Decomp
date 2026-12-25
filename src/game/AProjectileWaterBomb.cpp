@@ -152,16 +152,16 @@ void AProjectileWaterBomb::Update(TFLOAT a_fDeltaTime)
     ACollisionHitList oHits;
 
     ACollisionHitView *pResult = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
-        vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pCollision, TNULL, 0, -0x93, lbl_80198068);
-    if (pResult != TNULL && !pResult->m_pUnk34->IsA(&ACalamitous::ms_oClass)) {
+        vStart, vDirection, fDistance, &oHits, m_pThrower->m_pCollision, TNULL, 0, -0x93, lbl_80198068);
+    if (pResult != TNULL && !pResult->m_pObject->IsA(&ACalamitous::ms_oClass)) {
         TVector4 vSound = vStart + vDirection * fDistance;
         ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);
 
-        if (pResult->m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
-            TObject &rObject = *pResult->m_pUnk34;
+        if (pResult->m_pObject->IsA(&ANTCharEntity::ms_oClass)) {
+            TObject &rObject = *pResult->m_pObject;
             ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
             if (rEntity.GetPhasedOut() == TNULL) {
-                rEntity.HandleMessage(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x63, &vSound);
+                rEntity.HandleMessage(m_pThrower ? static_cast<TObject *>(m_pThrower) : TNULL, 0x63, &vSound);
             }
         }
         Finish();

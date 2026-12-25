@@ -44,13 +44,13 @@ public:
     // Inline: the copy reads the vector from its frame slot (UpdateAttack).
     void SetUnk4D0(const TVector4 &a_rVec) TSTRIPPED;
 
-    TINT m_iUnk400; // 0x400
-    TINT m_iUnk404; // 0x404
+    TINT m_iClawActive; // 0x400
+    TINT m_iImmune; // 0x404
     TINT m_iBone408; // 0x408
     TINT m_iBone40C; // 0x40C
     TINT m_iBone410; // 0x410
     TINT m_iBone414; // 0x414
-    TINT m_iUnk418; // 0x418
+    TINT m_iBeamState; // 0x418
     TUINT8 m_aUnk41C[0x4]; // 0x41C
     TVector4 m_vLaserSweep; // 0x420
     AShadowManagerView m_oLaser; // 0x430..0x4CF

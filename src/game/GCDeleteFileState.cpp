@@ -112,7 +112,7 @@ void GCDeleteFileState::SetStep(TINT a_iStep)
             Ask3(0x3E0, 1, 1, 1, 1, -1, 0x3BE, 0x3BF, 0x3E1);
         break;
     case 2:
-        m_pSKU->m_iUnmountResult = fn_8003591C(0, m_pSKU->m_iUnk98, TNULL);
+        m_pSKU->m_iUnmountResult = fn_8003591C(0, m_pSKU->m_iFileNumber, TNULL);
         DeleteMenu();
         m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3E2), 5.0f);
         break;

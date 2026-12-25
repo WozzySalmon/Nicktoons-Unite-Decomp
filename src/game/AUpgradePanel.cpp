@@ -5,6 +5,6 @@
 
 AUpgradePanel::AUpgradePanel(void *a_pUnk)
 {
-    m_pUnk4C = (AWeaponUpgradeState *)a_pUnk;
+    m_pState = (AWeaponUpgradeState *)a_pUnk;
     m_uiVisibilityMask = 2;
 }

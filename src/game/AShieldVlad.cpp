@@ -47,7 +47,7 @@ AShieldVlad::AShieldVlad(TINT a_iUnk, TFLOAT a_fUnk)
     m.RotateX2(g_fPi * -0.66666669f);
     pGhost2->SetModel(TString8("fx_vladshieldghost", TNULL));
     pGhost2->SetUp(m, 0.66666669f, a_fUnk);
-    m_iUnk170 = 0x43;
+    m_iHumCue = 0x43;
 }
 
 AShieldVlad::~AShieldVlad()
@@ -66,7 +66,7 @@ void AShieldVlad::Raise()
     AShield::Raise();
     m_pCollision->m_iFlags = 0x80;
     TVector4 v = m_vTranslation;
-    v.y += m_fUnk174 * lbl_80198384;
+    v.y += m_fSize * lbl_80198384;
     for (TINT i = 3; i; i--)
         m_aGhostEffects[3 - i].Start(v);
 }
@@ -86,8 +86,8 @@ void AShieldVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         AShieldEffect *pEffect = FindFreeEffect();
         if (pEffect != TNULL) {
             TVector4 v = m_vTranslation;
-            v.y += m_fUnk174 * lbl_80198384;
-            pEffect->m_iUnkC = ((TUINT32)(a_iUnk - 0x1D) <= 2) ? 0xAB : 0x44;
+            v.y += m_fSize * lbl_80198384;
+            pEffect->m_iHitSound = ((TUINT32)(a_iUnk - 0x1D) <= 2) ? 0xAB : 0x44;
             pEffect->Start(v, a_pOut, a_pUnk);
         }
     }
@@ -106,7 +106,7 @@ void AShieldVlad::SetPosition(const TVector4 &a_rcPosition)
 {
     AShield::SetPosition(a_rcPosition);
     TVector4 v = a_rcPosition;
-    v.y += m_fUnk174 * lbl_80198384;
+    v.y += m_fSize * lbl_80198384;
     for (TINT i = 3; i; i--)
         m_aGhostEffects[3 - i].SetPosition(v);
 }

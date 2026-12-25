@@ -10,7 +10,7 @@ class AGhostTuning {
 public:
     union {
         TFLOAT m_fUnk0;   // 0x0
-        TINT m_iHealth;     // 0x0: AGhost's 0x17C and 0x180 (m_pUnk0's)
+        TINT m_iHealth;     // 0x0: AGhost's 0x17C and 0x180 (m_pTuning's)
     };
     TFLOAT m_fUnk4;       // 0x4
     TFLOAT m_fUnk8;       // 0x8
@@ -21,7 +21,7 @@ public:
     TFLOAT m_fUnk18;       // 0x18
     union {
         TFLOAT m_fUnk1C;   // 0x1C
-        TINT m_iTries;     // 0x1C: AGhost's number of tries (m_pUnk4's)
+        TINT m_iTries;     // 0x1C: AGhost's number of tries (m_pAttack's)
     };
     TFLOAT m_fUnk20;       // 0x20
     TFLOAT m_fUnk24;       // 0x24
@@ -32,8 +32,8 @@ public:
 
 class AGhostData {
 public:
-    AGhostTuning *m_pUnk0; // 0x0
-    AGhostTuning *m_pUnk4; // 0x4
+    AGhostTuning *m_pTuning; // 0x0
+    AGhostTuning *m_pAttack; // 0x4
     AGhostTuning *m_pAttackRanges; // 0x8: AGhostBehaviour's attack ranges
     TFLOAT m_fUnkC;             // 0xC
 

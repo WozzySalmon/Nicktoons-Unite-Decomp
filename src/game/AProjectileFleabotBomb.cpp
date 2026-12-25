@@ -190,13 +190,13 @@ void AProjectileFleabotBomb::Update(TFLOAT a_fDeltaTime)
             TVector4 vSound = vStart + vDirection * fDistance;
             ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);
 
-            if (pResult->m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
-                TObject &rObject = *pResult->m_pUnk34;
+            if (pResult->m_pObject->IsA(&ANTCharEntity::ms_oClass)) {
+                TObject &rObject = *pResult->m_pObject;
                 ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
                 if (rEntity.GetPhasedOut() == TNULL)
                     rEntity.HandleMessage(m_pOwner40 ? static_cast<TObject *>(m_pOwner40) : TNULL, 0x54, &vSound);
-            } else if (pResult->m_pUnk34->IsA(&AShield::ms_oClass)) {
-                TObject &rObject = *pResult->m_pUnk34;
+            } else if (pResult->m_pObject->IsA(&AShield::ms_oClass)) {
+                TObject &rObject = *pResult->m_pObject;
                 ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
                 rEntity.HandleMessage(m_pOwner40 ? static_cast<TObject *>(m_pOwner40) : TNULL, 0x54, &vSound);
             }
@@ -209,7 +209,7 @@ void AProjectileFleabotBomb::Update(TFLOAT a_fDeltaTime)
             oIt = oHits.Begin();
             while (oIt != oHits.End()) {
                 ACollisionHitRecord &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
-                ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iUnk10;
+                ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iEntity;
                 if (pEntity == TNULL || pEntity->IsA(&APropPlatform::ms_oClass)) {
                     AShockwaveManager::ms_pSingleton->StartShockwave(static_cast<ANTCharEntity *>(m_pOwner40), 0x54, &vSound, 2,
                                                              1.0f, 16.0f, -90.0f, 0.35f);

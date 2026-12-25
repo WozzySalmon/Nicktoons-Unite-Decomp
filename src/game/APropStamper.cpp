@@ -33,21 +33,21 @@ extern TPString8 g_strAnimStamp;
 
 APropStamper::APropStamper()
     : m_iStamperState(0),
-      m_iUnk174(3),
+      m_iStamperType(3),
       m_fStampDelay(0.0f),
-      m_fUnk17C(0.0f),
+      m_fStampTime(0.0f),
       m_pStampAnimation1(TNULL),
       m_pStampAnimation2(TNULL),
       m_vUnk190(TVector4::VEC_ZERO),
       m_oHitEntities(&g_oGlobalAllocator, 8, 8),
       m_oRespawning(&g_oGlobalAllocator, 8, 8)
 {
-    m_iUnk200 = -1;
+    m_iStamperBone = -1;
     m_vRespawnPoint = TVector4::VEC_ZERO;
     m_fRespawnDelay = 0.0f;
-    m_iUnk228 = -1;
+    m_iSound = -1;
     m_fStampSoundDelay = 0.0f;
-    m_fUnk230 = 0.0f;
+    m_fSkippedTime = 0.0f;
 }
 
 APropStamper::~APropStamper()
@@ -81,7 +81,7 @@ void APropStamper::Tick(TFLOAT a_fDeltaTime)
 
     m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
 
-    if (m_iUnk174 == 0) {
+    if (m_iStamperType == 0) {
         UpdateCycle(a_fDeltaTime);
         UpdateStampBox();
     }
@@ -114,13 +114,13 @@ void APropStamper::ProcessParams(AEntityParams *a_pProperties)
 
     TPString8 oStr;
     a_pProperties->GetString(oStr, "StamperType");
-    m_iUnk174 = GetStamperType(oStr.GetString());
+    m_iStamperType = GetStamperType(oStr.GetString());
 
     a_pProperties->GetFloat(m_fStampDelay, "StampDelay");
 
     TINT iSound = -1;
     a_pProperties->GetInt(iSound, "StampSound");
-    m_iUnk228 = iSound;
+    m_iSound = iSound;
 
     a_pProperties->GetFloat(m_fStampSoundDelay, "StampSoundDelay");
 
@@ -132,7 +132,7 @@ void APropStamper::ProcessParams(AEntityParams *a_pProperties)
 
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        m_iUnk200 = oRef->GetBone(TString8("stamper_bone", TNULL));
+        m_iStamperBone = oRef->GetBone(TString8("stamper_bone", TNULL));
     }
 
     a_pProperties->GetValue(m_vRespawnPoint, "RespawnPoint");
@@ -174,13 +174,13 @@ TINT APropStamper::GetStamperType(const char *a_pName)
 
 void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
 {
-    if (m_iLOD != 0 && m_fUnk230 < 1.0f) {
-        m_fUnk230 += a_fDeltaTime;
+    if (m_iLOD != 0 && m_fSkippedTime < 1.0f) {
+        m_fSkippedTime += a_fDeltaTime;
         return;
     }
 
-    TFLOAT fTime = m_fUnk230 + a_fDeltaTime;
-    m_fUnk230 = 0.0f;
+    TFLOAT fTime = m_fSkippedTime + a_fDeltaTime;
+    m_fSkippedTime = 0.0f;
 
     ANamedAnimation *pAnim = (ANamedAnimation *)m_pAnimD0->m_oAnimations.GetMainAnimation();
     TFLOAT fVar;
@@ -194,8 +194,8 @@ void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
         return;
     }
 
-    if (m_fUnk17C > 0.0f) {
-        m_fUnk17C -= fTime;
+    if (m_fStampTime > 0.0f) {
+        m_fStampTime -= fTime;
         return;
     }
 
@@ -204,7 +204,7 @@ void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
     if (pAnim2 != TNULL) {
         pAnim2->SetSpeed(m_fStampAnimSpeed);
     }
-    m_fUnk17C = m_fStampDelay;
+    m_fStampTime = m_fStampDelay;
     m_oHitEntities.Clear();
 }
 
@@ -231,7 +231,7 @@ void APropStamper::UpdateStampBox()
     TMatrix44 oLocal;
     TMatrix44 oWorld;
     TVector4 vPosition;
-    m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(m_iUnk200, oBone);
+    m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(m_iStamperBone, oBone);
     m_pAnimD0->GetModelRef()->m_pSceneObject->GetLocalMatrixImp(oLocal);
     oWorld = oLocal * oBone;
     // The getter and the setter: the copy into vPosition stores through r1
@@ -240,7 +240,7 @@ void APropStamper::UpdateStampBox()
     oWorld.GetTranslation(vPosition);
     m_pCollision->SetCentre(vPosition);
 
-    m_oUnk1D0.ReturnOwners();
+    m_oHitPool.ReturnOwners();
 
     TVector4 vCentre;
     TVector4 vExtents;
@@ -256,10 +256,10 @@ void APropStamper::UpdateStampBox()
     oQuery.m_iMask = m_iCollisionFlags;
     oQuery.m_iFlags = 0;
     oQuery.m_pIgnored = m_pCollision;
-    ACollisionManager2::ms_pSingleton->CollectInBox(&m_oUnk1D0, &oQuery, 0x27);
+    ACollisionManager2::ms_pSingleton->CollectInBox(&m_oHitPool, &oQuery, 0x27);
 
-    for (TINT i = 0; i < m_oUnk1D0.m_oInUse.Count(); i++) {
-        ACollisionObject *pObject = (ACollisionObject *)m_oUnk1D0.m_oInUse.AtUnsafe(i)->m_iUnk00;
+    for (TINT i = 0; i < m_oHitPool.m_oInUse.Count(); i++) {
+        ACollisionObject *pObject = (ACollisionObject *)m_oHitPool.m_oInUse.AtUnsafe(i)->m_iUnk00;
         if (pObject && (TUINT32)(pObject->m_iOwnerKind - 1) <= 1U) {
             ANTWorldEntity *pEntity = (ANTWorldEntity *)((TUINT8 *)pObject->m_pOwner - 0x18);
             if (m_oHitEntities.End() == m_oHitEntities.Find(pEntity)) {

@@ -68,7 +68,7 @@ extern TINT lbl_80195B08 __asm__("lbl_80195B08");
 TDEFINE_CLASS(AMiniFleabot, AEnemy, 0x10000, 16);
 
 AMiniFleabot::AMiniFleabot()
-    : AEnemy(g_strMinifleabot), m_iUnk400(0), m_iUnk404(0), m_iUnk408(0),
+    : AEnemy(g_strMinifleabot), m_iJumping(0), m_iJumpsToLure(0), m_iJumpsBack(0),
       m_iLineOfSight(1), m_iFootBone(-1), m_iGunBone(-1), m_pBomb(TNULL),
       m_fAttackTime(0.0f), m_fAttackRunning(0.0f), m_fPulseTime(0.0f), m_fPulseGrowth(0.0f),
       m_fPulseScale(0.0f),
@@ -89,7 +89,7 @@ AMiniFleabot::AMiniFleabot()
     ANTCharEntity *pChar = this;
     pChar->m_fSpeed = 6.0f;
     pChar->m_fMoveSpeed = 6.0f;
-    pChar->m_iMaxHealth = g_pMiniFleabotData->m_pUnk0->m_iUnk0;
+    pChar->m_iMaxHealth = g_pMiniFleabotData->m_pTuning->m_iUnk0;
     m_iHealth = pChar->m_iMaxHealth;
     FindComponent<AMotorComponent>()->SetMaxSpeed(6.0f);
     m_oEntityFlags.Set(2, TFALSE);
@@ -128,10 +128,10 @@ static inline void FollowBone(AProjectileFleabotBomb *a_pBomb, TINT a_iBone)
 
 void AMiniFleabot::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk400 != 0 && m_oJump.m_iUnk3C != 0)
+    if (m_iJumping != 0 && m_oJump.m_iActive != 0)
         UpdateJump(a_fDeltaTime);
 
-    if (m_oEnemyFlags2.IsSet(3) && m_iUnk400 != 0) {
+    if (m_oEnemyFlags2.IsSet(3) && m_iJumping != 0) {
         SetState(0x63, -1.0f);
         m_oJump.Cancel();
     }
@@ -177,9 +177,9 @@ void AMiniFleabot::UpdateJump(TFLOAT a_fDeltaTime)
     AAIJumpTrajectory *pPlanner = &m_oJump;
     pPlanner->Update(a_fDeltaTime);
     pPlanner->GetPosition(vTarget, fLookAhead);
-    if (pPlanner->m_fUnk30 > pPlanner->m_fDuration) {
+    if (pPlanner->m_fTime > pPlanner->m_fDuration) {
         SetState(0x63, -1.0f);
-        pPlanner->m_iUnk3C = 0;
+        pPlanner->m_iActive = 0;
         return;
     }
 
@@ -197,7 +197,7 @@ void AMiniFleabot::UpdateJump(TFLOAT a_fDeltaTime)
                                                                    GetCollision(), TNULL, TNULL, -0x93, 4);
     if (pHit1 != TNULL || pHit2 != TNULL || !CanBeSeenFrom(&vTarget)) {
         SetState(0x63, -1.0f);
-        m_oJump.m_iUnk3C = 0;
+        m_oJump.m_iActive = 0;
     } else {
         SetPosition(vTarget);
     }
@@ -239,7 +239,7 @@ void AMiniFleabot::CreateSchedule()
 
 void AMiniFleabot::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if ((TUINT32)(a_iUnk - 6) > 1 && (m_iUnk400 == 0 || a_iUnk == 0x11))
+    if ((TUINT32)(a_iUnk - 6) > 1 && (m_iJumping == 0 || a_iUnk == 0x11))
         AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
 }
 
@@ -327,9 +327,9 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
             m_pAnimD0->PlayAnimation(g_strJumpUp);
         AParticleManager::ms_pSingleton->StartEffect(g_strDustPuff, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         m_vJumpStart = m_vTranslation;
-        m_iUnk408 = 0;
+        m_iJumpsBack = 0;
         PlanJump();
-        m_iUnk400 = 1;
+        m_iJumping = 1;
         return;
     case 0x62:
         if (m_pAnimD0->IsPlayingAnimation(g_strJumpDown) == 0)
@@ -338,7 +338,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
     case 0x63: {
         if (m_pAnimD0->IsPlayingAnimation(g_strJumpEnd) == 0)
             m_pAnimD0->PlayAnimation(g_strJumpEnd);
-        m_iUnk400 = 0;
+        m_iJumping = 0;
         TVector4 vFoot;
         TMatrix44 oMatrix;
         {
@@ -376,7 +376,7 @@ void AMiniFleabot::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     case 0x65:
         if (m_pAnimD0->IsPlayingAnimation(g_strFleabotMissile) == 1) {
             AAnimatableObject *pAnim = m_pAnimD0;
-            pAnim->SetAnimationSpeed(g_strFleabotMissile, pAnim->GetAnimationDuration(g_strFleabotMissile) / g_pMiniFleabotData->m_pUnk0->m_fUnk20);
+            pAnim->SetAnimationSpeed(g_strFleabotMissile, pAnim->GetAnimationDuration(g_strFleabotMissile) / g_pMiniFleabotData->m_pTuning->m_fUnk20);
         }
         break;
     }
@@ -395,9 +395,9 @@ void AMiniFleabot::PlanJump()
     TVector4 vTarget;
     TVector4 vDirection;
     TVector4 vSearch;
-    if (m_iUnk404 == 1) {
+    if (m_iJumpsToLure == 1) {
         GetLurePosition(&vTarget);
-        m_iUnk404 = 0;
+        m_iJumpsToLure = 0;
     } else {
         TFLOAT fDistance = 1.0f;
         vDirection = GetFacing();
@@ -411,24 +411,24 @@ void AMiniFleabot::PlanJump()
         }
 
         TFLOAT fSide;
-        if (m_iUnk408 != 0)
+        if (m_iJumpsBack != 0)
             fSide = -1.0f;
         else
             fSide = 1.0f;
 
-        if (fDistance < g_pMiniFleabotData->m_pUnk4->m_fUnk4) {
+        if (fDistance < g_pMiniFleabotData->m_pRanges->m_fUnk4) {
             vSearch = m_vTranslation -
-                      vDirection * (g_pMiniFleabotData->m_pUnk4->m_fUnk8 * 0.5f - fDistance) * fSide;
-        } else if (fDistance < g_pMiniFleabotData->m_pUnk0->m_fUnk4) {
+                      vDirection * (g_pMiniFleabotData->m_pRanges->m_fUnk8 * 0.5f - fDistance) * fSide;
+        } else if (fDistance < g_pMiniFleabotData->m_pTuning->m_fUnk4) {
             vSearch = m_vTranslation + vDirection * fDistance * fSide;
         } else {
-            vSearch = m_vTranslation + vDirection * g_pMiniFleabotData->m_pUnk0->m_fUnk4 * fSide;
+            vSearch = m_vTranslation + vDirection * g_pMiniFleabotData->m_pTuning->m_fUnk4 * fSide;
         }
 
         AAINetwork::ClosestNodes::Iterator it;
         AAINetwork::ClosestNodes::Iterator itEnd;
         AAINetwork::ClosestNodes &rNodes = AAINetwork::GetSingleton()->GetClosestNodes2(
-            vSearch, lbl_80195B08, g_pMiniFleabotData->m_pUnk0->m_fUnk4, 0xFF);
+            vSearch, lbl_80195B08, g_pMiniFleabotData->m_pTuning->m_fUnk4, 0xFF);
         itEnd = rNodes.End();
         it = rNodes.Begin();
         for (; it != itEnd; ++it) {
@@ -459,7 +459,7 @@ void AMiniFleabot::PlanJump()
             if (bOccupied || !bGround)
                 continue;
             if (TVector4::DistanceXZ(pNode->m_vPosition, m_vTranslation) >=
-                g_pMiniFleabotData->m_pUnk0->m_fUnk4 * 1.5f)
+                g_pMiniFleabotData->m_pTuning->m_fUnk4 * 1.5f)
                 continue;
 
             TVector4 vStart;
@@ -467,9 +467,9 @@ void AMiniFleabot::PlanJump()
             TVector4 vNode;
             vNode = pNode->m_vPosition;
             m_iLineOfSight = 1;
-            TVector4 vGravity(0.0f, g_pMiniFleabotData->m_pUnk0->m_fUnk8, 0.0f, 1.0f);
+            TVector4 vGravity(0.0f, g_pMiniFleabotData->m_pTuning->m_fUnk8, 0.0f, 1.0f);
             TFLOAT fHeight =
-                TVector4::DistanceXZ(vNode, m_vTranslation) / g_pMiniFleabotData->m_pUnk0->m_fUnk4 + 2.0f;
+                TVector4::DistanceXZ(vNode, m_vTranslation) / g_pMiniFleabotData->m_pTuning->m_fUnk4 + 2.0f;
             m_oJump.SetTimeScale(0.7f);
             m_oJump.Create(vGravity, m_vTranslation, vNode,
                                   TMath::Min(m_vTranslation.y, vNode.y) - fHeight);
@@ -496,25 +496,25 @@ void AMiniFleabot::PlanJump()
 
         if (rNodes.Size() <= 0 || pBest == TNULL) {
             vTarget = m_vTranslation;
-            if (m_iUnk408 == 0)
-                m_iUnk408 = 1;
+            if (m_iJumpsBack == 0)
+                m_iJumpsBack = 1;
             else
-                m_iUnk408 = 0;
+                m_iJumpsBack = 0;
         } else {
             vTarget = pBest->m_vPosition;
-            m_iUnk408 = 0;
+            m_iJumpsBack = 0;
         }
     }
 
-    TVector4 vGravity(0.0f, g_pMiniFleabotData->m_pUnk0->m_fUnk8, 0.0f, 1.0f);
-    TFLOAT fHeight = TVector4::DistanceXZ(vTarget, m_vTranslation) / g_pMiniFleabotData->m_pUnk0->m_fUnk4 + 2.0f;
+    TVector4 vGravity(0.0f, g_pMiniFleabotData->m_pTuning->m_fUnk8, 0.0f, 1.0f);
+    TFLOAT fHeight = TVector4::DistanceXZ(vTarget, m_vTranslation) / g_pMiniFleabotData->m_pTuning->m_fUnk4 + 2.0f;
     m_oJump.SetTimeScale(0.7f);
     TFLOAT fApex = (GetTranslation().y + vTarget.y) * 0.5f - fHeight;
     const TFLOAT &rLowest = TMath::Min(m_vTranslation.y, vTarget.y);
     if (fApex >= rLowest)
         fApex = rLowest - 0.1f;
     m_oJump.Create(vGravity, m_vTranslation, vTarget, fApex);
-    if (m_iUnk408 == 1)
+    if (m_iJumpsBack == 1)
         PlanJump();
 }
 
@@ -604,7 +604,7 @@ void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
     m_fPulseGrowth += a_fDeltaTime * -2.5f;
     m_fPulseTime += a_fDeltaTime;
     m_oPulse.Update(a_fDeltaTime);
-    m_oModelRefs[1]->SetFXMeshValues(m_oPulse.m_fUnk0, 0, m_oPulse.GetValue2(), 0);
+    m_oModelRefs[1]->SetFXMeshValues(m_oPulse.m_fValue1, 0, m_oPulse.GetValue2(), 0);
     if (m_fPulseTime > 0.6f) {
         StopShockwave();
         return;
@@ -635,14 +635,14 @@ void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);
-            if (pChar->GetPhasedOut() == m_pUnk224) {
+            if (pChar->GetPhasedOut() == m_pPhasedOut) {
                 AMotorComponent *pMotor = (AMotorComponent *)pChar->m_oComponents.m_pMotor;
                 if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround())
                     pChar->HandleMessage(static_cast<TObject *>(this), 0x55, &m_vTranslation);
             }
         } else if (apFound[i].m_pEntity->IsA(&AShield::ms_oClass)) {
             AShield *pShield = static_cast<AShield *>(apFound[i].m_pEntity);
-            if ((void *)pShield->GetPhase() == m_pUnk224) {
+            if ((void *)pShield->GetPhase() == m_pPhasedOut) {
                 TVector4 vDirection = pShield->m_vTranslation;
                 vDirection -= GetTranslation();
                 vDirection.w = 0.0f;
@@ -679,7 +679,7 @@ TFLOAT AMiniFleabot::UnkStrippedMinusOne() { return -1.0f; }
 inline TINT AMiniFleabot::CanBeFrozen()
 {
     TINT iResult = 0;
-    if (m_iUnk400 == 0 && AEnemy::CanBeFrozen() != 0)
+    if (m_iJumping == 0 && AEnemy::CanBeFrozen() != 0)
         iResult = 1;
     return iResult;
 }

@@ -30,9 +30,9 @@ public:
     TUINT8 m_aUnk08[0x40];       // 0x8..0x47
     TViewport *m_apViewports[4]; // 0x48
     TCameraObject *m_apCameras[4]; // 0x58
-    TINT m_iUnk68;               // 0x68
+    TINT m_iNumViewports;               // 0x68
     TUINT8 m_aUnk6C[4];          // 0x6C
-    TINT m_iUnk70;               // 0x70
+    TINT m_iCurrentViewport;               // 0x70
 };
 
 #endif

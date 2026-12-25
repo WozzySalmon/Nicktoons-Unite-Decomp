@@ -32,7 +32,7 @@ public:
     virtual void OnRemoval();
 
     AGoddardSaveState *m_pSaveState;
-    ASaveFile *m_pUnkB0;
+    ASaveFile *m_pSaveFile;
 };
 
 // The menu that asks where to save (0xB4 bytes, constructor fn_7F00F70C).
@@ -90,9 +90,9 @@ public:
 
     TINT m_iStep;                 // 0x58
     ASaveFile *m_pSaveFile;       // 0x5C
-    TINT m_iUnk60;                // 0x60
+    TINT m_iPromptAnswer;                // 0x60
     TINT m_iPanel;                // 0x64
-    TINT m_iUnk68;                // 0x68
+    TINT m_iQuestionAnswer;                // 0x68
 };
 
 #endif

@@ -11,10 +11,10 @@ TDEFINE_CLASS(AWaypointEntity, ANTWorldEntity, 0x10000, 16);
 
 AWaypointEntity::AWaypointEntity()
 {
-    m_pUnkD0 = TNULL;
+    m_pNextInPath = TNULL;
     m_iLoop = 0;
-    m_pUnkD8 = TNULL;
-    m_pUnkDC = TNULL;
+    m_pNextWaypoint = TNULL;
+    m_pTriggerTarget = TNULL;
 }
 
 AWaypointEntity::~AWaypointEntity()
@@ -65,20 +65,20 @@ void AWaypointEntity::PostCreate()
 
     TStringManager::Unk80007FF0(acName + i, "%d", iNumber + 1);
 
-    m_pUnkD0 = static_cast<AWaypointEntity *>(ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), acName, 0)));
-    m_pUnkD8 = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_szNextWaypoint, 0));
+    m_pNextInPath = static_cast<AWaypointEntity *>(ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), acName, 0)));
+    m_pNextWaypoint = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_szNextWaypoint, 0));
 
-    if (!m_pUnkD8) {
-        if (m_pUnkD0) {
-            m_pUnkD8 = m_pUnkD0;
+    if (!m_pNextWaypoint) {
+        if (m_pNextInPath) {
+            m_pNextWaypoint = m_pNextInPath;
         } else if (m_iLoop == 1) {
             TStringManager::Unk80007FF0(acName + i, "1");
-            m_pUnkD8 = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), acName, 0));
+            m_pNextWaypoint = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), acName, 0));
         }
     }
 
     SetInHash(0);
 
-    if (m_pUnkDC)
-        m_pUnkDC = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_szTriggerTarget, 0));
+    if (m_pTriggerTarget)
+        m_pTriggerTarget = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_szTriggerTarget, 0));
 }

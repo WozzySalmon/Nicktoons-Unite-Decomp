@@ -34,9 +34,9 @@ void APropDoorHold::ProcessParams(AEntityParams *a_pProperties)
     if (!pProperty)
         return;
 
-    if (pProperty->m_iUnk08 == 7) {
-        const char **pValues = pProperty->m_pUnk10;
-        for (TINT i = 0; i < pProperty->m_iUnk0C && i <= 1; i++) {
+    if (pProperty->m_iType == 7) {
+        const char **pValues = pProperty->m_pNames;
+        for (TINT i = 0; i < pProperty->m_iCount && i <= 1; i++) {
             ANTEntityManager *pMgr = ANTEntityManager::ms_pSingleton;
             {
                 TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), pValues[i], 0);
@@ -51,7 +51,7 @@ void APropDoorHold::ProcessParams(AEntityParams *a_pProperties)
     } else {
         ANTEntityManager *pMgr = ANTEntityManager::ms_pSingleton;
         {
-            TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), (const char *)pProperty->m_pUnk10, 0);
+            TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), (const char *)pProperty->m_pNames, 0);
             m_apHolders[0] = pMgr->FindEntity(strName);
         }
         if (m_apHolders[0])

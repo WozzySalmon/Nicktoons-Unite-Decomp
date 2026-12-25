@@ -53,10 +53,10 @@ typedef TUnk7F23C050::Pair TUnk7F23B224;
 struct ASSeqActorSlot {
     inline ASSeqActorSlot();
 
-    TUINT8 m_cUnk00;
-    TINT m_iUnk04;
-    TMatrix44 m_oUnk10 __attribute__((aligned(16))); // 0x10
-    TBitField<32> m_oUnk50;
+    TUINT8 m_cId;
+    TINT m_iTaken;
+    TMatrix44 m_oSavedTransform __attribute__((aligned(16))); // 0x10
+    TBitField<32> m_oSavedComponents;
     TINT m_iSavedCollisionFlags;           // 0x54: the entity's 0x24 flags, kept for the end
     TUINT8 m_aUnk58[0x8];
 };
@@ -110,14 +110,14 @@ public:
     TUINT *m_puiActorBits;                            // 0x40: one bit per actor
     T2DynamicVector<ASSeqActor *> m_vecActors; // 0x44: the actors taking part (their sequence interface)
     ASSeqFade *m_pFade;                          // 0x5C
-    TBOOL m_bUnk60;                              // 0x60
-    TString8 m_strUnk64;                         // 0x64
+    TBOOL m_bStartNextSequence;                              // 0x60
+    TString8 m_strNextSequence;                         // 0x64
     TINT m_iUnk70;                               // 0x70
-    TINT m_iUnk74;                               // 0x74
-    TINT m_iUnk78;                               // 0x78
-    TINT m_iUnk7C;                               // 0x7C
-    TFLOAT m_fUnk80;                             // 0x80
-    TFLOAT m_fUnk84;                             // 0x84
+    TINT m_iFirstActor;                               // 0x74
+    TINT m_iLastActor;                               // 0x78
+    TINT m_iOverridesFog;                               // 0x7C
+    TFLOAT m_fFogStart;                             // 0x80
+    TFLOAT m_fFogEnd;                             // 0x84
     TUnk7F23C050 m_oTree;                        // 0x88
     ASSeqActorSlot m_aActorSlots[16];               // 0xA0
 };
@@ -127,8 +127,8 @@ public:
 // pointer instead.
 inline ASSeqActorSlot::ASSeqActorSlot()
 {
-    m_cUnk00 = ASSeqController::ms_iNextSlotId++;
-    m_iUnk04 = 0;
+    m_cId = ASSeqController::ms_iNextSlotId++;
+    m_iTaken = 0;
 }
 
 #endif

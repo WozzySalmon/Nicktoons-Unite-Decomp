@@ -57,7 +57,7 @@ void AScrewHudElement::OnDetach()
 
 TBOOL AScrewHudElement::Show()
 {
-    m_oListener.Connect(&AGUISystemView::ms_pSingleton->m_pUnk4->m_oUnkC0, this, (TGenericListener::t_Callback)&AScrewHudElement::Unk7F01D064, 0);
+    m_oListener.Connect(&AGUISystemView::ms_pSingleton->m_pUnk4->m_oDrawEmitter, this, (TGenericListener::t_Callback)&AScrewHudElement::Unk7F01D064, 0);
     for (TINT i = 0; i < 6; i++)
         m_apElements[i]->m_uiFlags |= 1;
     m_pElement->m_uiFlags |= 1;
@@ -129,10 +129,10 @@ void AScrewHudElement::SetFadeSpeeds(TFLOAT a_fUnk)
 {
     for (TINT i = 0; i < 6; i++) {
         if (m_apElements[i] != TNULL)
-            m_apElements[i]->m_fUnk74 = a_fUnk;
+            m_apElements[i]->m_fMaxAlpha = a_fUnk;
     }
     if (m_pElement != TNULL)
-        m_pElement->m_fUnk74 = a_fUnk;
+        m_pElement->m_fMaxAlpha = a_fUnk;
 }
 
 void AScrewHudElement::Unk7F01D1C4(TFLOAT a_fUnk)
@@ -149,8 +149,8 @@ void AScrewHudElement::Unk7F01D1FC(TFLOAT a_fUnk)
 {
     for (TINT i = 0; i < 6; i++) {
         if (m_apElements[i] != TNULL)
-            m_apElements[i]->m_fUnk84 = a_fUnk;
+            m_apElements[i]->m_fAlphaDelay = a_fUnk;
     }
     if (m_pElement != TNULL)
-        m_pElement->m_fUnk84 = a_fUnk;
+        m_pElement->m_fAlphaDelay = a_fUnk;
 }

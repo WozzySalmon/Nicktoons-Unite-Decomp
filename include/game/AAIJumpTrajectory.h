@@ -22,33 +22,33 @@ public:
 
     // Whether the time is past the end (Update's result negated, as
     // AProjectileCrockerToyBlast tests it after its ray cast).
-    TBOOL IsFinished() const { return m_fUnk30 > m_fDuration; }
+    TBOOL IsFinished() const { return m_fTime > m_fDuration; }
     // OpenToshi's AAIJumpTrajectory::GetTime and GetTotalTime.
-    TFLOAT GetTime() const { return m_fUnk30; }
+    TFLOAT GetTime() const { return m_fTime; }
     TFLOAT GetTotalTime() const { return m_fDuration; }
     // 0x38 scales the time step (Update: time += step * 0x38), as
     // OpenToshi's m_fTimeScale. AMiniFleabot sets it through the planner.
-    void SetTimeScale(TFLOAT a_fTimeScale) { m_fUnk38 = a_fTimeScale; }
+    void SetTimeScale(TFLOAT a_fTimeScale) { m_fTimeScale = a_fTimeScale; }
 
     // OpenToshi's.
-    TBOOL IsActive() const { return m_iUnk3C; }
+    TBOOL IsActive() const { return m_iActive; }
     // Ends the flight without the test below (AMiniFleabot's landing; the
     // name is a guess).
-    void Cancel() { m_iUnk3C = 0; }
+    void Cancel() { m_iActive = 0; }
     // Ends the flight (AGndMotorComponent's walk).
     void Stop()
     {
-        if (m_iUnk3C != 0)
-            m_iUnk3C = 0;
+        if (m_iActive != 0)
+            m_iActive = 0;
     }
 
-    TVector4 m_vUnk00; // 0x00
+    TVector4 m_vHalfGravity; // 0x00
     TVector4 m_vStartVelocity; // 0x10
-    TVector4 m_vUnk20; // 0x20
-    TFLOAT m_fUnk30;   // 0x30
+    TVector4 m_vStart; // 0x20
+    TFLOAT m_fTime;   // 0x30
     TFLOAT m_fDuration;   // 0x34
-    TFLOAT m_fUnk38;   // 0x38
-    TINT m_iUnk3C;     // 0x3C
+    TFLOAT m_fTimeScale;   // 0x38
+    TINT m_iActive;     // 0x3C
 };
 
 #endif

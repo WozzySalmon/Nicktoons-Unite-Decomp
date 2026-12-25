@@ -12,9 +12,9 @@ class AEntityParams;
 // when it is first empty (game/ATriggerUtil.cpp).
 class ATriggerUtilNode : public T2SList<ATriggerUtilNode>::Node {
 public:
-    ATriggerUtilNode() : m_pUnk4(TNULL), m_strName("") {}
+    ATriggerUtilNode() : m_pEntity(TNULL), m_strName("") {}
 
-    ANTWorldEntity *m_pUnk4; // 0x4
+    ANTWorldEntity *m_pEntity; // 0x4
     TString8 m_strName;      // 0x8
 };
 

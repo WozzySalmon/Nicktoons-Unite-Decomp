@@ -184,7 +184,7 @@ TBOOL TModelSceneObject::RenderIfVisible()
     if (iLOD >= pModel->m_iNumLODs)
         iLOD = pModel->m_iNumLODs - 1;
 
-    SetFade(pContext, 0x400, pContext->m_vUnk170.w, fDistance, s_fContextFade1Start, s_fContextFade1End);
+    SetFade(pContext, 0x400, pContext->m_vFogParams.w, fDistance, s_fContextFade1Start, s_fContextFade1End);
     SetFade(pContext, 0x800, pContext->m_fDistanceFade, fDistance, s_fContextFade2Start, s_fContextFade2End);
 
     m_pModelInstance->SetLOD(iLOD);

@@ -25,10 +25,10 @@ public:
     void SetBackFadeSpeed(TFLOAT a_fUnk);
     void StartIconFades();
 
-    TINT m_iUnkB4;               // 0xB4
+    TINT m_iPlayerIndex;               // 0xB4
     AGUIFadingPicture *m_pPicture1;      // 0xB8
     AGUIFadingPicture *m_pPicture2;      // 0xBC
-    TUINT32 m_uiUnkC0;           // 0xC0
+    TUINT32 m_uiFrontColour;           // 0xC0
     T2GUIRectangle *m_pHolder2;      // 0xC4
     T2GUIRectangle *m_pHolder1;      // 0xC8
 };

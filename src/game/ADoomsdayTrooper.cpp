@@ -161,11 +161,11 @@ inline const TCHAR *ADoomsdayTrooper::UnkStrippedEmpty() { return ""; }
 ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
     : AEnemy((a_iUnk == 0 ? s_strDoomsdayName : s_strDoomsdayUWName).m_oString),
       m_iUnk418(0), m_iImpacting(0), m_iUnk420(0), m_pMissileEffect(TNULL), m_fGlowTurnTime(0.0f),
-      m_fUnk448(0.0f), m_fUnk44C(0.0f), m_iUnk450(-1),
+      m_fUnk448(0.0f), m_fRecoil2(0.0f), m_iDashStep(-1),
       m_oShield(static_cast<ANTCharEntity *>(this))
 {
-    m_iUnk5F4 = 0;
-    m_iUnk600 = 0;
+    m_iKnockback = 0;
+    m_iFrozenInIce = 0;
     CreateBaseComponents();
     CreateAIComponents();
     ResetComponents();
@@ -233,8 +233,8 @@ void ADoomsdayTrooper::CreateSchedule()
 void ADoomsdayTrooper::Reset(TINT a_iUnk)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    m_iUnk600 = 0;
-    m_fUnk444 = 0.0f;
+    m_iFrozenInIce = 0;
+    m_fShieldUpDelay = 0.0f;
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iSpineBone = oModel->GetBone(TString8("c_spine"));
@@ -258,7 +258,7 @@ void ADoomsdayTrooper::Tick(TFLOAT a_fDeltaTime)
 
     switch (GetState()) {
     case 0x2C:
-        switch (m_iUnk450) {
+        switch (m_iDashStep) {
         case 2:
             // The slide slows down by 50 a second.
             m_fRecoil -= a_fDeltaTime * 50.0f;
@@ -276,9 +276,9 @@ void ADoomsdayTrooper::Tick(TFLOAT a_fDeltaTime)
         break;
     }
 
-    if (m_fUnk444 > 0.0f) {
-        m_fUnk444 -= a_fDeltaTime;
-        if (m_fUnk444 < 0.0f) {
+    if (m_fShieldUpDelay > 0.0f) {
+        m_fShieldUpDelay -= a_fDeltaTime;
+        if (m_fShieldUpDelay < 0.0f) {
             SetShieldUp(1);
             if (m_pAnimD0->IsPlayingAnimation(s_strBlockStart.m_oString) != 0
                 || m_pAnimD0->IsPlayingAnimation(s_strBlockLoop.m_oString) != 0)
@@ -299,7 +299,7 @@ void ADoomsdayTrooper::Tick(TFLOAT a_fDeltaTime)
 
 void ADoomsdayTrooper::PutInPoofer()
 {
-    m_fUnk444 = 0.0f;
+    m_fShieldUpDelay = 0.0f;
     AEnemy::PutInPoofer();
 }
 
@@ -319,7 +319,7 @@ void ADoomsdayTrooper::SetState(TINT a_iState, TFLOAT a_fTime)
     AGndMotorComponent *pMotor =
         static_cast<AGndMotorComponent *>(static_cast<AMotorComponent *>(pChar->m_oComponents.GetMotor()));
     if (pMotor != TNULL)
-        pMotor->m_iUnk180 = 0;
+        pMotor->m_iDashing = 0;
 
     if (GetState() == 0x23)
         Unk7F0D054C();
@@ -352,7 +352,7 @@ void ADoomsdayTrooper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut
     if (HasShield() != 0) {
         if (a_pOut == TNULL)
             return;
-        ANTCharEntity *pTarget = static_cast<AEnemyBehaviour *>(m_pUnk170)->FindPlayerEntity(a_iUnk);
+        ANTCharEntity *pTarget = static_cast<AEnemyBehaviour *>(m_pEnemyBehaviour)->FindPlayerEntity(a_iUnk);
         if (pTarget == TNULL)
             return;
         TVector4 vDir = pTarget->GetTranslation() - GetTranslation();
@@ -378,7 +378,7 @@ void ADoomsdayTrooper::OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iUnk)
         TFLOAT fMin;
         TFLOAT fMax;
         a_pEntity->m_oComponents.m_pBehaviour->GetAttackRange(&fMin, &fMax);
-        TFLOAT fDistance = static_cast<AEnemyBehaviour *>(m_pUnk170)->GetDistanceSqTo(a_pEntity);
+        TFLOAT fDistance = static_cast<AEnemyBehaviour *>(m_pEnemyBehaviour)->GetDistanceSqTo(a_pEntity);
         if (fMin * fMin > fDistance || fDistance > fMax * fMax)
             return;
         TFLOAT fA;
@@ -396,7 +396,7 @@ void ADoomsdayTrooper::StartKnockback1()
 {
     // Slot 99: marks 0x5F4; with 0x2B4 set it enters state 3, otherwise the
     // schedule goes to 0x17 (slot 158 returns 1) or 0x1E.
-    m_iUnk5F4 = 1;
+    m_iKnockback = 1;
     ANTCharEntity *pChar = this;
     if (pChar->m_iPossessed == 1)
         SetState(3, -1.0f);
@@ -495,7 +495,7 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
         break;
     case 0x24:
         PlayLoopingAnimation(s_strBlockStart.m_oString);
-        m_fUnk444 = 0.8f;
+        m_fShieldUpDelay = 0.8f;
         break;
     case 0x25:
         PlayLoopingAnimation(s_strBlockLoop.m_oString);
@@ -548,7 +548,7 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
                 (AProjectileDoomsdayLaser *)AProjectileManager::ms_pSingleton->Fire(4, vStart, vVelocity);
             if (pShot != TNULL) {
                 pShot->Unk12((TINT)GetPhasedOut());
-                pShot->m_pUnkA4 = pChar;
+                pShot->m_pShooter = pChar;
             }
             StartMissileEffect();
         }
@@ -607,20 +607,20 @@ void ADoomsdayTrooper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint
     } else if (pFrame->m_strName == s_strTrigger.m_oString) {
         AttackFront();
     } else if (pFrame->m_strName == s_strDashCharge.m_oString) {
-        m_iUnk450 = 1;
+        m_iDashStep = 1;
         AGndMotorComponent *pMotor = (AGndMotorComponent *)m_oComponents.m_pMotor;
         pMotor->m_fSpeed = pMotor->m_vVelocity.MagnitudeXZ();
-        ((AGndMotorComponent *)m_oComponents.m_pMotor)->m_iUnk180 = 1;
+        ((AGndMotorComponent *)m_oComponents.m_pMotor)->m_iDashing = 1;
         m_fRecoil = 13.0f;
         SetShieldUp(0);
     } else if (pFrame->m_strName == s_strDashSlowdown.m_oString) {
-        m_iUnk450 = 2;
+        m_iDashStep = 2;
         TVector4 vDir = GetFacing();
         vDir.NormaliseXZ();
     } else if (pFrame->m_strName == s_strDashBrake.m_oString) {
-        m_iUnk450 = 3;
-        m_fUnk44C = 0.0f;
-        ((AGndMotorComponent *)m_oComponents.m_pMotor)->m_iUnk180 = 0;
+        m_iDashStep = 3;
+        m_fRecoil2 = 0.0f;
+        ((AGndMotorComponent *)m_oComponents.m_pMotor)->m_iDashing = 0;
     } else if (pFrame->m_strName == s_strSoundImpact.m_oString) {
         PlayHitSound(0xF9);
     }
@@ -673,7 +673,7 @@ void ADoomsdayTrooper::Unk7F0D0260(TINT a_iUnk)
         pChar->m_pCollision->m_iFlags = 2;
         pChar->m_iCollisionFlags = 0x240;
         m_oComponents.m_pMotor->StopImmediate();
-        m_iUnk450 = 0;
+        m_iDashStep = 0;
     } else {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         pChar->m_iMoveProbeFlags = 1;
@@ -681,8 +681,8 @@ void ADoomsdayTrooper::Unk7F0D0260(TINT a_iUnk)
         pChar->m_pCollision->m_iFlags = lbl_80197CF8;
         pChar->m_iCollisionFlags = lbl_80197CFC | 8;
         m_oComponents.m_pMotor->SetMaxSpeed(pChar->m_fMoveSpeed + pChar->m_fMoveSpeed * pChar->m_fSpeedBoost);
-        m_fUnk44C = 0.0f;
-        m_iUnk450 = -1;
+        m_fRecoil2 = 0.0f;
+        m_iDashStep = -1;
     }
 }
 
@@ -832,8 +832,8 @@ TINT ADoomsdayTrooper::IsTrooperShieldUp()
 
 TINT ADoomsdayTrooper::TakeKnockbackFlag()
 {
-    TINT iRet = m_iUnk5F4;
-    m_iUnk5F4 = 0;
+    TINT iRet = m_iKnockback;
+    m_iKnockback = 0;
     return iRet;
 }
 
@@ -902,7 +902,7 @@ void ADoomsdayTrooper::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 
 void ADoomsdayTrooper::OnFrozen(TINT a_iUnk)
 {
-    m_iUnk600 = a_iUnk;
+    m_iFrozenInIce = a_iUnk;
     if (a_iUnk != 0)
         StopMissileEffect();
     AEnemy::OnFrozen(a_iUnk);
@@ -918,7 +918,7 @@ void ADoomsdayTrooper::SetShieldUp(TINT a_iUnk)
     if (a_iUnk != 0) {
         if (!m_oShield.IsUp())
             m_oShield.Raise();
-        if (m_iUnk600 != 0 && static_cast<ANTCharEntity *>(this)->m_pIceCube != TNULL) {
+        if (m_iFrozenInIce != 0 && static_cast<ANTCharEntity *>(this)->m_pIceCube != TNULL) {
             TBOOL bValid = static_cast<ANTCharEntity *>(this)->m_pIceCube->m_iPhase != -1;
             if (bValid)
                 static_cast<ANTCharEntity *>(this)->m_pIceCube->Explode();
@@ -943,7 +943,7 @@ static TSTRIPPED TFLOAT ADoomsdayTrooper_StrippedConstant10() { return 10.0f; }
 void ADoomsdayTrooper::KnockDown()
 {
     AEnemy::KnockDown();
-    m_fUnk444 = 0.0f;
+    m_fShieldUpDelay = 0.0f;
 }
 
 // The last function constant, -1.0f, is read by no code either.
@@ -970,7 +970,7 @@ inline TFLOAT ADoomsdayTrooper::GetGroundCheckRadius() { return 0.5f; }
 
 inline TFLOAT ADoomsdayTrooper::GetDeceleration()
 {
-    if (m_fUnk44C == 0.0f)
+    if (m_fRecoil2 == 0.0f)
         return ANTCharEntity::GetDeceleration();
-    return m_fUnk44C;
+    return m_fRecoil2;
 }

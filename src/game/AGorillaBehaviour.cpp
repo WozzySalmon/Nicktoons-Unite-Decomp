@@ -17,7 +17,7 @@ AGorillaBehaviour::AGorillaBehaviour() {}
 
 void AGorillaBehaviour::SelectSchedule()
 {
-    if (m_fUnk18 <= 0.0f) {
+    if (m_fThinkDelay <= 0.0f) {
         UpdateEnvironment();
         ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0);
     }

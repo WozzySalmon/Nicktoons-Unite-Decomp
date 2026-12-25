@@ -22,8 +22,8 @@ struct TUnk80195B58Data {
 };
 
 struct AMiniFleabotData {
-    TUnk80195B58Data *m_pUnk0; // 0x00
-    TUnk80195B58Data *m_pUnk4; // 0x04: the table AMiniFleabotBehaviour reads
+    TUnk80195B58Data *m_pTuning; // 0x00
+    TUnk80195B58Data *m_pRanges; // 0x04: the table AMiniFleabotBehaviour reads
 };
 
 extern AMiniFleabotData *g_pMiniFleabotData __asm__("g_pMiniFleabotData");

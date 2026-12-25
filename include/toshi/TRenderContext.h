@@ -148,7 +148,7 @@ public:
     TMatrix44 m_oViewWorldMatrix;             // 0x110
     TVector4 m_AmbientColor;                  // 0x150
     TVector4 m_FogColor;                      // 0x160
-    TVector4 m_vUnk170;                       // 0x170: w is a distance fade
+    TVector4 m_vFogParams;                       // 0x170: w is a distance fade
     TVector4 m_vUnk180;                       // 0x180
     TVector3 m_vUnk190;                       // 0x190
     TVector2 m_vUnk19C;                       // 0x19C: copied as a pair (TLightingNode)

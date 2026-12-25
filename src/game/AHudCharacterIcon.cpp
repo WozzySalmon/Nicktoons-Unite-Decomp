@@ -61,8 +61,8 @@
 
 AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szName)
 {
-    m_pUnkB4 = a_pOwner;
-    m_iUnkB8 = 4;
+    m_pPlayer = a_pOwner;
+    m_iShownCharacter = 4;
     m_pPortrait = TNULL;
     m_pPortraitHolder = TNULL;
     m_pBack = TNULL;
@@ -81,7 +81,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pPortrait->SetAttachment(4, 4);
     m_pPortrait->SetPicture(pSection);
     m_pPortrait->Show();
-    m_pPortrait->m_fUnk84 = pBlock->m_fUnkD4;
+    m_pPortrait->m_fAlphaDelay = pBlock->m_fUnkD4;
     m_pPortrait->m_fAlphaSpeed = pBlock->m_fUnkD8;
 
     m_pPortraitHolder = new T2GUIRectangle();
@@ -100,11 +100,11 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pBack->Show();
     m_uiBackColour = Unk7F211480Colour(pBlock->m_fUnk124, pBlock->m_fUnk128, pBlock->m_fUnk12C, 1.0f);
     m_pBack->m_oPicture.m_iColour = m_uiBackColour;
-    m_pBack->m_uiUnk60 = m_uiBackColour;
+    m_pBack->m_uiTargetColour = m_uiBackColour;
     m_pBack->m_fColourSpeed = pBlock->m_fUnk130;
-    m_pBack->m_fUnk68 = pBlock->m_fUnk134;
+    m_pBack->m_fColourDelay = pBlock->m_fUnk134;
     m_pBack->m_pOwner = this;
-    m_pBack->m_fUnk84 = pBlock->m_fUnkD4;
+    m_pBack->m_fAlphaDelay = pBlock->m_fUnkD4;
     m_pBack->m_fAlphaSpeed = pBlock->m_fUnkD8;
 
     T2GUITextureSection *pBar = T2GUITextureSectionManager::GetTextureSection("BarBack");
@@ -116,7 +116,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pArrowBar->SetPicture(pBar);
     m_pArrowBar->Show();
     m_pArrowBar->SetBaseColour(Unk7F211480Colour(pBlock->m_fUnk64, pBlock->m_fUnk68, pBlock->m_fUnk6C, 1.0f));
-    m_pArrowBar->m_fUnk84 = pBlock->m_fUnkD4;
+    m_pArrowBar->m_fAlphaDelay = pBlock->m_fUnkD4;
     m_pArrowBar->m_fAlphaSpeed = pBlock->m_fUnkD8;
 
     m_pArrowBarHolder = new T2GUIRectangle();
@@ -137,7 +137,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pCircle->SetDimensions(fW * pBlock->m_fUnk14C, fH * pBlock->m_fUnk14C);
     m_pCircle->SetBaseColour(Unk7F211480Colour(pBlock->m_fUnk158, pBlock->m_fUnk15C, pBlock->m_fUnk160, 1.0f));
     m_pCircle->m_oTransform.Scale(pBlock->m_fArrowCircleScale, pBlock->m_fArrowCircleScale);
-    m_pCircle->m_fUnk84 = pBlock->m_fUnkD4;
+    m_pCircle->m_fAlphaDelay = pBlock->m_fUnkD4;
     m_pCircle->m_fAlphaSpeed = pBlock->m_fUnkD8;
 
     AddChildTail(m_pBack);
@@ -195,10 +195,10 @@ void AHudCharacterIcon::SetPictureColour(TUINT32 a_uiColour)
 
 void AHudCharacterIcon::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_pUnkB4) {
-        TINT iCharacter = m_pUnkB4->m_iCharacterId;
+    if (m_pPlayer) {
+        TINT iCharacter = m_pPlayer->m_iCharacterId;
         if (iCharacter != 4) {
-            if (m_iUnkB8 != iCharacter) {
+            if (m_iShownCharacter != iCharacter) {
                 TUINT32 uiColour = APlayerManager::ms_pSingleton->GetColour(iCharacter);
                 SetPictureColour(uiColour);
                 if (m_pBack->m_iColourRunning == 0)
@@ -216,14 +216,14 @@ void AHudCharacterIcon::Tick(TFLOAT a_fDeltaTime)
             if (m_pCircle->IsVisible() == TTRUE)
                 m_pCircle->SetFlag(1, TFALSE);
         }
-        m_iUnkB8 = iCharacter;
+        m_iShownCharacter = iCharacter;
     }
     AGUIFader::Tick(a_fDeltaTime);
 }
 
 void AHudCharacterIcon::StartFades()
 {
-    if (m_pUnkB4->m_iCharacterId != 4)
+    if (m_pPlayer->m_iCharacterId != 4)
         m_pPortrait->StartFade();
     else
         m_pPortrait->SetAnimatedAlpha(AHudData::ms_pSingleton->m_pBars->m_fUnk114);
@@ -242,22 +242,22 @@ void AHudCharacterIcon::SetFadesRunning(TINT a_iRunning)
 
 void AHudCharacterIcon::SetFaceFadeSpeed(TFLOAT a_fUnk)
 {
-    m_pPortrait->m_fUnk74 = a_fUnk;
+    m_pPortrait->m_fMaxAlpha = a_fUnk;
 }
 
 void AHudCharacterIcon::SetTokenFadeSpeed(TFLOAT a_fUnk)
 {
-    m_pBack->m_fUnk74 = a_fUnk;
+    m_pBack->m_fMaxAlpha = a_fUnk;
 }
 
 void AHudCharacterIcon::SetCountFadeSpeed(TFLOAT a_fUnk)
 {
-    m_pArrowBar->m_fUnk74 = a_fUnk;
+    m_pArrowBar->m_fMaxAlpha = a_fUnk;
 }
 
 void AHudCharacterIcon::SetBackFadeSpeed(TFLOAT a_fUnk)
 {
-    m_pCircle->m_fUnk74 = a_fUnk;
+    m_pCircle->m_fMaxAlpha = a_fUnk;
 }
 
 void AHudCharacterIcon::OnColourAnimationEnd()

@@ -48,8 +48,8 @@ public:
     TVector3 m_vUnk2C;                 // 0x2C
     TVector3 m_vUnk38;                 // 0x38
     ACollisionModelSet *m_pCollision;        // 0x44: the 0x94-byte collision set
-    TINT m_iUnk48;                     // 0x48
-    TINT m_iUnk4C;                     // 0x4C
+    TINT m_iUsed;                     // 0x48
+    TINT m_iFromFile;                     // 0x4C
     TINT m_iUnk50;                     // 0x50
 };
 

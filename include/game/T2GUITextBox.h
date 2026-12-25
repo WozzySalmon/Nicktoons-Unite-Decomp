@@ -32,14 +32,14 @@ public:
     void *m_wszText;  // 0x4C: the text (wide characters; the vtable pointer is at 0x48)
     TINT m_iFont;   // 0x50: the font
     TFLOAT m_fTextScale; // 0x54: the scale
-    TINT m_iUnk58;   // 0x58
+    TINT m_iAlignment;   // 0x58
     TINT m_iHeightDirty;   // 0x5C: 1 if the height has to be worked out again
     TINT m_iFixedSize;   // 0x60: 1 if the size is the given one
 };
 
 inline void T2GUITextBox::SetUnk58(TINT a_iUnk)
 {
-    m_iUnk58 = a_iUnk;
+    m_iAlignment = a_iUnk;
 }
 
 inline void T2GUITextBox::SetText(const TWCHAR *a_wszText)

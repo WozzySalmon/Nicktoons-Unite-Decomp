@@ -96,9 +96,9 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
     case 0:
         break;
     case 1: {
-        m_oUnk50.Update(a_fDeltaTime);
+        m_oJump.Update(a_fDeltaTime);
         TVector4 oTarget;
-        m_oUnk50.GetPosition(oTarget, 0.0f);
+        m_oJump.GetPosition(oTarget, 0.0f);
         TVector4 oDirection = oTarget - m_vPosition;
         oDirection.Normalise();
         TFLOAT fDistance = TVector4::Distance(oTarget, m_vPosition);
@@ -107,7 +107,7 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
         ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->CollideRay(
             m_vPosition, oDirection, fDistance, &oHits.m_iCount, (void *)m_pShooter->m_iInstruction, TNULL, 0,
             -0x93, lbl_80198068);
-        if (m_oUnk50.IsFinished() || pRayHit != TNULL) {
+        if (m_oJump.IsFinished() || pRayHit != TNULL) {
             m_pFlightModel1->SetVisible(0);
             m_pFlightModel2->SetVisible(0);
 
@@ -200,7 +200,7 @@ void AProjectileCrockerToyBlast::OnLifeTimeEnd()
 void AProjectileCrockerToyBlast::LaunchAt(const TVector4 &a_rTarget)
 {
     TVector4 oDirection(0.0f, 9.8f, 0.0f, 1.0f);
-    m_oUnk50.Create(oDirection, m_vPosition, a_rTarget,
+    m_oJump.Create(oDirection, m_vPosition, a_rTarget,
                                             m_vPosition.y - 2.0f);
 }
 

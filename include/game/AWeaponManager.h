@@ -51,9 +51,9 @@ public:
 
     // 0x0: the empty TSingleton base still takes 4 bytes
     AWeaponSet m_oWeapons;     // 0x4..0x28C
-    AWeaponSet m_oUnk28C;   // 0x28C..0x514
-    TINT m_iUnk514;           // 0x514
-    TINT m_iUnk518;           // 0x518
+    AWeaponSet m_oSavedWeapons;   // 0x28C..0x514
+    TINT m_iLoading;           // 0x514
+    TINT m_iUnlockAllCheat;           // 0x518
 };
 
 // The global flag read by AWeapon's entity checks.

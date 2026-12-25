@@ -49,7 +49,7 @@ public:
     AMissileEffect *m_pShot;               // 0x20
     TRef<AModelInstance> m_aTrails[4];   // 0x24: "fx_ttchintrail"
     TFLOAT m_afTrailTimes[4];            // 0x34
-    TUnk7F069724 *m_pUnk44;              // 0x44
+    TUnk7F069724 *m_pRayCallback;              // 0x44
 };
 
 #endif

@@ -8,8 +8,8 @@
 // object is stored in the sorted array, and the value sorted on (a hash
 // search's result, AEntityHashResult, has the same layout).
 struct ASortedRef {
-    void *m_pUnk0;  // 0x0
-    TFLOAT m_fUnk4; // 0x4
+    void *m_pObject;  // 0x0
+    TFLOAT m_fDistance; // 0x4
 };
 
 // The list's order: below 0, a_pFirst goes before a_pSecond.

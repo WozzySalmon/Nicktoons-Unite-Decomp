@@ -122,8 +122,8 @@ void AInGameMenuScreen::SetDevice(TInputDevice *a_pDevice)
                 TClass *pGCClass = &TInputGCDeviceController::ms_oClass;
                 if (a_pDevice->GetClass()->IsA(pGCClass) == TTRUE) {
                     TInputDeviceController *pController = (TInputDeviceController *)a_pDevice;
-                    Unk7F0124B0(m_wszUnk18, 0x40, 0x3E6, PPropertyValue(pController->GetPortIndex() + 1));
-                    Unk7F0124B0(m_wszUnk98, 0x40, 0x3E7, PPropertyValue(m_wszUnk18, 0));
+                    Unk7F0124B0(m_wszPortText, 0x40, 0x3E6, PPropertyValue(pController->GetPortIndex() + 1));
+                    Unk7F0124B0(m_wszTitleText, 0x40, 0x3E7, PPropertyValue(m_wszPortText, 0));
                 }
             }
         }
@@ -157,12 +157,12 @@ void AInGameMenuScreen::SetMenuMusic(TINT a_iOn)
     if (a_iOn == 1) {
         AMusicManager *pMusic = AMusicManager::ms_pSingleton;
         ASoundManager *pSound = ASoundManager::ms_pSingleton;
-        pMusic->m_iUnk44 = 0;
+        pMusic->m_iPlaysNext = 0;
         pSound->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"), 1);
     } else {
         ASoundManager *pSound = ASoundManager::ms_pSingleton;
         pSound->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"), 0);
-        AMusicManager::ms_pSingleton->m_iUnk44 = 1;
+        AMusicManager::ms_pSingleton->m_iPlaysNext = 1;
     }
 }
 

@@ -125,7 +125,7 @@ public:
     ANTWorldEntity *m_pOwner;                       // 0x00
     T2DynamicVector<ATargetMarkerEntry> m_oTargets;  // 0x04..0x1B: vtable at 0x18 (lbl_80055B08)
     T2FixedStack<ATargetMarker *, 5> m_oMarkers;     // 0x1C..0x33
-    TINT m_iUnk34;                                  // 0x34
+    TINT m_iPreviousMode;                                  // 0x34
 };
 
 #endif

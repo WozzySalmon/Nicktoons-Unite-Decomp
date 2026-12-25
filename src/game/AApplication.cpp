@@ -251,14 +251,14 @@ void CreateHitBlocks();
 AApplication g_oTheApp;
 
 AApplication::AApplication()
-    : m_unk1C(0), m_pLoadingIcon(0), m_pRenderer(0), m_pVibrators(0), m_pVibration(0), m_pParticles(0), m_pCameras(0),
+    : m_iFirstUpdateDone(0), m_pLoadingIcon(0), m_pRenderer(0), m_pVibrators(0), m_pVibration(0), m_pParticles(0), m_pCameras(0),
       m_pRandom(0), m_pUnk3C(0), m_pModels(0), m_pEntityHash(0), m_pSoundManager(0), m_pUnk4C(0), m_pAnimatables(0),
       m_pHudElements(0), m_pGameStates(0), m_pGUISystem(0), m_pInputDevices(0), m_pMoviePlayer(0), m_pSaveFile(0), m_pProgress(0),
-      m_unk70(-1), m_unk74(0), m_unk78(0), m_unk7C(0), m_unk80(0.25f),
-      m_unk88(0), m_unk8C(-1), m_unk90(-1), m_unk94(0), m_unk98(0), m_unk9C(0), m_unkA0(0),
-      m_strScriptPath(), m_strScriptName(), m_unkBC(0), m_unkC0(-1), m_pDebugDisplay(0)
+      m_iSaveSlot(-1), m_unk74(0), m_unk78(0), m_iInitialised(0), m_fMaxFrameTime(0.25f),
+      m_unk88(0), m_iWidth(-1), m_iHeight(-1), m_iFullscreen(0), m_iView(0), m_iScripted(0), m_iScript(0),
+      m_strScriptPath(), m_strScriptName(), m_iPR(0), m_iStartLevel(-1), m_pDebugDisplay(0)
 {
-    m_unk94 = 1;
+    m_iFullscreen = 1;
 }
 
 TUnk800E86DC *GetUnk800E86DC()
@@ -343,9 +343,9 @@ void AApplication::InitApp()
     {
         ASoundManagerStartView *pUnk = m_pSoundManager;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "Music");
-        pUnk->SetCategoryVolume(oName, m_pSaveFile->m_pSaveData->m_oSettings.m_fUnk4, 0.0f);
+        pUnk->SetCategoryVolume(oName, m_pSaveFile->m_pSaveData->m_oSettings.m_fMusicVolume, 0.0f);
     }
-    TFLOAT fUnk = m_pSaveFile->m_pSaveData->m_oSettings.m_fUnk0;
+    TFLOAT fUnk = m_pSaveFile->m_pSaveData->m_oSettings.m_fSoundVolume;
     {
         ASoundManagerStartView *pUnk = m_pSoundManager;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "GUI");
@@ -384,9 +384,9 @@ void AApplication::InitApp()
     new AJoinManager;
     new ACheatManager;
     PrintMemInfo("14", TNULL);
-    m_unkC4 = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/matlibs/gui_fonts.ttl");
-    m_unkC8 = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/matlibs/gui_dialogs.ttl");
-    m_unkCC = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/matlibs/gui_hud.ttl");
+    m_iFontLibrary = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/matlibs/gui_fonts.ttl");
+    m_iDialogLibrary = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/matlibs/gui_dialogs.ttl");
+    m_iHudLibrary = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/matlibs/gui_hud.ttl");
     PrintMemInfo("15", TNULL);
     m_pLoadingIcon->Update(0.0f);
     T2GUIFontManager::Open("data/gui/fonts.trb");
@@ -457,7 +457,7 @@ void AApplication::InitApp()
     lbl_8019606C->m_pUnk10->Unk7F295DE0();
     new AMusicManager;
     m_unkD4.Connect(&lbl_8019606C->m_oUnk04, this, (TGenericListener::t_Callback)OnUnk7CEvent, 0);
-    m_unk7C = 1;
+    m_iInitialised = 1;
     m_pInputDevices->Update(0.1f);
     TThread::Sleep(200);
     m_pInputDevices->Update(0.1f);
@@ -503,19 +503,19 @@ void AApplication::Shutdown(TBOOL a_bUnk)
 TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
 {
     // Limits the frame time to m_unk80 (0.25 seconds).
-    if (a_fDeltaTime > m_unk80)
-        a_fDeltaTime = m_unk80;
+    if (a_fDeltaTime > m_fMaxFrameTime)
+        a_fDeltaTime = m_fMaxFrameTime;
     TLoadingCallback::ms_pInstance->RunCallback();
     TResetMonitor::ms_pSingleton->CheckReset(1);
-    m_fUnk84 = lbl_8019606C->m_pUnk10->m_TotalTime;
+    m_fTotalTime = lbl_8019606C->m_pUnk10->m_TotalTime;
 
     if (TApplication::OnUpdate(a_fDeltaTime)) {
-        if (!m_unk1C) {
+        if (!m_iFirstUpdateDone) {
             if (!m_pLoadingIcon->Update(a_fDeltaTime)) {
                 InitApp();
                 delete m_pLoadingIcon;
                 m_pLoadingIcon = TNULL;
-                m_unk1C = 1;
+                m_iFirstUpdateDone = 1;
             }
         } else {
             if (AAssetStreaming::IsSingletonCreated())
@@ -531,7 +531,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
             if (AJoinManager::IsSingletonCreated())
                 AJoinManager::GetSingleton()->Update(a_fDeltaTime);
 
-            if (!m_unk78 && m_unk7C) {
+            if (!m_unk78 && m_iInitialised) {
                 if (m_pGameStates)
                     m_pGameStates->Update(a_fDeltaTime);
                 if (m_pHudElements)
@@ -576,9 +576,9 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
 // fn_7F005274
 TBOOL AApplication::OnDestroy()
 {
-    m_unk7C = 0;
+    m_iInitialised = 0;
     if (TApplication::OnDestroy()) {
-        if (m_unk9C) {
+        if (m_iScripted) {
             m_strScriptPath.Remove(0, m_strScriptPath.Length());
             m_strScriptName.Remove(0, m_strScriptName.Length());
         }
@@ -594,9 +594,9 @@ TBOOL AApplication::OnDestroy()
         FreeFonts();
         T2GUIFontManager::Close("data/gui/fonts.trb");
         fn_7F2ADC38();
-        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_unkC4);
-        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_unkC8);
-        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_unkCC);
+        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iFontLibrary);
+        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iDialogLibrary);
+        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iHudLibrary);
         if (m_pGameStates) {
             m_pGameStates->Shutdown();
             m_pGameStates->Unk7F0117E8();
@@ -772,7 +772,7 @@ void AApplication::CallbackAF8()
 // fn_7F005B1C
 void AApplication::SetUnk7C(TINT a_iUnk)
 {
-    m_unk7C = a_iUnk;
+    m_iInitialised = a_iUnk;
 }
 
 // fn_7F005B24
@@ -787,13 +787,13 @@ void AApplication::ParseCommandLine(TINT argc, TCHAR **argv)
 {
     for (TINT i = 0; i < argc; i++) {
         if (!TStringManager::String8CompareNoCase(argv[i], "-width") && i + 1 < argc) {
-            m_unk8C = TStringManager::String8ToInt(argv[i + 1]);
+            m_iWidth = TStringManager::String8ToInt(argv[i + 1]);
         } else if (!TStringManager::String8CompareNoCase(argv[i], "-height") && i + 1 < argc) {
-            m_unk90 = TStringManager::String8ToInt(argv[i + 1]);
+            m_iHeight = TStringManager::String8ToInt(argv[i + 1]);
         } else if (!TStringManager::String8CompareNoCase(argv[i], "-fullscreen")) {
-            m_unk94 = 1;
+            m_iFullscreen = 1;
         } else if (!TStringManager::String8CompareNoCase(argv[i], "-view")) {
-            m_unk98 = 1;
+            m_iView = 1;
         } else if (!TStringManager::String8CompareNoCase(argv[i], "-level")) {
             static const struct {
                 const TCHAR *m_szName;
@@ -805,42 +805,42 @@ void AApplication::ParseCommandLine(TINT argc, TCHAR **argv)
             };
             for (TINT j = 0; j < 13; j++) {
                 if (!TStringManager::String8CompareNoCase(argv[i + 1], s_aLevels[j].m_szName, 4)) {
-                    m_unkC0 = s_aLevels[j].m_iLevel;
+                    m_iStartLevel = s_aLevels[j].m_iLevel;
                     break;
                 }
             }
         } else if (!TStringManager::String8CompareNoCase(argv[i], "-PR")) {
-            m_unkBC = 1;
+            m_iPR = 1;
         } else if (!TStringManager::String8CompareNoCase(argv[i], "-script") && i + 2 < argc) {
-            m_unk9C = 1;
+            m_iScripted = 1;
             if (!TStringManager::String8CompareNoCase(argv[i + 1], "-DP01"))
-                m_unkA0 = 0;
+                m_iScript = 0;
             else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-DP02"))
-                m_unkA0 = 1;
+                m_iScript = 1;
             else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-DP03"))
-                m_unkA0 = 2;
+                m_iScript = 2;
             else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-DP04"))
-                m_unkA0 = 3;
+                m_iScript = 3;
             else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-TT01"))
-                m_unkA0 = 8;
+                m_iScript = 8;
             else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-TT02"))
-                m_unkA0 = 9;
+                m_iScript = 9;
             else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-TT04"))
-                m_unkA0 = 10;
+                m_iScript = 10;
             else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-JN01"))
-                m_unkA0 = 11;
+                m_iScript = 11;
             else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-JN04"))
-                m_unkA0 = 12;
+                m_iScript = 12;
             else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-SB01"))
-                m_unkA0 = 4;
+                m_iScript = 4;
             else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-SB02"))
-                m_unkA0 = 5;
+                m_iScript = 5;
             else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-SB03"))
-                m_unkA0 = 6;
+                m_iScript = 6;
             else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-SB04"))
-                m_unkA0 = 7;
+                m_iScript = 7;
             else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-LAB"))
-                m_unkA0 = 14;
+                m_iScript = 14;
 
             m_strScriptPath.Copy(argv[i + 2]);
             m_strScriptPath.Remove(0, 1);

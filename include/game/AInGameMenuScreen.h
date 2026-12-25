@@ -29,8 +29,8 @@ public:
     T2GUIElement *m_pElement;     // 0xC
     TInputDevice *m_pDevice;        // 0x10
     const TWCHAR *m_wszName;        // 0x14
-    TWCHAR m_wszUnk18[0x40];        // 0x18
-    TWCHAR m_wszUnk98[0x40];        // 0x98
+    TWCHAR m_wszPortText[0x40];        // 0x18
+    TWCHAR m_wszTitleText[0x40];        // 0x98
     TINT m_iHintText;                 // 0x118: 2 at first (the menu's text set)
 
     virtual ~AInGameMenuScreen();

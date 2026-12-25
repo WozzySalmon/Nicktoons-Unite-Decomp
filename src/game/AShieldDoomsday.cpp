@@ -18,7 +18,7 @@ AShieldDoomsday::AShieldDoomsday(void *a_pUnk)
         *pp = new ADoomsdayShieldEffect;
         pp++;
     }
-    m_iUnk170 = 0xA0;
+    m_iHumCue = 0xA0;
 }
 
 AShieldDoomsday::~AShieldDoomsday()

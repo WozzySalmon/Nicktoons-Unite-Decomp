@@ -39,7 +39,7 @@ void AMusicTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk
             AMusicManager::ms_pSingleton->FadeOut(3.0f);
         else if (m_iMusic != -1) {
             AMusicManager::ms_pSingleton->Play(m_iMusic, 1.0f, -1.0f);
-            AMusicManager::ms_pSingleton->m_iUnkC = m_iMusic;
+            AMusicManager::ms_pSingleton->m_iNextTrack = m_iMusic;
         }
         m_iUsed = 1;
     }
@@ -52,7 +52,7 @@ void AMusicTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
             AMusicManager::ms_pSingleton->FadeOut(3.0f);
         else if (m_iMusic != -1) {
             AMusicManager::ms_pSingleton->Play(m_iMusic, 1.0f, -1.0f);
-            AMusicManager::ms_pSingleton->m_iUnkC = m_iMusic;
+            AMusicManager::ms_pSingleton->m_iNextTrack = m_iMusic;
         }
         m_iUsed = 1;
     }

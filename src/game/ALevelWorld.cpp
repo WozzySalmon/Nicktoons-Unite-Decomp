@@ -139,7 +139,7 @@ extern const TUnk7F06A114PhaseNames g_aPhaseTextureNames[2] __asm__("g_aPhaseTex
 
 ALevelWorld::ALevelWorld(const ALevelLoadParams *a_pParams, TINT a_iUnk)
     : m_pTerrain(TNULL), m_pLevelInfo(TNULL), m_pTRB(TNULL), m_uiNumCameras(0), m_pCameras(TNULL),
-      m_uiNumRegions(0), m_pRegions(TNULL), m_iLoadingStep(0), m_iUnk1E0(a_iUnk), m_iPhaseTextures(0),
+      m_uiNumRegions(0), m_pRegions(TNULL), m_iLoadingStep(0), m_iCreatesPlayers(a_iUnk), m_iPhaseTextures(0),
       m_iLevelTextures(0), m_pLoader(TNULL)
 {
     TUtil::MemCopy(&m_oParams, a_pParams, sizeof(m_oParams));
@@ -269,23 +269,23 @@ ALevelWorld::~ALevelWorld()
         m_pTerrain = TNULL;
     }
     AAnimatableObjectManager::ms_pSingleton->DeleteTypes();
-    for (TINT i = 0; i < m_oLists.m_oUnk00.Size(); i++)
-        AModelManager::ms_pSingleton->UnloadModel(m_oLists.m_oUnk00[i]);
-    m_oLists.m_oUnk00.Clear();
+    for (TINT i = 0; i < m_oLists.m_oModels.Size(); i++)
+        AModelManager::ms_pSingleton->UnloadModel(m_oLists.m_oModels[i]);
+    m_oLists.m_oModels.Clear();
     AModelManager::ms_pSingleton->UnloadAll();
     AAnimatableObjectManager::ms_pSingleton->RemoveAllTypes();
-    for (TINT i = 0; i < m_oLists.m_oUnk18.Size(); i++)
-        AKeyFrameLibraryManager::ms_pSingleton->UnrefLibrary(m_oLists.m_oUnk18[i]);
-    m_oLists.m_oUnk18.Clear();
+    for (TINT i = 0; i < m_oLists.m_oKeyLibraries.Size(); i++)
+        AKeyFrameLibraryManager::ms_pSingleton->UnrefLibrary(m_oLists.m_oKeyLibraries[i]);
+    m_oLists.m_oKeyLibraries.Clear();
     if (m_iLevelTextures != 0) {
         ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iLevelTextures);
         m_iLevelTextures = 0;
     }
     ALevelPieceManager::ms_pSingleton->UnloadPieceLibraries();
     delete ALevelPieceManager::ms_pSingleton;
-    for (TINT i = 0; i < m_oLists.m_oUnk30.Size(); i++)
-        ATextureLibraryManager::ms_pSingleton->UnloadLibrary((TINT)m_oLists.m_oUnk30.At(i));
-    m_oLists.m_oUnk30.Clear();
+    for (TINT i = 0; i < m_oLists.m_oTextureLibraries.Size(); i++)
+        ATextureLibraryManager::ms_pSingleton->UnloadLibrary((TINT)m_oLists.m_oTextureLibraries.At(i));
+    m_oLists.m_oTextureLibraries.Clear();
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     delete ACollisionManager2::ms_pSingleton;
     AGUISystem::ms_pSingleton->Shutdown();
@@ -317,8 +317,8 @@ void ALevelWorld::RebuildTerrain(const ALevelLoadParams *a_pParams, T2DynamicVec
     }
     TRenderInterface::GetSingleton()->FlushDyingResources();
     TUnk7F04616C oNames;
-    oNames.m_apszNames00 = (const TCHAR **)a_pParams->m_iUnk14;
-    oNames.m_iNumNames04 = a_pParams->m_iUnk18;
+    oNames.m_apszNames00 = (const TCHAR **)a_pParams->m_iTerrainNames;
+    oNames.m_iNumNames04 = a_pParams->m_iNumTerrainNames;
     oNames.m_pNameVector08 = a_pNames;
     TResource &rResource = *TRenderInterface::GetSingleton()->CreateResource(&ATerrainInterface::ms_oClass, TNULL, TNULL);
     m_pTerrain = &static_cast<ATerrainInterface &>(rResource);
@@ -693,9 +693,9 @@ TBOOL ALevelWorld::UpdateLoading(TFLOAT a_fDeltaTime)
         PrintMemInfo("LOADINGSTATE_LoadPhaseMats", TNULL);
         break;
     case LOADINGSTATE_LoadWorld:
-        RebuildTerrain(&m_oParams, m_oLists.m_oUnk48.Size() > 0 ? &m_oLists.m_oUnk48 : TNULL);
-        if (m_oParams.m_szUnk44 != TNULL)
-            ARenderer::LoadLighting(m_oParams.m_szUnk44);
+        RebuildTerrain(&m_oParams, m_oLists.m_oTerrainSections.Size() > 0 ? &m_oLists.m_oTerrainSections : TNULL);
+        if (m_oParams.m_szLightingFile != TNULL)
+            ARenderer::LoadLighting(m_oParams.m_szLightingFile);
         if (m_oParams.m_szTextures != TNULL)
             m_iLevelTextures = ATextureLibraryManager::ms_pSingleton->LoadLibrary(m_oParams.m_szTextures);
         if (m_pLevelInfo != TNULL)
@@ -753,11 +753,11 @@ TBOOL ALevelWorld::UpdateLoading(TFLOAT a_fDeltaTime)
     case LOADINGSTATE_Misc:
         new APlayerManager();
         new TUnk7F015928();
-        if (m_iUnk1E0 != 0)
+        if (m_iCreatesPlayers != 0)
             CreatePlayers();
         new AMultiViewportManager();
         new ASubquestItemManager();
-        ARenderer::ms_pSingleton->CreateLoadingScreen(m_oParams.m_szUnk2C);
+        ARenderer::ms_pSingleton->CreateLoadingScreen(m_oParams.m_szLoadingScreen);
         LoadTRB(&g_pPlayerAIParamsTRB, &g_piPlayerAIParams, g_szPlayerAIParamsFile);
         (new ARewardPickups())->CreatePickups();
         m_oUnk218.Unk7F02816C();

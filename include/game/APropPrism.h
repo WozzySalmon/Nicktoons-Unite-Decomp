@@ -32,11 +32,11 @@ public:
 
     TRef<AModelInstance> m_apBeams[11]; // 0x110
     TRef<AModelInstance> m_pOnModel;      // 0x13C
-    TFLOAT m_fUnk140;                      // 0x140
-    TFLOAT m_fUnk144;                      // 0x144
-    ALinearPair m_oUnk148;                // 0x148
-    ALinearPair m_oUnk15C;                // 0x15C
-    TINT m_iUnk170;                        // 0x170
+    TFLOAT m_fSpinTime;                      // 0x140
+    TFLOAT m_fActivateTime;                      // 0x144
+    ALinearPair m_oBeamScroll;                // 0x148
+    ALinearPair m_oGlowScroll;                // 0x15C
+    TINT m_iActive;                        // 0x170
     TINT m_iSound;                        // 0x174: sound
     TUINT8 m_aUnk178[8];                   // 0x178..0x17F
 };

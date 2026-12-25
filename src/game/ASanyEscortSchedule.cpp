@@ -32,7 +32,7 @@ void ASanyEscortSchedule::InitialiseClass()
     static const AAITask s_aTasks[6] = {
         {9, 1.0f}, {0x90, 0.0f}, {4, 0.0f}, {0x91, 0.0f}, {4, 0.0f}, {0x92, 0.0f},
     };
-    g_oUnk80127AB4.m_iUnk0 = 0x79;
+    g_oUnk80127AB4.m_iFirstId = 0x79;
     g_oUnk80127AB4.Get(0x79)->SetSchedule(0x79, s_aTasks, 6, lbl_80197D70, 1, "Sandy_Escort_Flee");
 }
 
@@ -54,8 +54,8 @@ void *ASanyEscortSchedule::GetScheduleData(TINT a_iUnk)
     }
 
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80127AB4.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk80127AB4.m_iUnk0 + 1);
+    if (a_iUnk >= g_oUnk80127AB4.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk80127AB4.m_iFirstId + 1);
     if (bInRange)
         return g_oUnk80127AB4.Get(a_iUnk);
     return AAISchedule::GetScheduleData(a_iUnk);
@@ -115,7 +115,7 @@ void ASanyEscortSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 4: {
         TINT id = -1;
         if (m_pManager->m_ppTasks != TNULL)
-            id = m_pManager->m_iUnk8;
+            id = m_pManager->m_iSchedule;
         if (id == 0x77) {
             if (((ASandyBehaviourEscort *)pUnk20)->IsPlayerTooFar() != 0 &&
                 ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B558C() == 1) {
@@ -133,7 +133,7 @@ void ASanyEscortSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xF: {
         TINT id = -1;
         if (m_pManager->m_ppTasks != TNULL)
-            id = m_pManager->m_iUnk8;
+            id = m_pManager->m_iSchedule;
         if (id == 0x78) {
             if (((ASandyBehaviourEscort *)pUnk20)->Unk7F0B558C() == 0 &&
                 ((ASandyBehaviourEscort *)pUnk20)->GetEscortFlag() == 0)

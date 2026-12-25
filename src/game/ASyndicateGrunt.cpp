@@ -100,8 +100,8 @@ void SetMatrix(void *a_pAnim, TFLOAT a_fTime) __asm__("SetMatrix__22ANTWorldEnti
 
 ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
     : AEnemy(a_iUnk0 == 0 ? s_strGruntgSG.m_oString : s_strGruntwSG.m_oString),
-      m_iUnk400(a_iUnk4), m_iUnk408(0), m_iUnk40C(0), m_fUnk414(0.0f), m_iUnk418(0),
-      m_fUnk41C(0.0f), m_pBomb(TNULL), m_iUnk424(0), m_iUnk428(0)
+      m_iGruntType(a_iUnk4), m_iShockActive(0), m_iWantsRetreat(0), m_fIdleDelay(0.0f), m_iUnk418(0),
+      m_fBombHoldTime(0.0f), m_pBomb(TNULL), m_iUnk424(0), m_iUnk428(0)
 {
     ANTWorldEntityAnimated::SetVisible(1);
     CreateBaseComponents();
@@ -111,8 +111,8 @@ ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
     ANTCharEntity::SetHalfSize(TVector4(0.2f, 0.45f, 0.2f, 1.0f));
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     ANTCharEntity *pChar = this;
-    pChar->m_fSpeed = g_pGruntData->m_pUnk10->m_fUnk0;
-    pChar->m_fMoveSpeed = g_pGruntData->m_pUnk10->m_fUnk4;
+    pChar->m_fSpeed = g_pGruntData->m_pAttack->m_fUnk0;
+    pChar->m_fMoveSpeed = g_pGruntData->m_pAttack->m_fUnk4;
     pChar->m_iMaxHealth = g_pGruntData->m_pUnk0->m_iUnk0;
     m_iHealth = pChar->m_iMaxHealth;
     FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
@@ -122,7 +122,7 @@ ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
     }
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        oModel->BlendToState(m_iUnk400, 0.0f);
+        oModel->BlendToState(m_iGruntType, 0.0f);
     }
     AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
     m_pDizzyStars = new ADizzyStars(pChar, -0.4f);
@@ -172,18 +172,18 @@ void ASyndicateGrunt::Reset(TINT a_iUnk)
 void ASyndicateGrunt::Tick(TFLOAT a_fDeltaTime)
 {
     AEnemy::Tick(a_fDeltaTime);
-    m_fUnk410 += a_fDeltaTime;
+    m_fTimeSinceShot += a_fDeltaTime;
     if (m_pBomb != 0) {
-        m_fUnk41C += a_fDeltaTime;
-        if (m_fUnk41C > 2.2f)
+        m_fBombHoldTime += a_fDeltaTime;
+        if (m_fBombHoldTime > 2.2f)
             ClearProjectile();
     }
     TINT eState = GetState();
     switch (eState) {
     case 0x21:
     case 0x22:
-        m_fUnk410 = 0.0f;
-        if (m_iUnk408 != 0)
+        m_fTimeSinceShot = 0.0f;
+        if (m_iShockActive != 0)
             CheckShockContact();
         break;
     }
@@ -216,7 +216,7 @@ void ASyndicateGrunt::CheckShockContact()
         else
             rTarget.HandleMessage(static_cast<TObject *>(this), 0x3C, &vHit);
         if (CanAttackTarget(&rTarget))
-            m_iUnk408 = 0;
+            m_iShockActive = 0;
     }
 }
 
@@ -229,7 +229,7 @@ void ASyndicateGrunt::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 void ASyndicateGrunt::OnDeath()
 {
     SetStunEffect(0);
-    m_iUnk40C = 0;
+    m_iWantsRetreat = 0;
     ClearProjectile();
     AEnemy::OnDeath();
 }
@@ -250,17 +250,17 @@ void ASyndicateGrunt::StartKnockback1()
 void ASyndicateGrunt::StartHitCooldown()
 {
     TFLOAT *pf = &static_cast<ANTCharEntity *>(this)->m_fHitCooldown;
-    switch (m_iUnk400) {
-    case 0: *pf = g_pGruntData->m_pUnk10->m_fHitCooldown; return;
-    case 2: *pf = g_pGruntData->m_pUnk10->m_fUnk10; return;
-    case 1: *pf = g_pGruntData->m_pUnk10->m_fUnk14; return;
+    switch (m_iGruntType) {
+    case 0: *pf = g_pGruntData->m_pAttack->m_fHitCooldown; return;
+    case 2: *pf = g_pGruntData->m_pAttack->m_fUnk10; return;
+    case 1: *pf = g_pGruntData->m_pAttack->m_fUnk14; return;
     }
 }
 
 void ASyndicateGrunt::ClearProjectile()
 {
     if (m_pBomb != TNULL) {
-        m_fUnk41C = 0.0f;
+        m_fBombHoldTime = 0.0f;
         // The shock is a projectile (its vtable pointer is TUnk7F16D7CC's
         // word at 0x8): Unk06 (vtable offset 0x38) ends it.
         reinterpret_cast<AProjectile *>(m_pBomb)->Finish();
@@ -314,10 +314,10 @@ void ASyndicateGrunt::PlayStateAnimation(TINT a_iState)
 void ASyndicateGrunt::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     if (GetState() == 2) {
-        m_fUnk414 -= a_fDeltaTime;
-        if (m_fUnk414 <= 0.0f && m_pAnimD0->IsPlayingAnimation(s_strIdle2SG.m_oString) == 0) {
+        m_fIdleDelay -= a_fDeltaTime;
+        if (m_fIdleDelay <= 0.0f && m_pAnimD0->IsPlayingAnimation(s_strIdle2SG.m_oString) == 0) {
             m_pAnimD0->PlayAnimation(s_strIdle2SG.m_oString);
-            m_fUnk414 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(3.0f, 7.0f);
+            m_fIdleDelay = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(3.0f, 7.0f);
         } else if (m_pAnimD0->IsPlayingAnimation(s_strIdle2SG.m_oString) == 0 &&
                    m_pAnimD0->IsPlayingAnimation(s_strIdleLpSG.m_oString) == 0) {
             m_pAnimD0->PlayAnimation(s_strIdleLpSG.m_oString);
@@ -334,9 +334,9 @@ void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint,
     if (pFrame->GetClass() != pClass)
         return;
     if (pFrame->m_strName == s_strImpactStartSG.m_oString) {
-        m_iUnk408 = 1;
+        m_iShockActive = 1;
     } else if (pFrame->m_strName == s_strImpactEndSG.m_oString) {
-        m_iUnk408 = 0;
+        m_iShockActive = 0;
     } else if (pFrame->m_strName == s_strGruntBombSG.m_oString) {
         // Throws a bomb from the hand bone, forward and up.
         TVector4 vStart;
@@ -351,7 +351,7 @@ void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint,
         ClearProjectile();
         m_pBomb = AProjectileManager::ms_pSingleton->Fire(0, vStart, vVelocity);
         if (m_pBomb != TNULL) {
-            m_fUnk41C = 0.0f;
+            m_fBombHoldTime = 0.0f;
             m_pBomb->m_pUnk40 = pChar;
             m_pBomb->SetBone(m_iBone404);
         }
@@ -466,7 +466,7 @@ void ASyndicateGrunt::PossessedChargeAttack(TINT /* a_iUnk */)
 static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 
 inline TINT ASyndicateGrunt::GetEnemyType() { return 0; }
-inline TFLOAT ASyndicateGrunt::GetAttackMemoryTime() { return g_pGruntData->m_pUnk4->m_fUnk0; }
+inline TFLOAT ASyndicateGrunt::GetAttackMemoryTime() { return g_pGruntData->m_pMemory->m_fUnk0; }
 // Its 1.0f comes after the class name in .rodata: deferred inline
 // functions are compiled after the static initialiser.
 inline TFLOAT ASyndicateGrunt::GetChargeTime() { return 1.0f; }

@@ -49,8 +49,8 @@ ASSeq::ASSeq()
     : m_szFileName(TNULL), m_pData(TNULL), m_pScript(TNULL),
       m_pScriptHeader(TNULL), m_bPlaying(TFALSE), m_oFlags(256),
       m_pController(TNULL),
-      m_bStarted(TFALSE), m_bUnk3C(TFALSE), m_fUnk40(0.0f),
-      m_pUnk44(TNULL), m_bUnk48(TFALSE), m_bStopping(TFALSE), m_pFinishedCallback(TNULL),
+      m_bStarted(TFALSE), m_bWasPlayed(TFALSE), m_fPlayTime(0.0f),
+      m_pUnk44(TNULL), m_bEndsLevel(TFALSE), m_bStopping(TFALSE), m_pFinishedCallback(TNULL),
       m_pOnFinishedUserData(TNULL), m_iSound(-1)
 {
 }
@@ -59,8 +59,8 @@ ASSeq::ASSeq(ASSeqController *a_pController)
     : m_szFileName(TNULL), m_pData(TNULL), m_pScript(TNULL),
       m_pScriptHeader(TNULL), m_bPlaying(TFALSE), m_oFlags(256),
       m_pController(a_pController),
-      m_bStarted(TFALSE), m_bUnk3C(TFALSE), m_fUnk40(0.0f),
-      m_pUnk44(TNULL), m_bUnk48(TFALSE), m_bStopping(TFALSE), m_pFinishedCallback(TNULL),
+      m_bStarted(TFALSE), m_bWasPlayed(TFALSE), m_fPlayTime(0.0f),
+      m_pUnk44(TNULL), m_bEndsLevel(TFALSE), m_bStopping(TFALSE), m_pFinishedCallback(TNULL),
       m_pOnFinishedUserData(TNULL), m_iSound(-1)
 {
 }
@@ -94,7 +94,7 @@ void ASSeq::Update(TFLOAT a_fDeltaTime)
             }
             return;
         }
-        m_fUnk40 += a_fDeltaTime;
+        m_fPlayTime += a_fDeltaTime;
         m_fSoundTime -= a_fDeltaTime;
         for (TINT i = 0; i < m_pScriptHeader->m_iNumTracks; i++) {
             Instruction *pInst = m_ppTracks[i];
@@ -191,8 +191,8 @@ TBOOL ASSeq::Start()
     m_oFlags.Clear();
     m_bStarted = bPlaying;
     m_bPlaying = TTRUE;
-    m_bUnk3C = TTRUE;
-    m_fUnk40 = 0.0f;
+    m_bWasPlayed = TTRUE;
+    m_fPlayTime = 0.0f;
 
     bResult = TTRUE;
     return bResult;
@@ -210,7 +210,7 @@ void ASSeq::Stop(TBOOL a_bUnk)
         ASoundManager::ms_pSingleton->FadeOutCue(m_iSound, 1.0f, TTRUE, ASoundManager::ms_fVolume3);
     }
     if (a_bUnk)
-        m_bUnk48 = TTRUE;
+        m_bEndsLevel = TTRUE;
 }
 
 void ASSeq::ResetTracks()
@@ -266,15 +266,15 @@ void ASSeq::OnFinished()
     ANTEntityManager::ms_pSingleton->SetPickupsFrozen(0);
     {
         ASSeqController *pController = m_pController;
-        pController->m_iUnk7C = 0;
-        pController->m_fUnk80 = 0.0f;
-        pController->m_fUnk84 = 0.0f;
+        pController->m_iOverridesFog = 0;
+        pController->m_fFogStart = 0.0f;
+        pController->m_fFogEnd = 0.0f;
         m_pController->ClearActorFlags();
     }
     if (m_pFinishedCallback)
         m_pFinishedCallback(this, m_pOnFinishedUserData);
-    if (m_bUnk48) {
-        m_bUnk48 = 0;
+    if (m_bEndsLevel) {
+        m_bEndsLevel = 0;
         AWorldStateView::ms_pSingleton->FinishLevel(1);
     }
     m_pController->OnScriptEnded(this);
@@ -313,7 +313,7 @@ void ASSeq::StartVoice(TINT a_iTrack)
     VoiceInstruction *pVoice = (VoiceInstruction *)m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
 
-    if (pVoice->m_iUnk18 == 0)
+    if (pVoice->m_iEnabled == 0)
         return;
     if (pVoice->m_iSoundType == 1) {
         if (pActor != TNULL) {
@@ -326,7 +326,7 @@ void ASSeq::StartVoice(TINT a_iTrack)
     } else if (pVoice->m_iSoundType == 0) {
         m_iSound = ASoundManager::ms_pSingleton->PlayMusicLooped(pVoice->m_iSound);
         m_fSoundTime = ASoundManager::ms_pSingleton->GetSoundLength(pVoice->m_iSound);
-        if (pVoice->m_iUnk1C != 0 && pVoice->m_szName != TNULL) {
+        if (pVoice->m_iShowsText != 0 && pVoice->m_szName != TNULL) {
             AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
             pState->ShowMessage(T2Locale::ms_pSingleton->GetString(
                                     ALocaleEnumMap::ms_pSingleton->FindName(pVoice->m_szName)),
@@ -373,9 +373,9 @@ void ASSeq::StartCommand(TINT a_iTrack)
     if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "changeFOV", -1) == 0) {
         TFLOAT fValue = TStringManager::String8ToFloat(pInst->m_szArg1);
         if (!(fValue >= 180.0f || fValue <= 0.0f))
-            ACameraController::ms_pSingleton->m_pCamera->m_fUnk98 = fValue * 0.017453294f;
+            ACameraController::ms_pSingleton->m_pCamera->m_fFOV = fValue * 0.017453294f;
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "endLevel", -1) == 0) {
-        m_bUnk48 = TTRUE;
+        m_bEndsLevel = TTRUE;
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "camShake", -1) == 0) {
         TFLOAT f1 = TStringManager::String8ToFloat(pInst->m_szArg1);
         TFLOAT f2 = TStringManager::String8ToFloat(pInst->m_szArg2);
@@ -386,9 +386,9 @@ void ASSeq::StartCommand(TINT a_iTrack)
         TFLOAT fStart = TStringManager::String8ToFloat(pInst->m_szArg1);
         TFLOAT fEnd = TStringManager::String8ToFloat(pInst->m_szArg2);
         ASSeqController *pController = m_pController;
-        pController->m_iUnk7C = 1;
-        pController->m_fUnk80 = fStart;
-        pController->m_fUnk84 = fEnd;
+        pController->m_iOverridesFog = 1;
+        pController->m_fFogStart = fStart;
+        pController->m_fFogEnd = fEnd;
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "hidePickup", -1) == 0) {
         ANTEntityManager::ms_pSingleton->SetPickupsFrozen(1);
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "TriggerProp", -1) == 0) {
@@ -419,15 +419,15 @@ void ASSeq::ShowSubtitle(TINT a_iTrack)
     AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
     pState->ShowMessage(T2Locale::ms_pSingleton->GetString(
                             ALocaleEnumMap::ms_pSingleton->FindName(pSub->m_szName)),
-                        pSub->m_iUnk48 == 0 ? pSub->m_fTime : 500.0f, -1000);
-    if (pSub->m_iUnk48 != 0) {
-        m_iSound = ASoundManager::ms_pSingleton->PlayMusicLooped(pSub->m_iUnk4C);
-        m_fSoundTime = ASoundManager::ms_pSingleton->GetSoundLength(pSub->m_iUnk4C);
+                        pSub->m_iTimedBySound == 0 ? pSub->m_fTime : 500.0f, -1000);
+    if (pSub->m_iTimedBySound != 0) {
+        m_iSound = ASoundManager::ms_pSingleton->PlayMusicLooped(pSub->m_iVoice);
+        m_fSoundTime = ASoundManager::ms_pSingleton->GetSoundLength(pSub->m_iVoice);
     }
     ASSeqState *pSeqState = (ASSeqState *)AGameStateController::ms_pSingleton->GetCurrentState();
     for (TINT i = 0; i < 4; i++) {
-        if (pSub->m_aUnk18[i] != 0)
-            pSeqState->AddCharacter(pSub->m_aUnk18[i], (TINT)pSub->m_apUnk30[i]);
+        if (pSub->m_aCharacters[i] != 0)
+            pSeqState->AddCharacter(pSub->m_aCharacters[i], (TINT)pSub->m_apUnk30[i]);
     }
 }
 
@@ -492,7 +492,7 @@ TBOOL ASSeq::UpdateVoice(TINT a_iTrack, TFLOAT a_fDeltaTime)
     VoiceUpdateInstruction *pVoice = (VoiceUpdateInstruction *)m_ppTracks[a_iTrack];
     if (pVoice->m_iSoundType == 0) {
         if (m_fSoundTime <= 0.0f && ASoundManager::ms_pSingleton->IsCueActive(m_iSound) == 0) {
-            if (pVoice->m_iUnk1C != 0)
+            if (pVoice->m_iShowsText != 0)
                 AGameStateController::ms_pSingleton->GetCurrentState()->HideMessage();
             return TTRUE;
         }
@@ -535,7 +535,7 @@ TBOOL ASSeq::UpdateReturnFalse(TINT a_iUnk, TFLOAT a_fDeltaTime)
 TBOOL ASSeq::UpdateSubtitle(TINT a_iTrack, TFLOAT a_fDeltaTime)
 {
     VoiceUpdateInstruction *pVoice = (VoiceUpdateInstruction *)m_ppTracks[a_iTrack];
-    if (pVoice->m_iUnk48 != 0) {
+    if (pVoice->m_iTimedBySound != 0) {
         if (m_fSoundTime <= 0.0f && ASoundManager::ms_pSingleton->IsCueActive(m_iSound) == 0 &&
             ASoundManager::ms_pSingleton->IsCuePaused(m_iSound) == 0)
             AGameStateController::ms_pSingleton->GetCurrentState()->HideMessage();

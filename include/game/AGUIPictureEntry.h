@@ -17,14 +17,14 @@ struct AGUIPictureEntryRecord {
         m_pMaterial = TNULL;
         m_fWidth = 0.0f;
         m_fHeight = 0.0f;
-        m_fUnkC = 0.0f;
+        m_fMargin = 0.0f;
         m_uiColour = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     }
 
     void *m_pMaterial;   // 0x0
     TFLOAT m_fWidth;     // 0x4
     TFLOAT m_fHeight;    // 0x8
-    TFLOAT m_fUnkC;      // 0xC
+    TFLOAT m_fMargin;      // 0xC
     TUINT32 m_uiColour;  // 0x10
 };
 
@@ -49,8 +49,8 @@ public:
     void CreatePicture(const AGUIPictureEntryRecord *a_pRecord);
 
     T2GUIRectangle *m_pPicture; // 0x58
-    TINT m_iUnk5C;            // 0x5C
-    TFLOAT m_fUnk60;          // 0x60
+    TINT m_iHighlighted;            // 0x5C
+    TFLOAT m_fMargin;          // 0x60
 };
 
 #endif

@@ -19,10 +19,10 @@ extern TPString8 g_strAnimMove __asm__("g_strAnimMove");
 TDEFINE_CLASS(APropSmallBubblePlatform, APropPlatform, 0x10000, 16);
 
 APropSmallBubblePlatform::APropSmallBubblePlatform()
-    : APropPlatform(g_strBubble, 0), m_fUnk260(0.67f)
+    : APropPlatform(g_strBubble, 0), m_fScale(0.67f)
 {
     SetVisible(1);
-    m_pAnimD0->GetModelRef()->SetScale(TVector4(m_fUnk260, m_fUnk260, m_fUnk260, 1.0f));
+    m_pAnimD0->GetModelRef()->SetScale(TVector4(m_fScale, m_fScale, m_fScale, 1.0f));
 }
 
 APropSmallBubblePlatform::~APropSmallBubblePlatform() {}
@@ -42,7 +42,7 @@ void APropSmallBubblePlatform::ProcessParams(AEntityParams *a_pProperties)
         m_pCollision = new ACollisionObject((TObject *)this, -1);
     }
     APropPlatform::ProcessParams(a_pProperties);
-    SetHalfSize(*GetHalfSize() * TVector4(m_fUnk260, m_fUnk260, m_fUnk260, 1.0f));
+    SetHalfSize(*GetHalfSize() * TVector4(m_fScale, m_fScale, m_fScale, 1.0f));
 }
 
 void APropSmallBubblePlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)

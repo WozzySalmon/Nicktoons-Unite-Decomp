@@ -22,7 +22,7 @@ static inline void StopAnimation(AActorBoxGhost *a_pThis)
 {
     TRef<ANamedAnimationSet> oSet;
     oSet = a_pThis->m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
-    oSet->RemoveAnimation(a_pThis->m_pUnk178);
+    oSet->RemoveAnimation(a_pThis->m_pTalkAnimation);
 }
 
 // Declared before use and defined at the end of the file, as in
@@ -34,33 +34,33 @@ extern TPString8Static s_strIdleBoxGhost;
 AActorBoxGhost::AActorBoxGhost()
     : AWorldPropAnimated(TPString8::Create(TStringPools::GetTPString8Pool(), "BoxGhost"))
 {
-    m_iUnk170 = 0;
-    m_iUnk174 = 0;
-    m_pUnk178 = TNULL;
+    m_iGameWon = 0;
+    m_iHasTalked = 0;
+    m_pTalkAnimation = TNULL;
 
     SetVisible(1);
 
     m_strActorName = "boxGhost";
     AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
 
-    m_pUnk178 = CreateNamedAnimation(s_strTalkBL6BoxGhost.m_oString, 1.0f, 0);
+    m_pTalkAnimation = CreateNamedAnimation(s_strTalkBL6BoxGhost.m_oString, 1.0f, 0);
 }
 
 AActorBoxGhost::~AActorBoxGhost()
 {
-    if (m_pAnimD0 && m_pUnk178) {
+    if (m_pAnimD0 && m_pTalkAnimation) {
         StopAnimation(this);
 
-        delete m_pUnk178;
+        delete m_pTalkAnimation;
     }
 }
 
 void AActorBoxGhost::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (m_iUnk170 == 0) {
-        if (m_iUnk174 == 0) {
+    if (m_iGameWon == 0) {
+        if (m_iHasTalked == 0) {
             AWorldStateView::ms_pSingleton->AddChildState(new ADPL1RatCatchingState());
-            m_iUnk174 = 1;
+            m_iHasTalked = 1;
         } else {
             AWorldStateView::ms_pSingleton->ShowMessage(
                 T2Locale::ms_pSingleton->GetString(0xAE),
@@ -85,7 +85,7 @@ void AActorBoxGhost::Tick(TFLOAT a_fDeltaTime)
 
 void AActorBoxGhost::OnGameWon()
 {
-    m_iUnk170 = 1;
+    m_iGameWon = 1;
 }
 
 inline TBOOL AActorBoxGhost::CanInteract()

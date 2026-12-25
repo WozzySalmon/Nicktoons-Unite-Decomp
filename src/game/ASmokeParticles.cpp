@@ -22,7 +22,7 @@ void ASmokeParticles::InitParticles()
     TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
     TRandom *pRandom = &rRandom;
     for (TUINT i = 0; i < m_uiCount; i++) {
-        m_oPositions[i] = m_vUnk10;
+        m_oPositions[i] = m_vEmitPosition;
         m_oPositions[i].x += pRandom->GetFloatSigned() * m_fSpawnRadius;
         m_oPositions[i].z += pRandom->GetFloatSigned() * m_fSpawnRadius;
         m_oPositions[i].y -= pRandom->GetFloat() * 6.0f * fLifeTime;
@@ -44,19 +44,19 @@ void ASmokeParticles::SetCount(TINT a_iCount)
         m_uiCount = m_oFrames.GetCapacity();
     if (!m_oFrameTimes.SetCount(m_uiCount))
         m_uiCount = m_oFrameTimes.GetCapacity();
-    if (m_uiUnk2 > m_uiCount)
-        m_uiUnk2 = m_uiCount;
+    if (m_uiRenderCount > m_uiCount)
+        m_uiRenderCount = m_uiCount;
 }
 
 // Writes one quad per particle into the render batches, its texture
 // coordinates blended towards the next corner's by the frame time.
 void ASmokeParticles::Render()
 {
-    if (m_uiUnk2 == 0)
+    if (m_uiRenderCount == 0)
         return;
     TINT iSize;
     TINT iVertex;
-    TUINT16 uiVerticesLeft = AParticleQuadBatch::GetQuadVertices(m_uiUnk2);
+    TUINT16 uiVerticesLeft = AParticleQuadBatch::GetQuadVertices(m_uiRenderCount);
     TINT iDone = 0;
     TUINT i = 0;
     TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
@@ -71,8 +71,8 @@ void ASmokeParticles::Render()
         iSize = uiVertices / 4;
         if (iSize == 0)
             return;
-        if (iSize + (TINT)i >= (TINT)m_uiUnk2) {
-            iSize = m_uiUnk2 - i;
+        if (iSize + (TINT)i >= (TINT)m_uiRenderCount) {
+            iSize = m_uiRenderCount - i;
             iDone = 1;
         }
         uiVerticesLeft -= AParticleQuadBatch::GetQuadVertices(iSize);
@@ -136,7 +136,7 @@ TBOOL ASmokeParticles::Update(TFLOAT a_fDeltaTime)
         TFLOAT &rAge = m_oAges[i];
         if (rAge <= 0.0f) {
             rAge = 1.0f - pRandom->GetFloat() * 0.5f;
-            m_oPositions[i] = m_vUnk10;
+            m_oPositions[i] = m_vEmitPosition;
             m_oPositions[i].x += pRandom->GetFloatSigned() * m_fSpawnRadius;
             m_oPositions[i].z += pRandom->GetFloatSigned() * m_fSpawnRadius;
         }

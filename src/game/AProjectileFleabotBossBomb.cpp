@@ -28,7 +28,7 @@ extern const TFLOAT g_fPi;
 TDEFINE_CLASS(AProjectileFleabotBossBomb, AProjectile, 0x10000, 16);
 
 AProjectileFleabotBossBomb::AProjectileFleabotBossBomb()
-    : AProjectile(0x19), m_pHolder(TNULL), m_pEffect(TNULL), m_iUnk50(0), m_iBone(-1),
+    : AProjectile(0x19), m_pHolder(TNULL), m_pEffect(TNULL), m_iAttachedToBone(0), m_iBone(-1),
       m_fSize(-1.0f), m_oShadow(this, 0xF48723FF, 3.0f), m_pImpactEffect(TNULL)
 {
     m_apParticles[0] = TNULL;
@@ -101,7 +101,7 @@ void AProjectileFleabotBossBomb::FireFrom(const TVector4 &a_rUnk10, const TVecto
 void AProjectileFleabotBossBomb::Launch(const TVector4 &a_rUnk20)
 {
     m_vVelocity = a_rUnk20;
-    m_iUnk50 = 0;
+    m_iAttachedToBone = 0;
     m_pImpactEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         g_strFleabotbossBallTrail, m_vPosition, TVector4::VEC_NEGY, TTRUE);
     m_fSize = 1.0f;
@@ -137,7 +137,7 @@ void AProjectileFleabotBossBomb::Finish()
     AProjectile::Finish();
     m_pHolder = TNULL;
     m_iBone = -1;
-    m_iUnk50 = 0;
+    m_iAttachedToBone = 0;
 }
 
 void AProjectileFleabotBossBomb::OnLifeTimeEnd()
@@ -156,7 +156,7 @@ void AProjectileFleabotBossBomb::Update(TFLOAT a_fDeltaTime)
     if (m_iActive == 0)
         return;
 
-    if (m_iUnk50 != 0) {
+    if (m_iAttachedToBone != 0) {
         TFLOAT fMax = 1.0f;
         m_fSize += a_fDeltaTime;
         if (m_pEffect)
@@ -200,13 +200,13 @@ void AProjectileFleabotBossBomb::Update(TFLOAT a_fDeltaTime)
             TVector4 vSound = vStart + vDirection * fDistance;
             ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);
 
-            if (pResult->m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
-                TObject &rObject = *pResult->m_pUnk34;
+            if (pResult->m_pObject->IsA(&ANTCharEntity::ms_oClass)) {
+                TObject &rObject = *pResult->m_pObject;
                 ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
                 if (rEntity.GetPhasedOut() == TNULL)
                     rEntity.HandleMessage(m_pHolder ? static_cast<TObject *>(m_pHolder) : TNULL, 0x56, &vSound);
-            } else if (pResult->m_pUnk34->IsA(&AShield::ms_oClass)) {
-                TObject &rObject = *pResult->m_pUnk34;
+            } else if (pResult->m_pObject->IsA(&AShield::ms_oClass)) {
+                TObject &rObject = *pResult->m_pObject;
                 ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
                 rEntity.HandleMessage(m_pHolder ? static_cast<TObject *>(m_pHolder) : TNULL, 0x56, &vSound);
             }
@@ -217,7 +217,7 @@ void AProjectileFleabotBossBomb::Update(TFLOAT a_fDeltaTime)
             oIt = oHits.Begin();
             while (oIt != oHits.End()) {
                 ACollisionHitRecord &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
-                ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iUnk10;
+                ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iEntity;
                 if (pEntity == TNULL || pEntity->IsA(&APropPlatform::ms_oClass)) {
                     AShockwaveManager::ms_pSingleton->StartShockwave(static_cast<ANTCharEntity *>(m_pHolder), 0x56, &vSound, 2, 2.0f,
                                               g_pBossData->m_pEffects->m_fGrenadeShockwave1,

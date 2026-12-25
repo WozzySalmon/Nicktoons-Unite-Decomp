@@ -61,7 +61,7 @@ TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
                 if (((AGameState *)it)->GetClass()->IsA(&AMiniGameState::ms_oClass)) {
                     AGameState *pState = it;
                     if (pState != this)
-                        ((AMiniGameState *)pState)->m_bUnk58 = TFALSE;
+                        ((AMiniGameState *)pState)->m_bRunning = TFALSE;
                 }
             }
         }
@@ -109,7 +109,7 @@ TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
         ShowMessage(T2Locale::ms_pSingleton->GetString(0xBD), 15.0f, 400);
 
         if (m_fElapsedTime > 10.0f) {
-            AGameLoader::EndLevel(AWorldStateView::ms_pSingleton->m_pUnk58->m_uiUnk08, 0);
+            AGameLoader::EndLevel(AWorldStateView::ms_pSingleton->m_pLevelWorld->m_uiLevel, 0);
             return TFALSE;
         }
         return TTRUE;

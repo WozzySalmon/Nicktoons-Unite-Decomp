@@ -41,7 +41,7 @@ public:
     void *m_pFont;              // 0xC0
     TString16 m_strText;        // 0xC4
     TBOOL m_bClicked;             // 0xD0: set when the callback is called
-    TBOOL m_bUnkD4;             // 0xD4
+    TBOOL m_bVisible;             // 0xD4
     TBOOL m_bPressed;           // 0xD8: the pointer holds the button down
 };
 
@@ -100,8 +100,8 @@ public:
 
     // An entity that Toggle Entity Vis hid, with what to restore.
     struct HiddenEntity {
-        TINT m_iUnk0;              // 0x0: the entity's IsVisible()
-        TBOOL m_bUnk4;             // 0x4: bit 2 of its byte at 0xB8
+        TINT m_iWasVisible;              // 0x0: the entity's IsVisible()
+        TBOOL m_bWasInHash;             // 0x4: bit 2 of its byte at 0xB8
         ANTWorldEntity *m_pEntity; // 0x8
     };
 

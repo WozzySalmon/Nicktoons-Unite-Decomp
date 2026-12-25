@@ -36,7 +36,7 @@ public:
     TUINT8 m_aUnk0C[0x4]; // 0xC..0xF
     TMatrix44 m_oModelViewMatrix; // 0x10
     TUINT32 m_uiSkeletonInstance;    // 0x50: the context's skeleton instance (world and skin meshes)
-    TMaterial *m_pUnk54;  // 0x54
+    TMaterial *m_pMaterial;  // 0x54
     TVector3 m_oAmbientColour;     // 0x58: ambient/skin colour
     TVector3 m_oLightColour;    // 0x64: the renderer's light colour, first row
     TVector3 m_oLightDirection;    // 0x70: the light direction's first row (effects meshes)

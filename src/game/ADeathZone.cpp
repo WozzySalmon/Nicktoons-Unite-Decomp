@@ -36,7 +36,7 @@ extern const TUINT32 lbl_80197CFC __asm__("lbl_80197CFC");
 
 ADeathZone::ADeathZone()
     : m_iState1C8(3)
-    , m_fUnk1CC(0.5f)
+    , m_fDamageTime(0.5f)
 {
     m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
     for (TINT i = 14; i >= 0; i--)
@@ -79,10 +79,10 @@ void ADeathZone::ProcessParams(AEntityParams *a_pProperties)
     const char *szRespawn = "RespawnPoints";
     AEntityParam *pProperty = a_pProperties->FindParam(szRespawn);
     if (pProperty != TNULL) {
-        if (pProperty->m_iUnk08 == 7) {
-            const char **pString = pProperty->m_pUnk10;
+        if (pProperty->m_iType == 7) {
+            const char **pString = pProperty->m_pNames;
             TINT i = 0;
-            if (i < pProperty->m_iUnk0C) {
+            if (i < pProperty->m_iCount) {
                 const char **p = pString;
                 TString8 *pDest = m_astrRespawnPoints;
                 do {
@@ -90,12 +90,12 @@ void ADeathZone::ProcessParams(AEntityParams *a_pProperties)
                     p++;
                     i++;
                     pDest++;
-                    if (i >= pProperty->m_iUnk0C || i > 14)
+                    if (i >= pProperty->m_iCount || i > 14)
                         break;
                 } while (TTRUE);
             }
         } else {
-            m_astrRespawnPoints[0] = (const char *)pProperty->m_pUnk10;
+            m_astrRespawnPoints[0] = (const char *)pProperty->m_pNames;
         }
     }
 }
@@ -134,12 +134,12 @@ void ADeathZone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
         TDeathZoneNodeRef oEnd = m_oList.End();
         while (oIt != oEnd) {
             TINT iCompare = TPString8(pChar->m_strEntityName).GetString8().CompareNoCase(
-                TPString8(oIt.m_pNode->m_pUnk08->m_strEntityName).GetString8().m_pBuffer, -1);
+                TPString8(oIt.m_pNode->m_pVictim->m_strEntityName).GetString8().m_pBuffer, -1);
             if (iCompare == 0) {
                 if (oIt.m_pNode->m_iState != 2) {
-                    oIt.m_pNode->m_fTimeLeft = m_fUnk1CC;
+                    oIt.m_pNode->m_fTimeLeft = m_fDamageTime;
                     oIt.m_pNode->m_iState = 0;
-                    oIt.m_pNode->m_fUnk10 = 0.0f;
+                    oIt.m_pNode->m_fSinkTime = 0.0f;
                     if (pChar->IsA(&APlayerEntity::ms_oClass)) {
                         pChar->m_iCollisionFlags = 0;
                         (static_cast<APlayerEntity *>(pChar))->m_uiFlags528 = 1;
@@ -159,9 +159,9 @@ void ADeathZone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
         }
         ADeathZoneEntry *pEntry = s_aADeathZoneFreeList80197404.PopFront();
         ANTCharEntity *pNew = &static_cast<ANTCharEntity &>(a_rObject);
-        pEntry->m_pUnk08 = pNew;
-        pEntry->m_fTimeLeft = m_fUnk1CC;
-        pEntry->m_fUnk10 = 0.0f;
+        pEntry->m_pVictim = pNew;
+        pEntry->m_fTimeLeft = m_fDamageTime;
+        pEntry->m_fSinkTime = 0.0f;
         pEntry->m_iState = 0;
         if (a_rObject.IsA(&APlayerEntity::ms_oClass)) {
             pNew->m_iCollisionFlags = 0;
@@ -200,10 +200,10 @@ void ADeathZone::RemovePlayers()
     while (oIt != m_oList.End()) {
         ADeathZoneEntry *pEntry = oIt.m_pNode;
         oIt.m_pNode = pEntry->NextEntry();
-        if (pEntry->m_pUnk08 && pEntry->m_pUnk08->IsA(&APlayerEntity::ms_oClass)) {
-            ANTCharEntity *pChar = pEntry->m_pUnk08;
+        if (pEntry->m_pVictim && pEntry->m_pVictim->IsA(&APlayerEntity::ms_oClass)) {
+            ANTCharEntity *pChar = pEntry->m_pVictim;
             pChar->ReturnToSafePosition();
-            pChar->m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
+            pChar->m_pAnimD0->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
         }
     }
     while (!m_oList.IsEmpty()) {
@@ -242,8 +242,8 @@ void ADeathZone::Tick(TFLOAT a_fDeltaTime)
         oIt.m_pNode = pEntry->NextEntry();
         if (pEntry->m_iState == 2)
             return;
-        if (pEntry->m_pUnk08->IsA(&AEnemy::ms_oClass)) {
-            ANTCharEntity *pChar = pEntry->m_pUnk08;
+        if (pEntry->m_pVictim->IsA(&AEnemy::ms_oClass)) {
+            ANTCharEntity *pChar = pEntry->m_pVictim;
             ((AEnemy *)((TUINT8 *)pChar - 0x10))->m_oEnemyFlags2.m_Values[0] |= 4;
             pChar->HandleMessage(static_cast<TObject *>(this), 0x68, &m_vTranslation);
             pEntry->Remove();
@@ -252,26 +252,26 @@ void ADeathZone::Tick(TFLOAT a_fDeltaTime)
         if (pEntry->m_iState == 0) {
             pEntry->m_fTimeLeft -= a_fDeltaTime;
             if (pEntry->m_fTimeLeft <= 0.0f) {
-                pEntry->m_pUnk08->HandleMessage(static_cast<TObject *>(this), 0x68, &m_vTranslation);
-                if (pEntry->m_pUnk08->IsA(&APlayerEntity::ms_oClass)) {
-                    pEntry->m_pUnk08->ReturnToSafePosition();
-                    static_cast<APlayerEntity *>(pEntry->m_pUnk08)->m_uiFlags528 = 0;
-                    pEntry->m_pUnk08->m_iCollisionFlags = lbl_80197CFC | 0x108;
+                pEntry->m_pVictim->HandleMessage(static_cast<TObject *>(this), 0x68, &m_vTranslation);
+                if (pEntry->m_pVictim->IsA(&APlayerEntity::ms_oClass)) {
+                    pEntry->m_pVictim->ReturnToSafePosition();
+                    static_cast<APlayerEntity *>(pEntry->m_pVictim)->m_uiFlags528 = 0;
+                    pEntry->m_pVictim->m_iCollisionFlags = lbl_80197CFC | 0x108;
                 } else {
-                    pEntry->m_pUnk08->ReturnToSafePosition();
-                    if (pEntry->m_pUnk08->IsA(&AEnemy::ms_oClass))
-                        pEntry->m_pUnk08->m_iCollisionFlags = lbl_80197CFC | 0xA;
+                    pEntry->m_pVictim->ReturnToSafePosition();
+                    if (pEntry->m_pVictim->IsA(&AEnemy::ms_oClass))
+                        pEntry->m_pVictim->m_iCollisionFlags = lbl_80197CFC | 0xA;
                     else
-                        pEntry->m_pUnk08->m_iCollisionFlags = lbl_80197CFC | 8;
+                        pEntry->m_pVictim->m_iCollisionFlags = lbl_80197CFC | 8;
                 }
-                if (pEntry->m_pUnk08->IsPlayerControlled()) {
-                    APlayerInputComponent *pInput = pEntry->m_pUnk08->FindComponent<APlayerInputComponent>();
+                if (pEntry->m_pVictim->IsPlayerControlled()) {
+                    APlayerInputComponent *pInput = pEntry->m_pVictim->FindComponent<APlayerInputComponent>();
                     if (pInput != TNULL)
                         pInput->m_fMovementTime = 0.2f;
                 }
                 pEntry->m_iState = 1;
-                pEntry->m_pUnk08->m_iInDeathZone = 1;
-                pEntry->m_pUnk08->m_iUnk2CC = 1;
+                pEntry->m_pVictim->m_iInDeathZone = 1;
+                pEntry->m_pVictim->m_iDeathZoneTint = 1;
             }
         } else if (pEntry->m_iState == 1) {
             UpdateVictim(pEntry, a_fDeltaTime);
@@ -282,14 +282,14 @@ void ADeathZone::Tick(TFLOAT a_fDeltaTime)
 
 void ADeathZone::UpdateVictim(ADeathZoneEntry *a_pEntry, TFLOAT a_fDeltaTime)
 {
-    a_pEntry->m_fUnk10 += a_fDeltaTime + a_fDeltaTime;
-    TFLOAT fScale = -Unk7F312390(a_pEntry->m_fUnk10 * g_fTwoPi);
+    a_pEntry->m_fSinkTime += a_fDeltaTime + a_fDeltaTime;
+    TFLOAT fScale = -Unk7F312390(a_pEntry->m_fSinkTime * g_fTwoPi);
     TVector4 oVector = s_aADeathZoneUnk8012B260 * fScale;
-    a_pEntry->m_pUnk08->m_pAnimD0->GetModelRef()->m_vUnk50 = oVector;
-    if (a_pEntry->m_fUnk10 >= AGameplayData::ms_pSingleton->m_pGeneral->m_fDeathZoneTime && fScale <= 0.1f && fScale >= -0.1f) {
-        a_pEntry->m_pUnk08->m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
-        a_pEntry->m_pUnk08->m_iInDeathZone = 0;
-        a_pEntry->m_pUnk08->m_iUnk2CC = 0;
+    a_pEntry->m_pVictim->m_pAnimD0->GetModelRef()->m_vHitColour = oVector;
+    if (a_pEntry->m_fSinkTime >= AGameplayData::ms_pSingleton->m_pGeneral->m_fDeathZoneTime && fScale <= 0.1f && fScale >= -0.1f) {
+        a_pEntry->m_pVictim->m_pAnimD0->GetModelRef()->m_vHitColour = TVector4::VEC_ZERO;
+        a_pEntry->m_pVictim->m_iInDeathZone = 0;
+        a_pEntry->m_pVictim->m_iDeathZoneTint = 0;
         a_pEntry->Remove();
         s_aADeathZoneFreeList80197404.PushBack(a_pEntry);
         if (m_oList.Size() == 0)

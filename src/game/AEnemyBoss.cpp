@@ -21,7 +21,7 @@ extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 TDEFINE_CLASS_NORUNTIME(AEnemyBoss, AEnemy, 0x10000, 1);
 
 AEnemyBoss::AEnemyBoss(const TPString8 &a_rName)
-    : AEnemy(a_rName), m_fUnk400(-1.0f), m_pBossBar(0), m_pVoice(0), m_iUnk40C(0)
+    : AEnemy(a_rName), m_fBarDelay(-1.0f), m_pBossBar(0), m_pVoice(0), m_iIntroOver(0)
 {
 }
 
@@ -62,8 +62,8 @@ TFLOAT AEnemyBoss::GetNearestCharacterDistanceSq(const TVector4 &a_rPosition, TF
 
 void AEnemyBoss::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk40C == 0 && m_pBossBar->IsNotInSequence() == 1) {
-        m_iUnk40C = 1;
+    if (m_iIntroOver == 0 && m_pBossBar->IsNotInSequence() == 1) {
+        m_iIntroOver = 1;
         m_pBossBar->ShowElement(1);
     }
 
@@ -74,8 +74,8 @@ void AEnemyBoss::Tick(TFLOAT a_fDeltaTime)
     if (m_pVoice != TNULL)
         m_pVoice->Update(a_fDeltaTime);
 
-    if (m_fUnk400 > 0.0f)
-        m_fUnk400 -= a_fDeltaTime;
+    if (m_fBarDelay > 0.0f)
+        m_fBarDelay -= a_fDeltaTime;
 }
 
 void AEnemyBoss::Reset(TINT a_iUnk)
@@ -98,8 +98,8 @@ void AEnemyBoss::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 
 TBOOL AEnemyBoss::UpdateBar()
 {
-    if (m_fUnk400 < 0.0f) {
-        m_fUnk400 = 3.0f;
+    if (m_fBarDelay < 0.0f) {
+        m_fBarDelay = 3.0f;
         return TFALSE;
     }
     return TTRUE;
@@ -135,7 +135,7 @@ void AEnemyBoss::SayMaybe(TINT a_iUnk, TINT a_iRange)
 void AEnemyBoss::Unk7F0C3BF4(TINT a_iUnk)
 {
     if (m_pVoice != TNULL)
-        m_pVoice->m_iUnk04 = a_iUnk;
+        m_pVoice->m_iIdleCue = a_iUnk;
 }
 
 void AEnemyBoss::SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)

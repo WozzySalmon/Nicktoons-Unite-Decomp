@@ -70,7 +70,7 @@ void AGenericParticles::Reset()
     TVector4 vA = TVector4::VEC_ZERO;
     TVector4 vB = TVector4::VEC_POSX;
     m_oSystem.Reset();
-    m_usUnk2 = 0;
+    m_usRenderCount = 0;
     m_usCount = 0;
     m_iUnk20 = 0;
 }
@@ -78,7 +78,7 @@ void AGenericParticles::Reset()
 void AGenericParticles::Render()
 {
     AParticleSystemGeneric *pSystem = &m_oSystem;
-    pSystem->m_pEmitter->SetRenderCount(m_usUnk2);
+    pSystem->m_pEmitter->SetRenderCount(m_usRenderCount);
     pSystem->Render();
 }
 

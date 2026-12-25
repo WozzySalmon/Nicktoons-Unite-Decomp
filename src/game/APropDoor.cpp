@@ -27,7 +27,7 @@ TDEFINE_CLASS_NORUNTIME(APropDoor, AWorldPropAnimated, 0x10000, 1);
 
 APropDoor::APropDoor()
 {
-    m_iUnk174 = 1;
+    m_iOpened = 1;
     m_iDoorState = 3;
     m_iClosing = 0;
     m_bStayOpen = TFALSE;

@@ -67,13 +67,13 @@ static inline TINT GetGruntType(TUnk7F170758 *a_pOwner)
 
 void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
 {
-    AAIJumpTrajectory *pPlanner = &m_oUnk50;
+    AAIJumpTrajectory *pPlanner = &m_oJump;
     pPlanner->Update(a_fDeltaTime);
     TVector4 vPredict;
     pPlanner->GetPosition(vPredict, 0.0f);
 
-    if (pPlanner->m_fUnk30 > pPlanner->m_fDuration) {
-        AEnemyManager::ms_pSingleton->SpawnEnemy(GetGruntType(m_pUnk40), vPredict, g_oIdentityQuat, 1, 1, TNULL, 1,
+    if (pPlanner->m_fTime > pPlanner->m_fDuration) {
+        AEnemyManager::ms_pSingleton->SpawnEnemy(GetGruntType(m_pShooter), vPredict, g_oIdentityQuat, 1, 1, TNULL, 1,
                                                  TNULL, 1);
         Finish();
     } else {
@@ -83,9 +83,9 @@ void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
 
         ACollisionHitList oHits;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-            m_vPosition, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk30, TNULL, 0, -0x93, lbl_80198068);
+            m_vPosition, vDirection, fDistance, &oHits, m_pShooter->m_pUnk30, TNULL, 0, -0x93, lbl_80198068);
         if (pHit) {
-            TINT iType = GetGruntType(m_pUnk40);
+            TINT iType = GetGruntType(m_pShooter);
             if (!pHit->m_pOwner->IsA(&ANTWorldEntity::ms_oClass))
                 AEnemyManager::ms_pSingleton->SpawnEnemy(iType, vPredict, g_oIdentityQuat, 1, 1, TNULL,
                                                          1, TNULL, 1);
@@ -132,7 +132,7 @@ void AProjectileCrockerSpawnGrunt::OnLifeTimeEnd()
 void AProjectileCrockerSpawnGrunt::LaunchAt(const TVector4 &a_rUnk)
 {
     TVector4 vParams(0.0f, 9.8f, 0.0f, 1.0f);
-    m_oUnk50.Create(vParams, m_vPosition, a_rUnk, m_vPosition.y - 1.0f);
+    m_oJump.Create(vParams, m_vPosition, a_rUnk, m_vPosition.y - 1.0f);
 }
 
 // A stand-in for a function the original linker removed: the -1.0f just

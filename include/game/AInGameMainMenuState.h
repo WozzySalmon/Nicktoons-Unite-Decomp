@@ -78,7 +78,7 @@ public:
     ADeviceCommand m_oCommand;       // 0x78
     TINT m_iBackgroundMade;                // 0x88: 1 once the background is made
     TINT m_iFadingIn;                // 0x8C: 1 while it fades in
-    TINT m_iUnk90;                // 0x90
+    TINT m_iBackgroundFadingIn;                // 0x90
     TFLOAT m_fFadeDelay;              // 0x94: the time before the fade
     T2GUIPolygon *m_pMetalBackground;       // 0x98
     T2GUIPolygon *m_pPulse;       // 0x9C: the pulsing picture

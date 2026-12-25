@@ -23,7 +23,7 @@ TObject *ABikiniBottomRebelSchedule::CreateTObjectInPlace(void *a_pPtr) { return
 
 void ABikiniBottomRebelSchedule::InitialiseClass()
 {
-    g_oUnk80127818.m_iUnk0 = 0x7B;
+    g_oUnk80127818.m_iFirstId = 0x7B;
     g_oUnk80127818.Get(0x7B)->SetSchedule(0x7B, s_aSaluteTasks, 2, TNULL, 0, "BikiniBottomRebel_Salute");
 }
 
@@ -41,7 +41,7 @@ TBOOL ABikiniBottomRebelSchedule::StartTask(TINT a_iUnk)
 {
     if (a_iUnk == 0x93) {
         AAIScheduleManager *pManager = m_pManager;
-        return m_pBehaviour->HandleTaskStart(pManager->m_ppTasks != TNULL ? pManager->m_iUnk8 : -1, 0x93);
+        return m_pBehaviour->HandleTaskStart(pManager->m_ppTasks != TNULL ? pManager->m_iSchedule : -1, 0x93);
     }
     return AAISchedule::StartTask(a_iUnk);
 }
@@ -49,12 +49,12 @@ TBOOL ABikiniBottomRebelSchedule::StartTask(TINT a_iUnk)
 void ABikiniBottomRebelSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     if (a_iUnk == 0x93) {
-        TFLOAT fUnk = (m_pManager->m_ppTasks != TNULL) ? (*m_pManager->m_ppTasks)[m_pManager->m_iUnk0].m_fUnk4 : 0.0f;
+        TFLOAT fUnk = (m_pManager->m_ppTasks != TNULL) ? (*m_pManager->m_ppTasks)[m_pManager->m_iTaskIndex].m_fTimeLimit : 0.0f;
         TFLOAT fZero = 0.0f;
         if (fUnk <= fZero)
             return;
         TFLOAT fTime = m_pManager->m_fTaskTime;
-        TFLOAT fLimit = (m_pManager->m_ppTasks != TNULL) ? (*m_pManager->m_ppTasks)[m_pManager->m_iUnk0].m_fUnk4 : fZero;
+        TFLOAT fLimit = (m_pManager->m_ppTasks != TNULL) ? (*m_pManager->m_ppTasks)[m_pManager->m_iTaskIndex].m_fTimeLimit : fZero;
         if (fTime <= fLimit)
             return;
         OnTaskFinished(a_iUnk, 0);
@@ -66,8 +66,8 @@ void ABikiniBottomRebelSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void *ABikiniBottomRebelSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
-    if (a_iUnk >= g_oUnk80127818.m_iUnk0)
-        bInRange = (a_iUnk < g_oUnk80127818.m_iUnk0 + 1);
+    if (a_iUnk >= g_oUnk80127818.m_iFirstId)
+        bInRange = (a_iUnk < g_oUnk80127818.m_iFirstId + 1);
     if (bInRange)
         return g_oUnk80127818.Get(a_iUnk);
     return AAISchedule::GetScheduleData(a_iUnk);

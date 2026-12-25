@@ -36,7 +36,7 @@ ADoodleBobSchedule::~ADoodleBobSchedule() {}
 TBOOL ADoodleBobSchedule::StartTask(TINT a_iUnk)
 {
     if (a_iUnk == 0x94) {
-        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0x94);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0x94);
     } else {
         return AAISchedule::StartTask(a_iUnk);
     }

@@ -13,25 +13,25 @@ struct AGUIMenuButtonRecord {
     {
         m_pFont = TNULL;
         m_wszText = TNULL;
-        m_fUnk08 = 0.0f;
+        m_fMargin = 0.0f;
         m_fScale = 1.0f;
         m_fSelectedScale = 1.25f;
-        m_uiUnk14 = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
-        m_uiUnk18 = Unk7F211480Colour(0.0f, 0.0f, 1.0f, 1.0f);
-        m_uiUnk1C = Unk7F211480Colour(0.5f, 0.1f, 0.0f, 1.0f);
-        m_uiUnk20 = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
+        m_uiSelectedColour = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
+        m_uiColour = Unk7F211480Colour(0.0f, 0.0f, 1.0f, 1.0f);
+        m_uiDisabledColour = Unk7F211480Colour(0.5f, 0.1f, 0.0f, 1.0f);
+        m_uiChosenColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
         m_fWidth = 0.0f;
     }
 
     AMenuFont *m_pFont; // 0x00
     const TWCHAR *m_wszText; // 0x04
-    TFLOAT m_fUnk08;      // 0x08
+    TFLOAT m_fMargin;      // 0x08
     TFLOAT m_fScale;      // 0x0C: the text's scale
     TFLOAT m_fSelectedScale;      // 0x10: its scale when selected
-    TUINT32 m_uiUnk14;   // 0x14: colours
-    TUINT32 m_uiUnk18;   // 0x18
-    TUINT32 m_uiUnk1C;   // 0x1C
-    TUINT32 m_uiUnk20;   // 0x20
+    TUINT32 m_uiSelectedColour;   // 0x14: colours
+    TUINT32 m_uiColour;   // 0x18
+    TUINT32 m_uiDisabledColour;   // 0x1C
+    TUINT32 m_uiChosenColour;   // 0x20
     TFLOAT m_fWidth;      // 0x24: the width
 };
 
@@ -39,9 +39,9 @@ struct AGUIMenuButtonRecord {
 // its own copy of the text.
 struct AGUIMenuButtonStyle {
     AGUIMenuButtonStyle()
-        : m_pFont(TNULL), m_wszText(TNULL), m_fUnk08(0.0f), m_fScale(1.0f), m_fSelectedScale(1.25f),
-          m_uiUnk14(Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f)), m_uiUnk18(Unk7F211480Colour(0.0f, 0.0f, 1.0f, 1.0f)),
-          m_uiUnk1C(Unk7F211480Colour(0.5f, 0.1f, 0.0f, 1.0f)), m_uiUnk20(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f)),
+        : m_pFont(TNULL), m_wszText(TNULL), m_fMargin(0.0f), m_fScale(1.0f), m_fSelectedScale(1.25f),
+          m_uiSelectedColour(Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f)), m_uiColour(Unk7F211480Colour(0.0f, 0.0f, 1.0f, 1.0f)),
+          m_uiDisabledColour(Unk7F211480Colour(0.5f, 0.1f, 0.0f, 1.0f)), m_uiChosenColour(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f)),
           m_fWidth(0.0f)
     {
     }
@@ -51,13 +51,13 @@ struct AGUIMenuButtonStyle {
 
     AMenuFont *m_pFont; // 0x00
     TWCHAR *m_wszText;    // 0x04: a copy
-    TFLOAT m_fUnk08;      // 0x08
+    TFLOAT m_fMargin;      // 0x08
     TFLOAT m_fScale;      // 0x0C: the text's scale
     TFLOAT m_fSelectedScale;      // 0x10: its scale when selected
-    TUINT32 m_uiUnk14;    // 0x14: colours
-    TUINT32 m_uiUnk18;    // 0x18
-    TUINT32 m_uiUnk1C;    // 0x1C
-    TUINT32 m_uiUnk20;    // 0x20
+    TUINT32 m_uiSelectedColour;    // 0x14: colours
+    TUINT32 m_uiColour;    // 0x18
+    TUINT32 m_uiDisabledColour;    // 0x1C
+    TUINT32 m_uiChosenColour;    // 0x20
     TFLOAT m_fWidth;      // 0x24: the width
 };
 
@@ -86,10 +86,10 @@ public:
     void SetChosen(TINT a_iUnk);
 
     T2GUITextBox m_oText;    // 0x58
-    TINT m_iUnkBC;           // 0xBC
-    TINT m_iUnkC0;           // 0xC0
+    TINT m_iHighlighted;           // 0xBC
+    TINT m_iChosen;           // 0xC0
     AGUIMenuButtonStyle m_oStyle; // 0xC4: the text is a copy
-    TINT m_iUnkEC;           // 0xEC
+    TINT m_iNoFrame;           // 0xEC
 };
 
 #endif

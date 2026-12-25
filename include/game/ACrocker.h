@@ -104,7 +104,7 @@ public:
     // 0x460..0x54F: the spawn points of each stage (5, 5 and 4 are used).
     // The constructor's empty 3x5 loop is this array's TVector4 constructor.
     TVector4 m_aavSpawnPoints[3][5];
-    TFLOAT m_fUnk550;                      // 0x550
+    TFLOAT m_fFlySpeed;                      // 0x550
     AParticleSystemGeneric *m_pEffect;            // 0x554: the active effect
     TINT m_iEffectKind;                        // 0x558: its kind
     TRef<AModelInstance> m_oWand560;       // 0x55C: wand model
@@ -112,28 +112,28 @@ public:
     TRef<AModelInstance> m_oRecharge564;   // 0x564: recharge effect model
     TFLOAT m_fRechargeTime;                      // 0x568
     TINT m_iPelvisBone;                        // 0x56C: pelvis bone
-    ALinearPair m_oUnk570;                // 0x570
+    ALinearPair m_oRechargeFade;                // 0x570
     TINT m_iRightFootBone;                        // 0x584: right-foot bone
     TINT m_iLeftFootBone;                        // 0x588: left-foot bone
     AParticleSystemGeneric *m_pShieldEffectA;            // 0x58C: shield effect
     AParticleSystemGeneric *m_pShieldEffectB;            // 0x590: shield effect
     TUINT8 m_aUnk594[0xC];                // 0x594..0x5AF
-    TVector4 m_vUnk5A0;                    // 0x5A0
+    TVector4 m_vFallTarget;                    // 0x5A0
     TUnk7F1E2298 m_oWanderOffset;                // 0x5B0
     TUINT8 m_aUnk5F4[0xC];                 // 0x5F4..0x5FF
-    TVector4 m_vUnk600;                    // 0x600
+    TVector4 m_vFallVelocity;                    // 0x600
     TVector4 m_vAimPoint;                    // 0x610: aim point
     TVector4 m_vAimDirection;                    // 0x620: aim direction
     TBOOL m_bUnk630;                       // 0x630
     TINT m_iUnk634;                        // 0x634
-    TINT m_iUnk638;                        // 0x638
-    TFLOAT m_fUnk63C;                      // 0x63C
+    TINT m_iStageComplete;                        // 0x638
+    TFLOAT m_fTargetHeight;                      // 0x63C
     TVector4 m_vStrafePoint;                    // 0x640: strafe point
     TVector4 m_vStrafeDirection;                    // 0x650: strafe direction
     TFLOAT m_fStrafeDistance;                      // 0x660
-    TINT m_iUnk664;                        // 0x664
-    TBOOL m_bUnk668;                       // 0x668
-    TFLOAT m_fUnk66C;                      // 0x66C
+    TINT m_iStrafeStarted;                        // 0x664
+    TBOOL m_bFacingLocked;                       // 0x668
+    TFLOAT m_fStageTime;                      // 0x66C
     TFLOAT m_fStrafeSpeed;                      // 0x670
     AHoverOffset *m_pHover;               // 0x674
     ACrockerWaypoints *m_pWaypoints;               // 0x678: waypoint records

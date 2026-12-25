@@ -85,19 +85,19 @@ public:
     TINT m_iUnk408;            // 0x408
     TINT m_iUnk40C;            // 0x40C
     TINT m_iUnk410;            // 0x410
-    TINT m_iUnk414;            // 0x414
-    TFLOAT m_fUnk418;          // 0x418
+    TINT m_iCanPossess;            // 0x414
+    TFLOAT m_fPossessRange;          // 0x418
     TINT m_iWeaponBone2;            // 0x41C: bone index of the second locator
-    TUINT m_uiUnk420;          // 0x420
-    TFLOAT m_fUnk424;          // 0x424
-    TINT m_iUnk428;            // 0x428
+    TUINT m_uiRibbonColour;          // 0x420
+    TFLOAT m_fRibbonScale;          // 0x424
+    TINT m_iFloatStep;            // 0x428
     void *m_pPossessed;           // 0x42C: the possessed target
     TINT m_iGhostState;            // 0x430
     TINT m_iUnk434;            // 0x434: slot 107's result
     TFLOAT m_fUnk438;          // 0x438
-    TFLOAT m_fUnk43C;          // 0x43C
-    TINT m_iUnk440;            // 0x440
-    TFLOAT m_fUnk444;          // 0x444
+    TFLOAT m_fChargeTime;          // 0x43C
+    TINT m_iHitCount;            // 0x440
+    TFLOAT m_fHitCountTime;          // 0x444
     TUINT8 m_aUnk448[0x8];     // 0x448..0x44F
     TVector4 m_vPushDirection;        // 0x450
     class ARibbonParticlesEffectView *m_pRibbon; // 0x460: the ribbon effect

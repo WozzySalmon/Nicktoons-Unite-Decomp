@@ -82,7 +82,7 @@ AParticleSystemGeneric::AParticleSystemGeneric()
       m_pType(TNULL),
       m_pEmitter(TNULL),
       m_bRunning(TFALSE),
-      m_bUnk178(TFALSE),
+      m_bPooled(TFALSE),
       m_bFinished(TFALSE),
       m_pModel(TNULL),
       m_iBone(-1),
@@ -123,7 +123,7 @@ void AParticleSystemGeneric::Init(AParticleSystemCreateData *a_pData)
     m_pEmitter->m_pData->m_pSystem = this;
     m_pEmitter->InitEmission();
 
-    m_bUnk178 = m_pType->m_iNumToPool > 0;
+    m_bPooled = m_pType->m_iNumToPool > 0;
     m_bRunning = TFALSE;
     m_bFinished = TFALSE;
     m_pModel = TNULL;

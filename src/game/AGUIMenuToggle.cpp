@@ -13,9 +13,9 @@ AGUIMenuToggle::AGUIMenuToggle()
     m_pTitle = TNULL;
     m_pValue0 = TNULL;
     m_pValue1 = TNULL;
-    m_fUnk78 = 0.0f;
+    m_fEntryMargin = 0.0f;
     m_iValue = 0;
-    m_iUnk80 = 0;
+    m_iIsHighlighted = 0;
 }
 
 
@@ -59,8 +59,8 @@ void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
     AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pColours;
     AGUIPictureEntryRecord oPicture;
     oPicture.m_pMaterial = a_rEntry.m_pMaterial;
-    oPicture.m_fWidth = a_rEntry.m_fUnk20;
-    oPicture.m_fHeight = a_rEntry.m_pFont->GetLineHeight() * a_rEntry.m_fUnk1C;
+    oPicture.m_fWidth = a_rEntry.m_fPictureWidth;
+    oPicture.m_fHeight = a_rEntry.m_pFont->GetLineHeight() * a_rEntry.m_fHeightScale;
     oPicture.m_uiColour = a_rEntry.m_uiColour;
     CreatePicture(&oPicture);
 
@@ -68,7 +68,7 @@ void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
     TUINT32 uiColour14 = Unk7F211480Colour(pLook->m_afUnk0C[0], pLook->m_afUnk0C[1], pLook->m_afUnk0C[2], 1.0f);
     TUINT32 uiColour18 = Unk7F211480Colour(pLook->m_afUnk18[0], pLook->m_afUnk18[1], pLook->m_afUnk18[2], 1.0f);
     TUINT32 uiColour1C = Unk7F211480Colour(pLook->m_afUnk24[0], pLook->m_afUnk24[1], pLook->m_afUnk24[2], 1.0f);
-    m_fUnk78 = a_rEntry.m_fUnk28;
+    m_fEntryMargin = a_rEntry.m_fMargin;
 
     m_pValue0 = new AGUIMenuButton();
     {
@@ -76,12 +76,12 @@ void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
         oText.m_pFont = a_rEntry.m_pFont;
         oText.m_wszText = a_rEntry.m_wszOn;
         oText.m_fWidth = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
-        oText.m_fScale = a_rEntry.m_fUnk18;
-        oText.m_fSelectedScale = a_rEntry.m_fUnk1C;
-        oText.m_uiUnk20 = uiColour20;
-        oText.m_uiUnk14 = uiColour14;
-        oText.m_uiUnk18 = uiColour18;
-        oText.m_uiUnk1C = uiColour1C;
+        oText.m_fScale = a_rEntry.m_fTextScale;
+        oText.m_fSelectedScale = a_rEntry.m_fHeightScale;
+        oText.m_uiChosenColour = uiColour20;
+        oText.m_uiSelectedColour = uiColour14;
+        oText.m_uiColour = uiColour18;
+        oText.m_uiDisabledColour = uiColour1C;
         m_pValue0->Create(&oText);
     }
     m_pValue0->SetAttachment(3, 3);
@@ -92,12 +92,12 @@ void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
         oText.m_pFont = a_rEntry.m_pFont;
         oText.m_wszText = a_rEntry.m_wszOff;
         oText.m_fWidth = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
-        oText.m_fScale = a_rEntry.m_fUnk18;
-        oText.m_fSelectedScale = a_rEntry.m_fUnk1C;
-        oText.m_uiUnk20 = uiColour20;
-        oText.m_uiUnk14 = uiColour14;
-        oText.m_uiUnk18 = uiColour18;
-        oText.m_uiUnk1C = uiColour1C;
+        oText.m_fScale = a_rEntry.m_fTextScale;
+        oText.m_fSelectedScale = a_rEntry.m_fHeightScale;
+        oText.m_uiChosenColour = uiColour20;
+        oText.m_uiSelectedColour = uiColour14;
+        oText.m_uiColour = uiColour18;
+        oText.m_uiDisabledColour = uiColour1C;
         m_pValue1->Create(&oText);
     }
     m_pValue1->SetAttachment(5, 5);
@@ -115,25 +115,25 @@ void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
         oText.m_pFont = a_rEntry.m_pFont;
         oText.m_wszText = a_rEntry.m_wszTitle;
         oText.m_fWidth = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
-        oText.m_uiUnk20 = uiColour20;
-        oText.m_uiUnk14 = uiColour14;
-        oText.m_uiUnk18 = uiColour18;
-        oText.m_uiUnk1C = uiColour1C;
-        oText.m_fScale = a_rEntry.m_fUnk18;
-        oText.m_fSelectedScale = a_rEntry.m_fUnk1C;
+        oText.m_uiChosenColour = uiColour20;
+        oText.m_uiSelectedColour = uiColour14;
+        oText.m_uiColour = uiColour18;
+        oText.m_uiDisabledColour = uiColour1C;
+        oText.m_fScale = a_rEntry.m_fTextScale;
+        oText.m_fSelectedScale = a_rEntry.m_fHeightScale;
         m_pTitle->Create(&oText);
     }
     m_pTitle->SetAttachment(3, 3);
     m_pTitle->m_oText.SetUnk58(0);
 
     m_pFrame = new T2GUIRectangle();
-    m_pFrame->Create(a_rEntry.m_fUnk20, a_rEntry.m_pFont->GetLineHeight());
+    m_pFrame->Create(a_rEntry.m_fPictureWidth, a_rEntry.m_pFont->GetLineHeight());
     m_pFrame->SetAttachment(4, 4);
     m_pFrame->m_iColour = 0;
     m_pFrame->AddChildTail(m_pTitle);
     m_pFrame->AddChildTail(m_pValueFrame);
     AddChildTail(m_pFrame);
-    SetValue(a_rEntry.m_iUnk2C, 0);
+    SetValue(a_rEntry.m_iValue, 0);
     m_pTitle->SetEnabled(TTRUE);
 }
 
@@ -144,7 +144,7 @@ void AGUIMenuToggle::Highlight()
     T2GUIElement *pPicture = m_pFrame;
     pPicture->RemoveFromParent();
     AddChildTail(m_pFrame);
-    m_iUnk80 = 1;
+    m_iIsHighlighted = 1;
     m_pTitle->Highlight();
     if (m_iValue == 0) {
         m_pValue0->SetChosen(1);
@@ -161,7 +161,7 @@ void AGUIMenuToggle::Highlight()
 void AGUIMenuToggle::Unhighlight()
 {
     AGUIPictureEntry::Unhighlight();
-    m_iUnk80 = 0;
+    m_iIsHighlighted = 0;
     m_pTitle->Unhighlight();
     m_pValue0->Unhighlight();
     m_pValue1->Unhighlight();
@@ -191,13 +191,13 @@ void AGUIMenuToggle::Render()
 
 TFLOAT AGUIMenuToggle::Unk17()
 {
-    return m_fUnk78;
+    return m_fEntryMargin;
 }
 
 
 TFLOAT AGUIMenuToggle::Unk18()
 {
-    return m_fUnk78;
+    return m_fEntryMargin;
 }
 
 
@@ -241,7 +241,7 @@ void AGUIMenuToggle::SetValue(TINT a_iValue, TINT a_iUnk)
     if (a_iValue == 0) {
         m_pValue0->SetEnabled(1);
         m_pValue1->SetEnabled(0);
-        if (m_iUnk80 == 1)
+        if (m_iIsHighlighted == 1)
             m_pValue0->SetChosen(1);
         if (a_iUnk == 1) {
             m_pValue0->Highlight();
@@ -250,7 +250,7 @@ void AGUIMenuToggle::SetValue(TINT a_iValue, TINT a_iUnk)
     } else if (a_iValue == 1) {
         m_pValue0->SetEnabled(0);
         m_pValue1->SetEnabled(1);
-        if (m_iUnk80 == 1)
+        if (m_iIsHighlighted == 1)
             m_pValue1->SetChosen(1);
         if (a_iUnk == 1) {
             m_pValue0->Unhighlight();

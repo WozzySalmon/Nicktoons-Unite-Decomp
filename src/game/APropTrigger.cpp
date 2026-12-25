@@ -69,15 +69,15 @@ void APropTrigger::ProcessParams(AEntityParams *a_pProperties)
 
     AEntityParam *pProperty = a_pProperties->FindParam("CanTrigger");
     if (pProperty != TNULL) {
-        if (pProperty->m_iUnk08 == 7) {
-            pName = pProperty->m_pUnk10;
-            for (TINT i = 0; i < pProperty->m_iUnk0C; ++i) {
+        if (pProperty->m_iType == 7) {
+            pName = pProperty->m_pNames;
+            for (TINT i = 0; i < pProperty->m_iCount; ++i) {
                 const TClass *pClass = TClass::Find(pName[i], TNULL);
                 if (pClass != TNULL)
                     m_oClasses.PushBack(pClass);
             }
         } else {
-            const TClass *pClass = TClass::Find((const char *)pProperty->m_pUnk10, TNULL);
+            const TClass *pClass = TClass::Find((const char *)pProperty->m_pNames, TNULL);
             if (pClass != TNULL)
                 m_oClasses.PushBack(pClass);
         }
