@@ -57,7 +57,7 @@ TBOOL APlayerMarkerHudElement::OnAttach()
     m_pPicture2 = new AGUIPicture();
     m_pPicture1->SetEnabled(TTRUE);
     m_pPicture2->SetEnabled(TTRUE);
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     m_pPicture1->RemoveFromParent();
     m_pPicture1->SetAttachment(0, 0);
     m_pPicture2->RemoveFromParent();
@@ -209,7 +209,7 @@ AHudPair APlayerMarkerHudElement::GetHeadScreenPosition()
         ShowText(0);
     TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
-    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
     TFLOAT fScaleX = fWidth / pMode->m_iWidth;
     TFLOAT fScaleY = fHeight / pMode->m_iHeight;
     vScreen.x *= fScaleX;
@@ -315,7 +315,7 @@ void APlayerMarkerHudElement::UpdateBob(TINT &a_rValue, TFLOAT a_fUnk)
 
 TBOOL APlayerMarkerHudElement::ClampToScreenX(TINT *a_pValue, TINT a_iUnk)
 {
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     TFLOAT f0, f1;
     pRoot->GetDimensions(f0, f1);
     TINT iValue = *a_pValue;
@@ -336,7 +336,7 @@ TBOOL APlayerMarkerHudElement::ClampToScreenX(TINT *a_pValue, TINT a_iUnk)
 
 TBOOL APlayerMarkerHudElement::ClampToScreenY(TINT *a_pValue, TINT a_iUnk)
 {
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     TFLOAT f0, f1;
     pRoot->GetDimensions(f0, f1);
     TINT iHeight = (TINT)f1;

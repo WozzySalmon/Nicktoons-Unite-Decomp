@@ -92,12 +92,12 @@ void ANickToonsWorldState::OnActivate()
     SetCamera(m_pViewport, g_oTheApp.m_pCameras->GetCurrentCamera());
     if (m_iLevelCompleted == 0 && m_iRestartLevel == 0) {
         m_HUDParams.SetFlags(m_iSavedHudFlags);
-        AGUISystemView::ms_pSingleton->m_iVisibilityMask = 1;
+        AGUISystem::ms_pSingleton->m_uiVisibleMask = 1;
     } else {
         m_HUDParams.SetFlags(0);
-        AGUISystemView::ms_pSingleton->m_iVisibilityMask = 2;
+        AGUISystem::ms_pSingleton->m_uiVisibleMask = 2;
     }
-    ((TGUIScreen *)AGUISystemView::ms_pSingleton->m_pUnk4)->SetPointerVisible(TFALSE);
+    AGUISystem::ms_pSingleton->m_pScreen->SetPointerVisible(TFALSE);
     m_iUnk78 = 0;
     if (AJoinManager::ms_pSingleton->m_oLostDevices.IsEmpty() == TTRUE)
         AJoinManager::ms_pSingleton->JoinAllDevices(0);
@@ -111,7 +111,7 @@ void ANickToonsWorldState::OnDeactivate()
             pUnk->ShowCharacterPicture();
     }
 
-    AGUISystemView::ms_pSingleton->m_iVisibilityMask = 2;
+    AGUISystem::ms_pSingleton->m_uiVisibleMask = 2;
     AVibrationManager::ms_pSingleton->Reset();
     AGameState *pState = AGameStateController::ms_pSingleton->m_pCurrentState;
     if (pState != TNULL) {
@@ -215,10 +215,10 @@ void ANickToonsWorldState::OnResume(AGameState *a_pPreviousState)
     AGameState::OnResume(a_pPreviousState);
     if (m_iLevelCompleted == 0) {
         m_HUDParams.SetFlags(m_iSavedHudFlags);
-        AGUISystemView::ms_pSingleton->m_iVisibilityMask = 1;
+        AGUISystem::ms_pSingleton->m_uiVisibleMask = 1;
     } else {
         m_HUDParams.SetFlags(0);
-        AGUISystemView::ms_pSingleton->m_iVisibilityMask = 2;
+        AGUISystem::ms_pSingleton->m_uiVisibleMask = 2;
     }
     if (m_pViewport != TNULL)
         m_pViewport->m_iUnk178 = 1;

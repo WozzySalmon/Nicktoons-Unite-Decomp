@@ -20,7 +20,7 @@
 #include "game/AHudPlayerIconRow.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/APlayerManager.h"
-#include "game/AGUISystemView.h"
+#include "game/AGUISystem.h"
 #include "game/AHudData.h"
 #include "game/AWorldStateView.h"
 #include "game/ACheatManager.h"

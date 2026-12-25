@@ -11,7 +11,7 @@
 #include "game/AGoddardSaveState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/T2GUIElement.h"
-#include "game/AGUISystemView.h"
+#include "game/AGUISystem.h"
 #include "toshi/T2Locale.h"
 
 AQuestionDialogState::AQuestionDialogState(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TINT a_iUnk84)
@@ -27,7 +27,7 @@ AQuestionDialogState::AQuestionDialogState(TINT a_iText, TINT *a_pAnswer, TINT a
     if (iNumItems > 0) {
         TFLOAT fWidth, fHeight;
         const TFLOAT fScale = 1.0f;
-        T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+        T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
         pRoot->GetDimensions(fWidth, fHeight);
 
         T2GUIElement *pElement = new T2GUIElement();
@@ -136,7 +136,7 @@ void AQuestionDialogState::OnDeactivate()
 void AQuestionDialogState::OnActivate()
 {
     m_pElement->RemoveFromParent();
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pElement);
+    AGUISystem::ms_pSingleton->m_pRootElement->AddChildTail(m_pElement);
     AGameState::OnActivate();
 }
 

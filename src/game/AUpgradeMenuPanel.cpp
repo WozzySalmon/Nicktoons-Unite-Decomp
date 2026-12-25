@@ -20,7 +20,7 @@
 #include "game/AHudPlayerIconRow.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/APlayerManager.h"
-#include "game/AGUISystemView.h"
+#include "game/AGUISystem.h"
 #include "game/AHudData.h"
 #include "game/AWorldStateView.h"
 #include "game/ACheatManager.h"
@@ -189,7 +189,7 @@ TBOOL AUpgradeMenuPanel::ProcessCommand(TINT a_iCommand, const TInputInterface::
 
 void AUpgradeMenuPanel::CreateNameBar()
 {
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     m_pTitleBox = new AGUIFrame(0x646464FF, 0x053C41FF, 1, 0, (const TCHAR **)g_apszFrameStyle);
     pRoot->AddChildTail(m_pTitleBox);
     m_pTitleBox->m_iPivot = m_pTitleBox->m_iAnchor = 4;
@@ -229,7 +229,7 @@ void AUpgradeMenuPanel::CreateNameBar()
 
 void AUpgradeMenuPanel::CreateFrames()
 {
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     TFLOAT fX = 0.0f;
     m_pFrame = new AGUIFrame(0x646464FF, 0xFF, 1, 0, (const TCHAR **)g_apszFrameStyle);
     pRoot->AddChildTail(m_pFrame);

@@ -18,9 +18,9 @@ ALetterBoxHudElement::~ALetterBoxHudElement()
 
 TBOOL ALetterBoxHudElement::OnAttach()
 {
-    AGUIScreenView *pUnk = AGUISystemView::ms_pSingleton->m_pUnk4;
-    TINT iWidth = pUnk->m_iWidth;
-    TINT iHeight = pUnk->m_iHeight;
+    TGUIScreen *pScreen = AGUISystem::ms_pSingleton->m_pScreen;
+    TINT iWidth = pScreen->m_iWidth;
+    TINT iHeight = pScreen->m_iHeight;
     TINT iSize = (TINT)((TFLOAT)iWidth * m_fTopRatio);
     TINT iTop = (iHeight - iSize) >> 1;
     iSize = (TINT)((TFLOAT)iWidth * m_fBottomRatio);
@@ -37,8 +37,8 @@ void ALetterBoxHudElement::OnDetach()
 
 TBOOL ALetterBoxHudElement::Show()
 {
-    AGUIScreenView *pUnk = AGUISystemView::ms_pSingleton->m_pUnk4;
-    m_oListener.Connect(&pUnk->m_oDrawEmitter, this, DrawCallback, 0);
+    TGUIScreen *pScreen = AGUISystem::ms_pSingleton->m_pScreen;
+    m_oListener.Connect(&pScreen->m_oScreenPaintEmitter, this, DrawCallback, 0);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
 }
@@ -59,7 +59,7 @@ TBOOL ALetterBoxHudElement::Draw(void *a_pOwner, TINT *a_pData)
     if (*a_pData == 0)
     {
         TGUIColour oColour(0, 0, 0, 0xFF);
-        TGUIDisplayContext *pContext = ((AGUISystemView *)a_pOwner)->m_pUnkCC;
+        TGUIDisplayContext *pContext = ((TGUIScreen *)a_pOwner)->m_pDisplayContext;
 
         Unk0(pContext, m_oTopBar, oColour);
         Unk0(pContext, m_oBottomBar, oColour);

@@ -13,7 +13,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/AElektronFont.h"
 #include "game/ACollisionManager2.h"
-#include "game/AGUISystemView.h"
+#include "game/AGUISystem.h"
 #include "game/ALevelPieceManager.h"
 #include "toshi/TGUIScreen.h"
 #include "toshi/TInputDeviceKeyboard.h"
@@ -143,7 +143,7 @@ void AAINetworkCreationState::CreateButtons()
         m_apButtons[i]->GetDimensions(fWidth, fHeight);
         fY += fHeight;
         fMaxWidth = TMath::Max(fMaxWidth, fWidth);
-        AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_apButtons[i]);
+        AGUISystem::ms_pSingleton->m_pRootElement->AddChildTail(m_apButtons[i]);
     }
     for (TINT i = 0; i < NUM_BUTTONS; i++) {
         m_apButtons[i]->GetDimensions(fX, fY);
@@ -188,7 +188,7 @@ void AAINetworkCreationState::OnActivate()
     m_iOldNetworkShow = AAINetwork::GetSingleton()->m_oShow.GetInt();
     AAINetwork::GetSingleton()->m_oShow.SetInt(1);
     TUtil::MemSet(m_aPointerButtons, 0, sizeof(m_aPointerButtons));
-    ((TGUIScreen *)AGUISystemView::ms_pSingleton->m_pUnk4)->SetPointerVisible(TTRUE);
+    AGUISystem::ms_pSingleton->m_pScreen->SetPointerVisible(TTRUE);
 
     T2SList<ANTWorldEntity>::Iterator it = ANTEntityManager::ms_pSingleton->m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = ANTEntityManager::ms_pSingleton->m_oEntities.End();
@@ -211,7 +211,7 @@ void AAINetworkCreationState::OnDeactivate()
 TBOOL AAINetworkCreationState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
 {
     TBOOL bHandled = TTRUE;
-    TGUIScreen *pScreen = (TGUIScreen *)AGUISystemView::ms_pSingleton->m_pUnk4;
+    TGUIScreen *pScreen = AGUISystem::ms_pSingleton->m_pScreen;
     if (!pScreen->m_bRolloverUpdated)
         (*(TGUIInputManager **)TStack_Top(&pScreen->m_iInputManagerTop))->DoRolloverUpdate();
 
@@ -271,7 +271,7 @@ TBOOL AAINetworkCreationState::ProcessInput(const TInputInterface::InputEvent *a
             if (a_pInputEvent->m_eEventType == TInputInterface::EVENT_TYPE_GONE_DOWN) {
                 TBOOL bFreeCamera = m_bFreeCamera;
                 m_bFreeCamera = bFreeCamera ^ 1;
-                ((TGUIScreen *)AGUISystemView::ms_pSingleton->m_pUnk4)->SetPointerVisible(bFreeCamera);
+                AGUISystem::ms_pSingleton->m_pScreen->SetPointerVisible(bFreeCamera);
                 if (!m_bFreeCamera) {
                     m_vCameraForward = m_pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
                     m_vCameraForward.NormaliseXZ();
@@ -668,7 +668,7 @@ TBOOL AAINetworkCreationState::PickGround(TVector4 &a_rOut, TVector4 *a_pRayStar
 {
     TVector4 vStart = TVector4::VEC_ZERO;
     TVector4 vDirection = TVector4::VEC_ZERO;
-    TGUIScreen *pScreen = (TGUIScreen *)AGUISystemView::ms_pSingleton->m_pUnk4;
+    TGUIScreen *pScreen = AGUISystem::ms_pSingleton->m_pScreen;
     TVector2 vPointer(pScreen->m_iPointerX, pScreen->m_iPointerY);
 
     if (a_pRayStart)

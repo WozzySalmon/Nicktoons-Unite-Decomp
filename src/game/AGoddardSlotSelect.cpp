@@ -33,7 +33,7 @@ AGoddardSlotSelect::AGoddardSlotSelect()
 
     TFLOAT fWidth, fHeight;
     const TFLOAT fScale = 1.0f;
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
 
     T2GUIElement *pElement = new T2GUIElement();

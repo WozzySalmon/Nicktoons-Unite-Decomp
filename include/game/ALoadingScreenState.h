@@ -35,7 +35,6 @@ public:
     ALevelWorld *m_pOldWorld; // 0x58
 };
 
-// The GUI system is ALetterBoxHudElement.h's AGUISystemView.
 
 // The texture record manager (AApplication.cpp's ATextureLibraryManager, 0x1C bytes).
 // TSingleton is its base (the empty base takes the first 4 bytes): the

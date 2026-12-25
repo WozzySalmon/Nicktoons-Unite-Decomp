@@ -106,7 +106,7 @@ void AInGamePlayerScreen::Open()
     m_iHintText = 3;
 
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x15B);
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     AMenuFont *pTextFont = AMenuFont::ms_pLargeFont;
     m_pMessage = new AGUIFadingText();
     m_pMessage->SetUpText((TINT)pTextFont, wszText, pTextFont->GetWidth(wszText, 1.0f));

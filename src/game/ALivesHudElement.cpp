@@ -55,7 +55,7 @@ void ALivesHudElement::OnDetach()
 
 TBOOL ALivesHudElement::Show()
 {
-    m_oListener.Connect(&AGUISystemView::ms_pSingleton->m_pUnk4->m_oDrawEmitter, this, (TGenericListener::t_Callback)&ALivesHudElement::DrawCallback, 0);
+    m_oListener.Connect(&AGUISystem::ms_pSingleton->m_pScreen->m_oScreenPaintEmitter, this, (TGenericListener::t_Callback)&ALivesHudElement::DrawCallback, 0);
     m_pElement->m_uiFlags |= 1;
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;

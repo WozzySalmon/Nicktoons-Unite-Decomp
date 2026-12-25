@@ -37,7 +37,7 @@ void AInGameMessageScreen::CreateBackground()
     m_pBackdrop->m_iPivot = m_pBackdrop->m_iAnchor = 4;
     m_pBackdrop->m_iColour = 0x3F;
     m_pBackdrop->m_uiFlags |= 1;
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pBackdrop);
+    AGUISystem::ms_pSingleton->m_pRootElement->AddChildTail(m_pBackdrop);
 }
 
 void AInGameMessageScreen::CreateTextBox()

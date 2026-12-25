@@ -32,7 +32,7 @@ AGUIMessagePrompt::AGUIMessagePrompt()
 {
     m_pFont = AMenuFont::ms_pSingleton;
     TFLOAT fWidth, fHeight;
-    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
     TFLOAT fScale = fWidth * AHudData::ms_pSingleton->m_pMessageBox->m_fWidthScale;
     m_pTextBox = new AGUIText();
     m_pTextBox->SetUpText(m_pFont, (const TWCHAR *)L"", fScale);
@@ -64,7 +64,7 @@ void AGUIMessagePrompt::SetMessage(const TWCHAR *a_wszText, TINT a_iBlink)
     pBoxText->m_iHeightDirty = 1;
     TFLOAT fBoxWidth, fBoxHeight;
     m_pTextBox->GetDimensions(fBoxWidth, fBoxHeight);
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     TFLOAT fTextWidth, fTextHeight;
     m_iBlinks = a_iBlink;
     fTextWidth = 0.0f;

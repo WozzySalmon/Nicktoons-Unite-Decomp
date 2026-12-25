@@ -57,7 +57,7 @@ void AScrewHudElement::OnDetach()
 
 TBOOL AScrewHudElement::Show()
 {
-    m_oListener.Connect(&AGUISystemView::ms_pSingleton->m_pUnk4->m_oDrawEmitter, this, (TGenericListener::t_Callback)&AScrewHudElement::DrawCallback, 0);
+    m_oListener.Connect(&AGUISystem::ms_pSingleton->m_pScreen->m_oScreenPaintEmitter, this, (TGenericListener::t_Callback)&AScrewHudElement::DrawCallback, 0);
     for (TINT i = 0; i < 6; i++)
         m_apScrews[i]->m_uiFlags |= 1;
     m_pWire->m_uiFlags |= 1;

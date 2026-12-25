@@ -11,6 +11,8 @@
 #include "toshi/TGUIDisplayContext.h"
 #include "toshi/TGUIColour.h"
 #include "toshi/TGUIRectangle.h"
+#include "game/AGUISystem.h"
+#include "toshi/TGUIScreen.h"
 
 // The black bars above and below the picture during a scripted sequence
 // (OpenBarnyard's HUD/ALetterBoxHudElement.h). This version listens to a
@@ -45,51 +47,6 @@ inline void ALetterBoxHudElement::Unk0(TGUIDisplayContext *a_pContext, const TGU
 {
     a_pContext->Imp_DrawFilledRectangle(a_roRect.m_iX, a_roRect.m_iY, a_roRect.GetRight(), a_roRect.GetBottom(), a_roColour);
 }
-
-// The object at g_pGUISystem+4: the screen dimensions at 0x6C/0x6E
-// and the letterbox event emitter at 0xC0.
-class AGUIScreenView {
-public:
-    // The screen's width as a float (the message box's constructor).
-    TFLOAT GetWidth() const { return m_iWidth; }
-
-    TUINT8 m_aUnk00[0x6C];
-    TINT16 m_iWidth;
-    TINT16 m_iHeight;
-    TUINT8 m_aUnk70[0x50];
-    TGenericEmitter m_oDrawEmitter; // 0xC0
-};
-
-// The object in g_pGUISystem: the GUI manager (as in AGameState.cpp).
-// AGUISystemView.h declares the same object with TUINT32 m_uiVisibilityMask when it is
-// included first; only one definition is active in a translation unit.
-#ifndef GAME_AGUISYSTEMVIEW_H
-class AGUITextureFactory;
-class AGUIRenderObject;
-
-class AGUISystemView {
-public:
-    void Shutdown() __asm__("Shutdown__10AGUISystem");
-
-    TUINT8 m_aUnk00[0x4];
-    AGUIScreenView *m_pUnk4;
-    TUINT8 m_aUnk08[0x30];
-    AGUITextureFactory *m_pUnk38; // 0x38
-    TUINT8 m_aUnk3C[0x30];
-    TINT16 m_iUnk6C;
-    TINT16 m_iUnk6E;
-    TUINT8 m_aUnk70[0x54];
-    // 0xC4: two render objects (ARenderer::RenderGUIObject draws one).
-    AGUIRenderObject *m_apUnkC4[2];
-    TGUIDisplayContext *m_pUnkCC; // 0xCC
-    // Other units (AFrontEndSplashState, AGameState) use the same pointer as
-    // the root T2GUIElement.
-    T2GUIElement *GetRootElement() const { return (T2GUIElement *)m_pUnkCC; }
-    TINT m_iVisibilityMask;                 // 0xD0
-
-    static AGUISystemView *ms_pSingleton __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
-};
-#endif
 
 class ATitleFont {
 public:

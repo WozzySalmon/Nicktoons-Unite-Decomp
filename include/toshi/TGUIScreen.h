@@ -128,6 +128,10 @@ public:
     // The same function (a four-byte one) called with the widget.
     void NotifyDescendantCanFocus(TGUIWidget *a_pWidget) __asm__("NotifyFocusGained__10TGUIScreen");
 
+    // Inline, defined in game/AMessageBoxHudElement.cpp: defined here, its
+    // int-to-float constant would join TGUIScreen.cpp's .rodata.
+    TFLOAT GetWidth() const;
+
     TEmitter<TGUIScreen, TGUIFocusChangeEvent> m_oFocusChangeEmitter; // 0xA8
     TGenericEmitter m_oRolloverEmitter;      // 0xB4
     TGenericEmitter m_oScreenPaintEmitter;   // 0xC0

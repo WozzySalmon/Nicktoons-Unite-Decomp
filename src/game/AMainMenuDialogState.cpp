@@ -27,7 +27,7 @@ AMainMenuDialogState::AMainMenuDialogState(TINT a_iText, TINT *a_pAnswer, TINT a
     if (iNumItems > 0) {
         TFLOAT fWidth, fHeight;
         const TFLOAT fScale = 1.0f;
-        T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+        T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
         pRoot->GetDimensions(fWidth, fHeight);
 
         T2GUIElement *pElement = new T2GUIElement();
@@ -157,7 +157,7 @@ void AMainMenuDialogState::OnActivate()
 {
     m_pPanel->RemoveFromParent();
     m_pElement->RemoveFromParent();
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->AddChildTail(m_pPanel);
     pRoot->AddChildTail(m_pElement);
     AFrontEndState::OnActivate();

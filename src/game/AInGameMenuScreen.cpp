@@ -22,7 +22,7 @@
 #include "game/AHudPlayerIconRow.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/APlayerManager.h"
-#include "game/AGUISystemView.h"
+#include "game/AGUISystem.h"
 #include "game/AHudData.h"
 #include "game/AWorldStateView.h"
 #include "game/ACheatManager.h"
@@ -52,7 +52,7 @@ AInGameMenuScreen::AInGameMenuScreen(AInGameMainMenuState *a_pState, TINT a_iNum
 
     if (a_iNumItems > 0) {
         TFLOAT fWidth, fHeight;
-        T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+        T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
         pRoot->GetDimensions(fWidth, fHeight);
 
         T2GUIElement *pElement = new T2GUIElement();
@@ -197,7 +197,7 @@ void AInGameMenuScreen::RebuildMenu(TINT a_iNumItems)
         delete m_pMenu;
     m_pMenu = TNULL;
     TFLOAT fWidth, fHeight;
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
     if (m_pElement)
         delete m_pElement;

@@ -80,8 +80,8 @@ void AWeaponUpgradeState::OnInsertion()
 
     m_pPanel = new AUpgradeMainPanel(this);
 
-    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
+    AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
+    AGUISystem::ms_pSingleton->m_pRootElement->AddChildTail(m_pPanel);
     m_pPanel->SetDimensions(fWidth, fHeight);
     m_pPanel->Layout();
 
@@ -135,7 +135,7 @@ void AWeaponUpgradeState::OnRemoval()
 
 void AWeaponUpgradeState::OnActivate()
 {
-    AGUISystemView::ms_pSingleton->m_iVisibilityMask = 2;
+    AGUISystem::ms_pSingleton->m_uiVisibleMask = 2;
     AGameState::OnActivate();
     g_oTheApp.SetUnk74(0);
 }
@@ -155,8 +155,8 @@ void AWeaponUpgradeState::ShowUpgradePage()
     m_pPanel = new AUpgradeListsPanel(this);
 
     TFLOAT fWidth, fHeight;
-    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
+    AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
+    AGUISystem::ms_pSingleton->m_pRootElement->AddChildTail(m_pPanel);
     m_pPanel->SetDimensions(fWidth, fHeight);
     m_pPanel->Layout();
     m_pMetalBackground->m_iColour = -1;
@@ -173,8 +173,8 @@ void AWeaponUpgradeState::ShowUndoQuestion()
     m_pPanel = new AUpgradeQuestionPanel(this, T2Locale::ms_pSingleton->GetString(0x152), 2, 0xA);
 
     TFLOAT fWidth, fHeight;
-    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
+    AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
+    AGUISystem::ms_pSingleton->m_pRootElement->AddChildTail(m_pPanel);
     m_pPanel->SetDimensions(fWidth, fHeight * 0.5f);
     m_pPanel->Layout();
     m_iLastPage = 0;
@@ -190,8 +190,8 @@ void AWeaponUpgradeState::ShowKeepQuestion()
     m_pPanel = new AUpgradeQuestionPanel(this, T2Locale::ms_pSingleton->GetString(0x153), 2, 0xA);
 
     TFLOAT fWidth, fHeight;
-    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
+    AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
+    AGUISystem::ms_pSingleton->m_pRootElement->AddChildTail(m_pPanel);
     m_pPanel->SetDimensions(fWidth, fHeight * 0.5f);
     m_pPanel->Layout();
     m_iLastPage = 1;
@@ -207,8 +207,8 @@ void AWeaponUpgradeState::ShowSavingPage()
     m_pPanel = new AUpgradeSavingPanel(this);
 
     TFLOAT fWidth, fHeight;
-    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
+    AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
+    AGUISystem::ms_pSingleton->m_pRootElement->AddChildTail(m_pPanel);
     m_pPanel->SetDimensions(fWidth, fHeight);
     m_pPanel->Layout();
     m_pMetalBackground->m_iColour = -1;
@@ -224,8 +224,8 @@ void AWeaponUpgradeState::ShowGoddardPage(TINT a_iUnk)
     m_pPanel = new AUpgradeSavePanel(this, a_iUnk);
 
     TFLOAT fWidth, fHeight;
-    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
+    AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
+    AGUISystem::ms_pSingleton->m_pRootElement->AddChildTail(m_pPanel);
     m_pPanel->SetDimensions(fWidth, fHeight);
     m_pPanel->Layout();
     m_pMetalBackground->m_iColour = -1;

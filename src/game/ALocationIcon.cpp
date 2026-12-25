@@ -62,7 +62,7 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     m_iAnchor = iZero;
     m_iPivot = 4;
     SetArrowAngle(0.0f);
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(this);
+    AGUISystem::ms_pSingleton->m_pRootElement->AddChildTail(this);
     m_uiFlags &= ~1u;
 }
 
@@ -149,7 +149,7 @@ void ALocationIcon::PlaceAtScreenEdge()
     }
     TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
-    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
     TFLOAT fScaleX = fWidth / (TFLOAT)((TINT *)pMode)[0];
     TFLOAT fScaleY = fHeight / (TFLOAT)((TINT *)pMode)[1];
     vScreen.x *= fScaleX;

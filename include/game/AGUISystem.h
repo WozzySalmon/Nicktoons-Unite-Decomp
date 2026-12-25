@@ -24,8 +24,7 @@ class T2GUIElement;
 // that draw it, and the root of the HUD's GUI elements. Its constructor
 // keeps the pooled strings "ParkManager" and "Start", as in OpenBarnyard.
 // Not a TTask here: the application calls Init, Update and Shutdown. The
-// code is in src/game/AGUISystem.cpp; the other units still see it through
-// AGUISystemView (game/AGUISystemView.h, game/ALetterBoxHudElement.h).
+// code is in src/game/AGUISystem.cpp.
 class AGUISystem : public TSingleton<AGUISystem> {
 public:
     // Two arrays of 8-byte items that nothing in this unit fills.

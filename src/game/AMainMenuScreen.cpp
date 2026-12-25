@@ -7,7 +7,7 @@
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSaveState.h"
 #include "game/AGoddardSlotSelect.h"
-#include "game/AGUISystemView.h"
+#include "game/AGUISystem.h"
 #include "game/AHudData.h"
 #include "game/AMusicManager.h"
 #include "game/T2GUIElement.h"
@@ -23,7 +23,7 @@ AMainMenuScreen::AMainMenuScreen(AFrontEndMainMenuState *a_pState, TINT a_iNumIt
     if (a_iNumItems != 0) {
         TFLOAT fWidth, fHeight;
         const TFLOAT fScale = 1.0f;
-        T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+        T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
         pRoot->GetDimensions(fWidth, fHeight);
 
         T2GUIElement *pElement = new T2GUIElement();
@@ -56,7 +56,7 @@ void AMainMenuScreen::RebuildMenu(TINT a_iNumItems)
 
     TFLOAT fWidth, fHeight;
     const TFLOAT fScale = 1.0f;
-    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
 
     m_pMenu = new AGUIMenu(a_iNumItems, m_pElement, 4, 4, 0xFF, -1, 10.0f, fWidth, fHeight);
     m_pMenu->SetMargins(0.9f, fScale);

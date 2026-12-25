@@ -12,7 +12,7 @@
 #include "game/T2GUITextBox.h"
 #include "game/ARandom.h"
 #include "game/AMenuFont.h"
-#include "game/AGUISystemView.h"
+#include "game/AGUISystem.h"
 #include "game/ANickToonsWorldState.h"
 #include "toshi/T2Locale.h"
 
@@ -61,7 +61,7 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     m_iResult = 13;
     m_iLeaving = 0;
 
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     // The margin comes from the screen height before scaling (0.05f is the

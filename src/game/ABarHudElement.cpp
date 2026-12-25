@@ -162,8 +162,8 @@ void ABarHudElement::OnDetach()
 
 TBOOL ABarHudElement::Show()
 {
-    AGUIScreenView *pUnk = AGUISystemView::ms_pSingleton->m_pUnk4;
-    m_oListener.Connect(&pUnk->m_oDrawEmitter, this, DrawCallback, 0);
+    TGUIScreen *pScreen = AGUISystem::ms_pSingleton->m_pScreen;
+    m_oListener.Connect(&pScreen->m_oScreenPaintEmitter, this, DrawCallback, 0);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
 }
@@ -183,7 +183,7 @@ TBOOL ABarHudElement::Draw(void *a_pOwner, TINT *a_pData)
 {
     if (*a_pData != 0)
         return TTRUE;
-    TGUIDisplayContext *pContext = ((AGUISystemView *)a_pOwner)->m_pUnkCC;
+    TGUIDisplayContext *pContext = ((TGUIScreen *)a_pOwner)->m_pDisplayContext;
     if (m_iFlashing == 1 && m_iShown == 1)
         UpdateFlash();
     if (m_iFadingOut == 1)

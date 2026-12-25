@@ -63,7 +63,7 @@ void AWeaponUpgradeInfoState::OnInsertion()
     AGameState::OnInsertion();
 
     TFLOAT fWidth, fHeight;
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
 
     m_pText = new T2GUITextBox();

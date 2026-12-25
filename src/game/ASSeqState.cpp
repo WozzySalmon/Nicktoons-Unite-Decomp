@@ -113,7 +113,7 @@ void ASSeqState::OnInsertion()
     AWorldStateView::ms_pSingleton->HideMessage();
     m_iSavedHudFlags = m_HUDParams.m_uiFlags;
     TFLOAT fWidth, fHeight;
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
     m_oTimer.SetAttachment(7, 7);
     m_oTimer.Unk7F2AC9D8(fWidth, fHeight * 0.125f);
@@ -136,7 +136,7 @@ void ASSeqState::OnInsertion()
     AGameState::OnInsertion();
 
     m_pPrompt = new AGUIMessagePrompt;
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPrompt);
+    AGUISystem::ms_pSingleton->m_pRootElement->AddChildTail(m_pPrompt);
     m_pPrompt->m_uiFlags &= ~1u;
     m_pPrompt->GetTransform().SetTranslation(0.0f, 64.0f);
     APlayerManager::ms_pSingleton->m_oColourMarkers.ShowAll(0);
@@ -196,7 +196,7 @@ void ASSeqState::OnActivate()
 {
     AGameState::OnActivate();
     m_HUDParams.SetFlags(0x20);
-    AGUISystemView::ms_pSingleton->m_iVisibilityMask = 8;
+    AGUISystem::ms_pSingleton->m_uiVisibleMask = 8;
     SetVibrationDisabled(1);
 }
 

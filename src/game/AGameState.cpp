@@ -231,7 +231,7 @@ void AGameState::OnInsertion()
     m_pRectangle->m_oPicture.m_iColour = 0;
     m_pRectangle->SetEnabled(TFALSE);
     m_pRectangle->m_uiFlags &= ~1;
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pRectangle);
+    AGUISystem::ms_pSingleton->m_pRootElement->AddChildTail(m_pRectangle);
 
     if (AHudElementManager::IsSingletonCreated()) {
         m_pMessageBox = new AMessageBoxHudElement();

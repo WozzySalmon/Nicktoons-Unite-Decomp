@@ -4,7 +4,7 @@
 
 #include <new>
 #include "game/AGameState.h"
-#include "game/AGUISystemView.h"
+#include "game/AGUISystem.h"
 #include "game/AGUIGameHudChange.h"
 
 // The HUD parameters (a class of its own here: it has its own source file
@@ -25,7 +25,7 @@ AHUDParams::~AHUDParams()
 
 void AHUDParams::Apply()
 {
-    AGUISystemView::ms_pSingleton->ApplyHUDParams();
+    AGUISystem::ms_pSingleton->ApplyHUDParams();
 }
 
 void AHUDParams::Remove()

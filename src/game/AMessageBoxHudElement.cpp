@@ -63,6 +63,11 @@ TColor g_oMessageBoxTextColour = 0x00FF00FF;
 
 TColor g_oMessageBoxBackColour = 0x7F;
 
+inline TFLOAT TGUIScreen::GetWidth() const
+{
+    return m_iWidth;
+}
+
 // The message box (include/game/AMessageBoxHudElement.h).
 AMessageBoxHudElement::AMessageBoxHudElement()
     : AHudElement(0x40), m_iShown(0), m_fWidth(0.0f), m_fTextY(50.0f)
@@ -72,7 +77,7 @@ AMessageBoxHudElement::AMessageBoxHudElement()
     m_pText = TNULL;
     m_pFont2C4 = AMenuFont::ms_pSingleton;
     m_pFont2C8 = AMenuFont::ms_pMediumFont;
-    m_fWidth = AGUISystemView::ms_pSingleton->m_pUnk4->GetWidth() * AHudData::ms_pSingleton->m_pMessageBox->m_fWidthScale;
+    m_fWidth = AGUISystem::ms_pSingleton->m_pScreen->GetWidth() * AHudData::ms_pSingleton->m_pMessageBox->m_fWidthScale;
 }
 
 AMessageBoxHudElement::~AMessageBoxHudElement()
@@ -94,7 +99,7 @@ void AMessageBoxHudElement::FindSections()
 
 void AMessageBoxHudElement::Create(const TWCHAR *a_wszTitle, const TWCHAR *a_wszText, TINT a_iUnk)
 {
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     m_fWidth = fWidth * AHudData::ms_pSingleton->m_pMessageBox->m_fWidthScale;
@@ -344,7 +349,7 @@ void AMessageBoxHudElement::ScalePiece(AMessageBoxPiece *a_pPiece, TFLOAT a_fSca
 
 void AMessageBoxHudElement::AttachPiece(AMessageBoxPiece a_oPiece)
 {
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     a_oPiece.m_pElement->RemoveFromParent();
     a_oPiece.m_pElement->SetAttachment(0, 4);
     pRoot->AddChildTail(a_oPiece.m_pElement);
@@ -353,7 +358,7 @@ void AMessageBoxHudElement::AttachPiece(AMessageBoxPiece a_oPiece)
 
 void AMessageBoxHudElement::AttachBack(AMessageBoxBack a_oBack)
 {
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     a_oBack.m_pElement->RemoveFromParent();
     a_oBack.m_pElement->SetAttachment(0, 4);
     pRoot->AddChildTail(a_oBack.m_pElement);
@@ -394,7 +399,7 @@ void AMessageBoxHudElement::SetText(const TWCHAR *a_wszText, TINT a_iPriority)
 
     AHudMessageBoxData *pHud = AHudData::ms_pSingleton->m_pMessageBox;
     TFLOAT fScreenWidth, fScreenHeight;
-    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
+    AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fScreenWidth, fScreenHeight);
     m_fTextY = 50.0f;
 
     switch (a_iPriority) {
@@ -453,7 +458,7 @@ void AMessageBoxHudElement::UpdateTitleSize()
     m_fTitleWidth = fWidth;
 
     TFLOAT fScreenWidth, fScreenHeight;
-    AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
+    AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fScreenWidth, fScreenHeight);
     m_fTitleX = fScreenWidth * 0.5f;
     m_fTitleY = fScreenHeight - fHeight - m_fTextY - AHudData::ms_pSingleton->m_pMessageBox->m_fTop;
     m_pTitle->SetTransform(m_fTitleX, m_fTitleY, 0.0f);
@@ -498,8 +503,8 @@ void AMessageBoxHudElement::OnDetach()
 
 TBOOL AMessageBoxHudElement::Show()
 {
-    AGUIScreenView *pScreen = AGUISystemView::ms_pSingleton->m_pUnk4;
-    m_oListener.Connect(&pScreen->m_oDrawEmitter, this, EventCallback, 0);
+    TGUIScreen *pScreen = AGUISystem::ms_pSingleton->m_pScreen;
+    m_oListener.Connect(&pScreen->m_oScreenPaintEmitter, this, EventCallback, 0);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
 }

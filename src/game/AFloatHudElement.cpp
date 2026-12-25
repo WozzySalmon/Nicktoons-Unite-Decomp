@@ -64,7 +64,7 @@ void AFloatHudElement::OnDetach() {}
 
 TBOOL AFloatHudElement::Show()
 {
-    m_oListener.Connect(&((AGUISystemView *)AGUISystemView::ms_pSingleton)->m_pUnk4->m_oDrawEmitter,
+    m_oListener.Connect(&AGUISystem::ms_pSingleton->m_pScreen->m_oScreenPaintEmitter,
                         this, DrawCallback, 0);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;

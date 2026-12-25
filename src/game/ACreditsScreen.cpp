@@ -5,7 +5,7 @@
 #include "game/AFrontEndMainMenuState.h"
 #include "game/ACreditsLine.h"
 #include "game/AMenuFont.h"
-#include "game/AGUISystemView.h"
+#include "game/AGUISystem.h"
 #include "game/AMusicManager.h"
 #include "toshi/T2Locale.h"
 #include "game/T2GUIElement.h"
@@ -69,7 +69,7 @@ void ACreditsScreen::Open()
     TFLOAT fWidth, fHeight;
     g_pT2GUI->m_pRootElement->GetDimensions(fWidth, fHeight);
 
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     TFLOAT fRootWidth, fRootHeight;
     pRoot->GetDimensions(fRootWidth, fRootHeight);
 

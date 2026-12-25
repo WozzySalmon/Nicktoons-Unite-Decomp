@@ -260,14 +260,14 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
     }
     if (m_bRenderWorld != 0) {
         TBOOL bGUI = TTRUE;
-        if (AGUISystemView::ms_pSingleton == TNULL)
+        if (AGUISystem::ms_pSingleton == TNULL)
             bGUI = TFALSE;
         if (bGUI) {
             RenderGUIObject(0, a_fDeltaTime);
             if (iMovie == 0)
                 Unk7F056808(a_fDeltaTime);
             TBOOL bUnk = TTRUE;
-            if (*(TINT *)((TUINT8 *)AGUISystemView::ms_pSingleton->m_pUnk4 + 0x144) == 0)
+            if (*(TINT *)((TUINT8 *)AGUISystem::ms_pSingleton->m_pScreen + 0x144) == 0)
                 bUnk = TFALSE;
             if (bUnk)
                 RenderGUIObject(1, a_fDeltaTime);
@@ -478,7 +478,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
 // Draws one of the GUI manager's render objects (a_iIndex picks it).
 void ARenderer::RenderGUIObject(TINT a_iIndex, TFLOAT)
 {
-    AGUIRenderObject *pObject = AGUISystemView::ms_pSingleton->m_apUnkC4[a_iIndex];
+    AGUIRenderObject *pObject = AGUISystem::ms_pSingleton->m_apRenderObjects[a_iIndex];
     TViewport *pViewport = pObject->GetViewport();
     TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
     TRenderContext *pOld = pRenderer->GetCurrentContext();

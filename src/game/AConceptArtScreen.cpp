@@ -7,7 +7,7 @@
 #include "game/AGoddardSaveState.h"
 #include "game/AGUIMenu.h"
 #include "game/AButtonHintRow.h"
-#include "game/AGUISystemView.h"
+#include "game/AGUISystem.h"
 #include "game/AHudData.h"
 #include "game/AMusicManager.h"
 
@@ -45,7 +45,7 @@ void AConceptArtScreen::Update(TFLOAT a_fDeltaTime)
 
 void AConceptArtScreen::CreateCaption(AButtonHintTexts a_oText)
 {
-    T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     AButtonHintRow *pCaption = new AButtonHintRow(a_oText, AHudData::ms_pSingleton->m_pMenu->m_fHintScale);
     m_pCaption = pCaption;
     pCaption->m_iAnchor = 7;

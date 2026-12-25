@@ -16,17 +16,9 @@
 #include "game/ASoundManager.h"
 #include "game/AApplication.h"
 #include "game/AFrontEndMainMenuState.h"
+#include "game/AGUISystem.h"
 
 // The classes AFrontEndSplashState uses, with only what it uses.
-
-// The GUI system (as in AGameState.cpp).
-class AGUISystemView {
-public:
-    TUINT8 m_aUnk00[0xCC];
-    T2GUIElement *m_pUnkCC; // 0xCC
-
-    static AGUISystemView *ms_pSingleton __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
-};
 
 // The input map manager (AApplication.cpp's AInputMapManagerView).
 class AInputMapManagerView {
@@ -150,7 +142,7 @@ void AFrontEndSplashState::OnActivate()
 
     m_pText->RemoveFromParent();
     // The parent is read before the stores: a local.
-    T2GUIElement *pParent = AGUISystemView::ms_pSingleton->m_pUnkCC;
+    T2GUIElement *pParent = AGUISystem::ms_pSingleton->m_pRootElement;
     m_pText->m_iPivot = m_pText->m_iAnchor = 7;
     pParent->AddChildTail(m_pText);
 }

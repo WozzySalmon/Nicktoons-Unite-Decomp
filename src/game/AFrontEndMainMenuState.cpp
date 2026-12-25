@@ -14,7 +14,7 @@
 #include "game/AFrontEndPreLevelMovieState.h"
 #include "game/AFrontEndSplashState.h"
 #include "game/AGoddardSaveState.h"
-#include "game/AGUISystemView.h"
+#include "game/AGUISystem.h"
 #include "game/AJoinManager.h"
 #include "game/AMusicManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -162,7 +162,7 @@ void AFrontEndMainMenuState::OnActivate()
     m_pPlasma->SetDimensions(fWidth, fHeight);
     pRoot->AddChildHead(m_pPlasma);
     m_pPlasma->Tick(0.0f);
-    AGUISystemView::ms_pSingleton->m_uiVisibilityMask = 0xF;
+    AGUISystem::ms_pSingleton->m_uiVisibleMask = 0xF;
     PrintMemInfo("FE", TNULL);
     m_iStopsSounds = 1;
 }
