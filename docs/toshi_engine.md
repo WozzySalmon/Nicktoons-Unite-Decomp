@@ -436,10 +436,19 @@ purpose isn't clear. The middleware units aren't counted.
   symbol can also be named in `config/GNOE78/config.yml` (its relocation
   overrides): a rename has to change it there too, or objdiff compares with the
   old name.
-- **Partial copies:** a class ending in `View` is a second, partial declaration
-  of a real one, from when that class wasn't known. Its offsets show which
-  (often 0x10 less: the real object starts 0x10 before its entity). Prefer the
-  real class when its header can be included.
-- Two files may declare one label with different types; under a real name that
-  becomes an error. Give the odd one its own C++ name and keep the label:
-  `extern void *g_pGruntData __asm__("g_pGruntData");`.
+- **No partial copies:** a second declaration of a class with only the members
+  one file reads (they were called `...View`) hides what the object is. They are
+  all replaced; don't add new ones. To find the real class, match the offsets
+  against the class list (an enemy's object starts 0x10 before its entity, so
+  its offsets are 0x10 less than the entity pointer suggests), and the size
+  against the `new` that makes it.
+- **One declaration:** a function or global that several files use is declared
+  in one header, under the name it has in `symbols.txt`. An `__asm__("...")` name is
+  only for a symbol that is still an address, a second overload of a C function,
+  or a vtable slot that shares another class's function.
+- **Nintendo's SDK** (`include/dolphin/`): `GX...`, `OS...`, `CARD...` and the
+  like are named in `symbols.txt` from what their code does (each GX function
+  writes its own graphics registers). `atoi` and `atol` are the same code, so
+  those two keep their addresses.
+- **An unused argument** still needs a type and a name: read them from the other
+  classes' versions of the function, or from what the callers pass.

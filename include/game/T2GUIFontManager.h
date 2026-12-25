@@ -52,8 +52,8 @@ public:
     static void CreateFontFromResource(T2GUIFontResource *a_pResource);
     static TBOOL DestroyFontRefs(T2GUIFontResource *a_pResource);
 
-    static T2GUIFontResource s_fontresources[1] __asm__("lbl_80133530");
-    static T2GUIFontRef s_fontrefs[16] __asm__("lbl_801336F8");
+    static T2GUIFontResource s_fontresources[1];
+    static T2GUIFontRef s_fontrefs[16];
 };
 
 #endif

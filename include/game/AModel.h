@@ -53,8 +53,7 @@ public:
     TINT m_iIsFromFile;                     // 0x50
 };
 
-// The reference vector's Size() is the template instance AApplication.o
-// offers; the entry's users call it out of line.
-template <> TINT T2DynamicVector<TRef<AModelInstance> >::Size() const __asm__("fn_7F00625C");
+// Its copy is in AApplication's unit; the entry's users call it out of line.
+template <> TINT T2DynamicVector<TRef<AModelInstance> >::Size() const;
 
 #endif

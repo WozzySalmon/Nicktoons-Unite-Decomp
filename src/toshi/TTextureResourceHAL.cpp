@@ -15,9 +15,6 @@
 #include "toshi/TVector3.h"
 #include "dolphin/gx.h"
 
-// DMA and the GX calls this unit makes; address names, as no Toshi
-// decompilation gives them one.
-
 void TTextureResourceHAL::Destruct(TINT a_iFlag)
 {
     if (!(m_uiFlags & 0x08000000)) {

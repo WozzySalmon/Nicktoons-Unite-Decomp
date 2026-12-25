@@ -16,7 +16,7 @@ public:
     virtual ~AGUISoundFactory();
 
     virtual TINT16 GetSoundID(const PPropertyName &a_rcName);
-    virtual TINT16 Unknown_0x18(const PPropertyName &a_rcName) __asm__("fn_7F035914");
+    virtual TINT16 Unknown_0x18(const PPropertyName &a_rcName);
     virtual PPropertyName Unknown_0x1C();
 
     // A sound: its name and ID. The lookups search with a key built from

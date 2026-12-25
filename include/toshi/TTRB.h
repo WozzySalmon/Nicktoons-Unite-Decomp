@@ -85,9 +85,9 @@ public:
     static TUINT32 GetSymbolTableSize(TUINT32 a_uiCount);
 
     // The defaults SetMemoryFunctions gets in the constructor.
-    static t_MemoryFuncAlloc s_cbDefAllocator __asm__("lbl_80196054");
-    static t_MemoryFuncDealloc s_cbDefDeallocator __asm__("lbl_80196058");
-    static void *s_pDefAllocatorUserData __asm__("lbl_8019605C");
+    static t_MemoryFuncAlloc s_cbDefAllocator;
+    static t_MemoryFuncDealloc s_cbDefDeallocator;
+    static void *s_pDefAllocatorUserData;
 
     TTSFI m_oTTSFI;                       // 0x0
     TUINT32 m_uiUnk;                      // 0x1A8

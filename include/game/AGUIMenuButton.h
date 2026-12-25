@@ -71,7 +71,7 @@ public:
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
-    virtual void Highlight() __asm__("fn_7F2119B4");
+    virtual void Highlight();
     virtual void Unhighlight();
     virtual void UpdateEntry(TFLOAT a_fDeltaTime);
     virtual void SetEnabled(TBOOL a_bEnabled);

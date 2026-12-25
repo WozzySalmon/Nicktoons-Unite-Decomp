@@ -139,7 +139,7 @@ public:
     virtual void ResetParameters();
     virtual TGUIWidget *Clone() const = 0; // slot 14, pure in this game
     // Sets the unknown flag at 0x90 of the widget and its descendants.
-    virtual void Unknown_0x40() __asm__("fn_7F271FAC");
+    virtual void Unknown_0x40();
     virtual TBOOL ManagesChildren() const;
     virtual TBOOL AllowsChildren() const;
     virtual TBOOL AcceptsFocus() const;
@@ -195,7 +195,7 @@ public:
     TBOOL IsDescendantOf(const TGUIWidget *a_pWidget) const;
     TGUIWindow *GetWindow();
     TGUIScreen *GetScreen();
-    void Unknown_0x40Children() __asm__("fn_7F274BD0");
+    void Unknown_0x40Children();
     // Calls the callbacks on the widget and its descendants; the real
     // functions are plain ones (r3 the widget, r4 the user data).
     void RecurseTree(t_RecurseCallback a_fnPre, t_RecurseCallback a_fnPost, t_RecurseCallback a_fnFilter,

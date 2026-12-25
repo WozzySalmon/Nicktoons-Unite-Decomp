@@ -114,7 +114,7 @@ static inline TMatrix44 Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_r
     return oResult;
 }
 
-AConsoleVar cvJimmyRunspeed("jimmy_runspeed", 3.0f) __asm__("lbl_801273A4");
+AConsoleVar cvJimmyRunspeed("jimmy_runspeed", 3.0f);
 
 // The gear's charged colour (Jimmy's own colour table entry).
 struct TJimmyColour {
