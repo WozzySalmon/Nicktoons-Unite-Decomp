@@ -12,6 +12,9 @@ Both functions are custom render callbacks of a `TModelInstance`
   of its own that nothing uses as an address, so it gets r0. It gets r9 only when it
   shares its variable with the next material: one `void *` holding first the material,
   then its texture. That verifies, but isn't natural, so it isn't written.
+- **The PS2 version** (`0x170140`-`0x170218` in SLUS_212.84) has the next material in t1 and
+  its texture in v0 (`lw v0,16(t1); sw v0,20(s0)`): two variables. So the shared `void *`
+  isn't what the original had.
 - **Tried (about 25,000 versions by Astra and Claude):** setters and getters by
   value and reference, null-checked getters, arrays, handles and unions for the two
   tables, loops over the stages, pointer walks, no-effect statements alone and in pairs.

@@ -56,6 +56,8 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
 - `tools/manyvar.py UNIT PRELUDE TARGET VARIANTS` compiles thousands of versions
   of one function in seconds (as free functions in one file): write a small
   script that prints every combination of helpers, locals and statements.
+- `tools/ps2/` compares a function with the PS2 version of the game (same source, other
+  compiler): it can decide between versions that all match here (`tools/ps2/README.md`).
 - `tools/branchscan.py [UNIT [FUNC]]` finds branches that land on another
   instruction than the original's (different logic: a missing `else`).
 - `tools/inlinemut.py UNIT FUNC` rewrites the inline functions a function calls;

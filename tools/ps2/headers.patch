@@ -1,0 +1,43 @@
+--- a/game/AParticleQuadBatch.h
++++ b/game/AParticleQuadBatch.h
+@@ -36,6 +36,7 @@
+ // fn_7F21BF6C. Four vertices per quad. The code is in game/AParticleQuadBatch.cpp.
+ // The particle manager's material entries (AParticleMaterialNode) hold one at 0x18;
+ // it starts as an unlinked list node with everything else cleared.
++struct TUnkPS2Colour { TUINT32 v; void operator=(TUINT32 a_uiValue) { v = a_uiValue; } };
+ struct AParticleQuadBatch : public TNodeList<AParticleQuadBatch>::TNode {
+     AParticleQuadBatch()
+         : m_pMesh(TNULL), m_uiNumVertices(0), m_uiNumIndices(0), m_pIndices(TNULL), m_pPositions(TNULL),
+@@ -56,7 +57,7 @@
+ 
+     // Sets vertex a_iVertex's colour (the particle writers only match with
+     // the writes in an inline; the name is a guess).
+-    void SetColour(TINT a_iVertex, TUINT32 a_uiColour) { m_pColours[a_iVertex] = a_uiColour; }
++    void SetColour(TINT a_iVertex, TUnkPS2Colour a_rColour) { m_pColours[a_iVertex] = a_rColour; }
+     // Vertex a_iVertex's texture coordinates (the name is a guess).
+     TVector2 &GetUV(TINT a_iVertex) { return m_pUVs[a_iVertex]; }
+     // How many vertices a_iQuads quads take (the name is a guess).
+@@ -85,10 +86,10 @@
+     ASysMesh *m_pMesh;                 // 0xC
+     TUINT m_uiNumVertices;             // 0x10
+     TUINT m_uiNumIndices;              // 0x14
+-    ASysMesh::LockBuffer m_oLockBuffer; // 0x18
++    TUINT8 m_aLockBuffer[0x28]; // PS2: 8 bytes smaller
+     AParticleQuadIndex *m_pIndices;     // 0x48
+     TVector3 *m_pPositions;            // 0x4C: four vertices per quad
+-    TUINT *m_pColours;                 // 0x50
++    TUnkPS2Colour *m_pColours;                 // 0x50
+     TVector2 *m_pUVs;                  // 0x54
+ };
+ // The particle manager's AParticleManager::GetBatch (the view is the
+--- a/game/TPagedArrayBlocks.h
++++ b/game/TPagedArrayBlocks.h
+@@ -237,7 +237,7 @@
+ };
+ 
+ typedef TPagedArray<TVector4, TUnkVec4PageSize> TUnkVec4Pages;
+-typedef TPagedArray<TUINT32, TUnkColourPageSize> TUnkColourPages;
++typedef TPagedArray<TUnkPS2Colour, TUnkColourPageSize> TUnkColourPages;
+ typedef TPagedArray<TFLOAT, TUnkFloatPageSize> TUnkFloatPages;
+ typedef TPagedArray<TUINT8, TUnkBytePageSize> TUnkBytePages;
+ 

@@ -3,47 +3,53 @@
 Everything in the unit matches except `Render`. (The unit's older notes are in
 [`docs/archive/unit_notes.md`](../../archive/unit_notes.md).)
 
-## Render: matches with unused code that can't be told apart
+## Render: matches with unused code whose exact wording can't be known
 
-The source below is exact (342 of 342 instructions, same constants), but two of
-its lines are a stand-in. The original read `m_oFrames[i]`, compared it with 1
-(`cmpwi r0,1`) and used nothing of it, right before
-`GetFrameUVs(..., 0, 0)`. Something was worked out there from the particle's
-frame, and its result was never used. Astra (gpt-6.3) found 690 exact versions
-on 2026-12-24, in at least two different families:
+The source below is exact on the GameCube (342 of 342 instructions, same constants) and in the
+PS2 version of the game (417 of 417, [`tools/ps2`](../../../tools/ps2/README.md)), but five of
+its lines are a stand-in: something was worked out from the particle and its result
+was never used, so both compilers threw it away.
 
-- the next frame, with one arm from the age: `iFrame = m_oFrames[i] == 1 ? iFrame :
-  (m_oFrames[i] + 1) % 4`; the tests `== 1`, `< 2`, `> 1`, the steps 1, 2, 3
-  and several factors (2.9f, 3.9f) all match;
-- three corner offsets turned by the frame: `if (iFrame != 1) { a1 = (iFrame + 1) % 4;
-  a2 = (iFrame + 2) % 4; a3 = (iFrame + 3) % 4; }`, with a reference to
-  `m_oAges` taken at the loop's start.
+The two versions left different traces of it, and the PS2's say more. Astra's 690
+GameCube-exact versions of 2026-12-24 (a next frame with `% 4`, turned corner offsets) have
+neither of the last two points below; none of those kinds is exact on the PS2. What the
+original had, in this order:
 
-By the project's rule (CLAUDE.md, `DEADCODE`) none of them is written. No version
-that uses the result matched. What is certain:
+1. The particle's age (`m_oAges[i]`), read before the frame (both versions: the order of the
+   addresses set up before the loop).
+2. After `iVertex = j * 4` and before the frame is read: `i` turned into a float. The PS2 has no
+   instruction for an unsigned number, so it tests the sign bit with a branch, which leaves no
+   instruction once its two sides are gone. Without it the frame's code starts in another order
+   (PS2: 8 differ).
+3. The frame, `m_oFrames[i]`, in a `TUINT` of its own, and a test `== 1` on it (GameCube:
+   `cmpwi r0,1`; PS2: `li a1,1`, which rules out `< 2` and `> 1`).
+4. A second use of the frame in one of the test's arms, again as a float: that puts the PS2's frame
+   value in v0 (without it: 13 differ). A test `uiFrame < 0` does the same, but is less likely.
 
-- The shape is AMilkParticles' `Render`. Outside: `uiVerticesLeft`, `iDone`, `i` in that
-  order.
-- The unused code had a signed `% 4`: its rounding step reads the
-  variable again, so the compiler's early clean-up can't remove it. With `& 3` it
-  goes too early, the loop is shorter, and `1.0f` moves out of the loop.
-- `m_oAges` was read before `m_oFrames` in the loop (the order of the two
-  addresses in the frame).
+480 of 20,520 short versions of that shape are exact on both, with different meanings (what is
+added, the arms, the factors), so by the project's rule (CLAUDE.md, `DEADCODE`) none of them is
+written without the owner's decision.
+
+Also shown by the PS2 version: `iVertex` is declared at the top of the function, one `TUINT16`
+holds first the batch's free vertices and at the end the written ones, and
+`GetFreeVertices` returns a `TUINT`.
 
 The source in the repo is still an older shape (76%): the right shape without the
-two lines scores lower in objdiff, because an address and a constant move.
+stand-in scores lower in objdiff, because an address and a constant move.
 
 ```cpp
+// In AParticleQuadBatch (the name is a guess):
+//     TUINT GetFreeVertices() const { return m_pMesh->m_uiMaxVertices - m_uiNumVertices; }
 void ASmokeParticles::Render()
 {
     if (m_uiUnk2 == 0)
         return;
     TINT iSize;
+    TINT iVertex;
     TUINT16 uiVerticesLeft = AParticleQuadBatch::GetQuadVertices(m_uiUnk2);
     TINT iDone = 0;
     TUINT i = 0;
     TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
-
     do {
         TINT iMin = GetDataSize(1);
         AParticleQuadBatch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iMin, m_iUnk24);
@@ -51,7 +57,8 @@ void ASmokeParticles::Render()
             iDone = 1;
             continue;
         }
-        iSize = ((pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices) >> 2) & 0x3FFF;
+        TUINT16 uiVertices = pBatch->GetFreeVertices();
+        iSize = uiVertices / 4;
         if (iSize == 0)
             return;
         if (iSize + (TINT)i >= (TINT)m_uiUnk2) {
@@ -60,13 +67,17 @@ void ASmokeParticles::Render()
         }
         uiVerticesLeft -= AParticleQuadBatch::GetQuadVertices(iSize);
         for (TINT j = 0; j < iSize; j++) {
-            TINT iVertex = j * 4;
+            iVertex = j * 4;
             TINT iVertex1 = iVertex + 1;
             TINT iVertex2 = iVertex + 2;
             TINT iVertex3 = iVertex + 3;
-            // The next two lines are a stand-in: nothing uses iFrame.
-            TUINT8 iFrame = m_oAges[i] * 3.9f;
-            iFrame = m_oFrames[i] == 1 ? iFrame : (m_oFrames[i] + 1) % 4;
+            // The next five lines are a stand-in: nothing uses fValue.
+            TFLOAT fValue = m_oAges[i] + i;
+            TUINT uiFrame = m_oFrames[i];
+            if (uiFrame == 1)
+                fValue = uiFrame;
+            else
+                fValue = (fValue + uiFrame) * 0.25f;
             GetFrameUVs(&pBatch->GetUV(iVertex1), &pBatch->GetUV(iVertex3), &pBatch->GetUV(iVertex), &pBatch->GetUV(iVertex2), 0, 0);
             TVector2 vFirst = pBatch->GetUV(iVertex);
             pBatch->GetUV(iVertex).Lerp(pBatch->GetUV(iVertex1), m_oFrameTimes[i]);
@@ -88,7 +99,8 @@ void ASmokeParticles::Render()
             pBatch->m_pPositions[iVertex3].Add(vCorner3.AsVector3(), m_oPositions[i].AsVector3());
             i++;
         }
-        pBatch->Advance(AParticleQuadBatch::GetQuadVertices(iSize), pBatch->WriteQuadIndices(iSize));
+        uiVertices = AParticleQuadBatch::GetQuadVertices(iSize);
+        pBatch->Advance(uiVertices, pBatch->WriteQuadIndices(iSize));
     } while (!iDone);
 }
 ```
