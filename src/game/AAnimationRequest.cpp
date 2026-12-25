@@ -12,7 +12,7 @@ void AAnimationEvent::Set(TINT a_iKind, TINT a_iOverlay, const TPString8 &a_rNam
 {
     m_iKind = a_iKind;
     m_iOverlay = a_iOverlay;
-    m_oName = a_rName;
+    m_strName = a_rName;
     m_pBreakpoint = TNULL;
     m_fTime = a_fTime;
 }
@@ -21,7 +21,7 @@ void AAnimationEvent::SetBreakpoint(AAnimationBreakpoint *a_pBreakpoint, TINT a_
 {
     m_iKind = BREAKPOINT;
     m_iOverlay = a_iOverlay;
-    m_oName = a_rName;
+    m_strName = a_rName;
     m_pBreakpoint = a_pBreakpoint;
     m_fTime = a_fTime;
 }

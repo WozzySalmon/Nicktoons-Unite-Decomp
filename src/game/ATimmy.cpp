@@ -249,9 +249,9 @@ void ATimmy::UpdateJumpStates(TFLOAT a_fDeltaTime)
         APlayerEntity::UpdateJumpStates(a_fDeltaTime);
 }
 
-void ATimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void ATimmy::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     TBOOL bHandled = TFALSE;
 
@@ -312,14 +312,12 @@ void ATimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
     }
 
     if (!bHandled)
-        APlayerEntity::OnAnimationBreakpoint(a_pBreakpoint, a_pUnk);
+        APlayerEntity::OnAnimationBreakpoint(a_pObject, a_pBreakpoint);
 }
 
-void ATimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void ATimmy::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-
-    if (g_strToyZapFire.m_oString == pFrame->m_strName || g_strFreezeFire.m_oString == pFrame->m_strName) {
+    if (g_strToyZapFire.m_oString == a_pEvent->m_strName || g_strFreezeFire.m_oString == a_pEvent->m_strName) {
         if (GetState() == 0x84) {
             m_iAttackState = 0;
             m_iChargeState = 0;
@@ -329,7 +327,7 @@ void ATimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 SetState(2, -1.0f);
             ResetCharge();
         }
-    } else if (g_strFreezeCharging.m_oString == pFrame->m_strName || g_strFreezeChargingO.m_oString == pFrame->m_strName) {
+    } else if (g_strFreezeCharging.m_oString == a_pEvent->m_strName || g_strFreezeChargingO.m_oString == a_pEvent->m_strName) {
         if (m_iCharging == 0) {
             SetState(0x84, -1.0f);
             m_iAttackState = 1;
@@ -337,12 +335,12 @@ void ATimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         } else {
             OnWeaponCharged();
         }
-    } else if (g_strFreezeCharged.m_oString == pFrame->m_strName || g_strFreezeChargedO.m_oString == pFrame->m_strName) {
+    } else if (g_strFreezeCharged.m_oString == a_pEvent->m_strName || g_strFreezeChargedO.m_oString == a_pEvent->m_strName) {
         if (m_iAttackState == 1) {
             SetState(0x84, -1.0f);
             m_pAnimatable->PlayAnimation(g_strFreezeFire.m_oString);
         }
-    } else if (g_strSlamCharging.m_oString == pFrame->m_strName) {
+    } else if (g_strSlamCharging.m_oString == a_pEvent->m_strName) {
         if (m_iCharging == 0) {
             SetState(0x84, -1.0f);
             m_iAttackState = 1;
@@ -351,7 +349,7 @@ void ATimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         } else {
             OnWeaponCharged();
         }
-    } else if (g_strSlamChargingO.m_oString == pFrame->m_strName) {
+    } else if (g_strSlamChargingO.m_oString == a_pEvent->m_strName) {
         if (m_iCharging == 0) {
             if (GetState() == 2)
                 m_pAnimatable->PlayAnimation(g_strAttackCombo1.m_oString);
@@ -363,45 +361,45 @@ void ATimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         } else {
             OnWeaponCharged();
         }
-    } else if (g_strSlamFire.m_oString == pFrame->m_strName || g_strSlamFireO.m_oString == pFrame->m_strName) {
-    } else if (g_strSlamCharged.m_oString == pFrame->m_strName || g_strSlamChargedO.m_oString == pFrame->m_strName) {
+    } else if (g_strSlamFire.m_oString == a_pEvent->m_strName || g_strSlamFireO.m_oString == a_pEvent->m_strName) {
+    } else if (g_strSlamCharged.m_oString == a_pEvent->m_strName || g_strSlamChargedO.m_oString == a_pEvent->m_strName) {
         if (m_iAttackState == 1) {
             SetState(0x84, -1.0f);
             m_pAnimatable->PlayAnimation(g_strSlamFire.m_oString);
             m_pWeapon558->GetShotCost(TTRUE, TTRUE);
             m_iComboStep = 3;
         }
-    } else if (g_strAttackCombo1.m_oString == pFrame->m_strName || g_strAttackCombo1O.m_oString == pFrame->m_strName) {
+    } else if (g_strAttackCombo1.m_oString == a_pEvent->m_strName || g_strAttackCombo1O.m_oString == a_pEvent->m_strName) {
         if (m_iComboStep != 3 && GetState() == 0x84)
             SetState(2, -1.0f);
-    } else if (g_strAttackCombo2.m_oString == pFrame->m_strName || g_strAttackCombo2O.m_oString == pFrame->m_strName) {
+    } else if (g_strAttackCombo2.m_oString == a_pEvent->m_strName || g_strAttackCombo2O.m_oString == a_pEvent->m_strName) {
         if (GetState() == 0x84)
             SetState(2, -1.0f);
-    } else if (g_strRemedyStart.m_oString == pFrame->m_strName) {
+    } else if (g_strRemedyStart.m_oString == a_pEvent->m_strName) {
         if (m_pRemedy560->m_iActive == 1) {
             m_oComponents.m_pMotor->SetMovementLocked(1);
             m_oComponents.m_pMotor->SetFaceVelocity(0);
             m_pAnimatable->PlayAnimation(g_strRemedyLoop.m_oString);
         }
-    } else if (g_strRemedyLoop.m_oString == pFrame->m_strName) {
+    } else if (g_strRemedyLoop.m_oString == a_pEvent->m_strName) {
         if (m_pRemedy560->m_iActive == 1)
             m_pAnimatable->PlayAnimation(g_strRemedyEnd.m_oString);
-    } else if (g_strRemedyEnd.m_oString == pFrame->m_strName) {
+    } else if (g_strRemedyEnd.m_oString == a_pEvent->m_strName) {
         m_pRemedy560->SetRemedyActive(0);
         SetWeaponVisible(1);
         m_oComponents.m_pMotor->SetMovementLocked(0);
         m_oComponents.m_pMotor->SetFaceVelocity(1);
         SetState(2, -1.0f);
-    } else if (g_strOpenValve.m_oString == pFrame->m_strName) {
+    } else if (g_strOpenValve.m_oString == a_pEvent->m_strName) {
         m_pValve = TNULL;
         m_iTurningValve = 0;
         SetState(2, -1.0f);
-    } else if (g_strAmusing01.m_oString == pFrame->m_strName || g_strAmusing02.m_oString == pFrame->m_strName) {
+    } else if (g_strAmusing01.m_oString == a_pEvent->m_strName || g_strAmusing02.m_oString == a_pEvent->m_strName) {
         if (m_aModel598[m_iShownModel]->m_iFlags & 1)
             m_aModel598[m_iShownModel]->SetVisible(0);
         m_iPlayingIdle = 0;
     } else {
-        APlayerEntity::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+        APlayerEntity::OnAnimationEnd(a_pObject, a_pEvent);
     }
 }
 

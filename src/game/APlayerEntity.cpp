@@ -2445,9 +2445,9 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 }
 
 // Slot 138: the player's animation breakpoints.
-void APlayerEntity::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void APlayerEntity::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
 
     if (pFrame->GetClass() == pClass) {
@@ -2543,17 +2543,16 @@ void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 // idles and ends the game or the life, the jump attack and pickups finish,
 // skids stop, and a lever pull lets the lever go; other names go to
 // ANTCharEntity's.
-void APlayerEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void APlayerEntity::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pEntry = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    AAnimatableObject *pAnim = (AAnimatableObject *)a_pBreakpoint;
+    AAnimatableObject *pAnim = a_pObject;
     TBOOL bHandled = TFALSE;
 
-    if (pEntry->m_strName == s_strAPlayerEntityKnockdown.m_oString) {
+    if (a_pEvent->m_strName == s_strAPlayerEntityKnockdown.m_oString) {
         bHandled = TTRUE;
         pAnim->PlayAnimation(s_strAPlayerEntityRestart.m_oString);
         m_oComponents.m_pMotor->StopImmediate();
-    } else if (pEntry->m_strName == s_strAPlayerEntityDeathStart.m_oString) {
+    } else if (a_pEvent->m_strName == s_strAPlayerEntityDeathStart.m_oString) {
         pAnim->PlayAnimation(s_strAPlayerEntityDeathIdle.m_oString);
         if (APlayerManager::ms_pSingleton->AreAllDead()) {
             ANickToonsWorldState *pWorld = ANickToonsWorldState::ms_pSingleton;
@@ -2565,7 +2564,7 @@ void APlayerEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
             pWorld->OnOutOfLives(APlayerManager::ms_pSingleton->m_apDevices[m_iPlayerIndex]);
         }
         bHandled = TTRUE;
-    } else if (pEntry->m_strName == s_strAPlayerEntityPlayerJumpAttackEnd.m_oString) {
+    } else if (a_pEvent->m_strName == s_strAPlayerEntityPlayerJumpAttackEnd.m_oString) {
         m_oComponents.m_pMotor->SetMovementLocked(0);
         m_fHoverTime = 0.0f;
         m_oComponents.m_pMotor->SetGravityDisabled(0);
@@ -2573,7 +2572,7 @@ void APlayerEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
             SetState(2, -1.0f);
         }
         bHandled = TTRUE;
-    } else if (pEntry->m_strName == s_strAPlayerEntityPickupStart.m_oString) {
+    } else if (a_pEvent->m_strName == s_strAPlayerEntityPickupStart.m_oString) {
         if (m_pHeldProp != TNULL) {
             m_iHoldingProp = 1;
             m_iCarryingBox = 1;
@@ -2585,39 +2584,39 @@ void APlayerEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
         SetState(2, -1.0f);
         bHandled = TTRUE;
         m_oComponents.m_pMotor->SetMovementLocked(0);
-    } else if (pEntry->m_strName == s_strAPlayerEntityPickupThrow.m_oString ||
-               pEntry->m_strName == s_strAPlayerEntityPickupEnd.m_oString) {
+    } else if (a_pEvent->m_strName == s_strAPlayerEntityPickupThrow.m_oString ||
+               a_pEvent->m_strName == s_strAPlayerEntityPickupEnd.m_oString) {
         SetState(2, -1.0f);
         SetWeaponVisible(1);
         if (m_iHoldingProp == 1) {
-            ReleaseBomb(pEntry->m_strName == s_strAPlayerEntityPickupThrow.m_oString);
+            ReleaseBomb(a_pEvent->m_strName == s_strAPlayerEntityPickupThrow.m_oString);
         }
         bHandled = TTRUE;
         m_oComponents.m_pMotor->SetFaceVelocity(1);
         m_oComponents.m_pMotor->SetSlidingDisabled(0);
-    } else if (pEntry->m_strName == s_strAPlayerEntitySkid.m_oString) {
+    } else if (a_pEvent->m_strName == s_strAPlayerEntitySkid.m_oString) {
         if (GetState() == 0xF) {
             m_oComponents.m_pMotor->StopImmediate();
             SetState(2, -1.0f);
         }
         bHandled = TTRUE;
-    } else if (pEntry->m_strName == s_strAPlayerEntitySkidTurn.m_oString) {
+    } else if (a_pEvent->m_strName == s_strAPlayerEntitySkidTurn.m_oString) {
         m_oComponents.m_pMotor->SetFaceVelocity(1);
         if (GetState() == 0x10) {
             SetState(1, -1.0f);
         }
         bHandled = TTRUE;
-    } else if (pEntry->m_strName == s_strAPlayerEntityLeverPull.m_oString) {
+    } else if (a_pEvent->m_strName == s_strAPlayerEntityLeverPull.m_oString) {
         m_oComponents.m_pMotor->SetFaceVelocity(1);
         SetWeaponVisible(1);
         m_pLever = TNULL;
         bHandled = TTRUE;
-    } else if (pEntry->m_strName == g_strChainedStruggle) {
+    } else if (a_pEvent->m_strName == g_strChainedStruggle) {
         SetState(2, -1.0f);
     }
 
     if (!bHandled) {
-        ANTCharEntity::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+        ANTCharEntity::OnAnimationEnd(a_pObject, a_pEvent);
     }
 }
 

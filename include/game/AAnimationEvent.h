@@ -25,7 +25,7 @@ public:
 
     TINT m_iKind;       // 0x0
     TINT m_iOverlay;    // 0x4: 1 for an overlay animation
-    TPString8 m_oName;  // 0x8: the animation
+    TPString8 m_strName;  // 0x8: the animation
     AAnimationBreakpoint *m_pBreakpoint; // 0xC: the breakpoint reached (kind BREAKPOINT)
     TFLOAT m_fTime;     // 0x10
 };

@@ -214,10 +214,10 @@ void AJackFenton::PreRenderUpdate()
     m_aGloves[1]->SetMatrix(m);
 }
 
-void AJackFenton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void AJackFenton::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
     const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
-    AAnimationBreakpointFrame *pEvent = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    AAnimationBreakpointFrame *pEvent = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
     if (pEvent->GetClass() != pClass)
         return;
     if (pEvent->m_strName == g_strImpactStart) {
@@ -352,25 +352,24 @@ void AJackFenton::SetVisible(TINT a_iUnk)
         m_aGloves[i]->SetVisible(a_iUnk);
 }
 
-void AJackFenton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void AJackFenton::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pEvent = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     // The last two names are joined with `|`, not `||`: the original
     // computes both bool results (one by xor/subfic/adde, one by
     // li 1/beq/li 0) and tests them with or.
-    if (m_iPossessed == 1 && (pEvent->m_strName == g_strFentonpunch1 ||
-                           (pEvent->m_strName == g_strFentonpunch2) | (pEvent->m_strName == g_strFentonpunch3))) {
+    if (m_iPossessed == 1 && (a_pEvent->m_strName == g_strFentonpunch1 ||
+                           (a_pEvent->m_strName == g_strFentonpunch2) | (a_pEvent->m_strName == g_strFentonpunch3))) {
         ANTCharEntity *pChar = this;
         if (m_iGloveState != 0) {
-            if (pEvent->m_strName == g_strFentonpunch1) {
+            if (a_pEvent->m_strName == g_strFentonpunch1) {
                 SetState(0x5C, -1.0f);
                 return;
             }
-            if (pEvent->m_strName == g_strFentonpunch2) {
+            if (a_pEvent->m_strName == g_strFentonpunch2) {
                 SetState(0x5D, -1.0f);
                 return;
             }
-            if (pEvent->m_strName == g_strRecoil) {
+            if (a_pEvent->m_strName == g_strRecoil) {
                 if (pChar->m_iPossessed != 0)
                     m_oComponents.m_pMotor->ResetComponent();
                 m_iLastAttack = -1;
@@ -380,7 +379,7 @@ void AJackFenton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
         m_oComponents.m_pMotor->SetSlidingDisabled(0);
         SetState(2, -1.0f);
     } else {
-        AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+        AEnemy::OnAnimationEnd(a_pObject, a_pEvent);
     }
 }
 

@@ -279,9 +279,9 @@ void APhaseSoldier::SetState(TINT a_iState, TFLOAT a_fTime)
     }
 }
 
-void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void APhaseSoldier::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
-    AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pUnk;
+    AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pBreakpoint;
     if (pFrame->IsExactly(&AAnimationBreakpointFrame::ms_oClass)) {
         if (pFrame->m_strName == s_strPunchImpact.m_oString) {
             TMatrix44 oMatrix;

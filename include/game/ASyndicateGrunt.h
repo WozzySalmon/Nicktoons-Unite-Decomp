@@ -1,5 +1,7 @@
 #ifndef GAME_ASYNDICATEGRUNT_H
 #define GAME_ASYNDICATEGRUNT_H
+class AAnimatableObject;
+class AAnimationEvent;
 class AAnimationBreakpoint;
 
 #include "game/AEnemy.h"
@@ -37,8 +39,8 @@ public:
     virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
-    virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
+    virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT GetEnemyType(); // slot 145: returns 0
     virtual void Reset(TINT a_iUnk); // slot 147

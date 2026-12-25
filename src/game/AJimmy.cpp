@@ -365,9 +365,9 @@ TBOOL AJimmy::SetWeapon(TINT a_iState)
 
 // Animation breakpoints (slot 138): attaching, detaching and firing the
 // weapons.
-void AJimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void AJimmy::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     TBOOL bHandled = TFALSE;
 
@@ -417,18 +417,17 @@ void AJimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
     }
 
     if (!bHandled)
-        APlayerEntity::OnAnimationBreakpoint(a_pBreakpoint, a_pUnk);
+        APlayerEntity::OnAnimationBreakpoint(a_pObject, a_pBreakpoint);
 }
 
 // Animation ends (slot 140): the jump landings and the weapons' charge and
 // fire animations. a_pBreakpoint is the animated object.
-void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void AJimmy::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     TBOOL bHandled = TTRUE;
 
     if (GetState() == 0x17) {
-        if (pFrame->m_strName == g_strJumpEndSTATIC) {
+        if (a_pEvent->m_strName == g_strJumpEndSTATIC) {
             ReturnToIdle(1);
             AToshiAnimationRef *pAnim = m_pAnimatable->m_oAnimations.GetMainAnimation();
             if (pAnim != TNULL) {
@@ -436,7 +435,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 PlayWeaponAnimation(2, 1.0f);
                 pAnim->m_pSkeleton->UpdateState();
             }
-        } else if (pFrame->m_strName == g_strJumpEnd) {
+        } else if (a_pEvent->m_strName == g_strJumpEnd) {
             SetState(1, -1.0f);
             AToshiAnimationRef *pAnim = m_pAnimatable->m_oAnimations.GetMainAnimation();
             if (pAnim != TNULL) {
@@ -449,7 +448,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         bHandled = TFALSE;
     }
 
-    if (pFrame->m_strName == g_strAirBlastCharging.m_oString) {
+    if (a_pEvent->m_strName == g_strAirBlastCharging.m_oString) {
         if (m_iCharging == 0) {
             m_iAttackState = 1;
             m_pAnimatable->PlayAnimation(g_strAirBlastFire.m_oString);
@@ -457,17 +456,17 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             OnWeaponCharged();
         }
         bHandled = TTRUE;
-    } else if (pFrame->m_strName == g_strAirBlastFire.m_oString) {
+    } else if (a_pEvent->m_strName == g_strAirBlastFire.m_oString) {
         TINT iState = GetState();
         if (iState == 2)
             PlayWeaponAnimation(2, 1.0f);
         else
             PlayWeaponAnimation(iState, -1.0f);
         bHandled = TTRUE;
-    } else if (pFrame->m_strName == g_strAirBlastFireCharged.m_oString) {
+    } else if (a_pEvent->m_strName == g_strAirBlastFireCharged.m_oString) {
         bHandled = TTRUE;
         PlayWeaponAnimation(GetState(), -1.0f);
-    } else if (pFrame->m_strName == g_strQBackFire01.m_oString || pFrame->m_strName == g_strQBackFire02.m_oString) {
+    } else if (a_pEvent->m_strName == g_strQBackFire01.m_oString || a_pEvent->m_strName == g_strQBackFire02.m_oString) {
         if (m_pQuarterBackGear->m_bRunning == TTRUE) {
             bHandled = TTRUE;
             m_pAnimatable->PlayAnimation(g_strQBackFire02.m_oString);
@@ -475,7 +474,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             EndGearCharge(0);
             bHandled = TTRUE;
         }
-    } else if (pFrame->m_strName == g_strQBackCharging.m_oString) {
+    } else if (a_pEvent->m_strName == g_strQBackCharging.m_oString) {
         if (m_iCharging == 0) {
             if (m_iUnk560 == 0) {
                 m_iAttackState = 1;
@@ -495,7 +494,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             OnWeaponCharged();
         }
         bHandled = TTRUE;
-    } else if (pFrame->m_strName == g_strShrinkerFire.m_oString) {
+    } else if (a_pEvent->m_strName == g_strShrinkerFire.m_oString) {
         if (m_pAttackTarget != TNULL) {
             // The shrink gun ignores the vector.
             m_pShrinkGun->Fire(*(const TVector4 *)TNULL, TFALSE);
@@ -504,21 +503,21 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         }
         bHandled = TTRUE;
         m_pAnimatable->PlayAnimation(g_strShrinkerFireLp.m_oString);
-    } else if (pFrame->m_strName == g_strShrinkerFireLp.m_oString) {
+    } else if (a_pEvent->m_strName == g_strShrinkerFireLp.m_oString) {
         m_iAttackState = 0;
         bHandled = TTRUE;
         m_oComponents.m_pMotor->SetMaxSpeed(m_fMoveSpeed * m_fSpeedBoost + m_fMoveSpeed);
         SetWeapon(m_iNextWeapon);
         StopAttack();
         ResetCharge();
-    } else if (pFrame->m_strName == g_strShrinkerOverload.m_oString) {
+    } else if (a_pEvent->m_strName == g_strShrinkerOverload.m_oString) {
         bHandled = TTRUE;
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         m_oComponents.m_pMotor->SetFaceVelocity(1);
         m_iAttackState = 0;
         ReturnToIdle(1);
         SetWeapon(m_iNextWeapon);
-    } else if (pFrame->m_strName == g_strShrinkerCharging.m_oString) {
+    } else if (a_pEvent->m_strName == g_strShrinkerCharging.m_oString) {
         if (m_iCharging == 0 && m_pAttackTarget != TNULL) {
             m_iAttackState = 1;
             m_pAnimatable->PlayAnimation(g_strShrinkerFire.m_oString);
@@ -531,8 +530,8 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             OnWeaponCharged();
         }
         bHandled = TTRUE;
-    } else if (pFrame->m_strName == g_strShrinkerCharged.m_oString) {
-        if (!((AAnimatableObject *)a_pBreakpoint)->IsPlayingAnimation(g_strShrinkerOverload.m_oString) && m_pAttackTarget != TNULL) {
+    } else if (a_pEvent->m_strName == g_strShrinkerCharged.m_oString) {
+        if (!a_pObject->IsPlayingAnimation(g_strShrinkerOverload.m_oString) && m_pAttackTarget != TNULL) {
             m_iAttackState = 1;
             m_pAnimatable->PlayAnimation(g_strShrinkerFire.m_oString);
             m_iFiringShrinker = 1;
@@ -543,18 +542,18 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_oComponents.m_pMotor->SetFaceVelocity(0);
         }
         bHandled = TTRUE;
-    } else if (pFrame->m_strName == g_strAirBlastCharged.m_oString) {
+    } else if (a_pEvent->m_strName == g_strAirBlastCharged.m_oString) {
         if (m_iAttackState == 2) {
             m_iAttackState = 1;
             m_pAnimatable->PlayAnimation(g_strAirBlastFireCharged.m_oString);
         }
-    } else if (g_strFlareGunCharged.m_oString == pFrame->m_strName) {
+    } else if (g_strFlareGunCharged.m_oString == a_pEvent->m_strName) {
         if (m_iAttackState == 2) {
             m_iAttackState = 1;
             m_pAnimatable->PlayAnimation(g_strFlareGunFire.m_oString);
         }
         bHandled = TTRUE;
-    } else if (g_strFlareGunCharging.m_oString == pFrame->m_strName) {
+    } else if (g_strFlareGunCharging.m_oString == a_pEvent->m_strName) {
         if (m_iCharging == 0) {
             m_iAttackState = 1;
             m_pAnimatable->PlayAnimation(g_strFlareGunFire.m_oString);
@@ -562,24 +561,24 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             OnWeaponCharged();
         }
         bHandled = TTRUE;
-    } else if (g_strFlareGunFire.m_oString == pFrame->m_strName) {
+    } else if (g_strFlareGunFire.m_oString == a_pEvent->m_strName) {
         m_iAttackState = 0;
         SetState(2, -1.0f);
         bHandled = TTRUE;
         ResetCharge();
         PlayWeaponAnimation(GetState(), -1.0f);
-    } else if (g_strAmusingAb01.m_oString == pFrame->m_strName) {
+    } else if (g_strAmusingAb01.m_oString == a_pEvent->m_strName) {
         m_iPlayingIdle = 0;
         bHandled = TTRUE;
         PlayWeaponAnimation(GetState(), 1.0f);
-    } else if (g_strAmusingFg01.m_oString == pFrame->m_strName) {
+    } else if (g_strAmusingFg01.m_oString == a_pEvent->m_strName) {
         m_iPlayingIdle = 0;
         bHandled = TTRUE;
         PlayWeaponAnimation(GetState(), 1.0f);
     }
 
     if (!bHandled)
-        APlayerEntity::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+        APlayerEntity::OnAnimationEnd(a_pObject, a_pEvent);
 }
 
 void AJimmy::OnWeaponCharged()

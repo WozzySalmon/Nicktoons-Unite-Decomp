@@ -484,9 +484,9 @@ void AZombieBase::PlayStateAnimation(TINT a_iUnk)
     }
 }
 
-void AZombieBase::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void AZombieBase::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     if (pFrame->GetClass() == pClass &&
         pFrame->m_strName == s_strSummonStart.m_oString)

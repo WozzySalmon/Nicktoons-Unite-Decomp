@@ -14,6 +14,8 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
+class AAnimatableObject;
+class AAnimationEvent;
 class AModelInstance;
 class AAnimationBreakpoint;
 class AEntityParams;
@@ -45,8 +47,8 @@ public:
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
-    virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
+    virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual void SetHumanControlled(TINT a_iUnk = 0); // slot 145
     virtual void UpdateAttackButton(TINT a_iUnk = 0); // slot 149

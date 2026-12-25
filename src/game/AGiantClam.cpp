@@ -182,10 +182,10 @@ void AGiantClam::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
 
 void AGiantClam::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) {}
 
-void AGiantClam::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void AGiantClam::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
     const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
-    AAnimationBreakpoint *pBreakpoint = static_cast<AAnimationBreakpoint *>(a_pUnk);
+    AAnimationBreakpoint *pBreakpoint = a_pBreakpoint;
     if (pBreakpoint->GetClass() != pClass
         || !(static_cast<AAnimationBreakpointFrame *>(pBreakpoint)->m_strName == g_strBreakpoint))
         return;

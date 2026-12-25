@@ -1,5 +1,7 @@
 #ifndef GAME_AENEMY_H
 #define GAME_AENEMY_H
+class AAnimatableObject;
+class AAnimationEvent;
 class AAnimationBreakpoint;
 
 #include "game/ANTCharEntity.h"
@@ -61,7 +63,7 @@ public:
     virtual void *GetLifeStep(); // slot 123
     virtual TVector4 GetHitFlashColour(); // slot 128
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
-    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
 
     // Plays a reachable animation on the object at 0xE0.
     TBOOL PlayLoopingAnimation(const TPString8 &a_rName);

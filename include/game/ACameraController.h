@@ -10,6 +10,8 @@
 #include "game/AConsoleVar.h"
 #include "game/AToshiAnimationInterface.h"
 
+class AAnimationBreakpoint;
+class AAnimationEvent;
 class ANTWorldEntity;
 class ACamera;
 class ANamedAnimation;
@@ -70,14 +72,14 @@ public:
 
     // The animation event callback connected to the listener at 0x1C0.
     static TBOOL AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
-    TBOOL HandleAnimationEvents(void *a_pOwner, AAnimationEventList *a_pData);
+    TBOOL HandleAnimationEvents(AAnimatableObject *a_pObject, AAnimationEventList *a_pData);
 
     // The first virtual functions of this class (slots 81..84 of _vt.17ACameraController;
     // the three events call 82..84, and the original defines them empty).
     virtual TVector4 GetForward(); // slot 81: the camera's position with w 1
-    virtual void OnAnimationBreakpoint(void *a_pOwner, void *a_pData); // slot 82
-    virtual void OnAnimationStart(void *a_pOwner, void *a_pData); // slot 83
-    virtual void OnAnimationEnd(void *a_pOwner, void *a_pData); // slot 84
+    virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 82
+    virtual void OnAnimationStart(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 83
+    virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 84
 
     // Slot 5 (a script command, an ASSeq::CustomCommand for type 10): returns 1
     // for "changeFOV", else the result of ANTWorldEntityAnimated's slot 5.

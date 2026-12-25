@@ -2,6 +2,8 @@
 #define GAME_ASANDY_H
 
 #include "game/AFriendEntity.h"
+class AAnimatableObject;
+class AAnimationEvent;
 class ASSeq;
 #include "game/AHudElement.h"
 #include "game/ALocationIcon.h"
@@ -30,7 +32,7 @@ public:
     virtual TFLOAT GetDeceleration(); // slot 87
     virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
-    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TBOOL IsIgnoredByEnemies(); // slot 145
     virtual TBOOL IsPathOffNetwork(); // slot 150

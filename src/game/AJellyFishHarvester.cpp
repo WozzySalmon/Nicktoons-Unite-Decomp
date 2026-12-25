@@ -740,20 +740,20 @@ void AJellyFishHarvester::ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKi
         static_cast<ANTCharEntity &>(*this).ANTCharEntity::AddLife(a_iUnk);
 }
 
-void AJellyFishHarvester::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void AJellyFishHarvester::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
     const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
-    AAnimationBreakpoint *pBreakpoint = (AAnimationBreakpoint *)a_pUnk;
+    AAnimationBreakpoint *pBreakpoint = (AAnimationBreakpoint *)a_pBreakpoint;
     if (pBreakpoint->GetClass() == pClass
         && ((AAnimationBreakpointFrame *)pBreakpoint)->m_strName.GetPtr() == s_strSoundImpact.m_oString.GetPtr())
         PlayHitSound(0x103);
 }
 
-void AJellyFishHarvester::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void AJellyFishHarvester::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    if (((AAnimationBreakpointFrame *)a_pUnk)->m_strName.GetPtr() == g_strJfharvestAttack.GetPtr())
+    if (((AAnimationBreakpointFrame *)a_pEvent)->m_strName.GetPtr() == g_strJfharvestAttack.GetPtr())
         SetSuckEffect(0);
-    AEnemyBoss::OnAnimationEnd(a_pBreakpoint, a_pUnk);
+    AEnemyBoss::OnAnimationEnd(a_pObject, a_pEvent);
 }
 
 void AJellyFishHarvester::PlayStateAnimation(TINT a_iUnk)

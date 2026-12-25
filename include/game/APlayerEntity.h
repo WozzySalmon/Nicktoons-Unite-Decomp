@@ -4,6 +4,8 @@
 #include "game/ANTCharEntity.h"
 #include "toshi/T2DynamicVector.h"
 
+class AAnimatableObject;
+class AAnimationEvent;
 class TVector2;
 #include "game/ATaggedText.h"
 class AMissileEffect;
@@ -71,8 +73,8 @@ public:
     virtual void StopActions(TINT, TINT, TINT); // slot 68
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
-    virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
+    virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141: the movement animation
 
     // Other functions of this unit that subclasses call.

@@ -87,20 +87,20 @@ void APropSprinkler::ProcessParams(AEntityParams *a_pProperties)
 
 TBOOL AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
-    return static_cast<APropSprinkler *>(a_pCaller)->HandleAnimationEvents(a_pOwner, static_cast<AAnimationEventList *>(a_pData));
+    return static_cast<APropSprinkler *>(a_pCaller)->HandleAnimationEvents(static_cast<AAnimatableObject *>(a_pOwner), static_cast<AAnimationEventList *>(a_pData));
 }
 
-TINT APropSprinkler::HandleAnimationEvents(void *a_pUnk, AAnimationEventList *a_pData)
+TINT APropSprinkler::HandleAnimationEvents(AAnimatableObject *a_pObject, AAnimationEventList *a_pData)
 {
     TINT iCount = a_pData->Size();
     for (TINT i = 0; i < iCount; i++) {
         if (a_pData->m_aEvents[i].m_iKind == AAnimationEvent::BREAKPOINT)
-            OnFireBreakpoint(a_pUnk, (AAnimationBreakpointFrame *)a_pData->m_aEvents[i].m_pBreakpoint);
+            OnFireBreakpoint(a_pObject, (AAnimationBreakpointFrame *)a_pData->m_aEvents[i].m_pBreakpoint);
     }
     return 1;
 }
 
-void APropSprinkler::OnFireBreakpoint(void *a_pUnk, AAnimationBreakpointFrame *a_pFrame)
+void APropSprinkler::OnFireBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpointFrame *a_pFrame)
 {
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     if (a_pFrame->GetClass() == pClass) {

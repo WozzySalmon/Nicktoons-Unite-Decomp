@@ -468,7 +468,7 @@ void ACalamitous::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     ((ACalamitousBehaviour *)m_oComponents.GetBehaviour())->HandleMessage((TObject *)a_pUnk, a_iUnk, *a_pOut);
 }
 
-void ACalamitous::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) {}
+void ACalamitous::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint) {}
 
 // An inline: it sets the order of the stores around the test. Name made up.
 static inline bool IsChangingCharacter(const ACalamitous *a_pEntity)
@@ -479,15 +479,13 @@ static inline bool IsChangingCharacter(const ACalamitous *a_pEntity)
 // Animation events: when a character's "_Out" animation ends, the next
 // character (chosen by the behaviour) comes in; when its "_In" animation
 // ends, the boss takes that character's health.
-void ACalamitous::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void ACalamitous::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-
     if (GetState() == 0xA1 || GetState() == 0xA2) {
-        if (s_strACalamitousVladOut.m_oString == pFrame->m_strName ||
-            s_strACalamitousCrockerOut.m_oString == pFrame->m_strName ||
-            s_strACalamitousPlanktonOut.m_oString == pFrame->m_strName ||
-            s_strACalamitousCalamitousOut.m_oString == pFrame->m_strName) {
+        if (s_strACalamitousVladOut.m_oString == a_pEvent->m_strName ||
+            s_strACalamitousCrockerOut.m_oString == a_pEvent->m_strName ||
+            s_strACalamitousPlanktonOut.m_oString == a_pEvent->m_strName ||
+            s_strACalamitousCalamitousOut.m_oString == a_pEvent->m_strName) {
             m_iCharacterChanges = 0;
             if (IsChangingCharacter(this) || GetBehaviour(this)->m_oUsedAttacks.IsBitSet(m_iCharacter)) {
                 ANTCharEntity *pChar = this;
@@ -514,10 +512,10 @@ void ACalamitous::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
                 break;
             }
             m_iOutAnimationDone = 1;
-        } else if (s_strACalamitousVladIn.m_oString == pFrame->m_strName ||
-                   s_strACalamitousCrockerIn.m_oString == pFrame->m_strName ||
-                   s_strACalamitousPlanktonIn.m_oString == pFrame->m_strName ||
-                   s_strACalamitousCalamitousIn.m_oString == pFrame->m_strName) {
+        } else if (s_strACalamitousVladIn.m_oString == a_pEvent->m_strName ||
+                   s_strACalamitousCrockerIn.m_oString == a_pEvent->m_strName ||
+                   s_strACalamitousPlanktonIn.m_oString == a_pEvent->m_strName ||
+                   s_strACalamitousCalamitousIn.m_oString == a_pEvent->m_strName) {
             if (GetState() == 0xA2) {
                 if (m_iOutAnimationDone != 0)
                     m_iStateFinished = 1;
@@ -530,10 +528,10 @@ void ACalamitous::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
         }
     }
 
-    if (s_strACalamitousVladOut.m_oString == pFrame->m_strName ||
-        s_strACalamitousCrockerOut.m_oString == pFrame->m_strName ||
-        s_strACalamitousPlanktonOut.m_oString == pFrame->m_strName ||
-        s_strACalamitousCalamitousOut.m_oString == pFrame->m_strName)
+    if (s_strACalamitousVladOut.m_oString == a_pEvent->m_strName ||
+        s_strACalamitousCrockerOut.m_oString == a_pEvent->m_strName ||
+        s_strACalamitousPlanktonOut.m_oString == a_pEvent->m_strName ||
+        s_strACalamitousCalamitousOut.m_oString == a_pEvent->m_strName)
         ((ACalamitousWalkBar *)m_pBossBar)->StopWheelSpin();
 }
 

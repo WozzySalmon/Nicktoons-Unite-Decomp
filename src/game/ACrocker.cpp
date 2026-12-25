@@ -648,10 +648,10 @@ void ACrocker::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 }
 
 // Slot 138: the attack animations' fire frames.
-void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void ACrocker::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
-    AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pUnk;
-    if (!((TObject *)a_pUnk)->IsExactly(&AAnimationBreakpointFrame::ms_oClass))
+    AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pBreakpoint;
+    if (!a_pBreakpoint->IsExactly(&AAnimationBreakpointFrame::ms_oClass))
         return;
     switch (GetState()) {
     case 0x97:
@@ -736,19 +736,17 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
 
 // Animation events: the fall start loops into the fall, the knockback ends
 // in state 2 and the strafe start goes on into the strafe.
-void ACrocker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void ACrocker::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-
-    if (GetState() == 0x93 && pFrame->m_strName == s_strCrockerFallstart.m_oString) {
+    if (GetState() == 0x93 && a_pEvent->m_strName == s_strCrockerFallstart.m_oString) {
         GetAnim(this)->PlayAnimation(s_strCrockerFallloop.m_oString);
         GetAnim(this)->SetAnimationSpeed(s_strCrockerFallloop.m_oString, 0.8f);
-    } else if (GetState() == 0x81 && pFrame->m_strName == s_strCrockerKnockback.m_oString) {
+    } else if (GetState() == 0x81 && a_pEvent->m_strName == s_strCrockerKnockback.m_oString) {
         SetState(2, -1.0f);
-    } else if (GetState() == 0x9F && pFrame->m_strName == s_strCrockerStrafestart.m_oString) {
+    } else if (GetState() == 0x9F && a_pEvent->m_strName == s_strCrockerStrafestart.m_oString) {
         GetAnim(this)->PlayAnimation(s_strCrockerStrafe.m_oString);
     } else {
-        AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+        AEnemy::OnAnimationEnd(a_pObject, a_pEvent);
     }
 }
 

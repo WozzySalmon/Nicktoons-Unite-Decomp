@@ -33,8 +33,8 @@ public:
     virtual void OnFrozen(TINT a_iUnk);                         // slot 58
     virtual void SetHalfSize(const TVector4 &a_rcColour);          // slot 66
 
-    TINT HandleAnimationEvents(void *a_pUnk, AAnimationEventList *a_pData);
-    void OnFireBreakpoint(void *a_pUnk, AAnimationBreakpointFrame *a_pFrame);
+    TINT HandleAnimationEvents(AAnimatableObject *a_pObject, AAnimationEventList *a_pData);
+    void OnFireBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpointFrame *a_pFrame);
     void Start();
     void Stop();
     // Stripped; only its -1.0f survives in the original's .rodata.

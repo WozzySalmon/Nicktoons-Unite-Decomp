@@ -8,6 +8,8 @@
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 
+class AAnimatableObject;
+class AAnimationBreakpoint;
 class APlayerEntity;
 class APlayerInputComponent;
 class AStaticMotor;
@@ -35,7 +37,7 @@ public:
     virtual void *CreateBehaviour(); // slot 134: returns the new behaviour
     virtual void *CreateMotor(); // slot 135: makes the AStaticMotor
     virtual void CreateSchedule(); // slot 136
-    virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT GetEnemyType(); // slot 145
     virtual void Reset(TINT a_iUnk); // slot 147

@@ -308,9 +308,9 @@ void ABob::UpdateJumpStates(TFLOAT a_fDeltaTime)
     ANTCharEntity::UpdateJumpStates(a_fDeltaTime);
 }
 
-void ABob::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void ABob::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     TBOOL bHandled = TFALSE;
 
@@ -370,16 +370,15 @@ void ABob::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pU
     }
 
     if (!bHandled)
-        APlayerEntity::OnAnimationBreakpoint(a_pBreakpoint, a_pUnk);
+        APlayerEntity::OnAnimationBreakpoint(a_pObject, a_pBreakpoint);
 }
 
-void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void ABob::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     TBOOL bHandled = TFALSE;
 
     if (m_iSoaked == 0) {
-        if (s_strWandCharging.m_oString == pFrame->m_strName) {
+        if (s_strWandCharging.m_oString == a_pEvent->m_strName) {
             if (m_iCharging == 0) {
                 SetState(0x84, -1.0f);
                 m_iAttackState = 1;
@@ -387,21 +386,21 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 FireWeapon();
             }
             bHandled = TTRUE;
-        } else if (s_strWandFire01.m_oString == pFrame->m_strName || s_strWandCharged.m_oString == pFrame->m_strName) {
+        } else if (s_strWandFire01.m_oString == a_pEvent->m_strName || s_strWandCharged.m_oString == a_pEvent->m_strName) {
             m_iAttackState = 0;
             m_fMoveSpeed = 3.0f;
             bHandled = TTRUE;
             SetState(2, -1.0f);
             ReturnToIdle(1);
             ResetCharge();
-        } else if (s_strSwappose.m_oString == pFrame->m_strName) {
+        } else if (s_strSwappose.m_oString == a_pEvent->m_strName) {
             SetSoaked(1);
             m_iFloatingUp = 1;
             m_pSoakedModel->PlayAnimation(s_strSoak.m_oString);
             bHandled = TTRUE;
             if (m_iBobVibration == -1)
                 m_iBobVibration = AVibrationManager::ms_pSingleton->PlayByStrength(m_iPlayerIndex, 1, 2, 2, 1);
-        } else if (s_strSpatulaCharging.m_oString == pFrame->m_strName) {
+        } else if (s_strSpatulaCharging.m_oString == a_pEvent->m_strName) {
             if (m_iCharging == 0) {
                 SetState(0x84, -1.0f);
                 m_iAttackState = 1;
@@ -411,21 +410,21 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 FireWeapon();
             }
             bHandled = TTRUE;
-        } else if (s_strSpatulaCharged.m_oString == pFrame->m_strName) {
+        } else if (s_strSpatulaCharged.m_oString == a_pEvent->m_strName) {
             if (m_iAttackState == 2) {
                 SetState(0x84, -1.0f);
                 m_iAttackState = 1;
                 m_pAnimatable->PlayAnimation(s_strSpatulaFire.m_oString);
             }
             bHandled = TTRUE;
-        } else if (s_strSpatulaFire.m_oString == pFrame->m_strName) {
+        } else if (s_strSpatulaFire.m_oString == a_pEvent->m_strName) {
             m_iAttackState = 0;
             bHandled = TTRUE;
             SetState(2, -1.0f);
             ReturnToIdle(1);
             ResetCharge();
-        } else if (s_strKarateFire01.m_oString == pFrame->m_strName || s_strKarateFire02.m_oString == pFrame->m_strName ||
-                   s_strKarateFire03.m_oString == pFrame->m_strName || s_strKarateKick.m_oString == pFrame->m_strName) {
+        } else if (s_strKarateFire01.m_oString == a_pEvent->m_strName || s_strKarateFire02.m_oString == a_pEvent->m_strName ||
+                   s_strKarateFire03.m_oString == a_pEvent->m_strName || s_strKarateKick.m_oString == a_pEvent->m_strName) {
             if (m_iKarateHit == 0) {
                 m_fMoveSpeed = 3.0f;
                 TVector4 vDirection = GetFacing();
@@ -437,27 +436,27 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             SetState(2, -1.0f);
             ReturnToIdle(1);
             m_iKarateHit = 0;
-            if (s_strKarateKick.m_oString == pFrame->m_strName)
+            if (s_strKarateKick.m_oString == a_pEvent->m_strName)
                 ((AWeaponFoamGloves *)m_pFoamGloves)->m_iPunching = 0;
             bHandled = TTRUE;
             ResetCharge();
-        } else if (s_strWaterbombSwappose.m_oString == pFrame->m_strName) {
+        } else if (s_strWaterbombSwappose.m_oString == a_pEvent->m_strName) {
             UseWater(1);
             bHandled = TTRUE;
             m_pAnimatable->PlayAnimation(s_strWaterbombGetup.m_oString);
-        } else if (s_strWaterbombGetup.m_oString == pFrame->m_strName) {
+        } else if (s_strWaterbombGetup.m_oString == a_pEvent->m_strName) {
             m_iThrowingWaterbomb = 0;
             bHandled = TTRUE;
             m_oComponents.m_pMotor->SetMovementLocked(0);
             m_oComponents.m_pMotor->SetSlidingDisabled(TFALSE);
             SetState(2, -1.0f);
-        } else if (s_strKarateCharging.m_oString == pFrame->m_strName) {
+        } else if (s_strKarateCharging.m_oString == a_pEvent->m_strName) {
             if (m_iCharging == 0)
                 ((AWeaponFoamGloves *)m_pFoamGloves)->m_iPunching = 0;
             else
                 FireWeapon();
             bHandled = TTRUE;
-        } else if (s_strKarateCharged.m_oString == pFrame->m_strName) {
+        } else if (s_strKarateCharged.m_oString == a_pEvent->m_strName) {
             if (m_iAttackState == 2) {
                 SetState(0x84, -1.0f);
                 m_iAttackState = 1;
@@ -466,17 +465,17 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 ((AWeaponFoamGloves *)m_pFoamGloves)->m_iPunching = 0;
             }
             bHandled = TTRUE;
-        } else if (s_strKarate01.m_oString == pFrame->m_strName) {
+        } else if (s_strKarate01.m_oString == a_pEvent->m_strName) {
             m_iPlayingIdle = 0;
             bHandled = TTRUE;
             m_pAnimatable->PlayAnimation(s_strIdleKarate.m_oString);
-        } else if (s_strAmusing01.m_oString == pFrame->m_strName || s_strAmusing02.m_oString == pFrame->m_strName) {
+        } else if (s_strAmusing01.m_oString == a_pEvent->m_strName || s_strAmusing02.m_oString == a_pEvent->m_strName) {
             bHandled = TTRUE;
             SetWeaponVisible(1);
             m_iPlayingIdle = 0;
         }
     } else if (m_iSoaked == 1) {
-        if (s_strSquirt.m_oString == pFrame->m_strName) {
+        if (s_strSquirt.m_oString == a_pEvent->m_strName) {
             m_pSoakedModel->PlayAnimation(s_strSwappose.m_oString);
             m_iFloatingDown = 0;
             bHandled = TTRUE;
@@ -484,12 +483,12 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             SetState(2, -1.0f);
             if (FindComponent<APlayerInputComponent>()->m_iAttackHeld == 0)
                 m_oComponents.m_pMotor->SetMovementLocked(0);
-        } else if (s_strSwappose.m_oString == pFrame->m_strName) {
+        } else if (s_strSwappose.m_oString == a_pEvent->m_strName) {
             m_fMoveSpeed = 3.0f;
             bHandled = TTRUE;
             SetSoaked(0);
             m_pAnimatable->PlayAnimation(s_strMouthwipe.m_oString);
-        } else if (s_strSoak.m_oString == pFrame->m_strName) {
+        } else if (s_strSoak.m_oString == a_pEvent->m_strName) {
             m_iFloatingUp = 0;
             bHandled = TTRUE;
             m_oComponents.m_pMotor->SetMovementLocked(0);
@@ -499,7 +498,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 AVibrationManager::ms_pSingleton->Stop(m_iBobVibration);
                 m_iBobVibration = -1;
             }
-        } else if (s_strWaterbomb.m_oString == pFrame->m_strName) {
+        } else if (s_strWaterbomb.m_oString == a_pEvent->m_strName) {
             m_fMoveSpeed = 3.0f;
             m_oComponents.m_pMotor->SetGravityDisabled(TFALSE);
             m_pAnimatable->KillAllAnimations();
@@ -508,7 +507,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 pAnim->SetWeight(1.0f);
             bHandled = TTRUE;
             SetSoaked(0);
-        } else if (s_strJumpSoaked.m_oString == pFrame->m_strName) {
+        } else if (s_strJumpSoaked.m_oString == a_pEvent->m_strName) {
             if (GetState() != 0x90 && GetState() != 0x91)
                 SetState(2, -1.0f);
             bHandled = TTRUE;
@@ -516,7 +515,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     }
 
     if (!bHandled)
-        APlayerEntity::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+        APlayerEntity::OnAnimationEnd(a_pObject, a_pEvent);
 }
 
 TBOOL ABob::CanCharge()

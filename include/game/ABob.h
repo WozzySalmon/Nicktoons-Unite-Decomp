@@ -3,6 +3,9 @@
 
 #include "game/APlayerEntity.h"
 
+class AAnimatableObject;
+class AAnimationBreakpoint;
+class AAnimationEvent;
 class AParticleEmitter;
 
 // Bob, one of the four player characters (0x5C0 bytes, parent
@@ -44,8 +47,8 @@ public:
     virtual void PlayStateAnimation(TINT); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
-    virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *, void *); // slot 138
-    virtual void OnAnimationEnd(class AAnimationBreakpoint *, void *); // slot 140
+    virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
+    virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT); // slot 141
     virtual TBOOL CanJumpAttack(); // slot 146
     virtual TBOOL CanUseWeapon(); // slot 147

@@ -529,34 +529,34 @@ TBOOL ACameraController::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iAct
 
 TBOOL ACameraController::AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
-    return static_cast<ACameraController *>(a_pCaller)->HandleAnimationEvents(a_pOwner, static_cast<AAnimationEventList *>(a_pData));
+    return static_cast<ACameraController *>(a_pCaller)->HandleAnimationEvents(static_cast<AAnimatableObject *>(a_pOwner), static_cast<AAnimationEventList *>(a_pData));
 }
 
-TBOOL ACameraController::HandleAnimationEvents(void *a_pOwner, AAnimationEventList *a_pData)
+TBOOL ACameraController::HandleAnimationEvents(AAnimatableObject *a_pObject, AAnimationEventList *a_pData)
 {
     TINT iCount = a_pData->Size();
     for (TINT i = 0; i < iCount; i++) {
         AAnimationEvent *pEntry = &a_pData->m_aEvents[i];
         switch (pEntry->m_iKind) {
         case AAnimationEvent::STARTED:
-            OnAnimationStart(a_pOwner, pEntry);
+            OnAnimationStart(a_pObject, pEntry);
             break;
         case AAnimationEvent::ENDED:
-            OnAnimationEnd(a_pOwner, pEntry);
+            OnAnimationEnd(a_pObject, pEntry);
             break;
         case AAnimationEvent::BREAKPOINT:
-            OnAnimationBreakpoint(a_pOwner, pEntry->m_pBreakpoint);
+            OnAnimationBreakpoint(a_pObject, pEntry->m_pBreakpoint);
             break;
         }
     }
     return 1;
 }
 
-void ACameraController::OnAnimationStart(void *, void *) {}
+void ACameraController::OnAnimationStart(AAnimatableObject *, AAnimationEvent *) {}
 
-void ACameraController::OnAnimationEnd(void *, void *) {}
+void ACameraController::OnAnimationEnd(AAnimatableObject *, AAnimationEvent *) {}
 
-void ACameraController::OnAnimationBreakpoint(void *, void *) {}
+void ACameraController::OnAnimationBreakpoint(AAnimatableObject *, AAnimationBreakpoint *) {}
 
 TINT ACameraController::FindCameras(const TVector4 *a_pPosition, TINT *a_piOut, TFLOAT *a_pfOut)
 {

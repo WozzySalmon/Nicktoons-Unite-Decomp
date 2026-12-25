@@ -644,23 +644,23 @@ void ANTCharEntity::TurnTowardsTarget()
 
 TBOOL ANTCharEntity::AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
-    return static_cast<ANTCharEntity *>(a_pCaller)->HandleAnimationEvents(static_cast<AAnimationBreakpoint *>(a_pOwner),
+    return static_cast<ANTCharEntity *>(a_pCaller)->HandleAnimationEvents(static_cast<AAnimatableObject *>(a_pOwner),
                                                                 static_cast<AAnimationEventList *>(a_pData));
 }
 
-TBOOL ANTCharEntity::HandleAnimationEvents(AAnimationBreakpoint *a_pBreakpoint, AAnimationEventList *a_pList)
+TBOOL ANTCharEntity::HandleAnimationEvents(AAnimatableObject *a_pObject, AAnimationEventList *a_pList)
 {
     for (TINT i = 0, iCount = a_pList->Size(); i < iCount; i++) {
         AAnimationEvent *pEntry = &a_pList->m_aEvents[i];
         switch (pEntry->m_iKind) {
         case AAnimationEvent::STARTED:
-            OnAnimationStart(a_pBreakpoint, pEntry);
+            OnAnimationStart(a_pObject, pEntry);
             break;
         case AAnimationEvent::ENDED:
-            OnAnimationEnd(a_pBreakpoint, pEntry);
+            OnAnimationEnd(a_pObject, pEntry);
             break;
         case AAnimationEvent::BREAKPOINT:
-            OnAnimationBreakpoint(a_pBreakpoint, pEntry->m_pBreakpoint);
+            OnAnimationBreakpoint(a_pObject, pEntry->m_pBreakpoint);
             break;
         }
     }
@@ -752,12 +752,12 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
     }
 }
 
-void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void ANTCharEntity::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
     TINT iState = GetState();
     if (iState != 0x14) {
         if (iState == 0x17) {
-            const TPString8 &rName = static_cast<AAnimationEvent *>(a_pEntry)->m_oName;
+            const TPString8 &rName = a_pEvent->m_strName;
             if (rName == g_strJumpEndSTATIC || rName == g_strJumpEndKarateSTATIC) {
                 ReturnToIdle(1);
                 AToshiAnimationRef *pAnim = m_pAnimatable->m_oAnimations.GetMainAnimation();
@@ -777,14 +777,14 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
             }
         }
     } else {
-        if (g_strJumpUp == static_cast<AAnimationEvent *>(a_pEntry)->m_oName ||
-            g_strJumpUpSTATIC == static_cast<AAnimationEvent *>(a_pEntry)->m_oName ||
-            g_strJumpUpKarateSTATIC == static_cast<AAnimationEvent *>(a_pEntry)->m_oName)
+        if (g_strJumpUp == a_pEvent->m_strName ||
+            g_strJumpUpSTATIC == a_pEvent->m_strName ||
+            g_strJumpUpKarateSTATIC == a_pEvent->m_strName)
             SetState(0x16, -1.0f);
     }
-    TPooledString8 *pName = static_cast<AAnimationEvent *>(a_pEntry)->m_oName.GetPtr();
+    TPooledString8 *pName = a_pEvent->m_strName.GetPtr();
     if (pName == s_strANTCharEntityKnockDown.m_oString.GetPtr()) {
-        reinterpret_cast<AAnimatableObject *>(a_pBreakpoint)->PlayAnimation(s_strANTCharEntityRestart.m_oString);
+        a_pObject->PlayAnimation(s_strANTCharEntityRestart.m_oString);
         return;
     }
     if (pName == s_strANTCharEntityRestart.m_oString.GetPtr()) {
@@ -1748,9 +1748,9 @@ inline TVector4 ANTCharEntity::GetHitFlashColour() { return TVector4(1.0f, -1.0f
 
 inline TINT ANTCharEntity::IsPlayer() { return 0; }
 
-inline void ANTCharEntity::OnAnimationBreakpoint(AAnimationBreakpoint *, void *) {}
+inline void ANTCharEntity::OnAnimationBreakpoint(AAnimatableObject *, AAnimationBreakpoint *) {}
 
-inline void ANTCharEntity::OnAnimationStart(AAnimationBreakpoint *, void *) {}
+inline void ANTCharEntity::OnAnimationStart(AAnimatableObject *, AAnimationEvent *) {}
 
 inline void ANTCharEntity::StopActions(TINT, TINT, TINT) {}
 

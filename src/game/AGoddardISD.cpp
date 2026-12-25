@@ -428,9 +428,9 @@ void AGoddardISD::PlayStateAnimation(TINT a_iState)
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 
-void AGoddardISD::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void AGoddardISD::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
-    AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pUnk;
+    AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pBreakpoint;
     if (pFrame->IsExactly(&AAnimationBreakpointFrame::ms_oClass)) {
         ANTCharEntity *pEntity = this;
         switch (GetState()) {
@@ -483,20 +483,19 @@ void AGoddardISD::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
 }
 
-void AGoddardISD::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void AGoddardISD::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName.GetPtr() == s_strGoddardClaw.m_oString.GetPtr()) {
+    if (a_pEvent->m_strName.GetPtr() == s_strGoddardClaw.m_oString.GetPtr()) {
         ANTCharEntity *pEntity = this;
         if (pEntity->m_iPossessed != 0)
             SetState(2, -1.0f);
         m_iClawActive = 0;
-    } else if (pFrame->m_strName.GetPtr() == s_strGoddardPulse.m_oString.GetPtr()) {
+    } else if (a_pEvent->m_strName.GetPtr() == s_strGoddardPulse.m_oString.GetPtr()) {
         ANTCharEntity *pEntity = this;
         if (pEntity->m_iPossessed != 0 && pEntity->m_pAnimatable->m_oAnimations.GetMainAnimation() == 0)
             SetState(2, -1.0f);
     } else {
-        AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+        AEnemy::OnAnimationEnd(a_pObject, a_pEvent);
     }
 }
 

@@ -809,17 +809,16 @@ void AEnemy::PlayStateAnimation(TINT a_iUnk)
     ANTCharEntity::PlayStateAnimation(a_iUnk);
 }
 
-void AEnemy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void AEnemy::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName.GetPtr() == s_strEnemyRecoil.m_oString.GetPtr()) {
+    if (a_pEvent->m_strName.GetPtr() == s_strEnemyRecoil.m_oString.GetPtr()) {
         m_iLastAttack = -1;
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         if (GetPossessed() != 0 && !IsDead())
             SetState(2, -1.0f);
     }
     if (m_pHitAnimations != TNULL)
-        m_pHitAnimations->OnAnimationEnded(pFrame->m_strName);
+        m_pHitAnimations->OnAnimationEnded(a_pEvent->m_strName);
 }
 
 TBOOL AEnemy::PlayLoopingAnimation(const TPString8 &a_rName)

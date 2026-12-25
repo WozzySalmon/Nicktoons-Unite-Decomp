@@ -4,6 +4,9 @@
 #include "game/AFriendEntity.h"
 #include "game/AAnimationBreakpointFrame.h"
 
+class AAnimatableObject;
+class AAnimationBreakpoint;
+class AAnimationEvent;
 class TVector4;
 
 // A gorilla (0x300 bytes): its TClass derives from AFriendEntity's. The
@@ -25,8 +28,8 @@ public:
     virtual void PlayStateAnimation(TINT a_iState); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
-    virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
+    virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TBOOL IsIgnoredByEnemies(); // slot 145, inline after the static initialiser
     virtual TINT HitCharactersInFront(const TVector4 &a_rcDirection, TFLOAT a_f1, TFLOAT a_f2, TINT a_iUnk); // slot 150

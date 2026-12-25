@@ -1,5 +1,7 @@
 #ifndef GAME_AGHOST_H
 #define GAME_AGHOST_H
+class AAnimatableObject;
+class AAnimationEvent;
 class AAnimationBreakpoint;
 
 #include "game/AEnemy.h"
@@ -43,8 +45,8 @@ public:
     virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
-    virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138
+    virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void Reset(TINT a_iUnk); // slot 147
     virtual void UpdateDeathFade(TFLOAT a_fUnk1, TFLOAT a_fUnk2); // slot 152
     virtual void OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 155

@@ -581,11 +581,11 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
     }
 }
 
-void ADoomsdayTrooper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void ADoomsdayTrooper::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
     // Slot 138: the animation events of the impact, trigger and dash
     // animations.
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     if (pFrame->GetClass() != pClass)
         return;
@@ -621,40 +621,39 @@ void ADoomsdayTrooper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint
     }
 }
 
-void ADoomsdayTrooper::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void ADoomsdayTrooper::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
     // Slot 140: the end-of-animation events, then AEnemy's.
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName == s_strSpin.m_oString && GetPossessed() == 1) {
+    if (a_pEvent->m_strName == s_strSpin.m_oString && GetPossessed() == 1) {
         m_oComponents.m_pMotor->SetMovementLocked(0);
         SetState(2, -1.0f);
-    } else if (pFrame->m_strName == s_strMissileAim.m_oString && GetPossessed() == 1) {
+    } else if (a_pEvent->m_strName == s_strMissileAim.m_oString && GetPossessed() == 1) {
         ANTWorldEntityAnimated *pAnimated = this;
         if (pAnimated->m_pAnimatable->m_oAnimations.GetMainAnimation() == 0)
             SetState(0x28, -1.0f);
         else
             m_oDashEffect.Stop();
-    } else if (pFrame->m_strName == s_strMissileFire.m_oString && GetPossessed() == 1) {
+    } else if (a_pEvent->m_strName == s_strMissileFire.m_oString && GetPossessed() == 1) {
         m_oComponents.m_pMotor->SetMovementLocked(0);
         SetState(2, -1.0f);
-    } else if (pFrame->m_strName == s_strKnockDown.m_oString) {
-        ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strRestart.m_oString);
+    } else if (a_pEvent->m_strName == s_strKnockDown.m_oString) {
+        a_pObject->PlayAnimation(s_strRestart.m_oString);
         m_oComponents.m_pMotor->StopImmediate();
-    } else if (pFrame->m_strName == s_strRestart.m_oString) {
+    } else if (a_pEvent->m_strName == s_strRestart.m_oString) {
         m_oComponents.m_pMotor->SetFaceVelocity(1);
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         m_oComponents.m_pMotor->StopImmediate();
         SetState(2, -1.0f);
         SetPlayerControlled(IsPlayerControlled());
-    } else if (pFrame->m_strName == s_strSpin.m_oString) {
+    } else if (a_pEvent->m_strName == s_strSpin.m_oString) {
         Unk7F0D054C();
-    } else if (pFrame->m_strName == s_strBlockStart.m_oString) {
-        ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strBlockLoop.m_oString);
+    } else if (a_pEvent->m_strName == s_strBlockStart.m_oString) {
+        a_pObject->PlayAnimation(s_strBlockLoop.m_oString);
         SetState(0x25, -1.0f);
-    } else if (pFrame->m_strName == s_strBlockEnd.m_oString) {
+    } else if (a_pEvent->m_strName == s_strBlockEnd.m_oString) {
         SetState(2, -1.0f);
     }
-    AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+    AEnemy::OnAnimationEnd(a_pObject, a_pEvent);
 }
 
 void ADoomsdayTrooper::SetDashing(TINT a_iUnk)

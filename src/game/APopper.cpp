@@ -268,12 +268,12 @@ void APopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
 }
 
-void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void APopper::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
     // Slot 138: the fire events. State 0x67 fires one mine from the first
     // gun at the target (or along the facing); state 0x68 fires one from
     // each gun outwards, at the speed the event's name picks.
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     if (pFrame->GetClass() != pClass)
         return;
@@ -340,29 +340,28 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
     }
 }
 
-void APopper::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void APopper::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    (void)a_pBreakpoint;
-    if (pFrame->m_strName == g_strRecoil || pFrame->m_strName == g_strStunnedFlinch) {
+    (void)a_pObject;
+    if (a_pEvent->m_strName == g_strRecoil || a_pEvent->m_strName == g_strStunnedFlinch) {
         if (GetPossessed() == 1)
             SetState(2, -1.0f);
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         return;
     }
-    if (pFrame->m_strName == g_strStunnedLp) {
+    if (a_pEvent->m_strName == g_strStunnedLp) {
         if (GetPossessed() == 1) {
             SetState(2, -1.0f);
             m_oComponents.m_pMotor->SetSteeringEnabled(1);
         }
-    } else if (pFrame->m_strName == g_strFastMissile || pFrame->m_strName == g_strSlowMissile) {
+    } else if (a_pEvent->m_strName == g_strFastMissile || a_pEvent->m_strName == g_strSlowMissile) {
         if (GetPossessed() == 1) {
             SetState(2, -1.0f);
             SetWeapon(-1);
             m_oComponents.m_pMotor->SetSteeringEnabled(1);
         }
     } else {
-        AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+        AEnemy::OnAnimationEnd(a_pObject, a_pEvent);
     }
 }
 

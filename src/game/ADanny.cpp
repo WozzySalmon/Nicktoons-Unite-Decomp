@@ -312,9 +312,9 @@ void ADanny::UpdateJumpStates(TFLOAT a_fDeltaTime)
     APlayerEntity::UpdateJumpStates(a_fDeltaTime);
 }
 
-void ADanny::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void ADanny::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     TBOOL bHandled = TFALSE;
 
@@ -404,18 +404,17 @@ void ADanny::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
     }
 
     if (!bHandled)
-        APlayerEntity::OnAnimationBreakpoint(a_pBreakpoint, a_pUnk);
+        APlayerEntity::OnAnimationBreakpoint(a_pObject, a_pBreakpoint);
 }
 
-void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void ADanny::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pEntry = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     TBOOL bHandled = TFALSE;
 
-    if (s_strGhostFistCharging.m_oString == pEntry->m_strName ||
-        s_strGhostFistChargingO.m_oString == pEntry->m_strName ||
-        s_strGhostFist2Charging.m_oString == pEntry->m_strName ||
-        s_strGhostFist2ChargingO.m_oString == pEntry->m_strName) {
+    if (s_strGhostFistCharging.m_oString == a_pEvent->m_strName ||
+        s_strGhostFistChargingO.m_oString == a_pEvent->m_strName ||
+        s_strGhostFist2Charging.m_oString == a_pEvent->m_strName ||
+        s_strGhostFist2ChargingO.m_oString == a_pEvent->m_strName) {
         if (m_iCharging == 0) {
             SetState(0x84, -1.0f);
             m_iAttackState = 1;
@@ -440,10 +439,10 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             OnFistCharged();
         }
         bHandled = TTRUE;
-    } else if (s_strGhostFistChargedO.m_oString == pEntry->m_strName ||
-               s_strGhostFistCharged.m_oString == pEntry->m_strName ||
-               s_strGhostFist2ChargedO.m_oString == pEntry->m_strName ||
-               s_strGhostFist2Charged.m_oString == pEntry->m_strName) {
+    } else if (s_strGhostFistChargedO.m_oString == a_pEvent->m_strName ||
+               s_strGhostFistCharged.m_oString == a_pEvent->m_strName ||
+               s_strGhostFist2ChargedO.m_oString == a_pEvent->m_strName ||
+               s_strGhostFist2Charged.m_oString == a_pEvent->m_strName) {
         if (m_iAttackState == 1) {
             SetState(0x84, -1.0f);
             if (GetWeapon() == 0 || GetWeapon() == 1) {
@@ -465,35 +464,35 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             }
         }
         bHandled = TTRUE;
-    } else if (s_strThermosStart.m_oString == pEntry->m_strName) {
+    } else if (s_strThermosStart.m_oString == a_pEvent->m_strName) {
         bHandled = TTRUE;
         m_iUnk568 = bHandled;
         m_pAnimatable->PlayAnimation(s_strThermosLoop.m_oString);
-    } else if (s_strThermosLoop.m_oString == pEntry->m_strName) {
+    } else if (s_strThermosLoop.m_oString == a_pEvent->m_strName) {
         m_pAnimatable->PlayAnimation(s_strThermosEnd.m_oString);
         bHandled = TTRUE;
-    } else if (s_strThermosEnd.m_oString == pEntry->m_strName) {
+    } else if (s_strThermosEnd.m_oString == a_pEvent->m_strName) {
         m_oComponents.m_pMotor->SetMovementLocked(0);
         bHandled = TTRUE;
         SetState(2, -1.0f);
-    } else if (s_strJumpAttackApex.m_oString == pEntry->m_strName) {
+    } else if (s_strJumpAttackApex.m_oString == a_pEvent->m_strName) {
         if (!m_pAnimatable->IsPlayingAnimation(s_strJumpAttackEnd.m_oString))
             m_pAnimatable->PlayAnimation(s_strJumpAttackDown.m_oString);
         bHandled = TTRUE;
-    } else if (s_strComboKick.m_oString == pEntry->m_strName) {
+    } else if (s_strComboKick.m_oString == a_pEvent->m_strName) {
         m_iComboStep = 0;
         if (GetState() == 0x84)
             SetState(2, -1.0f);
         bHandled = TTRUE;
-    } else if (s_strComboKick2.m_oString == pEntry->m_strName) {
+    } else if (s_strComboKick2.m_oString == a_pEvent->m_strName) {
         m_iComboStep = 0;
         if (GetState() == 0x84)
             SetState(2, -1.0f);
         bHandled = TTRUE;
-    } else if (s_strComboRight.m_oString == pEntry->m_strName ||
-               s_strComboRight2.m_oString == pEntry->m_strName) {
+    } else if (s_strComboRight.m_oString == a_pEvent->m_strName ||
+               s_strComboRight2.m_oString == a_pEvent->m_strName) {
         bHandled = TTRUE;
-    } else if (s_strComboRight2O.m_oString == pEntry->m_strName) {
+    } else if (s_strComboRight2O.m_oString == a_pEvent->m_strName) {
         m_iAttackState = 0;
         m_iChargeState = 0;
         m_iComboStep = 0;
@@ -504,33 +503,33 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             SetState(2, -1.0f);
         bHandled = TTRUE;
         m_oComponents.m_pMotor->SetMaxSpeed(GetRunSpeed());
-    } else if (s_strComboLeft.m_oString == pEntry->m_strName) {
+    } else if (s_strComboLeft.m_oString == a_pEvent->m_strName) {
         bHandled = TTRUE;
-    } else if (s_strGhostWailAttackStart.m_oString == pEntry->m_strName) {
+    } else if (s_strGhostWailAttackStart.m_oString == a_pEvent->m_strName) {
         if (m_pGhostWail->m_iWailState == 1) {
             m_pAnimatable->PlayAnimation(s_strGhostWailAttack.m_oString);
             m_pGhostWail->StartWail();
         }
         bHandled = TTRUE;
-    } else if (s_strGhostWailAttack.m_oString == pEntry->m_strName) {
+    } else if (s_strGhostWailAttack.m_oString == a_pEvent->m_strName) {
         if (m_pGhostWail->m_iWailState == 1) {
             m_pAnimatable->PlayAnimation(s_strGhostWailAttackEnd.m_oString);
             m_pGhostWail->EndWail();
         }
         bHandled = TTRUE;
-    } else if (s_strGhostWailAttackEnd.m_oString == pEntry->m_strName) {
+    } else if (s_strGhostWailAttackEnd.m_oString == a_pEvent->m_strName) {
         bHandled = TTRUE;
-    } else if (s_strDannyAmusing01.m_oString == pEntry->m_strName ||
-               s_strDannyAmusing02.m_oString == pEntry->m_strName) {
+    } else if (s_strDannyAmusing01.m_oString == a_pEvent->m_strName ||
+               s_strDannyAmusing02.m_oString == a_pEvent->m_strName) {
         m_iPlayingIdle = 0;
         bHandled = TTRUE;
-    } else if (s_strOvershadow.m_oString == pEntry->m_strName) {
+    } else if (s_strOvershadow.m_oString == a_pEvent->m_strName) {
         m_iPossessAnimationDone = 1;
         bHandled = TTRUE;
     }
 
     if (!bHandled)
-        APlayerEntity::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+        APlayerEntity::OnAnimationEnd(a_pObject, a_pEvent);
 }
 
 void ADanny::OnFistCharged()

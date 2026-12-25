@@ -193,23 +193,22 @@ void AGorilla::PlayStateAnimation(TINT a_iState)
     }
 }
 
-void AGorilla::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void AGorilla::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName == s_strAGorillaSmash.m_oString) {
+    if (a_pEvent->m_strName == s_strAGorillaSmash.m_oString) {
         m_oComponents.m_pMotor->SetMovementLocked(0);
         if (m_iPossessed != 0)
             SetState(2, -1.0f);
-    } else if (pFrame->m_strName == s_strAGorillaRecoil.m_oString) {
+    } else if (a_pEvent->m_strName == s_strAGorillaRecoil.m_oString) {
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         if (m_iPossessed != 0)
             SetState(2, -1.0f);
     }
 }
 
-void AGorilla::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void AGorilla::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     if (pFrame->GetClass() == pClass) {
         if (pFrame->m_strName == s_strAGorillaShakeCamera.m_oString) {

@@ -392,10 +392,10 @@ static inline TBOOL IsFree(const AWalkerShockwave &a_rcWave)
     return a_rcWave.m_fTime == -1.0f;
 }
 
-void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void AWalker::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
     const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
     if (pFrame->GetClass() != pClass)
         return;
     if (pFrame->m_strName == g_strSummon && GetState() == 0x4E) {
@@ -444,13 +444,12 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
     }
 }
 
-void AWalker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void AWalker::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     if (m_oComponents.m_pActorComponent->m_iEnabled == 1)
         return;
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    const void *iId = pFrame->m_strName.GetPtr();
+    const void *iId = a_pEvent->m_strName.GetPtr();
     if (iId == g_strWalkerDash.GetPtr()) {
         pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
         pChar->m_iCollisionFlags = g_uiCharacterCollisionFlags | 2;
@@ -470,7 +469,7 @@ void AWalker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry
         ShowPhased(0);
         SetVisible(0);
     } else {
-        AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+        AEnemy::OnAnimationEnd(a_pObject, a_pEvent);
     }
 }
 

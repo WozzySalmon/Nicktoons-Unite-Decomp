@@ -619,10 +619,10 @@ void APlankton::OnDeath()
 }
 
 // Animation frame events.
-void APlankton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void APlankton::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
-    AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pUnk;
-    if (!((TObject *)a_pUnk)->IsExactly(&AAnimationBreakpointFrame::ms_oClass))
+    AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pBreakpoint;
+    if (!a_pBreakpoint->IsExactly(&AAnimationBreakpointFrame::ms_oClass))
         return;
     if (pFrame->m_strName == s_strPlanktonSlamLand.m_oString) {
         ACameraController::ms_pSingleton->AddShake(2, 0.1f, 0.4f);
@@ -801,20 +801,19 @@ static TSTRIPPED TFLOAT APlankton_StrippedConstants()
 
 // Animation events: "summon" turns the alarm light back off; a flinch
 // while stunned stops the boss and goes back to the stunned loop.
-void APlankton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void APlankton::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName == s_strPlanktonSummon.m_oString) {
+    if (a_pEvent->m_strName == s_strPlanktonSummon.m_oString) {
         if (m_iAlarmOn == 1) {
             m_pAlarmLight->OnTriggered(this, TNULL);
             m_iAlarmOn = 0;
         }
-    } else if (pFrame->m_strName == s_strPlanktonStunnedFlinch.m_oString) {
+    } else if (a_pEvent->m_strName == s_strPlanktonStunnedFlinch.m_oString) {
         m_iLastAttack = -1;
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         PlayLoopingAnimation(s_strPlanktonStunnedLoop.m_oString);
     }
-    AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+    AEnemy::OnAnimationEnd(a_pObject, a_pEvent);
 }
 
 // Fires the beam: aimed ahead, off to one side (up or down at random)

@@ -1,5 +1,7 @@
 #ifndef GAME_ANTCHARENTITY_H
 #define GAME_ANTCHARENTITY_H
+class AAnimatableObject;
+class AAnimationEvent;
 class AAnimationBreakpoint;
 
 #include "game/ANTWorldEntityAnimated.h"
@@ -131,9 +133,9 @@ public:
     virtual void *CreateMotor(); // slot 135
     virtual void CreateSchedule(); // slot 136
     virtual void *CreateActorComponent(); // slot 137
-    virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138: ANTCharEntity::HandleAnimationEvents passes the breakpoint (r4) and an entry's word at 0xC (r5); the enemies (APhaseSoldier too) read the frame from r5
-    virtual void OnAnimationStart(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 139
-    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint); // slot 138: ANTCharEntity::HandleAnimationEvents passes the breakpoint (r4) and an entry's word at 0xC (r5); the enemies (APhaseSoldier too) read the frame from r5
+    virtual void OnAnimationStart(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 139
+    virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     // AGhostRat's override AGhostRat::SetPhasedOut tests r4, and its schedule passes 0
     // or 1; the base declaration must have that argument.
@@ -164,7 +166,7 @@ public:
     // The animation listener at 0x210 calls this (ANTCharEntity::ConnectAnimationEvents connects
     // it).
     static TBOOL AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
-    TBOOL HandleAnimationEvents(AAnimationBreakpoint *a_pBreakpoint, class AAnimationEventList *a_pList);
+    TBOOL HandleAnimationEvents(AAnimatableObject *a_pObject, class AAnimationEventList *a_pList);
 
     // Component setup helpers (their code is in game/ANTCharEntity.cpp).
     void CreateBaseComponents();

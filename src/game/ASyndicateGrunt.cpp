@@ -325,10 +325,10 @@ void ASyndicateGrunt::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     }
 }
 
-void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void ASyndicateGrunt::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
     const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
     if (pFrame->GetClass() != pClass)
         return;
     if (pFrame->m_strName == s_strImpactStartSG.m_oString) {
@@ -377,21 +377,20 @@ void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint,
     }
 }
 
-void ASyndicateGrunt::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void ASyndicateGrunt::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName == s_strShockSG.m_oString && GetPossessed() == 1) {
+    if (a_pEvent->m_strName == s_strShockSG.m_oString && GetPossessed() == 1) {
         m_oComponents.m_pMotor->SetMovementLocked(0);
         SetState(2, -1.0f);
-    } else if (pFrame->m_strName == s_strSparkSG.m_oString && GetPossessed() == 1) {
+    } else if (a_pEvent->m_strName == s_strSparkSG.m_oString && GetPossessed() == 1) {
         m_oComponents.m_pMotor->SetMovementLocked(0);
         ANTWorldEntityAnimated *pAnimated = this;
         if (pAnimated->m_pAnimatable->m_oAnimations.GetMainAnimation() == 0)
             SetState(2, -1.0f);
-    } else if (pFrame->m_strName == s_strKnockDownSG.m_oString) {
-        ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strRestartSG.m_oString);
+    } else if (a_pEvent->m_strName == s_strKnockDownSG.m_oString) {
+        a_pObject->PlayAnimation(s_strRestartSG.m_oString);
         m_oComponents.m_pMotor->StopImmediate();
-    } else if (pFrame->m_strName == s_strRestartSG.m_oString) {
+    } else if (a_pEvent->m_strName == s_strRestartSG.m_oString) {
         m_oComponents.m_pMotor->SetFaceVelocity(1);
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         m_oComponents.m_pMotor->StopImmediate();
@@ -401,7 +400,7 @@ void ASyndicateGrunt::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *
             else
                 SetState(2, -1.0f);
         }
-    } else if (pFrame->m_strName == s_strKnockBackSG.m_oString) {
+    } else if (a_pEvent->m_strName == s_strKnockBackSG.m_oString) {
         if (GetState() != 0xC && GetState() != 0xD) {
             m_oComponents.m_pMotor->SetSteeringEnabled(1);
             if (IsDead() == 0) {
@@ -412,7 +411,7 @@ void ASyndicateGrunt::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *
             }
         }
     }
-    AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+    AEnemy::OnAnimationEnd(a_pObject, a_pEvent);
 }
 
 void ASyndicateGrunt::SetState(TINT a_iState, TFLOAT a_fTime)

@@ -198,10 +198,9 @@ void ASandy::Tick(TFLOAT a_fDeltaTime)
 }
 
 
-void ASandy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void ASandy::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    TPString8 *pAnim = &pFrame->m_strName;
+    TPString8 *pAnim = &a_pEvent->m_strName;
     if (pAnim->GetPtr() == g_strAnimFollowCheck.GetPtr()) {
         m_pAnimatable->PlayAnimation(g_strAnimFollow);
         return;
@@ -211,7 +210,7 @@ void ASandy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_fIdleDelay = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(1.0f, 2.0f);
         return;
     }
-    ANTCharEntity::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+    ANTCharEntity::OnAnimationEnd(a_pObject, a_pEvent);
 }
 
 void ASandy::SetState(TINT a_iState, TFLOAT a_fTime)

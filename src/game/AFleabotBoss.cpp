@@ -545,9 +545,9 @@ void AFleabotBoss::SpawnMinions()
                                                         g_oIdentityQuat, TNULL);
     }
 }
-void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void AFleabotBoss::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     if (pFrame->GetClass() != pClass)
         return;
@@ -773,20 +773,19 @@ void AFleabotBoss::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     }
     ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
 }
-void AFleabotBoss::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void AFleabotBoss::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName == g_strJumpEnd) {
+    if (a_pEvent->m_strName == g_strJumpEnd) {
         m_iStateAnimationPlaying = 0;
         if (m_iPhase == 6)
             m_iWaypoint++;
         return;
     }
-    if (pFrame->m_strName == g_strJumpStart) {
+    if (a_pEvent->m_strName == g_strJumpStart) {
         SetState(0x61, -1.0f);
         return;
     }
-    AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+    AEnemy::OnAnimationEnd(a_pObject, a_pEvent);
 }
 void AFleabotBoss::RemoveLaser()
 {

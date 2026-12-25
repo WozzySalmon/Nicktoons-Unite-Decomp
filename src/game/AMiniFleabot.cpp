@@ -252,9 +252,9 @@ void AMiniFleabot::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
     a_rOut = reinterpret_cast<TVector4 &>(s_oValues);
 }
 
-void AMiniFleabot::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void AMiniFleabot::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     if (pFrame->GetClass() == pClass && pFrame->m_strName.GetPtr() == g_strShoot && m_pBomb != TNULL) {
         TVector4 vVelocity;
@@ -285,12 +285,11 @@ void AMiniFleabot::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
     }
 }
 
-void AMiniFleabot::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void AMiniFleabot::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pFrame->m_strName.GetPtr() == g_strSpawn)
+    if (a_pEvent->m_strName.GetPtr() == g_strSpawn)
         static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->SetState(2, -1.0f);
-    AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
+    AEnemy::OnAnimationEnd(a_pObject, a_pEvent);
 }
 
 void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
