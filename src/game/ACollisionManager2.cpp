@@ -247,7 +247,7 @@ class ACollisionModelInstance;
 TBOOL TestBox(ACollisionModelInstance *a_pList, const TVector4 &a_rStart, TVector4 *a_pBox, TINT a_iType,
                   ACollisionFunctorView *a_pFilter) __asm__("TestBox__23ACollisionModelInstanceiiii");
 
-TBOOL Unk7F2913C4(const TVector4 &a_rStart, TVector4 *a_pBox, TVector4 *a_pMin, TVector4 *a_pMax,
+TBOOL TMath_AABBVsAABB(const TVector4 &a_rStart, TVector4 *a_pBox, TVector4 *a_pMin, TVector4 *a_pMax,
                   TINT a_iUnk) __asm__("AABBVsAABB__5TMathRC8TVector4N31Pi");
 
 // The record ACollisionManager2::CollectInBox reads: a box (centre at 0x10, extents at 0x20), the
@@ -320,7 +320,7 @@ struct ACollisionQueryData {
     ACollisionQueryHit *m_pUnk98;
 };
 
-void Unk7F067DE0Bone(class ACollisionModelInstance *a_pList, TINT a_iBone, TMatrix44 *a_pOut) __asm__("GetTransformForBone__23ACollisionModelInstanceiP9TMatrix44");
+void ACollisionModelInstance_GetTransformForBone(class ACollisionModelInstance *a_pList, TINT a_iBone, TMatrix44 *a_pOut) __asm__("GetTransformForBone__23ACollisionModelInstanceiP9TMatrix44");
 
 void Unk7F2546E8(void *a_pQuery, TFLOAT *a_pRay, OpcodeModel *a_pMesh, TMatrix44 *a_pMatrix, TINT *a_pOut) __asm__("fn_7F2546E8");
 
@@ -345,7 +345,7 @@ struct ACollisionTriangleSet {
     ACollisionTriangleArray m_oArray; // 0x4
 };
 
-TBOOL Unk7F2903A0(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT **a_ppVertices,
+TBOOL TMath_RayVsTriangle(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT **a_ppVertices,
                   TFLOAT *a_pfOut) __asm__("RayVsTriangle__5TMathRC8TVector4T1PCPC8TVector3Rf");
 
 // The ray against a set of triangles: the nearest hit distance is stored.
@@ -374,7 +374,7 @@ struct OpcodeBox {
 
 void Unk7F2468BC(void *a_pBox, void *a_pUnk, OpcodeBox *a_pData, OpcodeModel *a_pMesh) __asm__("fn_7F2468BC");
 
-void Unk7F291824(TVector4 *a_pOut, void **a_ppVertices) __asm__("TriangleUnscaledNormalCounterClockwise__5TMathR8TVector4PCPC8TVector3");
+void TMath_TriangleUnscaledNormalCounterClockwise(TVector4 *a_pOut, void **a_ppVertices) __asm__("TriangleUnscaledNormalCounterClockwise__5TMathR8TVector4PCPC8TVector3");
 
 ACollisionTriangle *NewBlock(void *a_pPool, TINT a_iUnk) __asm__("NewBlock__23ACollisionHitBlockOwneri");
 
@@ -412,7 +412,7 @@ ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcUnk, void 
             if (pObject->m_pList)
                 bHit = TestBox((ACollisionModelInstance *)pObject->m_pList, a_rcUnk, pBox, a_iUnk3, pFilter);
             else
-                bHit = Unk7F2913C4(a_rcUnk, pBox, &pObject->m_vCentre, &pObject->m_vHalfSize, 0);
+                bHit = TMath_AABBVsAABB(a_rcUnk, pBox, &pObject->m_vCentre, &pObject->m_vHalfSize, 0);
             if (bHit) {
                 TBOOL bMatch = (pNode->m_iFlags & a_iUnk2) != 0;
                 if (bMatch || (pFilter && pFilter->HitNonSolidObject(pNode)))
@@ -453,7 +453,7 @@ ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcUnk, void 
             if (pObject->m_pList)
                 bHit = TestBox((ACollisionModelInstance *)pObject->m_pList, a_rcUnk, pBox, a_iUnk3, pFilter);
             else
-                bHit = Unk7F2913C4(a_rcUnk, pBox, &pObject->m_vCentre, &pObject->m_vHalfSize, 0);
+                bHit = TMath_AABBVsAABB(a_rcUnk, pBox, &pObject->m_vCentre, &pObject->m_vHalfSize, 0);
             if (bHit) {
                 TBOOL bMatch = (pObject->m_iFlags & a_iUnk2) != 0;
                 if (bMatch || (pFilter && pFilter->HitNonSolidObject(pObject)))

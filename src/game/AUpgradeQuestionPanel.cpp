@@ -35,7 +35,7 @@ void AUpgradeQuestionPanel::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_
     m_pText->SetFont(pFont, pFont->GetWidth(a_wszText, 1.0f));
     m_pText->SetText(a_wszText);
     m_pFrame->m_pContent->AddChildTail(m_pText);
-    AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
+    AInputMapManagerView::ms_pSingleton->PushInputMap(m_pState->m_pInputMap);
 
     if (m_iWaitingForAnswer == 1) {
         const TWCHAR *pName = T2Locale::ms_pSingleton->GetString(0x156);
@@ -61,7 +61,7 @@ void AUpgradeQuestionPanel::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_
         m_pText->SetAttachment(4, 4);
         break;
     }
-    AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();
+    AInputMapManagerView::ms_pSingleton->PopInputMap();
 }
 
 AUpgradeQuestionPanel::~AUpgradeQuestionPanel()

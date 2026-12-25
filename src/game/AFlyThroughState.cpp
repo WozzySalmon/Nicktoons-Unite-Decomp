@@ -11,7 +11,7 @@
 
 
 // The input map's name: a pooled string in another unit's .sbss.
-extern TPString8 s_strUnk80196B8C __asm__("g_strANickToonsIngameState");
+extern TPString8 g_strANickToonsIngameState __asm__("g_strANickToonsIngameState");
 
 TDEFINE_CLASS_NORUNTIME(AFlyThroughState, ANTGameState, 0x10000, 1);
 
@@ -43,7 +43,7 @@ void AFlyThroughState::OnInsertion()
     m_oFlyThrough.m_fInputDelay = 0.5f;
     m_HUDParams.SetFlags(0x20);
     AHudElementManager::ms_pSingleton->AddMessageBox(&m_Hud);
-    m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(s_strUnk80196B8C);
+    m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(g_strANickToonsIngameState);
     AEnemyManager::ms_pSingleton->SetAllFrozen(1);
 
     for (TINT i = 0; i < 4; i++)

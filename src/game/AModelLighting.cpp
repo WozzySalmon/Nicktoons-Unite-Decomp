@@ -122,7 +122,7 @@ void AModelLighting::LightInstance(AModelInstance *a_pObject)
     TFLOAT fBestSun = g_fMaxFloat;
     TVector4 vPos;
     TINT i = 0;
-    a_pObject->Unk7F05BF24Out(vPos);
+    a_pObject->GetModelPosition(vPos);
     TINT iAmbient = -1;
     TINT iSun = -1;
     TFLOAT fBestAmbient = fBestSun;

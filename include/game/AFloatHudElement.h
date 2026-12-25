@@ -82,10 +82,10 @@ public:
 
 void SetTransform(void *a_pElement, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("SetTransform__12T2GUIElementfff");
 // Formats text a_iText of the locale into a_wszOut (as in AGUIMenu.h).
-void Unk7F0124B0(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText, const PPropertyValue &a_rValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
-void Unk7F209E5C(void *a_pElement, TFLOAT a_fValue) __asm__("SetAlpha__12T2GUIElementf");
-void Unk7F2AF1E8(TFLOAT *a_pf) __asm__("__14T2GUITransform");
-void Unk7F2AF228(void *a_pDst, TFLOAT *a_pf) __asm__("PreMultiply__14T2GUITransformRC14T2GUITransform");
+void FormatTagsValue(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText, const PPropertyValue &a_rValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
+void T2GUIElement_SetAlpha(void *a_pElement, TFLOAT a_fValue) __asm__("SetAlpha__12T2GUIElementf");
+void T2GUITransform_Construct(TFLOAT *a_pf) __asm__("__14T2GUITransform");
+void T2GUITransform_PreMultiply(void *a_pDst, TFLOAT *a_pf) __asm__("PreMultiply__14T2GUITransformRC14T2GUITransform");
 
 // Crocker's and FleeBot's walk bars (fn_7F01B184 and fn_7F01B398). They
 // only override the destructor of ABossBarHudElement.

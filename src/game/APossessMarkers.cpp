@@ -20,7 +20,7 @@ public:
     TUINT8 m_aUnk00[0x40];
 };
 
-extern TPString8 g_strUnk80196D14 __asm__("g_strOvershadowIcon");
+extern TPString8 g_strOvershadowIcon __asm__("g_strOvershadowIcon");
 
 APossessMarkers::APossessMarkers(ANTWorldEntity *a_pOwner)
     : ATargetMarkers(a_pOwner)
@@ -31,7 +31,7 @@ APossessMarkers::~APossessMarkers() {}
 
 void *APossessMarkers::CreateMarker()
 {
-    return new AModelMarker(0, 0.87f, g_strUnk80196D14);
+    return new AModelMarker(0, 0.87f, g_strOvershadowIcon);
 }
 
 TINT APossessMarkers::GetMode()

@@ -1030,7 +1030,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **The reverse: the original calls the argument's function first and
   reloads the object pointer after it** (`bl GetTextureSection; mr r5,r3;
   lwz r3,0xc8(r28)`): the argument was a named local set in its own
-  statement (`T2GUITextureSection *pZap2 = Unk7F2AECAC("zap2");
+  statement (`T2GUITextureSection *pZap2 = T2GUITextureSectionManager_GetTextureSection("zap2");
   m_pFrame->SetFramePicture(1, pZap2);`). With the call inside the argument
   list GCC loads `m_pFrame` first and keeps it in a saved register across
   the call (AGUIFramedText `SetText`, AHudCountIcon's title string).

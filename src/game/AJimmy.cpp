@@ -603,7 +603,7 @@ void AJimmy::OnWeaponCharged()
             StartGear();
         break;
     case 2:
-        m_oComponents.m_pMotor->Unk7F0BABF8(1);
+        m_oComponents.m_pMotor->SetSkiddingDisabled(1);
         m_pQuarterBackGear->StartRun();
         m_pAnimD0->KillAllAnimations();
         StartGear();
@@ -1294,7 +1294,7 @@ void AJimmy::EndGearCharge(TINT a_iUnk)
     m_oComponents.m_pMotor->SetFaceVelocity(1);
     TVector4 vForward = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
     m_oComponents.m_pMotor->SetFacing(vForward);
-    m_oComponents.m_pMotor->Unk7F0BABF8(0);
+    m_oComponents.m_pMotor->SetSkiddingDisabled(0);
     SetState(0xF, -1.0f);
     if (a_iUnk == 1) {
         m_iAttackOnRelease = 0;

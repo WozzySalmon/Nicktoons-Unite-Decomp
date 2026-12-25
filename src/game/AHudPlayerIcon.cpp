@@ -66,7 +66,7 @@ AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     AHudPlayerIconData *pBlock = AHudData::ms_pSingleton->m_pPlayerIcons;
     m_pFont = AMenuFont::ms_pUnk801956C4;
     UpdateCount(a_pPlayer);
-    Unk7F0124B0(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iNumber));
+    FormatTagsValue(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iNumber));
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fNameR, pBlock->m_fNameG, pBlock->m_fNameB, 1.0f);
 
     m_pNumber = new AGUIFadingText();
@@ -97,7 +97,7 @@ AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     m_pPortrait2->m_oTransform.Scale(a_fScale, a_fScale);
     m_pPortrait2->m_oPicture.m_iColour = 0xFF;
 
-    T2GUITextureSection *pArrow = Unk7F2AECAC("SelectArrow");
+    T2GUITextureSection *pArrow = T2GUITextureSectionManager_GetTextureSection("SelectArrow");
     m_pArrow = new AGUIFadingPicture();
     m_pArrow->SetSize((TFLOAT)(pArrow->m_iRight - pArrow->m_iLeft), (TFLOAT)(pArrow->m_iBottom - pArrow->m_iTop));
     m_pArrow->m_iPivot = m_pArrow->m_iAnchor = 7;

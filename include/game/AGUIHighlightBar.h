@@ -29,7 +29,7 @@ public:
     void SelectEntry(AGUIMenuEntry *a_pEntry);
     // The selected entry's number (-1: none).
     TINT GetSelectedIndex();
-    void Unk7F21A84C(TINT a_bOn) __asm__("SetShown__9AGUIFramei");
+    void SetShown(TINT a_bOn) __asm__("SetShown__9AGUIFramei");
     void SetGlowAlpha(TFLOAT a_fUnk) __asm__("SetGlowAlpha__9AGUIFramef");
     void SetTextAlpha(TFLOAT a_fUnk) __asm__("SetTextAlpha__9AGUIFramef");
 

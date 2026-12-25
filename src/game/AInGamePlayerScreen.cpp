@@ -59,7 +59,7 @@ void AInGamePlayerScreen::Open()
         iSound = 0x23;
         break;
     }
-    Unk7F0124B0(m_wszPlayerName, 0x40, 0x15E, PPropertyValue((TWCHAR *)wszName, 0));
+    FormatTagsValue(m_wszPlayerName, 0x40, 0x15E, PPropertyValue((TWCHAR *)wszName, 0));
 
     TUINT32 uiColour = Unk7F211480Colour(pColours->m_afPauseEntryColour[0], pColours->m_afPauseEntryColour[1], pColours->m_afPauseEntryColour[2], 1.0f);
     AMenuFont *pFont = AMenuFont::ms_pSingleton;

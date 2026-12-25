@@ -68,14 +68,8 @@ public:
     TFLOAT GetOpacity();
     // Writes the world transform from a matrix (AModelInstance::SetMatrix).
     void GetMatrix(TMatrix44 &a_rMatrix);
-    // Writes the model's transform into the argument; the vortex's helper
-    // calls it with just the model, leaving the caller's r4 in place.
-    void GetModelPosition() __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
-    // (GetModelPosition writes the translation row into r4; the callers above leave r4 alone.)
-    // The same function with its argument: the split-screen viewfinder
-    // passes a TVector4 for the model's position. (GCC 2.95 refuses two
-    // overloads with one assembler name, so this one has its own name.)
-    void Unk7F05BF24Out(TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
+    // The model's position in the world.
+    void GetModelPosition(TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
     void GetUpAxis(TVector4 &a_rOut);
     // Sets the model's transform from a matrix (AProjectileGhostRageVortex).
     // Finds a bone by name (its index, or -1).

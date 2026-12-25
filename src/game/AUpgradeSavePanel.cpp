@@ -47,7 +47,7 @@ void AUpgradeSavePanel::OpenSaveState()
     AGoddardSaveState *pState = new AGoddardSaveState();
     m_pSaveState = pState;
     pState->SetOpener((TINT)this);
-    AGameStateController::ms_pSingleton->Unk7F011918(m_pSaveState);
+    AGameStateController::ms_pSingleton->PushState(m_pSaveState);
 }
 
 TBOOL AUpgradeSavePanel::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)

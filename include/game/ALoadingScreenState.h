@@ -111,15 +111,15 @@ public:
 // T2GUITextBox is in game/T2GUITextBox.h.
 
 void PrintLoadingTimes(void *a_pWorld) __asm__("PrintLoadingTimes__11ALevelWorld");
-void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("Clip__5TMathRfff");
+void TMath_Clip(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("Clip__5TMathRfff");
 void Create(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("Create__14T2GUIRectangleff");
 void SetMaterial(void *a_pElement, void *a_pEntry) __asm__("SetMaterial__14T2GUIRectanglePC19T2GUITextureSection");
 void SetUV(void *a_pElement, void *a_p0, void *a_p1, void *a_p2, void *a_p3) __asm__("SetUV__14T2GUIRectanglePC8TVector2N31");
-void Unk7F2AE9D0(void *a_pElement, void *a_pFont, TFLOAT a_fScale) __asm__("SetFont__12T2GUITextBoxPvf");
-TFLOAT Unk7F2AD250(void *a_pFont, const void *a_pString, TFLOAT a_fScale) __asm__("GetTextWidth__9T2GUIFontPCUsf");
-T2GUITextureSection *Unk7F2AECAC(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
-void Unk7F2AEFB4() __asm__("UpdateMaterials__26T2GUITextureSectionManager");
-TFLOAT Unk7F2AD1B8(void *a_pFont) __asm__("GetLineHeight__9T2GUIFont");
+void T2GUITextBox_SetFont(void *a_pElement, void *a_pFont, TFLOAT a_fScale) __asm__("SetFont__12T2GUITextBoxPvf");
+TFLOAT T2GUIFont_GetTextWidth(void *a_pFont, const void *a_pString, TFLOAT a_fScale) __asm__("GetTextWidth__9T2GUIFontPCUsf");
+T2GUITextureSection *T2GUITextureSectionManager_GetTextureSection(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
+void T2GUITextureSectionManager_UpdateMaterials() __asm__("UpdateMaterials__26T2GUITextureSectionManager");
+TFLOAT T2GUIFont_GetLineHeight(void *a_pFont) __asm__("GetLineHeight__9T2GUIFont");
 
 // The loading screen (0xE0 bytes). The new functions keep their addresses'
 // names except for the overrides, which take their names from AGameState.

@@ -103,7 +103,7 @@ void AGUIMessagePrompt::UpdatePrompt()
         m_strPrompt += (const TWCHAR *)iAction;
     }
     TFLOAT fWidth = AMenuFont::ms_pUnk801956C4->GetWidth(m_strPrompt.GetString(0), 1.0f);
-    Unk7F2AE9D0(m_pText, AMenuFont::ms_pUnk801956C4, fWidth);
+    T2GUITextBox_SetFont(m_pText, AMenuFont::ms_pUnk801956C4, fWidth);
     m_pText->SetText(m_strPrompt.GetString(0));
 }
 

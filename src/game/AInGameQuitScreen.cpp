@@ -52,7 +52,7 @@ void AInGameQuitScreen::Open()
 {
     AHudMenuData *pColours = AHudData::ms_pSingleton->m_pMenu;
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x173));
-    AMenuFont *pFont = AMenuFont::ms_pUnk801956C8;
+    AMenuFont *pFont = AMenuFont::ms_pElektronFont;
     AGUIMenuEntry *pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x162),
                                                 (void (*)(void *))MessageOkCallback, &m_pSelf, pFont, -1.0f, -1.0f);
     m_pMenu->SetEntryColour(0,
@@ -61,7 +61,7 @@ void AInGameQuitScreen::Open()
                          1);
     TUINT32 uiBar = (TINT)(pColours->m_afHighlightColour[0] * 255.0f) << 24 | (TINT)(pColours->m_afHighlightColour[1] * 255.0f) << 16 |
                     (TINT)(pColours->m_afHighlightColour[2] * 255.0f) << 8 | (TINT)(pColours->m_afHighlightColour[3] * 255.0f);
-    T2GUITextureSection *pBar = Unk7F2AECAC("HighlightBar");
+    T2GUITextureSection *pBar = T2GUITextureSectionManager_GetTextureSection("HighlightBar");
     m_pBar = new T2GUIRectangle();
     m_pBar->Create((TFLOAT)(pBar->m_iRight - pBar->m_iLeft), (TFLOAT)(pBar->m_iBottom - pBar->m_iTop));
     m_pBar->SetMaterial(pBar);

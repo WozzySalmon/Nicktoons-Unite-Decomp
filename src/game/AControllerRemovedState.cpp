@@ -17,9 +17,9 @@
 extern ALoadingIcon *lbl_80195FFC;
 
 void SetTransform(void *, TFLOAT, TFLOAT, TFLOAT) __asm__("SetTransform__12T2GUIElementfff");
-void Unk7F012460(void *, TINT, TINT) __asm__("FormatTags__FPUsii");
-void Unk7F0124B0(void *, TINT, TINT, const PPropertyValue &) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
-void Unk7F1CAAEC(void *, TINT) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
+void FormatTags(void *, TINT, TINT) __asm__("FormatTags__FPUsii");
+void FormatTagsValue(void *, TINT, TINT, const PPropertyValue &) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
+void SetMenuInputEvent(void *, TINT) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
 
 // Data of the earlier source file of this unit (at addresses before this
 // file's "bad_alloc"); those bytes are still the original's.
@@ -95,8 +95,8 @@ void AControllerRemovedState::OnControllersBack()
     if (m_iResumesOnReturn != 0) {
         AGameState::RemoveSelf();
         AInGameMainMenuStateView *pUnk = new AInGameMainMenuStateView(1);
-        Unk7F1CAAEC(pUnk, (TINT)AInputDeviceManager::ms_pSingleton->GetLastDevice());
-        g_oTheApp.m_pGameStates->Unk7F011918(pUnk);
+        SetMenuInputEvent(pUnk, (TINT)AInputDeviceManager::ms_pSingleton->GetLastDevice());
+        g_oTheApp.m_pGameStates->PushState(pUnk);
     } else {
         AGameState::RemoveSelf();
     }
@@ -159,14 +159,14 @@ void AControllerRemovedState::ClearMessage(TINT a_iValue)
 void AControllerRemovedState::ShowReinsertMessage(TINT a_iValue, TINT a_iIndex, TINT a_iUnk)
 {
     void *pRecord = &m_uiUnk68;
-    Unk7F0124B0(pRecord, 0x12C, 0x3E8, PPropertyValue(a_iIndex + 1));
+    FormatTagsValue(pRecord, 0x12C, 0x3E8, PPropertyValue(a_iIndex + 1));
     m_pPrompt->SetMessage((const TWCHAR *)pRecord, 0);
 }
 
 void AControllerRemovedState::ShowContinueMessage()
 {
     void *pRecord = &m_uiUnk68;
-    Unk7F012460(pRecord, 0x12C, 0x3E9);
+    FormatTags(pRecord, 0x12C, 0x3E9);
     m_pPrompt->SetMessage((const TWCHAR *)pRecord, 0);
 }
 

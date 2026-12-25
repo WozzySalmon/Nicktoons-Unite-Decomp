@@ -13,7 +13,7 @@ public:
     // The original takes the allocation in r3 and the menu type in r4
     // (AActorTokenMiniGame and ANickToonsWorldState both show this).
     static AInGameMainMenuStateView *Create(void *a_pMem, TINT a_iType) __asm__("__20AInGameMainMenuStatei");
-    void Unk7F1CAAEC(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
+    void SetMenuInputEvent(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
     TUINT8 m_aUnk00[0x5C];
     AInGameMessageScreenView *m_pUnk5C; // 0x5C
     TUINT8 m_aUnk60[0xA4 - 0x60]; // the rest of the 0xA4-byte state

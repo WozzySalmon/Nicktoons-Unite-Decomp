@@ -119,11 +119,11 @@ void ALoadingScreenState::OnInsertion()
     pRoot->GetDimensions(fWidth, fHeight);
     m_pPictureB4->SetDimensions(fWidth, fHeight);
     m_iTextureLibrary = ATextureLibraryManager::ms_pSingleton->LoadLibrary(pGroup[3]);
-    Unk7F2AEFB4();
+    T2GUITextureSectionManager_UpdateMaterials();
 
     // The icons and texts go under the GUI system's root element.
     T2GUIElement *pParent = AGUISystem::ms_pSingleton->m_pRootElement;
-    T2GUITextureSection *pEntry = Unk7F2AECAC(pGroup[0]);
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection(pGroup[0]);
     m_pEntryCC = pEntry;
     const TFLOAT fOne = 1.0f;
     m_pIconB8 = new T2GUIRectangle();
@@ -131,14 +131,14 @@ void ALoadingScreenState::OnInsertion()
     SetMaterial(m_pIconB8, pEntry);
     m_pIconB8->m_iPivot = m_pIconB8->m_iAnchor = (iSeven = 7);
 
-    pEntry = Unk7F2AECAC(pGroup[1]);
+    pEntry = T2GUITextureSectionManager_GetTextureSection(pGroup[1]);
     m_pEntryC8 = pEntry;
     m_pIconBC = new T2GUIRectangle();
     m_pIconBC->Create(pEntry->GetWidth(), pEntry->GetHeight());
     SetMaterial(m_pIconBC, pEntry);
     m_pIconBC->m_iPivot = m_pIconBC->m_iAnchor = iSeven;
 
-    pEntry = Unk7F2AECAC(pGroup[2]);
+    pEntry = T2GUITextureSectionManager_GetTextureSection(pGroup[2]);
     m_pIconC0 = new T2GUIRectangle();
     m_pIconC0->Create(pEntry->GetWidth(), pEntry->GetHeight());
     SetMaterial(m_pIconC0, pEntry);
@@ -152,19 +152,19 @@ void ALoadingScreenState::OnInsertion()
     ALargeFont *pFontCC = ALargeFont::ms_pSingleton;
     T2GUITextBox *pText = new T2GUITextBox();
     m_pTextD0 = pText;
-    Unk7F2AE9D0(pText, pFontCC, Unk7F2AD250(pFontCC, pName, fOne));
+    T2GUITextBox_SetFont(pText, pFontCC, T2GUIFont_GetTextWidth(pFontCC, pName, fOne));
     m_pTextD0->SetText((const TWCHAR *)pName);
     m_pTextD0->SetUnk58(1);
     pParent->AddChildTail(m_pTextD0);
     m_pTextD0->GetDimensions(fWidth, fHeight);
     m_pTextD0->m_iColour = iColour;
 
-    TFLOAT fScale = Unk7F2AD1B8(pFontCC);
+    TFLOAT fScale = T2GUIFont_GetLineHeight(pFontCC);
     void *pString = T2Locale::ms_pSingleton->GetString(0xF2);
     T2GUITextBox *pText2 = new T2GUITextBox();
     AMenuFont *pFontC0 = AMenuFont::ms_pSingleton;
     m_pTextD4 = pText2;
-    Unk7F2AE9D0(pText2, pFontC0, Unk7F2AD250(pFontC0, pString, fOne));
+    T2GUITextBox_SetFont(pText2, pFontC0, T2GUIFont_GetTextWidth(pFontC0, pString, fOne));
     m_pTextD4->SetText((const TWCHAR *)pString);
     m_pTextD4->SetTransform(0.0f, fScale * 0.75f, 0.0f);
     m_pTextD4->SetUnk58(1);
@@ -213,14 +213,14 @@ void ALoadingScreenState::OnRemoval()
 
     ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iTextureLibrary);
     m_iTextureLibrary = 0;
-    Unk7F2AEFB4();
+    T2GUITextureSectionManager_UpdateMaterials();
     AJoinManager::ms_pSingleton->m_iJoinMode = m_iSavedJoinMode;
 }
 
 void ALoadingScreenState::SetProgress(TFLOAT a_fDeltaTime)
 {
     TFLOAT fVar = a_fDeltaTime;
-    Unk7F28FC74(fVar, 0.0f, 1.0f);
+    TMath_Clip(fVar, 0.0f, 1.0f);
     fVar *= 0.9f;
 
     TFLOAT fWidth = m_pEntryC8->GetWidth();
@@ -260,7 +260,7 @@ TBOOL ALoadingScreenState::OnUpdate(TFLOAT a_fDeltaTime)
         pNew->m_pUnk58 = m_pLevelWorld;
         m_pLevelWorld = TNULL;
         AGameStateController::ms_pSingleton->Shutdown();
-        AGameStateController::ms_pSingleton->Unk7F011918(pNew);
+        AGameStateController::ms_pSingleton->PushState(pNew);
         return TFALSE;
     }
 

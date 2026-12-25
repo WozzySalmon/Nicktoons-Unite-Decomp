@@ -25,5 +25,5 @@ AActorCosmo::AActorCosmo()
 void AActorCosmo::OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     TString8 sName("L9_CS2");
-    AGameStateController::ms_pSingleton->Unk7F011918(new ASSeqState(sName, 1));
+    AGameStateController::ms_pSingleton->PushState(new ASSeqState(sName, 1));
 }

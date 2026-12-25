@@ -27,5 +27,5 @@ void AActorSandy::OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     TString8 oName("L5_CS2", 0);
     AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
     ASSeqState *pState = new ASSeqState(oName, 1);
-    pSingleton->Unk7F011918(pState);
+    pSingleton->PushState(pState);
 }

@@ -34,7 +34,7 @@
 #include "game/AIceCube.h"
 #include "game/APropInteractable.h"
 
-extern TPString8 g_strUnk80196BE4 __asm__("g_strBubbleBomb");
+extern TPString8 g_strBubbleBomb __asm__("g_strBubbleBomb");
 
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
@@ -42,9 +42,9 @@ extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
 
 extern TFLOAT Unk7F312518(TFLOAT a_fUnk) __asm__("fn_7F312518");
 
-extern TPString8 g_strUnk80196E94 __asm__("g_strBubbleBombCharged");
+extern TPString8 g_strBubbleBombCharged __asm__("g_strBubbleBombCharged");
 
-extern TPString8 g_strUnk80196E98 __asm__("g_strBubbleBombExplosion");
+extern TPString8 g_strBubbleBombExplosion __asm__("g_strBubbleBombExplosion");
 
 static const TFLOAT s_fPickupScale0 = 0.9f;
 
@@ -64,7 +64,7 @@ APropBomb::APropBomb()
     m_fSplashOpacity = 1.0f;
     m_vBombHalfSize.Set(0.2f, 0.2f, 0.2f, 1.0f);
     SetHalfSize(m_vBombHalfSize);
-    CreateModel(g_strUnk80196BE4);
+    CreateModel(g_strBubbleBomb);
     CreateCollision();
 
     m_oRef260 = g_pModelManager->CreateInstance(TString8("bubblebombglow", 0));
@@ -263,11 +263,11 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         break;
     case 6: {
         if (m_iFuseKind == 1) {
-            AParticleManager::ms_pSingleton->StartEffect(g_strUnk80196E98, m_vTranslation, TVector4::VEC_NEGY, 1);
-            AParticleManager::ms_pSingleton->StartEffect(g_strUnk80196E94, m_vTranslation + TVector4::VEC_NEGY * 1.8f * 0.2f,
+            AParticleManager::ms_pSingleton->StartEffect(g_strBubbleBombExplosion, m_vTranslation, TVector4::VEC_NEGY, 1);
+            AParticleManager::ms_pSingleton->StartEffect(g_strBubbleBombCharged, m_vTranslation + TVector4::VEC_NEGY * 1.8f * 0.2f,
                                                      TVector4::VEC_NEGY, 1);
         } else {
-            AParticleManager::ms_pSingleton->StartEffect(g_strUnk80196E98, m_vTranslation, TVector4::VEC_NEGY, 1);
+            AParticleManager::ms_pSingleton->StartEffect(g_strBubbleBombExplosion, m_vTranslation, TVector4::VEC_NEGY, 1);
         }
         TVector4 vPos;
         TVector4 vNormal;

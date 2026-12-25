@@ -21,7 +21,7 @@ public:
 
 // A record of the texture table (OpenBarnyard's T2GUITextureSection, 0x3C
 // bytes): the objects returned by T2GUITextureSectionManager::GetTextureSection
-// (Unk7F2AECAC). The four corners' texture coordinates are at 0x1C.
+// (T2GUITextureSectionManager_GetTextureSection). The four corners' texture coordinates are at 0x1C.
 class T2GUITextureSection {
 public:
     // OpenBarnyard's (without its Abs).

@@ -159,7 +159,7 @@ static inline TFLOAT DistanceSqXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
     return fX * fX + fZ * fZ;
 }
 
-void Unk7F28FBE8(TFLOAT *a_pValue) __asm__("NormaliseAngle__5TMathRf");
+void TMath_NormaliseAngle(TFLOAT *a_pValue) __asm__("NormaliseAngle__5TMathRf");
 
 TINT GetSpawnLimit(TINT a_iUnk);
 
@@ -177,7 +177,7 @@ static const TINT s_aiCalamitousSpawns[3][8] = {
 void UpdateBillboards(void *a_pOut) __asm__("UpdateBillboards__15AVladFistAttack");
 
 // The sign of a_fValue (-1, 0 or 1).
-TFLOAT Unk7F28FCE8(TFLOAT a_fValue) __asm__("Sign__5TMathf");
+TFLOAT TMath_Sign(TFLOAT a_fValue) __asm__("Sign__5TMathf");
 
 // External helpers from units that are still original code. They keep the
 // names of their addresses.
@@ -1377,7 +1377,7 @@ void ACalamitous::UpdateAimBlend(TFLOAT a_fDeltaTime)
     if (TMath::Abs(fDiff) < a_fDeltaTime)
         m_fShownHealthFraction = m_fHealthFraction;
     else
-        m_fShownHealthFraction = Unk7F28FCE8(fDiff) * a_fDeltaTime + m_fShownHealthFraction;
+        m_fShownHealthFraction = TMath_Sign(fDiff) * a_fDeltaTime + m_fShownHealthFraction;
 }
 
 // Aims the gun at a player and flags the attack as done (m_iUnk860) when the
@@ -1496,7 +1496,7 @@ void ACalamitous::ClampDirection(TVector4 &a_rOut, const TVector4 &a_rDir, TFLOA
     TFLOAT fAngleOut = Unk7F3115AC(a_rOut.z, a_rOut.x);
     TFLOAT fAngleDir = Unk7F3115AC(a_rDir.z, a_rDir.x);
     TFLOAT fDiff = fAngleOut - fAngleDir;
-    Unk7F28FBE8(&fDiff);
+    TMath_NormaliseAngle(&fDiff);
     TFLOAT fNeg = -a_fAngle;
     if (fDiff < fNeg)
         fDiff = fNeg;

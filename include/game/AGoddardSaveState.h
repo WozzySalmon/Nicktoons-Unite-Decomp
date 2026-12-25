@@ -17,8 +17,8 @@ public:
     static AInputMapManagerView *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
     void *GetInputMap(const TPString8 &a_rName) __asm__("FindMap__16AInputMapManagerRC9TPString8");
     // Pushes and pops the input map around a game state.
-    void Unk7F02D464(void *a_pUnk) __asm__("PushInputMap__16AInputMapManagerP9AInputMap");
-    void Unk7F02D4A8() __asm__("PopInputMap__16AInputMapManager");
+    void PushInputMap(void *a_pUnk) __asm__("PushInputMap__16AInputMapManagerP9AInputMap");
+    void PopInputMap() __asm__("PopInputMap__16AInputMapManager");
     // AInputMapManager's string-to-ID lookups (OpenBarnyard).
     TINT GetCommandCode(const TPString8 &a_rName) __asm__("GetCommandCode__16AInputMapManagerRC9TPString8");
     TINT GetDoodadFromKey(const TPString8 &a_rName) __asm__("GetDoodadFromKey__16AInputMapManagerRC9TPString8");

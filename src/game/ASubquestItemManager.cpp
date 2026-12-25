@@ -105,7 +105,7 @@ T2GUITextureSection *ASubquestItemManager::GetIcon()
 {
     if (m_iCurrentItem != 11) {
         Iterator it = m_oItems.Find(ASubquestItem(m_iCurrentItem));
-        return Unk7F2AECAC(Get(it)->m_oInfo.m_szName);
+        return T2GUITextureSectionManager_GetTextureSection(Get(it)->m_oInfo.m_szName);
     }
     return TNULL;
 }

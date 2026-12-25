@@ -67,7 +67,7 @@ void AButtonHint::UpdateIcon()
     }
     TFLOAT fWidth = AMenuFont::ms_pUnk801956C4->GetWidth(m_strLabel.GetString(0), m_fScale);
     m_pText = new T2GUITextBox();
-    Unk7F2AE9D0(m_pText, AMenuFont::ms_pUnk801956C4, fWidth);
+    T2GUITextBox_SetFont(m_pText, AMenuFont::ms_pUnk801956C4, fWidth);
     T2GUITextBox *pText = m_pText;
     pText->m_iPivot = pText->m_iAnchor = 0;
     m_pText->SetText(m_strLabel.GetString(0));

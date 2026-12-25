@@ -70,7 +70,7 @@ AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
     m_pHolder2 = TNULL;
     m_pHolder1 = TNULL;
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
-    T2GUITextureSection *pEntry = Unk7F2AECAC(a_szName);
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection(a_szName);
 
     m_pPicture1 = new AGUIFadingPicture();
     m_pPicture1->SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));

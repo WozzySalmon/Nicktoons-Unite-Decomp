@@ -23,7 +23,7 @@ ADebugButton::ADebugButton(const void *a_pStyle, void *a_pFont)
     m_bPressed = 0;
     m_bVisible = 1;
     m_pText = new T2GUITextBox();
-    Unk7F2AE9D0(m_pText, m_pFont, 0.0f);
+    T2GUITextBox_SetFont(m_pText, m_pFont, 0.0f);
     m_pText->m_iPivot = m_pText->m_iAnchor = 1;
     AddChildTail(m_pText);
 }
@@ -39,7 +39,7 @@ void ADebugButton::SetText(const TWCHAR *a_wszText)
 {
     m_strText = a_wszText;
     m_pText->SetText((const TWCHAR *)m_strText.GetString(0));
-    TFLOAT fScale = Unk7F2AD250(m_pFont, m_strText.GetString(0), 1.0f);
+    TFLOAT fScale = T2GUIFont_GetTextWidth(m_pFont, m_strText.GetString(0), 1.0f);
     m_pText->SetLayoutWidth(fScale);
     TFLOAT fWidth, fHeight;
     GetMinimumSize(fWidth, fHeight);

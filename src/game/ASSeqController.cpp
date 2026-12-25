@@ -75,7 +75,7 @@ void ASSeqController::Update(TFLOAT a_fDeltaTime)
 {
     if (m_bStartNextSequence) {
         m_bStartNextSequence = TFALSE;
-        AGameStateController::ms_pSingleton->Unk7F011918(new ASSeqState(m_strNextSequence, 0));
+        AGameStateController::ms_pSingleton->PushState(new ASSeqState(m_strNextSequence, 0));
         return;
     }
     if (!m_vecPlaying.IsEmpty()) {

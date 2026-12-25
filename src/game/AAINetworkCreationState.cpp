@@ -31,7 +31,7 @@
 #include "toshi/TVector2.h"
 
 extern T2GlobalAllocator g_oGlobalAllocator;
-void *Unk7F0060D4(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
+void *TStack_Top(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
 TDEFINE_CLASS(AAINetworkCreationState, AGameState, 0x10000, 16);
 
@@ -214,7 +214,7 @@ TBOOL AAINetworkCreationState::ProcessInput(const TInputInterface::InputEvent *a
     TBOOL bHandled = TTRUE;
     TGUIScreen *pScreen = (TGUIScreen *)AGUISystemView::ms_pSingleton->m_pUnk4;
     if (!pScreen->m_bRolloverUpdated)
-        (*(TGUIInputManager **)Unk7F0060D4(&pScreen->m_iInputManagerTop))->DoRolloverUpdate();
+        (*(TGUIInputManager **)TStack_Top(&pScreen->m_iInputManagerTop))->DoRolloverUpdate();
 
     if (pScreen == pScreen->m_pWidgetUnderPointer) {
         if (m_bFreeCamera && m_pCamera->HandleSticks((AStickEventView *)a_pInputEvent))

@@ -199,7 +199,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     m_pValueHolder->m_iColour = 0;
     m_pValueHolder->SetAttachment(5, 5);
     m_pValueHolder->m_uiFlags |= 1;
-    Unk7F0124B0(m_wszValue, 0x40, 0x117, PPropertyValue((TINT)(m_fValue * 100.0f)));
+    FormatTagsValue(m_wszValue, 0x40, 0x117, PPropertyValue((TINT)(m_fValue * 100.0f)));
 
     m_pValueText = new AGUIMenuButton();
     {
@@ -336,8 +336,8 @@ void AGUIMenuSlider::SetValue(TFLOAT a_fValue)
 
 void AGUIMenuSlider::UpdateValueText()
 {
-    Unk7F0124B0(m_wszValue, 0x40, 0x117, PPropertyValue(TMath::Round(m_fValue * 100.0f)));
+    FormatTagsValue(m_wszValue, 0x40, 0x117, PPropertyValue(TMath::Round(m_fValue * 100.0f)));
     m_pValueText->SetText(m_wszValue);
     TFLOAT fWidth = m_pFont->GetWidth(m_wszValue, 1.0f);
-    m_pValueText->SetDimensions(fWidth, Unk7F2AD1B8(m_pFont));
+    m_pValueText->SetDimensions(fWidth, T2GUIFont_GetLineHeight(m_pFont));
 }

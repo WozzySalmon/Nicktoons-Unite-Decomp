@@ -10,7 +10,7 @@
 #include "game/AMenuFont.h"
 
 // The font code (game/T2GUIFont.cpp): the height of the text in the width.
-TFLOAT Unk7F2AD2C0(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fScale) __asm__("GetTextHeightWrapped__9T2GUIFontPCUsff");
+TFLOAT T2GUIFont_GetTextHeightWrapped(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fScale) __asm__("GetTextHeightWrapped__9T2GUIFontPCUsff");
 
 // The longest texts the two lines show: the display is made this big.
 static const TWCHAR *s_wszFPSSize = TS16_LITERAL("\0009\0009\0009\0009\000.\0009\0009\000 \000f\000p\000s\000");
@@ -30,7 +30,7 @@ ADebugDisplay::ADebugDisplay() : m_pFPSText(TNULL), m_pMemText(TNULL), m_iFrames
     TFLOAT fFPSWidth = AMenuFont::ms_pSingleton->GetWidth(s_wszFPSSize, 1.0f);
     m_pFPSText->SetLayoutWidth(fFPSWidth);
     fWidth = TMath::Max(fWidth, fFPSWidth);
-    fHeight = Unk7F2AD2C0(AMenuFont::ms_pSingleton, s_wszFPSSize, fFPSWidth, 1.0f);
+    fHeight = T2GUIFont_GetTextHeightWrapped(AMenuFont::ms_pSingleton, s_wszFPSSize, fFPSWidth, 1.0f);
 
     m_pMemText = new T2GUITextBox();
     m_pMemText->SetFont(AMenuFont::ms_pSingleton, 0.0f);
@@ -41,7 +41,7 @@ ADebugDisplay::ADebugDisplay() : m_pFPSText(TNULL), m_pMemText(TNULL), m_iFrames
     TFLOAT fMemWidth = AMenuFont::ms_pSingleton->GetWidth(s_wszMemSize, 1.0f);
     m_pMemText->SetLayoutWidth(fMemWidth);
     fWidth = TMath::Max(fWidth, fMemWidth);
-    fHeight += Unk7F2AD2C0(AMenuFont::ms_pSingleton, s_wszMemSize, fMemWidth, 1.0f);
+    fHeight += T2GUIFont_GetTextHeightWrapped(AMenuFont::ms_pSingleton, s_wszMemSize, fMemWidth, 1.0f);
 
     T2GUIElement::SetDimensions(fWidth, fHeight);
 }

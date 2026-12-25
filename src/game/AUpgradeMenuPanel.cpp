@@ -317,7 +317,7 @@ void AUpgradeMainPanel::Layout()
     m_iNumEntries = 4;
     m_ppEntryTexts = new T2GUITextBox *[4];
     m_ppEntries = new T2GUIElement *[4];
-    AMenuFont *pFont = AMenuFont::ms_pUnk801956C8;
+    AMenuFont *pFont = AMenuFont::ms_pElektronFont;
     TFLOAT fWidth = 0.0f;
     const TFLOAT fBorder = 4.0f;
     TFLOAT fY = 2.0f;
@@ -373,7 +373,7 @@ void AUpgradeSavingPanel::Layout()
     m_iNumEntries = 4;
     m_ppEntryTexts = new T2GUITextBox *[4];
     m_ppEntries = new T2GUIElement *[4];
-    AMenuFont *pFont = AMenuFont::ms_pUnk801956C8;
+    AMenuFont *pFont = AMenuFont::ms_pElektronFont;
     TFLOAT fWidth = 0.0f;
     const TFLOAT fBorder = 4.0f;
     TFLOAT fY = 2.0f;

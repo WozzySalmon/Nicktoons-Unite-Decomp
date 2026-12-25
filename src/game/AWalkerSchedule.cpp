@@ -97,7 +97,7 @@ void AWalkerSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         pEnemy->NotifyRemoved();
         AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
         ASSeqState *pState = new ASSeqState(*static_cast<const TString8 *>(s_strAWalkerScheduleL1CS2.m_oString), 1);
-        pSingleton->Unk7F011918(pState);
+        pSingleton->PushState(pState);
         return;
     }
     case 0x7E:

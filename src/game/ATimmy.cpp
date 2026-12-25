@@ -40,11 +40,11 @@ extern TPString8 g_strFirePoofer __asm__("g_strFirePoofer");
 extern TPString8 g_strFireFreezeRay __asm__("g_strFireFreezeRay");
 extern TPString8 g_strRunLp __asm__("g_strRunLp");
 
-void Unk7F09BD5C() __asm__("SetVisible__13APlayerEntityi");
+void APlayerEntity_SetVisible() __asm__("SetVisible__13APlayerEntityi");
 TBOOL IsJumpState(TINT a_iIndex);
 TBOOL IsMoveState(TINT a_iIndex);
 /* fn_7F024B3C is AToshiAnimationInterface::FindRef, declared in AToshiAnimationInterface.h. */
-void Unk7F0210AC(AAnimatableObject *a_pObject) __asm__("KillAllAnimations__17AAnimatableObject");
+void AAnimatableObject_KillAllAnimations(AAnimatableObject *a_pObject) __asm__("KillAllAnimations__17AAnimatableObject");
 
 // Pooled animation names, defined at the end of this file in the order of
 // the original static initialiser.
@@ -745,14 +745,14 @@ void ATimmy::UpdateAttackState()
 
 void ATimmy::SetVisible(TINT a_iUnk)
 {
-    Unk7F09BD5C();
+    APlayerEntity_SetVisible();
     if (m_pActiveWeapon)
         m_pActiveWeapon->SetVisible(a_iUnk);
 }
 
 void ATimmy::OnDeath()
 {
-    Unk7F0210AC(m_pAnimD0);
+    AAnimatableObject_KillAllAnimations(m_pAnimD0);
     m_fChargeTime = 0.0f;
     m_iAttackState = 0;
     m_iComboStep = 0;

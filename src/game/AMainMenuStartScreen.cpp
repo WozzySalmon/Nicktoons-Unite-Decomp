@@ -47,7 +47,7 @@ public:
 
         m_pScreen->SetStep(6);
         AInGameMainMenuStateView *pState = new AInGameMainMenuStateView(0);
-        AGameStateController::ms_pSingleton->Unk7F011918(pState);
+        AGameStateController::ms_pSingleton->PushState(pState);
     }
 
     AMainMenuStartScreen *m_pScreen; // 0xAC
@@ -106,7 +106,7 @@ void AMainMenuStartScreen::Update(TFLOAT a_fDeltaTime)
         AFrontEndCardCheck *pSaveLoad = new AFrontEndCardCheck(this);
         pSaveLoad->CheckCard();
         m_pState->m_iStopsSounds = 0;
-        AGameStateController::ms_pSingleton->Unk7F011918(pSaveLoad);
+        AGameStateController::ms_pSingleton->PushState(pSaveLoad);
         m_iStep = 4;
         break;
     }

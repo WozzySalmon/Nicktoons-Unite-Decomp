@@ -27,7 +27,7 @@ void AOptionsScreen::Open()
     AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pColours;
     AGUIMenuToggleRecord oEntry;
     oEntry.m_pFont = AMenuFont::ms_pUnk801956C4;
-    oEntry.m_pMaterial = Unk7F2AECAC("HighlightBarMenu");
+    oEntry.m_pMaterial = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
     oEntry.m_uiColour = (TINT)(pLook->m_afColour[0] * 255.0f) << 24 |
                         (TINT)(pLook->m_afColour[1] * 255.0f) << 16 |
                         (TINT)(pLook->m_afColour[2] * 255.0f) << 8 | 0xFF;

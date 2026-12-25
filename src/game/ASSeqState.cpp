@@ -65,7 +65,7 @@ ASSeqState::~ASSeqState()
         }
     }
     if (bChanged)
-        Unk7F2AEFB4();
+        T2GUITextureSectionManager_UpdateMaterials();
 }
 
 TBOOL ASSeqState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
@@ -92,7 +92,7 @@ void ASSeqState::ClearTextSlots()
         }
         m_oCrossHair.SetFlag(1, TFALSE);
         m_oCrossHair.m_oTransform.SetIdentity();
-        Unk7F2AEFB4();
+        T2GUITextureSectionManager_UpdateMaterials();
     }
 }
 
@@ -324,7 +324,7 @@ void ASSeqState::HideMessage()
             }
             m_oCrossHair.SetFlag(1, TFALSE);
             m_oCrossHair.m_oTransform.SetIdentity();
-            Unk7F2AEFB4();
+            T2GUITextureSectionManager_UpdateMaterials();
         } else if (m_pPrompt->IsVisible()) {
             m_iTextShown = 1;
             m_pPrompt->SetPromptEnabled(1);
@@ -360,7 +360,7 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
     }
     if (GetPortraitFile(a_iCharacter)) {
         m_aiTextureLibraries[iSlot] = ATextureLibraryManager::ms_pSingleton->LoadLibrary(GetPortraitFile(a_iCharacter));
-        Unk7F2AEFB4();
+        T2GUITextureSectionManager_UpdateMaterials();
     }
     T2GUITextureSection *pEntry = GetPortrait(a_iCharacter);
     pIcon->Create((TFLOAT)(TINT)(pEntry->m_iRight - pEntry->m_iLeft),
@@ -409,7 +409,7 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
     }
     pIcon->m_uiFlags |= 1u;
     if ((TUINT)(a_iCharacter - 5) <= 3U) {
-        pEntry = Unk7F2AECAC("JimmyHair");
+        pEntry = T2GUITextureSectionManager_GetTextureSection("JimmyHair");
         m_oCrossHair.Create((TFLOAT)(TINT)(pEntry->m_iRight - pEntry->m_iLeft),
                     (TFLOAT)(TINT)(pEntry->m_iBottom - pEntry->m_iTop));
         if (a_iUnk == 0) {
@@ -442,38 +442,38 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
 T2GUITextureSection *ASSeqState::GetPortrait(TINT a_iCharacter)
 {
     switch (a_iCharacter) {
-    case 1: return Unk7F2AECAC("BobHappy");
-    case 2: return Unk7F2AECAC("BobSad");
-    case 3: return Unk7F2AECAC("BobAngry");
-    case 4: return Unk7F2AECAC("BobNormal");
-    case 5: return Unk7F2AECAC("JimmyHappy");
-    case 6: return Unk7F2AECAC("JimmySad");
-    case 7: return Unk7F2AECAC("JimmyAngry");
-    case 8: return Unk7F2AECAC("JimmyNormal");
-    case 9: return Unk7F2AECAC("TimmyHappy");
-    case 10: return Unk7F2AECAC("TimmySad");
-    case 11: return Unk7F2AECAC("TimmyAngry");
-    case 12: return Unk7F2AECAC("TimmyNormal");
-    case 13: return Unk7F2AECAC("DannyHappy");
-    case 14: return Unk7F2AECAC("DannySad");
-    case 15: return Unk7F2AECAC("DannyAngry");
-    case 16: return Unk7F2AECAC("DannyNormal");
-    case 17: return Unk7F2AECAC("CosmoSS");
-    case 18: return Unk7F2AECAC("WandaSS");
-    case 19: return Unk7F2AECAC("CalamitousSS");
-    case 20: return Unk7F2AECAC("VladSS");
-    case 21: return Unk7F2AECAC("PlanktonSS");
-    case 22: return Unk7F2AECAC("CrockerSS");
-    case 23: return Unk7F2AECAC("SandySS");
-    case 25: return Unk7F2AECAC("KrabsSS");
-    case 26: return Unk7F2AECAC("JorgenSS");
-    case 28: return Unk7F2AECAC("SamSS");
-    case 29: return Unk7F2AECAC("TuckerSS");
-    case 30: return Unk7F2AECAC("BoxGhostSS");
-    case 31: return Unk7F2AECAC("WalkerSS");
-    case 32: return Unk7F2AECAC("DutchmanSS");
-    case 33: return Unk7F2AECAC("PatrickSS");
-    case 34: return Unk7F2AECAC("GoddardSS");
+    case 1: return T2GUITextureSectionManager_GetTextureSection("BobHappy");
+    case 2: return T2GUITextureSectionManager_GetTextureSection("BobSad");
+    case 3: return T2GUITextureSectionManager_GetTextureSection("BobAngry");
+    case 4: return T2GUITextureSectionManager_GetTextureSection("BobNormal");
+    case 5: return T2GUITextureSectionManager_GetTextureSection("JimmyHappy");
+    case 6: return T2GUITextureSectionManager_GetTextureSection("JimmySad");
+    case 7: return T2GUITextureSectionManager_GetTextureSection("JimmyAngry");
+    case 8: return T2GUITextureSectionManager_GetTextureSection("JimmyNormal");
+    case 9: return T2GUITextureSectionManager_GetTextureSection("TimmyHappy");
+    case 10: return T2GUITextureSectionManager_GetTextureSection("TimmySad");
+    case 11: return T2GUITextureSectionManager_GetTextureSection("TimmyAngry");
+    case 12: return T2GUITextureSectionManager_GetTextureSection("TimmyNormal");
+    case 13: return T2GUITextureSectionManager_GetTextureSection("DannyHappy");
+    case 14: return T2GUITextureSectionManager_GetTextureSection("DannySad");
+    case 15: return T2GUITextureSectionManager_GetTextureSection("DannyAngry");
+    case 16: return T2GUITextureSectionManager_GetTextureSection("DannyNormal");
+    case 17: return T2GUITextureSectionManager_GetTextureSection("CosmoSS");
+    case 18: return T2GUITextureSectionManager_GetTextureSection("WandaSS");
+    case 19: return T2GUITextureSectionManager_GetTextureSection("CalamitousSS");
+    case 20: return T2GUITextureSectionManager_GetTextureSection("VladSS");
+    case 21: return T2GUITextureSectionManager_GetTextureSection("PlanktonSS");
+    case 22: return T2GUITextureSectionManager_GetTextureSection("CrockerSS");
+    case 23: return T2GUITextureSectionManager_GetTextureSection("SandySS");
+    case 25: return T2GUITextureSectionManager_GetTextureSection("KrabsSS");
+    case 26: return T2GUITextureSectionManager_GetTextureSection("JorgenSS");
+    case 28: return T2GUITextureSectionManager_GetTextureSection("SamSS");
+    case 29: return T2GUITextureSectionManager_GetTextureSection("TuckerSS");
+    case 30: return T2GUITextureSectionManager_GetTextureSection("BoxGhostSS");
+    case 31: return T2GUITextureSectionManager_GetTextureSection("WalkerSS");
+    case 32: return T2GUITextureSectionManager_GetTextureSection("DutchmanSS");
+    case 33: return T2GUITextureSectionManager_GetTextureSection("PatrickSS");
+    case 34: return T2GUITextureSectionManager_GetTextureSection("GoddardSS");
     default: return TNULL;
     }
 }

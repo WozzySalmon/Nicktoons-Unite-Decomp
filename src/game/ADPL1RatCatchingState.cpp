@@ -13,7 +13,7 @@
 // Functions and data defined in other files (some still the original's
 // code, so named by address).
 
-void Unk7F0124B0(void *a_pOut, TINT a_i1, TINT a_i2, PPropertyValue *a_pValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
+void FormatTagsValue(void *a_pOut, TINT a_i1, TINT a_i2, PPropertyValue *a_pValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 
 // The rats' shared particle emitter and how many rats use it.
 extern AParticleEmitter *g_pExplosionGlowEmitter __asm__("g_pExplosionGlowEmitter");
@@ -67,7 +67,7 @@ TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
             {
                 PPropertyValue value(10);
                 void *pVec = &m_wszMessage;
-                Unk7F0124B0(pVec, 0x80, 0xAF, &value);
+                FormatTagsValue(pVec, 0x80, 0xAF, &value);
             }
             ShowMessage((const TWCHAR *)&m_wszMessage, AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 400);
             m_iState5C = 1;

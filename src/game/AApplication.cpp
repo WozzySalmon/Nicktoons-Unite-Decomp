@@ -99,7 +99,7 @@ public:
 
 class T2GUIRootView {
 public:
-    void Unk7F2AC354(ADebugDisplay *a_pUnk) __asm__("AddChildTail__12T2GUIElementP12T2GUIElement");
+    void AddChildTail(ADebugDisplay *a_pUnk) __asm__("AddChildTail__12T2GUIElementP12T2GUIElement");
 };
 // T2GUI (made by fn_7F2BA7A4, kept in g_pT2GUI) is declared in
 // game/T2GUIElement.h: a second definition here made ProDG write an empty
@@ -189,7 +189,7 @@ public:
 // game/ANickToonsWorldState.h, for the same reason.
 class AInputMapManagerView {
 public:
-    void Unk7F028C7C() __asm__("ReadControlsData__16AInputMapManager"); // fn_7F028C7C
+    void ReadControlsData() __asm__("ReadControlsData__16AInputMapManager"); // fn_7F028C7C
     UNK_SINGLETON_STATICS(AInputMapManagerView, "_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 };
 // game/AEntityAnimUnitTest.cpp's two free functions.
@@ -226,7 +226,7 @@ class TPString8Pool { // 0x30 bytes; loaded from data\\strpool.dat
 public:
     TPString8Pool(const TCHAR *a_szFile, TINT a_iUnk, TINT a_iUnk2, TUnk800E86DC *a_pUnk, TINT a_iUnk3) __asm__("__13TPString8PoolPCciiP11T2AllocatorPv");
     // TPString8Static::InitialiseStatic(this) (toshi/TPString8Static.h).
-    void Unk7F29F190() __asm__("InitialiseStatic__15TPString8StaticP13TPString8Pool");
+    void InitialiseStatic() __asm__("InitialiseStatic__15TPString8StaticP13TPString8Pool");
     TINT m_unk00[0x30 / 4];
 };
 // Only the free list (toshi/TPString16.h would bring in <new>, whose
@@ -395,7 +395,7 @@ void AApplication::InitApp()
     PrintMemInfo("16", TNULL);
     m_pLoadingIcon->Update(0.0f);
     m_pDebugDisplay = new ADebugDisplay;
-    ((T2GUIRootView *)g_pT2GUI->m_pRootElement)->Unk7F2AC354(m_pDebugDisplay);
+    ((T2GUIRootView *)g_pT2GUI->m_pRootElement)->AddChildTail(m_pDebugDisplay);
     m_pDebugDisplay->SetAttachment(8, 8);
     m_pDebugDisplay->m_uiFlags &= ~1;
     m_pUnk3C = new AInputMapManagerStartView;
@@ -428,7 +428,7 @@ void AApplication::InitApp()
     m_pRandom = new ARandom;
     m_pModels = new AModelManager;
     m_pEntityHash = new AEntityHash;
-    AInputMapManagerView::GetSingleton()->Unk7F028C7C();
+    AInputMapManagerView::GetSingleton()->ReadControlsData();
     PrintMemInfo("23", TNULL);
     m_pAnimatables = new AAnimatableObjectManager;
     if (!m_pAnimatables->Init("data/animBPs.trb"))
@@ -467,7 +467,7 @@ void AApplication::InitApp()
     m_pInputDevices->Update(0.1f);
     AStartupSaveLoad *pUnk = new AStartupSaveLoad;
     pUnk->CheckCardAtStart();
-    AGameStateController::ms_pSingleton->Unk7F011918(pUnk);
+    AGameStateController::ms_pSingleton->PushState(pUnk);
     m_pLoadingIcon->Update(0.0f);
     TLoadingCallback::ms_pInstance->RunCallback();
     TResetMonitor::ms_pSingleton->CheckReset(1);
@@ -599,7 +599,7 @@ TBOOL AApplication::OnDestroy()
         ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iHudLibrary);
         if (m_pGameStates) {
             m_pGameStates->Shutdown();
-            m_pGameStates->Unk7F0117E8();
+            m_pGameStates->DestroyCurrentState();
             delete m_pGameStates;
             m_pGameStates = TNULL;
         }
@@ -733,7 +733,7 @@ TBOOL AApplication::CreateUnk59C4()
     TStringPools::ms_pInstance->SetTPString8Pool(pUnk);
     TPString16PoolView *pUnk2 = new TPString16PoolView(&g_oPoolAllocators);
     TStringPools::ms_pInstance->SetTPString16Pool((TPString16Pool *)pUnk2);
-    pUnk->Unk7F29F190();
+    pUnk->InitialiseStatic();
     return TTRUE;
 }
 

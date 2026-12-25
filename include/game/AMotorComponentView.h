@@ -7,22 +7,13 @@
 class TObject;
 class ANTWorldEntity;
 
-// The motor component constructed by fn_7F074AB4 and stored in world
-// entities at 0x9C. Its own unit is still the original's code; the word at
-// 0x24 receives a collision mask from APropPlayerTeleport.
+// The motor component a world entity keeps at 0x9C, with the data of the
+// ground motor (AGndMotorComponent) other units read directly.
 class AMotorComponentView : public AMotorComponent {
 public:
-    // Slots 38..42 of the ground motor's vtable (lbl_8005BEE8), named after
-    // the first function in each (tools/vtdiff.py). Only slot 42 is called
-    // here; the others keep its slot numbering correct.
-    virtual void Unk7F0B94C8() __asm__("StopImmediate__18AGndMotorComponent");
-    virtual void Unk7F0BABF8(TINT a_iUnk) __asm__("SetMovementLocked__18AGndMotorComponenti");
-    virtual void Unk7F0BAC20() __asm__("IsGravityEnabled__18AGndMotorComponent");
-    virtual void Unk7F0BAC28() __asm__("SetGravityDisabled__18AGndMotorComponentb");
-    virtual void Unk7F0BAC34() __asm__("IsSlidingEnabled__18AGndMotorComponent");
-    virtual void Unk7F0BAC3C(TINT a_iUnk) __asm__("SetSlidingDisabled__18AGndMotorComponentb");
-    // fn_7F0BAC00, fn_7F0BAC08 and fn_7F0BAC10 are AMotorComponent's SetGravityScale,
-    // SetFaceVelocity and SetSteeringEnabled (slots 0x150, 0x158, 0x160): call them by those.
+    // The ground motor's first two own functions (slots 47 and 48).
+    virtual void ClearPush() __asm__("ClearPush__18AGndMotorComponent");
+    virtual void SetSkiddingDisabled(TINT a_iDisabled) __asm__("SetSkiddingDisabled__18AGndMotorComponentb");
 
     TUINT8 m_aUnk18[0xC]; // 0x18..0x23
     TINT m_iUnk24;        // 0x24

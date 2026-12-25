@@ -50,7 +50,7 @@ void OpenPack(void *a_pThis, const TCHAR *a_szFileName, TUnk7F23FA60Unk4 *a_pUnk
         for (TUINT32 i = 0; i < oHeader.m_uiCount; i++) {
             if (oHeader.m_aEntries[i].m_iFlag != 1 || a_bUnk) {
                 if (pCtx->m_pUnk4) {
-                    pCtx->m_pUnk4->m_oUnk48.Unk7F014708(&TString8(oHeader.m_aEntries[i].m_szName));
+                    pCtx->m_pUnk4->m_oUnk48.Append(&TString8(oHeader.m_aEntries[i].m_szName));
                 }
             }
         }
@@ -121,12 +121,12 @@ void LoadPackEntry(void *a_pThis)
         pCtx->m_pFile->Seek(oEntry.m_uiUnk44, TSEEK_CUR);
     }
     if (oEntry.m_uiType == 0 || oEntry.m_uiType == 2 || (oEntry.m_uiType == 1 && pCtx->m_iUnk8 == 1)) {
-        TBOOL bOk = AModelManager::ms_pUnk801958A0->LoadModel(pCtx->m_pFile, TString8(oEntry.m_szName));
+        TBOOL bOk = AModelManager::ms_pModelManager->LoadModel(pCtx->m_pFile, TString8(oEntry.m_szName));
         if (bOk == TFALSE) {
             TUnk7F23FA60Unk4 *pUnk4 = pCtx->m_pUnk4;
             if (pUnk4) {
                 TString8 str(oEntry.m_szName);
-                pUnk4->m_oUnk0.Unk7F014708(&str);
+                pUnk4->m_oUnk0.Append(&str);
             }
         }
         else {
@@ -178,7 +178,7 @@ void LoadPackLibraries(void *a_pThis)
             pCtx->m_pFile->Seek(uiPos, TSEEK_SET);
         }
         if (pCtx->m_pUnk4) {
-            pCtx->m_pUnk4->m_oUnk18.Unk7F014708(&TString8(oEntry.m_szName));
+            pCtx->m_pUnk4->m_oUnk18.Append(&TString8(oEntry.m_szName));
         }
         i++;
     }

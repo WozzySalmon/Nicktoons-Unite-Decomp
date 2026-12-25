@@ -19,10 +19,10 @@ void AControllerLostScreen::Open()
 {
     switch (m_oCommand.m_iCommand) {
     case 4:
-        Unk7F0124B0(m_wszText, 300, 1000, PPropertyValue(m_oCommand.m_iPort + 1));
+        FormatTagsValue(m_wszText, 300, 1000, PPropertyValue(m_oCommand.m_iPort + 1));
         break;
     case 6:
-        Unk7F012460(m_wszText, 300, 1001);
+        FormatTags(m_wszText, 300, 1001);
         break;
     case 5:
         break;

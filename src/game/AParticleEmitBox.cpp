@@ -25,7 +25,7 @@ extern const TFLOAT g_fTwoPi;
 extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
 // Clamps a float into a range in place (game/Unk7F28F5D8.cpp).
-void Unk7F28FC74(TFLOAT &a_rValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("Clip__5TMathRfff");
+void TMath_Clip(TFLOAT &a_rValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("Clip__5TMathRfff");
 
 TDEFINE_CLASS(AParticleEmitBox, AParticleEmitStrategy, 0x10000, 4);
 
@@ -86,7 +86,7 @@ void AParticleEmitBox::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TV
             vResult = vVelocity;
         } else {
             TFLOAT fDot = TVector4::DotProduct3(vVelocity, s_oCameraDirection);
-            Unk7F28FC74(fDot, -1.0f, 1.0f);
+            TMath_Clip(fDot, -1.0f, 1.0f);
 
             TVector4 vAxis;
             if (1.0f - __builtin_fabsf(fDot) < 0.001f) {

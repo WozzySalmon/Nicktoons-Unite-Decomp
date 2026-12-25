@@ -127,7 +127,7 @@ void ADeathZone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
         TVector4 oThisPos = GetCentre();
         TVector4 *pThisPos = GetHalfSize();
         TVector4 *pOtherPos = pChar->GetHalfSize();
-        if (Unk7F2913C4(&oThisPos, pThisPos, &oVector, pOtherPos, 0) == 0)
+        if (TMath_AABBVsAABB(&oThisPos, pThisPos, &oVector, pOtherPos, 0) == 0)
             return;
 
         TDeathZoneNodeRef oIt = m_oList.Begin();

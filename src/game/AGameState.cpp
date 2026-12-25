@@ -33,7 +33,7 @@ public:
 class AGameStateController {
 public:
     void PushState(AGameState *a_pState) __asm__("PushState__20AGameStateControllerP10AGameState");
-    void Unk7F011B74() __asm__("PopCurrentState__20AGameStateController");
+    void PopCurrentState() __asm__("PopCurrentState__20AGameStateController");
     static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 };
 
@@ -319,7 +319,7 @@ void AGameState::SetColour(TINT a_iIndex, TUINT32 a_uiColour)
 
 void AGameState::RemoveSelf()
 {
-    AGameStateController::ms_pSingleton->Unk7F011B74();
+    AGameStateController::ms_pSingleton->PopCurrentState();
 }
 
 void AGameState::OnActivate()

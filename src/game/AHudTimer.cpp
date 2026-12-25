@@ -5,9 +5,9 @@
 #include "game/T2GUITextBox.h"
 #include "game/AHudTimer.h"
 
-void Unk7F2AE9D0(void *a_pElement, void *a_pFont, TFLOAT a_fScale) __asm__("SetFont__12T2GUITextBoxPvf");
-void *Unk7F2ADD64(const TCHAR *a_szName) __asm__("FindFont__16T2GUIFontManagerPCc");
-void Unk7F2ADDA4(void *a_pFont) __asm__("ReleaseFont__16T2GUIFontManagerP9T2GUIFont");
+void T2GUITextBox_SetFont(void *a_pElement, void *a_pFont, TFLOAT a_fScale) __asm__("SetFont__12T2GUITextBoxPvf");
+void *T2GUIFontManager_FindFont(const TCHAR *a_szName) __asm__("FindFont__16T2GUIFontManagerPCc");
+void T2GUIFontManager_ReleaseFont(void *a_pFont) __asm__("ReleaseFont__16T2GUIFontManagerP9T2GUIFont");
 
 // ---- AHudTimer: the chapter title of ASSeqState ----
 
@@ -22,7 +22,7 @@ AHudTimer::AHudTimer()
 AHudTimer::~AHudTimer()
 {
     if (m_pFont)
-        Unk7F2ADDA4(m_pFont);
+        T2GUIFontManager_ReleaseFont(m_pFont);
     if (m_pText) {
         m_pText->RemoveFromParent();
         delete m_pText;
@@ -31,11 +31,11 @@ AHudTimer::~AHudTimer()
 
 void AHudTimer::CreateText(TFLOAT a_fScale)
 {
-    m_pFont = Unk7F2ADD64("Rekord_16");
+    m_pFont = T2GUIFontManager_FindFont("Rekord_16");
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
     m_pText = new T2GUITextBox();
-    Unk7F2AE9D0(m_pText, m_pFont, a_fScale);
+    T2GUITextBox_SetFont(m_pText, m_pFont, a_fScale);
     m_pText->m_iColour = -1;
     m_pText->m_iPivot = m_pText->m_iAnchor = 4;
     AddChildTail(m_pText);

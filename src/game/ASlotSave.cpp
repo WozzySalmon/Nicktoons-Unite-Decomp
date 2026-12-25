@@ -23,7 +23,7 @@ void ASlotSave::OnRemoval()
     case 1: {
         AGoddardSlotSelect *pSelect = new AGoddardSlotSelect();
         pSelect->Init(m_pSaveState, m_pSaveFile);
-        AGameStateController::ms_pSingleton->Unk7F011918(pSelect);
+        AGameStateController::ms_pSingleton->PushState(pSelect);
         break;
     }
     case -2:

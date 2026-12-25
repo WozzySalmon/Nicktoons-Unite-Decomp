@@ -116,7 +116,7 @@ TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
                 AGameStateController::ms_pSingleton->Shutdown();
                 AGameStateController *pController = AGameStateController::ms_pSingleton;
                 AFrontEndSplashState *pSplash = new AFrontEndSplashState();
-                pController->Unk7F011918(pSplash);
+                pController->PushState(pSplash);
                 return TTRUE;
             }
         }
@@ -131,7 +131,7 @@ TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
             AFrontEndPreLevelMovieState *pPre = new AFrontEndPreLevelMovieState(TFALSE);
             pPre->SetLevel(m_iLevel);
             AGameStateController::ms_pSingleton->Shutdown();
-            AGameStateController::ms_pSingleton->Unk7F011918(pPre);
+            AGameStateController::ms_pSingleton->PushState(pPre);
             return TTRUE;
         }
 

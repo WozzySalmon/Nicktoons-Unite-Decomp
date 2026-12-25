@@ -40,7 +40,7 @@ public:
     AModelManager();
     ~AModelManager(); // fn_7F05EFD4
 
-    static AModelManager *ms_pUnk801958A0 __asm__("g_pModelManager");
+    static AModelManager *ms_pModelManager __asm__("g_pModelManager");
     // Finds a model by its name; the caller passes the result's slot in r3.
     // The loaded model with this name (TNULL: none).
     AModel *FindModel(const TString8 &a_rName);

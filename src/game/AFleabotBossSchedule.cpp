@@ -98,7 +98,7 @@ void AFleabotBossSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         if (m_iSequencePushed == 0) {
             AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
             ASSeqState *pState = new ASSeqState(*static_cast<const TString8 *>(s_strL13CS2.m_oString), 1);
-            pSingleton->Unk7F011918(pState);
+            pSingleton->PushState(pState);
             m_iSequencePushed = 1;
         }
         AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);

@@ -74,7 +74,7 @@ AHudLivesCounter::AHudLivesCounter()
     m_fFlashTime = 0.0f;
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
     m_iShownLives = ALivesManager::ms_pSingleton->GetLives();
-    Unk7F0124B0(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iShownLives));
+    FormatTagsValue(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iShownLives));
 
     m_pNumber = new AGUIFadingText();
     AMenuFont *pFont = AMenuFont::ms_pUnk801956C4;
@@ -96,7 +96,7 @@ AHudLivesCounter::AHudLivesCounter()
     m_pNumber->m_fRestScale = pBlock->m_fLivesScale;
     m_pNumber->m_iPulseStops = 1;
 
-    T2GUITextureSection *pEntry = Unk7F2AECAC("LivesBit");
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection("LivesBit");
     m_pPicture = new AGUIFadingPicture();
     m_pPicture->SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pPicture->SetAttachment(4, 4);
@@ -196,7 +196,7 @@ void AHudLivesCounter::UpdateLives()
     m_iShownLives = iLives;
     if (iLives < 0)
         m_iShownLives = 0;
-    Unk7F0124B0(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iShownLives));
+    FormatTagsValue(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iShownLives));
     m_pNumber->GetText()->SetText(m_awszNumber);
     m_pNumber->GetText()->SetLayoutWidth(((AMenuFont *)m_iFont)->GetWidth(m_awszNumber, 1.0f));
 }

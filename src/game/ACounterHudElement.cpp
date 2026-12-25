@@ -36,7 +36,7 @@ ACounterHudElement::ACounterHudElement()
     m_iComplete = 0;
     m_pCount = TNULL;
     m_pCountShadow = TNULL;
-    Unk7F0124B0(m_wszText, 0x40, 0x5E, PPropertyValue(0));
+    FormatTagsValue(m_wszText, 0x40, 0x5E, PPropertyValue(0));
 }
 
 ACounterHudElement::~ACounterHudElement()
@@ -264,7 +264,7 @@ void ACounterHudElement::UpdateCounter()
     AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(AWorldStateView::ms_pSingleton->m_HUDParams.m_uiFlags | 0x100);
     if (ASubquestItemManager::IsSingletonCreated() == TTRUE) {
         m_iTokens = ASubquestItemManager::ms_pSingleton->GetTokenTotal();
-        Unk7F0124B0(m_wszText, 0x40, 0x5E, PPropertyValue(m_iTokens));
+        FormatTagsValue(m_wszText, 0x40, 0x5E, PPropertyValue(m_iTokens));
         SetCounterText(m_wszText);
         m_oStyle.m_pIcon = ASubquestItemManager::ms_pSingleton->GetIcon();
         m_oStyle.m_uiColour = ASubquestItemManager::ms_pSingleton->GetIconColour();

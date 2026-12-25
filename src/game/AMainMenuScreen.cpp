@@ -93,13 +93,13 @@ void AMainMenuScreen::Open()
     }
 
     if (HasScrollText()) {
-        AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
+        AInputMapManagerView::ms_pSingleton->PushInputMap(m_pState->m_pInputMap);
         AButtonHintTexts oData;
         AButtonHintTexts *pData = &oData;
         GetMenuText(m_iHintText, pData);
         AButtonHintTexts oCopy = *pData;
         m_pMenu->SetScrollText(&oCopy);
-        AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();
+        AInputMapManagerView::ms_pSingleton->PopInputMap();
     }
 }
 

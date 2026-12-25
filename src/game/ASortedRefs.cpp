@@ -6,7 +6,7 @@
 
 TINT ASortedRefSort::operator()(ASortedRef *a_pFirst, ASortedRef *a_pSecond) const
 {
-    return Unk7F28FD20(a_pFirst->m_fDistance - a_pSecond->m_fDistance);
+    return TMath_Compare(a_pFirst->m_fDistance - a_pSecond->m_fDistance);
 }
 
 void PushRefs(ASortedRef *a_pElems, TINT a_iCount, TUnk7F076240List *a_pList)

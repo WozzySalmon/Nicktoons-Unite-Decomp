@@ -6,7 +6,7 @@
 
 // ---- AGUIFrame: the glowing picture with eight icons ----
 
-void Unk7F209E5C(T2GUIElement *a_pElement, TFLOAT a_fAlpha) __asm__("SetAlpha__12T2GUIElementf");
+void T2GUIElement_SetAlpha(T2GUIElement *a_pElement, TFLOAT a_fAlpha) __asm__("SetAlpha__12T2GUIElementf");
 
 // The metal frame, the style most pictures use (the other users declare it as
 // its name table).
@@ -30,7 +30,7 @@ AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT
     m_pBackground->CreateBuffers(4);
     m_pBackground->m_iPivot = m_pBackground->m_iAnchor = 0;
     m_pBackground->m_iColour = -0x81;
-    T2GUITextureSection *pEntry = Unk7F2AECAC("GreenGlow");
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection("GreenGlow");
     m_pBackground->m_pMaterial = pEntry->m_pMaterial;
     TVector2 *pUV = reinterpret_cast<TVector2 *>(m_pBackground->m_pFloats58);
     pUV[0].Set(0.0f, 0.0f);
@@ -46,7 +46,7 @@ AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT
     AddChildHead(m_pGlow);
 
     for (TINT i = 0; i < 8; i++) {
-        m_apEntry[i] = Unk7F2AECAC(GetStyle()->m_apszNames[i]);
+        m_apEntry[i] = T2GUITextureSectionManager_GetTextureSection(GetStyle()->m_apszNames[i]);
         m_apIcon[i] = new T2GUIPolygon();
         m_apIcon[i]->CreateBuffers(4);
         m_apIcon[i]->m_pMaterial = m_apEntry[i]->m_pMaterial;
@@ -326,13 +326,13 @@ void AGUIFrame::SetColourB(TUINT32 a_uiColour)
 void AGUIFrame::SetGlowAlpha(TFLOAT a_fAlpha)
 {
     if (m_pGlow)
-        Unk7F209E5C(m_pGlow, a_fAlpha);
+        T2GUIElement_SetAlpha(m_pGlow, a_fAlpha);
 }
 
 void AGUIFrame::SetTextAlpha(TFLOAT a_fAlpha)
 {
     if (m_pBackground)
-        Unk7F209E5C(m_pBackground, a_fAlpha);
+        T2GUIElement_SetAlpha(m_pBackground, a_fAlpha);
 }
 
 void AGUIFrame::HideText()

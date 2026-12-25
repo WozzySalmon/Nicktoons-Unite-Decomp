@@ -268,7 +268,7 @@ void AActorTokenMiniGame::ShowDialog(TINT a_iString, TINT a_iUnk)
 
     m_iDialogActive = 0;
     AInGameMainMenuStateView *pState = new AInGameMainMenuStateView(8);
-    AGameStateController::ms_pSingleton->Unk7F011918(pState);
+    AGameStateController::ms_pSingleton->PushState(pState);
     AInGameMessageScreenView *pUnk5C = pState->m_pUnk5C;
     TWCHAR *pText = T2Locale::ms_pSingleton->GetString(a_iString);
     TINT iUnk = a_iUnk == 1 ? GetPortrait() : 0;

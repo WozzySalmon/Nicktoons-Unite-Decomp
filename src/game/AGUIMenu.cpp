@@ -96,13 +96,13 @@ AGUIMenu::AGUIMenu(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUnk2, TINT
     m_pTitle->HideText();
     m_pTitle->m_fBorderScale = 0.2f;
     m_pTitleText = new T2GUITextBox();
-    Unk7F2AE9D0(m_pTitleText, AMenuFont::ms_pUnk801956CC, 0.0f);
+    T2GUITextBox_SetFont(m_pTitleText, AMenuFont::ms_pUnk801956CC, 0.0f);
     m_pSubtitleText = new T2GUITextBox();
-    Unk7F2AE9D0(m_pSubtitleText, AMenuFont::ms_pSingleton, 0.0f);
+    T2GUITextBox_SetFont(m_pSubtitleText, AMenuFont::ms_pSingleton, 0.0f);
     m_pSubtitleHolder = new T2GUIRectangle();
     m_pTitleBar = new T2GUIRectangle();
     m_pTitleBox = new T2GUITextBox();
-    Unk7F2AE9D0(m_pTitleBox, AMenuFont::ms_pSingleton, 0.0f);
+    T2GUITextBox_SetFont(m_pTitleBox, AMenuFont::ms_pSingleton, 0.0f);
     a_pParent->AddChildTail(m_pHighlightBar);
     a_pParent->AddChildTail(m_pTitle);
 }
@@ -273,7 +273,7 @@ void AGUIMenu::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT
     if (a_f3 != -1.0f)
         fWidthA = a_f3;
     m_pHighlightBar->SetDimensions(fWidthA, fTotal);
-    TFLOAT fTitleHeight = Unk7F2AD1B8(AMenuFont::ms_pUnk801956CC) * 1.25f + lbl_80195DE8;
+    TFLOAT fTitleHeight = T2GUIFont_GetLineHeight(AMenuFont::ms_pUnk801956CC) * 1.25f + lbl_80195DE8;
     TFLOAT fTitleW, fTitleH;
     m_pTitle->GetMinimumSize(fTitleW, fTitleH);
     fTitleHeight += fTitleH + fTitleH;

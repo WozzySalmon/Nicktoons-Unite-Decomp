@@ -619,7 +619,7 @@ void APlankton::OnDeath()
     m_vKnockDirection = vForward;
     StopBeams();
     if (!ASSeqController::ms_pSingleton->FindScript(((const TString8 *)s_strL8CS2.m_oString)->m_pBuffer)->m_bWasPlayed)
-        AGameStateController::ms_pSingleton->Unk7F011918(new ASSeqState(*(const TString8 *)s_strL8CS2.m_oString, 1));
+        AGameStateController::ms_pSingleton->PushState(new ASSeqState(*(const TString8 *)s_strL8CS2.m_oString, 1));
 }
 
 // Animation frame events.

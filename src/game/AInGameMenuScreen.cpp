@@ -122,8 +122,8 @@ void AInGameMenuScreen::SetDevice(TInputDevice *a_pDevice)
                 TClass *pGCClass = &TInputGCDeviceController::ms_oClass;
                 if (a_pDevice->GetClass()->IsA(pGCClass) == TTRUE) {
                     TInputDeviceController *pController = (TInputDeviceController *)a_pDevice;
-                    Unk7F0124B0(m_wszPortText, 0x40, 0x3E6, PPropertyValue(pController->GetPortIndex() + 1));
-                    Unk7F0124B0(m_wszTitleText, 0x40, 0x3E7, PPropertyValue(m_wszPortText, 0));
+                    FormatTagsValue(m_wszPortText, 0x40, 0x3E6, PPropertyValue(pController->GetPortIndex() + 1));
+                    FormatTagsValue(m_wszTitleText, 0x40, 0x3E7, PPropertyValue(m_wszPortText, 0));
                 }
             }
         }
@@ -182,13 +182,13 @@ void AInGameMenuScreen::SetMenuPaused(TINT a_iOn)
 void AInGameMenuScreen::UpdateScrollText()
 {
     if (m_pMenu != TNULL) {
-        AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
+        AInputMapManagerView::ms_pSingleton->PushInputMap(m_pState->m_pInputMap);
         AButtonHintTexts oData;
         AButtonHintTexts *pData = &oData;
         GetMenuText(m_iHintText, pData);
         AButtonHintTexts oCopy = *pData;
         m_pMenu->SetScrollText(&oCopy);
-        AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();
+        AInputMapManagerView::ms_pSingleton->PopInputMap();
     }
 }
 

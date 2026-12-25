@@ -17,7 +17,7 @@ public:
     static AMenuFont *ms_pSingleton __asm__("lbl_801956C0");
     // The game's two other fonts (the credits use all three).
     static AMenuFont *ms_pUnk801956C4 __asm__("lbl_801956C4");
-    static AMenuFont *ms_pUnk801956C8 __asm__("g_pElektronFont");
+    static AMenuFont *ms_pElektronFont __asm__("g_pElektronFont");
     static AMenuFont *ms_pUnk801956CC __asm__("lbl_801956CC");
 };
 

@@ -117,7 +117,7 @@ void APlayerMarkerHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
 {
     TFLOAT fValue = 0.0f;
     if (m_iTextShown == 1)
-        fValue = Unk7F209F18(&m_pElement28->m_oText);
+        fValue = T2GUIElement_GetAlpha(&m_pElement28->m_oText);
     else if (m_iArrowShown == 1)
         fValue = (TINT)(TUINT8)m_pElement44->m_iUnk94;
     else
@@ -125,7 +125,7 @@ void APlayerMarkerHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
     fValue -= a_fDeltaTime * AGameplayData::ms_pSingleton->GetHud()->m_fMarkerFadeSpeed;
     TMath::Clip(fValue, 0.0f, 1.0f);
     if (m_iTextShown == 1)
-        Unk7F209E5C(&m_pElement28->m_oText, fValue);
+        T2GUIElement_SetAlpha(&m_pElement28->m_oText, fValue);
     if (m_iArrowShown == 1)
         SetArrowOpacity(fValue);
     if (fValue <= 0.0f) {
@@ -164,7 +164,7 @@ void APlayerMarkerHudElement::SetMarkerText(const TWCHAR *a_wszText)
         T2GUITextBoxView *pText = &m_pElement28->m_oText;
         pText->m_wszText = a_wszText;
         pText->m_iUnk5C = 1;
-        Unk7F2AE9EC(&m_pElement28->m_oText, 1, Unk7F2AD250(m_pFont, a_wszText, 1.0f), Unk7F2AD1B8(m_pFont));
+        T2GUITextBox_SetFixedSize(&m_pElement28->m_oText, 1, T2GUIFont_GetTextWidth(m_pFont, a_wszText, 1.0f), T2GUIFont_GetLineHeight(m_pFont));
     }
 }
 
@@ -220,7 +220,7 @@ AHudPair APlayerMarkerHudElement::GetHeadScreenPosition()
 void APlayerMarkerHudElement::FlashText()
 {
     ShowText(1);
-    Unk7F209E5C(&m_pElement28->m_oText, 1.0f);
+    T2GUIElement_SetAlpha(&m_pElement28->m_oText, 1.0f);
     StartFadeOut(1, AGameplayData::ms_pSingleton->m_pHud->m_fMarkerFadeTime);
 }
 

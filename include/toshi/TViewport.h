@@ -98,10 +98,6 @@ public:
     void SetBackgroundColor(TUINT8 a_cR, TUINT8 a_cG, TUINT8 a_cB, TUINT8 a_cA);
     void GetBackgroundColor(TUINT8 &a_cR, TUINT8 &a_cG, TUINT8 &a_cB, TUINT8 &a_cA);
 
-    // The floats at 0x1C and 0x20 of the object at 0x4.
-    TFLOAT Unk7F2B251C() __asm__("GetWidth__9TViewport");
-    TFLOAT Unk7F2B2528() __asm__("GetHeight__9TViewport");
-
     TBOOL m_bAllowBackgroundClear; // 0xC
     TBOOL m_aUnk10;             // 0x10
     TBOOL m_aUnk14;             // 0x14

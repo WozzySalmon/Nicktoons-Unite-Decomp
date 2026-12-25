@@ -92,9 +92,9 @@ void RunScript(TINT a_i0, TINT a_i1) __asm__("RunScript__9TVibratorPQ224TInputGC
 
 TBOOL Create(TVibrator *a_pEntry) __asm__("Create__9TVibratorP24TInputGCDeviceController");
 
-void *Unk7F2ADD64(const char *a_szName) __asm__("FindFont__16T2GUIFontManagerPCc");
+void *T2GUIFontManager_FindFont(const char *a_szName) __asm__("FindFont__16T2GUIFontManagerPCc");
 
-void Unk7F2ADDA4(void *a_pFont) __asm__("ReleaseFont__16T2GUIFontManagerP9T2GUIFont");
+void T2GUIFontManager_ReleaseFont(void *a_pFont) __asm__("ReleaseFont__16T2GUIFontManagerP9T2GUIFont");
 
 AVibrationManager::AVibrationManager()
 {

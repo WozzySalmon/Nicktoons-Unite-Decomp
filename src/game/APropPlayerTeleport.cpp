@@ -65,7 +65,7 @@ void APropPlayerTeleport::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *
     vPoint.y -= rChar.GetHalfSize()->y;
 
     TVector4 vNormal = GetCentre();
-    if (Unk7F2913C4(&vNormal, GetHalfSize(), &vPoint, rChar.GetHalfSize(), 0) != 0) {
+    if (TMath_AABBVsAABB(&vNormal, GetHalfSize(), &vPoint, rChar.GetHalfSize(), 0) != 0) {
         AddPlayers();
         if (m_iTriggerOnce == 1)
             m_iArmed = 0;

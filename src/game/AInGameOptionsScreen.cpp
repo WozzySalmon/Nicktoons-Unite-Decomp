@@ -95,7 +95,7 @@ void AInGameOptionsScreen::Open()
     if (m_iOpenedFromPause == 1) {
         AGUIMenuToggleRecord oEntry;
         oEntry.m_pFont = AMenuFont::ms_pUnk801956C4;
-        oEntry.m_pMaterial = Unk7F2AECAC("HighlightBarMenu");
+        oEntry.m_pMaterial = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
         oEntry.m_uiColour = uiColour;
         oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x3BA);
         oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x16F);
@@ -111,7 +111,7 @@ void AInGameOptionsScreen::Open()
     {
         AGUIMenuToggleRecord oEntry;
         oEntry.m_pFont = AMenuFont::ms_pUnk801956C4;
-        oEntry.m_pMaterial = Unk7F2AECAC("HighlightBarMenu");
+        oEntry.m_pMaterial = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
         oEntry.m_uiColour = uiColour;
         oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x16C);
         oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x16E);
@@ -124,11 +124,11 @@ void AInGameOptionsScreen::Open()
         m_pSpeakerToggle = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_pSelf);
 
         AGUIMenuSliderRecord oRecord;
-        oRecord.m_pSection00 = Unk7F2AECAC("HighlightBarMenu");
-        oRecord.m_pSection04 = Unk7F2AECAC("scroll3");
-        oRecord.m_pSection08 = Unk7F2AECAC("scroll1");
-        oRecord.m_pSection0C = Unk7F2AECAC("scroll0");
-        oRecord.m_pSection10 = Unk7F2AECAC("scroll2");
+        oRecord.m_pSection00 = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
+        oRecord.m_pSection04 = T2GUITextureSectionManager_GetTextureSection("scroll3");
+        oRecord.m_pSection08 = T2GUITextureSectionManager_GetTextureSection("scroll1");
+        oRecord.m_pSection0C = T2GUITextureSectionManager_GetTextureSection("scroll0");
+        oRecord.m_pSection10 = T2GUITextureSectionManager_GetTextureSection("scroll2");
         oRecord.m_fMargin = pLook->m_fMargin;
         oRecord.m_uiUnk18 = uiColour0C;
         oRecord.m_uiKnobColour = uiColour18;
@@ -148,11 +148,11 @@ void AInGameOptionsScreen::Open()
 
     {
         AGUIMenuSliderRecord oRecord;
-        oRecord.m_pSection00 = Unk7F2AECAC("HighlightBarMenu");
-        oRecord.m_pSection04 = Unk7F2AECAC("scroll3");
-        oRecord.m_pSection08 = Unk7F2AECAC("scroll1");
-        oRecord.m_pSection0C = Unk7F2AECAC("scroll0");
-        oRecord.m_pSection10 = Unk7F2AECAC("scroll2");
+        oRecord.m_pSection00 = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
+        oRecord.m_pSection04 = T2GUITextureSectionManager_GetTextureSection("scroll3");
+        oRecord.m_pSection08 = T2GUITextureSectionManager_GetTextureSection("scroll1");
+        oRecord.m_pSection0C = T2GUITextureSectionManager_GetTextureSection("scroll0");
+        oRecord.m_pSection10 = T2GUITextureSectionManager_GetTextureSection("scroll2");
         oRecord.m_fMargin = pLook->m_fMargin;
         oRecord.m_uiUnk18 = uiColour0C;
         oRecord.m_uiKnobColour = uiColour18;
@@ -275,7 +275,7 @@ void AInGameOptionsScreen::Update(TFLOAT a_fDeltaTime)
             ShowEntries(0);
             AOptionsSave *pSave = new AOptionsSave(this);
             pSave->SaveOptions();
-            AGameStateController::ms_pSingleton->Unk7F011918(pSave);
+            AGameStateController::ms_pSingleton->PushState(pSave);
             return;
         }
         break;

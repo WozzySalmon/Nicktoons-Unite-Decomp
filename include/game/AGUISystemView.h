@@ -21,7 +21,7 @@ class AGUISystemView {
 public:
     void Shutdown() __asm__("Shutdown__10AGUISystem");
     void ApplyHUDParams() __asm__("ApplyHUDParams__10AGUISystem");
-    TINT Unk7F0365DC(const TInputInterface::InputEvent *a_pEvent) __asm__("OnButtonPress__10AGUISystemPCQ215TInputInterface10InputEvent");
+    TINT OnButtonPress(const TInputInterface::InputEvent *a_pEvent) __asm__("OnButtonPress__10AGUISystemPCQ215TInputInterface10InputEvent");
 
     static AGUISystemView *ms_pSingleton __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
 

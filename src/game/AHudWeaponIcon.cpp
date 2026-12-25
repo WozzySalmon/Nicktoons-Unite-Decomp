@@ -67,7 +67,7 @@ public:
 
 // ---- AHudWeaponIcon: the constructor ----
 
-void Unk7F2AF2A4(void *a_pUnk, TFLOAT a_fUnk) __asm__("Rotate__14T2GUITransformf");
+void T2GUITransform_Rotate(void *a_pUnk, TFLOAT a_fUnk) __asm__("Rotate__14T2GUITransformf");
 
 AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
 {
@@ -111,7 +111,7 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
     TFLOAT fW, fH;
     m_pPicture2->GetDimensions(fW, fH);
     Unk7F2AC9D8(fW, fH);
-    Unk7F2AF2A4(&m_oTransform, a_fUnk);
+    T2GUITransform_Rotate(&m_oTransform, a_fUnk);
     m_pPicture1->m_pOwner = this;
 }
 

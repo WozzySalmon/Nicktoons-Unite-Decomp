@@ -70,7 +70,7 @@ void AGUIFadingText::SetUpText(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_f
 {
     m_iFont = a_iFont;
     T2GUITextBox *pText = &m_oText;
-    Unk7F2AE9D0(pText, (void *)m_iFont, a_fScale);
+    T2GUITextBox_SetFont(pText, (void *)m_iFont, a_fScale);
     pText->m_wszText = (void *)a_wszText;
     pText->m_iHeightDirty = 1;
 }

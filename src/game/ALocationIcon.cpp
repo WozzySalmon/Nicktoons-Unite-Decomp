@@ -42,7 +42,7 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
 
     m_pFrame = new T2GUIPolygon();
     m_pFrame->CreateBuffers(4);
-    T2GUITextureSection *pEntry = Unk7F2AECAC("LocationIcon");
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection("LocationIcon");
     m_pFrame->m_pMaterial = pEntry->m_pMaterial;
     m_pFrame->m_uiFlags &= ~1u;
     AddChildTail(m_pFrame);
@@ -52,7 +52,7 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     pUV[2].Set(pEntry->m_fU3, pEntry->m_fV3);
     pUV[3].Set(pEntry->m_fU2, pEntry->m_fV2);
 
-    pEntry = Unk7F2AECAC(a_szName);
+    pEntry = T2GUITextureSectionManager_GetTextureSection(a_szName);
     m_fIconWidth = (TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft) * 0.6f;
     m_fIconHeight = (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop) * 0.6f;
     m_pIcon = new T2GUIRectangle();

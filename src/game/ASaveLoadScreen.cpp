@@ -124,7 +124,7 @@ void ASaveLoadScreen::SetStep(TINT a_iStep)
     case 9: {
         AMainMenuDialogState *pQuestion = new AMainMenuDialogState(0x3CC, &m_iAnswer, 2, 1);
         m_pState->m_iStopsSounds = 0;
-        AGameStateController::ms_pSingleton->Unk7F011918(pQuestion);
+        AGameStateController::ms_pSingleton->PushState(pQuestion);
         break;
     }
     case 10: {
@@ -151,7 +151,7 @@ void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
     case 8: {
         AMainMenuDialogState *pMessage = new AMainMenuDialogState(0x3CB, TNULL, 1, 0);
         m_pState->m_iStopsSounds = 0;
-        AGameStateController::ms_pSingleton->Unk7F011918(pMessage);
+        AGameStateController::ms_pSingleton->PushState(pMessage);
         m_iStep = 0;
         break;
     }
@@ -172,7 +172,7 @@ void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
         ASavePrompt *pSave = new ASavePrompt(&m_iSaveAnswer, g_oTheApp.m_pSaveFile);
         pSave->SaveGame();
         m_pState->m_iStopsSounds = 0;
-        AGameStateController::ms_pSingleton->Unk7F011918(pSave);
+        AGameStateController::ms_pSingleton->PushState(pSave);
         m_iStep = 7;
         break;
     }
@@ -195,7 +195,7 @@ void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
         AFrontEndSaveCheck *pSaveLoad = new AFrontEndSaveCheck(this, m_pMemory);
         pSaveLoad->LoadForNewGame();
         m_pState->m_iStopsSounds = 0;
-        AGameStateController::ms_pSingleton->Unk7F011918(pSaveLoad);
+        AGameStateController::ms_pSingleton->PushState(pSaveLoad);
         m_iStep = 3;
         break;
     }
@@ -204,7 +204,7 @@ void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
         AFrontEndLoad *pLoad = new AFrontEndLoad(this, m_pMemory);
         pLoad->LoadGame();
         m_pState->m_iStopsSounds = 0;
-        AGameStateController::ms_pSingleton->Unk7F011918(pLoad);
+        AGameStateController::ms_pSingleton->PushState(pLoad);
         m_iStep = 5;
         break;
     }

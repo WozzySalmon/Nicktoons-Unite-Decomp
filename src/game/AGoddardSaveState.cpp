@@ -78,7 +78,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
         m_pSaveFile = new ASaveFile(0x2000, 0x20, 0x2040, 0);
         ASlotSave *pList = new ASlotSave(this, m_pSaveFile);
         pList->Unk32();
-        AGameStateController::ms_pSingleton->Unk7F011918(pList);
+        AGameStateController::ms_pSingleton->PushState(pList);
         m_iStep = 1;
         break;
     }
@@ -106,7 +106,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
         m_pSaveFile = TNULL;
         ASavePrompt *pMenu = new ASavePrompt(&m_iPromptAnswer, g_oTheApp.m_pSaveFile);
         pMenu->SaveGame();
-        AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
+        AGameStateController::ms_pSingleton->PushState(pMenu);
         m_iStep = 3;
         break;
     }

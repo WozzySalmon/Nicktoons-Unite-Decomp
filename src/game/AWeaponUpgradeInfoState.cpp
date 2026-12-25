@@ -83,7 +83,7 @@ void AWeaponUpgradeInfoState::OnInsertion()
     const TWCHAR *pText2 = pLocale->GetString(iName);
     TStringManager::String16Format(m_wszText, 0x12C, ms_wszFormat, pText1, pText2);
 
-    Unk7F2AE9D0(m_pText, pFont, fWidth * 0.7f);
+    T2GUITextBox_SetFont(m_pText, pFont, fWidth * 0.7f);
     m_pText->SetText(m_wszText);
     m_pText->SetAttachment(4, 4);
     m_pText->SetTransform(0.0f, 15.0f, 0.0f);
@@ -97,7 +97,7 @@ void AWeaponUpgradeInfoState::OnInsertion()
     m_pTextHolder->m_uiFlags |= 1;
 
     m_pFrame = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f), 1, 1, (const TCHAR **)g_apszFrameStyle);
-    T2GUITextureSection *pSection = Unk7F2AECAC(m_strPictureName.m_pBuffer);
+    T2GUITextureSection *pSection = T2GUITextureSectionManager_GetTextureSection(m_strPictureName.m_pBuffer);
     m_pPicture = new T2GUIRectangle();
     Create(m_pPicture, 48.0f, 48.0f);
     m_pPicture->SetAttachment(1, 1);

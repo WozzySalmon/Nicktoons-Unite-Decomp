@@ -148,5 +148,5 @@ void AProjectileAirBlastVortex::Update(TFLOAT a_fDeltaTime)
 
 void GetVortexPosition(AProjectileAirBlastVortex *a_pObject, TVector4 &a_rOut)
 {
-    a_pObject->m_aModels[0]->Unk7F05BF24Out(a_rOut);
+    a_pObject->m_aModels[0]->GetModelPosition(a_rOut);
 }

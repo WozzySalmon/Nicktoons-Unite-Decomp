@@ -51,7 +51,7 @@ void AGameLoader::Unk7F00FCF8()
 
 void AGameLoader::StartFrontEnd()
 {
-    AGameStateController::ms_pSingleton->Unk7F011918(new AFrontEndMovieState());
+    AGameStateController::ms_pSingleton->PushState(new AFrontEndMovieState());
 }
 
 void AGameLoader::LoadLevel(const void *a_pLevel)
@@ -62,7 +62,7 @@ void AGameLoader::LoadLevel(const void *a_pLevel)
     AWeaponManager::ms_pSingleton->LoadFromSave(g_oTheApp.m_pProgress);
     ALoadingScreenState *pState = new ALoadingScreenState((void *)a_pLevel, 1, &ANickToonsWorldState::ms_oClass);
     AGUISystemView::ms_pSingleton->m_pUnk38->ValidateAll();
-    AGameStateController::ms_pSingleton->Unk7F011918(pState);
+    AGameStateController::ms_pSingleton->PushState(pState);
 }
 
 void AGameLoader::CreateLevelPools()
@@ -95,7 +95,7 @@ void AGameLoader::EndLevel(TINT a_iLevel, TBOOL a_bUnk)
     while (pJobs->HasJobs())
         pJobs->RunJobs();
 
-    AModelManager *pModels = AModelManager::ms_pUnk801958A0;
+    AModelManager *pModels = AModelManager::ms_pModelManager;
     while (pModels->UpdateLoading())
         ;
 
@@ -123,19 +123,19 @@ void AGameLoader::EndLevel(TINT a_iLevel, TBOOL a_bUnk)
         g_oTheApp.m_pProgress->m_aUnk00[3] |= 1;
         AFrontEndPreLevelMovieState *pMovie = new AFrontEndPreLevelMovieState(TTRUE);
         pMovie->SetLevel(0x12);
-        AGameStateController::ms_pSingleton->Unk7F011918(pMovie);
+        AGameStateController::ms_pSingleton->PushState(pMovie);
         return;
     }
 
     switch (a_iLevel) {
     case 0x12:
-        AGameStateController::ms_pSingleton->Unk7F011918(new AFrontEndMainMenuState());
+        AGameStateController::ms_pSingleton->PushState(new AFrontEndMainMenuState());
         break;
     case 0x11:
     case 4: {
         AFrontEndPreLevelMovieState *pMovie = new AFrontEndPreLevelMovieState(TFALSE);
         pMovie->SetLevel(a_iLevel);
-        AGameStateController::ms_pSingleton->Unk7F011918(pMovie);
+        AGameStateController::ms_pSingleton->PushState(pMovie);
         break;
     }
     default:

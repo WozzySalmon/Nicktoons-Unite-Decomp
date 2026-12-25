@@ -38,7 +38,7 @@ void APropFlyThroughTrigger::StartFlyThrough()
     if (!bEmpty) {
         AGameStateController *pManager = AGameStateController::ms_pSingleton;
         AFlyThroughState *pState = new AFlyThroughState(this, m_strCameraAnim, m_oUnk100.m_fDuration);
-        pManager->Unk7F011918(pState);
+        pManager->PushState(pState);
     }
 }
 

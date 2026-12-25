@@ -36,7 +36,7 @@
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 extern TINT GetWeaponByName(const char *a_szName) __asm__("GetWeaponByName__FPCc");
-extern void Unk7F1CAAEC(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
+extern void SetMenuInputEvent(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
 extern TFLOAT sinf(TFLOAT a_fValue) __asm__("fn_7F312518");
 
 extern TPString8 s_strWidth __asm__("g_strAbilityPodChargeDp");
@@ -310,8 +310,8 @@ void AAbilityPod::ShowPodMessage()
         return;
 
     AInGameMainMenuStateView *pState = new AInGameMainMenuStateView(7);
-    pState->Unk7F1CAAEC(APlayerManager::ms_pSingleton->m_aiControllers[m_pPlayer194->m_iPlayerIndex]);
-    AGameStateController::ms_pSingleton->Unk7F011918(pState);
+    pState->SetMenuInputEvent(APlayerManager::ms_pSingleton->m_aiControllers[m_pPlayer194->m_iPlayerIndex]);
+    AGameStateController::ms_pSingleton->PushState(pState);
 
     AInGameMessageScreenView *pUnk5C = pState->m_pUnk5C;
     const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(m_iHintID);
@@ -347,7 +347,7 @@ void AAbilityPod::ProcessParams(AEntityParams *a_pProperties)
 void AAbilityPod::PostCreate()
 {
     TVector4 v;
-    m_pAnimD0->GetModelRef()->Unk7F05BF24Out(v);
+    m_pAnimD0->GetModelRef()->GetModelPosition(v);
     m_vUsePosition = v;
     v.y -= 0.006f;
     m_oGlow.SetPosition(v);

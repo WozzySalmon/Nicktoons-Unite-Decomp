@@ -22,9 +22,9 @@ extern TPString8 g_strAnimIdle __asm__("g_strAnimIdle");
 
 extern TPString8 g_strAnimMove __asm__("g_strAnimMove");
 
-extern TPString8 g_strUnk80196E4C __asm__("g_strAnimBounce");
+extern TPString8 g_strAnimBounce __asm__("g_strAnimBounce");
 
-extern TPString8 g_strUnk80197128 __asm__("g_strMat");
+extern TPString8 g_strMat __asm__("g_strMat");
 
 extern TVector4 s_vAPropBubblePlatformUnk;
 
@@ -56,7 +56,7 @@ APropBubblePlatform::~APropBubblePlatform()
 void APropBubblePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TPString8 *pName = static_cast<TPString8 *>(a_pUnk3);
-    if (g_strUnk80197128 != *pName)
+    if (g_strMat != *pName)
         return;
     if (m_iUnk170 != 1)
         return;
@@ -68,7 +68,7 @@ void APropBubblePlatform::Bounce()
 {
     if (m_pAnimD0->IsPlayingAnimation(g_strAnimIdle) || m_pAnimD0->IsAnimationDone(g_strAnimMove)) {
         m_pAnimD0->KillAllAnimations();
-        m_pAnimD0->PlayAnimation(g_strUnk80196E4C);
+        m_pAnimD0->PlayAnimation(g_strAnimBounce);
     }
 }
 

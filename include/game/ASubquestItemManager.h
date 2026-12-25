@@ -51,7 +51,7 @@ public:
 };
 
 class T2GUITextureSection;
-T2GUITextureSection *Unk7F2AECAC(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
+T2GUITextureSection *T2GUITextureSectionManager_GetTextureSection(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
 
 // The object in lbl_80195D08 (0x1C bytes): the table of the ten items
 // (the names "GhostRat", "zombie", ... that ASubquestItemManager::InitItems adds) and the

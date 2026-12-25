@@ -42,7 +42,7 @@ public:
         g_oUnk8012CEF4.Update(a_fDeltaTime);
         g_fUnk80195D28 = a_fDeltaTime * 4.0f + g_fUnk80195D28;
         g_fUnk80195D2C = a_fDeltaTime * g_oUnk8012CEF4.m_fValue + g_fUnk80195D2C;
-        Unk7F28FBE8(&g_fUnk80195D28);
+        TMath_NormaliseAngle(&g_fUnk80195D28);
     }
 };
 
@@ -150,7 +150,7 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     m_pPromptRow->GetDimensions(fWidth, fHeight);
 
     m_pHint = new AShakingTextBox();
-    Unk7F2AE9D0(m_pHint, AMenuFont::ms_pSingleton, fWidth);
+    T2GUITextBox_SetFont(m_pHint, AMenuFont::ms_pSingleton, fWidth);
     m_pHint->SetAttachment(3, 0);
     m_pHint->SetText(T2Locale::ms_pSingleton->GetString(0x407));
     m_pHint->SetScale(fScale);

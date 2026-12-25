@@ -10,7 +10,7 @@
 ACreditsLine::ACreditsLine(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_fTopLimit = a_fHeight * 0.5f;
-    Unk7F2AE9D0(this, TNULL, a_fWidth);
+    T2GUITextBox_SetFont(this, TNULL, a_fWidth);
     m_iPivot = m_iAnchor = 7;
     m_uiFlags &= ~1;
 }
@@ -23,8 +23,8 @@ void ACreditsLine::SetText(const TWCHAR *a_wszText, AMenuFont *a_pFont, TFLOAT a
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
     AMenuFont *pFont = AMenuFont::ms_pSingleton;
-    SetDimensions(fWidth, Unk7F2AD1B8(pFont));
-    m_fDistanceLeft = Unk7F2AD1B8(pFont) + a_fSpacing;
+    SetDimensions(fWidth, T2GUIFont_GetLineHeight(pFont));
+    m_fDistanceLeft = T2GUIFont_GetLineHeight(pFont) + a_fSpacing;
     SetTransform(0.0f, m_fDistanceLeft, 0.0f);
     m_uiFlags |= 1;
 }

@@ -78,10 +78,10 @@ public:
     AGameState *GetCurrentState() __asm__("GetCurrentState__20AGameStateController");
     TBOOL Init() __asm__("Init__20AGameStateController");                     // fn_7F0116BC
     void Update(TFLOAT a_fDeltaTime) __asm__("Update__20AGameStateControllerf"); // fn_7F01170C
-    void Unk7F011918(void *a_pUnk) __asm__("PushState__20AGameStateControllerP10AGameState");   // fn_7F011918
+    void PushState(void *a_pUnk) __asm__("PushState__20AGameStateControllerP10AGameState");   // fn_7F011918
     void Unk7F012120() __asm__("Unk7F012120__20AGameStateController");               // fn_7F012120
-    void Unk7F0117E8() __asm__("DestroyCurrentState__20AGameStateController");               // fn_7F0117E8
-    void Unk7F011E78(const TInputInterface::InputEvent *a_pEvent) __asm__("ProcessInput__20AGameStateControllerPCQ215TInputInterface10InputEvent");
+    void DestroyCurrentState() __asm__("DestroyCurrentState__20AGameStateController");               // fn_7F0117E8
+    void ProcessInput(const TInputInterface::InputEvent *a_pEvent) __asm__("ProcessInput__20AGameStateControllerPCQ215TInputInterface10InputEvent");
     TBOOL ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pEvent) __asm__("ProcessInactiveDeviceInput__20AGameStateControllerPCQ215TInputInterface10InputEvent");
     void Shutdown() __asm__("Shutdown__20AGameStateController");                  // fn_7F011FD0
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }

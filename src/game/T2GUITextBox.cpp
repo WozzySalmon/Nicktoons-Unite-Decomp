@@ -9,8 +9,8 @@
 
 // The font code (in game/T2GUIFont.cpp): the height of the text in the
 // width, and the drawing of it.
-TFLOAT Unk7F2AD2C0(void *a_pFont, void *a_pText, TFLOAT a_fWidth, TFLOAT a_fScale) __asm__("GetTextHeightWrapped__9T2GUIFontPCUsff");
-void Unk7F2AD4A8(void *a_pFont, void *a_pText, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight,
+TFLOAT T2GUIFont_GetTextHeightWrapped(void *a_pFont, void *a_pText, TFLOAT a_fWidth, TFLOAT a_fScale) __asm__("GetTextHeightWrapped__9T2GUIFontPCUsff");
+void T2GUIFont_DrawTextWrapped(void *a_pFont, void *a_pText, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight,
                  TINT a_iColour, TFLOAT a_fScale, TINT a_iUnk58, void *a_pUnk) __asm__("DrawTextWrapped__9T2GUIFontPCUsffffifiPFiPfPf_v");
 
 T2GUITextBox::T2GUITextBox() : m_wszText(TNULL), m_iFont(0), m_fTextScale(1.0f), m_iAlignment(1), m_iFixedSize(0)
@@ -46,7 +46,7 @@ void T2GUITextBox::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     if (m_iFixedSize == 0 && m_iHeightDirty) {
         if (m_wszText && m_iFont) {
-            m_fHeight = Unk7F2AD2C0((void *)m_iFont, m_wszText, m_fWidth, m_fTextScale);
+            m_fHeight = T2GUIFont_GetTextHeightWrapped((void *)m_iFont, m_wszText, m_fWidth, m_fTextScale);
         } else {
             m_fWidth = 0.0f;
             m_fHeight = 0.0f;
@@ -67,7 +67,7 @@ void T2GUITextBox::RenderWithCallback(void *a_pUnk)
         GetDimensions(fWidth, fHeight);
         vecPos.x -= fWidth * 0.5f;
         vecPos.y -= fHeight * 0.5f;
-        Unk7F2AD4A8((void *)m_iFont, m_wszText, vecPos.x, vecPos.y, fWidth, fHeight, m_iColour, m_fTextScale, m_iAlignment, a_pUnk);
+        T2GUIFont_DrawTextWrapped((void *)m_iFont, m_wszText, vecPos.x, vecPos.y, fWidth, fHeight, m_iColour, m_fTextScale, m_iAlignment, a_pUnk);
     }
 }
 

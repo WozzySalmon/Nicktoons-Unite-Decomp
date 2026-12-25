@@ -72,7 +72,7 @@ void AElectricBeam::SetBeamPosition(TVector4 &a_rOut)
 
 void AElectricBeam::GetBeamPosition(TVector4 &a_rVector)
 {
-    m_oModel->GetModelPosition();
+    m_oModel->GetModelPosition(a_rVector);
 }
 
 void AElectricBeam::UpdateBeam(TFLOAT a_fUnk)

@@ -165,8 +165,8 @@ TBOOL AInputDeviceManager::InputCallback(AInputDeviceManager *a_pCaller, void *a
         !pThis->IsActive(pEvent->m_pSource)) {
         return AGameStateController::ms_pSingleton->ProcessInactiveDeviceInput(pEvent);
     }
-    if (AGUISystemView::ms_pSingleton->Unk7F0365DC(pEvent) != 1)
-        AGameStateController::ms_pSingleton->Unk7F011E78(pEvent);
+    if (AGUISystemView::ms_pSingleton->OnButtonPress(pEvent) != 1)
+        AGameStateController::ms_pSingleton->ProcessInput(pEvent);
     return TTRUE;
 }
 

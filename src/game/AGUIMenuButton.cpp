@@ -57,7 +57,7 @@
 #include "game/A2GUIRenderer.h"
 
 void ShakeCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY);
-TFLOAT Unk7F2AD200(void *a_pFont) __asm__("GetLinesMargin__9T2GUIFont");
+TFLOAT T2GUIFont_GetLinesMargin(void *a_pFont) __asm__("GetLinesMargin__9T2GUIFont");
 
 AGUIMenuButton::AGUIMenuButton()
     : m_iHighlighted(0), m_iChosen(0), m_iNoFrame(0)
@@ -160,12 +160,12 @@ void AGUIMenuButton::Render()
 
 TFLOAT AGUIMenuButton::Unk17()
 {
-    return Unk7F2AD200(m_oStyle.m_pFont) + m_oStyle.m_fMargin;
+    return T2GUIFont_GetLinesMargin(m_oStyle.m_pFont) + m_oStyle.m_fMargin;
 }
 
 TFLOAT AGUIMenuButton::Unk18()
 {
-    return Unk7F2AD200(m_oStyle.m_pFont) + m_oStyle.m_fMargin;
+    return T2GUIFont_GetLinesMargin(m_oStyle.m_pFont) + m_oStyle.m_fMargin;
 }
 
 void AGUIMenuButton::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)

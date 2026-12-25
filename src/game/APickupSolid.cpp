@@ -137,7 +137,7 @@ void APickupSolid::UpdateTrail()
         return;
 
     TFLOAT fScale = m_vVelocity.Magnitude() * 0.1f;
-    m_pRibbon->Unk7F22BE9C(TMath::Min(fScale, 1.0f));
+    m_pRibbon->SetAlphaScale(TMath::Min(fScale, 1.0f));
 
     TVector4 vPos = GetCentre();
     m_pRibbon->m_vPosition = vPos;
@@ -153,13 +153,13 @@ void APickupSolid::CreateTrail()
 
     pEffect->Unk7F2218E0(AParticleManager::ms_pSingleton->FindDefinition("ghost_guard_batton"));
     pEffect->Unk7F22A928(0x64);
-    pEffect->Unk7F22B778(1, TTRUE);
+    pEffect->SetFlag(1, TTRUE);
     AGameplayData *pSingleton = AGameplayData::ms_pSingleton;
     pEffect->m_fFadeSpeed = 1.0f / pSingleton->m_pEffects->m_fPickupRibbonTime;
     UpdateRadius();
     TFLOAT fRadius = m_fEntityRadius * 1.6f;
         pEffect->m_fWidth = fRadius * 0.5f;
-    pEffect->Unk7F229B7C(1.0f / 60.0f);
+    pEffect->SetInterval(1.0f / 60.0f);
     pEffect->m_uUnk74 = 7;
     pEffect->m_uUnk76 = 5;
     pEffect->m_uColour = 0xF4E92BFF;

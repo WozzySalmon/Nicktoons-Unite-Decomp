@@ -132,7 +132,7 @@ void ACrockerBehaviour::PickNextWaypoint(TVector4 *a_pUnk)
         iWaypoint = m_pStages->PickNeighbour();
         ACrockerStageWaypoint *pWaypoint = m_pStages->GetWaypoint(iWaypoint);
         if (TVector4::DistanceSq(ACameraController::ms_pSingleton->m_vTranslation, pWaypoint->m_vecPosition) > 100.0f) {
-            if (((ACameraView *)ACameraController::ms_pSingleton->m_pCamera)->Unk7F01F974(pWaypoint->m_vecPosition) == 1)
+            if (((ACameraView *)ACameraController::ms_pSingleton->m_pCamera)->IsPointInsideFrustum(pWaypoint->m_vecPosition) == 1)
                 bFound = TTRUE;
         }
         iTry++;

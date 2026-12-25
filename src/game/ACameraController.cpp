@@ -76,7 +76,7 @@ extern const TFLOAT g_fMaxFloat;
 extern "C" TFLOAT fn_7F312088(TFLOAT a_fValue);
 
 // AVibrationManager::PlayByStrength, which returns the rumble handle.
-TINT Unk7F02F6F4Handle(AVibrationManager *a_pThis, TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("PlayByStrength__17AVibrationManageriiiii");
+TINT AVibrationManager_PlayByStrength(AVibrationManager *a_pThis, TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("PlayByStrength__17AVibrationManageriiiii");
 
 // Float globals of other units.
 extern TFLOAT lbl_80195988;
@@ -730,7 +730,7 @@ void ACameraController::ApplyShakes()
         ((ACamera *)m_pCamera)->SetShakeMatrix(oMatrix);
         for (TINT j = 0; j <= 3; j++) {
             if (m_aiVibrations[j] == -1)
-                m_aiVibrations[j] = Unk7F02F6F4Handle(AVibrationManager::ms_pSingleton, j, 2, 2, 1, 1);
+                m_aiVibrations[j] = AVibrationManager_PlayByStrength(AVibrationManager::ms_pSingleton, j, 2, 2, 1, 1);
         }
         return;
     }

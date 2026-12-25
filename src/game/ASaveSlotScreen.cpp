@@ -86,20 +86,20 @@ void ASaveSlotScreen::Open()
         oRecord.m_p04 = AMenuFont::ms_pUnk801956C4;
         oRecord.m_p08 = AMenuFont::ms_pUnk801956C4;
         oRecord.m_p0C = AMenuFont::ms_pSingleton;
-        oRecord.m_p10 = Unk7F2AECAC("HighlightBarMenu");
-        oRecord.m_p14 = Unk7F2AECAC(GetLevelIcon(iLevel));
-        oRecord.m_p18 = Unk7F2AECAC("LivesBg");
+        oRecord.m_p10 = T2GUITextureSectionManager_GetTextureSection("HighlightBarMenu");
+        oRecord.m_p14 = T2GUITextureSectionManager_GetTextureSection(GetLevelIcon(iLevel));
+        oRecord.m_p18 = T2GUITextureSectionManager_GetTextureSection("LivesBg");
         oRecord.m_ui1C = uiColour2;
         oRecord.m_ui20 = uiColour1;
         oRecord.m_ui24 = uiColour0;
         oRecord.m_ui28 = uiColour1;
         oRecord.m_ui2C = uiColour3;
 
-        Unk7F0124B0(m_aTexts[0].m_wszText, 0x40, 0x5D, PPropertyValue(i + 1));
+        FormatTagsValue(m_aTexts[0].m_wszText, 0x40, 0x5D, PPropertyValue(i + 1));
         oRecord.m_wsz30 = m_aTexts[0].m_wszText;
-        Unk7F012460(m_aTexts[1].m_wszText, 0x40, GetLevelText(iLevel));
+        FormatTags(m_aTexts[1].m_wszText, 0x40, GetLevelText(iLevel));
         oRecord.m_wsz34 = m_aTexts[1].m_wszText;
-        Unk7F0124B0(m_aTexts[2].m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_aUnk00[1]));
+        FormatTagsValue(m_aTexts[2].m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_aUnk00[1]));
         oRecord.m_wsz38 = m_aTexts[2].m_wszText;
         oRecord.m_wsz3C = TS16_LITERAL("\000X\000");
 
@@ -110,7 +110,7 @@ void ASaveSlotScreen::Open()
         TINT iPercent = (TINT)fPercent;
         if (oSlot.m_aUnk00[3] & 1)
             iPercent = 100;
-        Unk7F0124B0(m_aTexts[3].m_wszText, 0x40, 0x117, PPropertyValue(iPercent));
+        FormatTagsValue(m_aTexts[3].m_wszText, 0x40, 0x117, PPropertyValue(iPercent));
         oRecord.m_wsz40 = m_aTexts[3].m_wszText;
         oRecord.m_wsz44 = T2Locale::ms_pSingleton->GetString(0x11B);
 
@@ -127,7 +127,7 @@ void ASaveSlotScreen::Open()
 
     m_pMenu->m_pHighlightBar->m_iMoveToTop = 1;
     MarkEmptySlots();
-    m_pMenu->m_pHighlightBar->Unk7F21A84C(0);
+    m_pMenu->m_pHighlightBar->SetShown(0);
 
     m_pMenu->SetTitle(T2Locale::ms_pSingleton->GetString(0x118),
                          (TINT)(AHudData::ms_pSingleton->m_pMenu->m_afSaveTitleColour[0] * 255.0f) << 24 |

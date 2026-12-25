@@ -21,19 +21,19 @@ class ARibbonParticlesView : public ARibbonParticlesViewData {
 public:
     // Members whose code is still the original's, named after their own
     // functions; the pickup calls all three with the effect as r3.
-    void Unk7F22BE9C(TFLOAT a_fValue) __asm__("SetAlphaScale__16ARibbonParticlesf");
-    void Unk7F229B7C(TFLOAT a_fValue) __asm__("SetInterval__22AInterpRibbonParticlesf");
-    void Unk7F22B778(TINT a_iFlag, TBOOL a_bSet) __asm__("SetFlag__16ARibbonParticlesUsi");
+    void SetAlphaScale(TFLOAT a_fValue) __asm__("SetAlphaScale__16ARibbonParticlesf");
+    void SetInterval(TFLOAT a_fValue) __asm__("SetInterval__22AInterpRibbonParticlesf");
+    void SetFlag(TINT a_iFlag, TBOOL a_bSet) __asm__("SetFlag__16ARibbonParticlesUsi");
     // AGhost attaches the ribbon to a bone of its weapon's model and sets two
     // flags (fn_7F2298EC, fn_7F229B84).
-    void Unk7F2298EC(class AModelInstance *a_pModel, TINT a_iBone) __asm__("SetBone__20ABoneRibbonParticlesP14AModelInstancei");
-    void Unk7F229B84(TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("SetInterpFlag__22AInterpRibbonParticlesii");
+    void SetBone(class AModelInstance *a_pModel, TINT a_iBone) __asm__("SetBone__20ABoneRibbonParticlesP14AModelInstancei");
+    void SetInterpFlag(TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("SetInterpFlag__22AInterpRibbonParticlesii");
     // The ribbon's ring of sampled points, as called by AProjectileGhostFist.
-    TINT Unk7F22B5E0(const TVector4 &a_rVec1, const TVector4 &a_rVec2) __asm__("AddPoint__16ARibbonParticlesRC8TVector4T1");
-    void Unk7F22BEB0(TINT a_iIndex, const TVector4 &a_rVec) __asm__("SetPosition__16ARibbonParticlesiRC8TVector4");
-    TFLOAT Unk7F22BEF8(TINT a_iIndex) __asm__("GetAge__16ARibbonParticlesi");
-    void Unk7F22BF20(TINT a_iIndex, TFLOAT a_fValue) __asm__("SetAge__16ARibbonParticlesif");
-    TINT Unk7F22BF48(TINT a_iIndex) __asm__("GetIndex__16ARibbonParticlesUi");
+    TINT AddPoint(const TVector4 &a_rVec1, const TVector4 &a_rVec2) __asm__("AddPoint__16ARibbonParticlesRC8TVector4T1");
+    void SetPosition(TINT a_iIndex, const TVector4 &a_rVec) __asm__("SetPosition__16ARibbonParticlesiRC8TVector4");
+    TFLOAT GetAge(TINT a_iIndex) __asm__("GetAge__16ARibbonParticlesi");
+    void SetAge(TINT a_iIndex, TFLOAT a_fValue) __asm__("SetAge__16ARibbonParticlesif");
+    TINT GetIndex(TINT a_iIndex) __asm__("GetIndex__16ARibbonParticlesUi");
 
     // The original's .rodata keeps these two effect names before this
     // unit's floats: inline members whose code the linker removed. The

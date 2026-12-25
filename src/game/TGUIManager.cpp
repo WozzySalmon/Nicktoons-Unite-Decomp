@@ -21,8 +21,8 @@
 // Two empty functions of another unit, called first by InitialiseClass and
 // last by DeinitialiseClass (OpenBarnyard initialises TGUIFunction's classes
 // there).
-void Unk7F27AE28() __asm__("InitialiseStatic__11TGUIElement");
-void Unk7F27AE2C() __asm__("DeinitialiseStatic__11TGUIElement");
+void TGUIElement_InitialiseStatic() __asm__("InitialiseStatic__11TGUIElement");
+void TGUIElement_DeinitialiseStatic() __asm__("DeinitialiseStatic__11TGUIElement");
 
 TClass *TGUIManager::GetClass() const { return &ms_oClass; }
 TObject *TGUIManager::CreateTObject() { return new TGUIManager(); }
@@ -132,7 +132,7 @@ void TGUIManager::InitialiseClass()
     if (s_bStaticsInitialised == TTRUE)
         return;
 
-    Unk7F27AE28();
+    TGUIElement_InitialiseStatic();
     const_cast<TClass *>(TClass::Find("TGUIDeserialisable", TNULL))
         ->RecurseTree(TNULL, TNULL, InitialiseGUIClassCallback, TNULL);
     const_cast<TClass *>(TClass::Find("TGUIComponent", TNULL))
@@ -157,7 +157,7 @@ void TGUIManager::DeinitialiseClass()
         ->RecurseTree(TNULL, TNULL, DeinitialiseGUIClassCallback, TNULL);
     const_cast<TClass *>(TClass::Find("TGUIDeserialisable", TNULL))
         ->RecurseTree(TNULL, TNULL, DeinitialiseGUIClassCallback, TNULL);
-    Unk7F27AE2C();
+    TGUIElement_DeinitialiseStatic();
     s_bStaticsInitialised = TFALSE;
 }
 

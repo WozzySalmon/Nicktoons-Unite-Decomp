@@ -8,8 +8,8 @@
 #include "game/ALetterBoxHudElement.h"
 #include "game/ALoadingScreenState.h"
 
-void *Unk7F2ADD64(const char *a_szName) __asm__("FindFont__16T2GUIFontManagerPCc");
-void Unk7F2ADDA4(void *a_pFont) __asm__("ReleaseFont__16T2GUIFontManagerP9T2GUIFont");
+void *T2GUIFontManager_FindFont(const char *a_szName) __asm__("FindFont__16T2GUIFontManagerPCc");
+void T2GUIFontManager_ReleaseFont(void *a_pFont) __asm__("ReleaseFont__16T2GUIFontManagerP9T2GUIFont");
 
 AMenuFont *AMenuFont::ms_pSingleton = TNULL;
 void *ATitleFont::ms_pValue = TNULL;
@@ -19,23 +19,23 @@ void *ADebugFont::ms_pSingleton = TNULL;
 
 void LoadFonts()
 {
-    AMenuFont::ms_pSingleton = static_cast<AMenuFont *>(Unk7F2ADD64("Rekord_16"));
-    ATitleFont::ms_pValue = Unk7F2ADD64("CCThatsAllFolks_18");
-    AElektronFont::ms_pSingleton = Unk7F2ADD64("Elektron");
-    ALargeFont::ms_pSingleton = static_cast<ALargeFont *>(Unk7F2ADD64("CCThatsAllFolks_28"));
-    ADebugFont::ms_pSingleton = Unk7F2ADD64("DebugFont");
+    AMenuFont::ms_pSingleton = static_cast<AMenuFont *>(T2GUIFontManager_FindFont("Rekord_16"));
+    ATitleFont::ms_pValue = T2GUIFontManager_FindFont("CCThatsAllFolks_18");
+    AElektronFont::ms_pSingleton = T2GUIFontManager_FindFont("Elektron");
+    ALargeFont::ms_pSingleton = static_cast<ALargeFont *>(T2GUIFontManager_FindFont("CCThatsAllFolks_28"));
+    ADebugFont::ms_pSingleton = T2GUIFontManager_FindFont("DebugFont");
 }
 
 void FreeFonts()
 {
-    Unk7F2ADDA4(AMenuFont::ms_pSingleton);
+    T2GUIFontManager_ReleaseFont(AMenuFont::ms_pSingleton);
     AMenuFont::ms_pSingleton = TNULL;
-    Unk7F2ADDA4(ATitleFont::ms_pValue);
+    T2GUIFontManager_ReleaseFont(ATitleFont::ms_pValue);
     ATitleFont::ms_pValue = TNULL;
-    Unk7F2ADDA4(AElektronFont::ms_pSingleton);
+    T2GUIFontManager_ReleaseFont(AElektronFont::ms_pSingleton);
     AElektronFont::ms_pSingleton = TNULL;
-    Unk7F2ADDA4(ALargeFont::ms_pSingleton);
+    T2GUIFontManager_ReleaseFont(ALargeFont::ms_pSingleton);
     ALargeFont::ms_pSingleton = TNULL;
-    Unk7F2ADDA4(ADebugFont::ms_pSingleton);
+    T2GUIFontManager_ReleaseFont(ADebugFont::ms_pSingleton);
     ADebugFont::ms_pSingleton = TNULL;
 }

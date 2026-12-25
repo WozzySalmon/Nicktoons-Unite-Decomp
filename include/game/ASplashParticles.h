@@ -46,7 +46,7 @@ public:
 
     // Tests the sphere of radius a_fRadius round a_pvPosition against the
     // camera's frustum planes.
-    TBOOL Unk7F222040(TFLOAT a_fRadius, const TVector4 *a_pvPosition) __asm__("IsVisible__19AParticleSystemBasePC8TVector4f");
+    TBOOL IsSphereVisible(TFLOAT a_fRadius, const TVector4 *a_pvPosition) __asm__("IsVisible__19AParticleSystemBasePC8TVector4f");
 
     // Texture coordinates of frame a_uiFrame of a sprite sheet laid out as
     // a_iLayout, into four corners (AParticleSystemBase.h declares it too).

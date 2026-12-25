@@ -36,7 +36,7 @@ public:
 struct ABreakpointTimeSort {
     TINT operator()(AAnimationBreakpoint *const &a_rpFirst, AAnimationBreakpoint *const &a_rpSecond) const
     {
-        return Unk7F28FD20(a_rpFirst->m_fTime - a_rpSecond->m_fTime);
+        return TMath_Compare(a_rpFirst->m_fTime - a_rpSecond->m_fTime);
     }
 };
 

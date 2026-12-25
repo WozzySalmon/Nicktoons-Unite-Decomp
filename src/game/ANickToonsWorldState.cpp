@@ -46,12 +46,12 @@
 
 
 // Other units' functions, with their addresses as names.
-extern TPString8 s_strUnk80196B8C __asm__("g_strANickToonsIngameState");
+extern TPString8 g_strANickToonsIngameState __asm__("g_strANickToonsIngameState");
 extern TINT lbl_80195F34;
 extern TINT g_pMenuInputDevice;
 
 // ACounterHudElement's constructor (game/AFloatHudElement.cpp).
-void *Unk7F01A1A0(void) __asm__("__18ACounterHudElement");
+void *ACounterHudElement_Construct(void) __asm__("__18ACounterHudElement");
 // AScrewHudElement's constructor (game/ACamera.cpp).
 void *ConstructScrewHud(void) __asm__("__16AScrewHudElement");
 void PauseCategory(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("PauseCategory__13ASoundManagerRC9TPString8i");
@@ -59,8 +59,8 @@ void PauseCategory(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__(
 // included here: game/ACamera.h still has a stand-in of AGUIPicture.
 void AttachToCorner(AMessageBoxHudElement *a_pMessageBox, T2GUIElement *a_pElement)
     __asm__("AttachToCorner__21AMessageBoxHudElementP12T2GUIElement");
-void Unk7F2AF2A4(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2GUITransformf");
-ACameraControllerView *Unk7F06FB78(void *a_pAlloc, void *a_pWorld) __asm__("__17ACameraControllerP16ACameraWorldView");
+void T2GUITransform_Rotate(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2GUITransformf");
+ACameraControllerView *ACameraController_Construct(void *a_pAlloc, void *a_pWorld) __asm__("__17ACameraControllerP16ACameraWorldView");
 void SetCamera(ACameraControllerView *a_pObject, AFreeCamera *a_pCamera) __asm__("SetCamera__17ACameraControllerP7ACamera");
 void SetFreeMode(ACameraControllerView *a_pObject, APlayerEntity *a_pPlayer) __asm__("SetFreeMode__17ACameraControlleri");
 void MoveBack(TFLOAT a_fValue) __asm__("MoveBack__17ACameraControllerf");
@@ -77,7 +77,7 @@ ANickToonsWorldState::ANickToonsWorldState()
       m_iUnk98(0), m_fEndDelay(0.0f), m_iUpgradesShown(0), m_iScoresShown(0), m_iSavedHudFlags(0xC2), m_pLivesHud(TNULL), m_pScrew(TNULL)
 {
     m_iUnk124 = 5;
-    m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(s_strUnk80196B8C);
+    m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(g_strANickToonsIngameState);
     if (g_oTheApp.m_iSaveSlot == -1)
         g_oTheApp.m_iSaveSlot = 0;
 }
@@ -156,7 +156,7 @@ static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0
 void ANickToonsWorldState::OnInsertion()
 {
     g_oTheApp.SetUnk74(1);
-    m_pViewport = Unk7F06FB78(TMalloc(0x560, TNULL, TNULL, -1), m_pLevelWorld);
+    m_pViewport = ACameraController_Construct(TMalloc(0x560, TNULL, TNULL, -1), m_pLevelWorld);
     ASSeqController::ms_pSingleton->FindActors();
     SetFreeMode(m_pViewport, APlayerManager::ms_pSingleton->GetPlayer(0));
     SetCamera(m_pViewport, g_oTheApp.m_pCameras->GetCurrentCamera());
@@ -164,7 +164,7 @@ void ANickToonsWorldState::OnInsertion()
     CreateLivesHUD();
     CreateScrewHUD();
     TMalloc(0xF4, TNULL, TNULL, -1);
-    m_pUnk60 = (AHudElement *)Unk7F01A1A0();
+    m_pUnk60 = (AHudElement *)ACounterHudElement_Construct();
     AHudElementManager::ms_pSingleton->AddMessageBox(m_pUnk60);
     m_pUnk60->Hide();
     FadeOutHUD();
@@ -177,7 +177,7 @@ void ANickToonsWorldState::OnInsertion()
     AJoinManager::ms_pSingleton->m_iJoinMode = 0;
     TriggerRoomEntities();
     m_oUnkB4.SetAttachment(3, 6);
-    Unk7F2AF2A4((const TFLOAT *)&m_oUnkB4.GetTransform(), DegreesToRadians(90.0f));
+    T2GUITransform_Rotate((const TFLOAT *)&m_oUnkB4.GetTransform(), DegreesToRadians(90.0f));
     AttachToCorner(m_pMessageBox, &m_oUnkB4);
     m_oUnkB4.SetFlag(1, TFALSE);
     if (AWeaponManager::ms_pSingleton->m_iUnlockAllCheat == 1)
@@ -243,7 +243,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
             AGameStateController::ms_pSingleton->GetUnk()->Unk13();
             AInGameMainMenuState *pMenu = new AInGameMainMenuState(6);
             pMenu->SetInputEvent(AInputDeviceManager::ms_pSingleton->GetFirstDevice());
-            AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
+            AGameStateController::ms_pSingleton->PushState(pMenu);
             m_iScoresShown = 1;
             return TTRUE;
         }
@@ -251,7 +251,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
         if (m_iUpgradesShown == 0) {
             g_oTheApp.m_pProgress->ReachLevel(iCmd);
             if (m_iShowWeaponUpgrades != 0)
-                AGameStateController::ms_pSingleton->Unk7F011918(new AWeaponUpgradeState());
+                AGameStateController::ms_pSingleton->PushState(new AWeaponUpgradeState());
             m_iUpgradesShown = 1;
         } else {
             g_oTheApp.SetUnk74(0);
@@ -347,7 +347,7 @@ TBOOL AWorldStateView::OpenPauseMenu(TInputDevice *a_pDevice)
 {
     AInGameMainMenuState *pMenu = new AInGameMainMenuState(1);
     pMenu->SetInputEvent(a_pDevice);
-    AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
+    AGameStateController::ms_pSingleton->PushState(pMenu);
     return TTRUE;
 }
 
@@ -362,7 +362,7 @@ TBOOL ANickToonsWorldState::OnAllPlayersDead(TInputDevice *a_pDevice)
         AGameStateController::ms_pSingleton->GetUnk()->Unk13();
         AInGameMainMenuState *pMenu = new AInGameMainMenuState(2);
         pMenu->SetInputEvent(a_pDevice);
-        AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
+        AGameStateController::ms_pSingleton->PushState(pMenu);
     }
     return TTRUE;
 }
@@ -378,7 +378,7 @@ TBOOL ANickToonsWorldState::OnEscortFailed(TInputDevice *a_pDevice)
         AGameStateController::ms_pSingleton->GetUnk()->Unk13();
         AInGameMainMenuState *pMenu = new AInGameMainMenuState(4);
         pMenu->SetInputEvent(a_pDevice);
-        AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
+        AGameStateController::ms_pSingleton->PushState(pMenu);
     }
     return TTRUE;
 }
@@ -394,7 +394,7 @@ TBOOL ANickToonsWorldState::OnOutOfLives(TInputDevice *a_pDevice)
         AGameStateController::ms_pSingleton->GetUnk()->Unk13();
         AInGameMainMenuState *pMenu = new AInGameMainMenuState(3);
         pMenu->SetInputEvent(a_pDevice);
-        AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
+        AGameStateController::ms_pSingleton->PushState(pMenu);
     }
     return TTRUE;
 }
@@ -534,7 +534,7 @@ void ANickToonsWorldState::StartOpeningSequence()
     case 7: pState = new ASSeqState(TString8("L8_CS1"), 0); break;
     }
     if (pState != TNULL)
-        AGameStateController::ms_pSingleton->Unk7F011918(pState);
+        AGameStateController::ms_pSingleton->PushState(pState);
 }
 
 void ANickToonsWorldState::TriggerEntitiesNamed(const TCHAR *a_szName)

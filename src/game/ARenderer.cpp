@@ -105,7 +105,7 @@ public:
     static void Unk7F2B3964() __asm__("Unk7F2B3964__9TGCBuffer");
 };
 
-void Unk7F2B2580(TViewport *a_pViewport, TINT a_iUnk) __asm__("AllowDepthClear__9TViewporti");
+void TViewport_AllowDepthClear(TViewport *a_pViewport, TINT a_iUnk) __asm__("AllowDepthClear__9TViewporti");
 
 void Unk7F2BA864(T2GUI *a_pGUI) __asm__("fn_7F2BA864");
 
@@ -266,7 +266,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
             TMatrix44 mView = ((ACamera *)pCamera)->GetMatrix();
             mView.Multiply(((ACamera *)pCamera)->m_oMatrix.m_mShakeMatrix);
             SetCameraObject(&mView, (ACamera *)pCamera);
-            Unk7F2B2580(m_pViewport, 0);
+            TViewport_AllowDepthClear(m_pViewport, 0);
             RenderMainScene(a_fDeltaTime);
         }
     }
@@ -397,7 +397,7 @@ static TSTRIPPED TFLOAT ARenderer_StrippedStep2(TBOOL a_bOn)
 // sets the camera and the fog up, then lets the managers draw.
 void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
 {
-    Unk7F2B2580(m_pViewport, 1);
+    TViewport_AllowDepthClear(m_pViewport, 1);
     if (g_oTheApp.m_unk78 == 0) {
         TINT iData;
         m_oEmitter.Throw(&iData);

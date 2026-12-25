@@ -125,7 +125,7 @@ void AWeaponWaterSpray::Update(TFLOAT a_fDeltaTime)
     m_pModel->GetBoneMatrix(m_iNozzle, oMatrix);
     TQuaternion qEnd;
     qEnd.MatToQuat(oMatrix);
-    TINT iCount = Unk7F28FD88(m_fTime * 59.999996f);
+    TINT iCount = TMath_FloorToInt(m_fTime * 59.999996f);
     for (TINT i = 1; i <= iCount; i++) {
         TFLOAT fElapsed = (TFLOAT)i * 0.016666668f;
         TFLOAT fRatio = fElapsed / m_fTime;

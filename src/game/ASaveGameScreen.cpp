@@ -36,14 +36,14 @@ void ASaveGameScreen::Update(TFLOAT a_fDeltaTime)
     case 1: {
         AMainMenuDialogState *pQuestion = new AMainMenuDialogState(0x3D8, &m_iAnswer, 2, 0);
         m_pState->m_iStopsSounds = 0;
-        AGameStateController::ms_pSingleton->Unk7F011918(pQuestion);
+        AGameStateController::ms_pSingleton->PushState(pQuestion);
         m_iStep = 3;
         break;
     }
     case 2: {
         AMainMenuDialogState *pQuestion = new AMainMenuDialogState(0x3D9, &m_iAnswer, 2, 0);
         m_pState->m_iStopsSounds = 0;
-        AGameStateController::ms_pSingleton->Unk7F011918(pQuestion);
+        AGameStateController::ms_pSingleton->PushState(pQuestion);
         m_iStep = 3;
         break;
     }
@@ -69,7 +69,7 @@ void ASaveGameScreen::Update(TFLOAT a_fDeltaTime)
             ASavePrompt *pSave = new ASavePrompt(&m_iSaveAnswer, g_oTheApp.m_pSaveFile);
             pSave->SaveGame();
             m_pState->m_iStopsSounds = 0;
-            AGameStateController::ms_pSingleton->Unk7F011918(pSave);
+            AGameStateController::ms_pSingleton->PushState(pSave);
             m_iStep = 4;
         }
         break;

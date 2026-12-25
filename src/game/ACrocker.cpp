@@ -1023,14 +1023,14 @@ void ACrocker::CheckStageComplete()
     switch (m_iStage) {
     case 0:
     case 1:
-        AGameStateController::ms_pSingleton->Unk7F011918(
+        AGameStateController::ms_pSingleton->PushState(
             new ACrockerCutSceneState(this));
         break;
     case 2:
         if (m_iStageComplete == 0) {
             m_iStageComplete = 1;
             TString8 sName("L11_CS2");
-            AGameStateController::ms_pSingleton->Unk7F011918(new ASSeqState(sName, 1));
+            AGameStateController::ms_pSingleton->PushState(new ASSeqState(sName, 1));
             SetHoverSound(TFALSE);
         }
         break;

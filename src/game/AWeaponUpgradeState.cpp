@@ -51,7 +51,7 @@ TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
 
     if (m_pBackground != TNULL) {
         m_fUpgradeMeter += 2.0f * a_fDeltaTime;
-        Unk7F28FBE8(&m_fUpgradeMeter);
+        TMath_NormaliseAngle(&m_fUpgradeMeter);
 
         TFLOAT fValue = (Unk7F312390(m_fUpgradeMeter) + 1.0f) * 0.5f;
         TFLOAT fFloor = 0.2f;
@@ -65,7 +65,7 @@ TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
 void AWeaponUpgradeState::OnInsertion()
 {
     AGameState::OnInsertion();
-    AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pInputMap);
+    AInputMapManagerView::ms_pSingleton->PushInputMap(m_pInputMap);
 
     TFLOAT fWidth, fHeight;
     g_pT2GUI->m_pRootElement->GetDimensions(fWidth, fHeight);
@@ -95,7 +95,7 @@ void AWeaponUpgradeState::OnInsertion()
     if (AAnimatableObjectManagerView::IsSingletonCreated())
         AAnimatableObjectManagerView::ms_pSingleton->m_iPaused = 1;
 
-    AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();
+    AInputMapManagerView::ms_pSingleton->PopInputMap();
     AWeaponManager::ms_pSingleton->SaveState();
 
     ATokenManager::ms_pSingleton->m_aiNew = ATokenManager::ms_pSingleton->m_aiOld;
@@ -299,7 +299,7 @@ void T2GUIPolygon::CreateMetalBackground()
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 
-    T2GUITextureSection *pEntry = Unk7F2AECAC("MetalChunk");
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection("MetalChunk");
     pEntry->m_pMaterial->Unk7(6);
     this->CreateBuffers(4);
     this->m_pMaterial = pEntry->m_pMaterial;
@@ -326,7 +326,7 @@ void T2GUIPolygon::CreateMetalOverlay(TFLOAT *a_pfValue)
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 
-    pEntry = Unk7F2AECAC("MetalOverlay");
+    pEntry = T2GUITextureSectionManager_GetTextureSection("MetalOverlay");
     this->CreateBuffers(4);
     this->m_pMaterial = pEntry->m_pMaterial;
     *a_pfValue = 0.0f;

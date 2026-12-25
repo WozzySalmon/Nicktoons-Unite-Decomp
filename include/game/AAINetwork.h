@@ -58,7 +58,7 @@ public:
     struct SortNodeByDist {
         TINT operator()(const SortedNodeRef &a_rcVal1, const SortedNodeRef &a_rcVal2) const
         {
-            return Unk7F28FD20(a_rcVal1.fDistSq - a_rcVal2.fDistSq);
+            return TMath_Compare(a_rcVal1.fDistSq - a_rcVal2.fDistSq);
         }
     };
 

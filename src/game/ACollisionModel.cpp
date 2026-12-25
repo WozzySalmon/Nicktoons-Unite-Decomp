@@ -472,7 +472,7 @@ public:
 class ACollisionModelInstance;
 TBOOL TestBox(ACollisionModelInstance *a_pList, const TVector4 &a_rStart, TVector4 *a_pBox, TINT a_iType,
                   ACollisionFunctorView *a_pFilter) __asm__("TestBox__23ACollisionModelInstanceiiii");
-TBOOL Unk7F2913C4(const TVector4 &a_rStart, TVector4 *a_pBox, TVector4 *a_pMin, TVector4 *a_pMax,
+TBOOL TMath_AABBVsAABB(const TVector4 &a_rStart, TVector4 *a_pBox, TVector4 *a_pMin, TVector4 *a_pMax,
                   TINT a_iUnk) __asm__("AABBVsAABB__5TMathRC8TVector4N31Pi");
 
 // The record ACollisionManager2::CollectInBox reads: a box (centre at 0x10, extents at 0x20), the
@@ -545,7 +545,7 @@ struct ACollisionQueryData {
     ACollisionQueryHit *m_pUnk98;
 };
 
-void Unk7F067DE0Bone(class ACollisionModelInstance *a_pList, TINT a_iBone, TMatrix44 *a_pOut) __asm__("GetTransformForBone__23ACollisionModelInstanceiP9TMatrix44");
+void ACollisionModelInstance_GetTransformForBone(class ACollisionModelInstance *a_pList, TINT a_iBone, TMatrix44 *a_pOut) __asm__("GetTransformForBone__23ACollisionModelInstanceiP9TMatrix44");
 void Unk7F2546E8(void *a_pQuery, TFLOAT *a_pRay, OpcodeModel *a_pMesh, TMatrix44 *a_pMatrix, TINT *a_pOut) __asm__("fn_7F2546E8");
 
 // The object the sphere, box and capsule tests ask about each triangle
@@ -564,7 +564,7 @@ public:
 };
 
 // The normal of the triangle through three vertices.
-void Unk7F291824(TVector4 *a_pOut, void **a_ppVertices) __asm__("TriangleUnscaledNormalCounterClockwise__5TMathR8TVector4PCPC8TVector3");
+void TMath_TriangleUnscaledNormalCounterClockwise(TVector4 *a_pOut, void **a_ppVertices) __asm__("TriangleUnscaledNormalCounterClockwise__5TMathR8TVector4PCPC8TVector3");
 
 // The three axes, for the side of the box a sweep hit.
 extern const TVector4 *const s_apUnk800B7FEC[3] __asm__("lbl_800B7FEC");
@@ -591,7 +591,7 @@ struct ACollisionTriangleSet {
     ACollisionTriangleArray m_oArray; // 0x4
 };
 
-TBOOL Unk7F2903A0(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT **a_ppVertices,
+TBOOL TMath_RayVsTriangle(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT **a_ppVertices,
                   TFLOAT *a_pfOut) __asm__("RayVsTriangle__5TMathRC8TVector4T1PCPC8TVector3Rf");
 
 // The ray against a set of triangles: the nearest hit distance is stored.
@@ -735,7 +735,7 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, TVector4 *a_
 {
     TMatrix44 oMatrix;
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-    Unk7F067DE0Bone(a_pList, pCollision->m_iBoneID, &oMatrix);
+    ACollisionModelInstance_GetTransformForBone(a_pList, pCollision->m_iBoneID, &oMatrix);
     {
         TVector4 vCentre = m_vUnk00;
         oMatrix.TransformVector(vCentre);
@@ -831,7 +831,7 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, TVector4 *a_
 {
     TMatrix44 oMatrix;
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-    Unk7F067DE0Bone(a_pList, pCollision->m_iBoneID, &oMatrix);
+    ACollisionModelInstance_GetTransformForBone(a_pList, pCollision->m_iBoneID, &oMatrix);
     TVector4 vCentre = m_vUnk00;
     oMatrix.TransformVector(vCentre);
     TFLOAT fNear;
@@ -897,7 +897,7 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, TVector4 
     // pointer first.
     {
         TModelCollisionData *pMesh = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-        Unk7F067DE0Bone(a_pList, pMesh->m_iBoneID, &oMatrix);
+        ACollisionModelInstance_GetTransformForBone(a_pList, pMesh->m_iBoneID, &oMatrix);
     }
     TVector4 vCentre = m_vUnk00;
     oMatrix.TransformVector(vCentre);
@@ -993,7 +993,7 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, TVector4 *a_p
     TMatrix44 oMatrix;
     {
         TModelCollisionData *pMesh = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-        Unk7F067DE0Bone(a_pList, pMesh->m_iBoneID, &oMatrix);
+        ACollisionModelInstance_GetTransformForBone(a_pList, pMesh->m_iBoneID, &oMatrix);
     }
     TMatrix44 oInverse = oMatrix;
     oInverse.InvertOrthogonal();
@@ -1029,7 +1029,7 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, TVector4 *a_p
                 break;
             void *apVertices[3];
             pCollision->GetTriangleVertices(iFace, apVertices);
-            Unk7F291824(&vNormal, apVertices);
+            TMath_TriangleUnscaledNormalCounterClockwise(&vNormal, apVertices);
             TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[0], oMatrix, *(TVector3 *)apVertices[0]);
             TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[1], oMatrix, *(TVector3 *)apVertices[1]);
             TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[2], oMatrix, *(TVector3 *)apVertices[2]);
@@ -1048,7 +1048,7 @@ TBOOL ACollisionModel::TestBox(ACollisionModelInstance *a_pList, TVector4 *a_pCe
     TMatrix44 oMatrix;
     {
         TModelCollisionData *pMesh = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-        Unk7F067DE0Bone(a_pList, pMesh->m_iBoneID, &oMatrix);
+        ACollisionModelInstance_GetTransformForBone(a_pList, pMesh->m_iBoneID, &oMatrix);
     }
     TMatrix44 oInverse = oMatrix;
     oInverse.InvertOrthogonal();
@@ -1079,7 +1079,7 @@ TBOOL ACollisionModel::TestBox(ACollisionModelInstance *a_pList, TVector4 *a_pCe
             void *apVertices[3];
             TINT iFace = pFaces[i];
             pCollision->GetTriangleVertices(iFace, apVertices);
-            Unk7F291824(&vNormal, apVertices);
+            TMath_TriangleUnscaledNormalCounterClockwise(&vNormal, apVertices);
             if (pFilter) {
                 TMatrix44::RotateVector(vWorld, oMatrix, vNormal);
                 vWorld.Normalise();
@@ -1121,7 +1121,7 @@ TBOOL ACollisionModel::CollideSweptBox(ACollisionModelInstance *a_pList, TVector
     TMatrix44 oMatrix;
     {
         TModelCollisionData *pMesh = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-        Unk7F067DE0Bone(a_pList, pMesh->m_iBoneID, &oMatrix);
+        ACollisionModelInstance_GetTransformForBone(a_pList, pMesh->m_iBoneID, &oMatrix);
     }
     TMatrix44 oInverse = oMatrix;
     TBOOL bHit = TFALSE;
@@ -1165,7 +1165,7 @@ TBOOL ACollisionModel::CollideSweptBox(ACollisionModelInstance *a_pList, TVector
         for (TINT i = 0; i < iCount; i++) {
             TINT iFace = pFaces[i];
             pCollision->GetTriangleVertices(iFace, oHit.m_apVertices);
-            Unk7F291824(&oHit.m_vNormal, oHit.m_apVertices);
+            TMath_TriangleUnscaledNormalCounterClockwise(&oHit.m_vNormal, oHit.m_apVertices);
             if (a_pFilter) {
                 TMatrix44::RotateVector(vWorld, oMatrix, oHit.m_vNormal);
                 vWorld.Normalise();
@@ -1263,7 +1263,7 @@ TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, TVec
     TMatrix44 oMatrix;
     {
         TModelCollisionData *pMesh = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
-        Unk7F067DE0Bone(a_pList, pMesh->m_iBoneID, &oMatrix);
+        ACollisionModelInstance_GetTransformForBone(a_pList, pMesh->m_iBoneID, &oMatrix);
     }
     TMatrix44 oInverse = oMatrix;
     TBOOL bHit = TFALSE;
@@ -1389,7 +1389,7 @@ TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDire
             if (a_pFilter && a_pFilter->PreFilterAABBPoly(&pTriangle->m_vUnk40))
                 continue;
             TFLOAT fHit;
-            if (Unk7F2903A0(a_rOrigin, a_rDirection, apVertices, &fHit)) {
+            if (TMath_RayVsTriangle(a_rOrigin, a_rDirection, apVertices, &fHit)) {
                 if (fHit >= 0.0f && fHit < *a_pfDistance) {
                     *a_pfDistance = fHit;
                     iHits++;

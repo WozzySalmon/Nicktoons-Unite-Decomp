@@ -238,11 +238,11 @@ extern const TFLOAT g_fTwoPi;
 
 // The entity-state tests (the original's small functions in ANTCharEntity's
 // unit).
-TBOOL Unk7F077700Event(TINT a_iEvent) __asm__("IsEnemyAttack__Fi");
+TBOOL IsEnemyAttackEvent(TINT a_iEvent) __asm__("IsEnemyAttack__Fi");
 
-TBOOL Unk7F077714Event(TINT a_iEvent) __asm__("IsPropAttack__Fi");
+TBOOL IsPropAttackEvent(TINT a_iEvent) __asm__("IsPropAttack__Fi");
 
-TBOOL Unk7F0777D0Event(TINT a_iEvent) __asm__("IsPickupMessage__Fi");
+TBOOL IsPickupEvent(TINT a_iEvent) __asm__("IsPickupMessage__Fi");
 
 // The seesaw whose TObject part is a_pObject (no null check in the original).
 static inline APropSeesaw *SeesawOf(TObject *a_pObject)
@@ -2365,7 +2365,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         pCounters->AddTokens(iPlayer, pPickup->GetAmount());
         {
             PPropertyValue oValue(ATokenManager::ms_pSingleton->GetTokens(m_iCharacterId));
-            pText->Unk7F0124B0(0x40, 0x5D, oValue);
+            pText->FormatTagsValue(0x40, 0x5D, oValue);
         }
         m_pPlayerMarker->SetMarkerText(pText->m_wszText);
         m_pPlayerMarker->FlashText();
@@ -2427,11 +2427,11 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         }
         break;
     }
-    if (Unk7F0777D0Event(a_iUnk) != 0) {
+    if (IsPickupEvent(a_iUnk) != 0) {
         AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
         AWorldStateView::ms_pSingleton->ShowHUD();
     }
-    if (Unk7F077700Event(a_iUnk) != 0) {
+    if (IsEnemyAttackEvent(a_iUnk) != 0) {
         if (m_pChains != TNULL) {
             AWalkerChains *pWalker = static_cast<AWalkerChains *>(m_pChains);
             TBOOL bActive = pWalker->m_iChainState != 0;
@@ -2444,7 +2444,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (m_iPodUseStep == 0 && m_iPullingLever == 0) {
         if (GetState() != 6
             && (m_iInDeathZone == 0 || IsGuarded() == 0
-                || (Unk7F077700Event(a_iUnk) == 0 && Unk7F077714Event(a_iUnk) == 0))) {
+                || (IsEnemyAttackEvent(a_iUnk) == 0 && IsPropAttackEvent(a_iUnk) == 0))) {
             ANTCharEntity::HandleMessage(a_pUnk, a_iUnk, a_pOut);
         }
     }
@@ -3165,7 +3165,7 @@ void APlayerEntity::UpdateWalkTo(TFLOAT a_fDeltaTime)
             SetState(2, -1.0f);
             TFLOAT fAngle = 0.0f;
             if (m_vTurnDirection.w != -1.0f) {
-                fAngle = Unk7F28FEA4(GetFacing(), m_vTurnDirection);
+                fAngle = TMath_AngleBetweenXZ(GetFacing(), m_vTurnDirection);
             }
             if (fAngle > 0.1f || fAngle < -0.1f) {
                 m_oComponents.m_pMotor->SetFacing(m_vTurnDirection);

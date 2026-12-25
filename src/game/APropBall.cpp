@@ -13,7 +13,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/AModelManager.h"
 
-extern TPString8 g_strUnk80196BE4 __asm__("g_strBubbleBomb");
+extern TPString8 g_strBubbleBomb __asm__("g_strBubbleBomb");
 extern AAnimatableObjectManagerView *lbl_80195678 __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 extern TINT lbl_80197CFC __asm__("lbl_80197CFC");
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
@@ -25,7 +25,7 @@ APropBall::APropBall()
 {
     TVector4 v(0.2f, 0.2f, 0.2f, 1.0f);
     SetHalfSize(v);
-    CreateModel(g_strUnk80196BE4);
+    CreateModel(g_strBubbleBomb);
     CreateCollision();
 }
 

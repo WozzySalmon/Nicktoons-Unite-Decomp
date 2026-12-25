@@ -60,7 +60,7 @@
 
 AGUIMaterialPicture::AGUIMaterialPicture(const TCHAR *a_szName)
 {
-    T2GUITextureSection *pEntry = Unk7F2AECAC(a_szName);
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection(a_szName);
     SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_iAnchor = 0;
     m_iPivot = 4;

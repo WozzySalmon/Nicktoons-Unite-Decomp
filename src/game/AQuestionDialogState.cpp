@@ -92,13 +92,13 @@ void AQuestionDialogState::OnInsertion()
 
     m_pMenu->LayOut(m_iDefaultEntry + 1, 0.0f, 0.0f, -1.0f, 50.0f);
 
-    AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pInputMap);
+    AInputMapManagerView::ms_pSingleton->PushInputMap(m_pInputMap);
     AButtonHintTexts oStyle;
     AButtonHintTexts *pStyle = &oStyle;
     GetMenuText(m_iStyle, pStyle);
     AButtonHintTexts oCopy = *pStyle;
     m_pMenu->SetScrollText(&oCopy);
-    AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();
+    AInputMapManagerView::ms_pSingleton->PopInputMap();
 }
 
 void AQuestionDialogState::OnRemoval()

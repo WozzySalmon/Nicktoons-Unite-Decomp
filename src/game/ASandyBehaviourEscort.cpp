@@ -25,7 +25,7 @@ inline TINT ASandyBehaviourEscort::UnkStripped6() { return 0; }
 // Free helpers in other units.
 TBOOL IsEnemyAttack(TINT a_iType) __asm__("IsEnemyAttack__Fi");
 TINT GetAttackDamage(TINT a_iType) __asm__("GetAttackDamage__Fi");
-void Unk7F28F824(const TVector4 &a_rcA, const TVector4 &a_rcB, const TVector4 &a_rcC, TFLOAT *a_pfOut) __asm__("DistancePointToLineSq__5TMathRC8TVector3N21Rf");
+void TMath_DistancePointToLineSq(const TVector4 &a_rcA, const TVector4 &a_rcB, const TVector4 &a_rcC, TFLOAT *a_pfOut) __asm__("DistancePointToLineSq__5TMathRC8TVector3N21Rf");
 extern const TFLOAT g_fPi;
 extern TFLOAT lbl_80195A90 __asm__("lbl_80195A90");
 extern TPString8 g_strFlashSparks __asm__("g_strFlashSparks");
@@ -143,7 +143,7 @@ TBOOL ASandyBehaviourEscort::GetEscortGoal(TVector4 &a_rOut)
 
     if (m_fPathDistance < 0.0f) {
         if (m_pPreviousTarget != TNULL) {
-            Unk7F28F824(((ANTCharEntity *)m_pOwner)->m_vTranslation,
+            TMath_DistancePointToLineSq(((ANTCharEntity *)m_pOwner)->m_vTranslation,
                         ((ANTCharEntity *)m_pPreviousTarget)->m_vTranslation,
                         ((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation, &m_fPathDistance);
             m_fPathDistance = TMath::Max(m_fPathDistance, 0.0f);

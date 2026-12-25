@@ -41,9 +41,9 @@ TViewport *AGUIRenderObject::SetViewport(TViewport *a_pUnk34)
     m_pViewport = a_pUnk34;
     if (a_pUnk34 != TNULL && m_pScreen != TNULL) {
         TGUIDisplayContextView *pUnkCC = m_pScreen->m_pUnkCC;
-        TFLOAT fValue = m_pViewport->Unk7F2B251C() / (TFLOAT)m_pScreen->m_iUnk6C;
+        TFLOAT fValue = m_pViewport->GetWidth() / (TFLOAT)m_pScreen->m_iUnk6C;
         pUnkCC->m_fUnk21C = fValue;
-        pUnkCC->m_fUnk220 = m_pViewport->Unk7F2B2528() / (TFLOAT)m_pScreen->m_iUnk6E;
+        pUnkCC->m_fUnk220 = m_pViewport->GetHeight() / (TFLOAT)m_pScreen->m_iUnk6E;
     }
     return m_pViewport;
 }
@@ -54,9 +54,9 @@ TGUIScreenView *AGUIRenderObject::SetGUISystem(TGUIScreenView *a_pUnk38)
     m_pScreen = a_pUnk38;
     if (m_pViewport != TNULL && a_pUnk38 != TNULL) {
         TGUIDisplayContextView *pUnkCC = m_pScreen->m_pUnkCC;
-        TFLOAT fValue = m_pViewport->Unk7F2B251C() / (TFLOAT)m_pScreen->m_iUnk6C;
+        TFLOAT fValue = m_pViewport->GetWidth() / (TFLOAT)m_pScreen->m_iUnk6C;
         pUnkCC->m_fUnk21C = fValue;
-        pUnkCC->m_fUnk220 = m_pViewport->Unk7F2B2528() / (TFLOAT)m_pScreen->m_iUnk6E;
+        pUnkCC->m_fUnk220 = m_pViewport->GetHeight() / (TFLOAT)m_pScreen->m_iUnk6E;
     }
     return pOld;
 }

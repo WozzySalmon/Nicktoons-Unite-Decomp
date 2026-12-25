@@ -7,7 +7,7 @@
 // "splash_particles" with the header strings in the units that see these
 // (game/ASplashParticles.cpp writes them after its static initialiser, in this
 // order), but not in game/AParticleSystemTypes.cpp, which only needs the class.
-inline TBOOL ASplashParticles::IsVisible() { return Unk7F222040(m_fUnk110, &m_vPosition); }
+inline TBOOL ASplashParticles::IsVisible() { return IsSphereVisible(m_fUnk110, &m_vPosition); }
 inline void ASplashParticles::SetUnk98(TFLOAT a_fUnk) { m_fGravityScale = a_fUnk; }
 inline void ASplashParticles::SetFlag8(TBOOL a_bSet) { SetFlag(8, a_bSet); }
 inline void ASplashParticles::SetFlag10(TBOOL a_bSet) { SetFlag(0x10, a_bSet); }

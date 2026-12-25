@@ -13,7 +13,7 @@
 
 TINT GetRandomInt(TINT a_iMin, TINT a_iMax); // game/ARandomHelpers.cpp
 // Pooled strings (a TPString8Initialiser table fills them in).
-extern TPString8 g_strUnk80196E60 __asm__("g_strAnimLoop");
+extern TPString8 g_strAnimLoop __asm__("g_strAnimLoop");
 // The colour the pickup's constructor passes to APickupSphere. It is
 // initialised after the TClass (the definition follows TDEFINE_CLASS).
 extern TVector4 g_vUnk8012A970;
@@ -54,7 +54,7 @@ void APickupLife::Activate()
     APickupSphere::Activate();
     m_fGlow = 1.0f;
     m_pAnimatable->SetVisible(1);
-    m_pAnimatable->PlayAnimation(g_strUnk80196E60);
+    m_pAnimatable->PlayAnimation(g_strAnimLoop);
     m_pAnimatable->GetModelRef()->SetBlendModeAlpha();
     m_pAnimatable->GetModelRef()->m_iFlags |= 0x10;
 }
@@ -91,7 +91,7 @@ void APickupLife::CreateModel(const TString8 &a_rName)
     m_pAnimatable->GetModelRef()->m_iFlags |= 0x10;
     CreateAnimations();
     m_pAnimatable->SetVisible(0);
-    m_pAnimatable->PlayAnimation(g_strUnk80196E60);
+    m_pAnimatable->PlayAnimation(g_strAnimLoop);
     m_pAnimatable->GetModelRef()->m_iFlags |= 0x10;
 }
 
@@ -101,7 +101,7 @@ void APickupLife::CreateAnimations()
     m_pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pAnimation->Create(&g_strUnk80196E60, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
+    m_pAnimation->Create(&g_strAnimLoop, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pAnim->AddAnimation(m_pAnimation);
 }
 

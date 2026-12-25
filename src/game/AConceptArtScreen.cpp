@@ -14,12 +14,12 @@
 AConceptArtScreen::AConceptArtScreen(AFrontEndMainMenuState *a_pState)
     : AGalleryScreen(a_pState, 0x107, 50, "bkg_Concept")
 {
-    AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
+    AInputMapManagerView::ms_pSingleton->PushInputMap(m_pState->m_pInputMap);
     AButtonHintTexts oText;
     AButtonHintTexts *pText = &oText;
     GetMenuText(5, pText);
     CreateCaption(*pText);
-    AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();
+    AInputMapManagerView::ms_pSingleton->PopInputMap();
 
     AMusicManager::ms_pSingleton->Stop();
     AMusicManager::ms_pSingleton->Play(0x29, 1.0f, 1.0f);

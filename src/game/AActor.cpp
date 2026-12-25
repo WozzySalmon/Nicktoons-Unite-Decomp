@@ -14,7 +14,7 @@
 #include "toshi/TStringManager.h"
 
 // The string table and the singleton objects are owned by other units.
-extern TPString8 g_strUnk80197220 __asm__("g_strShoot");
+extern TPString8 g_strShoot __asm__("g_strShoot");
 
 TDEFINE_CLASS(AActor, ANTWorldEntityAnimated, 0x10000, 16);
 
@@ -89,7 +89,7 @@ void AActor::OnHandBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint
     TVector4 vUnused;
     TMatrix44 oMatrix;
     if (!a_pBreakpoint->IsExactly(&AAnimationBreakpointFrame::ms_oClass) ||
-        a_pBreakpoint->m_strName.GetPtr() != g_strUnk80197220.GetPtr())
+        a_pBreakpoint->m_strName.GetPtr() != g_strShoot.GetPtr())
         return;
 
     TINT iBone = m_pAnimD0->GetModelRef()->GetBone(TString8("c_r_hand"));

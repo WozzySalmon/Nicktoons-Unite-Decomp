@@ -247,7 +247,7 @@ void ALevelSelectScreen::CreateArrows()
     AHudMenuData *pColours = AHudData::ms_pSingleton->m_pMenu;
     TUINT32 uiColour = Unk7F211480Colour(pColours->m_afArrowColour[0], pColours->m_afArrowColour[1], pColours->m_afArrowColour[2], 1.0f);
 
-    T2GUITextureSection *pMaterial = Unk7F2AECAC("LocationIcon");
+    T2GUITextureSection *pMaterial = T2GUITextureSectionManager_GetTextureSection("LocationIcon");
 
     // The up arrow: the picture upside down.
     m_apArrows[0] = new AGUIFadingPicture();

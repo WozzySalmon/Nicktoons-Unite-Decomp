@@ -109,13 +109,13 @@ void AMainMenuDialogState::OnInsertion()
 
     m_pMenu->LayOut(-1, fOffset, fOffset, -1.0f, 50.0f);
 
-    AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pInputMap);
+    AInputMapManagerView::ms_pSingleton->PushInputMap(m_pInputMap);
     AButtonHintTexts oStyle;
     AButtonHintTexts *pStyle = &oStyle;
     GetMenuText(m_iStyle, pStyle);
     AButtonHintTexts oCopy = *pStyle;
     m_pMenu->SetScrollText(&oCopy);
-    AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();
+    AInputMapManagerView::ms_pSingleton->PopInputMap();
 }
 
 void AMainMenuDialogState::OnRemoval()

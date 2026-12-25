@@ -27,7 +27,7 @@
 
 extern void *MallocPool2(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __asm__("MallocPool2__FUcUlsUlPv");
 extern void FreePool2(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__("FreePool2__FUcPvsUlT1");
-extern void *Unk7F059AFC(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &a_rTransform) __asm__("__15AStaticMeshItemPCcRC9TMatrix44");
+extern void *AStaticMeshItem_Construct(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &a_rTransform) __asm__("__15AStaticMeshItemPCcRC9TMatrix44");
 extern void ScaleBoundingRadius(AModelInstance *a_pModel, TFLOAT a_fUnk) __asm__("ScaleBoundingRadius__14AModelInstancef");
 extern void GetEnemyClass(TINT a_iKey);
 
@@ -161,7 +161,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
                 TMatrix44 transform = *rEntry.m_pMatrix;
                 transform.SetTranslation(*rEntry.m_pVector);
                 void *pMesh = TMalloc(0x60, TNULL, TNULL, -1);
-                Unk7F059AFC(pMesh, szModel, transform);
+                AStaticMeshItem_Construct(pMesh, szModel, transform);
             } else if (TStringManager::String8CompareNoCase("AWorldSectionVolume", rEntry.m_szClassName, -1) == 0) {
                 TVector4 vDimensions;
                 TVector4 vPosition = *rEntry.m_pVector;

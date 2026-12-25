@@ -17,28 +17,28 @@
 extern TPString8 lbl_80197534 __asm__("lbl_80197534");
 
 // Provided by other units; their owners aren't visible in this one.
-extern void Unk7F273224(TGUIWidget *a_pWidget) __asm__("RemoveAllWidgets__10TGUIWidget");
+extern void TGUIWidget_RemoveAllWidgets(TGUIWidget *a_pWidget) __asm__("RemoveAllWidgets__10TGUIWidget");
 
 extern TBOOL CanFocus__7TGUIWidget(TGUIWidget *a_pWidget) __asm__("CanFocus__10TGUIWidget");
 
 extern TGUIWidget *FindFocusNeighbour__10TGUIWindowP10TGUIWidgetQ210TGUIWidget18NeighbourDirection(
     TGUIWidget *a_pWidget, TGUIWidget *a_pFrom, TGUIWidget::NeighbourDirection a_eDirection);
 
-extern TINT Unk7F2743C8(TGUIScreen *a_pScreen, TGUIInputContext *a_pContext, TINT a_iUnk) __asm__("Paint__10TGUIWidgetP18TGUIDisplayContextP10TGUIWidget");
+extern TINT TGUIWidget_Paint(TGUIScreen *a_pScreen, TGUIInputContext *a_pContext, TINT a_iUnk) __asm__("Paint__10TGUIWidgetP18TGUIDisplayContextP10TGUIWidget");
 
-extern void Unk7F274908(void *a_pWidget, void *a_pManager, void *a_pPre, void *a_pPost) __asm__("WalkUpDownTree__10TGUIWidgetP10TGUIWidgetT1PFP10TGUIWidget_vT3");
+extern void TGUIWidget_WalkUpDownTree(void *a_pWidget, void *a_pManager, void *a_pPre, void *a_pPost) __asm__("WalkUpDownTree__10TGUIWidgetP10TGUIWidgetT1PFP10TGUIWidget_vT3");
 
-extern void Unk7F273CD0(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY, TINT *a_pX, TINT *a_pY) __asm__("TransformDeviceToWidget__C10TGUIWidgetiiRiT3");
+extern void TGUIWidget_TransformDeviceToWidget(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY, TINT *a_pX, TINT *a_pY) __asm__("TransformDeviceToWidget__C10TGUIWidgetiiRiT3");
 
-extern void Unk7F274C44(void) __asm__("PackChildren__10TGUIWidget");
+extern void TGUIWidget_PackChildren(void) __asm__("PackChildren__10TGUIWidget");
 
 void PointerExitCallback(TGUIWidget *a_pWidget);
 
 void PointerEnterCallback(TGUIWidget *a_pWidget);
 
-extern void Unk7F273F5C(void *a_pUnk, TINT a_iA, TINT a_iB) __asm__("SetState__10TGUIWidgetUiUi");
+extern void TGUIWidget_SetState(void *a_pUnk, TINT a_iA, TINT a_iB) __asm__("SetState__10TGUIWidgetUiUi");
 
-extern void *Unk7F0060D4(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
+extern void *TStack_Top(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
 TClass TGUIScreen::ms_oClass("TGUIScreen", &TGUIWidget::ms_oClass, TGUIScreen::CreateTObject,
                              TGUIScreen::CreateTObjectInPlace, TGUIScreen::InitialiseClass,
@@ -54,7 +54,7 @@ TGUIDeserialisable::PropertySet *TGUIScreen::ms_oPropertySetOrdered = TNULL;
 // manager stack's out-of-line Top().
 static inline TGUIInputManager *TopInputManager(TGUIScreen *a_pScreen)
 {
-    return *(TGUIInputManager **)Unk7F0060D4(&a_pScreen->m_iInputManagerTop);
+    return *(TGUIInputManager **)TStack_Top(&a_pScreen->m_iInputManagerTop);
 }
 
 // ---------------------------------------------------------------------------
@@ -79,10 +79,10 @@ TGUIScreen::TGUIScreen()
       m_iPointerAccelThreshold1(6), m_iPointerAccelThreshold2(10), m_iPointerAccelMode(1)
 {
     m_aFocusGrabs.Push(TNULL);
-    *(TGUIInputManager **)Unk7F0060D4(&m_iInputManagerTop) = this;
+    *(TGUIInputManager **)TStack_Top(&m_iInputManagerTop) = this;
 
-    Unk7F273F5C(this, TGUIWidget::State_Enabled, TGUIWidget::State_Enabled);
-    Unk7F273F5C(this, TGUIWidget::State_Visible, TGUIWidget::State_Visible);
+    TGUIWidget_SetState(this, TGUIWidget::State_Enabled, TGUIWidget::State_Enabled);
+    TGUIWidget_SetState(this, TGUIWidget::State_Visible, TGUIWidget::State_Visible);
 
     TGUIManager *pManager = TGUIManager::GetSingleton();
     TPString8Pool *pPool = TStringPools::GetTPString8Pool();
@@ -105,12 +105,12 @@ TGUIScreen::TGUIScreen(const TGUIScreen &a_rcOther)
       m_bPointerVisible(a_rcOther.m_bPointerVisible), m_pPaintContinuation(TNULL), m_iUnknown(0)
 {
     m_aFocusGrabs.Push(TNULL);
-    *(TGUIInputManager **)Unk7F0060D4(&m_iInputManagerTop) = (TGUIInputManager *)this;
+    *(TGUIInputManager **)TStack_Top(&m_iInputManagerTop) = (TGUIInputManager *)this;
 }
 
 TGUIScreen::~TGUIScreen()
 {
-    Unk7F273224(this);
+    TGUIWidget_RemoveAllWidgets(this);
 }
 
 void TGUIScreen::InitialiseClass()
@@ -144,7 +144,7 @@ void TGUIScreen::DeinitialiseClass()
 
 TGUIWidget *TGUIScreen::Clone() const { return new TGUIScreen(*this); }
 
-void TGUIScreen::Pack() { Unk7F274C44(); }
+void TGUIScreen::Pack() { TGUIWidget_PackChildren(); }
 
 void TGUIScreen::Layout(TINT16 a_iMaxWidth, TINT16 a_iMaxHeight) { m_bLayoutValid = TTRUE; }
 
@@ -229,7 +229,7 @@ void TGUIScreen::ChangeWidgetFocus(TGUIWidget *a_pWidget, TBOOL a_bExact)
     if (m_pFocusedWidget) {
         pCommonAncestor = FindCommonAncestor(m_pFocusedWidget, pWidget);
         for (pLoop = m_pFocusedWidget; pLoop != pCommonAncestor; pLoop = pLoop->m_pParent) {
-            Unk7F273F5C(pLoop, TGUIWidget::State_Focused, 0);
+            TGUIWidget_SetState(pLoop, TGUIWidget::State_Focused, 0);
             pLoop->NotifyFocusLost(pWidget, pOldFocus);
         }
     }
@@ -247,7 +247,7 @@ void TGUIScreen::ChangeWidgetFocus(TGUIWidget *a_pWidget, TBOOL a_bExact)
     }
     while (!s_oFocusPath.IsEmpty()) {
         pLoop = s_oFocusPath.Pop();
-        Unk7F273F5C(pLoop, TGUIWidget::State_Focused, TGUIWidget::State_Focused);
+        TGUIWidget_SetState(pLoop, TGUIWidget::State_Focused, TGUIWidget::State_Focused);
         pLoop->NotifyFocusGained(pWidget, pOldFocus);
     }
     if (m_pInputContext)
@@ -275,10 +275,10 @@ void TGUIScreen::ReleasePointer(TGUIWidget *a_pWidget)
         return;
     TGUIWidget *pParent = a_pWidget->m_pParent;
     if (!m_bRolloverUpdated) {
-        TGUIInputManager *pManager = *(TGUIInputManager **)Unk7F0060D4(&m_iInputManagerTop);
+        TGUIInputManager *pManager = *(TGUIInputManager **)TStack_Top(&m_iInputManagerTop);
         pManager->DoRolloverUpdate();
     }
-    Unk7F274908(pParent, m_pWidgetUnderPointer,
+    TGUIWidget_WalkUpDownTree(pParent, m_pWidgetUnderPointer,
                 (void *)&PointerExitCallback, (void *)&PointerEnterCallback);
     m_pPointerGrabWidget = TNULL;
 }
@@ -321,7 +321,7 @@ TBOOL TGUIScreen::DoButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_u
 {
     if (a_uiActions & Action_PointerClick) {
         if (!m_bRolloverUpdated) {
-            TGUIInputManager *pManager = *(TGUIInputManager **)Unk7F0060D4(&m_iInputManagerTop);
+            TGUIInputManager *pManager = *(TGUIInputManager **)TStack_Top(&m_iInputManagerTop);
             pManager->DoRolloverUpdate();
         }
         ChangeWidgetFocus(m_pWidgetUnderPointer, TTRUE);
@@ -370,7 +370,7 @@ TBOOL TGUIScreen::DoPointerMove(TInputInterface::InputEvent *a_pEvent, TUINT a_u
 void TGUIScreen::DoRolloverUpdate()
 {
     TINT iX = 0, iY = 0;
-    TGUIWidget *pWidget = Unk7F2746FC(m_iPointerX, m_iPointerY, &iX, &iY, 4, 4);
+    TGUIWidget *pWidget = HitTestDeepest(m_iPointerX, m_iPointerY, &iX, &iY, 4, 4);
     UpdateRollover(pWidget, iX, iY);
 }
 
@@ -448,7 +448,7 @@ TBOOL TGUIScreen::UpdateRollover(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY)
     if (pGrab && !pGrab->IsAncestorOf(pWidget))
         pWidget = this;
     if (pWidget != m_pWidgetUnderPointer) {
-        Unk7F274908(m_pWidgetUnderPointer, pWidget, (void *)&PointerExitCallback, (void *)&PointerEnterCallback);
+        TGUIWidget_WalkUpDownTree(m_pWidgetUnderPointer, pWidget, (void *)&PointerExitCallback, (void *)&PointerEnterCallback);
         aEvent[0] = m_pWidgetUnderPointer;
         aEvent[1] = pWidget;
         m_pWidgetUnderPointer = pWidget;
@@ -496,7 +496,7 @@ void TGUIScreen::NotifyDescendantCantFocus(TGUIWidget *a_pWidget)
         ChangeWidgetFocus(a_pWidget->m_pParent, TFALSE);
     if (m_pWidgetUnderPointer &&
         (m_pWidgetUnderPointer == a_pWidget || m_pWidgetUnderPointer->IsDescendantOf(a_pWidget))) {
-        Unk7F274908(m_pWidgetUnderPointer, a_pWidget->m_pParent, (void *)&PointerExitCallback,
+        TGUIWidget_WalkUpDownTree(m_pWidgetUnderPointer, a_pWidget->m_pParent, (void *)&PointerExitCallback,
                     (void *)&PointerEnterCallback);
         TGUIRolloverEvent oEvent(m_pWidgetUnderPointer, a_pWidget);
         m_pWidgetUnderPointer = a_pWidget->m_pParent;
@@ -529,7 +529,7 @@ void TGUIScreen::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
         ReleasePointer(m_pPointerGrabWidget);
     if (m_pWidgetUnderPointer &&
         (m_pWidgetUnderPointer == a_pWidget || m_pWidgetUnderPointer->IsDescendantOf(a_pWidget))) {
-        Unk7F274908(m_pWidgetUnderPointer, a_pWidget->m_pParent, (void *)&PointerExitCallback,
+        TGUIWidget_WalkUpDownTree(m_pWidgetUnderPointer, a_pWidget->m_pParent, (void *)&PointerExitCallback,
                     (void *)&PointerEnterCallback);
         TGUIRolloverEvent oEvent(m_pWidgetUnderPointer, a_pWidget);
         m_pWidgetUnderPointer = a_pWidget->m_pParent;
@@ -543,13 +543,13 @@ void TGUIScreen::NotifyDescendantRemoved(TGUIWidget *a_pWidget, TGUIWidget *a_pO
     if (m_pWidgetUnderPointer &&
         (m_pWidgetUnderPointer == a_pWidget || m_pWidgetUnderPointer->IsDescendantOf(a_pWidget))) {
         TINT iX, iY;
-        TGUIWidget *pWidget = Unk7F2746FC(m_iPointerX, m_iPointerY, &iX, &iY, 5, 5);
+        TGUIWidget *pWidget = HitTestDeepest(m_iPointerX, m_iPointerY, &iX, &iY, 5, 5);
         if (!pWidget)
             pWidget = this;
         TGUIRolloverEvent oEvent(m_pWidgetUnderPointer, pWidget);
         m_pWidgetUnderPointer = pWidget;
         m_oRolloverEmitter.Throw((void *)&oEvent);
-        Unk7F274908(a_pOldParent, m_pWidgetUnderPointer, (void *)&PointerExitCallback,
+        TGUIWidget_WalkUpDownTree(a_pOldParent, m_pWidgetUnderPointer, (void *)&PointerExitCallback,
                     (void *)&PointerEnterCallback);
     }
     TGUIWidget::NotifyDescendantRemoved(a_pWidget, a_pOldParent);

@@ -6,7 +6,7 @@
 
 // TMath::Compare turns a float difference into a comparison result (its own
 // unit is still the original code; the name is unknown).
-TINT Unk7F28FD20(TFLOAT a_fValue) __asm__("Compare__5TMathf");
+TINT TMath_Compare(TFLOAT a_fValue) __asm__("Compare__5TMathf");
 
 struct APlatformStop;
 class TClass;
@@ -34,7 +34,7 @@ public:
     void Reallocate(TINT a_iNewSize, TINT a_iElementSize);
     // T2DynamicVector<TString8>::Append (game/AModelViewState.cpp), for the
     // vectors still declared as T2GenericDynamicVector.
-    void Unk7F014708(TString8 *a_pStr) __asm__("Append__t15T2DynamicVector1Z8TString8RC8TString8");
+    void Append(TString8 *a_pStr) __asm__("Append__t15T2DynamicVector1Z8TString8RC8TString8");
     // Copies a_rOther's elements (reallocating when the sizes differ). The
     // name is unknown.
     void Copy(const T2GenericDynamicVector &a_rOther, TINT a_iElementSize);

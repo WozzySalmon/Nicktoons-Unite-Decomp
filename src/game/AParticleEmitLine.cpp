@@ -20,7 +20,7 @@ extern TPString8 g_strHalfAngle __asm__("g_strHalfAngle");
 
 extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 // The vector the angle is measured against (an up vector kept in .bss).
-extern TVector4 g_vUnk800E8A70 __asm__("s_oCameraDirection");
+extern TVector4 s_oCameraDirection __asm__("s_oCameraDirection");
 extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
 TDEFINE_CLASS(AParticleEmitLine, AParticleEmitStrategy, 0x10000, 4);
@@ -54,14 +54,14 @@ void AParticleEmitLine::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, T
     if (m_fHalfAngleMin == 0.0f && m_fHalfAngleMax == 0.0f) {
         vResult = vDirection;
     } else {
-        TFLOAT fDot = TVector4::DotProduct3(vDirection, g_vUnk800E8A70);
+        TFLOAT fDot = TVector4::DotProduct3(vDirection, s_oCameraDirection);
         TMath::Clip(fDot, -1.0f, 1.0f);
 
         TVector4 vAxis;
         if (1.0f - TMath::Abs(fDot) < 0.001f) {
             vAxis = TVector4::VEC_POSX;
         } else {
-            vAxis.CrossProduct(vDirection, g_vUnk800E8A70);
+            vAxis.CrossProduct(vDirection, s_oCameraDirection);
             vAxis.Normalise();
         }
 

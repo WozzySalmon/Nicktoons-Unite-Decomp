@@ -77,7 +77,7 @@ AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     AHudMenuData *pBlock = AHudData::ms_pSingleton->m_pMenu;
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fCountRed, pBlock->m_fCountGreen, pBlock->m_fCountBlue, 1.0f);
 
-    AMenuFont *pFont = AMenuFont::ms_pUnk801956C8;
+    AMenuFont *pFont = AMenuFont::ms_pElektronFont;
     m_pText1 = new AGUIFadingText();
     const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(0x161);
     m_pText1->SetUpText((TINT)pFont, wszTitle, pBlock->m_fCountTextWidth);
@@ -90,12 +90,12 @@ AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pText1->GetDimensions(fW1, fH1);
 
     m_pText1Holder = new T2GUIRectangle();
-    m_pText1Holder->Create(pBlock->m_fCountTextWidth, Unk7F2AD1B8(pFont));
+    m_pText1Holder->Create(pBlock->m_fCountTextWidth, T2GUIFont_GetLineHeight(pFont));
     m_pText1Holder->SetAttachment(3, 3);
     m_pText1Holder->SetFlag(1, TTRUE);
     m_pText1Holder->m_iColour = 0;
 
-    Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
+    FormatTagsValue(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
     m_oCounter.m_pFont = (T2GUIFont *)AMenuFont::ms_pUnk801956C4;
     m_pText2 = new AGUIFadingText();
     m_pText2->SetUpText((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, ((AMenuFont *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
@@ -112,7 +112,7 @@ AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pText2Holder->SetFlag(1, TTRUE);
     m_pText2Holder->m_iColour = 0;
 
-    T2GUITextureSection *pEntry = Unk7F2AECAC("LivesBg");
+    T2GUITextureSection *pEntry = T2GUITextureSectionManager_GetTextureSection("LivesBg");
     m_pPicture = new AGUIFadingPicture();
     m_pPicture->SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pPicture->SetAttachment(4, 4);
@@ -186,7 +186,7 @@ void AHudCountIcon::Tick(TFLOAT a_fDeltaTime)
         m_oCounter.m_fShown += m_oCounter.m_fTarget * a_fDeltaTime / AHudData::ms_pSingleton->m_pMenu->m_fRollUpTime;
         TMath::Clip(m_oCounter.m_fShown, 0.0f, m_oCounter.m_fTarget);
         SetCountSound(1);
-        Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
+        FormatTagsValue(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
         m_pText2->GetText()->SetText(m_oCounter.m_awszText);
         if (m_oCounter.m_pFont) {
             TFLOAT fWidth, fHeight;

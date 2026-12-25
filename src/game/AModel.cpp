@@ -77,12 +77,12 @@ extern const TFLOAT lbl_8004F358 __asm__("lbl_8004F358");
 
 extern const TFLOAT lbl_8004F35C __asm__("lbl_8004F35C");
 
-TModelSceneObject *Unk7F2A498C(TManagedModel *a_pModel, const TCHAR *a_szName) __asm__("CreateSceneObject__13TManagedModel");
+TModelSceneObject *TManagedModel_CreateSceneObject(TManagedModel *a_pModel, const TCHAR *a_szName) __asm__("CreateSceneObject__13TManagedModel");
 // The name is passed as a TString8 (the original keeps the temporary's
 // address in a register for its destructor).
-inline TModelSceneObject *Unk7F2A498C(TManagedModel *a_pModel, const TString8 &a_rName)
+inline TModelSceneObject *TManagedModel_CreateSceneObject(TManagedModel *a_pModel, const TString8 &a_rName)
 {
-    return Unk7F2A498C(a_pModel, a_rName.m_pBuffer);
+    return TManagedModel_CreateSceneObject(a_pModel, a_rName.m_pBuffer);
 }
 
 // The vtable-less base of the reference vector (0x14 + 0x14 is its vptr).
@@ -189,7 +189,7 @@ TManagedModel *AModel::LoadModel(const TString8 &a_rPath)
 TRef<AModelInstance> AModel::CreateInstance()
 {
     TManagedModel *pModel = m_pModel;
-    TModelSceneObject *pScene = Unk7F2A498C(pModel, MakeInstanceName(m_oName));
+    TModelSceneObject *pScene = TManagedModel_CreateSceneObject(pModel, MakeInstanceName(m_oName));
     TRef<AModelInstance> oRef(new AModelInstance(this, (TModelSceneObjectView *)pScene, 0));
     m_oRefs.PushBack(oRef);
     TFLOAT fFar = ARenderer::ms_pSingleton->m_fFogEnd;

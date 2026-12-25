@@ -475,7 +475,7 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
         oShake.RotateX2(-TMath::Abs(fAngle) * g_pBossData->m_pTuning->m_fFleabotShakePitch);
         oShake.RotateY2(fAngle * g_pBossData->m_pTuning->m_fFleabotShakeYaw);
         oShake.RotateZ2(fAngle);
-        ACameraController::ms_pSingleton->m_pCamera->Unk7F01F8B4(oShake);
+        ACameraController::ms_pSingleton->m_pCamera->SetShakeMatrix(oShake);
         m_fShakeStepTime += a_fDeltaTime;
     } else {
         m_iShakeStep = 0;

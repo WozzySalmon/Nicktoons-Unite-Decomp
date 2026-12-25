@@ -17,7 +17,7 @@
 extern TPString8 g_strConeHalfAngle __asm__("g_strConeHalfAngle");
 
 // Globals built by other units.
-extern const TVector4 g_vUnk800E8A70 __asm__("s_oCameraDirection");
+extern const TVector4 s_oCameraDirection __asm__("s_oCameraDirection");
 extern TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 extern const TFLOAT g_fTwoPi __asm__("g_fTwoPi");
@@ -54,14 +54,14 @@ void AParticleEmitCone::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, T
     if (m_fHalfAngleMin == 0.0f && m_fHalfAngleMax == 0.0f) {
         vDirection = vEmitterDirection;
     } else {
-        TFLOAT fDot = TVector4::DotProduct3(vEmitterDirection, g_vUnk800E8A70);
+        TFLOAT fDot = TVector4::DotProduct3(vEmitterDirection, s_oCameraDirection);
         TMath::Clip(fDot, -1.0f, 1.0f);
 
         TVector4 vAxis;
         if (1.0f - TMath::Abs(fDot) < 0.001f) {
             vAxis = TVector4::VEC_POSX;
         } else {
-            vAxis.CrossProduct(vEmitterDirection, g_vUnk800E8A70);
+            vAxis.CrossProduct(vEmitterDirection, s_oCameraDirection);
             vAxis.Normalise();
         }
 

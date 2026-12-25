@@ -49,7 +49,7 @@ void AMoviesScreen::Open()
 
     TFLOAT fScale = 0.82f;
     TFLOAT *pTransform = (TFLOAT *)&m_pMenu->m_pHighlightBar->m_oTransform;
-    Unk7F2AF1E8((TVector4 *)af);
+    T2GUITransform_Construct((TVector4 *)af);
     af[0] = fScale;
     af[1] = 0.0f;
     af[2] = 0.0f;
@@ -57,7 +57,7 @@ void AMoviesScreen::Open()
     af[4] = 0.0f;
     af[5] = 0.0f;
     pScale = af;
-    Unk7F2AF228(pTransform, pScale);
+    T2GUITransform_PreMultiply(pTransform, pScale);
 
     AMainMenuScreen::Open();
 }

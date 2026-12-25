@@ -11,7 +11,7 @@
 
 TDEFINE_CLASS(APropDoorHold, APropDoor, 0x10000, 16);
 
-extern TPString8 g_strUnk80196E74 __asm__("g_strAnimOpen");
+extern TPString8 g_strAnimOpen __asm__("g_strAnimOpen");
 extern const TFLOAT g_fUnk80197FF0 __asm__("lbl_80197FF0");
 
 APropDoorHold::APropDoorHold()
@@ -89,7 +89,7 @@ void APropDoorHold::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         break;
     case 2:
         if (bAllHeld == TTRUE)
-            PlayDoorAnimation(g_strUnk80196E74);
+            PlayDoorAnimation(g_strAnimOpen);
         break;
     }
 }

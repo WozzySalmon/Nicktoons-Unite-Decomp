@@ -60,9 +60,9 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
     if (m_pRibbonEffect) {
         m_pRibbonEffect->Unk7F2218E0(AParticleManager::ms_pSingleton->FindDefinition("ghostfist_projectile"));
         m_pRibbonEffect->Unk7F22A928(0x3C);
-        m_pRibbonEffect->Unk7F22B778(1, TTRUE);
-        m_pRibbonEffect->Unk7F22B778(4, TTRUE);
-        m_pRibbonEffect->Unk7F22B778(2, TTRUE);
+        m_pRibbonEffect->SetFlag(1, TTRUE);
+        m_pRibbonEffect->SetFlag(4, TTRUE);
+        m_pRibbonEffect->SetFlag(2, TTRUE);
 
         TFLOAT fHalf = 0.5f;
         SetDuration(m_pRibbonEffect, fHalf);
@@ -125,8 +125,8 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
 
     TFLOAT fMin = 1.0f;
     if (m_pRibbonEffect->m_uNumPoints) {
-        TINT iPoint = m_pRibbonEffect->Unk7F22BF48(m_pRibbonEffect->m_uNumPoints - 1);
-        fMin = m_pRibbonEffect->Unk7F22BEF8(iPoint);
+        TINT iPoint = m_pRibbonEffect->GetIndex(m_pRibbonEffect->m_uNumPoints - 1);
+        fMin = m_pRibbonEffect->GetAge(iPoint);
     }
 
     oPos.Add(m_vSpiralOffset);
@@ -171,15 +171,15 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
             if (i == 5) {
                 if (++iStep > iMax)
                     iStep = iMax;
-                TINT iHit = m_pRibbonEffect->Unk7F22B5E0(oPos, oRot);
+                TINT iHit = m_pRibbonEffect->AddPoint(oPos, oRot);
                 if (iHit > 0)
-                    m_pRibbonEffect->Unk7F22BF20(iHit, fMin + (1.0f - fMin) * (TFLOAT)iStep / (TFLOAT)iMax);
+                    m_pRibbonEffect->SetAge(iHit, fMin + (1.0f - fMin) * (TFLOAT)iStep / (TFLOAT)iMax);
             }
             m_fSpiralAngle += fStep;
         }
     }
     for (TINT i = m_pRibbonEffect->m_uNumPoints - 1; i >= 0; --i)
-        m_pRibbonEffect->Unk7F22BEB0(m_pRibbonEffect->Unk7F22BF48(i), oPos);
+        m_pRibbonEffect->SetPosition(m_pRibbonEffect->GetIndex(i), oPos);
 }
 
 void AProjectileGhostFist::Finish()
