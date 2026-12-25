@@ -40,35 +40,6 @@ static TFLOAT s_fJumpLandTime = 0.98f;
 // Toshi's FLT_EPSILON.
 extern const TFLOAT g_fEpsilon;
 
-// A polygon of a collision object as the cache keeps it (0x50 bytes): a
-// triangle, or a box (type 1) whose centre is at 0x10 and half extents at
-// 0x20.
-struct AAIProbePoly {
-    TINT m_iType;           // 0x0
-    TUINT8 m_aUnk04[0xC];   // 0x4..0xF
-    TVector3 m_aVertices[3]; // 0x10
-    TUINT8 m_aUnk34[0xC];   // 0x34..0x3F
-    TVector4 m_vNormal;     // 0x40
-
-    const TVector4 &GetBoxCentre() const { return *(const TVector4 *)&m_aVertices[0]; }
-    const TVector4 &GetBoxExtents() const { return *(const TVector4 *)&m_aUnk04[0x1C]; }
-};
-
-// The polygons of one collision object (a TStack: the top, then the items).
-struct AAIProbePolys {
-    TINT Size() __asm__("Size__13AHitStackView");
-    AAIProbePoly **At(TINT a_iIndex) __asm__("At__18ACollisionModelSeti");
-
-    TINT m_iTop;
-};
-
-// An entry of the cache (ACollisionHitBlockOwner): the collision object and its
-// polygons.
-struct AAIProbeEntry {
-    ACollisionObject *m_pObject; // 0x0
-    AAIProbePolys m_oPolys;  // 0x4
-};
-
 // The cache's entries in use (its TStack at 0x18), read through the
 // stack's Count() and AtUnsafe() (their copies are in game/APropStamper.cpp).
 typedef TStack<ACollisionHitBlockOwner *, 5> AAIProbeEntries;
@@ -133,7 +104,7 @@ inline TBOOL AAIGroundProbeFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNo
 // The ray against the polygons of one cache entry: the nearest hit
 // distance is stored (game/ACollisionManager2.cpp).
 TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
-                  AAIProbeEntry *a_pEntry, ACollisionFunctor *a_pFilter) __asm__("CollideRayWithTriangles__FRC8TVector4T0PfP21ACollisionTriangleSetP17ACollisionFunctor");
+                  ACollisionHitBlockOwner *a_pEntry, ACollisionFunctor *a_pFilter);
 
 // The three axes (x, y and z) of the box tests, read as TVector4s (the
 // original's TVector4 is 16-aligned).
@@ -282,30 +253,30 @@ static ACollisionObject *FindBlocker(const TVector4 &a_rvCentre, const TVector4 
     AAIProbeEntries *pEntries = &a_pCache->m_oInUse;
 
     for (TINT i = 0; i < pEntries->Count(); i++) {
-        AAIProbePolys *pPolys = &((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_oPolys;
-        if (bSkipMarked && IsEntityObject(((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject) &&
-            GetEntity(((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject)->Unk7F084648())
+        TStack<ACollisionHitBlock *, 0x80> *pPolys = &pEntries->AtUnsafe(i)->m_oBlocks;
+        if (bSkipMarked && IsEntityObject(pEntries->AtUnsafe(i)->m_pObject) &&
+            GetEntity(pEntries->AtUnsafe(i)->m_pObject)->Unk7F084648())
             continue;
 
-        for (TINT j = 0; j < pPolys->Size(); j++) {
-            if ((*pPolys->At(j))->m_iType == 1) {
-                if (TMath::AABBVsAABB(a_rvCentre, a_rvExtents, (*pPolys->At(j))->GetBoxCentre(),
-                                      (*pPolys->At(j))->GetBoxExtents(), TNULL)) {
-                    pBlocker = ((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject;
+        for (TINT j = 0; j < pPolys->Count(); j++) {
+            if (pPolys->AtUnsafe(j)->m_iType == ACollisionHitBlock::TYPE_BOX) {
+                if (TMath::AABBVsAABB(a_rvCentre, a_rvExtents, pPolys->AtUnsafe(j)->GetBoxCentre(),
+                                      pPolys->AtUnsafe(j)->GetBoxExtents(), TNULL)) {
+                    pBlocker = pEntries->AtUnsafe(i)->m_pObject;
                     a_rvNormal = TVector4::VEC_ZERO;
-                    if (GetEntity(((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject)->Unk7F084648())
+                    if (GetEntity(pEntries->AtUnsafe(i)->m_pObject)->Unk7F084648())
                         a_ruiFlags |= 8;
                     break;
                 }
-            } else if (!a_pFilter->PreFilterAABBPoly((*pPolys->At(j))->m_vNormal)) {
+            } else if (!a_pFilter->PreFilterAABBPoly(pPolys->AtUnsafe(j)->m_vNormal)) {
                 const TVector3 *apTriangle[3];
-                apTriangle[0] = &(*pPolys->At(j))->m_aVertices[0];
-                apTriangle[1] = &(*pPolys->At(j))->m_aVertices[1];
-                apTriangle[2] = &(*pPolys->At(j))->m_aVertices[2];
+                apTriangle[0] = &pPolys->AtUnsafe(j)->m_vVertex0;
+                apTriangle[1] = &pPolys->AtUnsafe(j)->m_vVertex1;
+                apTriangle[2] = &pPolys->AtUnsafe(j)->m_vVertex2;
                 if (TriangleIntersectsBox(apTriangle, a_rvCentre, a_rvExtents)) {
-                    pBlocker = ((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject;
-                    a_rvNormal = (*pPolys->At(j))->m_vNormal;
-                    if (IsEntityObject(pBlocker) && GetEntity(((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject)->Unk7F084648())
+                    pBlocker = pEntries->AtUnsafe(i)->m_pObject;
+                    a_rvNormal = pPolys->AtUnsafe(j)->m_vNormal;
+                    if (IsEntityObject(pBlocker) && GetEntity(pEntries->AtUnsafe(i)->m_pObject)->Unk7F084648())
                         a_ruiFlags |= 8;
                     break;
                 }
@@ -441,7 +412,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
             iQueryFlags |= 1;
         if (bFlag8)
             iQueryFlags |= 2;
-        oQuery.m_pUnk40 = TNULL;
+        oQuery.m_pCallback = TNULL;
         oQuery.m_iUnk00 = 2;
         oQuery.m_vCentre = vCentre;
         oQuery.m_vExtents = vExtents;
@@ -552,11 +523,11 @@ TBOOL AAIMoveProbe::ProbeGround(TFLOAT &a_rfProbeDst, const TVector4 &a_rvPositi
         vStart.y = vStart.y + a_rvHalfExtents.y - g_fProbeSkin;
         TFLOAT fNearest = a_rfProbeDst;
         for (TINT i = 0; i < pEntries->Count(); i++) {
-            if (IsEntityObject(((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject) &&
-                !static_cast<ANTCharEntity *>(m_pOwner)->CanStandOn(GetEntity(((AAIProbeEntry *)pEntries->AtUnsafe(i))->m_pObject)))
+            if (IsEntityObject(pEntries->AtUnsafe(i)->m_pObject) &&
+                !static_cast<ANTCharEntity *>(m_pOwner)->CanStandOn(GetEntity(pEntries->AtUnsafe(i)->m_pObject)))
                 continue;
             TFLOAT fDistance = a_rfProbeDst + a_rvHalfExtents.y + g_fProbeSkin;
-            if (CollideRayWithTriangles(vStart, TVector4::VEC_POSY, &fDistance, (AAIProbeEntry *)pEntries->AtUnsafe(i), &oFilter) &&
+            if (CollideRayWithTriangles(vStart, TVector4::VEC_POSY, &fDistance, pEntries->AtUnsafe(i), &oFilter) &&
                 fDistance < fNearest) {
                 fNearest = fDistance;
                 bFound = TTRUE;

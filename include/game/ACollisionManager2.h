@@ -6,6 +6,8 @@
 #include "toshi/T2DList.h"
 #include "game/ACollisionObject.h"
 
+class AEntityHashCallback;
+
 // The record the world's box query (ACollisionManager2::CollectInBox) reads: the box, the query
 // flags and mask and the collision object to ignore (AAIMoveProbe and
 // APropStamper fill it in the same order after the constructor).
@@ -17,7 +19,7 @@ struct ACollisionManager2BoxQuery {
         m_iMask = -1;
         m_iUnk38 = 0x27;
         m_pIgnored = TNULL;
-        m_pUnk40 = TNULL;
+        m_pCallback = TNULL;
         m_iUnk44 = 0;
         m_fUnk48 = -1.0f;
         m_fUnk4C = -1.0f;
@@ -32,7 +34,7 @@ struct ACollisionManager2BoxQuery {
     TINT m_iMask;             // 0x34
     TINT m_iUnk38;            // 0x38
     ACollisionObject *m_pIgnored; // 0x3C
-    void *m_pUnk40;           // 0x40
+    AEntityHashCallback *m_pCallback; // 0x40: chooses the entities
     TINT m_iUnk44;            // 0x44
     TFLOAT m_fUnk48;          // 0x48
     TFLOAT m_fUnk4C;          // 0x4C
@@ -42,6 +44,7 @@ struct ACollisionManager2BoxQuery {
 // The OPCODE collision world in ACollisionManager2::ms_pSingleton (game/ACollisionManager2.cpp).
 // Only the trace called by the projectiles is declared.
 class ACollisionFunctor;
+class ACollisionHitPool;
 struct ACollisionHitList;
 
 class TObject;
@@ -81,9 +84,8 @@ public:
     virtual ~ACollisionManager2();
 
     void AddObject(ACollisionObject *a_pFilter);
-    // Collects the collision objects a query box touches (the query record's
-    // layout is in game/ACollisionManager2.cpp).
-    void CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUnk);
+    // Collects the collision objects a query box touches into a_pPool.
+    void CollectInBox(ACollisionHitPool *a_pPool, ACollisionManager2BoxQuery *a_pQuery, TINT a_iMeshMask);
     ACollisionObjectList m_oList;         // 0x4: every collision object; the vptr is at 0xC
 
     // The collision search. r4 is the start, r5 the filter vector built by

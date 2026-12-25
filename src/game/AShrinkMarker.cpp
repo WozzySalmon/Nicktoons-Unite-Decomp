@@ -103,10 +103,6 @@ void AShrinkMarker::Update(TFLOAT a_fDeltaTime)
 
 // The sweep of a ray against the world (ACollisionObject::CollideSweptSphere), as game/ACollisionManager2.cpp
 // declares it.
-TBOOL CollideSweptSphere(ACollisionObject *a_pObject, const TVector4 &a_rStart, TFLOAT a_fRadius, void *a_pUnk,
-                  TFLOAT *a_pfDistance, void *a_pUnk2, TFLOAT a_fExtra, void *a_pUnk3,
-                  void *a_pFilter, TINT a_iType) __asm__("CollideSweptSphere__16ACollisionObjectRC8TVector4T1PfP8TVector4iiiff");
-
 inline void GetRotation(TQuaternion &a_rResult, const TMatrix44 &a_rMatrix)
 {
     TMatrix44::MatToQuat(a_rResult, a_rMatrix);
@@ -147,7 +143,7 @@ void AShrinkMarker::UpdateModel()
         TFLOAT fRadius = m_pModel1->m_pSceneObject->m_pModelRef->GetModel()->m_LODs[0].m_BoundingSphere.m_fRadius;
         TFLOAT fHit = fDistance + pEntity->m_fEntityRadius;
         TFLOAT fUnk;
-        if (CollideSweptSphere(pEntity->m_pCollision, vRayStart, fRadius, &vRayDirection, &fHit, &vHitInfo, 0.0f, &fUnk, TNULL, 0x27) == 1) {
+        if (pEntity->m_pCollision->CollideSweptSphere(vRayStart, fRadius, vRayDirection, &fHit, &vHitInfo, 0.0f, &fUnk, TNULL, 0x27) == 1) {
             vPos = vRayStart + vRayDirection * fHit;
             vPos.w = 1.0f;
         } else {

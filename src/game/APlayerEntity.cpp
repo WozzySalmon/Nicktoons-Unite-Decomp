@@ -96,6 +96,7 @@
 #include "game/ACharacterHudElement.h"
 #include "game/APlayerMarkerHudElement.h"
 #include "game/ACharacterHud.h"
+#include "game/ACollisionModel.h"
 
 TDEFINE_CLASS_NORUNTIME(APlayerEntity, ANTCharEntity, 0x10000, 1);
 
@@ -253,9 +254,6 @@ extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
 
 
 // The box test of the collision object's mesh list (as in ACollisionManager2.cpp).
-TBOOL TestBox(ACollisionModelInstance *a_pList, const TVector4 &a_rCentre, TVector4 *a_pHalf, TINT a_iType,
-                  void *a_pFilter) __asm__("TestBox__23ACollisionModelInstanceP8TVector4T1iPv");
-
 extern TQuaternion g_oIdentityQuat;
 
 // The original has these small virtuals after the static initialiser, as
@@ -2898,7 +2896,7 @@ TINT APlayerEntity::IsInsideObstacle()
             TVector4 *pHalf = GetHalfSize();
             TBOOL bHit;
             if (pObject->m_pList != TNULL)
-                bHit = TestBox(pObject->m_pList, rPosition, pHalf, 0xFF, TNULL);
+                bHit = pObject->m_pList->TestBox((TVector4 *)&rPosition, pHalf, 0xFF, TNULL);
             else
                 bHit = TMath::AABBVsAABB(rPosition, *pHalf, pObject->m_vCentre, pObject->m_vHalfSize, TNULL);
             if (bHit == TTRUE && pObject->HasCollisionFlags(ADefaultCollisionFlags::ms_iFlags | 0x188))

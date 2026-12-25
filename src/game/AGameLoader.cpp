@@ -21,6 +21,7 @@
 #include "game/ALevelPieceManager.h"
 #include "game/TLevelEntry.h"
 #include "game/AGameStateController.h"
+#include "game/ACollisionHitPool.h"
 
 TDEFINE_CLASS_NORUNTIME(AGameLoader, TObject, 0x10000, 1);
 
@@ -34,13 +35,7 @@ void DestroyRefPool();
 void CreateStreamPools();
 void DestroyStreamPools();
 
-// AAIMoveProbe.cpp's collision cache (g_pCollisionCache).
-class ACollisionCacheResetView {
-public:
-    void Clear() __asm__("Clear__17ACollisionHitPool");
-
-    static ACollisionCacheResetView *ms_pSingleton __asm__("g_pCollisionCache");
-};
+extern ACollisionHitPool *g_pCollisionCache; // game/AAIMoveProbe.cpp
 
 void AGameLoader::Unk7F00FCF4()
 {
@@ -79,7 +74,7 @@ void AGameLoader::CreateLevelPools()
 void AGameLoader::DestroyLevelPools()
 {
     ADeathZone::DeleteVictims();
-    ACollisionCacheResetView::ms_pSingleton->Clear();
+    g_pCollisionCache->Clear();
     AAIWaypoint::sm_FreeList.DeleteAll();
     DestroyNodePool();
     ATimmySparkList::DestroyPool();

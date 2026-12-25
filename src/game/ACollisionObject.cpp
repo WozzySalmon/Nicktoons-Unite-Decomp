@@ -59,48 +59,46 @@ ACollisionObject::ACollisionObject(TObject *a_pOwner, TINT a_iUnk)
 
 ACollisionObject::~ACollisionObject() {}
 
-// The box swept against the world: a plain box test, or the list's meshes
-// when the entity has a list. The argument names are those of the header
-// (APickup2's call); the box test reads the 2nd as the half size and the 5th
-// as the normal output.
-TINT ACollisionObject::CollideSweptBox(const TVector4 &a_rEnd, void *a_pUnk, const TVector4 &a_rDirection,
-                               const TFLOAT *a_pDistance, const TVector4 &a_rVelocity, TFLOAT a_fUnk,
-                               TINT *a_piOut, TINT a_iUnk, TINT a_iStack)
+// The box swept against this one: a plain box test, or the list's meshes
+// when the entity has a list.
+TINT ACollisionObject::CollideSweptBox(const TVector4 &a_rCentre, const TVector4 &a_rHalfSize, const TVector4 &a_rDirection,
+                                       TFLOAT *a_pfDistance, TVector4 *a_pNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep,
+                                       TINT a_iMeshMask, ACollisionFunctor *a_pFilter)
 {
     TINT iResult;
     if (m_pList == TNULL) {
-        iResult = TMath::SweptAABBVsAABB(a_rEnd, *(const TVector4 *)a_pUnk, a_rDirection, m_vCentre, m_vHalfSize,
-                                         *(TFLOAT *)a_pDistance, 0.0f, (TVector4 *)&a_rVelocity);
+        iResult = TMath::SweptAABBVsAABB(a_rCentre, a_rHalfSize, a_rDirection, m_vCentre, m_vHalfSize, *a_pfDistance,
+                                         0.0f, a_pNormal);
     } else {
-        iResult = m_pList->CollideSweptBox((TVector4 *)&a_rEnd, (TVector4 *)a_pUnk, (TVector4 *)&a_rDirection, (TFLOAT *)a_pDistance,
-                                           (TVector4 *)&a_rVelocity, a_fUnk, (TFLOAT *)a_piOut, a_iUnk, (ACollisionFunctor *)a_iStack);
+        iResult = m_pList->CollideSweptBox((TVector4 *)&a_rCentre, (TVector4 *)&a_rHalfSize, (TVector4 *)&a_rDirection,
+                                           a_pfDistance, a_pNormal, a_fMaxStep, a_pfStep, a_iMeshMask, a_pFilter);
     }
     return iResult;
 }
 
-TBOOL ACollisionObject::CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance, TINT a_iUnk)
+TBOOL ACollisionObject::CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance, TINT a_iMeshMask)
 {
     TBOOL bResult;
     if (m_pList == TNULL)
         bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vCentre, m_vHalfSize, a_rDistance);
     else
-        bResult = m_pList->CollideRay((TVector4 *)&a_rOrigin, (TVector4 *)&a_rDirection, &a_rDistance, a_iUnk);
+        bResult = m_pList->CollideRay((TVector4 *)&a_rOrigin, (TVector4 *)&a_rDirection, &a_rDistance, a_iMeshMask);
     return bResult;
 }
 
 
 TBOOL ACollisionObject::CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
-                                void *a_pHits, TINT a_iUnk)
+                                ACollisionHitList *a_pHits, TINT a_iMeshMask)
 {
     TBOOL bResult;
     if (m_pList != TNULL) {
-        bResult = m_pList->CollideRay((TVector4 *)&a_rOrigin, (TVector4 *)&a_rDirection, &a_rDistance, (ACollisionHitList *)a_pHits, a_iUnk);
+        bResult = m_pList->CollideRay((TVector4 *)&a_rOrigin, (TVector4 *)&a_rDirection, &a_rDistance, a_pHits, a_iMeshMask);
         if (bResult && (TUINT)(m_iOwnerKind - 1) <= 1)
-            ((ACollisionHitList *)a_pHits)->Back()->m_iEntity = (TINT)(ANTWorldEntity *)m_pOwner;
+            a_pHits->Back()->m_iEntity = (TINT)(ANTWorldEntity *)m_pOwner;
     } else {
         bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vCentre, m_vHalfSize, a_rDistance);
         if (bResult && (TUINT)(m_iOwnerKind - 1) <= 1)
-            ((ACollisionHitList *)a_pHits)->PushBack()->m_iEntity = (TINT)(ANTWorldEntity *)m_pOwner;
+            a_pHits->PushBack()->m_iEntity = (TINT)(ANTWorldEntity *)m_pOwner;
     }
     return bResult;
 }

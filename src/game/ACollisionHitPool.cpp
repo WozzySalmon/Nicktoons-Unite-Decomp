@@ -31,9 +31,7 @@ template<> TBOOL OwnerStack::IsFull() const;
 void CreateHitBlocks()
 {
     for (TINT i = 0; i < 0x400; i++) {
-        TINT *piBlock = static_cast<TINT *>(TMalloc(0x50, TNULL, TNULL, -1));
-        *piBlock = 2;
-        ACollisionHitBlock *pBlock = reinterpret_cast<ACollisionHitBlock *>(piBlock);
+        ACollisionHitBlock *pBlock = new ACollisionHitBlock();
         g_oCollisionHitPool.Push(pBlock);
     }
 }
@@ -69,10 +67,10 @@ TINT GetCollisionMask(const TCHAR *a_szName)
     return 0;
 }
 
-ACollisionHitBlockOwner::ACollisionHitBlockOwner(TINT a_iUnk00)
+ACollisionHitBlockOwner::ACollisionHitBlockOwner(ACollisionObject *a_pObject)
 {
-    m_iUnk00 = a_iUnk00;
-    m_oFree.m_iTop = -1;
+    m_pObject = a_pObject;
+    m_oBlocks.m_iTop = -1;
 }
 
 ACollisionHitBlockOwner::~ACollisionHitBlockOwner()
@@ -80,31 +78,31 @@ ACollisionHitBlockOwner::~ACollisionHitBlockOwner()
     ReturnAllBlocks();
 }
 
-ACollisionHitBlock *ACollisionHitBlockOwner::NewBlock(TINT a_iValue)
+ACollisionHitBlock *ACollisionHitBlockOwner::NewBlock(TINT a_iType)
 {
-    if (g_oCollisionHitPool.IsEmpty() || m_oFree.IsFull())
+    if (g_oCollisionHitPool.IsEmpty() || m_oBlocks.IsFull())
         return TNULL;
     ACollisionHitBlock *pBlock = TNULL;
     pBlock = g_oCollisionHitPool.Top();
     g_oCollisionHitPool.Pop();
-    pBlock->m_iUnk00 = a_iValue;
-    m_oFree.Push(pBlock);
+    pBlock->m_iType = a_iType;
+    m_oBlocks.Push(pBlock);
     return pBlock;
 }
 
 void ACollisionHitBlockOwner::ReturnBlocks()
 {
-    while (!m_oFree.IsEmpty()) {
-        g_oCollisionHitPool.Push(m_oFree.Top());
-        m_oFree.Pop();
+    while (!m_oBlocks.IsEmpty()) {
+        g_oCollisionHitPool.Push(m_oBlocks.Top());
+        m_oBlocks.Pop();
     }
 }
 
 void ACollisionHitBlockOwner::ReturnAllBlocks()
 {
-    while (!m_oFree.IsEmpty()) {
-        g_oCollisionHitPool.Push(m_oFree.Top());
-        m_oFree.Pop();
+    while (!m_oBlocks.IsEmpty()) {
+        g_oCollisionHitPool.Push(m_oBlocks.Top());
+        m_oBlocks.Pop();
     }
 }
 
@@ -112,7 +110,7 @@ ACollisionHitPool::ACollisionHitPool()
     : m_oFree(-1), m_oInUse(-1)
 {
     for (TINT i = 0; i < 5; i++) {
-        ACollisionHitBlockOwner *pOwner = new ACollisionHitBlockOwner(0);
+        ACollisionHitBlockOwner *pOwner = new ACollisionHitBlockOwner(TNULL);
         m_oFree.Push(pOwner);
     }
 }
@@ -126,14 +124,14 @@ ACollisionHitPool::~ACollisionHitPool()
     }
 }
 
-ACollisionHitBlockOwner *ACollisionHitPool::NewOwner(TINT a_iUnk)
+ACollisionHitBlockOwner *ACollisionHitPool::NewOwner(ACollisionObject *a_pObject)
 {
     if (m_oFree.IsEmpty() || m_oInUse.IsFull())
         return TNULL;
     ACollisionHitBlockOwner *pOwner = TNULL;
     pOwner = m_oFree.Top();
     m_oFree.Pop();
-    pOwner->m_iUnk00 = a_iUnk;
+    pOwner->m_pObject = a_pObject;
     m_oInUse.Push(pOwner);
     return pOwner;
 }

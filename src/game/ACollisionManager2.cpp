@@ -19,42 +19,24 @@
 // A logging stub: it does nothing, but a function with `...` still saves the
 // argument registers.
 void DebugPrintf(const TCHAR *a_szFormat, ...);
-
-
-TBOOL TestBox(ACollisionModelInstance *a_pList, const TVector4 &a_rStart, TVector4 *a_pBox, TINT a_iType,
-                  ACollisionFunctor *a_pFilter) __asm__("TestBox__23ACollisionModelInstanceP8TVector4T1iPv");
-
 TBOOL TMath_AABBVsAABB(const TVector4 &a_rStart, TVector4 *a_pBox, TVector4 *a_pMin, TVector4 *a_pMax,
                   TINT a_iUnk) __asm__("AABBVsAABB__5TMathRC8TVector4N31Pi");
-
-void CollideBox(ACollisionObject *a_pObject, TVector4 *a_pCentre, TVector4 *a_pExtents, ACollisionCacheEntry *a_pEntry,
-                 TINT a_iUnk) __asm__("CollideBox__16ACollisionObjectRC8TVector4T1Pvi");
-
 TBOOL CollideRay(ACollisionObject *a_pObject, const TVector4 &a_rStart, const TVector4 &a_rDirection,
                   TFLOAT *a_pfDistance, TINT a_iUnk) __asm__("CollideRay__16ACollisionObjectRC8TVector4T1Rfi");
-
-TBOOL CollideSphere(ACollisionObject *a_pObject, TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk, TINT a_iUnk3,
-                  ACollisionFunctor *a_pFilter) __asm__("CollideSphere__16ACollisionObjectRC8TVector4iiii");
-
-TBOOL CollideSweptSphere(ACollisionObject *a_pObject, const TVector4 &a_rStart, TFLOAT a_fRadius, void *a_pUnk,
-                  TFLOAT *a_pfDistance, void *a_pUnk2, TFLOAT a_fExtra, void *a_pUnk3,
-                  ACollisionFunctor *a_pFilter, TINT a_iType) __asm__("CollideSweptSphere__16ACollisionObjectRC8TVector4T1PfP8TVector4iiiff");
-
 TBOOL CollideRay(ACollisionObject *a_pObject, const TVector4 &a_rStart, const TVector4 &a_rDirection,
-                  TFLOAT *a_pfDistance, void *a_pHits, TINT a_iType) __asm__("CollideRay__16ACollisionObjectRC8TVector4T1RfPvi");
-
-void ACollisionModelInstance_GetTransformForBone(class ACollisionModelInstance *a_pList, TINT a_iBone, TMatrix44 *a_pOut) __asm__("GetTransformForBone__23ACollisionModelInstanceiP9TMatrix44");
-
+                  TFLOAT *a_pfDistance, void *a_pHits, TINT a_iType) __asm__("CollideRay__16ACollisionObjectRC8TVector4T1RfP17ACollisionHitListi");
 TBOOL TMath_RayVsTriangle(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT **a_ppVertices,
                   TFLOAT *a_pfOut) __asm__("RayVsTriangle__5TMathRC8TVector4T1PCPC8TVector3Rf");
 
 // The ray against a set of triangles: the nearest hit distance is stored.
 TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
-                  ACollisionTriangleSet *a_pSet, ACollisionFunctor *a_pFilter) __asm__("CollideRayWithTriangles__FRC8TVector4T0PfP21ACollisionTriangleSetP17ACollisionFunctor");
+                  ACollisionHitBlockOwner *a_pHits, ACollisionFunctor *a_pFilter) __asm__("CollideRayWithTriangles__FRC8TVector4T0PfP21ACollisionTriangleSetP17ACollisionFunctor");
 
 void TMath_TriangleUnscaledNormalCounterClockwise(TVector4 *a_pOut, void **a_ppVertices) __asm__("TriangleUnscaledNormalCounterClockwise__5TMathR8TVector4PCPC8TVector3");
 
-ACollisionTriangle *NewBlock(void *a_pPool, TINT a_iUnk) __asm__("NewBlock__23ACollisionHitBlockOwneri");
+// Defined at the end, in the original's order.
+template <>
+TINT TStack<ACollisionHitBlock *, 0x80>::Count() const;
 
 ACollisionManager2::ACollisionManager2()
     : m_oList()
@@ -86,7 +68,7 @@ ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcCentre, co
                 continue;
             TBOOL bHit;
             if (pObject->m_pList)
-                bHit = TestBox((ACollisionModelInstance *)pObject->m_pList, a_rcCentre, pBox, a_iMeshMask, a_pFilter);
+                bHit = pObject->m_pList->TestBox((TVector4 *)&a_rcCentre, pBox, a_iMeshMask, a_pFilter);
             else
                 bHit = TMath_AABBVsAABB(a_rcCentre, pBox, &pObject->m_vCentre, &pObject->m_vHalfSize, 0);
             if (bHit) {
@@ -127,7 +109,7 @@ ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcCentre, co
                 continue;
             TBOOL bHit;
             if (pObject->m_pList)
-                bHit = TestBox((ACollisionModelInstance *)pObject->m_pList, a_rcCentre, pBox, a_iMeshMask, a_pFilter);
+                bHit = pObject->m_pList->TestBox((TVector4 *)&a_rcCentre, pBox, a_iMeshMask, a_pFilter);
             else
                 bHit = TMath_AABBVsAABB(a_rcCentre, pBox, &pObject->m_vCentre, &pObject->m_vHalfSize, 0);
             if (bHit) {
@@ -178,8 +160,8 @@ ACollisionObject *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rStart,
             if (bSkip)
                 continue;
             *a_pfDelta = fBest;
-            if (pObject->CollideSweptBox(a_rStart, (void *)&a_rvFilter, a_rvDirection, a_pfDelta, *a_pvOut,
-                                     a_fDistance, a_piOut, a_iMeshMask, (TINT)a_pFilter)) {
+            if (pObject->CollideSweptBox(a_rStart, a_rvFilter, a_rvDirection, a_pfDelta, a_pvOut, a_fDistance,
+                                         (TFLOAT *)a_piOut, a_iMeshMask, a_pFilter)) {
                 TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask) {
                     if (*a_pfDelta >= fBest)
@@ -209,8 +191,8 @@ ACollisionObject *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rStart,
             if (bSkip)
                 continue;
             *a_pfDelta = fBest;
-            if (pObject->CollideSweptBox(a_rStart, (void *)&a_rvFilter, a_rvDirection, a_pfDelta, *a_pvOut,
-                                     a_fDistance, a_piOut, a_iMeshMask, (TINT)a_pFilter)) {
+            if (pObject->CollideSweptBox(a_rStart, a_rvFilter, a_rvDirection, a_pfDelta, a_pvOut, a_fDistance,
+                                         (TFLOAT *)a_piOut, a_iMeshMask, a_pFilter)) {
                 TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask) {
                     if (*a_pfDelta >= fBest)
@@ -262,7 +244,7 @@ ACollisionObject *ACollisionManager2::CollideRay(const TVector4 &a_rStart, const
             if (bSkip)
                 continue;
             *pfDistance = fInitial;
-            if (::CollideRay(pObject, a_rStart, a_rDirection, pfDistance, a_pHits, a_iMeshMask)) {
+            if (pObject->CollideRay(a_rStart, a_rDirection, *pfDistance, a_pHits, a_iMeshMask)) {
                 TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask || (a_pFilter && a_pFilter->HitNonSolidObject(pObject))) {
                     if (a_pHits == TNULL)
@@ -287,7 +269,7 @@ ACollisionObject *ACollisionManager2::CollideRay(const TVector4 &a_rStart, const
             *pfDistance = fInitial;
             if (a_pIgnored == pObject)
                 continue;
-            if (::CollideRay(pObject, a_rStart, a_rDirection, pfDistance, a_pHits, a_iMeshMask)) {
+            if (pObject->CollideRay(a_rStart, a_rDirection, *pfDistance, a_pHits, a_iMeshMask)) {
                 TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask || (a_pFilter && a_pFilter->HitNonSolidObject(pObject))) {
                     if (a_pHits == TNULL)
@@ -383,7 +365,7 @@ ACollisionObject *ACollisionManager2::CollideRaySolidFast(const TVector4 &a_rSta
             if (bSkip)
                 continue;
             a_rDistance = fBest;
-            if (::CollideRay(pObject, a_rStart, a_rDirection, &a_rDistance, a_iMeshMask)) {
+            if (pObject->CollideRay(a_rStart, a_rDirection, a_rDistance, a_iMeshMask)) {
                 TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask) {
                     if (a_rDistance >= fBest)
@@ -408,7 +390,7 @@ ACollisionObject *ACollisionManager2::CollideRaySolidFast(const TVector4 &a_rSta
             a_rDistance = fBest;
             if (a_pIgnored == pObject)
                 continue;
-            if (::CollideRay(pObject, a_rStart, a_rDirection, &a_rDistance, a_iMeshMask)) {
+            if (pObject->CollideRay(a_rStart, a_rDirection, a_rDistance, a_iMeshMask)) {
                 TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask) {
                     if (a_rDistance >= fBest)
@@ -452,7 +434,8 @@ ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rStar
             if (bSkip)
                 continue;
             *a_pfDistance = fBest;
-            if (::CollideSweptSphere(pObject, a_rStart, a_fRadius, a_pUnk, a_pfDistance, a_pUnk2, a_fExtra, a_pUnk3, a_pFilter, a_iType)) {
+            if (pObject->CollideSweptSphere(a_rStart, a_fRadius, *(const TVector4 *)a_pUnk, a_pfDistance,
+                                            (TVector4 *)a_pUnk2, a_fExtra, (TFLOAT *)a_pUnk3, a_pFilter, a_iType)) {
                 TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask) {
                     if (*a_pfDistance >= fBest)
@@ -482,7 +465,8 @@ ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rStar
             if (bSkip)
                 continue;
             *a_pfDistance = fBest;
-            if (::CollideSweptSphere(pObject, a_rStart, a_fRadius, a_pUnk, a_pfDistance, a_pUnk2, a_fExtra, a_pUnk3, a_pFilter, a_iType)) {
+            if (pObject->CollideSweptSphere(a_rStart, a_fRadius, *(const TVector4 *)a_pUnk, a_pfDistance,
+                                            (TVector4 *)a_pUnk2, a_fExtra, (TFLOAT *)a_pUnk3, a_pFilter, a_iType)) {
                 TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask) {
                     if (*a_pfDistance >= fBest)
@@ -529,7 +513,7 @@ ACollisionObject *ACollisionManager2::CollideSphere(TVector4 *a_pQuery, TFLOAT *
             if (bSkip)
                 continue;
             *a_pfValue = fValue;
-            if (::CollideSphere(pObject, a_pQuery, a_pfValue, a_pUnk, a_iMeshMask, a_pFilter)) {
+            if (pObject->CollideSphere(*a_pQuery, a_pfValue, (TVector4 *)a_pUnk, a_iMeshMask, a_pFilter)) {
                 TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask)
                     return pObject;
@@ -553,7 +537,7 @@ ACollisionObject *ACollisionManager2::CollideSphere(TVector4 *a_pQuery, TFLOAT *
             if (bSkip)
                 continue;
             *a_pfValue = fValue;
-            if (::CollideSphere(pObject, a_pQuery, a_pfValue, a_pUnk, a_iMeshMask, a_pFilter)) {
+            if (pObject->CollideSphere(*a_pQuery, a_pfValue, (TVector4 *)a_pUnk, a_iMeshMask, a_pFilter)) {
                 TBOOL bMask = (pObject->m_iFlags & a_iMask) != 0;
                 if (bMask)
                     return pObject;
@@ -572,33 +556,31 @@ void ACollisionManager2::AddObject(ACollisionObject *a_pFilter)
     m_oList.PushBack(a_pFilter);
 }
 
-void ACollisionManager2::CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUnk)
+void ACollisionManager2::CollectInBox(ACollisionHitPool *a_pPool, ACollisionManager2BoxQuery *a_pQuery, TINT a_iMeshMask)
 {
-    ACollisionCacheView *pCache = (ACollisionCacheView *)a_pCache;
-    ACollisionBoxQuery *pQuery = (ACollisionBoxQuery *)a_pQuery;
-    TVector4 *pCentre = &pQuery->m_vUnk10;
-    TVector4 *pExtents = &pQuery->m_vUnk20;
+    TVector4 *pCentre = &a_pQuery->m_vCentre;
+    TVector4 *pExtents = &a_pQuery->m_vExtents;
     ACollisionObject *pObject;
-    if (!(pQuery->m_iUnk30 & 2)) {
+    if (!(a_pQuery->m_iFlags & 2)) {
         ACollisionObjectList::Iterator itNode = m_oList.Begin();
         ACollisionObjectList::Iterator itEnd = m_oList.End();
         for (; itNode != itEnd; itNode++) {
             pObject = (ACollisionObject *)itNode.m_pNode;
-            if (pQuery->m_pUnk3C == pObject)
+            if (a_pQuery->m_pIgnored == pObject)
                 continue;
-            TINT iMask = pQuery->m_iUnk34;
+            TINT iMask = a_pQuery->m_iMask;
             TBOOL bMask = (pObject->m_iFlags & iMask) != 0;
             if (!bMask)
                 continue;
-            ACollisionCacheEntry *pEntry = pCache->NewOwner(pObject);
+            ACollisionHitBlockOwner *pEntry = a_pPool->NewOwner(pObject);
             if (!pEntry)
                 break;
-            ::CollideBox(pObject, pCentre, pExtents, pEntry, a_iUnk);
-            if (pEntry->m_oUnk4.Size() <= 0)
-                pCache->ReturnOwner(pEntry);
+            pObject->CollideBox(*pCentre, *pExtents, pEntry, a_iMeshMask);
+            if (pEntry->m_oBlocks.Count() <= 0)
+                a_pPool->ReturnOwner(pEntry);
         }
     }
-    if ((pQuery->m_iUnk30 & 1) == 0) {
+    if ((a_pQuery->m_iFlags & 1) == 0) {
         TFLOAT *pfY = &pExtents->y;
         TFLOAT *pfZ = &pExtents->z;
         TFLOAT *pfMax = pfY;
@@ -609,29 +591,29 @@ void ACollisionManager2::CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUn
             pfRadius = pfMax;
         TUINT32 uiCount;
         AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(pCentre, *pfRadius * 1.414f, &uiCount,
-                                                                              pQuery->m_pUnk40, 0, 0x1F4, 0);
+                                                                              a_pQuery->m_pCallback, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
-            if (pQuery->m_iUnk30 & 8) {
+            if (a_pQuery->m_iFlags & 8) {
                 if (pResults[i].m_pEntity->IsCharacter())
                     continue;
             }
-            if (pQuery->m_iUnk30 & 0x20) {
+            if (a_pQuery->m_iFlags & 0x20) {
                 if (pResults[i].m_pEntity->IsPlayer())
                     continue;
             }
             pObject = pResults[i].m_pEntity->m_pCollision;
-            if (pQuery->m_pUnk3C == pObject || pObject == TNULL)
+            if (a_pQuery->m_pIgnored == pObject || pObject == TNULL)
                 continue;
-            TINT iMask = pQuery->m_iUnk34;
+            TINT iMask = a_pQuery->m_iMask;
             TBOOL bMask = (pObject->m_iFlags & iMask) != 0;
             if (!bMask)
                 continue;
-            ACollisionCacheEntry *pEntry = pCache->NewOwner(pObject);
+            ACollisionHitBlockOwner *pEntry = a_pPool->NewOwner(pObject);
             if (!pEntry)
                 break;
-            ::CollideBox(pObject, pCentre, pExtents, pEntry, a_iUnk);
-            if (pEntry->m_oUnk4.Size() <= 0)
-                pCache->ReturnOwner(pEntry);
+            pObject->CollideBox(*pCentre, *pExtents, pEntry, a_iMeshMask);
+            if (pEntry->m_oBlocks.Count() <= 0)
+                a_pPool->ReturnOwner(pEntry);
         }
     }
 }
@@ -661,9 +643,10 @@ void ACollisionObjectList::PushBack(ACollisionObject *a_pItem)
     a_pItem->m_oNode.InsertBefore(&m_oRoot);
 }
 
-TINT AHitStackView::Size()
+template <>
+TINT TStack<ACollisionHitBlock *, 0x80>::Count() const
 {
-    return m_iUnk0 + 1;
+    return m_iTop + 1;
 }
 
 void DebugPrintf(const TCHAR *a_szFormat, ...)

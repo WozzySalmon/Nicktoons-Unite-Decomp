@@ -6,7 +6,10 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 
+class ACollisionFunctor;
+class ACollisionHitBlockOwner;
 class ACollisionModelInstance;
+struct ACollisionHitList;
 
 // The collision object built by __16ACollisionObjectP7TObjecti: every world entity owns one at
 // its 0x20 (ANTWorldEntity::m_pUnk20), and the ray casts in ACollisionManager2
@@ -44,27 +47,23 @@ public:
     void SetCentre(const TVector4 &a_rVec) TSTRIPPED;
     void SetHalfSize(const TVector4 &a_rVec) TSTRIPPED;
 
-    // The collision query; r3 is this component. The vector at r5 is the
-    // filter built by the entity's slot 28.
-    TINT CollideSweptBox(const TVector4 &a_rEnd, void *a_pUnk,
-                     const TVector4 &a_rDirection, const TFLOAT *a_pDistance,
-                     const TVector4 &a_rVelocity, TFLOAT a_fUnk,
-                     TINT *a_piOut, TINT a_iUnk, TINT a_iStack);
-    // The ray against the box (or the list's meshes): the first three are
-    // the ray and its distance; r7 and r8 of the list's search pass through.
+    // The searches: against this box, or the meshes when there are any.
+    // a_iMeshMask, a_pFilter and the step are only passed on to the meshes.
+    TINT CollideSweptBox(const TVector4 &a_rCentre, const TVector4 &a_rHalfSize, const TVector4 &a_rDirection,
+                         TFLOAT *a_pfDistance, TVector4 *a_pNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep,
+                         TINT a_iMeshMask, ACollisionFunctor *a_pFilter);
+    TBOOL CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance, TINT a_iMeshMask);
     TBOOL CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
-                      TINT a_iUnk);
-    TBOOL CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
-                      void *a_pHits, TINT a_iUnk);
-    // The box swept against the world (a_rUnk1/a_rUnk2 are the box, the
-    // distance and the normal come back through the pointers).
-    TBOOL CollideSweptSphere(const TVector4 &a_rCenter, const TVector4 &a_rHalf, TFLOAT *a_pDistance, TVector4 *a_pOut,
-                      TINT a_iUnk5, TINT a_iUnk6, TINT a_iUnk7, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+                     ACollisionHitList *a_pHits, TINT a_iMeshMask);
+    TBOOL CollideSweptSphere(const TVector4 &a_rStart, TFLOAT a_fRadius, const TVector4 &a_rDirection,
+                             TFLOAT *a_pfDistance, TVector4 *a_pNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep,
+                             ACollisionFunctor *a_pFilter, TINT a_iMeshMask);
     // The sphere of a_rSphere (radius in w) against this box: TTRUE if they touch.
     static TBOOL SphereIntersectsAABB(const TVector4 &a_rSphere, const TVector4 &a_rCenter, const TVector4 &a_rHalf);
-    // The last four arguments are only passed on to the list's search.
-    TBOOL CollideSphere(const TVector4 &a_rSphere, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5);
-    void CollideBox(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk);
+    TBOOL CollideSphere(const TVector4 &a_rSphere, TFLOAT *a_pfDepth, TVector4 *a_pNormal, TINT a_iMeshMask,
+                        ACollisionFunctor *a_pFilter);
+    // Adds what the box touches to a_pHits.
+    void CollideBox(const TVector4 &a_rCenter, const TVector4 &a_rHalf, ACollisionHitBlockOwner *a_pHits, TINT a_iMeshMask);
 }; // 0x44
 
 // The sphere at a_rCenter (radius a_fRadius) moving along a_rDirection

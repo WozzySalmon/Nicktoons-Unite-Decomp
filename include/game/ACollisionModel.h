@@ -134,10 +134,10 @@ public:
     void Reset();
     TBOOL Create(TINT a_iIndex, TModel *a_pSource);
     OpcodeModel *GetTree();
-    void CollideBox(class ACollisionModelInstance *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, void *a_pPool,
+    void CollideBox(class ACollisionModelInstance *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, ACollisionHitBlockOwner *a_pPool,
                      TINT a_iMask);
     TBOOL TestBox(class ACollisionModelInstance *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, TINT a_iMask,
-                      void *a_pFilter);
+                      ACollisionFunctor *a_pFilter);
     TBOOL CollideRay(class ACollisionModelInstance *a_pList, TVector4 *a_pStart, TVector4 *a_pDirection, TFLOAT *a_pfDistance,
                       TINT a_iMask);
     TBOOL CollideRay(class ACollisionModelInstance *a_pList, TVector4 *a_pStart, TVector4 *a_pDirection, TFLOAT *a_pfDistance,
@@ -167,7 +167,6 @@ public:
     ACollisionModelSet();
     virtual ~ACollisionModelSet();
     TINT Size();
-    ACollisionModel **At(TINT a_iIndex);
     void Clear();
     void PushBack(ACollisionModel **a_ppItem);
     TBOOL Create(TModel *a_pModel);
@@ -204,8 +203,8 @@ public:
                           TFLOAT a_fMaxStep, TFLOAT *a_pfStep, TINT a_iMask, ACollisionFunctor *a_pFilter);
     TBOOL CollideSweptSphere(TVector4 *a_pStart, TFLOAT a_fRadius, TVector4 *a_pDirection, TFLOAT *a_pfTime, TVector4 *a_pNormal,
                              TFLOAT a_fMaxStep, TFLOAT *a_pfStep, TINT a_iMask, ACollisionFunctor *a_pFilter);
-    TBOOL TestBox(TVector4 *a_pCentre, TVector4 *a_pExtents, TINT a_iMask, void *a_pFilter);
-    void CollideBox(TVector4 *a_pCentre, TVector4 *a_pExtents, void *a_pHits, TINT a_iMask);
+    TBOOL TestBox(TVector4 *a_pCentre, TVector4 *a_pExtents, TINT a_iMask, ACollisionFunctor *a_pFilter);
+    void CollideBox(TVector4 *a_pCentre, TVector4 *a_pExtents, ACollisionHitBlockOwner *a_pHits, TINT a_iMask);
 
     ACollisionModelSet *m_pSet;       // 0x8: set by Create
     TModelSceneObject *m_pEntity;    // 0xC: set by Create

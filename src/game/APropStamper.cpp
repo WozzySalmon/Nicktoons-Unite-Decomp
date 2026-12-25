@@ -248,7 +248,7 @@ void APropStamper::UpdateStampBox()
     vExtents.Abs4();
 
     ACollisionManager2BoxQuery oQuery;
-    oQuery.m_pUnk40 = TNULL;
+    oQuery.m_pCallback = TNULL;
     oQuery.m_iUnk00 = 2;
     oQuery.m_vCentre = vCentre;
     oQuery.m_vExtents = vExtents;
@@ -258,7 +258,7 @@ void APropStamper::UpdateStampBox()
     ACollisionManager2::ms_pSingleton->CollectInBox(&m_oHitPool, &oQuery, 0x27);
 
     for (TINT i = 0; i < m_oHitPool.m_oInUse.Count(); i++) {
-        ACollisionObject *pObject = (ACollisionObject *)m_oHitPool.m_oInUse.AtUnsafe(i)->m_iUnk00;
+        ACollisionObject *pObject = m_oHitPool.m_oInUse.AtUnsafe(i)->m_pObject;
         if (pObject && (TUINT32)(pObject->m_iOwnerKind - 1) <= 1U) {
             ANTWorldEntity *pEntity = (ANTWorldEntity *)((TUINT8 *)pObject->m_pOwner - 0x18);
             if (m_oHitEntities.End() == m_oHitEntities.Find(pEntity)) {

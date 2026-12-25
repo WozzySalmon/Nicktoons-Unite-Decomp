@@ -11,17 +11,17 @@
 
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
-TBOOL ACollisionObject::CollideSweptSphere(const TVector4 &a_rCenter, const TVector4 &a_rHalf, TFLOAT *a_pDistance,
-                                TVector4 *a_pOut, TINT a_iUnk5, TINT a_iUnk6, TINT a_iUnk7, TFLOAT a_fUnk1,
-                                TFLOAT a_fUnk2)
+TBOOL ACollisionObject::CollideSweptSphere(const TVector4 &a_rStart, TFLOAT a_fRadius, const TVector4 &a_rDirection,
+                                          TFLOAT *a_pfDistance, TVector4 *a_pNormal, TFLOAT a_fMaxStep, TFLOAT *a_pfStep,
+                                          ACollisionFunctor *a_pFilter, TINT a_iMeshMask)
 {
     TBOOL bResult;
     if (m_pList == TNULL) {
         TVector4 vHalf = m_vHalfSize;
-        bResult = SweptSphereVsBox(a_rCenter, a_fUnk1, a_rHalf, a_pDistance, a_pOut, m_vCentre, vHalf);
+        bResult = SweptSphereVsBox(a_rStart, a_fRadius, a_rDirection, a_pfDistance, a_pNormal, m_vCentre, vHalf);
     } else
-        bResult = m_pList->CollideSweptSphere((TVector4 *)&a_rCenter, a_fUnk1, (TVector4 *)&a_rHalf, a_pDistance, a_pOut, a_fUnk2,
-                                              (TFLOAT *)a_iUnk5, a_iUnk7, (ACollisionFunctor *)a_iUnk6);
+        bResult = m_pList->CollideSweptSphere((TVector4 *)&a_rStart, a_fRadius, (TVector4 *)&a_rDirection, a_pfDistance,
+                                              a_pNormal, a_fMaxStep, a_pfStep, a_iMeshMask, a_pFilter);
     return bResult;
 }
 
@@ -58,33 +58,27 @@ TBOOL ACollisionObject::SphereIntersectsAABB(const TVector4 &a_rSphere, const TV
     }
 }
 
-TBOOL ACollisionObject::CollideSphere(const TVector4 &a_rSphere, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
+TBOOL ACollisionObject::CollideSphere(const TVector4 &a_rSphere, TFLOAT *a_pfDepth, TVector4 *a_pNormal, TINT a_iMeshMask,
+                                      ACollisionFunctor *a_pFilter)
 {
     TBOOL bResult;
     if (m_pList == TNULL)
         bResult = SphereIntersectsAABB(a_rSphere, m_vCentre, m_vHalfSize);
     else
-        bResult = m_pList->CollideSphere((TVector4 *)&a_rSphere, (TFLOAT *)a_i2, (TVector4 *)a_i3, a_i4, (ACollisionFunctor *)a_i5);
+        bResult = m_pList->CollideSphere((TVector4 *)&a_rSphere, a_pfDepth, a_pNormal, a_iMeshMask, a_pFilter);
     return bResult;
 }
 
-// The record the box test adds to a hit list: a box centre and half size at
-// 0x10 and 0x20.
-struct ABoxHitRecord {
-    TUINT8 m_aUnk00[0x10];
-    TVector4 m_avBox[2]; // the centre, then the half size
-};
-ABoxHitRecord *NewBlock(void *a_pHits, TINT a_iUnk) __asm__("NewBlock__23ACollisionHitBlockOwneri");
-
-void ACollisionObject::CollideBox(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk)
+void ACollisionObject::CollideBox(const TVector4 &a_rCenter, const TVector4 &a_rHalf, ACollisionHitBlockOwner *a_pHits,
+                                  TINT a_iMeshMask)
 {
     if (m_pList != TNULL) {
-        m_pList->CollideBox((TVector4 *)&a_rCenter, (TVector4 *)&a_rHalf, a_pHits, a_iUnk);
+        m_pList->CollideBox((TVector4 *)&a_rCenter, (TVector4 *)&a_rHalf, a_pHits, a_iMeshMask);
         return;
     }
     if (TMath::AABBVsAABB(a_rCenter, a_rHalf, m_vCentre, m_vHalfSize, TNULL)) {
-        ABoxHitRecord *pRecord = NewBlock(a_pHits, 1);
-        TVector4 *pCenter = &pRecord->m_avBox[0];
+        ACollisionHitBlock *pBlock = a_pHits->NewBlock(ACollisionHitBlock::TYPE_BOX);
+        TVector4 *pCenter = pBlock->GetBox();
         *pCenter = m_vCentre;
         TVector4 *pHalf = pCenter + 1;
         *pHalf = m_vHalfSize;

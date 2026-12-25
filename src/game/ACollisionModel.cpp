@@ -191,32 +191,21 @@ void TUnk7F066A50HitVector::InsertGap(TINT a_iGapAt, TINT a_iGapSize, TBOOL a_bU
 template <>
 TUnk7F066A50HitVector::Iterator TUnk7F066A50HitVector::InsertBefore(Iterator a_itInsertBefore, const ASweptSphereHit &a_rItem,
                                                                     TBOOL a_bUseMemMove);
-
-TBOOL TestBox(ACollisionModelInstance *a_pList, const TVector4 &a_rStart, TVector4 *a_pBox, TINT a_iType,
-                  ACollisionFunctor *a_pFilter) __asm__("TestBox__23ACollisionModelInstanceP8TVector4T1iPv");
 TBOOL TMath_AABBVsAABB(const TVector4 &a_rStart, TVector4 *a_pBox, TVector4 *a_pMin, TVector4 *a_pMax,
                   TINT a_iUnk) __asm__("AABBVsAABB__5TMathRC8TVector4N31Pi");
-
-void CollideBox(ACollisionObject *a_pObject, TVector4 *a_pCentre, TVector4 *a_pExtents, ACollisionCacheEntry *a_pEntry,
-                 TINT a_iUnk) __asm__("CollideBox__16ACollisionObjectRC8TVector4T1Pvi");
-
 TBOOL CollideRay(ACollisionObject *a_pObject, const TVector4 &a_rStart, const TVector4 &a_rDirection,
                   TFLOAT *a_pfDistance, TINT a_iUnk) __asm__("CollideRay__16ACollisionObjectRC8TVector4T1Rfi");
-
-TBOOL CollideSphere(ACollisionObject *a_pObject, TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk, TINT a_iUnk3,
-                  ACollisionFunctor *a_pFilter) __asm__("CollideSphere__16ACollisionObjectRC8TVector4iiii");
-
-TBOOL CollideSweptSphere(ACollisionObject *a_pObject, const TVector4 &a_rStart, TFLOAT a_fRadius, void *a_pUnk,
-                  TFLOAT *a_pfDistance, void *a_pUnk2, TFLOAT a_fExtra, void *a_pUnk3,
-                  ACollisionFunctor *a_pFilter, TINT a_iType) __asm__("CollideSweptSphere__16ACollisionObjectRC8TVector4T1PfP8TVector4iiiff");
-
 TBOOL CollideRay(ACollisionObject *a_pObject, const TVector4 &a_rStart, const TVector4 &a_rDirection,
-                  TFLOAT *a_pfDistance, void *a_pHits, TINT a_iType) __asm__("CollideRay__16ACollisionObjectRC8TVector4T1RfPvi");
+                  TFLOAT *a_pfDistance, void *a_pHits, TINT a_iType) __asm__("CollideRay__16ACollisionObjectRC8TVector4T1RfP17ACollisionHitListi");
 
 void Unk7F2546E8(void *a_pQuery, TFLOAT *a_pRay, OpcodeModel *a_pMesh, TMatrix44 *a_pMatrix, TINT *a_pOut) __asm__("fn_7F2546E8");
 
 // The normal of the triangle through three vertices.
 void TMath_TriangleUnscaledNormalCounterClockwise(TVector4 *a_pOut, void **a_ppVertices) __asm__("TriangleUnscaledNormalCounterClockwise__5TMathR8TVector4PCPC8TVector3");
+
+// Defined at the end, in the original's order.
+template <>
+ACollisionHitBlock *&TStack<ACollisionHitBlock *, 0x80>::AtUnsafe(TINT a_iIndex);
 
 // The three axes, for the side of the box a sweep hit.
 extern const TVector4 *const s_apAxes[3];
@@ -227,14 +216,12 @@ TBOOL TMath_RayVsTriangle(const TVector4 &a_rOrigin, const TVector4 &a_rDirectio
 
 // The ray against a set of triangles: the nearest hit distance is stored.
 TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
-                  ACollisionTriangleSet *a_pSet, ACollisionFunctor *a_pFilter);
+                  ACollisionHitBlockOwner *a_pHits, ACollisionFunctor *a_pFilter);
 
 // The box tests build the box in the 0x110 member of the query object: its
 // flags at 0x110, and the faces it found behind a pointer at 0x120.
 
 void Unk7F2468BC(void *a_pBox, void *a_pUnk, OpcodeBox *a_pData, OpcodeModel *a_pMesh) __asm__("fn_7F2468BC");
-
-ACollisionTriangle *NewBlock(void *a_pPool, TINT a_iUnk) __asm__("NewBlock__23ACollisionHitBlockOwneri");
 
 ACollisionQuery::ACollisionQuery()
 {
@@ -604,7 +591,7 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, TVector4 
     return iHits > 0;
 }
 
-void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, void *a_pPool,
+void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, ACollisionHitBlockOwner *a_pPool,
                                TINT a_iMask)
 {
     TVector4 vCentre;
@@ -620,7 +607,7 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, TVector4 *a_p
     TMatrix44::RotateVector(vExtents, oInverse, *a_pExtents);
     vExtents.Abs4();
     TModelCollisionData *pCollision = &m_pModel->m_pCollisionMeshes[m_iMesh];
-    ((ACollisionQueryBoxView *)g_pCollisionQuery)->m_iUnk110 &= ~3;
+    g_pCollisionQuery->m_oAABBCollider.m_uiFlags &= ~3;
     OpcodeBox oData;
     oData.m_vCentre = vCentre.AsVector3();
     oData.m_vExtents = vExtents.AsVector3();
@@ -643,25 +630,24 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, TVector4 *a_p
         TModelCollisionData::CollGroupVector &rGroups = pCollision->m_vecCollGroups;
         TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
         if (pGroup->uiUnk3 & a_iMask) {
-            ACollisionTriangle *pTriangle = NewBlock(a_pPool, 0);
+            ACollisionHitBlock *pTriangle = a_pPool->NewBlock(ACollisionHitBlock::TYPE_TRIANGLE);
             if (!pTriangle)
                 break;
             void *apVertices[3];
             pCollision->GetTriangleVertices(iFace, apVertices);
             TMath_TriangleUnscaledNormalCounterClockwise(&vNormal, apVertices);
-            TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[0], oMatrix, *(TVector3 *)apVertices[0]);
-            TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[1], oMatrix, *(TVector3 *)apVertices[1]);
-            TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[2], oMatrix, *(TVector3 *)apVertices[2]);
-            TMatrix44::TransformVector(pTriangle->m_vUnk40, oMatrix, vNormal);
-            pTriangle->m_vUnk40.Normalise();
+            TMatrix44::TransformVector(pTriangle->m_vVertex0, oMatrix, *(TVector3 *)apVertices[0]);
+            TMatrix44::TransformVector(pTriangle->m_vVertex1, oMatrix, *(TVector3 *)apVertices[1]);
+            TMatrix44::TransformVector(pTriangle->m_vVertex2, oMatrix, *(TVector3 *)apVertices[2]);
+            TMatrix44::TransformVector(pTriangle->m_vNormal, oMatrix, vNormal);
+            pTriangle->m_vNormal.Normalise();
         }
     }
 }
 
 TBOOL ACollisionModel::TestBox(ACollisionModelInstance *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, TINT a_iMask,
-                                void *a_pFilter)
+                                ACollisionFunctor *a_pFilter)
 {
-    ACollisionFunctor *pFilter = (ACollisionFunctor *)a_pFilter;
     TVector4 vCentre;
     TVector4 vExtents;
     TMatrix44 oMatrix;
@@ -699,10 +685,10 @@ TBOOL ACollisionModel::TestBox(ACollisionModelInstance *a_pList, TVector4 *a_pCe
             TINT iFace = pFaces[i];
             pCollision->GetTriangleVertices(iFace, apVertices);
             TMath_TriangleUnscaledNormalCounterClockwise(&vNormal, apVertices);
-            if (pFilter) {
+            if (a_pFilter) {
                 TMatrix44::RotateVector(vWorld, oMatrix, vNormal);
                 vWorld.Normalise();
-                if (pFilter->PreFilterAABBPoly(vWorld))
+                if (a_pFilter->PreFilterAABBPoly(vWorld))
                     continue;
             }
             TINT iGroup = pCollision->GetGroupForTriangleImp(iFace);
@@ -995,20 +981,20 @@ TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, TVec
 }
 
 TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
-                  ACollisionTriangleSet *a_pSet, ACollisionFunctor *a_pFilter)
+                  ACollisionHitBlockOwner *a_pHits, ACollisionFunctor *a_pFilter)
 {
     TINT iHits = 0;
-    for (TINT i = 0; i < a_pSet->m_oArray.Size(); i++) {
-        if ((*a_pSet->m_oArray.At(i))->m_iUnk0 == 0) {
-            ACollisionTriangle *pTriangle = *a_pSet->m_oArray.At(i);
-            TFLOAT *apVertices[3];
-            apVertices[0] = pTriangle->m_aVertices[0];
-            apVertices[1] = pTriangle->m_aVertices[1];
-            apVertices[2] = pTriangle->m_aVertices[2];
-            if (a_pFilter && a_pFilter->PreFilterAABBPoly(pTriangle->m_vUnk40))
+    for (TINT i = 0; i < a_pHits->m_oBlocks.Count(); i++) {
+        if (a_pHits->m_oBlocks.AtUnsafe(i)->m_iType == ACollisionHitBlock::TYPE_TRIANGLE) {
+            ACollisionHitBlock *pTriangle = a_pHits->m_oBlocks.AtUnsafe(i);
+            const TVector3 *apVertices[3];
+            apVertices[0] = &pTriangle->m_vVertex0;
+            apVertices[1] = &pTriangle->m_vVertex1;
+            apVertices[2] = &pTriangle->m_vVertex2;
+            if (a_pFilter && a_pFilter->PreFilterAABBPoly(pTriangle->m_vNormal))
                 continue;
             TFLOAT fHit;
-            if (TMath_RayVsTriangle(a_rOrigin, a_rDirection, apVertices, &fHit)) {
+            if (TMath::RayVsTriangle(a_rOrigin, a_rDirection, apVertices, fHit)) {
                 if (fHit >= 0.0f && fHit < *a_pfDistance) {
                     *a_pfDistance = fHit;
                     iHits++;
@@ -1126,9 +1112,10 @@ TUnk7F065644HitVector::Iterator TUnk7F065644HitVector::InsertBefore(Iterator a_i
     return a_itInsertBefore;
 }
 
-ACollisionModel **ACollisionModelSet::At(TINT a_iIndex)
+template <>
+ACollisionHitBlock *&TStack<ACollisionHitBlock *, 0x80>::AtUnsafe(TINT a_iIndex)
 {
-    return &m_apMeshes[a_iIndex];
+    return m_aItems[a_iIndex];
 }
 
 template <>

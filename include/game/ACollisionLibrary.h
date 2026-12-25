@@ -3,8 +3,7 @@
 
 #include "toshi/Defines.h"
 #include "game/ACollisionManager2.h"
-
-struct AEntityHashCallback;
+#include "game/ACollisionHitPool.h"
 
 // The parts of the OPCODE collision library and of the collision queries that
 // ACollisionManager2.cpp and ACollisionModel.cpp both use. The library itself
@@ -98,14 +97,8 @@ struct OpcodeCreate {
     TINT m_iUnk18;
 };
 
-// A reference count whose reader adds one (called by the section loops).
-struct AHitStackView {
-    TINT Size() __asm__("Size__13AHitStackView");
-    TINT m_iUnk0;
-};
-
 // The iterators over the hit list the ray casts return (see
-// ACollisionHitIteratorView in ACollisionManager2.h).
+// ACollisionHitListIterator in ACollisionManager2.h).
 struct ACollisionHitBegin {
     ACollisionHitBegin(ACollisionHitArray *a_pList);
     TINT m_iUnk0;
@@ -116,31 +109,6 @@ struct ACollisionHitEnd {
     ACollisionHitEnd(ACollisionHitArray *a_pList);
     TINT m_iUnk0;
     ACollisionHitArray *m_pUnk4;
-};
-
-// The record ACollisionManager2::CollectInBox reads: a box (centre at 0x10, extents at 0x20), the
-// query flags, the mask and the collision object to ignore.
-struct ACollisionBoxQuery {
-    TUINT8 m_aUnk00[0x10];
-    TVector4 m_vUnk10;
-    TVector4 m_vUnk20;
-    TINT m_iUnk30;           // flags: 1 skips the entity search, 2 the list
-    TINT m_iUnk34;           // mask
-    TINT m_iUnk38;
-    ACollisionObject *m_pUnk3C;  // ignored
-    AEntityHashCallback *m_pUnk40;
-};
-
-// The cache of per-object results (NewOwner finds or makes an entry).
-struct ACollisionCacheEntry {
-    TINT m_iUnk0;
-    AHitStackView m_oUnk4;
-};
-
-class ACollisionCacheView {
-public:
-    ACollisionCacheEntry *NewOwner(ACollisionObject *a_pObject) __asm__("NewOwner__17ACollisionHitPooli");
-    void ReturnOwner(ACollisionCacheEntry *a_pEntry) __asm__("ReturnOwner__17ACollisionHitPoolP23ACollisionHitBlockOwner");
 };
 
 // The hit list the ground tests build on the stack: a count followed by
@@ -170,34 +138,6 @@ struct ACollisionQueryData {
     TUINT8 m_aUnk90[4];
     TUINT m_iUnk94;          // 0x94: bytes of hits
     ACollisionQueryHit *m_pUnk98;
-};
-
-// A triangle of a collision mesh as the ray test sees it: three vertices
-// at 0x10, 0x1C and 0x28 and an object with a vtable at 0x40.
-struct ACollisionTriangle {
-    TINT m_iUnk0;
-    TUINT8 m_aUnk04[0xC];
-    TFLOAT m_aVertices[3][3];   // 0x10
-    TUINT8 m_aUnk34[0xC];
-    TVector4 m_vUnk40;          // the triangle's normal
-};
-
-// The array the triangles are kept in (count first, then the pointers).
-struct ACollisionTriangleArray {
-    TINT Size() __asm__("Size__13AHitStackView");
-    ACollisionTriangle **At(TINT a_iIndex) __asm__("At__18ACollisionModelSeti");
-};
-
-struct ACollisionTriangleSet {
-    TINT m_iUnk0;
-    ACollisionTriangleArray m_oArray; // 0x4
-};
-
-struct ACollisionQueryBoxView {
-    TUINT8 m_aUnk00[0x110];
-    TINT m_iUnk110;
-    TUINT8 m_aUnk114[0xC];
-    OpcodeTouchedFaces *m_pUnk120;
 };
 
 struct OpcodeBox {

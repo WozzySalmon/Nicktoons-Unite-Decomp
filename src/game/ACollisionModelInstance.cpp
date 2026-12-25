@@ -149,7 +149,7 @@ void ACollisionModelInstance::GetTransformForBone(TINT a_iBone, TMatrix44 *a_pOu
     Multiply(*a_pOut, oBone);
 }
 
-TBOOL ACollisionModelInstance::TestBox(TVector4 *a_pCentre, TVector4 *a_pExtents, TINT a_iMask, void *a_pFilter)
+TBOOL ACollisionModelInstance::TestBox(TVector4 *a_pCentre, TVector4 *a_pExtents, TINT a_iMask, ACollisionFunctor *a_pFilter)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pSet->m_iNumMeshes;
@@ -158,7 +158,7 @@ TBOOL ACollisionModelInstance::TestBox(TVector4 *a_pCentre, TVector4 *a_pExtents
     return bResult;
 }
 
-void ACollisionModelInstance::CollideBox(TVector4 *a_pCentre, TVector4 *a_pExtents, void *a_pHits, TINT a_iMask)
+void ACollisionModelInstance::CollideBox(TVector4 *a_pCentre, TVector4 *a_pExtents, ACollisionHitBlockOwner *a_pHits, TINT a_iMask)
 {
     TINT iCount = m_pSet->m_iNumMeshes;
     for (TINT i = 0; i < iCount; i++)

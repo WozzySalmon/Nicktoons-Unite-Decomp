@@ -145,10 +145,10 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
             ScaleVector(vVelocity, vDir, m_fSpeed);
             ScaleVector(vMove, vVelocity, a_fDeltaTime);
             TFLOAT fDistance = vMove.Magnitude();
-            TINT iHit;
+            TFLOAT fStep;
             ACollisionObject *pCollision = m_pCollector->m_pCollision;
-            if (pCollision->CollideSweptBox(GetCentre(), GetHalfSize(), vDir, &fDistance,
-                                                 vVelocity, 0.0f, &iHit, 0x27, 0) != 0) {
+            if (pCollision->CollideSweptBox(GetCentre(), *GetHalfSize(), vDir, &fDistance, &vVelocity, 0.0f, &fStep, 0x27,
+                                            TNULL) != 0) {
                 CollectByPlayer();
             } else {
                 TVector4 vNew = m_vTranslation + vMove;
