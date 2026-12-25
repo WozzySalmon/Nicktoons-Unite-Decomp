@@ -6,7 +6,7 @@
 #include "game/AButtonHint.h"
 #include "toshi/T2Vector.h"
 
-// A GUI element showing a text record (0x68 bytes, vtable lbl_800A31F0,
+// A GUI element showing a text record (0x68 bytes, vtable _vt.14AButtonHintRow,
 // code in game/AButtonHintRow.cpp): one menu line (AButtonHint) per record
 // line, in a row, each line the child of the one before; the concept-art
 // gallery puts its caption in one.

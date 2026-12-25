@@ -12,8 +12,8 @@ class AShieldJimmy : public AShield {
     TDECLARE_CLASS();
 
 public:
-    AShieldJimmy(void *a_pUnk, TFLOAT a_fUnk); // fn_7F1EE01C
-    virtual ~AShieldJimmy(); // slot 1: fn_7F1EE124
+    AShieldJimmy(void *a_pUnk, TFLOAT a_fUnk);
+    virtual ~AShieldJimmy(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14

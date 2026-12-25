@@ -40,7 +40,7 @@ public:
 };
 
 // The base of the AI behaviours (0xE0 bytes), an entity component. Its unit is
-// game/AAIBehaviour.cpp; its constructor is fn_7F1B7454. Its vtable is
+// game/AAIBehaviour.cpp; its constructor is AAIBehaviour::AAIBehaviour. Its vtable is
 // lbl_800977B0: the first slots below are the ones whose function differs from
 // ANTEntityComponent's (tools/vtdecl.py wrote them), then its new slots, 11-46.
 // The types are guesses (void, no arguments) unless a comment gives the code
@@ -57,7 +57,7 @@ public:
 
     virtual void OnScheduleStarted(TINT a_iUnk); // slot 11
     // The arguments are shown by ATimmyBehaviour's slot-12 override: its
-    // call to the APlayerBehaviour version passes both, and fn_7F1B7740
+    // call to the APlayerBehaviour version passes both, and AAIBehaviour::OnScheduleFinished
     // tests the second one.
     virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
     virtual TBOOL CheckLure(); // slot 13
@@ -74,11 +74,11 @@ public:
     // player index and the distance through the two pointers when they
     // are set (APlayerSchedule passes 0 or a float preset to 1.0f).
     virtual TVector4 GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance); // slot 20
-    // fn_7F1B9338 returns the pointer at 0xC4->0x8; APlanktonSchedule's
-    // fn_7F10A914 passes it to the behaviour's slot 49.
+    // AAIBehaviour::GetSelectedEnemy returns the pointer at 0xC4->0x8; APlanktonSchedule's
+    // APlanktonSchedule::StartTask passes it to the behaviour's slot 49.
     virtual void *GetSelectedEnemy(); // slot 21
-    // fn_7F1B9280 returns the list node it found in r3, and its override
-    // fn_7F0AEBDC returns the same node (ADannyBehaviour).
+    // AAIBehaviour::FindBestEnemy returns the list node it found in r3, and its override
+    // ADannyBehaviour::FindBestEnemy returns the same node (ADannyBehaviour).
     virtual T2GenericDList::Node *FindBestEnemy(); // slot 22
     // Slot 23: a point beside the target, a random turn off its facing;
     // false without a target.
@@ -88,9 +88,9 @@ public:
     // when HasLineOfSight accepts the spot.
     virtual TBOOL GetPositionNearEnemy(TVector4 *a_pOut); // slot 24
     // ATimmyBehaviour's slot-25 override gives this slot's arguments and
-    // return value; fn_7F1B7F64 itself stores through r4 and r5 and returns 1.
+    // return value; AAIBehaviour::GetAttackRange itself stores through r4 and r5 and returns 1.
     virtual TBOOL GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
-    // fn_7F1B7F84 returns the owner's position in the vector argument.
+    // AAIBehaviour::GetEnemyPosition returns the owner's position in the vector argument.
     virtual TBOOL GetEnemyPosition(TVector4 *a_pOut); // slot 26
     // Slot 27: the overrides read r4 as an entity (TObject at 0x18) and
     // return a value; the base returns 0.
@@ -102,14 +102,14 @@ public:
     // the motor's move result); TRUE ends the move as failed. Returns
     // TFALSE here, and no class overrides it.
     virtual TBOOL OnMoveBlocked(TINT a_iMoveResult); // slot 30
-    // fn_7F1B854C reads the vector in r4 and the float in f1 and returns a
+    // AAIBehaviour::StepAside reads the vector in r4 and the float in f1 and returns a
     // 0/1 result (AAIPathFinder's obstruction check calls this slot).
     virtual TBOOL StepAside(const TVector4 &a_rDirection, TFLOAT a_fRadius); // slot 31
     virtual TBOOL Unk7F1B889C(); // slot 32
     // ADoodleBobBehaviour's slot 33 calls this with two arguments and tests
-    // its result as a TBOOL (fn_7F0AEF94); this implementation ignores them.
+    // its result as a TBOOL; this implementation ignores them.
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
-    // Its own code, fn_7F1B9C28, is `li r3,0; blr`; AJimmyBehaviour's
+    // Its own code, AAIBehaviour::HandleTaskEnd, is `li r3,0; blr`; AJimmyBehaviour's
     // override returns 0 too, so this slot has a TBOOL return value.
     // AAISchedule passes the schedule, the task and TTRUE when the task
     // failed (TFALSE when it finished).
@@ -127,11 +127,11 @@ public:
     // last refresh (Tick passes its m_fMemoryTime timer in f1).
     virtual void UpdateMemory(TFLOAT a_fDeltaTime); // slot 38
     virtual TBOOL NeedsNewEnemy(); // slot 39
-    // fn_7F0C3618 stores its second argument at 0xC4; fn_7F0C0F74
-    // returns that node pointer (AGiantClamBehaviour passes it on).
+    // AEnemyBehaviour::SetSelectedEnemy stores its second argument at 0xC4;
+    // AEnemyBehaviour::ChooseEnemy returns that node pointer (AGiantClamBehaviour passes it on).
     virtual void SetSelectedEnemy(AAIEnemyNode *a_pTarget); // slot 40
     virtual AAIEnemyNode *ChooseEnemy(); // slot 41
-    // fn_7F0C0CBC tests the entity in r4 and returns a value in r3.
+    // AEnemyBehaviour::IsEnemy tests the entity in r4 and returns a value in r3.
     virtual TINT IsEnemy(ANTCharEntity *a_pEntity); // slot 42
     // Slot 43: a threat weight for an enemy (r4: APlayerBehaviour's override
     // tests its class); slot 38 scales each enemy's threat rating by it.

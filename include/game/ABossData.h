@@ -70,7 +70,7 @@ public:
 };
 
 // The object at +0xC of ABossData. This is distinct from the object at
-// +0x4/+0x8/+0x10: fn_7F0F5E48 loads its first word with `lwz` and compares
+// +0x4/+0x8/+0x10: AWalkerBehaviour::SelectSchedule loads its first word with `lwz` and compares
 // it with a pointer, so that word is an integer here. The rest of the fields
 // are the ones the other units read through this pointer, at their offsets.
 struct ABossTuning {

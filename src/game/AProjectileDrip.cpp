@@ -104,4 +104,3 @@ void AProjectileDrip::OnLifeTimeEnd()
 }
 
 TFLOAT AProjectileDrip::StrippedNegOne() { return -1.0f; }
-

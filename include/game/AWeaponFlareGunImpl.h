@@ -1,8 +1,7 @@
 #ifndef GAME_AWEAPONFLAREGUNIMPL_H
 #define GAME_AWEAPONFLAREGUNIMPL_H
 
-// Placeholders for the engine objects game/AWeaponFlareGun.cpp uses from other
-// units.
+// The engine objects game/AWeaponFlareGun.cpp uses from other units.
 
 #include "toshi/Defines.h"
 

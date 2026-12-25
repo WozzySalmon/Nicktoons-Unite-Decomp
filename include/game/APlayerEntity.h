@@ -111,7 +111,7 @@ public:
     // Called by AGiantClam when it grabs and releases a player.
     void ReleaseBomb(TINT a_iUnk);
     TINT IsShieldUp();
-    // The shield in this player's 0x3A8 slot (fn_7F0A5660).
+    // The shield in this player's 0x3A8 slot.
     AShield *GetShield();
     ANTWorldEntity *FindTarget(TINT a_iUnk1, TINT a_iUnk2);
     // Helpers of this unit that its slot 33 (APlayerEntity::HandleMessage) calls.
@@ -141,15 +141,16 @@ public:
     TINT GetEnergy() const TSTRIPPED;
     // ANTCharEntity's slot 33 tests it as a TBOOL before scaling a hit.
     TBOOL HasUnk2F4() const TSTRIPPED;
-    // APlayerBehaviour's fn_7F0B1334 tests it as a TBOOL (built in a register).
+    // APlayerBehaviour's ChooseSchedule tests it as a TBOOL (built in a
+    // register).
     TBOOL HasChains() const TSTRIPPED;
     // The name is a guess. The unit asks for the vector's Clear before its
     // Begin and End, so something before the destructor's loop calls it.
     void ClearComponents() TSTRIPPED;
     // True when the player has at least a_iCost of m_iEnergy and isn't busy.
     TBOOL HasEnergy(TINT a_iCost);
-    // Both clear the player's teleport/harvest state (fn_7F0A33DC,
-    // fn_7F0A5E1C), called by APropPlayerTeleport.
+    // Both clear the player's teleport/harvest state (APlayerEntity::ResetPlayerState,
+    // APlayerEntity::EndPossession), called by APropPlayerTeleport.
     void ResetPlayerState();
     void RemoveFollower(ANTWorldEntity *a_pOwner);
     TINT GetNumFollowers();
@@ -157,7 +158,7 @@ public:
     void *GetFollowerPosition(ANTCharEntity *a_pTarget);
     void EndPossession();
 
-    // fn_7F09B870: adds a component to the list at 0x510.
+    // Adds a component to the list at 0x510.
     void AddComponent(ATargetMarkers *a_pComponent);
 
     // The aiming direction (see APlayerEntity.cpp).
@@ -176,7 +177,7 @@ public:
     virtual TBOOL CanSwitchWeapon(); // slot 155
     virtual void OnJumpPressed(); // slot 156
     virtual void OnJumpButton(TINT a_iUnk); // slot 157
-    virtual TFLOAT GetEffectHeight() = 0; // slot 158: pure, returns a float (AJimmy's fn_7F0997C4 loads f1)
+    virtual TFLOAT GetEffectHeight() = 0; // slot 158: pure, returns a float (AJimmy's GetEffectHeight loads f1)
     virtual void OnKilledEnemy(); // slot 159
     virtual TBOOL CanSwapPlayer(); // slot 160
     virtual void DropBomb(); // slot 161

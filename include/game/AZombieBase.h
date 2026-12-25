@@ -101,7 +101,7 @@ public:
     TINT m_iNumGhosts;        // 0x31C
     TBOOL m_bTargetTold;          // 0x320: the target was told
     ANTWorldEntity *m_pTarget; // 0x324
-    TINT m_iStunned;           // 0x328: stunned (fn_7F1A5FAC)
+    TINT m_iStunned;           // 0x328: stunned (AZombieBase::SetStunned)
     TFLOAT m_fStunTime;         // 0x32C: the stun time
     TFLOAT m_fStunTimeLeft;         // 0x330: the stun time left
     ADizzyStars *m_pDizzyStars;  // 0x334: the stun effect

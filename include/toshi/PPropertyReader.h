@@ -17,8 +17,8 @@
 #include "toshi/PPropertyName.h"
 
 // The parts of the property parser's reader and property list that other
-// units use so far (OpenBarnyard's Plugins/PPropertyParser), not decompiled
-// yet: the functions keep their addresses' names.
+// units use (OpenBarnyard's Plugins/PPropertyParser). The code is in
+// src/toshi/PPropertyReader.cpp and src/toshi/PProperties.cpp.
 class PProperties;
 class PPropertyName;
 class PPropertyValueArray;
@@ -170,7 +170,7 @@ public:
     PPropertyValueArray(TINT a_iSize) : TArray<PPropertyValue>(a_iSize, a_iSize) {}
 
     PPropertyValue *GetValue(TINT a_iIndex) { return &(*this)[a_iIndex]; }
-    // OpenBarnyard's (fn_7F28C8FC): the array holds values of a_pType when
+    // OpenBarnyard's: the array holds values of a_pType when
     // a_iSize is -1, or exactly a_iSize of them otherwise.
     TBOOL CanBeTypeArray(const TClass *a_pType, TINT a_iSize) const;
     TBOOL GetTVector3(TVector4 &a_rOut) const;

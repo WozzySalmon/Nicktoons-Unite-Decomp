@@ -46,8 +46,7 @@ static TPString8Static s_strVladFastMissileStopFiring("FastMissileStopFiring");
 
 extern const TFLOAT g_fHalfPi __asm__("g_fHalfPi");
 
-// Helpers from other units. Their names are the addresses of the functions (no
-// Toshi decomp names them).
+// Helpers from other units.
 
 // The damage of a hit of type a_iType (from the tuning values at
 // g_pGameplayData).

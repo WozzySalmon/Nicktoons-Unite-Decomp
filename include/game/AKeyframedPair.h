@@ -9,8 +9,8 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 
 // A pair in the animated value's vector. Its T2DynamicVector copy is
 // compiled in another unit; the template copies this unit needs are
-// Clear (fn_7F088208) and the vtable lbl_80056008 (game/AParticleMarker.cpp
-// emits the vtable; Clear is in game/ACleftMarkers.cpp).
+// Clear (T2DynamicVector<AFloatPair>::Clear) and the vtable _vt.t15T2DynamicVector1Z10AFloatPair
+// (game/AParticleMarker.cpp emits the vtable; Clear is in game/ACleftMarkers.cpp).
 struct AFloatPair {
     TFLOAT m_fFirst;
     TFLOAT m_fSecond;
@@ -19,7 +19,7 @@ struct AFloatPair {
 // The template's Clear copy lives in another unit (game/ACleftMarkers.cpp).
 
 // A 0x30-byte animated value: a vector of pairs, a cycle duration, the
-// elapsed time and the current index. Its vtable is lbl_800A0720.
+// elapsed time and the current index. Its vtable is _vt.14AKeyframedPair.
 class AKeyframedPair : public AAnimatedPair {
 public:
     AKeyframedPair(TFLOAT a_fDuration);
@@ -40,7 +40,7 @@ public:
 // ARandomKeyframedPair's destructor.
 inline AKeyframedPair::~AKeyframedPair() {}
 
-// Random-order variant of the same value: vtable lbl_800A0770.
+// Random-order variant of the same value: vtable _vt.20ARandomKeyframedPair.
 class ARandomKeyframedPair : public AKeyframedPair {
 public:
     ARandomKeyframedPair(TFLOAT a_fDuration);

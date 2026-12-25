@@ -1,5 +1,5 @@
 // Unit 0x7F298D20-0x7F29999C: TVector4 (include/toshi/TVector4.h), as in
-// OpenToshi's TVector4. All functions but fn_7F299680 match, so the unit
+// OpenToshi's TVector4. All functions but TVector4::RotateAround match, so the unit
 // isn't linked: the original has one more stack slot that also gets the
 // result, which no form tried gives.
 

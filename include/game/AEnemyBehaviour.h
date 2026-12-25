@@ -9,7 +9,7 @@ class AEnemy;
 #include "game/ACollisionObject.h"
 #include "game/ACollisionFunctor.h"
 
-// The line-of-sight collision callback (vtable lbl_8005D1E8, 4 bytes; like
+// The line-of-sight collision callback (vtable _vt.25AEnemyLOSCollisionFunctor, 4 bytes; like
 // OpenToshi's AEnemyLOSCollisionFunctor). Slot 7 ignores the hits on world
 // entities that aren't characters unless their flags have 0x10.
 class AEnemyLOSCollisionFunctor : public ACollisionFunctor {
@@ -86,7 +86,7 @@ public:
     virtual void ResetTaskHistory(); // slot 47
     // Slot 48 counts the history entries of task a_iId (newest first) up to
     // one in state 1, and writes -1 through a_piOut when there is none.
-    virtual TINT CountFinishedTasks(TINT a_iId, TINT *a_piOut); // slot 48: fn_7F0DA5FC tests the result
+    virtual TINT CountFinishedTasks(TINT a_iId, TINT *a_piOut); // slot 48: AGhostBehaviour::ChooseWeapon tests the result
     // Slot 49 turns the owner towards the target (a_iUnk: through the motor
     // at once, else through the navigator).
     virtual TBOOL FaceTarget(class ANTWorldEntity *a_pTarget, TINT a_iUnk); // slot 49
@@ -106,12 +106,12 @@ public:
     virtual void OnLureStarted(); // slot 57
     virtual void ResetReselectTime(); // slot 58
     virtual TBOOL TurnsToAttacker(); // slot 59
-    // fn_7F0C227C writes two floats through r4 and r6 and returns 0; the
+    // AEnemyBehaviour::GetPreferredRange writes two floats through r4 and r6 and returns 0; the
     // ghost pirate's override reads all four arguments.
     virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
     virtual TINT GetNumPointsAroundTarget(); // slot 61: the original returns an int
     virtual TFLOAT GetPersonalSpaceFactor(); // slot 62
-    // Slots 63-66 take slot 35's arguments (fn_7F0C1A28 passes them on):
+    // Slots 63-66 take slot 35's arguments (AEnemyBehaviour::HandleMessage passes them on):
     // the sender, the event id and the vector's address.
     virtual TINT OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
     virtual TINT Unk7F0C3608(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 64
@@ -131,7 +131,7 @@ public:
     TFLOAT m_fReselectTime;                  // 0xE0: a timer (slot 9 counts it down)
     T2Array<AEnemyBehaviourTask, 5> m_aTasks; // 0xE4: the last tasks, oldest first
     TINT m_iNumTasks;                 // 0x10C
-    TFLOAT m_fPreferredDistance;                 // 0x110: set by fn_7F0C2AF8
+    TFLOAT m_fPreferredDistance;                 // 0x110: set by AEnemyBehaviour::IsAtPreferredRange
     TUINT8 m_aUnk114[0x120 - 0x114];  // 0x114..0x11F
 };
 

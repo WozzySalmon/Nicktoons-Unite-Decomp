@@ -20,7 +20,7 @@ class TUnk7F12AAE0;
 // animations on a model, moves it to the level's end and, once the timer
 // expires, searches for nearby enemies and jellyfish and calls their
 // reactions. Its vtable pointer is at 0x88; the single virtual function is
-// the deleting destructor in other units (fn_7F12999C).
+// the deleting destructor in other units (ADoodleLure::~ADoodleLure).
 class ADoodleLure {
 public:
     AProjectileDoodleBob *m_pOwner; // 0x00: the projectile holding this state
@@ -42,7 +42,7 @@ public:
     TINT m_iBig; // 0x84: 1: bigger, and lures three enemies instead of one
 
     ADoodleLure(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, const TVector4 &a_rVec);
-    virtual ~ADoodleLure(); // the deleting destructor (fn_7F12999C)
+    virtual ~ADoodleLure(); // the deleting destructor
 
     void CreateAnimations();
     void Start();
@@ -64,7 +64,7 @@ public:
 
 // The small list the search results are collected in (count followed by the
 // pointers), and the cursor used while walking it.
-// fn_7F12AA80 is not a constructor: it reads the list count before writing.
+// ADoodleTargetList::PushItem is not a constructor: it reads the list count before writing.
 class ADoodleTargetList {
 public:
     // A position: the index and the list. The copy and assignment are
@@ -106,9 +106,9 @@ public:
     void PushItem(ANTWorldEntity *const *a_ppItem);
     void ClearItems();
     // The three functions after them return an iterator by value.
-    Iterator Begin();                // fn_7F12AAE0
-    Iterator End();                  // fn_7F12AAF4
-    Iterator Remove(Iterator a_oIt); // fn_7F12AB08: closes the gap
+    Iterator Begin();
+    Iterator End();
+    Iterator Remove(Iterator a_oIt); // Closes the gap
 
     TINT m_iCount;            // 0
     ANTWorldEntity *m_apItems[200]; // 4

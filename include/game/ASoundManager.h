@@ -19,8 +19,8 @@
 #include "toshi/TSingleton.h"
 #include "toshi/T2GlobalAllocator.h"
 
-// Four words the sound functions pass by value (fn_7F03CC28, fn_7F03CC8C):
-// the first is unused, the other three go to the sound's extra fields.
+// Four words the sound functions pass by value (ASoundManager::PlayCueEx,
+// ASoundManager::PlayCueEx): the first is unused, the other three go to the sound's extra fields.
 struct TSoundExtra {
     TSoundExtra() : m_i0(0), m_i1(-1), m_i2(-2), m_i3(-1) {}
 
@@ -82,7 +82,7 @@ struct ASoundSample {
 };
 
 // A sound's samples: a dynamic vector without the virtual destructor (0x14
-// bytes). Its Clear is the instance in AApplication's range (fn_7F0061BC).
+// bytes). Its Clear is the instance in AApplication's range (T2DataVector<ASoundSample>::Clear).
 typedef T2DataVector<ASoundSample> ASoundSampleVector;
 
 // A sound definition (0x348 bytes, 0x2B3 of them in the manager): its node
@@ -113,7 +113,7 @@ struct ASoundDef {
 };
 
 // The manager's 0x2B3 sound definitions. Its constructor is out of line in
-// the original (fn_7F042390: one loop with the definitions' constructor
+// the original (ASoundDefArray::ASoundDefArray: one loop with the definitions' constructor
 // inline), while the destructor's loop is inline in the manager's.
 struct ASoundDefArray {
     ASoundDef m_aSounds[0x2B3];
@@ -322,8 +322,7 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
 // The sound manager (game/AGUIAnimatedPicture.cpp), a task of 0xAAF5C bytes. Its
 // layout is only partly known: the 0x2B3 sound definitions (0x348 bytes
 // each) start at 0xB4, the 128 playing voices (0x360 bytes each) at
-// 0x8DC50. Functions this unit doesn't write yet are the original's code;
-// their names are unknown, so they keep their addresses.
+// 0x8DC50.
 // The manager's 128 voices. A struct of their own: the manager's
 // destructor finds the array's end from its start, as for the sounds.
 struct ASoundVoiceArray {
@@ -419,7 +418,7 @@ public:
     // OpenBarnyard's FadeOutCue does it with a fade object instead.
     void FadeOutCue(TINT a_iVoice, TFLOAT a_fDuration, TBOOL a_bStop, TFLOAT a_fRate);
     TINT PlayMusicLooped(TINT a_iSound);
-    // Play music (the three differ in the extra words they pass to fn_7F03CC28).
+    // Play music (the three differ in the extra words they pass to ASoundManager::PlayCueEx).
     TINT PlayMusic(TINT a_iSound);
     TINT PlayCueWithOptions(TINT a_iSound, TINT a_i1, TINT a_i2);
     void SetMasterVolume(TINT a_iUnk);
@@ -469,7 +468,7 @@ public:
     // Pauses (1) or unpauses (0) the voices of the group named a_rName.
     void PauseCategory(const TPString8 &a_rName, TINT a_bPause);
 
-    // Plays front-end sound a_iSound with a volume and a pitch (fn_7F03CCBC).
+    // Plays front-end sound a_iSound with a volume and a pitch.
     // Starts sound a_iSound on a free voice (a_i0 1: also notes the time at
     // 0x1C); returns the voice, or -1.
     TINT PlayCueEx(TINT a_iSound, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fPitch, TINT a_i1, TINT a_i2, TINT a_i3);
@@ -493,7 +492,7 @@ public:
     // The index of a_pSound's sample with the same name as sample a_iIndex
     // of its first sample's bank, or -1.
     TINT FindSample(ASoundDef *a_pSound, TINT a_iIndex);
-    // Sets the music mode (fn_7F03FD24).
+    // Sets the music mode.
     void SetSpeakerMode(TINT a_iMode);
     void ShutdownFMOD();
     TBOOL InitialiseFMOD();
@@ -519,16 +518,17 @@ public:
     TINT PickSampleByWeight(ASoundDef *a_pSound, TINT a_iTrack, TINT a_iStart, TINT a_iEnd);
     // Removes a_pVoice's commands of type a_iType.
     void CancelCueEvents(ASoundVoice *a_pVoice, TINT a_iType);
-    // Make a command for a voice (fn_7F03E650 without a value, fn_7F03E728
-    // with a float, fn_7F03E810 with a position) and queue it.
+    // Make a command for a voice (ASoundManager::CreateSoundEvent without a value,
+    // ASoundManager::CreateSoundEvent with a float, ASoundManager::CreateSoundEvent with a
+    // position) and queue it.
     ASoundCommand *CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample,
                                ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
     // Adds a_pCommand to a_pVoice's commands in time order and, when the
     // first command changes, re-sorts the voice in the manager's list
     // (OpenBarnyard's AddEventToCue).
     void AddEventToCue(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand);
-    // Command handlers: stop the part (fn_7F03F9C4, through fn_7F03F9EC),
-    // set its volume, its frequency, its position.
+    // Command handlers: stop the part (ASoundManager::EventHandler_StopAudio, through
+    // ASoundManager::StopPart), set its volume, its frequency, its position.
     // Frees a channel: stops every part of the voice whose channel has the
     // lowest FMOD priority (the whole voice when it has no parts) and
     // returns that channel.

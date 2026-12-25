@@ -66,7 +66,7 @@ template <> AInputMap *&InputMapStack::Top();
 
 TDEFINE_CLASS(AInputMapManager, TObject, 0x10000, 4);
 
-// The singleton pointer is lbl_801956AC, which other units read under that
+// The singleton pointer is AInputMapManager::ms_pSingleton, which other units read under that
 // name (as AInputMapManagerView).
 template <> AInputMapManager *TSingleton<AInputMapManager>::ms_pSingleton = TNULL;
 

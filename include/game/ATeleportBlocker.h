@@ -9,7 +9,7 @@ class AEntityParams;
 // teleporting into and out of its box. Slot 34 reads the box from the
 // "AABBDimensions" property and builds a collision filter at 0x20; slot 35
 // copies the box's two corners into that filter. Its only overrides are
-// those two slots and the destructor (vtdiff.py lbl_80095A90 lbl_80054DD8).
+// those two slots and the destructor (vtdiff.py lbl_80095A90 _vt.14ANTWorldEntity).
 class ATeleportBlocker : public ANTWorldEntity {
     TDECLARE_CLASS();
 

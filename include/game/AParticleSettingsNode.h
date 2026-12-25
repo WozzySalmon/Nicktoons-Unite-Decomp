@@ -13,7 +13,7 @@
 class PProperties;
 
 // The list node of the particle manager's effect types (0x1C bytes: vtable
-// pointer at 0x18, vtable lbl_800A5530).
+// pointer at 0x18, vtable _vt.21AParticleSettingsNode).
 class AParticleSettingsNode : public TNodeList<AParticleSettingsNode>::TNode {
 public:
     virtual ~AParticleSettingsNode() {}

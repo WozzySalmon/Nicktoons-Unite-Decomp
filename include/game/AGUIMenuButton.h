@@ -7,7 +7,7 @@
 
 class AMenuFont;
 
-// What fn_7F211828 sets a text entry up from (0x28 bytes).
+// What AGUIMenuButton::Create sets a text entry up from (0x28 bytes).
 struct AGUIMenuButtonRecord {
     AGUIMenuButtonRecord()
     {
@@ -62,7 +62,7 @@ struct AGUIMenuButtonStyle {
 };
 
 // A menu entry with a text (0xF0 bytes, code in
-// game/AGUIMenuButton.cpp; vtable lbl_800A4588): the text is a T2GUITextBox at
+// game/AGUIMenuButton.cpp; vtable _vt.14AGUIMenuButton): the text is a T2GUITextBox at
 // 0x58, its style (font, sizes, colours) is at 0xC4.
 class AGUIMenuButton : public AGUIMenuEntry {
 public:

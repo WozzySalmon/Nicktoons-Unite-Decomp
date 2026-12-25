@@ -37,7 +37,7 @@ public:
     // (AZombieBase::CreateTObject).
     TSTRIPPED ANTCharEntity();
     ANTCharEntity(const TPString8 &a_rName);
-    // fn_7F080240 copies this character's vector at 0x2D0 into slot 14 and
+    // ANTCharEntity::ReturnToSafePosition copies this character's vector at 0x2D0 into slot 14 and
     // clears the motor's vector; the death zones call it on entry and exit.
     void ReturnToSafePosition();
     virtual ~ANTCharEntity(); // slot 1
@@ -53,10 +53,10 @@ public:
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual bool IsResizing(); // slot 41
     virtual TINT IsResized(); // slot 42: AProjectileFlare tests the result
-    // fn_7F080540 returns 1 (AProjectileVlad tests the slot result).
+    // ANTCharEntity::IsCharacter returns 1 (AProjectileVlad tests the slot result).
     virtual TBOOL IsCharacter(); // slot 44
     virtual TINT IsDead(); // slot 45
-    // fn_7F10AAC8 compares this slot's float result with the task's time.
+    // APlanktonSchedule::UpdateTask compares this slot's float result with the task's time.
     virtual TINT IsPlayer(); // slot 50
     virtual void GetTargetPosition(TVector4 &a_rOut); // slot 61
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
@@ -71,15 +71,15 @@ public:
     virtual TFLOAT GetAcceleration(); // slot 86: the original returns f1 (60.0f here)
     virtual TFLOAT GetDeceleration(); // slot 87: the original returns f1
     virtual TBOOL IsNearPathEnd(); // slot 88
-    // fn_7F07EB78 reads the two vectors in r4/r5 and returns a 0/1 result
+    // ANTCharEntity::CanJumpBetween reads the two vectors in r4/r5 and returns a 0/1 result
     // (AAIPathFinder's extra jump precondition).
     virtual TBOOL CanJumpBetween(const TVector4 &a_rcStart, const TVector4 &a_rcGoal); // slot 89
     virtual TBOOL CanStandOn(ANTWorldEntity *a_pOther); // slot 90: AAIMoveProbe passes the entity of a collision object
     virtual TFLOAT GetSteerTime(); // slot 91: returns 1.5f
-    virtual TINT GetMoveProbeFlags(); // slot 92: fn_7F0803CC returns the word at 0x164
+    virtual TINT GetMoveProbeFlags(); // slot 92: ANTCharEntity::GetMoveProbeFlags returns the word at 0x164
     virtual TINT GetTouchAttack(TINT); // slot 93: returns -1; ABob's maps 0x85/0x86 to 0x2B
     virtual TINT IsAttacking(); // slot 94: no caller sets r4
-    // fn_7F0803DC stores r4 at 0x174; AWeaponPhaseShift's update passes 0.
+    // ANTCharEntity::SetWeapon stores r4 at 0x174; AWeaponPhaseShift's update passes 0.
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95: returns 1
     virtual void SetScale(TFLOAT a_fScale); // slot 96
     virtual TINT IsShielding(); // slot 97: APropBreakable subtracts its result
@@ -93,16 +93,16 @@ public:
     virtual TBOOL CanBeKnockedDown(); // slot 104
     virtual TBOOL CanBeLaunched(); // slot 105
     virtual TBOOL IsKnockedBack(); // slot 106
-    virtual TINT Unk7F080474(); // slot 107: AGhost's fn_7F0D945C and AGhostGuard's override return r3
+    virtual TINT Unk7F080474(); // slot 107: AGhost's Unk7F080474 and AGhostGuard's override return r3
     virtual void SetHoverTime(TFLOAT a_fUnk); // slot 108
-    virtual void ShowPhased(TINT a_iUnk); // slot 109: fn_7F07F678 reads r4
+    virtual void ShowPhased(TINT a_iUnk); // slot 109: ANTCharEntity::ShowPhased reads r4
     virtual TFLOAT GetFollowerSize(); // slot 110
     virtual TINT CanBeControlled(); // slot 111: the original returns 1
-    // Slot 112: fn_7F07B414 passes 1 and the other entity, or 0 and TNULL;
+    // Slot 112: ANTCharEntity::HandleMessage passes 1 and the other entity, or 0 and TNULL;
     // AEnemy and AGhost pass r5 on untouched.
     virtual void SetControlled(TINT a_iOn, TObject *a_pOther); // slot 112
     virtual void PossessedAttack(); // slot 113
-    // fn_7F10AAC8 compares this slot's float result with the task's time.
+    // APlanktonSchedule::UpdateTask compares this slot's float result with the task's time.
     virtual void PossessedChargeAttack(TINT a_iUnk); // slot 114: returns nothing (the overrides leave f1 alone)
     virtual TFLOAT GetChargeTime(); // slot 115
     virtual TBOOL AttackDrawsHelp(); // slot 116: returns 1
@@ -115,7 +115,7 @@ public:
     virtual void *GetLifeStep(); // slot 123
     virtual TFLOAT Unk7F0804E0(); // slot 124
     virtual TFLOAT Unk7F0804EC(); // slot 125
-    // fn_7F07BE88 writes a four-float vector through r5 (the state in r4
+    // ANTCharEntity::GetTurnSettings writes a four-float vector through r5 (the state in r4
     // selects which of two colour tables to copy); AGhostPirate's slot-126
     // override reads both.
     virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
@@ -127,15 +127,15 @@ public:
     virtual void UpdateJumpStates(TFLOAT a_fDeltaTime); // slot 131
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133 (ANTCharEntity::PlayStateAnimation reads r4)
-    virtual void *CreateBehaviour(); // slot 134: fn_7F0F7988 returns the new behaviour
+    virtual void *CreateBehaviour(); // slot 134: AGhostRat::CreateBehaviour returns the new behaviour
     virtual void *CreateMotor(); // slot 135
     virtual void CreateSchedule(); // slot 136
     virtual void *CreateActorComponent(); // slot 137
-    virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138: fn_7F07B334 passes the breakpoint (r4) and an entry's word at 0xC (r5); the enemies (APhaseSoldier too) read the frame from r5
+    virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138: ANTCharEntity::HandleAnimationEvents passes the breakpoint (r4) and an entry's word at 0xC (r5); the enemies (APhaseSoldier too) read the frame from r5
     virtual void OnEntityBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 139
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
-    // AGhostRat's override fn_7F0F7D64 tests r4, and its schedule passes 0
+    // AGhostRat's override AGhostRat::SetPhasedOut tests r4, and its schedule passes 0
     // or 1; the base declaration must have that argument.
     virtual void SetPhasedOut(TINT a_iUnk); // slot 142
     virtual TINT Unk7F080548(); // slot 143
@@ -143,7 +143,7 @@ public:
     void StartHitFlash();
     // Moves by a_rcMove against the world: returns the move made, writes the
     // new position to a_rvPosition and the hits to a_pHits when it is not
-    // TNULL (AGndMotorComponent's AGndMotorComponent::UpdatePlayerVelocity passes TNULL once).
+    // TNULL (AGndMotorComponent's UpdatePlayerVelocity passes TNULL once).
     TVector4 MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition, ACharCollisionHits *a_pHits);
     // The slide along the walls hit by a_rvMove from a_rcStart (up to 10
     // normals); returns whether a move is left.
@@ -161,7 +161,8 @@ public:
     // Samples the trail a_iIndex (the slot-11 update calls it).
     void UpdateTrail(TINT a_iIndex, TFLOAT a_fDeltaTime);
     void ReturnToIdle(TINT a_iForce);
-    // The animation listener at 0x210 calls this (fn_7F07F624 connects it).
+    // The animation listener at 0x210 calls this (ANTCharEntity::ConnectAnimationEvents connects
+    // it).
     static TBOOL AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
     TBOOL HandleAnimationEvents(AAnimationBreakpoint *a_pBreakpoint, class AAnimationEventsView *a_pList);
 
@@ -251,7 +252,7 @@ public:
     TINT m_iJumpCut;          // 0x2B0
     TINT m_iPossessed;          // 0x2B4: blocks AGhostRat's interrupt
     // The entity whose component list AGiantClam walks (its TObject
-    // subobject is at +0x18); main's padding covered 0x2B8..0x2CF.
+    // subobject is at +0x18).
     TObject *m_pPossessor;      // 0x2B8
     TINT m_iUnk2BC;          // 0x2BC
     TINT m_iTargetBone;          // 0x2C0: Goddard copies a bone index here

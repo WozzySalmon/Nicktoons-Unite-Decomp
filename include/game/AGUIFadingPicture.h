@@ -4,7 +4,7 @@
 #include "game/AGUIFader.h"
 #include "game/ALoadingScreenState.h"
 
-// A picture element (0x124 bytes, constructor fn_7F20E260, code in
+// A picture element (0x124 bytes, constructor AGUIFadingPicture::AGUIFadingPicture, code in
 // game/AGUIFadingPicture.cpp): a colour and alpha animation (AGUIFader) that
 // passes everything to its picture, a T2GUIRectangle at 0xB4.
 class AGUIFadingPicture : public AGUIFader {

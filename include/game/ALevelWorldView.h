@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// Placeholder for the object whose pointer is at g_pLevelWorld. Only its
+// The object g_pLevelWorld points to. Only its
 // first word, used by ANickToonsWorldState's trigger cleanup, is known.
 class ALevelWorldView {
 public:

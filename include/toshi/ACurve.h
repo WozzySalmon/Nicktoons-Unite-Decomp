@@ -5,7 +5,7 @@
 
 // A curve through four control points (0x4C bytes) that keeps its length and
 // 1 / length; game/ASBL1BoulderChaseState.cpp uses it. The evaluation and the length
-// (TMath::HermitePosition, fn_7F29015C, with a basis matrix) are in
+// (TMath::HermitePosition, TMath::HermiteLength, with a basis matrix) are in
 // toshi/TMath.cpp. Not in the other Toshi games: the names are made up.
 // The code is in src/toshi/ACurve.cpp.
 class ACurve {

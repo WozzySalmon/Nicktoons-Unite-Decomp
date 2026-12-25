@@ -4,8 +4,9 @@
 #include "game/ADoomsdayTrooperShielded.h"
 
 // A 0x610-byte shielded Doomsday trooper ("underwater"). Its vtable is
-// lbl_800634B8 for TObject, lbl_80062F10 for the entity chain; the only
-// slot that differs from ADoomsdayTrooperShielded is slot 145 (returns 9).
+// _vt.26ADoomsdayTrooperShieldedUW.12TUnk7F0BC9B8 for TObject, _vt.26ADoomsdayTrooperShieldedUW for
+// the entity chain; the only slot that differs from ADoomsdayTrooperShielded is slot 145 (returns
+// 9).
 class ADoomsdayTrooperShieldedUW : public ADoomsdayTrooperShielded {
 public:
 

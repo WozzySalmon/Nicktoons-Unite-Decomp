@@ -3,8 +3,8 @@
 
 #include "game/ABossBarHudElement.h"
 
-// The 0xB8-byte walk-bar element fn_7F01F154 constructs in place at the
-// end of a boss's constructor. Its vtable is lbl_80047540. It derives
+// The 0xB8-byte walk-bar element AWalkerBossBar::AWalkerBossBar constructs in place at the
+// end of a boss's constructor. Its vtable is _vt.14AWalkerBossBar. It derives
 // from ABossBarHudElement (the same 17-slot base as ASandyHudBar); the code is
 // in game/ACamera.cpp.
 class AWalkerBossBar : public ABossBarHudElement {

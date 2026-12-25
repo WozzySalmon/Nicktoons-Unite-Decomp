@@ -49,7 +49,7 @@ class AGhostPirateSchedule : public AGhostSchedule {
 
 public:
     AGhostPirateSchedule();
-    
+
     virtual void *GetScheduleData(TINT a_iUnk); // slot 11
     virtual void OnTaskFailed(TINT a_iUnk); // slot 14
     virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk); // slot 15

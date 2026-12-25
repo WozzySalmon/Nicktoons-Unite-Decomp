@@ -8,10 +8,10 @@ class AGhostRatBehaviour;
 class ANTCharEntity;
 
 // The ghost rat (0x430 bytes, align 16; TClass parent AEnemy). Its main
-// vtable is lbl_8006B850, the ATriggerUtil base's is lbl_8006B830 and its
-// TObject vtable is lbl_8006BDF0. An ANTEntityComponent owner pointer points
+// vtable is _vt.9AGhostRat, the ATriggerUtil base's is _vt.9AGhostRat.12ATriggerUtil and its
+// TObject vtable is _vt.9AGhostRat.7TObject. An ANTEntityComponent owner pointer points
 // at the AEnemy part (+0x10); the ghost it chases is kept at +0x400 (the
-// schedule reads that object's translation, fn_7F0F7E94 too). The code is in
+// schedule reads that object's translation, AGhostRat::CanSteal too). The code is in
 // src/game/AGhostRat.cpp.
 class AGhostRat : public AEnemy {
 public:

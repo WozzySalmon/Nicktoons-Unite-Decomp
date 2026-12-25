@@ -185,4 +185,3 @@ void APhaseSoldierSummon::SetEffectOpacity(TFLOAT a_fUnk)
     m_pModel->SetOpacity(a_fUnk);
     m_oGroundParticle.SetAlpha(a_fUnk);
 }
-

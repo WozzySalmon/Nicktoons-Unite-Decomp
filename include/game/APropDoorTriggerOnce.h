@@ -5,7 +5,7 @@
 
 // A door trigger that adds no data of its own to APropDoor (0x1a0 bytes).
 // It overrides the destructor, slot 32 (an empty function) and slot 43
-// (which calls APropDoor's fn_7F13F9B4). The code is in
+// (which calls APropDoor's Close). The code is in
 // src/game/APropDoorTriggerOnce.cpp.
 class APropDoorTriggerOnce : public APropDoor {
     TDECLARE_CLASS();

@@ -27,7 +27,7 @@ public:
     static const TINT MAX_CLIP_DEPTH = 32;
 
     // The stack of absolute clip rectangles. Top's code is in the unit that
-    // also holds AGUIDisplayContext (fn_7F034538), not in this one.
+    // also holds AGUIDisplayContext (TGUIDisplayContext::ClipStack::Top), not in this one.
     struct ClipStack {
         ClipStack() : m_iTop(0) {}
 

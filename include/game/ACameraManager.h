@@ -5,7 +5,7 @@
 #include "toshi/TSingleton.h"
 #include "toshi/TString8.h"
 
-// The camera manager, at AApplication+0x34 (lbl_80195670 holds it). Kept
+// The camera manager, at AApplication+0x34 (ACameraManager::ms_pSingleton holds it). Kept
 // out of AApplication.h so ACameraHelper can use it without pulling in
 // <new> (its .rodata has no "bad_alloc").
 class AFreeCamera;

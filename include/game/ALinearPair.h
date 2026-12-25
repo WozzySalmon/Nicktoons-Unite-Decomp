@@ -5,9 +5,9 @@
 
 // A pair of animated values (0x14 bytes): two values at 0 and 4, its vtable
 // pointer at 8 and two speeds at 0xC and 0x10. The base object's vtable
-// lbl_800A06E0 has the inline destructor fn_7F1F69F0 in slot 1,
-// __pure_virtual in slot 2 and fn_7F1F69DC in slot 3. The derived object's
-// vtable is lbl_800A07C8, with fn_7F1F6ED4 in slot 2. The code is in
+// _vt.13AAnimatedPair has the inline destructor AAnimatedPair::~AAnimatedPair in slot 1,
+// __pure_virtual in slot 2 and AAnimatedPair::Reset in slot 3. The derived object's
+// vtable is lbl_800A07C8, with ALinearPair::Update in slot 2. The code is in
 // game/AAnimatedPair.cpp and game/ALinearPair.cpp.
 class AAnimatedPair {
 public:

@@ -14,8 +14,8 @@ class T2GUITextBox;
 class T2GUIFont;
 
 // The counter-HUD object that the pointer at 0x801959B8 (0x60 of the state
-// in lbl_80195958) points to. Its functions
-// are named after their addresses; ATriggerCounter's slot 43 calls them.
+// in ANickToonsWorldState::ms_pSingleton) points to.
+// ATriggerCounter's slot 43 calls its functions.
 class ACounterHudElement : public AHudElement {
 public:
     ACounterHudElement();

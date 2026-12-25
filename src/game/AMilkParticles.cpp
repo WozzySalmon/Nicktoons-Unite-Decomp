@@ -5,7 +5,8 @@
 #include "game/ASplashParticlesInline.h"
 #include "toshi/TMath.h"
 
-// The effect (constructor fn_7F2204E4, vtable lbl_800A57A8, 0x1C0 bytes).
+// The effect (constructor AMilkParticles::AMilkParticles, vtable _vt.14AMilkParticles, 0x1C0
+// bytes).
 class AMilkParticles : public ASplashParticles {
 public:
     AMilkParticles();

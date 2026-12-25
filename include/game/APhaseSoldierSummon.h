@@ -7,10 +7,11 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
-// Placeholder for the summon helper owned by APhaseSoldier at +0x410. Its unit
-// is game/APhaseSoldierSummon.cpp; its constructor is fn_7F1E7180 and its destructor
-// fn_7F1E73E8. The state word at 0x150 drives the summon phases; 0x158 is its
-// owner. Only the fields and calls APhaseSoldier needs are declared here.
+// The summon helper owned by APhaseSoldier at +0x410. Its unit
+// is game/APhaseSoldierSummon.cpp; its constructor is APhaseSoldierSummon::APhaseSoldierSummon and
+// its destructor APhaseSoldierSummon::~APhaseSoldierSummon. The state word at 0x150 drives the
+// summon phases; 0x158 is its owner. Only the fields and calls APhaseSoldier needs are declared
+// here.
 class ANTWorldEntity;
 class ANamedAnimation;
 

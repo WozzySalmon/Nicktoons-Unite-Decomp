@@ -11,8 +11,7 @@
 // string: Crocker's energy blast. It keeps five counted models, a small
 // trajectory object at 0x50 and a list of the characters it has hit at 0xAC.
 // The code is in src/game/AProjectileCrockerToyBlast.cpp. The virtual
-// functions keep AProjectile's slot names; the other functions keep the
-// names of their addresses.
+// functions keep AProjectile's slot names.
 class AProjectileCrockerToyBlast : public AProjectile {
     TDECLARE_CLASS();
 

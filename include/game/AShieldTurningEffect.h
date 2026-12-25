@@ -17,7 +17,7 @@ public:
     void Start(const TVector4 &a_rcVec);
     void Stop();
     void SetPosition(const TVector4 &a_rcVec);
-    ~AShieldTurningEffect(); // fn_7F1EE5F0
+    ~AShieldTurningEffect();
     void SetPhase(TINT a_iUnk);
     void Update(TFLOAT a_fUnk);
 
@@ -34,9 +34,9 @@ public:
     static const TFLOAT ms_aafDirections[3][2][4];
 
 private:
-    // fn_7F1EE820: turns the model to the next direction of the pair.
+    // Turns the model to the next direction of the pair.
     void TurnToNextDirection();
-    // fn_7F1EE8F8: the model's transparency from the time.
+    // The model's transparency from the time.
     TFLOAT GetOpacity();
 };
 

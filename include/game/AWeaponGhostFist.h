@@ -42,7 +42,7 @@ class AWeaponGhostFist : public AWeapon {
     TDECLARE_CLASS();
 
 public:
-    AWeaponGhostFist(); // fn_7F1933B4
+    AWeaponGhostFist();
     virtual ~AWeaponGhostFist();
 
     virtual TINT GetWeaponType(); // returns 0
@@ -72,7 +72,7 @@ public:
 
 // Free function in other units.
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
-// cosf also reads a second float (r4): ADeathZone's fn_7F15F584
+// cosf also reads a second float (r4): ADeathZone's UpdateVictim
 // passes the doubled time step there.
 TFLOAT cosf(TFLOAT a_fValue, TFLOAT a_fUnk) __asm__("cosf");
 extern const TFLOAT g_fPi;

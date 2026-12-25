@@ -19,8 +19,8 @@ class AParticleEmitter;
 // The question-mark prop (0x230 bytes, aligned to 16): it is the floating
 // "?" over the player when the game is showing a tutorial hint. Its code is
 // in src/game/APropTutorial.cpp. The overrides are the slots tools/vtdiff.py
-// prints for lbl_80079398 against AWorldPropAnimated's lbl_8007A1A8; slot
-// 34's function is also ATriggerUtil's slot 2 (lbl_80079378).
+// prints for _vt.13APropTutorial against AWorldPropAnimated's _vt.18AWorldPropAnimated; slot
+// 34's function is also ATriggerUtil's slot 2 (_vt.13APropTutorial.12ATriggerUtil).
 class APropTutorial : public AWorldPropAnimated {
     TDECLARE_CLASS();
 

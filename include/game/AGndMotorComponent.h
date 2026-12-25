@@ -19,8 +19,7 @@ extern TFLOAT g_fGroundSkin __asm__("g_fGroundSkin");
 // ANTWorldEntity, ANTEntityComponent's m_pUnk0C) on the ground, with a
 // velocity (0x30), gravity and the AI's walk, jump and fly goals. de Blob's
 // AGndMotorComponent (OpenToshi) is a relative with another layout. The
-// code is in src/game/AGndMotorComponent.cpp; the functions not written yet keep
-// their addresses' names. The inline virtual functions are emitted after
+// code is in src/game/AGndMotorComponent.cpp. The inline virtual functions are emitted after
 // the unit's static initialiser in the order of their definitions below.
 class AGndMotorComponent : public AMotorComponent {
     TDECLARE_CLASS();
@@ -91,7 +90,7 @@ public:
     virtual TINT WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime);
 
     // Pushes the owner out of an entity it overlaps, along the axis of the
-    // smallest overlap, then tries the spots around it (fn_7F0B6D54).
+    // smallest overlap, then tries the spots around it (AGndMotorComponent::TrySpotAround).
     void PushOutOfEntity();
     // Tries the next spot around the owner (a_riTry counts the tries: 16
     // directions on 6 rings); -1 once the owner has been moved there.
@@ -100,8 +99,9 @@ public:
     void UpdateAIVelocity(TFLOAT a_fDeltaTime);
     // Moves the owner to a_rcPosition; a move in X/Z turns m_vMoveDirection that way.
     void MoveOwnerTo(const TVector4 &a_rcPosition);
-    // The owner's AI behaviour picks AGndMotorComponent::UpdateAIVelocity or AGndMotorComponent::UpdatePlayerVelocity (fn_7F0B8FF8
-    // passes its delta time on).
+    // The owner's AI behaviour picks AGndMotorComponent::UpdateAIVelocity or
+    // AGndMotorComponent::UpdatePlayerVelocity (AGndMotorComponent::UpdateMovement passes its delta
+    // time on).
     void UpdateWalk(TFLOAT a_fDeltaTime);
     // Follows the jump curve m_oJump while it runs.
     void UpdateJumpCurve(TFLOAT a_fDeltaTime);

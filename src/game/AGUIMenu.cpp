@@ -542,4 +542,3 @@ void AGUIMenu::SetSubtitle(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a
     m_pSubtitleHolder->m_uiFlags |= 1;
     m_pTitle->AddChildTail(m_pSubtitleHolder);
 }
-

@@ -10,8 +10,8 @@ class AModelInstance;
 class ANamedAnimation;
 
 // AShield (0x180 bytes), the parent of the shields in this part of the
-// game. Its main vtable, lbl_8009CC90, differs from
-// ANTWorldEntityAnimated's (lbl_80055178) in slots 1, 11, 14, 22, 33 and
+// game. Its main vtable, _vt.7AShield, differs from
+// ANTWorldEntityAnimated's (_vt.22ANTWorldEntityAnimated) in slots 1, 11, 14, 22, 33 and
 // 66, and adds six slots at 81-86 (tools/vtdiff.py). Only the members
 // read by game/AShieldCrockerValve.cpp and game/AShieldInvulnerability.cpp
 // are named.
@@ -20,13 +20,13 @@ class AShield : public ANTWorldEntityAnimated {
 
 public:
     AShield();
-    // The shields' constructors call this base constructor (fn_7F1EC170)
+    // The shields' constructors call this base constructor
     // with their pooled name (passed on to ANTWorldEntityAnimated's
     // constructor), the glow effect's name, the value kept at 0x160 and the
     // float kept at 0x174.
     AShield(const TPString8 &a_rName, const TString8 &a_rEffectName, void *a_pOwner,
             TFLOAT a_fUnk);
-    ~AShield(); // slot 1: fn_7F1EC6D8 (renamed _._7AShield)
+    ~AShield(); // slot 1: AShield::~AShield (renamed _._7AShield)
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
@@ -42,11 +42,11 @@ public:
     virtual void SetPhase(TINT a_iUnk); // slot 84
     // AProjectileAirBlastGrenade tests the result of this slot.
     virtual TBOOL GetPhase(); // slot 85
-    // Returns m_iShieldUp (fn_7F1ED4DC).
+    // Returns m_iShieldUp.
     virtual TBOOL IsUp(); // slot 86
 
     // Looks for one of the three effects at 0x150, by a word at its 0x14 or
-    // by its byte at 0x8 (fn_7F1ED224 and fn_7F1ED1F8).
+    // by its byte at 0x8 (AShield::HasEffectFor and AShield::FindFreeEffect).
     TBOOL HasEffectFor(void *a_pUnk);
     AShieldEffect *FindFreeEffect();
 

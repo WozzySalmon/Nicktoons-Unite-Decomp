@@ -7,8 +7,8 @@ class AShieldPopper;
 class TPString8;
 class TVector4;
 
-// APopper (0x420 bytes), parent AEnemy. Its main vtable is lbl_8006E750,
-// its TObject vtable lbl_8006ECF0 and its ATriggerUtil table lbl_8006E730.
+// APopper (0x420 bytes), parent AEnemy. Its main vtable is _vt.7APopper,
+// its TObject vtable _vt.7APopper.7TObject and its ATriggerUtil table _vt.7APopper.12ATriggerUtil.
 // The code is in src/game/APopper.cpp.
 class APopper : public AEnemy {
     TDECLARE_CLASS();

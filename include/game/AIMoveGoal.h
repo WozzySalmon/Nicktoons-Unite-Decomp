@@ -6,8 +6,8 @@
 // OpenToshi's AIMoveGoal_t, 0x30 bytes in this game: 0x2C bytes of members
 // aligned to 16. Assignments (bitwise) copy all 0x30 bytes
 // (AAINavigator::AttemptSteer); a copy construction copies the members only
-// (AAISteer::AttemptSteer). Reset is fn_7F1AD0C4 and the empty GetGoal copy
-// is fn_7F1AD0C0.
+// (AAISteer::AttemptSteer). Reset is AIMoveGoal_t::Reset and the empty GetGoal copy
+// is AIMoveGoal_t::GetGoal.
 struct __attribute__((aligned(16))) AIMoveGoal_t {
     const TVector4 &GetGoal() const;
     void Reset();

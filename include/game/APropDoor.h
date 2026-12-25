@@ -6,8 +6,8 @@
 class ANamedAnimation;
 
 // A door (0x1A0 bytes). Its unit is game/APropDoor.cpp. Its main vtable is
-// lbl_8007A940: the slots below are the ones whose function differs from
-// AWorldPropAnimated's (tools/vtdecl.py); slot 43 is pure. lbl_8007A920 is
+// _vt.9APropDoor: the slots below are the ones whose function differs from
+// AWorldPropAnimated's (tools/vtdecl.py); slot 43 is pure. _vt.9APropDoor.12ATriggerUtil is
 // its table for ATriggerUtil (the destructor and slot 34's function).
 class APropDoor : public AWorldPropAnimated {
     TDECLARE_CLASS();
@@ -26,7 +26,7 @@ public:
     void Open();
     void Close();
     void CloseAtOnce();
-    void PlayDoorAnimation(const TPString8 &a_rName); // fn_7F1404B4 passes a pooled string
+    void PlayDoorAnimation(const TPString8 &a_rName); // APropDoorHold::OnTriggered passes a pooled string
     void FinishDoorAnimation();
     void CreateAnimations();
     TFLOAT UnkStripped1() TSTRIPPED;

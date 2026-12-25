@@ -63,7 +63,7 @@ public:
 class ACollisionModelInstance;
 class ACollisionModelView {
 public:
-    // The model's collision mesh (fn_7F06741C).
+    // The model's collision mesh.
     TModelCollisionData *GetCollisionData() __asm__("GetCollisionData__15ACollisionModel");
     // The searches of one mesh (OPCODE unit): the list is the one being
     // searched, then the caller's arguments.
@@ -77,13 +77,13 @@ public:
 };
 
 // The 0x94-byte collision set built by __18ACollisionModelSet; its only virtual
-// function (vtable pointer at +0x90) is the destructor, fn_7F06745C.
+// function (vtable pointer at +0x90) is the destructor, ACollisionModelSet::~ACollisionModelSet.
 class ACollisionModelSet {
 public:
     ACollisionModelSet();
     void Create(TModel *a_pModel) __asm__("Create__18ACollisionModelSetP6TModel");
     TINT Size();
-    virtual ~ACollisionModelSet(); // fn_7F06745C
+    virtual ~ACollisionModelSet();
     // The mesh array's address, as an inline (the searches add the offset of
     // the mesh to it).
     ACollisionModelView **GetMeshes() { return m_apMeshes; }
@@ -93,9 +93,9 @@ public:
     TINT m_iFirstMesh;               // 0x8C
 };
 
-// The 0x10-byte list built by fn_7F067DE0. Its set's meshes are searched by
-// the functions below, which add up their meshes' answers (ACollisionModel::CollideRay and
-// the others are the meshes' own searches, in the OPCODE unit).
+// The 0x10-byte list built by ACollisionModelInstance::ACollisionModelInstance. Its set's meshes
+// are searched by the functions below, which add up their meshes' answers
+// (ACollisionModel::CollideRay and the others are the meshes' own searches, in the OPCODE unit).
 class ACollisionModelInstance : public T2GenericDList::Node {
 public:
     ACollisionModelInstance();
@@ -119,8 +119,8 @@ public:
 
 
 // ACameraCollisionEdge's filter. It declares no destructor: the one the
-// compiler writes (fn_7F06FA48, in its vtable lbl_80052B78) only calls the
-// base destructor.
+// compiler writes (ACameraCollisionObject::~ACameraCollisionObject, in its vtable lbl_80052B78)
+// only calls the base destructor.
 class ACameraCollisionObject : public ACollisionObject {
 public:
     ACameraCollisionObject(TObject *a_pOwner, TINT a_iUnk)

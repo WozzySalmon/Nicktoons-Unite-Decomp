@@ -3,8 +3,8 @@
 
 #include "game/T2GUIElement.h"
 
-// The GUI element made by fn_7F2AE338 (0x60 bytes). fn_7F2AE338 calls
-// T2GUIElement's constructor (fn_7F2AC23C) and overwrites the vptr at 0x48,
+// The GUI element made by T2GUIPolygon::T2GUIPolygon (0x60 bytes). T2GUIPolygon::T2GUIPolygon calls
+// T2GUIElement's constructor (T2GUIElement::T2GUIElement) and overwrites the vptr at 0x48,
 // so this derives from T2GUIElement.
 class T2GUIPolygon : public T2GUIElement {
 public:

@@ -447,4 +447,3 @@ TBOOL AGhostBehaviour::CanPossess(void *a_pEntity)
 }
 
 TFLOAT AGhostBehaviour::StrippedNegOne() { return -1.0f; }
-

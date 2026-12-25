@@ -9,8 +9,8 @@ class AMissileEffect;
 class ATeamFunctorView;
 
 // Timmy's Cleft the Boy Chin Wonder weapon (0x48 bytes, constructor
-// fn_7F18D708 made by ATimmy): the "timmychin" model, a shot helper, and
-// four trail effects ("fx_ttchintrail") shown for a moment after each of
+// AWeaponCleftBoyWonder::AWeaponCleftBoyWonder made by ATimmy): the "timmychin" model, a shot
+// helper, and four trail effects ("fx_ttchintrail") shown for a moment after each of
 // the attacks (the two combo hits, the slam and the chin shot). Its unit is
 // src/game/AWeaponCleftBoyWonder.cpp.
 class AWeaponCleftBoyWonder : public ATimmyWeapon {

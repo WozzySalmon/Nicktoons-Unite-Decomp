@@ -190,8 +190,8 @@ public:
 class AGUIPicture : public AGUIFaderView {
 public:
     AGUIPicture() __asm__("__11AGUIPicture");
-    // Set the size and the texture section of the picture (fn_7F038D1C,
-    // fn_7F038D40); the picture is the T2GUIRectangle member at 0x58.
+    // Set the size and the texture section of the picture (AGUIPicture::SetSize,
+    // AGUIPicture::SetSection); the picture is the T2GUIRectangle member at 0x58.
     void SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("SetSize__11AGUIPictureff");
     void SetSection(class T2GUITextureSection *a_pSection) __asm__("SetSection__11AGUIPictureP19T2GUITextureSection");
     class T2GUIRectangle *GetPicture() { return (class T2GUIRectangle *)((TUINT8 *)this + 0x58); }
@@ -210,7 +210,7 @@ public:
 #include "game/AInGameHud.h"
 
 // "Plankton" (the string in this unit): the walk-bar derived class whose
-// constructor is fn_7F01CAE0. It changes only its destructor.
+// constructor is APlanktonWalkBar::APlanktonWalkBar. It changes only its destructor.
 class APlanktonWalkBar : public AWalkBarHudElement {
 public:
     APlanktonWalkBar(void *a_pUnk);
@@ -218,7 +218,7 @@ public:
 };
 
 // "ScrewBit"/"WireBit": the HUD element with seven GUI elements and a
-// listener, whose constructor is fn_7F01CC28.
+// listener, whose constructor is AScrewHudElement::AScrewHudElement.
 class AScrewHudElement : public AHudElement {
 public:
     AScrewHudElement();
@@ -245,7 +245,7 @@ public:
     AGUIMaterialPicture *m_pWire;      // 0x44
 };
 
-// The single-GUI-element HUD element built by fn_7F01D234.
+// The single-GUI-element HUD element built by ACharacterHudElement::ACharacterHudElement.
 class ACharacterHudElement : public AHudElement {
 public:
     ACharacterHudElement(TINT a_i0, AHudPair a_oPos, AHudPair a_oSize,
@@ -275,7 +275,7 @@ public:
     ACharacterHud *m_pElement; // 0x18
 };
 
-// The HUD element built by fn_7F01D5E0, with a listener and one GUI element.
+// The HUD element built by ALivesHudElement::ALivesHudElement, with a listener and one GUI element.
 class ALivesHudElement : public AHudElement {
 public:
     ALivesHudElement(TVector2 a_vPosition, TFLOAT a_fWidth, TFLOAT a_fHeight);
@@ -311,7 +311,7 @@ public:
     TINT m_iBottom;      // 0x14
 };
 
-// The overlay-shadow HUD element built by fn_7F01DBCC.
+// The overlay-shadow HUD element built by APlayerMarkerHudElement::APlayerMarkerHudElement.
 class APlayerMarkerHudElement : public AHudElement {
 public:
     APlayerMarkerHudElement(TINT a_iUnk);
@@ -365,7 +365,7 @@ public:
     class ALargeFont *m_pFont; // 0x58
 };
 
-// "Vlad": the walk-bar derived class built by fn_7F01F00C.
+// "Vlad": the walk-bar derived class built by AVladWalkBar::AVladWalkBar.
 class AVladWalkBar : public AWalkBarHudElement {
 public:
     AVladWalkBar(void *a_pUnk);

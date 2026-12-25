@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// The 8-byte stack object Unk07 (fn_7F2BA1AC) passes to TGenericEmitter::Throw.
+// The 8-byte stack object Unk07 (TRenderGCInterface::EndScene) passes to TGenericEmitter::Throw.
 struct TEndSceneEvent {
     TUINT8 m_aUnk[8];
 };

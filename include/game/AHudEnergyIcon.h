@@ -7,7 +7,7 @@ class ANTCharEntity;
 class APlayerEntity;
 
 // Another character's icon of AHudIcon (0xDC bytes, constructor
-// fn_7F20B0CC, code in game/AHudEnergyIcon.cpp; vtable lbl_800A3950).
+// AHudEnergyIcon::AHudEnergyIcon, code in game/AHudEnergyIcon.cpp; vtable _vt.14AHudEnergyIcon).
 class AHudEnergyIcon : public AHudIcon {
 public:
     AHudEnergyIcon(ANTCharEntity *a_pOwner, const TCHAR *a_szName, TINT a_iIndex);

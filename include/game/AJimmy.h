@@ -14,7 +14,7 @@ class ASSeq;
 // _vt.6AJimmy (APlayerEntity's with the overrides below) and its TObject
 // vtable _vt.6AJimmy.7TObject. The overrides keep the names and argument
 // types of the slots in the parent headers (tools/vtdiff.py _vt.6AJimmy
-// lbl_80058B28); the ones not written yet keep their addresses' names.
+// lbl_80058B28).
 // m_iUnk174 is the weapon in hand: 0 the air blaster, 1 the shrink gun, 2
 // the quarter-back gear, 3 the flare gun.
 class AJimmy : public APlayerEntity {

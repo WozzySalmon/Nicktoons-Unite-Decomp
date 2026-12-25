@@ -20,13 +20,12 @@ public:
 };
 
 // One of the actors of the mini-games (0x4C0 bytes, 16-aligned). Its code is in
-// src/game/AActorTokenMiniGame.cpp. Its main vtable is lbl_800914F8 at 0x14,
-// its ATriggerUtil vtable lbl_800914D8 at 0x154 and its TObject vtable
-// lbl_80091808 at 0x18. The declarations below are tools/vtdecl.py's output
-// for lbl_800914F8 against lbl_8007A1A8: overrides keep the shared headers'
-// names, and the new slots 84-96 keep their functions' address names (no
-// Toshi decomp or string here names them). Slot 31's return type and two
-// arguments are taken from the identical code of fn_7F07DA60 (ANTCharEntity's
+// src/game/AActorTokenMiniGame.cpp. Its main vtable is _vt.19AActorTokenMiniGame at 0x14,
+// its ATriggerUtil vtable _vt.19AActorTokenMiniGame.12ATriggerUtil at 0x154 and its TObject vtable
+// _vt.19AActorTokenMiniGame.7TObject at 0x18. The declarations below are tools/vtdecl.py's output
+// for _vt.19AActorTokenMiniGame against _vt.18AWorldPropAnimated: overrides keep the shared
+// headers' names, and slots 84-96 are new. Slot 31's return type and two
+// arguments are taken from the identical code of ANTCharEntity::GetReactionForce (ANTCharEntity's
 // override in the same slot): r3 is the hidden return pointer, r4 this, r5/r6
 // the arguments.
 class AActorTokenMiniGame : public AWorldPropAnimated {
@@ -35,7 +34,7 @@ class AActorTokenMiniGame : public AWorldPropAnimated {
 public:
     AActorTokenMiniGame();
     AActorTokenMiniGame(const TPString8 &a_rName);
-    virtual ~AActorTokenMiniGame(); // slot 1: fn_7F1A157C
+    virtual ~AActorTokenMiniGame(); // slot 1
 
     void ResetTalk();
     void ShowDialog(TINT a_iString, TINT a_iUnk);

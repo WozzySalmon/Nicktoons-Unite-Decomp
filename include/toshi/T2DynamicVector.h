@@ -12,7 +12,7 @@ class TClass;
 
 // Toshi's growable array. The field layout is OpenBarnyard's: the element count
 // at 0x8 and the element pointer at 0x10 match every copy of Clear() in the game
-// (fn_7F0060E8 destroys TString8s, 12 bytes each). Unlike OpenBarnyard, the
+// (T2DynamicVector<TString8>::Clear destroys TString8s, 12 bytes each). Unlike OpenBarnyard, the
 // template has a virtual destructor: its vtable pointer is at 0x14, after the
 // base class's data, so the object is 0x18 bytes (the TString8
 // version's destructor, in game/AModelViewState.cpp, stores the vtable
@@ -40,7 +40,7 @@ public:
     // Opens a gap of a_iCount elements at a_iIndex (growing if needed). The
     // name is unknown.
     void InsertGap(TINT a_iIndex, TINT a_iCount, TINT a_iElementSize);
-    // Pushes a 4-byte element (fn_7F240244): grows by 1, copies 4 bytes,
+    // Pushes a 4-byte element: grows by 1, copies 4 bytes,
     // increments count.
     void PushValue(void *a_pValue);
 

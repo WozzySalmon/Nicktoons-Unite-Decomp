@@ -101,7 +101,7 @@ public:
     // the owner's 0x84), else 1.
     TINT GetMoveState();
 
-    AAIScheduleManager *m_pManager; // 0x18: the schedule manager (fn_7F1C2810)
+    AAIScheduleManager *m_pManager; // 0x18: the schedule manager (AAIScheduleManager::AAIScheduleManager)
     TINT m_iRunning;          // 0x1C: TTRUE while a schedule runs
     class AAIBehaviour *m_pBehaviour; // 0x20: the behaviour that runs this schedule
     class AAINavigator *m_pNavigator; // 0x24: the owner's navigator

@@ -1,10 +1,10 @@
 #ifndef GAME_AFOLLOWEREFFECTMANAGER_H
 #define GAME_AFOLLOWEREFFECTMANAGER_H
 
-// Placeholder for the object whose pointer is at g_pFollowerEffectManager.
+// The object g_pFollowerEffectManager points to.
 // ABoxGhost registers itself with it when bit 4 of its 0xB8 byte is set and
 // takes it out again when that bit is cleared. Only the two functions it calls
-// are declared, with their addresses' names.
+// are declared.
 #include "toshi/Defines.h"
 #include "game/AEntityFollowParticle.h"
 

@@ -13,7 +13,7 @@ public:
     AActor();
     virtual ~AActor();
 
-    // Slots 6 and 11 of the main vtable (lbl_8008E6D0).
+    // Slots 6 and 11 of the main vtable (_vt.6AActor).
     virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor);
     virtual void Tick(TFLOAT a_fDeltaTime);
 

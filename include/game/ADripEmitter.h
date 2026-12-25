@@ -7,9 +7,9 @@
 // A world entity (0x100 bytes, alignment 16) that drops a particle system at
 // its position from time to time. It reads "InitSpeed", "Gravity",
 // "Friction", "MinDripTime", "MaxDripTime", "MinSize", "MaxSize", "StartOn"
-// and "Type" in slot 34. The class's main vtable (lbl_80073858, 73 slots)
+// and "Type" in slot 34. The class's main vtable (_vt.12ADripEmitter, 73 slots)
 // differs from ANTWorldEntity's in slots 1, 11, 12, 14, 34 and 43; the
-// TObject-side vtable (lbl_80073AA0) has GetClass, Delete and the destructor.
+// TObject-side vtable (_vt.12ADripEmitter.7TObject) has GetClass, Delete and the destructor.
 class ADripEmitter : public ANTWorldEntity {
     TDECLARE_CLASS();
 

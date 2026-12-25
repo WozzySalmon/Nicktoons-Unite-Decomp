@@ -7,13 +7,12 @@
 #include "toshi/TVector4.h"
 
 // The base of the small shield effects (0x38 bytes): data up to 0x34, then
-// its vtable pointer there. Its vtable is lbl_8009D080, emitted by the AShield
-// unit. The two models are counted pointers; their layout replaces main's
-// raw-byte view without moving any field.
+// its vtable pointer there. Its vtable is _vt.13AShieldEffect, emitted by the AShield
+// unit. The two models are counted pointers.
 class AShieldEffect {
 public:
     AShieldEffect(const TString8 &a_rName, TFLOAT a_fUnk);
-    virtual ~AShieldEffect(); // slot 0: fn_7F1ED74C
+    virtual ~AShieldEffect(); // slot 0
 
     // AShieldDoomsday's slot-33 call passes the effect's position, a second
     // vector and a word stored at 0x14 (read by AShieldEffect::Start).

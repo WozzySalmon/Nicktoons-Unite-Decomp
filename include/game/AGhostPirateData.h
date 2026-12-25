@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // The object whose pointer is at g_pGhostPirateData. Only the three floats read by
-// fn_7F0DE790 are declared.
+// AGhostPirateBehaviour::GetPreferredRange are declared.
 class AGhostPirateData {
 public:
     TINT m_iHealth;        // 0x0: AGhostPirate's constructor copies it to the character's 0x17C and 0x180

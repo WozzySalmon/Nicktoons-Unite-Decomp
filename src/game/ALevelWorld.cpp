@@ -405,7 +405,7 @@ void ALevelWorld::LoadRegions(const PProperties *a_pRegions)
         const PProperties *pProperties = it->GetValue().GetProperties();
         // DEADLOCAL: 32 bytes of the original's frame that no instruction
         // touches; the function matches only with an unused local here. Its
-        // type and name are guesses (the camera reader (fn_7F06B158) has its
+        // type and name are guesses (the camera reader (ALevelWorld::LoadCameras) has its
         // target and eye at these offsets).
         TVector4 vTarget;
         TVector4 vEye;
@@ -889,7 +889,7 @@ ALevelCameraBase *ALevelWorld::GetCamera(TINT a_iIndex, TINT a_iMode)
     return &m_pCameras[a_iIndex];
 }
 
-// The ptr list's size, which the world's destructor loops over (fn_7F06CDE4).
+// The ptr list's size, which the world's destructor loops over.
 template TINT T2DynamicVector<ATextureLibrary *>::Size() const;
 
 inline ALevelCamera::~ALevelCamera()

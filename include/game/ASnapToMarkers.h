@@ -3,7 +3,7 @@
 
 #include "game/ATargetMarkers.h"
 
-// A player component (vtable lbl_80055ED8, constructor fn_7F08AB2C).
+// A player component (vtable _vt.14ASnapToMarkers, constructor ASnapToMarkers::ASnapToMarkers).
 class ASnapToMarkers : public ATargetMarkers {
 public:
     ASnapToMarkers(ANTWorldEntity *a_pOwner);

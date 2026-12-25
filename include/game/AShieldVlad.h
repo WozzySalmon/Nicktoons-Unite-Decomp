@@ -5,15 +5,15 @@
 #include "game/AShieldGhostEffect.h"
 
 // AShieldVlad (0x1A0 bytes), the parent of AShieldCalamitousVlad. Its unit is
-// game/ABobShieldImpact.cpp and its main vtable is lbl_8009E3A0; the declarations
-// below are the slots that differ from AShield's lbl_8009CC90
-// (tools/vtdiff.py). Slot 14 reads the vector in r4 in fn_7F1F25B8.
+// game/ABobShieldImpact.cpp and its main vtable is _vt.11AShieldVlad; the declarations
+// below are the slots that differ from AShield's _vt.7AShield
+// (tools/vtdiff.py). Slot 14 reads the vector in r4 in AShieldVlad::SetPosition.
 class AShieldVlad : public AShield {
     TDECLARE_CLASS();
 
 public:
     AShieldVlad(TINT a_iUnk, TFLOAT a_fUnk);
-    virtual ~AShieldVlad(); // slot 1: fn_7F1F22DC (renamed _._11AShieldVlad)
+    virtual ~AShieldVlad(); // slot 1: AShieldVlad::~AShieldVlad (renamed _._11AShieldVlad)
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcVec); // slot 14

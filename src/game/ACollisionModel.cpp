@@ -268,7 +268,7 @@ public:
 
 inline void *ACollisionModel::operator new(TUINT) { return TMalloc(0x50, TNULL, TNULL, -1); }
 
-// A fixed array of 0x20 collision mesh sections (vtable lbl_8004FC60).
+// A fixed array of 0x20 collision mesh sections (vtable _vt.18ACollisionModelSet).
 class ACollisionModelSet {
 public:
     ACollisionModelSet();

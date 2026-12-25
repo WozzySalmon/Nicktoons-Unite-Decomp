@@ -70,7 +70,7 @@ public:
     virtual TINT PlayIdleAnimation(TINT); // slot 197
     virtual void SetSoaked(TINT a_iSoaked); // slot 199: new in ABob; sets m_iSoaked
 
-    // Other members of this unit (address names).
+    // Other members of this unit.
     void FireWeapon();
     void Unk7F08D040();
     TBOOL Unk7F08D0C4(TINT);

@@ -4,7 +4,7 @@
 #include "toshi/TVector4.h"
 
 // The four-entry holder embedded in APlayerEntity-derived characters (at
-// 0x60 in fn_7F1C55BC, at 0x310 in AEnemy). Each entry is a direction, a
+// 0x60 in APlayerManager::APlayerManager, at 0x310 in AEnemy). Each entry is a direction, a
 // timer and a state word; its vtable pointer is at 0x80 and the vtable has
 // one slot, a destructor. The entries' vectors are 16-byte aligned, so the
 // class is 0x90 bytes (0x84 rounded up): the players' four copies are 0x90

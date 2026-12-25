@@ -11,7 +11,7 @@ class AModelInstance;
 // The ribbon particle systems of .vmtext 0x7F229810-0x7F22C128. A ribbon is
 // a ring of points (a position, a direction and an age each); new points go
 // in at the head, points that have aged out leave at the tail, and the
-// render draws a strip of quads along the ring. Address names; the code is
+// render draws a strip of quads along the ring. The code is
 // in src/game/ARibbonParticles.cpp; the derived classes are in AInterpRibbonParticles.h and
 // ABoneRibbonParticles.h.
 

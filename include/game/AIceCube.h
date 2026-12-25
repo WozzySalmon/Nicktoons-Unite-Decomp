@@ -9,7 +9,7 @@ class AModelInstance;
 
 // A temporary ice cube (0x250 bytes). It attaches to a world entity, grows
 // a water-pool model, then fades and shatters into ice-shred projectiles.
-// Its primary vtable is lbl_800A1FF8; the TObject table is lbl_800A2240.
+// Its primary vtable is _vt.8AIceCube; the TObject table is _vt.8AIceCube.7TObject.
 class AIceCube : public ANTWorldEntityStaticMesh {
     TDECLARE_CLASS();
 

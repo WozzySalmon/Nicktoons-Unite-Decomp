@@ -4,7 +4,7 @@
 #include "toshi/TInputInterface.h"
 
 // The GUI system (OpenBarnyard's AGUISystem), only as far as its HUD user
-// needs: ApplyHUDParams is fn_7F03682C, the singleton is at g_pGUISystem.
+// needs: ApplyHUDParams is AGUISystem::ApplyHUDParams, the singleton is at g_pGUISystem.
 #include "game/T2GUIElement.h"
 
 class AGUIScreenView;

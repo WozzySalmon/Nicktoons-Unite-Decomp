@@ -160,7 +160,6 @@ TUINT8 AGameSettings::GetSpeakerMode()
     return m_iSpeakerMode;
 }
 
-// fn_7F24091C
 // Keeps the larger of the stored value at 0x4 and a_iValue (as shorts);
 // values 0xE to 0x11 go through GetLevelOrder first.
 void AGameProgress::ReachLevel(TINT a_iValue)

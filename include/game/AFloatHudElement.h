@@ -59,7 +59,7 @@ public:
 void ProjectToScreen(void *a_pUnk, TFLOAT *a_pfValue) __asm__("ProjectToScreen__9ARendererP8TVector3");
 
 // The Vlad/Calamitous/Crocker/Plankton score popup element
-// (fn_7F019BD4, vtable lbl_80046810).
+// (ACalamitousWalkBar::ACalamitousWalkBar, vtable _vt.18ACalamitousWalkBar).
 class ACalamitousWalkBar : public AWalkBarHudElement {
 public:
     ACalamitousWalkBar(void *a_pUnk);
@@ -87,8 +87,8 @@ void T2GUIElement_SetAlpha(void *a_pElement, TFLOAT a_fValue) __asm__("SetAlpha_
 void T2GUITransform_Construct(TFLOAT *a_pf) __asm__("__14T2GUITransform");
 void T2GUITransform_PreMultiply(void *a_pDst, TFLOAT *a_pf) __asm__("PreMultiply__14T2GUITransformRC14T2GUITransform");
 
-// Crocker's and FleeBot's walk bars (fn_7F01B184 and fn_7F01B398). They
-// only override the destructor of ABossBarHudElement.
+// Crocker's and FleeBot's walk bars (ACrockerBossBar::ACrockerBossBar and
+// AFleabotBossBar::AFleabotBossBar). They only override the destructor of ABossBarHudElement.
 class ACrockerBossBar : public ABossBarHudElement {
 public:
     ACrockerBossBar(ANTWorldEntity *a_pOwner);
@@ -136,7 +136,7 @@ struct AFloatHudEntrySort {
     }
 };
 
-// The floating numbers HUD element (0x678 bytes, vtable lbl_80046C20).
+// The floating numbers HUD element (0x678 bytes, vtable _vt.16AFloatHudElement).
 class AFloatHudElement : public AHudElement {
     TDECLARE_CLASS();
 
@@ -171,4 +171,3 @@ extern void *g_pMediumFont;
 typedef TINT TUnk48Offset;
 
 #endif
-

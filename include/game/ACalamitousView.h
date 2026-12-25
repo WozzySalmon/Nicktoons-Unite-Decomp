@@ -8,7 +8,7 @@
 // ((TUINT8 *)m_pUnk0C - 0x10). The fields below are the ones those units read.
 class ACalamitousView : public ANTWorldEntity {
 public:
-    // This class is a placeholder for ACalamitous (game/ACalamitous.h); these
+    // This class stands in for ACalamitous (game/ACalamitous.h); these
     // two are ACalamitous's functions, called by their names there.
     TBOOL HasReachedMoveStart() __asm__("HasReachedMoveStart__11ACalamitous");
     // Fires the turret: reads the attack index at 0x41C of r3.

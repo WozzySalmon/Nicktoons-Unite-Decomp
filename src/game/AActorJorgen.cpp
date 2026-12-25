@@ -12,7 +12,7 @@
 #include "toshi/TVector4.h"
 
 // The pooled name is this unit's own TPString8Static at 0x8012C24C.
-// symbols.txt calls it lbl_8012C24C before link_unit.py renames the label.
+// symbols.txt calls it s_strActorJorgen before link_unit.py renames the label.
 static TPString8Static s_strActorJorgen = "actor_jorgen";
 
 TDEFINE_CLASS(AActorJorgen, AActorTokenMiniGame, 0x10000, 16);

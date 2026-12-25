@@ -6,7 +6,7 @@
 
 class T2GUITextureSection;
 
-// A menu picture (0xC8 bytes, vtable lbl_800494E0, code in
+// A menu picture (0xC8 bytes, vtable _vt.11AGUIPicture, code in
 // game/AGUIAnimatedPicture.cpp): the menu element base with a picture at 0x58,
 // tinted 0xFFFF8080 while highlighted. Some headers (game/ACamera.h,
 // src/game/AGameState.cpp) still declare stand-ins of it.

@@ -6,7 +6,7 @@
 
 // A 0x210-byte actor: AActor plus a 0xA0-byte harvester/vacuum state at
 // 0x170. Its four changed virtual slots (1, 11, 18, 22) are the ones
-// tools/vtdiff.py lists between lbl_80090198 and AActor's lbl_8008E6D0.
+// tools/vtdiff.py lists between _vt.19AActorHarvesterSuck and AActor's _vt.6AActor.
 class AActorHarvesterSuck : public AActor {
     TDECLARE_CLASS();
 

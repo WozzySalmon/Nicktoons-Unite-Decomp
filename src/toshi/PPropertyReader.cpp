@@ -585,4 +585,3 @@ void PPropertyReader::Warning(const TFileLexerUTF8::Token &a_rcToken, const TStr
 
     m_oEmitter.Throw(oError);
 }
-

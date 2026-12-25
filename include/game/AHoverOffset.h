@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
 
-// The 0x10-byte helper built by fn_7F10F500: two bounded floats and a
+// The 0x10-byte helper built by AHoverOffset::AHoverOffset: two bounded floats and a
 // mode word. Its functions are in game/ACrocker.cpp (Unk7F10AF08.cpp).
 class AHoverOffset {
 public:

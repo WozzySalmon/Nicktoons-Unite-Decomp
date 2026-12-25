@@ -6,7 +6,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 
-// The array returned by fn_7F069A64 for a type-8 property: a count at 0 and
+// The array returned by AEntityParams::GetList for a type-8 property: a count at 0 and
 // the property lists (AEntityParams) at 4. APropShakable reads their class
 // name, matrix and vector members and their "MinPickups", "MaxPickups" and
 // "Target" properties.

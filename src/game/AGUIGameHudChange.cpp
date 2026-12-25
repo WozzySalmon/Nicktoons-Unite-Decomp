@@ -1,5 +1,5 @@
 // Unit 0x7F034AE8-0x7F034E94 (was game/AGUIGameHudChange.cpp): the HUD parameters
-// of AGameState (fn_7F034AE8..fn_7F034B60) and AGUIGameHudChange, as in
+// of AGameState (AHUDParams::AHUDParams..AHUDParams::SetFlags) and AGUIGameHudChange, as in
 // OpenBarnyard's GUI/AGUIGameHudChange.cpp.
 
 #include <new>

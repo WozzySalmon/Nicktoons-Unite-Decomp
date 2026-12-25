@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 #include "game/T2GUIElement.h"
 
-// The "LocationIcon" object created by fn_7F21B410 and stored in characters
+// The "LocationIcon" object created by ALocationIcon::ALocationIcon and stored in characters
 // at +0x2F0: a picture that follows its owner on the screen (code in
 // game/AGUIMessagePrompt.cpp). GCC puts its vtable pointer after the 0x48 bytes
 // of the base's data. APatrick and ASandy clear the flag at 0x6C.
@@ -18,10 +18,10 @@ public:
     virtual ~ALocationIcon();
     // Slot 1 (ALocationIcon::Tick): shows or hides the icon and moves it.
     virtual void Tick(TFLOAT a_fDeltaTime);
-    // Slot 3 (fn_7F21BEB8): draws the children.
+    // Slot 3: draws the children.
     virtual void Render();
 
-    // Sets the colour of the frame (fn_7F21BED8).
+    // Sets the colour of the frame.
     void SetFrameColour(TINT a_iUnk);
     void SetArrowAngle(TFLOAT a_fAngle);
     // Shows both pictures and places the icon at the screen's edge (ALocationIcon::PlaceAtScreenEdge).

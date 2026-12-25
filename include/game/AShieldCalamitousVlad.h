@@ -7,14 +7,15 @@
 
 // AShieldCalamitousVlad (0x1B0 bytes), a shield whose effect colours are
 // offset by the vector at 0x1A0. Its unit is game/AShieldCalamitousVlad.cpp; its main
-// vtable is lbl_8009FC70 and its TObject vtable lbl_8009FF30. The six
-// overridden slots are the differences from AShieldVlad's lbl_8009E3A0.
+// vtable is _vt.21AShieldCalamitousVlad and its TObject vtable
+// _vt.21AShieldCalamitousVlad.7TObject. The six overridden slots are the differences from
+// AShieldVlad's _vt.11AShieldVlad.
 class AShieldCalamitousVlad : public AShieldVlad {
     TDECLARE_CLASS();
 
 public:
     AShieldCalamitousVlad(TINT a_iUnk, const TVector4 &a_rcVec);
-    virtual ~AShieldCalamitousVlad(); // slot 1: fn_7F1F4348 (renamed _._21AShieldCalamitousVlad)
+    virtual ~AShieldCalamitousVlad(); // slot 1: AShieldCalamitousVlad::~AShieldCalamitousVlad (renamed _._21AShieldCalamitousVlad)
 
     virtual void Raise(); // slot 81
     virtual void Lower(); // slot 82

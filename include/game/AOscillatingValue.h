@@ -9,7 +9,7 @@
 class AOscillatingValue {
 public:
     AOscillatingValue(TFLOAT a_fMin, TFLOAT a_fChangeAcc, TFLOAT a_fDuration);
-    // The setter AGlowController also has (the same function, fn_7F1E6CB4).
+    // The setter AGlowController also has (the same function, AGlowController::Init).
     void Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration) __asm__("Init__15AGlowControllerfff");
     void StartAtMaximum();
     void Update(TFLOAT a_fDelta) __asm__("Update__15AGlowControllerf");

@@ -20,12 +20,12 @@ public:
 
     // Slot 4: inline, emitted after the static initialiser in the original.
     virtual TINT GetWeaponType() { return 8; }
-    virtual void Update(TFLOAT a_fDeltaTime); // slot 5, fn_7F18CA1C
-    virtual void StopCharge();                    // slot 10, fn_7F18C360
-    virtual void FireCharged(const TVector4 *a_pVec); // slot 13, fn_7F18C500
+    virtual void Update(TFLOAT a_fDeltaTime); // slot 5
+    virtual void StopCharge();                    // slot 10
+    virtual void FireCharged(const TVector4 *a_pVec); // slot 13
 
-    void StartCharge();  // fn_7F18C154, called directly by the player
-    void UpdateGlowBillboard();  // fn_7F18CCB4, called directly by the player
+    void StartCharge();  // Called directly by the player
+    void UpdateGlowBillboard();  // Called directly by the player
 
     // The four zero bytes just after "bad_alloc" in this unit are the empty
     // string of an inline member the linker removed.

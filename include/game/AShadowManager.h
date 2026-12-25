@@ -18,7 +18,7 @@ class ANTWorldEntity;
 class TString8;
 
 // One 0x30-byte element of the list the singleton at g_pShadowManager keeps.
-// Its constructor is fn_7F1D8D04 (unit game/AEffectManagers.cpp), which links
+// Its constructor is AEntityShadow::AEntityShadow (unit game/AEffectManagers.cpp), which links
 // the list head to itself and loads the shared model.
 class AEntityShadow {
 public:
@@ -38,8 +38,8 @@ public:
     TVector4 m_vLastPosition __attribute__((aligned(16))); // 0x20
 };
 
-// The object g_pShadowManager points to (constructor fn_7F1D9410). It keeps a list
-// of AEntityShadow at 0x4 and has a virtual destructor.
+// The object g_pShadowManager points to (constructor AShadowManager::AShadowManager). It keeps a
+// list of AEntityShadow at 0x4 and has a virtual destructor.
 class AShadowManager : public TSingleton<AShadowManager> {
 public:
     AShadowManager();
@@ -55,7 +55,7 @@ public:
 void GetTargetBonePosition(TINT a_iKey, TVector4 *a_pColour) __asm__("GetTargetBonePosition__13ANTCharEntityR8TVector4");
 
 // One of the six 0x124-byte phase glow effects of AGlowManager (constructor
-// fn_7F1D9EBC). Only what the manager reads is named. A glow is free when its
+// APhaseGlow::APhaseGlow). Only what the manager reads is named. A glow is free when its
 // timer at 0x4 has run out.
 class APhaseGlow {
 public:
@@ -76,7 +76,7 @@ public:
 };
 
 // One of the sixteen 0xA8-byte ring effects (four rows of four) of
-// AGlowManager (constructor fn_7F1DA5E4). It is free when its timer at 0x14
+// AGlowManager (constructor ARingEffect::ARingEffect). It is free when its timer at 0x14
 // has run out.
 class ARingEffect {
 public:
@@ -98,7 +98,7 @@ public:
     TFLOAT m_fStartScale;        // 0xA4: the scale Start is given
 };
 
-// The object g_pGlowManager points to (constructor fn_7F1D9754): six glows, then
+// The object g_pGlowManager points to (constructor AGlowManager::AGlowManager): six glows, then
 // four rows of four rings, and the pointers to the emitters in use.
 class AGlowManager : public TSingleton<AGlowManager> {
 public:
@@ -123,7 +123,7 @@ public:
 
 // The base of the 0x24-byte particle effects (an emitter system and a second
 // system made from two pooled names). The vtable has the destructor, Init
-// (fn_7F1DAD54) and Update (fn_7F1DAF50, which re-randomises the particle's
+// (ATwinEffect::Init) and Update (ATwinEffect::Update, which re-randomises the particle's
 // size between the two limits at 0x0 and 0x4).
 class ATwinEffect {
 public:
@@ -154,7 +154,7 @@ class APulsingTwinEffect : public ATwinEffect {
 public:
     APulsingTwinEffect(const TPString8 &a_rName, TFLOAT a_fMin, TFLOAT a_fMax, TFLOAT a_fPeriod);
     virtual ~APulsingTwinEffect() {}
-    // Not a virtual: the vtable lbl_8009AFB8 keeps the base's Init (fn_7F1DAD54).
+    // Not a virtual: the vtable lbl_8009AFB8 keeps the base's Init.
     void Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection);
     virtual void Update(TFLOAT a_fDeltaTime);
 
@@ -232,7 +232,7 @@ public:
 };
 
 // The effect of the same shape with its particle effect at 0x50 (constructor
-// fn_7F1DE9D0).
+// ALineEffect::ALineEffect).
 class ALineEffect {
 public:
     ALineEffect();

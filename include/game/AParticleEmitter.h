@@ -75,9 +75,10 @@ public:
     virtual AParticle *EmitParticle(TFLOAT a_fUnused) = 0;
     virtual TINT GetEmitterType() = 0;
     virtual void Render();
-    // The quad and sprite emitters' fn_7F236450/fn_7F2375E8 read the
-    // particle (r4), four corner vectors (r6-r9) and a float (f1); both load
-    // r5 before reading it, so the second argument is unused.
+    // The quad and sprite emitters'
+    // AParticleEmitterQuad::GetParticleCorners/AParticleEmitterSprite::GetParticleCorners read the
+    // particle (r4), four corner vectors (r6-r9) and a float (f1); both load r5 before reading it,
+    // so the second argument is unused.
     virtual TINT GetParticleCorners(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0, TVector4 &a_rCorner1,
                        TVector4 &a_rCorner2, TVector4 &a_rCorner3, TFLOAT a_fUnk) = 0;
 

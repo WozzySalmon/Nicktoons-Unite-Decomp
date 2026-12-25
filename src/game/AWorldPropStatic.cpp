@@ -58,7 +58,7 @@ void AWorldPropStatic::ProcessParams(AEntityParams *a_pProperties)
     SetHalfSize(oVec);
     UpdateRadius();
 
-    // APropBall's matching fn_7F1244CC and APropShrinkable read this 0x44
+    // APropBall's matching APropBall::CreateCollision and APropShrinkable read this 0x44
     // word as an int and cast it to the collision set; the model's 0x4 is
     // passed as the list's opaque entity pointer (Create only stores it).
     ACollisionModelSet *pSet = pMesh->m_pModelInstance->m_pModel->m_pCollision;

@@ -5,7 +5,7 @@
 
 class ANTWorldEntity;
 
-// The 0xB8-byte boss bar fn_7F01B398 constructs in memory the caller
+// The 0xB8-byte boss bar AFleabotBossBar::AFleabotBossBar constructs in memory the caller
 // allocated (it receives the boss as its argument and passes it on to
 // ABossBarHudElement's constructor). Its code is in game/AFloatHudElement.cpp;
 // the sibling bar is ACrockerBossBar (AFloatHudElement.h).

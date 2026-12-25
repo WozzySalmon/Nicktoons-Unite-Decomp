@@ -118,7 +118,7 @@ TFLOAT g_fMinPlayerRunAnimSpeed = 0.4f;
 TFLOAT g_fMinPlayerWalkAnimSpeed = 0.4f;
 TFLOAT g_fDropBombLift = 0.3f;
 TFLOAT g_fCommandTapTime = 0.3f;
-TINT g_iRegroupMaxNodes = 150; // how many nodes fn_7F0A6A28 searches
+TINT g_iRegroupMaxNodes = 150; // how many nodes APlayerEntity::FindRegroupPosition searches
 
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {
@@ -254,7 +254,7 @@ static inline APropSeesaw *SeesawOf(TObject *a_pObject)
 // before the unit's "" in .rodata).
 extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
 
-// The largest float (the first path's cost always wins in fn_7F0A6A28).
+// The largest float (the first path's cost always wins in APlayerEntity::FindRegroupPosition).
 extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
 // The box test of the collision object's mesh list (as in ACollisionManager2.cpp).

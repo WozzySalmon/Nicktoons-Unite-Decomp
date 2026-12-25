@@ -44,7 +44,7 @@ public:
 class AUpgradeQuestionPanel : public AUpgradePanel {
 public:
     AUpgradeQuestionPanel(void *a_pUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2);
-    virtual ~AUpgradeQuestionPanel(); // fn_7F1D5448
+    virtual ~AUpgradeQuestionPanel();
     virtual void Layout();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);

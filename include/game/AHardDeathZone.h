@@ -11,7 +11,7 @@ class AHardDeathZone : public ADeathZone {
 
 public:
     AHardDeathZone();
-    virtual ~AHardDeathZone(); // slot 1: fn_7F15FC50
+    virtual ~AHardDeathZone(); // slot 1
 
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11

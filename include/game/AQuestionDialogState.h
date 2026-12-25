@@ -37,7 +37,7 @@ public:
     TINT *m_pAnswer;            // 0x70
     TINT m_iText;               // 0x74
     TString16 m_strText;        // 0x78
-    TINT m_iDefaultEntry;              // 0x84: OnInsertion passes it + 1 to the menu's fn_7F20F970
+    TINT m_iDefaultEntry;              // 0x84: OnInsertion passes it + 1 to the menu's AGUIMenu::LayOut
 };
 
 #endif

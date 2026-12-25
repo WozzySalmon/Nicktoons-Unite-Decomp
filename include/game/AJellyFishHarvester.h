@@ -1,8 +1,7 @@
 #ifndef GAME_AJELLYFISH_HARVESTER_H
 #define GAME_AJELLYFISH_HARVESTER_H
 
-// The class lives in the older placeholder header used by the shrink-gun
-// targeting code; only this unit needs its full layout.
+// The class is declared in the shrink gun's target header.
 #include "game/AWeaponShrinkGunTargets.h"
 
 #endif

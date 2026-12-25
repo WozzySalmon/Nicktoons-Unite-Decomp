@@ -26,7 +26,7 @@ public:
     virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
     virtual void Finish();
     virtual void OnLifeTimeEnd();
-    // Slot 11 (fn_7F174A54): AActor passes itself when it fires one.
+    // Slot 11: AActor passes itself when it fires one.
     virtual void SetActor(AActor *a_pActor);
 
     void StartImpactEffects(const TVector4 &a_rPosition);

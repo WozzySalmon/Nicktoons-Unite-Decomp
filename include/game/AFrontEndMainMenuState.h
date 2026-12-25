@@ -7,9 +7,9 @@
 #include "game/T2GUIElement.h"
 
 // The Nicktoons main menu (0x78 bytes). The code is in
-// src/game/AFrontEndMainMenuState.cpp. The functions keep their addresses'
-// names where there is no name in OpenJPOG's AFrontEndMainMenuState or in a
-// parent's header. The overrides are out of line: they come before the static
+// src/game/AFrontEndMainMenuState.cpp. Names
+// come from OpenJPOG's AFrontEndMainMenuState or a parent's header where
+// they have one. The overrides are out of line: they come before the static
 // initialiser in the original's .vmtext.
 class AFrontEndMainMenuState : public AFrontEndState {
     TDECLARE_CLASS();

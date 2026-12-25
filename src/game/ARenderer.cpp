@@ -166,7 +166,8 @@ extern void *g_pParticleManager __asm__("g_pParticleManager");
 
 extern TINT g_iSceneInitialised __asm__("g_iSceneInitialised");
 
-// The second viewport (the GUI's): the 0x540-byte object made by fn_7F0613D4.
+// The second viewport (the GUI's): the 0x540-byte object made by
+// ALoadingScreenViewport::ALoadingScreenViewport.
 class ALoadingScreenViewport : public TViewport {
 public:
     ALoadingScreenViewport() __asm__("__22ALoadingScreenViewport");

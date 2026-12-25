@@ -4,7 +4,7 @@
 #include "game/AActorTokenMiniGame.h"
 
 // The Wanda actor of the mini-games (0x4c0 bytes). Its main vtable is
-// lbl_80091C98, which differs from AActorTokenMiniGame's in the destructor
+// _vt.11AActorWanda, which differs from AActorTokenMiniGame's in the destructor
 // and slots 84 and 97 (tools/vtdiff.py). The code is in
 // src/game/AActorWanda.cpp.
 class AActorWanda : public AActorTokenMiniGame {

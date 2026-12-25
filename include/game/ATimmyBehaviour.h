@@ -5,7 +5,7 @@
 #include "game/ANTCharEntity.h"
 
 // Timmy's behaviour (0x1110 bytes). Its vtable is _vt.15ATimmyBehaviour;
-// tools/vtdecl.py against APlayerBehaviour (lbl_8005B150) gives the two
+// tools/vtdecl.py against APlayerBehaviour (_vt.16APlayerBehaviour) gives the two
 // overrides below. The code is in src/game/ATimmyBehaviour.cpp.
 class ATimmyBehaviour : public APlayerBehaviour {
     TDECLARE_CLASS();

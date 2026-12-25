@@ -14,7 +14,7 @@
 // The camera (ACamera) the controller keeps at +0x164. The three functions
 // are ACamera's inline ones, which the original calls out of line; the first
 // writes its vector at +0x40. APlayerInputComponent reads its camera directions at
-// 0x10 and 0x30 (fn_7F0BBD40).
+// 0x10 and 0x30 (APlayerInputComponent::HandleDoodad).
 class ACameraView {
 public:
     void LookAtPoint(const TVector4 &a_rFrom, const TVector4 &a_rTo) __asm__("LookAtPoint__7ACameraRC8TVector4T1");

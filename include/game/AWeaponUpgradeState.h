@@ -101,7 +101,7 @@ class AButtonHint;
 class AShakingTextBox;
 
 // The weapon upgrade screen's character selection (0x80 bytes, code in
-// game/AUpgradeLists.cpp; vtable lbl_80099FB0): a list of upgrades for each of
+// game/AUpgradeLists.cpp; vtable _vt.18AUpgradeListsPanel): a list of upgrades for each of
 // the four characters, a row of key prompts, and a hint. Its base is
 // AUpgradePanel (not AUpgradeMenuPanel), as the constructor shows.
 class AUpgradeListsPanel : public AUpgradePanel {

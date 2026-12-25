@@ -150,7 +150,7 @@ static inline ANTWorldEntity *SenderEntity(void *a_pUnk) { return (ANTWorldEntit
 static inline void SetModelScale(AModelInstance *a_pModel, TVector4 a_vScale) { a_pModel->m_vHitColour = a_vScale; }
 
 // Slot 126's four values per state (the last four arguments of
-// fn_7F082520 in slot 144). A plain struct: the original's table has no
+// ANTWorldEntity::TurnToDirection in slot 144). A plain struct: the original's table has no
 // constructor loop, and its dynamic initialiser clears each entry first.
 struct AStateParams {
     TFLOAT x, y, z, w;

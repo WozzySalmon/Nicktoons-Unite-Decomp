@@ -19,7 +19,7 @@ public:
 
 // The default skin colour is a function-local static in PreRenderCallback.
 
-// The descriptor passed to fn_7F046124: either an array of names, or a
+// The descriptor passed to ATerrainInterface::LoadSections: either an array of names, or a
 // T2DynamicVector<TString8> of names.
 class AModelNameList {
 public:
@@ -36,7 +36,7 @@ public:
 };
 
 // ATerrainSection (0x2960 bytes): a 4-byte list node, then TObject at 0x4.
-// Its constructor is inlined into the create functions and fn_7F046684.
+// Its constructor is inlined into the create functions and ATerrainInterface::CreateSection.
 class ATerrainSection : public T2SList<ATerrainSection>::Node, public TObject {
 public:
     void DisableFade();
@@ -99,7 +99,5 @@ public:
 // Only ATerrainInterface.cpp has these strings in its .rodata.
 #ifdef ATERRAININTERFACE_CPP
 #endif
-
-
 
 #endif

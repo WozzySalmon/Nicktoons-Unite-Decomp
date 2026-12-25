@@ -8,7 +8,7 @@
 class TPString8;
 
 // A pickup ball (0x270 bytes). Its unit is game/APropBall.cpp. The
-// overrides are the ones in lbl_80074240 that differ from APropPickupable's
+// overrides are the ones in _vt.9APropBall that differ from APropPickupable's
 // vtable (tools/vtdiff.py); the destructor is also in the other two vtables.
 class APropBall : public APropPickupable {
     TDECLARE_CLASS();

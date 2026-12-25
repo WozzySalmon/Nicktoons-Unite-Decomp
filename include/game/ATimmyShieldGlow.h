@@ -9,8 +9,8 @@ class AParticleEmitter;
 
 // A spark on the effect's list (and on the unit's pool of sixteen): the
 // list links, the particle, its offset from the model, then the vtable
-// pointer at 0x20 (lbl_8009D638; its inline deleting destructor is
-// fn_7F1EF36C). AShieldTimmy's unit has its own class of the same shape
+// pointer at 0x20 (_vt.17ATimmyShieldSpark; its inline deleting destructor is
+// ATimmyShieldSpark::~ATimmyShieldSpark). AShieldTimmy's unit has its own class of the same shape
 // (ATimmyImpactSpark, with its own list functions).
 class ATimmyShieldSpark : public T2DList<ATimmyShieldSpark>::Node {
 public:
@@ -28,7 +28,7 @@ public:
 class ATimmyShieldGlow : public AShieldEffect {
 public:
     ATimmyShieldGlow();
-    virtual ~ATimmyShieldGlow(); // slot 0: fn_7F1EE9F0
+    virtual ~ATimmyShieldGlow(); // slot 0
 
     virtual void Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2);
     virtual void Stop();

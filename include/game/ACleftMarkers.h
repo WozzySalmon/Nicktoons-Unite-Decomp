@@ -3,7 +3,7 @@
 
 #include "game/ATargetMarkers.h"
 
-// A player component (vtable lbl_800558B0, constructor fn_7F087F70): it
+// A player component (vtable lbl_800558B0, constructor ACleftMarkers::ACleftMarkers): it
 // marks the props the second player can interact with (valves and other
 // interactable props).
 class ACleftMarkers : public ATargetMarkers {

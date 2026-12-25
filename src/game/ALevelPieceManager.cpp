@@ -49,7 +49,7 @@ public:
     TString8 m_oMatLibName;       // 0x8C
 };
 
-// The two pools (lbl_80197468 and lbl_8019746C).
+// The two pools (s_oFreeLoaded and s_oFreeLoading).
 static T2SList<ALoadedPiece> s_oFreeLoaded;
 static T2SList<ALoadingPiece> s_oFreeLoading;
 

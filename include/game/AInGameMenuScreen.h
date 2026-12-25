@@ -16,7 +16,7 @@ public:
 
     // Gives the state to a_pNext and deletes this screen.
     void SwitchTo(AInGameMenuScreen *a_pNext);
-    // Starts (1) or stops the front end's music (fn_7F1CB490).
+    // Starts (1) or stops the front end's music.
     void SetMenuMusic(TINT a_iOn);
     void SetMenuPaused(TINT a_iOn);
     void UpdateScrollText();

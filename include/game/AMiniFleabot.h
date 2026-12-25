@@ -15,10 +15,10 @@ class AProjectileShotView;
 class AProjectileFleabotBomb;
 
 // The mini fleabot enemy (0x510 bytes, align 16; TClass parent AEnemy), in
-// src/game/AMiniFleabot.cpp. Its main vtable is lbl_8006CED8, its
-// ATriggerUtil base's lbl_8006CEB8 and its TObject base's lbl_8006D480.
-// The ANTEntityComponent owner pointer is the AEnemy part at +0x10. The
-// four floats at 0x470..0x48C are its attack timers, the two model refs at
+// src/game/AMiniFleabot.cpp. Its main vtable is _vt.12AMiniFleabot, its
+// ATriggerUtil base's _vt.12AMiniFleabot.12ATriggerUtil and its TObject base's
+// _vt.12AMiniFleabot.7TObject. The ANTEntityComponent owner pointer is the AEnemy part at +0x10.
+// The four floats at 0x470..0x48C are its attack timers, the two model refs at
 // 0x47C/0x480 are the shockwave and volume light, and the projectile it is
 // currently firing is at 0x478.
 class AMiniFleabot : public AEnemy {

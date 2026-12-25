@@ -95,7 +95,7 @@ public:
     static void LoadFXMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, AModelFileHeader *a_pInfo);
 
     // GetMaterial is OpenToshi's name; the outer function also asks for the
-    // two named texture variants, so it keeps its address name.
+    // two named texture variants.
     static TMaterial *GetMaterialWithVariants(TShader *a_pShader, const TCHAR *a_szName, TMaterial **a_ppOut);
     static TMaterial *GetMaterial(TShader *a_pShader, const TCHAR *a_szName, const TCHAR *a_szSuffix, TINT a_iType);
 

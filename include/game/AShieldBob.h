@@ -6,8 +6,8 @@
 #include "toshi/TRef.h"
 
 // AShieldBob (0x1A0 bytes), the SpongeBob shield. Its main vtable is
-// lbl_8009DF58 and its TObject vtable lbl_8009E218; tools/vtdiff.py against
-// AShield's lbl_8009CC90 gives slots 1, 11, 14, 81, 82 and 83.
+// _vt.10AShieldBob and its TObject vtable _vt.10AShieldBob.7TObject; tools/vtdiff.py against
+// AShield's _vt.7AShield gives slots 1, 11, 14, 81, 82 and 83.
 class AShieldBob : public AShield {
     TDECLARE_CLASS();
 
@@ -24,8 +24,6 @@ public:
 
     // Piecewise function of the glow's phase, used by slot 11 only.
     TFLOAT GetGlowOpacity();
-
-
 
     TRef<AModelInstance> m_aModel[2]; // 0x180, 0x184
     TFLOAT m_fGlowPhase;             // 0x188: the glow's phase

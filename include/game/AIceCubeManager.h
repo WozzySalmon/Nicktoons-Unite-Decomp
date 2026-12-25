@@ -21,7 +21,7 @@ public:
 class AIceCubeManager : public AIceCubeManagerSingleton {
 public:
     AIceCubeManager();
-    virtual ~AIceCubeManager(); // fn_7F1FD6E4
+    virtual ~AIceCubeManager();
 
     // Freezes a_pEntity: gives it a free cube, or grows the one it has.
     void FreezeEntity(ANTWorldEntity *a_pEntity);

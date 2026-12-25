@@ -7,8 +7,8 @@
 
 class AModelInstance;
 
-// A 0x70-byte marker (constructor fn_7F08ADB0, vtable lbl_80055FB0): a model
-// whose size is the camera distance scale times an animated value (the curve
+// A 0x70-byte marker (constructor AParticleMarker::AParticleMarker, vtable _vt.15AParticleMarker):
+// a model whose size is the camera distance scale times an animated value (the curve
 // at 0x30 runs through `count` evenly spaced keys of 0). The "prop_wspray"
 // player component's sibling in game/ACharacterVoice.cpp creates it.
 class AParticleMarker : public ATargetMarker {

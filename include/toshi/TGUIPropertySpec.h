@@ -102,8 +102,8 @@ inline const TClass *TGUIPropertySpec::GetSourceClass() const { return m_pSource
 
 // The key the ordered set is searched with (OpenBarnyard's
 // TGUIPropertySpecSimple), with the virtual functions from the vtable at
-// lbl_800AB0E0. The stub's mapping of fn_7F265D40 to Clone was wrong: it is
-// the eight-argument constructor. All of them are defined in this unit.
+// _vt.22TGUIPropertySpecSimple. It has an eight-argument
+// constructor. All of them are defined in this unit.
 class TGUIPropertySpecSimple : public TGUIPropertySpec {
 public:
     typedef void (TGUIDeserialisable::*t_Setter)(const PPropertyValue &a_rcValue);

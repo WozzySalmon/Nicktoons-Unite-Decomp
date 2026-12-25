@@ -4,10 +4,10 @@
 #include "game/APagedParticles.h"
 #include "toshi/TString8.h"
 
-// The "smoke_particles" particle system (0xC0 bytes, vtable lbl_800A5C78, 20
+// The "smoke_particles" particle system (0xC0 bytes, vtable _vt.15ASmokeParticles, 20
 // slots), in .vmtext 0x7F2247B0-0x7F226548. Each particle rises, drifts
 // sideways at random, greys and fades as it ages, and plays a four-frame
-// sprite animation. Address names; the code is in src/game/ASmokeParticles.cpp.
+// sprite animation. The code is in src/game/ASmokeParticles.cpp.
 class ASmokeParticles : public APagedParticles {
 public:
     ASmokeParticles();

@@ -58,7 +58,7 @@ public:
 
 // The collision-query callback (defined after AProjectileFreezeRay: ProDG
 // writes the vtables in the reverse order of class definition, and the
-// original has this one first). Slots 1-4, 6 and 7 come from main's
+// original has this one first). Slots 1-4, 6 and 7 come from
 // ACollisionFunctor; slot 5 and the destructor (slot 8) are this unit's. All
 // its virtual functions are inline: the trace helper inlines the
 // destructor, and ProDG writes the vtable and both functions as local
@@ -72,7 +72,5 @@ public:
 
     AProjectileFreezeRay *m_pOwner; // 0x4: the projectile that owns the query
 };
-
-
 
 #endif

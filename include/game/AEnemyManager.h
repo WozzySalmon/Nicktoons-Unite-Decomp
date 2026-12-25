@@ -15,7 +15,7 @@ class TClass;
 class TString8;
 
 // An enemy in one of the manager's lists (0x10 bytes, vtable at the end; its
-// destructor is fn_7F0C4D4C).
+// destructor is AEnemyManagerNode::~AEnemyManagerNode).
 class AEnemyManagerNode : public T2DList<AEnemyManagerNode>::Node {
 public:
     virtual ~AEnemyManagerNode();
@@ -23,7 +23,7 @@ public:
     AEnemy *m_pEnemy; // 0x8
 };
 
-// The enemy pool (0x1BC bytes; the object whose pointer is at lbl_80195AE0;
+// The enemy pool (0x1BC bytes; the object whose pointer is at AEnemyManager::ms_pSingleton;
 // code in game/AEnemyManager.cpp): it keeps for each of the 27 enemy types a
 // list of enemies that are made and waiting (0x4) and a list of those out in
 // the level (0xDC), and reuses the oldest of the second when the first runs
@@ -33,7 +33,7 @@ public:
     AEnemyManager();
     virtual ~AEnemyManager();
 
-    // Loads the 9 TRB files the enemies' animations come from (fn_7F0C48FC), and frees them.
+    // Loads the 9 TRB files the enemies' animations come from, and frees them.
     void LoadEnemyData(TINT a_iUnk);
     void UnloadEnemyData(TINT a_iUnk);
     // Finds the waiting enemy with the entity id a_iId (ANTWorldEntity's word

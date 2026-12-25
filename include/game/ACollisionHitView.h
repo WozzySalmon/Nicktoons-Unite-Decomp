@@ -3,7 +3,7 @@
 
 #include "toshi/TObject.h"
 
-// The object returned by the collision search fn_7F063540: its TObject is at
+// The object returned by the collision search ACollisionManager2::CollideRay: its TObject is at
 // +0x34, which is the only part the crocker projectile uses.
 class ACollisionRayHitBase {
     TUINT8 m_aUnk00[0x34];

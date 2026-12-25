@@ -7,8 +7,8 @@
 // static list of listeners, TGlobalEmitter<T>::sm_oListeners. Here the events
 // derive from TGenericGlobalEvent, and an event's ThrowGlobal sends it to the
 // listeners of its own type, then to those of TGenericGlobalEvent
-// (game/AGameStateController.cpp's fn_7F012270 is one). The code that isn't inline is
-// in src/toshi/TGlobalEmitter.cpp.
+// (game/AGameStateController.cpp's AGameStateControllerEvent::ThrowGlobal is one). The code that
+// isn't inline is in src/toshi/TGlobalEmitter.cpp.
 template <class T>
 class TGenericGlobalListener : public TQList<TGenericGlobalListener<T> >::TNode {
 public:

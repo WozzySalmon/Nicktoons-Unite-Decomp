@@ -39,9 +39,9 @@ public:
     virtual void OnDeath();                     // slot 46
     virtual TBOOL IsPlayerControlled();                    // slot 81
 
-    // Main's void guesses for slots 145/146 are corrected here: fn_7F076864
-    // returns r3=0, and PlayIfNotPlaying forwards its argument to fn_7F020E64, whose
-    // other asm callers pass pooled-string addresses.
+    // Slots 145 and 146: AFriendEntity::IsIgnoredByEnemies
+    // returns r3=0, and PlayIfNotPlaying forwards its argument to
+    // AAnimatableObject::IsPlayingAnimation, whose other asm callers pass pooled-string addresses.
     virtual TBOOL IsIgnoredByEnemies();                         // slot 145
     virtual TBOOL PlayIfNotPlaying(const TPString8 &a_rName); // slot 146
     virtual void HideHudElement();                          // slot 147

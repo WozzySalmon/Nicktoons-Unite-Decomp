@@ -17,9 +17,9 @@ class ATimmyImpactSpark;
 
 // An entry on the shield's (and the shared pool's) list of small impact
 // effects: the two list links, the particle, the offset from the shield, then
-// its vtable pointer at 0x20. Its inline deleting destructor is fn_7F1EFFE8
-// (it stores only this class's vtable). The object is 0x30 bytes: 0x24
-// rounded up to 16-byte alignment, as in ADamageBoostEffect (the original's
+// its vtable pointer at 0x20. Its inline deleting destructor is
+// ATimmyImpactSpark::~ATimmyImpactSpark (it stores only this class's vtable). The object is 0x30
+// bytes: 0x24 rounded up to 16-byte alignment, as in ADamageBoostEffect (the original's
 // TVector4 is probably 16-aligned).
 class ATimmyImpactSpark : public T2DList<ATimmyImpactSpark>::Node {
 public:
@@ -41,9 +41,9 @@ public:
 
 extern ATimmySparkList g_oShieldTimmyFreeList;
 
-// Timmy's shield (0x190 bytes). Its main vtable is lbl_8009D710 and its
-// TObject vtable lbl_8009D9D0; the six slots it replaces are 1, 11, 14,
-// 81, 82 and 83 (tools/vtdiff.py against lbl_8009CC90).
+// Timmy's shield (0x190 bytes). Its main vtable is _vt.12AShieldTimmy and its
+// TObject vtable _vt.12AShieldTimmy.7TObject; the six slots it replaces are 1, 11, 14,
+// 81, 82 and 83 (tools/vtdiff.py against _vt.7AShield).
 class AShieldTimmy : public AShield {
     TDECLARE_CLASS();
 

@@ -5,8 +5,8 @@
 
 class ANTCharEntity;
 
-// The 0x20-byte object allocated by AEnemyBoss (constructor fn_7F0873E0,
-// vtable lbl_80055760). Its vtable pointer is at 0x1C, after the data the
+// The 0x20-byte object allocated by AEnemyBoss (constructor ACharacterVoice::ACharacterVoice,
+// vtable _vt.15ACharacterVoice). Its vtable pointer is at 0x1C, after the data the
 // constructor writes, and it has a destructor and a float setter in slots
 // 1 and 2. The other two functions are non-virtual. Only calls to them
 // are needed here; their code stays in another unit.
@@ -24,14 +24,13 @@ public:
     // Plays sound a_iUnk at the entity's position, unless one of its
     // sounds is still playing (ACharacterVoice::Say).
     void Say(TINT a_iUnk);
-    // The timer ran out: maybe play the sound, then pick the next wait
-    // (fn_7F0875C8).
+    // The timer ran out: maybe play the sound, then pick the next wait.
     void OnTimer();
-    // A random check, false while a sequence runs (fn_7F087614).
+    // A random check, false while a sequence runs.
     TBOOL ShouldSay();
-    // A random wait between m_fMinIdleDelay and m_fMaxIdleDelay (fn_7F087680).
+    // A random wait between m_fMinIdleDelay and m_fMaxIdleDelay.
     TFLOAT GetNextDelay();
-    // The sound-ended callback (fn_7F087738): forgets the playing sound.
+    // The sound-ended callback: forgets the playing sound.
     static void SoundEndedCallback(void *a_pUnk, TINT a_iUnk, void *a_pData);
 
     ANTCharEntity *m_pOwner; // 0x00: passed to the constructor

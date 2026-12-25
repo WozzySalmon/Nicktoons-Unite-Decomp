@@ -8,7 +8,7 @@ class APropBreakable;
 
 // The breakable-toy pool whose methods are the first functions of the
 // ASyndicateGrunt unit (0x60 bytes): ten APropBreakable toys that the
-// enemies hand out and take back. A TSingleton (pointer at lbl_80195AEC);
+// enemies hand out and take back. A TSingleton (pointer at AToyPool::ms_pSingleton);
 // the destructor is its only virtual, so GCC 2.95 puts the vtable pointer
 // after the data, at 0x5C.
 class AToyPool : public TSingleton<AToyPool> {

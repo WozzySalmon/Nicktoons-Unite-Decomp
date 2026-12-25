@@ -9,7 +9,7 @@
 #include "game/AParticleSystemGeneric.h"
 #include "toshi/TString8.h"
 
-// The node of the "ParticleSystemType" effects (vtable lbl_800A56B8, 0x140
+// The node of the "ParticleSystemType" effects (vtable _vt.24AGenericParticleSettings, 0x140
 // bytes).
 class AGenericParticleSettings : public AParticleSettingsNode {
 public:
@@ -22,19 +22,19 @@ public:
 };
 
 // What an effect hands its system back to (the object at 0x1D0 of the
-// effect; vtable lbl_800A5698).
+// effect; vtable _vt.20AParticleSystemOwner).
 class AParticleSystemOwner {
 public:
     virtual ~AParticleSystemOwner() {}
     virtual void V1(AParticleSystemGeneric *a_pSystem) = 0;
 
     // Nothing in the game calls this: the original has the destructor and
-    // the vtable (lbl_800A5698) because some stripped code did.
+    // the vtable (_vt.20AParticleSystemOwner) because some stripped code did.
     void Unused() TSTRIPPED;
 };
 
-// The effect (constructor fn_7F220120, vtable lbl_800A55E8, 0x1E0 bytes): a
-// quad renderer that only carries an AParticleSystemGeneric at 0x30.
+// The effect (constructor AGenericParticles::AGenericParticles, vtable _vt.17AGenericParticles,
+// 0x1E0 bytes): a quad renderer that only carries an AParticleSystemGeneric at 0x30.
 class AGenericParticles : public AParticleSystemBase {
 public:
     AGenericParticles();

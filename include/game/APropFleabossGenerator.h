@@ -11,8 +11,8 @@
 // A world prop that makes fleabot bosses: a generator with four named dummy
 // models and three charge-up effects. 0x190 bytes. Its unit is
 // game/APropFleabossGenerator.cpp. The virtual functions are the ones whose
-// addresses appear in lbl_800757D8 (tools/vtdiff.py against
-// AWorldPropStatic's lbl_8007A528); the destructor is also the TObject and
+// addresses appear in _vt.22APropFleabossGenerator (tools/vtdiff.py against
+// AWorldPropStatic's _vt.16AWorldPropStatic); the destructor is also the TObject and
 // ATriggerUtil destructor slot.
 class APropFleabossGenerator : public AWorldPropStatic {
     TDECLARE_CLASS();

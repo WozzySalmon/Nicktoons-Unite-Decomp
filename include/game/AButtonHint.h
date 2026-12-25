@@ -5,7 +5,7 @@
 #include "toshi/TString16.h"
 
 // A line of a menu: a label and a key or a fixed text (0x74 bytes, code in
-// game/AButtonHint.cpp; vtable lbl_800A3278). The first constructor shows the
+// game/AButtonHint.cpp; vtable _vt.11AButtonHint). The first constructor shows the
 // first key of an input command, the second a fixed text.
 class AButtonHint : public T2GUIElement {
 public:

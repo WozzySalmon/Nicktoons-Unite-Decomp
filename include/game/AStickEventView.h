@@ -3,7 +3,7 @@
 
 class TInputDevice;
 
-// The second argument of fn_7F01FFD8 keeps the input device at 0x10. No Toshi
+// The second argument of AFreeCamera::HandleSticks keeps the input device at 0x10. No Toshi
 // decomp names this object.
 class AStickEventView {
 public:

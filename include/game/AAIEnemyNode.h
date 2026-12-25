@@ -7,7 +7,7 @@ class ANTCharEntity;
 
 // A node in the character list at 0x24 of an AI behaviour. The list template
 // T2DList<AAIEnemyNode> walks next/prev at 0/4; this node's entity pointer
-// is at 0x8, which fn_7F0AEBDC reads.
+// is at 0x8, which ADannyBehaviour::FindBestEnemy reads.
 class AAIEnemyNode : public T2DList<AAIEnemyNode>::Node {
 public:
     ANTCharEntity *m_pEnemy; // 0x8

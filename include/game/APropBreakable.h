@@ -26,7 +26,7 @@ struct ADamageTimer {
     TFLOAT m_fTime; // 0x4
 };
 
-// Placeholder for the enemy-like object whose slot 179 the breaking and
+// The enemy-like object whose slot 179 the breaking and
 // interactable props call (each keeps one, slots 93 and 94); named after
 // Unk94's address (the function that stores it). Slot 179 gets the props'
 // slot-33 arguments (APropInteractable passes them on unchanged).
@@ -38,7 +38,7 @@ public:
 
 // A prop that breaks after taking enough hits of particular kinds. It can
 // drop a pickup, and spawns debris when it finally breaks. Its unit is
-// game/APropBreakable.cpp. The overrides are the ones in lbl_80087978 that
+// game/APropBreakable.cpp. The overrides are the ones in _vt.14APropBreakable that
 // differ from APropPickupable's vtable (tools/vtdiff.py); the destructor is
 // also in TObject's and ATriggerUtil's vtables.
 class APropBreakable : public APropPickupable {

@@ -16,14 +16,14 @@ class TPString8;
 class TString8;
 
 // One of the 16 effect slots of the special-effect manager whose code starts
-// at fn_7F1F9CB0 (the power-up orbits around a player and the pick-up light
-// columns). The slot is 0x120 bytes. The code is in game/APowerupEffect.cpp.
+// at APowerupEffectManager::APowerupEffectManager (the power-up orbits around a player and the
+// pick-up light columns). The slot is 0x120 bytes. The code is in game/APowerupEffect.cpp.
 // m_iType is 0 when the slot is free; 1 to 3 are the three orbit effects (three
 // models circling the owner), 4 to 11 the effects made of particles.
 class APowerupEffect : public TNodeList<APowerupEffect>::TNode {
 public:
     APowerupEffect();
-    ~APowerupEffect(); // fn_7F1F89A8
+    ~APowerupEffect();
 
     // Starts the effect a_iType on the entity a_pUnk (the manager picks a free slot).
     void Start(TINT a_iType, void *a_pUnk);

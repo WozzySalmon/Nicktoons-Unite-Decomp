@@ -83,8 +83,8 @@ void AKeyframeLibStreamJob::Process()
 
 // --- TUnk7F23F* destructors and Process methods ---
 
-// fn_7F23F208 is AKeyframeLibStreamJob::Process above
-// fn_7F23F250
+// AKeyframeLibStreamJob::Process is AKeyframeLibStreamJob::Process above
+// AStreamTexturesJob::Process
 void AStreamTexturesJob::Process()
 {
     m_oLoadStep.m_pJob = this;
@@ -93,13 +93,11 @@ void AStreamTexturesJob::Process()
     AAssetStreaming::ms_pSingleton->AddActiveJob(&m_oLoadStep);
 }
 
-// fn_7F23F294
 void AStreamTexturesStep::Process()
 {
     m_pJob->m_pTextures = AMaterialLibraryManagerList::ms_pSingleton->LoadTextures(m_pJob->m_pTRB, m_pJob->m_szFileName);
 }
 
-// fn_7F23F2D8
 void AStreamModelJob::Process()
 {
     m_pModel = TRenderInterface::ms_pSingleton->CreateModel(m_szFileName, 0);
@@ -108,13 +106,11 @@ void AStreamModelJob::Process()
     AAssetStreaming::ms_pSingleton->AddActiveJob(&m_oLoadStep);
 }
 
-// fn_7F23F340
 void AStreamModelStep::Process()
 {
     m_pJob->m_pModel->LoadTRB(m_pJob->m_pTRB);
 }
 
-// fn_7F23F36C
 void AStreamManagedModelJob::Process()
 {
     AStreamModelJob::Process();
@@ -124,7 +120,6 @@ void AStreamManagedModelJob::Process()
         pQueue->AddActiveJob(m_pNextStep);
 }
 
-// fn_7F23F3BC
 void AStreamManagedModelStep::Process()
 {
     m_pJob->m_pModelRef->SetModel(m_pJob->m_pModel);

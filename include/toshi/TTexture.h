@@ -16,7 +16,7 @@ public:
     TUINT8 m_auiBones[0xA];     // 0xC..0x15: 0xFF ends the list
 };
 
-// Placeholder for the texture TMaterial points to. The sys material's
+// The texture TMaterial points to. The sys material's
 // PreRender uploads it and reads two of its fields to pick a blend mode.
 class TTexture {
 public:

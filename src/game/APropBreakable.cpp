@@ -102,7 +102,7 @@ TBOOL APropBreakable::CanBePickedUpBy(ANTWorldEntity *)
 
 void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    // The shared slot's first argument is main's void * to a TObject; the
+    // The shared slot's first argument is a void * to a TObject; the
     // entity's TObject base sits at 0x18.
     if (IsHeld() && a_iUnk != 0x89 && a_iUnk != 0x8A)
         return;

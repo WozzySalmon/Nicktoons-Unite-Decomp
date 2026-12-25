@@ -1994,4 +1994,3 @@ TFLOAT ASoundManager::GetDelta()
     m_fTime += m_oTimer.GetDelta();
     return m_fTime;
 }
-

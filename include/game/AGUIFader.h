@@ -17,7 +17,7 @@ class AGUIFader : public T2GUIElement {
 public:
     AGUIFader();
     virtual ~AGUIFader();
-    // Slot 1 (fn_7F20DB18): steps the colour and alpha animations.
+    // Slot 1: steps the colour and alpha animations.
     virtual void Tick(TFLOAT a_fDeltaTime);
     // Sets the colour (0xRRGGBBAA).
     virtual void SetBaseColour(TUINT32 a_uiColour);
@@ -98,7 +98,7 @@ public:
     virtual ~AEndLevelScoreRow();
     // Slot 1 (AEndLevelScoreRow::Tick).
     virtual void Tick(TFLOAT a_fDeltaTime);
-    // Slot 3 (fn_7F21A4CC): draws the children.
+    // Slot 3: draws the children.
     virtual void Render();
 
     // Starts (1) or stops the front-end sound this element plays.

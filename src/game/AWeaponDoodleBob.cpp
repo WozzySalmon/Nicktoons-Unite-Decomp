@@ -76,7 +76,7 @@ void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bUnk)
         vVelocity.Multiply(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fLow, fHigh));
         if (m_pPlane)
             m_pPlane->RequestEnd();
-        // The pool hands out the plane as its placeholder element type.
+        // The pool hands out the plane as its element type.
         m_pPlane = (AProjectileDoodleBob *)AProjectileManager::ms_pSingleton->Fire(0x12, vStart, vVelocity);
         if (m_pPlane) {
             if (a_bUnk == 1)
@@ -97,4 +97,3 @@ void AWeaponDoodleBob::StopCharge()
 {
     m_iThrowState = 0;
 }
-

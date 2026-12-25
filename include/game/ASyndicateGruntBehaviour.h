@@ -10,10 +10,10 @@ class AAIEnemyNode;
 // src/game/ASyndicateGruntBehaviour.cpp. It chooses the grunt's next schedule
 // from its target's state (slot 14), translates schedule ids into the
 // entity's movement states (slot 33), and keeps the owner's target and its
-// request count in the list manager at lbl_80128060 (slots 40, 63 and 65).
+// request count in the list manager at g_oSyndicateGruntTargets (slots 40, 63 and 65).
 // Slot 67 writes a normalized offset towards the current target; the grunt's
 // schedule calls it for its flee task. Only the slots that differ from
-// AEnemyBehaviour (tools/vtdiff.py against lbl_8005CFC8) are declared here.
+// AEnemyBehaviour (tools/vtdiff.py against _vt.15AEnemyBehaviour) are declared here.
 class ASyndicateGruntBehaviour : public AEnemyBehaviour {
     TDECLARE_CLASS();
 

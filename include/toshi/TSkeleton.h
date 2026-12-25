@@ -52,7 +52,7 @@ public:
         TStringManager::String8Copy(m_szName, a_szName, -1);
     }
 
-    // The scale of the compressed translations (lbl_800B8680, 1/256 at
+    // The scale of the compressed translations (TKeyframeLibrary::ms_vTranslationScale, 1/256 at
     // first): TSkeleton::DecompressKeys sets it from the skeleton's library.
     static TVector4 ms_vTranslationScale __asm__("_16TKeyframeLibrary.ms_vTranslationScale");
 

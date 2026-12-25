@@ -3,8 +3,8 @@
 
 #include "game/ATargetMarkers.h"
 
-// A player component (vtable lbl_80055B80, constructor fn_7F0895D8): it
-// marks the props the player can interact with.
+// A player component (vtable _vt.19AInteractionMarkers, constructor
+// AInteractionMarkers::AInteractionMarkers): it marks the props the player can interact with.
 class AInteractionMarkers : public ATargetMarkers {
 public:
     AInteractionMarkers(ANTWorldEntity *a_pOwner);

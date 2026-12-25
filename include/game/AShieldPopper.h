@@ -6,8 +6,8 @@
 #include "game/APopperShieldEffect.h"
 
 // A shield with three small impact effects at 0x150. Its main vtable is
-// lbl_800A0150 and its TObject vtable lbl_800A0410. Only the virtual
-// functions that differ from AShield (lbl_8009CC90) are declared here.
+// _vt.13AShieldPopper and its TObject vtable _vt.13AShieldPopper.7TObject. Only the virtual
+// functions that differ from AShield (_vt.7AShield) are declared here.
 class AShieldPopper : public AShield {
     TDECLARE_CLASS();
 

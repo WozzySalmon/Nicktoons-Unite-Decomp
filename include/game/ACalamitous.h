@@ -31,27 +31,27 @@ class ACalamitous : public AEnemyBoss {
 
 public:
     ACalamitous();
-    virtual ~ACalamitous(); // slot 1: fn_7F1147F4
+    virtual ~ACalamitous(); // slot 1
 
     virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor); // slot 6
-    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: fn_7F114EA0
-    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14: fn_7F119610
-    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20: fn_7F1180B4
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
-    virtual TVector4 GetCentre(); // slot 29: fn_7F11A6E8
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F115408
+    virtual TVector4 GetCentre(); // slot 29
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void PostCreate(); // slot 35
-    virtual void UpdateAttachments(); // slot 55: fn_7F1152B4
-    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133: fn_7F115DCC
+    virtual void UpdateAttachments(); // slot 55
+    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140: fn_7F11561C
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual void UpdateFacing(TFLOAT a_fDeltaTime); // slot 144
-    virtual TINT GetEnemyType(); // slot 145: fn_7F11A6E0
-    virtual TINT IsKnockedDown(); // slot 158: fn_7F11A71C
-    virtual TFLOAT GetBossHealthFraction(); // slot 179: fn_7F11A714
+    virtual TINT GetEnemyType(); // slot 145
+    virtual TINT IsKnockedDown(); // slot 158
+    virtual TFLOAT GetBossHealthFraction(); // slot 179
 
     // Non-virtual functions.
     void MoveToCurrentCharacter();

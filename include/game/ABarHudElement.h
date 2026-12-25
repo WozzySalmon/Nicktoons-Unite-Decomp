@@ -83,7 +83,7 @@ public:
     TFLOAT m_fDistanceScale;             // 0xB0
 };
 
-// The flag at lbl_80195668 (which bar is greater than the other).
+// The flag at ABarHudOrder::ms_iValue (which bar is greater than the other).
 class ABarHudOrder {
 public:
     static TINT ms_iValue __asm__("_12ABarHudOrder.ms_iValue");

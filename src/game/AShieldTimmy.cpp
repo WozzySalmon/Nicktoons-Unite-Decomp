@@ -1,6 +1,6 @@
 // Unit 0x7F1EF3F8-0x7F1F0074: AShieldTimmy (include/game/AShieldTimmy.h),
 // Timmy's shield. Its three impact effects are the class constructed by
-// fn_7F1EE95C in the unit before this one.
+// ATimmyShieldGlow::ATimmyShieldGlow in the unit before this one.
 
 #include <new>
 #include "toshi/TTextureFactory.h" // its inline functions write this unit's first strings
@@ -154,4 +154,3 @@ void ATimmySparkList::DestroyPool()
 {
     g_oShieldTimmyFreeList.DeleteAll();
 }
-

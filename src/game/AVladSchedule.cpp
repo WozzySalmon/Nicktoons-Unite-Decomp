@@ -43,7 +43,7 @@ extern const AAITask s_aVladTeleportTasks[3] = {
     {7, 0.0f}, {0x7B, 1.9f}, {0x7C, 2.9f},
 };
 
-// The default interrupt list at lbl_8006A958, which InitialiseClass uses
+// The default interrupt list at s_aiDefaultTasks, which InitialiseClass uses
 // for three of the schedules. It sits between this unit's class name and its
 // own table in .rodata.
 static const TINT s_aiDefaultTasks[11] = {

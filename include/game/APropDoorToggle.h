@@ -4,9 +4,9 @@
 #include "game/APropDoor.h"
 
 // APropDoorToggle (0x1A0 bytes) has APropDoor as the parent of its TClass
-// (the stub's APropDoorToggle::ms_oClass is built from APropDoor::ms_oClass).
-// Its main vtable is lbl_8007B348: tools/vtdiff.py against APropDoor's
-// lbl_8007A940 shows only slots 1, 11 and 43 changed, with no new slots.
+// (its ms_oClass is built from APropDoor::ms_oClass).
+// Its main vtable is _vt.15APropDoorToggle: tools/vtdiff.py against APropDoor's
+// _vt.9APropDoor shows only slots 1, 11 and 43 changed, with no new slots.
 // APropDoor already carries ATriggerUtil at 0x150 (vtable pointer at 0x154)
 // and APropDoor's override of that base's second virtual covers the second
 // vtable; no extra bases or padding are needed here.

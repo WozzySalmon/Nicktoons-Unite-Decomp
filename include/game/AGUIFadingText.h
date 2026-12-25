@@ -4,7 +4,7 @@
 #include "game/AGUIFader.h"
 #include "game/T2GUITextBox.h"
 
-// A text element (0x11C bytes, constructor fn_7F20E4B0, code in
+// A text element (0x11C bytes, constructor AGUIFadingText::AGUIFadingText, code in
 // game/AGUIFadingText.cpp): a colour and alpha animation (AGUIFader) that
 // passes everything to its text, a T2GUITextBox at 0xB8.
 class AGUIFadingText : public AGUIFader {

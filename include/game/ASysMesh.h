@@ -7,8 +7,8 @@
 #include "toshi/TIndexPoolResourceInterface.h"
 
 // The mesh of ASysShader (0x34 bytes), as in OpenBarnyard: a vertex pool and
-// an index pool from the renderer's system factories. The new functions
-// keep their addresses' names (the names are OpenBarnyard's). The code is
+// an index pool from the renderer's system factories. The names are
+// OpenBarnyard's. The code is
 // in src/game/ASysShader.cpp.
 class ASysMesh : public TMesh {
     TDECLARE_CLASS();

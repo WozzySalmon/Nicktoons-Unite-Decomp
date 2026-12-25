@@ -23,7 +23,7 @@ typedef BINK *HBINK;
 // OpenBarnyard's ABINKMoviePlayer (0x180 bytes): it decodes each frame into a
 // 1024x512 texture and draws the 640x448 part of it over the screen with the
 // sprite shader, in a viewport of its own. AApplication creates it
-// (fn_7F0516D4). The code is in src/game/ABINKMoviePlayer.cpp.
+// (ABINKMoviePlayer::Create). The code is in src/game/ABINKMoviePlayer.cpp.
 class ABINKMoviePlayer : public AMoviePlayer {
 public:
     // The quad the movie is drawn with.

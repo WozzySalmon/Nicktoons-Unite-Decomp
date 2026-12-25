@@ -5,7 +5,7 @@
 #include "game/AVibrationPattern.h"
 #include "toshi/TInputGCDeviceController.h"
 
-// The singleton at lbl_801956BC: the controller button glyphs. It owns an
+// The singleton at AVibratorManager::ms_pSingleton: the controller button glyphs. It owns an
 // array of four 0x18-byte entries allocated with TMalloc.
 
 // One pad's rumble: a list of steps (a time and a motor command each) played
@@ -50,7 +50,7 @@ public:
     TVibrator *TakeVibrator();
     TBOOL GetPattern(TUINT a_iIndex, const AVibrationStep **a_ppSounds, TINT *a_pCount);
 
-    static AVibratorManager *ms_pSingleton; // lbl_801956BC, this unit's .sdata
+    static AVibratorManager *ms_pSingleton; // AVibratorManager::ms_pSingleton, this unit's .sdata
 
     TVibrator *m_pEntries; // 0x00: four entries (new[] cookie before them)
     TINT m_iCount;               // 0x04

@@ -8,15 +8,16 @@
 #include "toshi/TRef.h"
 
 // The 0x240-byte parent of APickupSmall and APickupMega. Its unit has its real
-// source in src/game/APickupSphere.cpp. The main vtable is lbl_8007F3A0, the
-// ATriggerUtil table lbl_8007F380 and the TObject table lbl_8007F640.
+// source in src/game/APickupSphere.cpp. The main vtable is _vt.13APickupSphere, the
+// ATriggerUtil table _vt.13APickupSphere.12ATriggerUtil and the TObject table
+// _vt.13APickupSphere.7TObject.
 class APickupSphere : public APickup2 {
     TDECLARE_CLASS();
 
 public:
     // The full argument list APickupLife passes: three names, a colour
     // vector and eight floats (the ones beyond the third are read from
-    // f4..f8 by fn_7F1483D8). The old four-argument declaration did not
+    // f4..f8 by APickupSphere::APickupSphere). The old four-argument declaration did not
     // match what the constructor's code reads.
     APickupSphere(TINT a_iUnk160, const TString8 &a_rName, const TString8 &a_rName2,
                   const TString8 &a_rName3, const TVector4 &a_rVector,

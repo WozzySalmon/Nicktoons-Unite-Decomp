@@ -19,8 +19,8 @@ class AWaypointSearch;
 
 // A boss with a wand, whose stages switch between power drain, rapid
 // missiles, toy blasts and grunt spawning. It is 0x690 bytes, aligned to 16,
-// and its parent is AEnemyBoss. Its vtable is lbl_80070A40, its main table
-// lbl_80070498 and its ATriggerUtil table lbl_80070478. The code is in
+// and its parent is AEnemyBoss. Its vtable is _vt.8ACrocker.7TObject, its main table
+// _vt.8ACrocker and its ATriggerUtil table _vt.8ACrocker.12ATriggerUtil. The code is in
 // src/game/ACrocker.cpp (was game/ACrocker.cpp).
 class ASSeq;
 

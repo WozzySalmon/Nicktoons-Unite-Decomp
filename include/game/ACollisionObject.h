@@ -10,10 +10,10 @@ class ACollisionModelInstance;
 
 // The collision object built by __16ACollisionObjectP7TObjecti: every world entity owns one at
 // its 0x20 (ANTWorldEntity::m_pUnk20), and the ray casts in ACollisionManager2
-// return the one they hit. 0x40 bytes of data, then its vtable pointer at 0x40 (lbl_8004FE78, one slot: the destructor fn_7F0685D4).
-// The original allocates 0x50 bytes for it, more than the 0x44 this
-// layout gives, hence the class's own operator new (defined after the
-// class, as HasCollisionFlags is: the original has no copy of it).
+// return the one they hit. 0x40 bytes of data, then its vtable pointer at 0x40
+// (_vt.16ACollisionObject, one slot: the destructor ACollisionObject::~ACollisionObject). The
+// original allocates 0x50 bytes for it, more than the 0x44 this layout gives, hence the class's own
+// operator new (defined after the class, as HasCollisionFlags is: the original has no copy of it).
 class ACollisionObject {
 public:
     static void *operator new(unsigned int) TSTRIPPED;

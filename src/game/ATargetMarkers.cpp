@@ -188,5 +188,3 @@ ANTWorldEntity *ATargetMarkers::GetTimmy() { return APlayerManager::ms_pSingleto
 ANTWorldEntity *ATargetMarkers::GetJimmy() { return APlayerManager::ms_pSingleton->m_apPlayers[0]; }
 ANTWorldEntity *ATargetMarkers::GetBob() { return APlayerManager::ms_pSingleton->m_apPlayers[2]; }
 ANTWorldEntity *ATargetMarkers::GetDanny() { return APlayerManager::ms_pSingleton->m_apPlayers[3]; }
-
-

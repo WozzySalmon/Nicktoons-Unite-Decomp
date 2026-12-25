@@ -1,6 +1,6 @@
 // Unit 0x7F2B66C0-0x7F2B9E7C: the Toshi text-file lexer, OpenBarnyard's
 // TFileLexerUTF8, registered as "LexerT" in this game (see the TClass name
-// below). Its class, Token and the lookahead helpers are in main's
+// below). Its class, Token and the lookahead helpers are in
 // include/toshi/TFileLexerUTF8.h. The TViewport SKU hooks at the start of the
 // unit belong to toshi/TViewport.cpp and are not defined here.
 
@@ -787,4 +787,3 @@ TINT *TFileLexerUTF8::PreprocessorStack::Pop()
         m_iTop = 0;
     return &m_aStates[m_iTop];
 }
-

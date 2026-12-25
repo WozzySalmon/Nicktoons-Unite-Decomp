@@ -15,7 +15,7 @@ class AAIEnemyNode;
 
 // The behaviour of the ghosts (0x130 bytes), in
 // src/game/AGhostBehaviour.cpp (was game/AGhostBehaviour.cpp). Its vtable is
-// lbl_80064748: tools/vtdiff.py against AEnemyBehaviour's vtable lists the
+// _vt.15AGhostBehaviour: tools/vtdiff.py against AEnemyBehaviour's vtable lists the
 // overrides below and the new slot 67. The class owns a target (a zombie or
 // another world entity) at 0x124 and its pursuit state at 0x120.
 class AGhostBehaviour : public AEnemyBehaviour {
@@ -68,7 +68,7 @@ public:
 };
 
 // The two inline slots and the inline destructor, emitted after the static
-// initialiser (like the original's fn_7F0DAD30/AD60/AD70).
+// initialiser (like the original's AGhostBehaviour::~AGhostBehaviour/AD60/AD70).
 inline AGhostBehaviour::~AGhostBehaviour() {}
 inline TFLOAT AGhostBehaviour::GetSightRange() { return AGhostData::ms_pSingleton->m_pTuning->m_fUnkC; }
 inline TFLOAT AGhostBehaviour::GetPersonalSpaceFactor() { return 1.3f; }

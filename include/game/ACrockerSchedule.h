@@ -9,7 +9,7 @@
 // table at 0x80129BC0; the overrides translate task ids 0x9..0xAA into
 // behaviour searches and state changes. The code is in
 // src/game/ACrockerSchedule.cpp. The names of the virtual functions come
-// from AEnemySchedule.h; the other functions only have address names.
+// from AEnemySchedule.h.
 class ACrockerSchedule : public AEnemySchedule {
     TDECLARE_CLASS();
 

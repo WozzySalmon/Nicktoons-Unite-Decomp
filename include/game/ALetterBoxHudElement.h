@@ -97,9 +97,9 @@ public:
 };
 
 // The walk-bar's parent (game/AWalkBarHudElement.cpp): a APictureHudElement-derived
-// class (0xC4 bytes) whose constructor is fn_7F017890 and whose destructor
-// is fn_7F01792C. Its vtable (lbl_80046618) overrides slots 6-10 and 12 of
-// APictureHudElement's. It shows a background ("WalkerBackground") and a bar
+// class (0xC4 bytes) whose constructor is AWalkBarHudElement::AWalkBarHudElement and whose
+// destructor is AWalkBarHudElement::~AWalkBarHudElement. Its vtable (lbl_80046618) overrides slots
+// 6-10 and 12 of APictureHudElement's. It shows a background ("WalkerBackground") and a bar
 // ("WalkerBar") as four pictures.
 class AGUIPicture;
 class AWalkBarHudElement : public APictureHudElement {

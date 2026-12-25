@@ -14,11 +14,11 @@
 // base). The particles live in "paged" arrays: a table of up to 10 blocks,
 // every block a power-of-two number of elements. When a table gives blocks
 // back they go to a pool shared by every table of the same element type, and
-// new blocks come from there. All names are address names.
+// new blocks come from there.
 
 
-// The base (constructor fn_7F221854, vtable lbl_800A5958, 20 slots; the
-// slots without a body here are pure virtual).
+// The base (constructor AParticleSystemBase::AParticleSystemBase, vtable _vt.19AParticleSystemBase,
+// 20 slots; the slots without a body here are pure virtual).
 class AParticleSystemBase {
 public:
     AParticleSystemBase() __asm__("__19AParticleSystemBase");
@@ -61,8 +61,8 @@ public:
     TINT m_iUnk28;         // 0x28
 };
 
-// The middle class (constructor __15APagedParticles, destructor fn_7F2221C4, vtable
-// _vt.15APagedParticles): three paged arrays, for the positions, the ages and the
+// The middle class (constructor __15APagedParticles, destructor APagedParticles::~APagedParticles,
+// vtable _vt.15APagedParticles): three paged arrays, for the positions, the ages and the
 // colours of the particles.
 class APagedParticles : public AParticleSystemBase {
 public:
@@ -85,8 +85,8 @@ public:
     TINT m_iUnk6C;                // 0x6C
 };
 
-// The class of this unit (constructor fn_7F226548, vtable lbl_800A5E38, 28
-// slots; "splash_particles"), 0x120 bytes.
+// The class of this unit (constructor ASplashParticles::ASplashParticles, vtable
+// _vt.16ASplashParticles, 28 slots; "splash_particles"), 0x120 bytes.
 class ASplashParticles : public APagedParticles {
 public:
     ASplashParticles();

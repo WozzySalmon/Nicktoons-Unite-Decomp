@@ -88,10 +88,10 @@ extern TUnk800E86DC *(*g_pfnStringAllocator)();
 class ATextureLibraryManager { // 0x1C bytes
 public:
     ATextureLibraryManager() __asm__("__22ATextureLibraryManager");
-    ~ATextureLibraryManager();                                 // fn_7F05A4C8
-    TINT LoadLibrary(const TCHAR *a_szName) __asm__("LoadLibrary__22ATextureLibraryManagerPCc");         // fn_7F05A5E4
-    void UnloadLibrary(TINT a_iUnk);                                          // fn_7F05A778
-    void Init() __asm__("Init__22ATextureLibraryManager");                                     // fn_7F05A864
+    ~ATextureLibraryManager();
+    TINT LoadLibrary(const TCHAR *a_szName) __asm__("LoadLibrary__22ATextureLibraryManagerPCc");
+    void UnloadLibrary(TINT a_iUnk);
+    void Init() __asm__("Init__22ATextureLibraryManager");
     static ATextureLibraryManager *ms_pSingleton __asm__("_t10TSingleton1Z22ATextureLibraryManager.ms_pSingleton");
     TINT m_unk00[0x1C / 4];
 };
@@ -132,36 +132,36 @@ extern TKernelInterfaceView *g_pKernelInterface __asm__("_t10TSingleton1Z16TKern
 
 class AAssetStreaming {
 public:
-    AAssetStreaming(); // fn_7F23EF68, 0x418 bytes
-    ~AAssetStreaming(); // fn_7F23EFE8
-    void Update() __asm__("RunJobs__15AAssetStreaming"); // fn_7F23F04C
+    AAssetStreaming(); // 0x418 bytes
+    ~AAssetStreaming();
+    void Update() __asm__("RunJobs__15AAssetStreaming"); // AAssetStreaming::RunJobs
     UNK_SINGLETON_STATICS(AAssetStreaming, "_t10TSingleton1Z15AAssetStreaming.ms_pSingleton");
     TINT m_unk00[0x418 / 4];
 };
 class AModelManagerView {
 public:
-    void UnloadAll() __asm__("UnloadAll__13AModelManager"); // fn_7F05F45C
-    void Update() __asm__("UpdateLoading__13AModelManager");      // fn_7F05F9DC
+    void UnloadAll() __asm__("UnloadAll__13AModelManager");
+    void Update() __asm__("UpdateLoading__13AModelManager");      // AModelManager::UpdateLoading
     UNK_SINGLETON_STATICS(AModelManagerView, "g_pModelManager");
 };
 class AMusicManager {
 public:
-    AMusicManager() __asm__("__13AMusicManager"); // fn_7F039DC4, 0x48 bytes
-    ~AMusicManager();                  // fn_7F039E38
-    void Update(TFLOAT a_fDeltaTime); // fn_7F039E8C
+    AMusicManager() __asm__("__13AMusicManager"); // 0x48 bytes
+    ~AMusicManager();
+    void Update(TFLOAT a_fDeltaTime);
     UNK_SINGLETON_STATICS(AMusicManager, "_13AMusicManager.ms_pSingleton");
     TINT m_unk00[0x48 / 4];
 };
 class ACheatManager {
 public:
-    ACheatManager(); // fn_7F026E40, 0x38 bytes
-    ~ACheatManager(); // fn_7F026E88
+    ACheatManager(); // 0x38 bytes
+    ~ACheatManager();
     UNK_SINGLETON_STATICS(ACheatManager, "_13ACheatManager.ms_pSingleton");
     TINT m_unk00[0x38 / 4];
 };
 class ALivesManager { // vtable at 0x8
 public:
-    ALivesManager() __asm__("__13ALivesManager"); // fn_7F1C5420, 0xC bytes
+    ALivesManager() __asm__("__13ALivesManager"); // 0xC bytes
     UNK_SINGLETON_STATICS(ALivesManager, "_13ALivesManager.ms_pSingleton");
     TINT m_unk00[2];
     virtual ~ALivesManager();
@@ -181,7 +181,7 @@ extern TINT g_pBossData;
 // Used by AApplication::InitApp.
 class ASoundBankView { // vtable at 0x30
 public:
-    static ASoundBankView *Find(const TPString8 &a_rName) __asm__("Find__10ASoundBankRC9TPString8"); // fn_7F043640
+    static ASoundBankView *Find(const TPString8 &a_rName) __asm__("Find__10ASoundBankRC9TPString8");
     TINT m_unk00[0x30 / 4];
     virtual TBOOL Unk1();
 };
@@ -189,7 +189,7 @@ public:
 // game/ANickToonsWorldState.h, for the same reason.
 class AInputMapManagerView {
 public:
-    void ReadControlsData() __asm__("ReadControlsData__16AInputMapManager"); // fn_7F028C7C
+    void ReadControlsData() __asm__("ReadControlsData__16AInputMapManager");
     UNK_SINGLETON_STATICS(AInputMapManagerView, "_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 };
 // game/AEntityAnimUnitTest.cpp's two free functions.
@@ -205,7 +205,8 @@ void LoadFonts() __asm__("LoadFonts__Fv");
 
 // The object InitApp makes last: a SaveLoadSKU (game/SaveLoadSKU.cpp) whose
 // OnRemoval also calls AGameLoader::StartFrontEnd. Its vtable (0x80042AF0) and
-// destructor (fn_7F006340) and OnRemoval (fn_7F006370) are in this unit.
+// destructor (AStartupSaveLoad::~AStartupSaveLoad) and OnRemoval (AStartupSaveLoad::OnRemoval) are
+// in this unit.
 class AStartupSaveLoad : public SaveLoadSKU {
 public:
     AStartupSaveLoad() : SaveLoadSKU(g_oTheApp.m_pSaveFile, 1) {}
@@ -272,7 +273,6 @@ AApplication::~AApplication()
     delete TResetMonitor::ms_pSingleton;
 }
 
-// fn_7F0041A4
 TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
 {
     new TResetMonitor(AApplicationExit);
@@ -320,7 +320,6 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     return TApplication::OnCreate(argc, argv);
 }
 
-// fn_7F004424
 void AApplication::InitApp()
 {
     CreatePool(1);
@@ -474,13 +473,11 @@ void AApplication::InitApp()
     PrintMemInfo("END AApplication::InitApp", TNULL);
 }
 
-// fn_7F004E14
 void AApplicationExit()
 {
     g_oTheApp.Shutdown(TFALSE);
 }
 
-// fn_7F004E40
 void AApplication::Shutdown(TBOOL a_bUnk)
 {
     if (AGameStateController::IsSingletonCreated()) {
@@ -499,7 +496,6 @@ void AApplication::Shutdown(TBOOL a_bUnk)
         fn_80019220(0, 0, 0);
 }
 
-// fn_7F004F0C
 TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
 {
     // Limits the frame time to m_unk80 (0.25 seconds).
@@ -573,7 +569,6 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
     return TFALSE;
 }
 
-// fn_7F005274
 TBOOL AApplication::OnDestroy()
 {
     m_iInitialised = 0;
@@ -696,7 +691,6 @@ TBOOL AApplication::OnDestroy()
     return TFALSE;
 }
 
-// fn_7F0058C0
 TBOOL AApplication::IsUnkReady()
 {
     m_pGameStates->Unk7F012120();
@@ -706,7 +700,6 @@ TBOOL AApplication::IsUnkReady()
     return bResult;
 }
 
-// fn_7F00594C
 void AApplication::SetUnk74(TINT a_iUnk)
 {
     if (a_iUnk == 0) {
@@ -718,7 +711,6 @@ void AApplication::SetUnk74(TINT a_iUnk)
     m_iInGame = a_iUnk;
 }
 
-// fn_7F00599C
 void AApplication::SetUnk78(TINT a_iUnk)
 {
     m_iPaused = a_iUnk;
@@ -726,7 +718,7 @@ void AApplication::SetUnk78(TINT a_iUnk)
         AAnimatableObjectManagerView::ms_pSingleton->m_iPaused = a_iUnk;
 }
 
-// fn_7F0059C4: loads data\strpool.dat
+// Loads data\strpool.dat
 TBOOL AApplication::CreateUnk59C4()
 {
     TPString8Pool *pUnk = new TPString8Pool("data\\strpool.dat", 0x400, 0, &g_oPoolAllocators, 0);
@@ -737,7 +729,6 @@ TBOOL AApplication::CreateUnk59C4()
     return TTRUE;
 }
 
-// fn_7F005A60
 TBOOL AApplication::CreateUnk5A60()
 {
     g_oPooledStringList.SetCapacity(0x40);
@@ -747,13 +738,11 @@ TBOOL AApplication::CreateUnk5A60()
     return TTRUE;
 }
 
-// fn_7F005AB4
 TBOOL AApplication::CallbackAB4()
 {
     return TTRUE;
 }
 
-// fn_7F005ABC
 TBOOL AApplication::CallbackABC()
 {
     if (fn_7F245788()) {
@@ -763,26 +752,22 @@ TBOOL AApplication::CallbackABC()
     return TFALSE;
 }
 
-// fn_7F005AF8
 void AApplication::CallbackAF8()
 {
     DestroyPool(1);
 }
 
-// fn_7F005B1C
 void AApplication::SetUnk7C(TINT a_iUnk)
 {
     m_iInitialised = a_iUnk;
 }
 
-// fn_7F005B24
 TBOOL AApplication::OnUnk7CEvent(AApplication *a_pApp, void *a_pUnk, bool *a_pData)
 {
     a_pApp->SetUnk7C(!*a_pData);
     return TTRUE;
 }
 
-// fn_7F005B50
 void AApplication::ParseCommandLine(TINT argc, TCHAR **argv)
 {
     for (TINT i = 0; i < argc; i++) {
@@ -852,7 +837,7 @@ void AApplication::ParseCommandLine(TINT argc, TCHAR **argv)
     }
 }
 
-// fn_7F005F98. InitApp passes it to TObject's TClass::RecurseTree, so it
+// AApplication::InitialiseClassCallback. InitApp passes it to TObject's TClass::RecurseTree, so it
 // initialises every class.
 TBOOL AApplication::InitialiseClassCallback(TClass *a_pClass, void *a_pData)
 {
@@ -861,7 +846,6 @@ TBOOL AApplication::InitialiseClassCallback(TClass *a_pClass, void *a_pData)
     return TTRUE;
 }
 
-// fn_7F005FD8
 void AApplication::SetUnkD0Flag(TINT a_iEnable)
 {
     ADebugDisplay *pUnk = m_pDebugDisplay;
@@ -873,14 +857,13 @@ void AApplication::SetUnkD0Flag(TINT a_iEnable)
     }
 }
 
-// fn_7F00600C
 TBOOL AApplication::GetUnkD0Flag()
 {
     ADebugDisplay *pUnk = m_pDebugDisplay;
     return (pUnk && (!g_pfnIsVisible || g_pfnIsVisible(pUnk))) ? (pUnk->m_uiFlags & 1) : TFALSE;
 }
 
-// fn_7F00606C: prints the memory statistics of a memory block (the global block if TNULL).
+// Prints the memory statistics of a memory block (the global block if TNULL).
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock)
 {
     if (!a_pMemBlock)

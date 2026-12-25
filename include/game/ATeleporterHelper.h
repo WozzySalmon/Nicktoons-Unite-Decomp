@@ -7,16 +7,16 @@
 class AEntityParams;
 
 // The second argument the helper passes to slot 43 of the target entity in
-// fn_7F1AB474: a word 2, then the destination entity.
+// ATeleporterHelper::OnTriggered: a word 2, then the destination entity.
 struct ATeleportMessage {
     TINT m_iCommand;
     void *m_pDestination;
 };
 
 // A world entity that reads the property names "TargetEntity" and
-// "DestinationEntity" (fn_7F1AB33C), resolves the two names it was given to
-// world entities (fn_7F1AB394) and asks the target entity to use the
-// destination (fn_7F1AB474). Its data ends at 0xD8; the class is 0xE0 bytes,
+// "DestinationEntity" (ATeleporterHelper::ProcessParams), resolves the two names it was given to
+// world entities (ATeleporterHelper::PostCreate) and asks the target entity to use the
+// destination (ATeleporterHelper::OnTriggered). Its data ends at 0xD8; the class is 0xE0 bytes,
 // aligned to 16. The code is in src/game/ATeleporterHelper.cpp.
 class ATeleporterHelper : public ANTWorldEntity {
     TDECLARE_CLASS();

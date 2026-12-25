@@ -49,10 +49,9 @@ public:
 
 // The camera controller whose pointer is at g_pCameraController (ASBL1SandyEscortState
 // calls it the state controller). It is an animated world entity: its
-// constructor (fn_7F06FB78) starts with ANTWorldEntityAnimated's, and its code
-// is in game/ACameraController.cpp. It follows the players with the game camera
-// (m_pCamera) in one of five modes (m_iMode). Functions keep their
-// addresses' names.
+// constructor (ACameraController::ACameraController) starts with ANTWorldEntityAnimated's, and its
+// code is in game/ACameraController.cpp. It follows the players with the game camera
+// (m_pCamera) in one of five modes (m_iMode).
 // The camera world (the constructor's argument, kept at 0x168): the scripted
 // camera nodes and the areas that choose between them.
 class ACameraNode {
@@ -115,7 +114,7 @@ class ACameraController;
 // The empty second base of ACameraController, which stores the object in
 // g_pCameraController after ANTWorldEntityAnimated's constructor and clears it
 // after the members' destructors, as TSingleton<T> does (its static member
-// has the address name here, so it can't be TSingleton<ACameraController> itself).
+// has another name here, so it can't be TSingleton<ACameraController> itself).
 class ACameraControllerSingleton {
 public:
     ACameraControllerSingleton();
@@ -142,7 +141,7 @@ public:
     static TBOOL AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
     TBOOL HandleAnimationEvents(void *a_pOwner, AAnimationEventsView *a_pData);
 
-    // The first virtual functions of this class (slots 81..84 of lbl_80052D98;
+    // The first virtual functions of this class (slots 81..84 of _vt.17ACameraController;
     // the three events call 82..84, and the original defines them empty).
     virtual TVector4 GetForward(); // slot 81: the camera's position with w 1
     virtual void Unk7F071974(void *a_pOwner, void *a_pData); // slot 82
@@ -155,7 +154,7 @@ public:
 
     // Not called outside the unit.
     ACameraController(ACameraWorldView *a_pWorld);
-    virtual ~ACameraController(); // slot 1: fn_7F070468
+    virtual ~ACameraController(); // slot 1
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: the per-frame update
     virtual TBOOL SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor); // slot 6: starts and ends the fly-through mode
     void UpdateAnimationMode(TFLOAT a_fDeltaTime);
@@ -202,7 +201,7 @@ public:
     TFLOAT m_fUnk184; // 0x184
     TUINT8 m_aUnk188[0x190 - 0x188];
     TVector4 m_vEye; // 0x190
-    TVector4 m_vLookAt; // 0x1A0: the position ADeathZone measures respawn points from (fn_7F15EED4)
+    TVector4 m_vLookAt; // 0x1A0: the position ADeathZone measures respawn points from (ADeathZone::GetClosestRespawnPoint)
     TVector2 m_vPan; // 0x1B0
     TINT m_iCarriesEntity; // 0x1B8
     ANTWorldEntity *m_pCarriedEntity; // 0x1BC

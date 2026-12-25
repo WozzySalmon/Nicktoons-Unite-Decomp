@@ -1,7 +1,7 @@
 #ifndef GAME_AWEAPONGHOSTPHASEABLEIMPL_H
 #define GAME_AWEAPONGHOSTPHASEABLEIMPL_H
 
-// Placeholders for the engine objects used by game/AWeaponGhostPhaseable.cpp.
+// The engine objects used by game/AWeaponGhostPhaseable.cpp.
 
 #include "game/AModelManager.h"
 
@@ -10,7 +10,7 @@
 extern AModelManager *g_pModelManager __asm__("g_pModelManager");
 
 // The vtable slots of the 8-byte object the weapon creates for its ghost
-// form: seven functions, then the deleting destructor (fn_7F069904) in slot 7.
+// form: seven functions, then the deleting destructor (ATeamFunctor::~ATeamFunctor) in slot 7.
 class ATeamFunctorViewBase {
 public:
     virtual void Unk0();
@@ -23,7 +23,7 @@ public:
     virtual ~ATeamFunctorViewBase();
 };
 
-// The object itself: its constructor is out of line (fn_7F069724), and the
+// The object itself: its constructor is out of line (ATeamFunctor::ATeamFunctor), and the
 // vptr is at 0 because the virtual functions are inherited.
 class ATeamFunctorView : public ATeamFunctorViewBase {
 public:

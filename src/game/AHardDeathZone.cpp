@@ -16,7 +16,7 @@
 extern TINT g_iDeathZonesOff __asm__("g_iDeathZonesOff");
 extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
 
-// Loaded into f30/f31 in fn_7F160038.
+// Loaded into f30/f31 in AHardDeathZone::RespawnPlayers.
 static const TFLOAT s_fZero = 0.0f;
 static const TFLOAT s_fOne = 1.0f;
 

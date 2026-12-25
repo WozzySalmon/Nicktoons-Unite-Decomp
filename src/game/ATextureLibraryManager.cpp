@@ -70,9 +70,9 @@ class AT2TextureNode : public T2GenericDList::Node {
 public:
     AT2TextureNode() : m_pTexture(TNULL), m_iNumUsers(0), m_iUnk1C(0) {}
 
-    // Sets the record up from a library entry (fn_7F05AB00).
+    // Sets the record up from a library entry.
     void SetUp(const void *a_pEntry);
-    // Lets the texture go and clears the name (fn_7F05AB6C).
+    // Lets the texture go and clears the name.
     void Release();
 
     void *m_pTexture;      // 0x8: the texture library's entry

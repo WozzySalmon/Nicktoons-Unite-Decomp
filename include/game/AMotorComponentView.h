@@ -31,12 +31,11 @@ class AAISteer;
 class AAIBehaviour;
 
 // The entity's component block (0x18 bytes), embedded in ANTWorldEntity at
-// 0x9C: ANTWorldEntity's constructor (fn_7F081F8C) constructs it in place
-// with fn_7F074A90. AddComponent stores a new component in the slot of the
-// first of six classes it belongs to, asking SetIfClass for each in turn
+// 0x9C: ANTWorldEntity's constructor (ANTWorldEntity::GetClass) constructs it in place
+// with AEntityComponentList::AEntityComponentList. AddComponent stores a new component in the slot
+// of the first of six classes it belongs to, asking SetIfClass for each in turn
 // (AMotorComponent, AAIBehaviour, AAIMoveProbe, AAINavigator, AAISteer,
-// AActorComponent). The functions keep the names of their addresses: no
-// Toshi decomp has them.
+// AActorComponent).
 class AEntityComponentList {
 public:
     AEntityComponentList();

@@ -1,4 +1,5 @@
-// Unit 0x7F02E34C-0x7F02F338: AJoinManager (the command queue singleton at lbl_801956B4), split from game/AVibrationManager.cpp.
+// Unit 0x7F02E34C-0x7F02F338: AJoinManager (the command queue singleton at
+// AJoinManager::ms_pSingleton), split from game/AVibrationManager.cpp.
 #include <new>
 #include "game/AGUIMenu.h"
 #include "toshi/TObject.h"

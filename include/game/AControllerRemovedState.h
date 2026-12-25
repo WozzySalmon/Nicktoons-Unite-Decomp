@@ -20,7 +20,7 @@
 #include "toshi/TStringManager.h"
 
 
-// The object whose destructor is fn_7F013530; its vtable is in this unit.
+// The object whose destructor is ALoadingIcon::~ALoadingIcon; its vtable is in this unit.
 class TUnk7F013530Base {
 public:
     TUINT32 m_auiUnk00[5]; // 0x0..0x13
@@ -31,7 +31,7 @@ public:
     virtual ~TUnk7F013530();
 };
 
-// The device list node walked by fn_7F013228 (AInputDeviceManager's
+// The device list node walked by RumbleAllDevices (AInputDeviceManager's
 // m_oActiveDevices at 0xC).
 struct AInputDeviceNode {
     AInputDeviceNode *m_pNext; // 0x0
@@ -117,7 +117,7 @@ inline TBOOL AControllerRemovedState::ProcessInactiveDeviceInput(const TInputInt
 inline TBOOL AControllerRemovedState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent) { return TTRUE; }
 inline TBOOL AControllerRemovedState::UpdatesWhilePaused() { return TTRUE; }
 
-// Helpers in this source file, named after their first address.
+// Helpers in this source file.
 ADeviceCommand MakeNoDeviceCommand(void *a_pInputEvent);
 TBOOL HasFreePlayer(TObject *a_pDevice);
 TBOOL TryJoin(TObject *a_pDevice, AInGameMainMenuState *a_pState);

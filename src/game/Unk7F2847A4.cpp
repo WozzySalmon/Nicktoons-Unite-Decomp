@@ -5,7 +5,7 @@
 
 #include "toshi/TPString8.h"
 
-// The pooled strings, in .sbss. Defined somewhere else for now: this unit's
+// The pooled strings, in .sbss. Declared, not defined: this unit's
 // .sbss isn't split (no .dtors here, so they have no destructor where they are
 // defined).
 extern TPString8 g_strEast;

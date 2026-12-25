@@ -6,7 +6,7 @@
 
 // Goddard's 0x120-byte enemy behaviour (src/game/AGoddardISDBehaviour.cpp).
 // Its vtable differs from AEnemyBehaviour's in slots 3, 12, 14, 29, 33, 39
-// and 60 (tools/vtdiff.py lbl_80068B78 _vt.15AEnemyBehaviour). Slot 14
+// and 60 (tools/vtdiff.py _vt.20AGoddardISDBehaviour _vt.15AEnemyBehaviour). Slot 14
 // reacts to the enemy's movement state and starts one of the schedules in
 // the owner's component list; slot 33 maps the schedule's task ids to the
 // enemy's animation states and slot 60 provides three range values from

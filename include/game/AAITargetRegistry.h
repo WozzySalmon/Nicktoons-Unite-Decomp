@@ -17,7 +17,7 @@ public:
     TINT m_iAttackState;          // 0x10: the state set by SetAttackState
 };
 
-// The 0x10-byte target registry built by fn_7F1C2928 and used by the
+// The 0x10-byte target registry built by AAITargetRegistry::AAITargetRegistry and used by the
 // behaviours' slot 40: the entities in use, counted, are in the first list,
 // and a pool of eight spare nodes (made by CreatePool) is in the second.
 class AAITargetRegistry {

@@ -25,7 +25,7 @@ const char *AShrinkMarkers_Stripped() { return ""; }
 // doesn't have.
 extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
 
-// The 0x50-byte object slot 4 allocates (constructor fn_7F089CDC, in the
+// The 0x50-byte object slot 4 allocates (constructor AShrinkMarker::AShrinkMarker, in the
 // next unit).
 class AShrinkMarker {
 public:

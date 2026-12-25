@@ -25,6 +25,4 @@ public:
     TFLOAT UnkStripped1(TFLOAT a_fValue) TSTRIPPED;
 };
 
-
-
 #endif

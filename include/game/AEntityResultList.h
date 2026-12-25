@@ -5,7 +5,7 @@
 
 class ANTWorldEntity;
 
-// The growable array of search results built on the stack by fn_7F12A46C:
+// The growable array of search results built on the stack by ADoodleLure::LureNearby:
 // a used count, a capacity and the items.
 class AEntityResultList {
 public:

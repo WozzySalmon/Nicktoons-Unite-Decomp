@@ -11,7 +11,7 @@
 
 // The walker's shield (0x1C0 bytes), a world entity with two models, three
 // bone-named sub-objects and an animated value. Its main vtable is
-// lbl_800A08B0 and its TObject vtable is lbl_800A0B40.
+// _vt.13AWalkerShield and its TObject vtable is _vt.13AWalkerShield.7TObject.
 class AWalkerShield : public ANTWorldEntityAnimated {
     TDECLARE_CLASS();
 
@@ -24,7 +24,7 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual void SetVisible(TINT a_iUnk); // slot 18
 
-    void BuildAnimation(); // fn_7F1F7738
+    void BuildAnimation();
     void RaiseShield();
     void LowerShield();
     // True while the shield is up (AWalker's death drops it).

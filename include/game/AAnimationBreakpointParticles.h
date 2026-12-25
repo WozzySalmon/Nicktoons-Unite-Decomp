@@ -58,9 +58,9 @@ public:
     // The object of the entry with this name in the list at 0x68, as a number.
     TINT FindDefinition(const TCHAR *a_szName);
     // Makes the material of a texture "NAME.tga" and returns the texture's
-    // record (fn_7F21D2C8; it doesn't use the manager).
+    // record (AParticleManager::CreateTextureMaterial; it doesn't use the manager).
     class ATextureLibrary *CreateTextureMaterial(class ASysMaterial **a_ppMaterial, const TCHAR *a_szName);
-    // Adds a_fDelta to the time at 0x150 and returns 1 (fn_7F21F4C8).
+    // Adds a_fDelta to the time at 0x150 and returns 1.
     TINT AddTime(TFLOAT a_fDelta);
     // Steps the running effects by that time and clears it (returns 1).
     TINT UpdateEffects();
@@ -77,9 +77,9 @@ public:
     // Start-up: fills the five block pools of the paged particle arrays
     // and makes the 1024 particles (AApplication calls it).
     TBOOL CreatePools();
-    // Sets the four tuning words after the manager's singleton (fn_7F21F6BC).
+    // Sets the four tuning words after the manager's singleton.
     void SetLimits(TINT a_iUnk);
-    // Loads an effect file and the library inside it (fn_7F21DF2C); the
+    // Loads an effect file and the library inside it; the
     // second reads the library from the properties (AParticleManager::ReadLibrary).
     TINT LoadLibrary(const TCHAR *a_szFile);
     TINT ReadLibrary(class PProperties &a_rProperties, TINT a_iUnk);
@@ -113,7 +113,7 @@ public:
     AZeroInt m_oDefinitionNodes;                   // 0x78
     TUINT8 m_aUnk7C[4];
     // 0x80: the six axis directions, then each frame the view's planes
-    // turned around (fn_7F21F6E0).
+    // turned around (AParticleManager::Update).
     TVector4 m_avWorldPlanes[6];
     TINT m_iPlaneCount;                    // 0xE0
     TUINT8 m_aUnkE4[0xC];

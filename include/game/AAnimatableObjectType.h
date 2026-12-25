@@ -9,8 +9,6 @@
 
 // One named model in the animation-breakpoint database (0x24 bytes): a list
 // node, the model's name, and the named animation sets read from its TRB.
-// Its constructor is fn_7F021D50; the destructor is fn_7F021D94 and is
-// renamed in link.json (a destructor may not carry an __asm__ name).
 class TFile;
 class PProperties;
 class TSkeleton;

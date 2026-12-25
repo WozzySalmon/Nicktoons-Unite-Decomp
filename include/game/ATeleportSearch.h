@@ -12,7 +12,7 @@ class AAINode;
 
 // The 0xFE0-byte object at APlayerBehaviour+0x130: the target search state. It
 // has no vtable of its own. Its name comes from its compiler-written
-// destructor, fn_7F0B2034.
+// destructor, ATeleportSearch::~ATeleportSearch.
 class ATeleportSearch {
 public:
     ATeleportSearch();

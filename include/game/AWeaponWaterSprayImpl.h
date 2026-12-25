@@ -1,7 +1,7 @@
 #ifndef GAME_AWEAPONWATERSPRAYIMPL_H
 #define GAME_AWEAPONWATERSPRAYIMPL_H
 
-// Placeholders for the objects game/AWeaponWaterSpray.cpp uses from other
+// The objects game/AWeaponWaterSpray.cpp uses from other
 // units.
 
 #include "toshi/Defines.h"

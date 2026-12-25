@@ -4,7 +4,7 @@
 #include "game/AActorTokenMiniGame.h"
 
 // One of the actors of the mini-games (0x4c0 bytes). Its main vtable has
-// lbl_8008F368, which differs from AActorTokenMiniGame's in five slots:
+// _vt.11AActorCosmo, which differs from AActorTokenMiniGame's in five slots:
 // the destructor, 69, 84, 94 and 96, plus a new slot 97. Its pooled name is
 // "actor_cosmo"; the constructor also sets the entity's own name to "cosmo".
 class AActorCosmo : public AActorTokenMiniGame {

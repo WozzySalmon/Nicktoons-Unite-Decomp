@@ -7,8 +7,8 @@
 class APlayerEntity;
 
 // A character's HUD icon with four animated pictures and two more (0x...
-// bytes, constructor fn_7F20B2E8, code in game/AHudCharacterIcon.cpp; vtable
-// lbl_800A3A78).
+// bytes, constructor AHudCharacterIcon::AHudCharacterIcon, code in game/AHudCharacterIcon.cpp;
+// vtable _vt.17AHudCharacterIcon).
 class AHudCharacterIcon : public AGUIFader {
 public:
     AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szName);

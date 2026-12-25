@@ -11,7 +11,7 @@
 class ANamedAnimation;
 
 // A seesaw (0x1B0 bytes). The two steering nodes at 0x18C/0x190 are joined
-// to the manager at lbl_80195C58; the list at 0x1A0 holds the entities
+// to the manager at AAINetwork::ms_pSingleton; the list at 0x1A0 holds the entities
 // standing on the seesaw, and the one at 0x19C holds them again after the
 // physics step. m_fTurnSpeed/m_fSeesawPosition are the tilt angle and its speed.
 // Its unit is game/APropSeesaw.cpp.

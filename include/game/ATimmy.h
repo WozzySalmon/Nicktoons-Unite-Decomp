@@ -19,8 +19,8 @@ class AAnimationBreakpoint;
 class AEntityParams;
 class APropValve;
 
-// Timmy's player entity (0x5B0 bytes). Its main vtable is lbl_80059B18 (renamed
-// to this class's vtable) and its TObject vtable lbl_8005A158. The overrides
+// Timmy's player entity (0x5B0 bytes). Its main vtable is _vt.6ATimmy (renamed
+// to this class's vtable) and its TObject vtable _vt.6ATimmy.7TObject. The overrides
 // keep the names and argument types of the slots in the parent headers
 // (tools/vtdecl.py against lbl_80058B28).
 class ATimmy : public APlayerEntity {

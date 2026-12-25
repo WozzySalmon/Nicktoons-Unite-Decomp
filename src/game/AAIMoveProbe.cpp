@@ -712,8 +712,6 @@ TSTRIPPED TFLOAT AAIMoveProbeStrippedNegOne(TBOOL a_bUnk)
     return a_bUnk ? -1.0f : 0.0f;
 }
 
-
-
 TClass AAIMoveProbe::ms_oClass("AAIMoveProbe", &ANavigatingComponent::ms_oClass, AAIMoveProbe::CreateTObject,
                                AAIMoveProbe::CreateTObjectInPlace, AAIMoveProbe::InitialiseClass,
                                AAIMoveProbe::DeinitialiseClass, 0x10000, sizeof(AAIMoveProbe), 16);

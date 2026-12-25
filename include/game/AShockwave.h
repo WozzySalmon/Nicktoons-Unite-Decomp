@@ -11,7 +11,7 @@ class AParticle;
 // The base of the missile's 0xC0-byte helper at +0x80 (AMissileEffect): a burst
 // effect (the AParticleBurst at 0x20, whose vtable pointer is at 0x70) and the
 // values of the shot it lays out. It has no virtual functions: its
-// destructor (fn_7F1DFFAC, renamed in symbols.txt) stores the effect's
+// destructor (AShockwave::~AShockwave, renamed in symbols.txt) stores the effect's
 // vtable at 0x70, releases its pooled name and frees the object when bit 0
 // of the flag is set. The code is in game/AShockwave.cpp.
 class AShockwave {

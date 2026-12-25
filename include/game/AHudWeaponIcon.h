@@ -4,8 +4,8 @@
 #include "game/AGUIFadingPicture.h"
 
 // A HUD icon of two animated pictures that shows what its owner (0xBC)
-// picked (0x... bytes, constructor fn_7F20CD9C, code in game/AHudWeaponIcon.cpp;
-// vtable lbl_800A3D18).
+// picked (0x... bytes, constructor AHudWeaponIcon::AHudWeaponIcon, code in game/AHudWeaponIcon.cpp;
+// vtable _vt.14AHudWeaponIcon).
 class AHudWeaponIcon : public AGUIFader {
 public:
     // a_pOwner has the weapon at 0x174 and the character at 0x318.

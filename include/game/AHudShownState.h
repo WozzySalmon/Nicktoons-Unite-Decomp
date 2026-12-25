@@ -3,7 +3,7 @@
 
 #include "toshi/TSingleton.h"
 
-// The singleton whose pointer is at lbl_80195664: 0x10 bytes, the
+// The singleton whose pointer is at AHudShownState::ms_pSingleton: 0x10 bytes, the
 // TSingleton base at 0 and the vtable pointer at 0xC. Its constructor and
 // deleting destructor are in src/game/Unk7F015928.cpp.
 class AHudShownState : public TSingleton<AHudShownState> {

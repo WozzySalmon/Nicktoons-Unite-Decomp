@@ -10,11 +10,11 @@
 
 class T2Allocator;
 
-// The 0x24-byte weapon-slot descriptor filled by fn_7F1948BC.
+// The 0x24-byte weapon-slot descriptor filled by AWeaponSlot::SetUp.
 class AWeaponSlot {
 public:
     AWeaponSlot() {}
-    // Fills the slot (fn_7F1948BC): it assigns the name and returns nothing,
+    // Fills the slot: it assigns the name and returns nothing,
     // so it is not a constructor.
     void SetUp(TINT a_iUnk0, const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk14, TINT a_iUnk20);
 
@@ -30,8 +30,8 @@ public:
 // The red-black tree wrapper at block+0x260. Its constructor and destructor
 // only call the generic tree's ones; the rest are the callbacks the manager
 // uses to keep a name-to-weapon map.
-// The generic tree's API is what fn_7F196928/fn_7F196958 call. The alias
-// keeps the declaration readable; the class adds no data of its own.
+// The generic tree's API is what AWeaponNameMap::AWeaponNameMap/AWeaponNameMap::~AWeaponNameMap
+// call. The alias keeps the declaration readable; the class adds no data of its own.
 typedef T2GenericRedBlackTree TUnk7F196928Base;
 
 class AWeaponNameKey;
@@ -76,15 +76,15 @@ public:
 };
 
 // The tree the block keeps at 0x260: AWeaponNameMap with an out-of-line
-// constructor (fn_7F196978) and destructor (fn_7F1969A8) of its own, which
-// only call the base's.
+// constructor (AWeaponSlotMap::AWeaponSlotMap) and destructor (AWeaponSlotMap::~AWeaponSlotMap) of
+// its own, which only call the base's.
 class AWeaponSlotMap : public AWeaponNameMap {
 public:
-    AWeaponSlotMap(T2Allocator *a_pAllocator); // fn_7F196978
+    AWeaponSlotMap(T2Allocator *a_pAllocator);
     ~AWeaponSlotMap();
 };
 
-// A tiny value object used by fn_7F196C18.
+// A tiny value object used by AWeaponNameMap::Insert.
 class AWeaponNameKey {
 public:
     AWeaponNameKey() {}
@@ -95,11 +95,11 @@ public:
     TINT m_iIndex;
 };
 
-// The 0x288-byte block built by fn_7F194918, twice inside the manager.
+// The 0x288-byte block built by AWeaponSet::AWeaponSet, twice inside the manager.
 class AWeaponSet {
 public:
     AWeaponSet();
-    // Out of line (fn_7F196C60): the tree, the groups, then the four slot
+    // Out of line: the tree, the groups, then the four slot
     // arrays, each destroyed by its own loop.
     ~AWeaponSet();
     AWeaponSet &CopyFrom(const AWeaponSet &a_rOther);

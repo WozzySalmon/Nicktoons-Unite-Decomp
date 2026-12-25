@@ -62,7 +62,7 @@ extern ALevelPieceManagerView *g_pLevelPieceManager __asm__("_18ALevelPieceManag
 
 TINT FindRegion(ACameraWorldView *a_pWorld, TVector4 *a_pPosition) __asm__("FindRegion__11ALevelWorldRC8TVector4");
 
-// What fn_7F05BBAC returns: a table of names at 0x3C (a length byte, then the
+// What AModelInstance::GetSkeleton returns: a table of names at 0x3C (a length byte, then the
 // characters) and its entry count at 0x8.
 class ASkeletonNamesView {
 public:

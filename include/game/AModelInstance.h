@@ -18,7 +18,7 @@ class TSkeletonInstance;
 // A model instance. It is reference counted (TRefCounted, the count at 0;
 // TRef<AModelInstance> holds it: the destructor sets the count to -1 after the
 // emitter's) and has one virtual function, its destructor (the only entry of
-// its vtable lbl_8004F450). The class itself introduces the virtual, so GCC
+// its vtable _vt.14AModelInstance). The class itself introduces the virtual, so GCC
 // puts the vtable pointer after its data, at 0xB8: `delete pModel` reads it
 // there with no offset (the constructor stores it at 0xB8).
 class AModelInstance : public TRefCounted {
@@ -44,7 +44,7 @@ public:
     TUINT8 m_aUnk1C[0x4];   // 0x1C..0x1F
     // The original's TVector4 members are 16-aligned: the class is 0xC0
     // bytes (AModel::CreateInstance allocates 0xC0), not 0xBC.
-    TVector4 m_vScale __attribute__((aligned(16))); // 0x20..0x2F: the four floats fn_7F1EDF00 writes
+    TVector4 m_vScale __attribute__((aligned(16))); // 0x20..0x2F: the four floats AShieldEffect::SetScale writes
     TFLOAT m_fTurn; // 0x30: the angle AddTurn adds to
     TUINT8 m_aUnk34[0xC];  // 0x34..0x3F
     // APropDoorElectric's electric beams reflect this position.
@@ -61,7 +61,7 @@ public:
     TFLOAT m_fLightBlendSpeed;       // 0xB4
     // 0xB8: the vtable pointer
 
-    // Stores its float on the model and sets a bit in its flags (fn_7F05C5A0).
+    // Stores its float on the model and sets a bit in its flags.
     void SetOpacity(TFLOAT a_fUnk);
     // Reads a float property from the model (AProjectileAirBlastGrenade).
     TFLOAT GetOpacity();
@@ -73,7 +73,7 @@ public:
     // Sets the model's transform from a matrix (AProjectileGhostRageVortex).
     // Finds a bone by name (its index, or -1).
     TINT FindBone(const TString8 &a_rName);
-    // Marks its skin materials (fn_7F05D180 reads no arguments but this).
+    // Marks its skin materials (AModelInstance::Unk7F05D180 reads no arguments but this).
     void Unk7F05D180();
     void SetUpOpacity() __asm__("SetUpOpacity__FP14AModelInstancef");
     void SetObjectOpacity(TFLOAT a_fUnk);
@@ -106,7 +106,7 @@ public:
     void SetDirection(const TVector4 &a_rVec);
     void Unk7F05D0AC();
     // Sets the owner's transform from a matrix built with a_rMatrix.
-    // fn_7F05BBAC reads the named-animation chain through this object's
+    // AModelInstance::GetSkeleton reads the named-animation chain through this object's
     // +4, +8 and +C pointers.
     TSkeletonView *GetSkeleton();
     // The model's name (Toshi's name for the object at model+0x20).
@@ -115,14 +115,14 @@ public:
     void SetCallback(void (*a_pCallback)(void *), void *a_pArg);
     // Sets the model cache's 0x48 flag.
     void MarkModelUsed();
-    // fn_7F05D9BC(a_iState, a_fTime) writes four fields at 0xA8..0xB4.
+    // AModelInstance::BlendToState(a_iState, a_fTime) writes four fields at 0xA8..0xB4.
     void SetCulled(TINT a_iUnk);
     void RunCallback();
     void BlendToState(TINT a_iState, TFLOAT a_fTime);
     void SetUVMode1();
     // Called by APropLever's slot 34 through the animatable object's model.
     void SetUVMode0();
-    // Three pointers deep from 0x4: the skeleton instance. fn_7F05BBAC reads
+    // Three pointers deep from 0x4: the skeleton instance. AModelInstance::GetSkeleton reads
     // one more level; ATimmyWeapon.h declares it on TUnk7F18AF44, the
     // "PowerupData" object, which may be a model instance too (open).
     TSkeletonInstance *GetSkeletonInstance();
@@ -134,7 +134,8 @@ public:
     // Sets the model's transform from a_rcTransform (r3 is the model, r4
     // the matrix, which is only read).
     void SetMatrix(const TMatrix44 &a_rcTransform);
-    // Returns fn_7F05C16C()'s result; on -1 it calls TSkeleton::DecompressKeys with a_rName.
+    // Returns AModelInstance::FindBone()'s result; on -1 it calls TSkeleton::DecompressKeys with
+    // a_rName.
     TINT GetBone(const TString8 &a_rName);
     // Writes the transform of a bone into a_rMatrix (the bone index comes
     // from GetBone).

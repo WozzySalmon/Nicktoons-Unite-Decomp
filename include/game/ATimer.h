@@ -6,10 +6,10 @@
 #include "game/ATriggerUtil.h"
 
 // A world entity that counts down when another entity reaches its slot 43.
-// vtdiff.py lbl_80079E78 lbl_80054DD8 gives four overrides (slots 1, 11, 34
+// vtdiff.py _vt.6ATimer _vt.14ANTWorldEntity gives four overrides (slots 1, 11, 34
 // and 43), all with the names of the parent's slots. Its later base is the
 // shared ATriggerUtil at 0xD0 (vtable pointer at 0xD4, this-delta -0xD0):
-// the constructor calls fn_7F13ED24, slot 34 calls its slot 2, and slot 43
+// the constructor calls ATriggerUtil::ATriggerUtil, slot 34 calls its slot 2, and slot 43
 // starts the countdown on the entity the caller passes.
 class ATimer : public ANTWorldEntity, public ATriggerUtil {
     TDECLARE_CLASS();

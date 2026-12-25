@@ -14,8 +14,8 @@ class AShieldVlad;
 class AVladBehaviour;
 class AVladSchedule;
 
-// Vlad, the boss (0x510 bytes, align 16). Its main vtable is lbl_80069E90,
-// the ATriggerUtil base's lbl_80069E70 and TObject's lbl_8006A440. The code
+// Vlad, the boss (0x510 bytes, align 16). Its main vtable is _vt.5AVlad,
+// the ATriggerUtil base's _vt.5AVlad.12ATriggerUtil and TObject's _vt.5AVlad.7TObject. The code
 // is in src/game/AVlad.cpp.
 class AVlad : public AEnemyBoss {
     TDECLARE_CLASS();

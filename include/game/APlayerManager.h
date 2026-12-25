@@ -12,7 +12,7 @@
 class APlayerEntity;
 class ANTWorldEntity;
 
-// The players and their controllers: the object in lbl_80195D14. Only the
+// The players and their controllers: the object in APlayerManager::ms_pSingleton. Only the
 // members decompiled units use.
 struct AInputDeviceView {
     TINT m_iPort; // GetPortOf

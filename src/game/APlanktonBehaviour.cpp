@@ -154,4 +154,3 @@ TBOOL APlanktonBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT
 }
 
 TFLOAT APlanktonBehaviour::UnkStripped() { return -1.0f; }
-

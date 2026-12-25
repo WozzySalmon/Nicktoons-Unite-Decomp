@@ -16,7 +16,7 @@ struct AAxisArrival {
     AAxisArrival();
 };
 
-// A moving platform (0x260 bytes). The field layout is main's: every word
+// A moving platform (0x260 bytes). Every word
 // from 0x170 to 0x22F has its own member, and the path vector starts at
 // 0x230. The four words after it are this unit's sound state.
 class APropPlatform : public AWorldPropAnimated {
@@ -53,7 +53,7 @@ public:
     // Both positions are passed by value (the callers copy them).
     virtual void GetStep(APlatformPosition a_oFrom, APlatformPosition a_oTo,
                              TVector4 *a_pOut, TFLOAT a_fStep) __asm__("GetStep__13APropPlatform"); // slot 88
-    // fn_7F0D43AC reads the other entity in r4.
+    // AJellyFish::OnSteppedOn reads the other entity in r4.
     virtual void OnSteppedOn(ANTWorldEntity *a_pEntity) {} // slot 89
 
     TINT GetMoveType(const char *a_pName);

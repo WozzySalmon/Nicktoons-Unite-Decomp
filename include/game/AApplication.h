@@ -17,8 +17,7 @@
 class AApplication;
 class AGameState;
 
-// Classes not identified yet are named after their constructor's address
-// (ASoundManagerStartView), or after their instance pointer for singletons. A comment
+// The classes called ...View declare only what this unit uses. A comment
 // "vtable at 0xNN" means GCC 2.95 puts the vtable pointer there, after the data.
 
 
@@ -42,9 +41,9 @@ public:
 class ASoundManagerStartView : public ASoundManagerViewBase { // 0xAAF60 bytes, at AApplication+0x48
 public:
     ASoundManagerStartView() __asm__("__13ASoundManager");
-    void SetCategoryVolume(const TPString8 &a_rName, TFLOAT a_fUnk, TFLOAT a_fUnk2) __asm__("SetCategoryVolume__13ASoundManagerRC9TPString8ff"); // fn_7F03D4A4
-    void SetSpeakerMode(TINT a_iUnk) __asm__("SetSpeakerMode__13ASoundManageri"); // fn_7F03FD24
-    void SetMasterVolume(TINT a_iUnk) __asm__("SetMasterVolume__13ASoundManageri"); // fn_7F040F0C
+    void SetCategoryVolume(const TPString8 &a_rName, TFLOAT a_fUnk, TFLOAT a_fUnk2) __asm__("SetCategoryVolume__13ASoundManagerRC9TPString8ff");
+    void SetSpeakerMode(TINT a_iUnk) __asm__("SetSpeakerMode__13ASoundManageri");
+    void SetMasterVolume(TINT a_iUnk) __asm__("SetMasterVolume__13ASoundManageri");
     TINT m_unk04[(0xAAF60 - 4) / 4];
 };
 
@@ -53,16 +52,17 @@ class AGameStateController { // 0x64 bytes, at AApplication+0x58; vtable at 0x60
 public:
     AGameStateController() __asm__("__20AGameStateController");
     // The object at +4 is the current game state: callers of
-    // fn_7F011E50 use it with AGameState's fn_7F011158 (ASSeqFade).
+    // AGameStateController::GetCurrentState use it with AGameState's SetColourIndex
+    // (ASSeqFade).
     AGameState *GetCurrentState() __asm__("GetCurrentState__20AGameStateController");
-    TBOOL Init() __asm__("Init__20AGameStateController");                     // fn_7F0116BC
-    void Update(TFLOAT a_fDeltaTime) __asm__("Update__20AGameStateControllerf"); // fn_7F01170C
-    void PushState(void *a_pUnk) __asm__("PushState__20AGameStateControllerP10AGameState");   // fn_7F011918
-    void Unk7F012120() __asm__("Unk7F012120__20AGameStateController");               // fn_7F012120
-    void DestroyCurrentState() __asm__("DestroyCurrentState__20AGameStateController");               // fn_7F0117E8
+    TBOOL Init() __asm__("Init__20AGameStateController");
+    void Update(TFLOAT a_fDeltaTime) __asm__("Update__20AGameStateControllerf");
+    void PushState(void *a_pUnk) __asm__("PushState__20AGameStateControllerP10AGameState");
+    void Unk7F012120() __asm__("Unk7F012120__20AGameStateController");
+    void DestroyCurrentState() __asm__("DestroyCurrentState__20AGameStateController");
     void ProcessInput(const TInputInterface::InputEvent *a_pEvent) __asm__("ProcessInput__20AGameStateControllerPCQ215TInputInterface10InputEvent");
     TBOOL ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pEvent) __asm__("ProcessInactiveDeviceInput__20AGameStateControllerPCQ215TInputInterface10InputEvent");
-    void Shutdown() __asm__("Shutdown__20AGameStateController");                  // fn_7F011FD0
+    void Shutdown() __asm__("Shutdown__20AGameStateController");
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 
@@ -119,10 +119,10 @@ public:
         Entry *m_pEntries;         // 0x4, 0x10 bytes each
     };
     AAnimatableObjectManager();
-    ~AAnimatableObjectManager();                  // fn_7F021360
-    TBOOL Init(const TCHAR *a_szFile); // fn_7F0213B4
-    void Shutdown();                  // fn_7F021430
-    void Update(TFLOAT a_fDeltaTime); // fn_7F021A80
+    ~AAnimatableObjectManager();
+    TBOOL Init(const TCHAR *a_szFile);
+    void Shutdown();
+    void Update(TFLOAT a_fDeltaTime);
 
     void DeleteTypes();
     AAnimatableObject *CreateObjectFromType(void *a_pFound, TINT a_iUnk1, TINT a_iUnk2);
@@ -140,7 +140,7 @@ public:
     TTRB *m_pDataTRB;           // 0x18
     Data *m_pData; // 0x1C, the TRB symbol "Main"
 };
-class AMoviePlayerView { // base of ABINKMoviePlayerView (constructor fn_7F051598); vtable at 0x20
+class AMoviePlayerView { // base of ABINKMoviePlayerView (constructor AMoviePlayer::AMoviePlayer); vtable at 0x20
 public:
     TINT m_unk00[8];
     virtual ~AMoviePlayerView();
@@ -160,7 +160,7 @@ public:
 };
 class ABINKMoviePlayerView : public AMoviePlayerView { // 0x180 bytes, at AApplication+0x64
 public:
-    static ABINKMoviePlayerView *Create() __asm__("Create__16ABINKMoviePlayer"); // fn_7F0516D4: new ABINKMoviePlayer (include/game/ABINKMoviePlayer.h)
+    static ABINKMoviePlayerView *Create() __asm__("Create__16ABINKMoviePlayer"); // New ABINKMoviePlayer (include/game/ABINKMoviePlayer.h)
     TINT m_unk24[(0x180 - 0x24) / 4];
 };
 struct AGameSettings {
@@ -251,8 +251,7 @@ class TVector3;
 class TVector2;
 class TQuaternion;
 
-// An empty base like TSingleton, whose static is g_pRenderer (this unit's
-// singleton keeps its address name).
+// An empty base like TSingleton, whose static is g_pRenderer.
 class ARendererSingleton {
 public:
     inline ARendererSingleton();
@@ -262,10 +261,10 @@ public:
 class ARenderer : public ARendererSingleton { // 0x60 bytes, at AApplication+0x24; vtable at 0x5C
 public:
     ARenderer();
-    void Update(TFLOAT a_fDeltaTime); // fn_7F055958
-    TBOOL Init();                     // fn_7F055C88
-    TBOOL CreateShaders();                 // fn_7F055CD0
-    void Shutdown();                  // fn_7F055FC8
+    void Update(TFLOAT a_fDeltaTime);
+    TBOOL Init();
+    TBOOL CreateShaders();
+    void Shutdown();
     void Unk7F057484();
     // Projects a world point from the given camera object to a screen point.
     TBOOL ProjectToScreen(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pDir);
@@ -326,7 +325,7 @@ class T2GUIRectangle;
 class ALoadingIcon { // 0x18 bytes, at AApplication+0x20 until InitApp has run; vtable at 0x14
 public:
     ALoadingIcon();
-    TBOOL Update(TFLOAT a_fDeltaTime); // fn_7F01361C
+    TBOOL Update(TFLOAT a_fDeltaTime);
     T2GUIRectangle *m_pBackground; // 0x0
     T2GUIRectangle *m_pIcon;       // 0x4
     TINT m_iFrame;               // 0x8: Update's frame count
@@ -344,10 +343,10 @@ public:
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual TBOOL OnDestroy();
 
-    void InitApp();                                 // fn_7F004424
-    void ParseCommandLine(TINT argc, TCHAR **argv); // fn_7F005B50
-    TBOOL CreateUnk59C4();                          // fn_7F0059C4
-    TBOOL CreateUnk5A60();                          // fn_7F005A60
+    void InitApp();
+    void ParseCommandLine(TINT argc, TCHAR **argv);
+    TBOOL CreateUnk59C4();
+    TBOOL CreateUnk5A60();
 
     void Shutdown(TBOOL a_bUnk);
     void SetUnk74(TINT a_iUnk);

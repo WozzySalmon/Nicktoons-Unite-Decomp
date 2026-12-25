@@ -7,7 +7,7 @@
 class APlayerEntity;
 class AMenuFont;
 
-// A player's HUD icon (0x118 bytes, vtable lbl_800A3C08, code in
+// A player's HUD icon (0x118 bytes, vtable _vt.14AHudPlayerIcon, code in
 // game/AHudPlayerIcon.cpp): the player's character portrait twice, a
 // "SelectArrow" picture in the controller's colour and a number text.
 class AHudPlayerIcon : public AGUIFader {

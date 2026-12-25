@@ -8,7 +8,7 @@
 
 // ASyndicateGruntW (0x440 bytes) is registered in game/ASyndicateGruntW.cpp. Its
 // main vtable is lbl_80060B50; tools/vtdiff.py against ASyndicateGrunt's
-// lbl_8005E500 lists exactly the overrides below, whose names and arguments
+// _vt.15ASyndicateGrunt lists exactly the overrides below, whose names and arguments
 // come from the AEnemy/ANTCharEntity chain's headers.
 class ASyndicateGruntW : public ASyndicateGrunt {
 public:
@@ -17,7 +17,7 @@ public:
 
 public:
     ASyndicateGruntW(TINT a_iUnk = 0);
-    virtual ~ASyndicateGruntW(); // slot 1: fn_7F0CD8DC
+    virtual ~ASyndicateGruntW(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetVisible(TINT a_iUnk); // slot 18

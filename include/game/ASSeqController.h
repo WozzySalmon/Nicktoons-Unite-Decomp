@@ -61,8 +61,8 @@ struct ASSeqActorSlot {
     TUINT8 m_aUnk58[0x8];
 };
 
-// The scripted-sequence controller (0x6A0 bytes). The class and the names
-// other units use are OpenBarnyard's / main's; the layout is this game's.
+// The scripted-sequence controller (0x6A0 bytes). The class's name is
+// OpenBarnyard's; the layout is this game's.
 class ASSeqController : public TObject, public TSingleton<ASSeqController> {
     TDECLARE_CLASS();
 
@@ -70,7 +70,6 @@ public:
     ASSeqController();
     virtual ~ASSeqController();
 
-    // Main's declarations (no address labels: this unit defines them).
     ANTWorldEntity *GetActor(TINT a_iActor);
     void ClearActorFlags();
     void SetActorFlag(TINT a_iActor, TINT a_iFlag);

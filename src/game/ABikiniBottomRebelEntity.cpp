@@ -34,7 +34,6 @@ static TPString8Static s_strABikiniBottomRebelEntityWalkLP = "walk_lp";
 
 TDEFINE_CLASS(ABikiniBottomRebelEntity, AFriendEntity, 0x10000, 16);
 
-// fn_7F121750
 ABikiniBottomRebelEntity::ABikiniBottomRebelEntity()
     : AFriendEntity(s_strABikiniBottomRebelEntityBikiniRebel.m_oString), m_iFound(0), m_pPathStart(TNULL)
 {
@@ -63,12 +62,10 @@ ABikiniBottomRebelEntity::ABikiniBottomRebelEntity()
         m_apTargets[i] = TNULL;
 }
 
-// fn_7F1218C0
 ABikiniBottomRebelEntity::~ABikiniBottomRebelEntity()
 {
 }
 
-// fn_7F12196C
 void *ABikiniBottomRebelEntity::CreateBehaviour()
 {
     ABikiniBottomRebelBehaviour *pBehaviour =
@@ -81,7 +78,6 @@ void *ABikiniBottomRebelEntity::CreateBehaviour()
     return pBehaviour;
 }
 
-// fn_7F1219E0
 void ABikiniBottomRebelEntity::CreateSchedule()
 {
     ABikiniBottomRebelSchedule *pSchedule =
@@ -93,7 +89,6 @@ void ABikiniBottomRebelEntity::CreateSchedule()
     m_oComponents.AddComponent(pSchedule);
 }
 
-// fn_7F121A50
 void ABikiniBottomRebelEntity::ProcessParams(AEntityParams *a_pUnk)
 {
     AEntityParams *pProps = a_pUnk;
@@ -117,7 +112,6 @@ void ABikiniBottomRebelEntity::ProcessParams(AEntityParams *a_pUnk)
     m_iBumpLineMoveOn = ALocaleEnumMap::ms_pSingleton->FindName(pValue);
 }
 
-// fn_7F121B50
 void ABikiniBottomRebelEntity::PostCreate()
 {
     m_pPathStart = ANTWorldEntity::FindEntity(m_strTargetPath);
@@ -135,7 +129,6 @@ void ABikiniBottomRebelEntity::PostCreate()
     ANTWorldEntityAnimated::PostCreate();
 }
 
-// fn_7F121C4C
 void ABikiniBottomRebelEntity::HandleMessage(void *a_pPlayer, TINT a_iUnk, TVector4 *a_pVec)
 {
     if (a_pPlayer == TNULL)
@@ -162,7 +155,6 @@ void ABikiniBottomRebelEntity::HandleMessage(void *a_pPlayer, TINT a_iUnk, TVect
     }
 }
 
-// fn_7F121E10
 void ABikiniBottomRebelEntity::PlayStateAnimation(TINT a_iUnk)
 {
     switch (a_iUnk) {
@@ -191,7 +183,6 @@ void ABikiniBottomRebelEntity::PlayStateAnimation(TINT a_iUnk)
     }
 }
 
-// fn_7F121FA0
 void ABikiniBottomRebelEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     if (GetState() == 2) {
@@ -229,7 +220,6 @@ void ABikiniBottomRebelEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     }
 }
 
-// fn_7F122164
 bool ABikiniBottomRebelEntity::IsAnimationEnding(const TPString8 &a_rName, TFLOAT a_fDeltaTime)
 {
     if (!m_pAnimatable->IsPlayingAnimation(a_rName))
@@ -238,7 +228,6 @@ bool ABikiniBottomRebelEntity::IsAnimationEnding(const TPString8 &a_rName, TFLOA
     return fTime + a_fDeltaTime >= m_pAnimatable->GetAnimationDuration(a_rName);
 }
 
-// fn_7F1221EC
 TBOOL ABikiniBottomRebelEntity::PlayIfNotPlaying(const TPString8 &a_rName)
 {
     if (m_pAnimatable->IsPlayingAnimation(a_rName) == TFALSE) {
@@ -248,7 +237,6 @@ TBOOL ABikiniBottomRebelEntity::PlayIfNotPlaying(const TPString8 &a_rName)
     return TTRUE;
 }
 
-// fn_7F12223C
 void ABikiniBottomRebelEntity::TriggerTargets()
 {
     for (TINT i = 0; i < 16 && m_apTargets[i] != TNULL; i++) {
@@ -256,7 +244,6 @@ void ABikiniBottomRebelEntity::TriggerTargets()
     }
 }
 
-// fn_7F1222C8
 void ABikiniBottomRebelEntity::ShowBumpMessage()
 {
     TINT iUnk = m_iFound ? m_iBumpLineMoveOn : m_iBumpLineJustFound;

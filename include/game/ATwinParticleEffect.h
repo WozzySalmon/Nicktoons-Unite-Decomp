@@ -10,8 +10,8 @@ class AParticleSystemGeneric;
 // Two particle effects started, moved and stopped together (0x10 bytes; at
 // AWeaponGhostFist+0x10 and +0x20 and AVlad+0x49C). The default names are
 // the ghost fist's "ghost_fist_fire" and "ghost_fist_chargeup".
-// fn_7F1E52F8 is its destructor (bit 0 of its in-charge flag frees the
-// object).
+// ATwinParticleEffect::~ATwinParticleEffect is its destructor (bit 0 of its in-charge flag frees
+// the object).
 class ATwinParticleEffect {
 public:
     ATwinParticleEffect();

@@ -17,7 +17,7 @@ class TMatrix44;
 // The soak-slam shockwave that ABob makes for its bomb hit (0xE0 bytes, no
 // vtable): four models on a time line, a ring of particles that each get a
 // matrix, a few splashes spawned at random round the centre, and a growing
-// sphere that hits enemies. Address names; the code is in
+// sphere that hits enemies. The code is in
 // src/game/ASoakSlamShockwave.cpp.
 class ASoakSlamShockwave {
 public:

@@ -10,7 +10,7 @@
 #include "game/AModelManager.h"
 #include "toshi/TString8.h"
 
-// The helper at fn_7F0D11F4 tests one pointer against the first word of the
+// The helper at RefDiffers tests one pointer against the first word of the
 // argument; the code here passes 0 and the address of a model reference.
 TBOOL RefDiffers(TINT a_iUnk, TRef<class AModelInstance> *a_pRef);
 

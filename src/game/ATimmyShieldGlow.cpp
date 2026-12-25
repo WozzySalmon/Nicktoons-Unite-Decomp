@@ -12,7 +12,7 @@ extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__
 extern AParticleManager *g_pParticleManager __asm__("g_pParticleManager");
 extern const TFLOAT g_fShieldForwardOffset __asm__("g_fShieldForwardOffset");
 
-// The entries the sparks use (lbl_801974F0): all sixteen made at the level's start.
+// The entries the sparks use (g_oShieldTimmySparkPool): all sixteen made at the level's start.
 T2DList<ATimmyShieldSpark> g_oShieldTimmySparkPool;
 
 ATimmyShieldGlow::ATimmyShieldGlow()

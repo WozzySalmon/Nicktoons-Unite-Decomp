@@ -6,8 +6,8 @@
 class ACrockerShieldEffect;
 
 // A shield (0x190 bytes) with three small effects at 0x150 and a vector at
-// 0x180. Its primary vtable is lbl_8009F598 and its TObject vtable
-// lbl_8009F858; it replaces AShield's slots 1, 11, 14, 33, 81 and 82.
+// 0x180. Its primary vtable is _vt.24AShieldCalamitousCrocker and its TObject vtable
+// _vt.24AShieldCalamitousCrocker.7TObject; it replaces AShield's slots 1, 11, 14, 33, 81 and 82.
 class AShieldCalamitousCrocker : public AShield {
     TDECLARE_CLASS();
 

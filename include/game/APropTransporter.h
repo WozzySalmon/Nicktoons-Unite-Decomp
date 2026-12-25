@@ -8,8 +8,8 @@
 // A world entity (0x100 bytes, alignment 16) that moves the first entity in
 // its ATriggerUtil list to a destination point: slot 34 reads the property
 // "DestinationPoint", slot 43 resolves its pooled name into that entity and
-// calls the local helper MoveEntityTo. vtdiff.py lbl_80079240 against
-// lbl_80054DD8 gives the three overrides of slots 1, 34 and 43; the shared
+// calls the local helper MoveEntityTo. vtdiff.py _vt.16APropTransporter.7TObject against
+// _vt.14ANTWorldEntity gives the three overrides of slots 1, 34 and 43; the shared
 // ATriggerUtil base is at 0xD0 (its vtable pointer at 0xD4).
 class APropTransporter : public ANTWorldEntity, public ATriggerUtil {
     TDECLARE_CLASS();

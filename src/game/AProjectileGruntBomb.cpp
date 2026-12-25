@@ -271,6 +271,4 @@ void AProjectileGruntBomb::UpdateFusePitch(TFLOAT a_fDeltaTime)
     }
 }
 
-
-
 TFLOAT AProjectileGruntBomb::StrippedNegOne() { return -1.0f; }

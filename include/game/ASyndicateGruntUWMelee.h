@@ -5,7 +5,7 @@
 #include "game/ASyndicateGruntData.h"
 
 // The "melee" grunt. Its class object is 0x440 bytes, like its parent's.
-// tools/vtdiff.py lbl_800604E0 lbl_80060B50 shows only three changed slots:
+// tools/vtdiff.py _vt.22ASyndicateGruntUWMelee lbl_80060B50 shows only three changed slots:
 // the destructor (slot 1), slot 145 and slot 179. The names and signatures
 // of those slots come from ASyndicateGrunt/AEnemy's headers. The inline
 // definitions are after the destructor, in the original's emission order

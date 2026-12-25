@@ -15,7 +15,7 @@ public:
     virtual ~APropDoorElectric();
 
     // The slots whose functions differ from AWorldPropStatic's
-    // (tools/vtdiff.py lbl_8007BDF8 lbl_8007A528).
+    // (tools/vtdiff.py _vt.17APropDoorElectric _vt.16AWorldPropStatic).
     virtual void Tick(TFLOAT a_fDeltaTime);   // slot 11
     virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
     virtual void SetPosition(const TVector4 &a_rcPosition);   // slot 14

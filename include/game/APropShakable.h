@@ -19,23 +19,23 @@ class APropShakable : public AWorldPropAnimated {
 
 public:
     APropShakable();
-    virtual ~APropShakable(); // slot 1: fn_7F16A3DC
+    virtual ~APropShakable(); // slot 1
 
-    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: fn_7F16A9A8
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F16A9E8
-    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34: fn_7F16A584
-    virtual void PostCreate(); // slot 35: fn_7F16A890
-    virtual TINT IsDead(); // slot 45: fn_7F16B2A8
-    virtual TBOOL IsAttackableProp(); // slot 47: fn_7F16B2A0
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
+    virtual void PostCreate(); // slot 35
+    virtual TINT IsDead(); // slot 45
+    virtual TBOOL IsAttackableProp(); // slot 47
     virtual TINT IsShaking(); // slot 84
     virtual ANTWorldEntity *GetListener(); // slot 85
     virtual TBOOL ClaimBy(ANTWorldEntity *a_pTarget); // slot 86
 
-    void CreateAnimations(); // fn_7F16AE70
+    void CreateAnimations();
     // Stand-in for the empty string the original keeps just after
     // "bad_alloc" (an inline member whose caller was linked away).
     const TCHAR *UnkStripped() TSTRIPPED;
-    void LoadTargets(AEntityParams *a_pProperties); // fn_7F16A690
+    void LoadTargets(AEntityParams *a_pProperties);
 
     ANamedAnimation *m_pShakeAnimation;            // 0x170: the named animation
     TPString8 m_strType;              // 0x174: "Type"

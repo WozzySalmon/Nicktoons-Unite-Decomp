@@ -12,7 +12,7 @@ class ANTCharEntity;
 class AEntityParams;
 
 // An entry in a death zone's list (0x18 bytes), as allocated by
-// fn_7F15E834. Its first two words are a T2DList node.
+// ADeathZone::CreateVictims. Its first two words are a T2DList node.
 class ADeathZoneEntry : public T2DList<ADeathZoneEntry>::Node {
 public:
     ADeathZoneEntry *NextEntry() const { return static_cast<ADeathZoneEntry *>(m_pNext); }
@@ -33,7 +33,7 @@ struct TDeathZoneNodeRef {
     ADeathZoneEntry *m_pNode;
 };
 
-// The circular list at 0x1C0 and the global free list at lbl_80197404. The
+// The circular list at 0x1C0 and the global free list at s_aADeathZoneFreeList80197404. The
 // helpers are non-static members: the list itself is their `this`.
 class TDeathZoneList : public T2DList<ADeathZoneEntry> {
 public:
@@ -52,7 +52,7 @@ extern TDeathZoneList s_aADeathZoneFreeList80197404;
 
 // ADeathZone (0x1D0 bytes), as far as the death-zone code shows. Its unit is
 // game/ADeathZone.cpp; the overridden slots are the ones in its vtable
-// (lbl_80087060) that AHardDeathZone changes.
+// (_vt.10ADeathZone) that AHardDeathZone changes.
 class ADeathZone : public ANTWorldEntity {
     TDECLARE_CLASS();
 

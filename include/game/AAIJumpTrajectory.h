@@ -10,9 +10,9 @@
 class AAIJumpTrajectory {
 public:
     AAIJumpTrajectory();
-    // Sets up and then plans the flight (fn_7F1ACCA8).
+    // Sets up and then plans the flight.
     AAIJumpTrajectory(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue);
-    ~AAIJumpTrajectory(); // fn_7F1ACD68
+    ~AAIJumpTrajectory();
 
     // Advances the time and tells whether the flight is still going.
     TBOOL Update(TFLOAT a_fDeltaTime);

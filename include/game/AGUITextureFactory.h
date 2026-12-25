@@ -17,7 +17,7 @@ public:
     TINT m_iUseCount;              // 0x18: the loading world counts its uses
     ASpriteTexture *m_pTexture; // 0x1C
 
-    // TRef calls Delete when the count reaches zero; fn_7F05AB6C is the
+    // TRef calls Delete when the count reaches zero; AT2TextureNode::Release is the
     // original's release of this object.
     void Delete() __asm__("Release__14AT2TextureNode");
 };

@@ -103,8 +103,6 @@ public:
         const TPString8 &GetString() const { return *(const TPString8 *)&m_uValue.pString; }
         TPString8 &GetString() TSTRIPPED;
 
-
-
     public:
         TokenType m_eType; // 0x0
         TINT m_iLine;      // 0x4
@@ -211,7 +209,7 @@ public:
     };
 
     // The older, top-index-first stack in OpenBarnyard (its methods are
-    // out of line in this game: fn_7F2B9CD0 and the ones after it).
+    // out of line in this game: TFileLexerUTF8::PreprocessorStack::Clear and the ones after it).
     struct PreprocessorStack {
         static const TINT MAX_STATES = 32;
 
@@ -362,7 +360,5 @@ inline TINT TFileLexerUTF8::RoundUpToPowerOfTwo(TINT a_iValue)
         iResult <<= 1;
     return iResult;
 }
-
-
 
 #endif

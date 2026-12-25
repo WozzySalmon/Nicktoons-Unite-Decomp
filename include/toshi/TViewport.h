@@ -4,7 +4,7 @@
 #include "toshi/TRenderContext.h"
 #include "toshi/TRenderInterface.h"
 
-// The render context at TViewport+0x20 (0x410 bytes), made by fn_7F2B3F60:
+// The render context at TViewport+0x20 (0x410 bytes), made by TRenderContextGC::TRenderContextGC:
 // it calls TRenderContext's constructor and stores its own vtable at 0x3C4.
 class TRenderContextGC : public TRenderContext {
 public:

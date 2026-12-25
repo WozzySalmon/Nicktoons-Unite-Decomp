@@ -7,7 +7,7 @@
 class AAnimatableObject;
 class ANamedAnimation;
 
-// A 0x40-byte marker (constructor fn_7F087768, vtable lbl_80055800) that
+// A 0x40-byte marker (constructor AModelMarker::AModelMarker, vtable lbl_80055800) that
 // shows an animated model (looked up by name) at its position. The player
 // components create it with their kind and the name of the model
 // (game/APossessMarkers.cpp: kind 0, "Interaction": kind 5 ...).

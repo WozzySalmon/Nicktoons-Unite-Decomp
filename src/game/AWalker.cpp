@@ -68,7 +68,7 @@ TBOOL IsPlayerAttack(TINT a_iState) __asm__("IsPlayerAttack__Fi");
 
 TDEFINE_CLASS(AWalker, AEnemyBoss, 0x10000, 16);
 
-// A wrapper with the bone name as a literal; the model call is fn_7F05C1C0.
+// A wrapper with the bone name as a literal; the model call is AModelInstance::GetBone.
 static inline TINT GetBoneIndex(AModelInstance *a_pModel, const TCHAR *a_szName)
 {
     TString8 sName(a_szName);

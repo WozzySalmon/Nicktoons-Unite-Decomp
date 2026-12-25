@@ -101,4 +101,3 @@ void AShieldDoomsday::SetPosition(const TVector4 &a_rcPosition)
 {
     AShield::SetPosition(a_rcPosition);
 }
-

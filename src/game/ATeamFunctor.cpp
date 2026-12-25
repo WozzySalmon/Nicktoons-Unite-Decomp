@@ -5,10 +5,10 @@
 #include "game/ACollisionObject.h"
 #include "game/ACollisionFunctor.h"
 
-// Accepts the collision objects of the characters of one team (fn_7F069724
-// builds it, fn_7F069904 deletes it). The base's slots it doesn't override
-// (the trivial ones the ground search below shares, lbl_8004FF50) are
-// emitted here with the filter's vtable (lbl_8004FEF0), as inline members of
+// Accepts the collision objects of the characters of one team (ATeamFunctor::ATeamFunctor
+// builds it, ATeamFunctor::~ATeamFunctor deletes it). The base's slots it doesn't override
+// (the trivial ones the ground search below shares, _vt.24AGroundSearchFunctorBase) are
+// emitted here with the filter's vtable (_vt.12ATeamFunctor), as inline members of
 // the class that emits it; the base class's own vtable isn't in the game.
 class ATeamFunctor : public ACollisionFunctor {
 public:

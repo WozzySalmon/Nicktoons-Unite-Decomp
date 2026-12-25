@@ -16,7 +16,7 @@ class ANTWorldEntity;
 // The giant clam enemy (0x440 bytes), parent AEnemy. It keeps a list of the
 // players near it, a position to aim at and a target. Its main vtable is
 // lbl_800667E8, its TObject vtable lbl_80066D88, its ATriggerUtil vtable
-// lbl_800667C8 and its vector's vtable lbl_80066DB0. The code is in
+// lbl_800667C8 and its vector's vtable _vt.t15T2DynamicVector1ZP13ANTCharEntity. The code is in
 // src/game/AGiantClam.cpp (was game/AGiantClam.cpp).
 class AGiantClam : public AEnemy {
     TDECLARE_CLASS();
@@ -33,7 +33,7 @@ public:
     virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
     virtual void *CreateBehaviour(); // slot 134: returns the new behaviour
-    virtual void *CreateMotor(); // slot 135: makes the AStaticMotor (fn_7F0DFD04)
+    virtual void *CreateMotor(); // slot 135: makes the AStaticMotor
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141

@@ -54,7 +54,7 @@ class ADoomsdayTrooperSchedule : public AEnemySchedule {
 
 public:
     ADoomsdayTrooperSchedule();
-    virtual ~ADoomsdayTrooperSchedule(); // slot 3: fn_7F0D30EC, written inline
+    virtual ~ADoomsdayTrooperSchedule(); // slot 3, written inline
 
     virtual void *GetScheduleData(TINT a_iUnk); // slot 11
     virtual void OnTaskFailed(TINT a_iUnk); // slot 14
@@ -62,8 +62,6 @@ public:
     virtual TBOOL StartTask(TINT a_iUnk); // slot 16
     virtual TFLOAT GetAttackWaitTime(); // slot 19
     virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fUnk); // slot 17
-
-
 
     // Stand-in for a removed inline member whose -1.0f is in this unit's
     // .rodata but is not used by any retained function.

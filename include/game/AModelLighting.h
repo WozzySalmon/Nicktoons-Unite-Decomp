@@ -8,7 +8,7 @@
 class ASkinRenderData;
 class TUnk7F054460;
 
-// The 0x20-byte camera description filled by fn_7F053E48.
+// The 0x20-byte camera description filled by AModelLight::SetUp.
 class AModelLight {
 public:
     AModelLight() {}
@@ -31,8 +31,8 @@ public:
 };
 
 // The split-screen viewfinder (0x24 bytes), whose one instance is in
-// 0x80195844 (TSingleton's ms_pSingleton). It is made by the model manager (fn_7F05EF50) and deleted
-// through fn_7F053870.
+// 0x80195844 (TSingleton's ms_pSingleton). It is made by the model manager
+// (AModelManager::AModelManager) and deleted through AModelLighting::Destruct.
 class AModel;
 class AModelLighting : public TSingleton<AModelLighting> {
 public:

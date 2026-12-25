@@ -18,8 +18,7 @@ class ALevelWorld;
 #include "toshi/TFileStream.h"
 #include "game/TLevelEntry.h"
 
-// Placeholders for the objects the loading screen uses. They are named
-// after their instance pointers or the functions that build them.
+// The objects the loading screen uses, with only what it uses.
 
 // The 0x50 bytes copied from the source state into the loading screen.
 struct ALoadingScreenParams {
@@ -78,7 +77,7 @@ class AMainThreadJob;
 
 // The main-thread job queue and its file stream (AApplication.cpp's
 // AAssetStreaming). A TSingleton: the constructor stores the pointer
-// (lbl_80195F10) first, the destructor clears it after the members.
+// (AAssetStreaming::ms_pSingleton) first, the destructor clears it after the members.
 class AAssetStreaming : public TSingleton<AAssetStreaming> {
 public:
     AAssetStreaming();

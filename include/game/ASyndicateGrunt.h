@@ -10,16 +10,16 @@ class TClass;
 class AProjectileShotView;
 
 // ASyndicateGrunt (0x430 bytes) is registered in game/AToyPool.cpp. Its
-// main vtable is lbl_8005E500, whose only differences from AEnemy's
-// lbl_8005C838 are the overrides below (tools/vtdiff.py). Its constructor is
-// fn_7F0C90A4 and its destructor fn_7F0C9508.
+// main vtable is _vt.15ASyndicateGrunt, whose only differences from AEnemy's
+// _vt.6AEnemy are the overrides below (tools/vtdiff.py). Its constructor is
+// ASyndicateGrunt::ASyndicateGrunt and its destructor ASyndicateGrunt::~ASyndicateGrunt.
 class ASyndicateGrunt : public AEnemy {
     TDECLARE_CLASS();
 
 public:
 
     ASyndicateGrunt(TINT a_iUnk0 = 0, TINT a_iUnk4 = 0);
-    virtual ~ASyndicateGrunt(); // slot 1: fn_7F0C9508
+    virtual ~ASyndicateGrunt(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
@@ -44,7 +44,7 @@ public:
     virtual void Reset(TINT a_iUnk); // slot 147
     virtual TFLOAT GetAttackMemoryTime(); // slot 179
 
-    // Clears the grunt's active projectile (fn_7F0C9E34).
+    // Clears the grunt's active projectile.
     void ClearProjectile();
     void CheckShockContact();
 

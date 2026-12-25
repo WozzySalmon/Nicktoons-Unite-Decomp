@@ -4,8 +4,8 @@
 #include "toshi/Defines.h"
 
 // A small class that holds one callback and keeps its one instance in
-// lbl_80195FFC. game/ADiscErrorScreen.cpp creates it (8 bytes) with fn_7F246108;
-// AApplication calls it. Not identified yet. The code is in
+// TLoadingCallback::ms_pInstance. game/ADiscErrorScreen.cpp creates it (8 bytes) with
+// ADiscErrorScreen::CheckCallback; AApplication calls it. Not identified yet. The code is in
 // src/game/TLoadingCallback.cpp.
 class TLoadingCallback {
 public:

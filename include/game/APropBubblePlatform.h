@@ -7,7 +7,7 @@ class APropTramp;
 
 // The large bubble platform: it gives the player the bubble powerup when it
 // is hit. Its eight overrides are the entries that differ from
-// APropPlatform's main vtable (lbl_80080F80).
+// APropPlatform's main vtable (_vt.13APropPlatform).
 class APropBubblePlatform : public APropPlatform {
     TDECLARE_CLASS();
 

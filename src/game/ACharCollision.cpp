@@ -118,7 +118,7 @@ public:
 // argument, though inlined, is also emitted out of line, which the
 // original doesn't have).
 //
-// Vtable lbl_800543D8: slot 1 accepts the polygons whose normal points
+// Vtable _vt.17ASteepMoveFunctor: slot 1 accepts the polygons whose normal points
 // down less than g_fProbeGroundCos, slot 6 keeps the group hit.
 class ASteepMoveFunctor : public ACollisionFunctor {
 public:
@@ -139,7 +139,7 @@ public:
     ACharCollisionHits *m_pHits; // 0x8
 };
 
-// Vtable lbl_80054388: only collects the hits.
+// Vtable _vt.18AHitCollectFunctor: only collects the hits.
 class AHitCollectFunctor : public ACollisionFunctor {
 public:
     virtual ~AHitCollectFunctor() {}
@@ -246,7 +246,7 @@ inline void CentreToFeet(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, T
     a_rOut.y += a_pEntity->GetHalfSize()->y;
 }
 
-// Vtable lbl_80054338: slot 1 keeps the normal of every polygon hit (up to
+// Vtable _vt.13ASlideFunctor: slot 1 keeps the normal of every polygon hit (up to
 // 10), slot 6 the group.
 class ASlideFunctor : public ACollisionFunctor {
 public:

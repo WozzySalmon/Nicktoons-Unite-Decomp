@@ -11,7 +11,7 @@
 #include "toshi/TPString8Static.h"
 
 // The 0x40-byte object slot 4 of the second component allocates
-// (constructor fn_7F087768, in game/ACharacterVoice.cpp).
+// (constructor AModelMarker::AModelMarker, in game/ACharacterVoice.cpp).
 class AModelMarker {
 public:
     AModelMarker(TINT a_iUnk, TFLOAT a_fUnk, TPString8 a_oName) __asm__("__12AModelMarkeriG9TPString8f");

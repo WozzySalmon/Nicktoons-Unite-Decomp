@@ -53,7 +53,7 @@ public:
     virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual TINT IsVisible(); // slot 17
-    // Passes its argument on to the object at 0xD0 (fn_7F021188).
+    // Passes its argument on to the object at 0xD0.
     virtual void SetVisible(TINT a_iUnk); // slot 18
     // The visibility test against the view planes (a_iCount TVector4s).
     // Doesn't match yet (src/game/ANTWorldEntityAnimated.cpp).
@@ -92,7 +92,8 @@ public:
     AAnimatableObject *GetAnimatable() const TSTRIPPED;
 
     // Split out of the 0xD0 pad for AActorPatrick: its slot 86 calls
-    // fn_7F020D04 and fn_7F020E64 on the object at 0xD0.
+    // AAnimatableObject::PlayAnimation and AAnimatableObject::IsPlayingAnimation on the object at
+    // 0xD0.
     AAnimatableObject *m_pAnimatable;   // 0xD0
     TGenericListener m_oEventListener; // 0xD4..0xE7: the model's animation events
     ANamedAnimation *m_pDefaultAnimation;         // 0xE8: the animation "Animation" names (AWorldPropAnimated plays it)

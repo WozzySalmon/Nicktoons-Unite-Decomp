@@ -24,8 +24,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
 
-    // Starts or stops the sound at 0x144 (an address name: the function at
-    // fn_7F1351BC has no name in the game or in the Toshi decomps).
+    // Starts or stops the sound at 0x144.
     void SetHumSound(TBOOL a_bEnable);
 
     TRef<AModelInstance> m_pModel110; // 0x110: "tt_clprisin"

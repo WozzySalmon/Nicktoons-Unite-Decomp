@@ -3,7 +3,7 @@
 
 #include "game/ATargetMarkers.h"
 
-// A player component (vtable lbl_80056070, constructor fn_7F08B260): it
+// A player component (vtable _vt.13AWaterMarkers, constructor AWaterMarkers::AWaterMarkers): it
 // marks the water props the player can spray.
 class AWaterMarkers : public ATargetMarkers {
 public:

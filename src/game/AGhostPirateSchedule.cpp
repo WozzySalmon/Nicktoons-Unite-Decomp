@@ -48,8 +48,6 @@ void AGhostPirateSchedule::InitialiseClass()
 
 void AGhostPirateSchedule::DeinitialiseClass() {}
 
-
-
 TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
 {
     (m_pManager)->m_fTaskTime = 0.0f;
@@ -180,4 +178,3 @@ void *AGhostPirateSchedule::GetScheduleData(TINT a_iUnk)
         return &s_oAGhostPirateScheduleTable.m_aRecords[a_iUnk - iBase];
     return AGhostSchedule::GetScheduleData(a_iUnk);
 }
-

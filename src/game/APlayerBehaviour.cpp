@@ -63,40 +63,11 @@ TBOOL IsEnemyAttack(TINT a_iId) __asm__("IsEnemyAttack__Fi");
 TINT GetAttackKnockback(TINT a_iId) __asm__("GetAttackKnockback__Fi");
 TINT GetHitEffectKind(TINT a_iId) __asm__("GetHitEffectKind__Fi");
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 TFLOAT DotProduct3(const TVector4 &a_rVec1, const TVector4 &a_rVec2) __asm__("DotProduct3__C8TVector4RC8TVector4");
 
 // Globals read by this unit (sdata).
 extern TINT *g_piPlayerAIParams __asm__("g_piPlayerAIParams");
 extern TINT g_iAIAlwaysReady __asm__("g_iAIAlwaysReady");
-
-
-
-
-
-
-
 
 extern TPString8 g_strFlashSparks __asm__("g_strFlashSparks");
 

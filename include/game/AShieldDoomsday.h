@@ -5,7 +5,7 @@
 #include "game/ADoomsdayShieldEffect.h"
 
 // The Vlad shield: AShield with three small shield-impact effects at 0x150.
-// Its main vtable is lbl_8009EAF0 and its TObject vtable lbl_8009EDB0.
+// Its main vtable is _vt.15AShieldDoomsday and its TObject vtable _vt.15AShieldDoomsday.7TObject.
 class AShieldDoomsday : public AShield {
     TDECLARE_CLASS();
 
@@ -13,11 +13,11 @@ public:
     AShieldDoomsday(void *a_pUnk);
     virtual ~AShieldDoomsday(); // slot 1
 
-    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: fn_7F1F30B0
-    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14: fn_7F1F30DC
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pUnk2); // slot 33: fn_7F1F2FB8
-    virtual void Raise(); // slot 81: fn_7F1F2E4C
-    virtual void Lower(); // slot 82: fn_7F1F2F8C
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pUnk2); // slot 33
+    virtual void Raise(); // slot 81
+    virtual void Lower(); // slot 82
 
 
     // Stand-in for an inline member removed by the original linker: only its

@@ -7,9 +7,9 @@
 class T2GUIRectangle;
 
 
-// What fn_7F211560 builds a picture entry from (0x14 bytes). The default
+// What AGUIPictureEntry::CreatePicture builds a picture entry from (0x14 bytes). The default
 // colour is built with the colour helper (opaque black, 0xFF): it names
-// 1.0 and 255.0 in the constant pool, and fn_7F2109F4 keeps that 255.0 load
+// 1.0 and 255.0 in the constant pool, and AGUIMenuToggle::Create keeps that 255.0 load
 // for its own colours.
 struct AGUIPictureEntryRecord {
     AGUIPictureEntryRecord()
@@ -28,8 +28,8 @@ struct AGUIPictureEntryRecord {
     TUINT32 m_uiColour;  // 0x10
 };
 
-// A menu entry with a picture (0x64 bytes, constructor fn_7F211480, code in
-// game/AGUIPictureEntry.cpp; vtable lbl_800A4468). The on/off entry
+// A menu entry with a picture (0x64 bytes, constructor AGUIPictureEntry::AGUIPictureEntry, code in
+// game/AGUIPictureEntry.cpp; vtable _vt.16AGUIPictureEntry). The on/off entry
 // AGUIMenuToggle derives from it.
 class AGUIPictureEntry : public AGUIMenuEntry {
 public:

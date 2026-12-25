@@ -17,7 +17,7 @@
 // IsEnemyClose's squared distance and its "set" flag. In the original they
 // are a function-local static and its guard: `static TFLOAT s_fDistanceSq =
 // m_fUnk8 * m_fUnk8;` compiles to the same code, but when the unit is linked
-// its two .sbss words move small data by 8 bytes (open; see tmp/todo.md).
+// its two .sbss words move small data by 8 bytes (why isn't known).
 extern TFLOAT APhaseSoldierBehaviour_ms_fDistanceSq __asm__("APhaseSoldierBehaviour_ms_fDistanceSq");
 extern TINT APhaseSoldierBehaviour_ms_iDistanceSqReady __asm__("APhaseSoldierBehaviour_ms_iDistanceSqReady");
 
@@ -300,8 +300,6 @@ void APhaseSoldierBehaviour::RemoveClone(APhaseSoldier *a_pTarget)
 }
 
 TFLOAT APhaseSoldierBehaviour::UnkStripped() { return -1.0f; }
-
-
 
 TClass APhaseSoldierBehaviour::ms_oClass("APhaseSoldierBehaviour", &AEnemyBehaviour::ms_oClass,
                                          APhaseSoldierBehaviour::CreateTObject,

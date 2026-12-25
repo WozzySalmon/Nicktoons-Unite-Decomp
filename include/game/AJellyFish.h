@@ -11,8 +11,8 @@ class ADoodleLure;
 
 // A jellyfish (0x280 bytes, aligned to 16): a platform prop that swims
 // between the entries of a table at 0x230. Its main vtable is
-// lbl_800635B0, its TObject vtable lbl_800638D8 and the
-// ATriggerUtil one lbl_80063590. The code is in src/game/AJellyFish.cpp.
+// _vt.10AJellyFish, its TObject vtable _vt.10AJellyFish.7TObject and the
+// ATriggerUtil one _vt.10AJellyFish.12ATriggerUtil. The code is in src/game/AJellyFish.cpp.
 class AJellyFish : public APropPlatform {
     TDECLARE_CLASS();
 

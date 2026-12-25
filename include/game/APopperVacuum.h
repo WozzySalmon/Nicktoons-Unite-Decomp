@@ -33,7 +33,7 @@ public:
     // TTRUE while running and growing (AJellyFishHarvester's update tests
     // it as a TBOOL). TSTRIPPED: defined after the class.
     TBOOL IsGrowing() const TSTRIPPED;
-    // Hides the models if running (AJellyFishHarvester's fn_7F0E5554).
+    // Hides the models if running (AJellyFishHarvester's SetSuckEffect).
     void HideIfRunning() TSTRIPPED;
 
     TINT m_iRunning;                   // 0x00: 1 while running

@@ -5,8 +5,8 @@
 #include "toshi/Defines.h"
 
 // A 0x40-byte entry in the array at APropPlatform's 0x230. Its header is the
-// copy passed to fn_7F14FDE4/fn_7F14FC98; the trailing 0xC bytes are unused
-// by fn_7F14E150.
+// copy passed to APropPlatform::UpdateDelay/APropPlatform::UpdateRotation; the trailing 0xC bytes
+// are unused by APropPausedPlatform::Tick.
 struct APlatformStop : public APlatformStopData {
     TUINT8 m_aUnk34[0xC];  // 0x34
 

@@ -14,7 +14,7 @@
 class AProjectileCrockerSpawnGrunt : public AProjectile {
     TDECLARE_CLASS();
 
-public:    AProjectileCrockerSpawnGrunt(); // fn_7F1703B4
+public:    AProjectileCrockerSpawnGrunt();
     virtual ~AProjectileCrockerSpawnGrunt();
 
     virtual void Update(TFLOAT a_fDeltaTime);

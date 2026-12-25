@@ -4,8 +4,8 @@
 #include "game/AActorTokenMiniGame.h"
 
 // One of the actors of the mini-games (0x4d0 bytes, alignment 16). Its
-// main vtable differs from AActorTokenMiniGame's (lbl_800914F8) in slots
-// 1, 11, 86 and 96 (tools/vtdiff.py against lbl_800914F8). The
+// main vtable differs from AActorTokenMiniGame's (_vt.19AActorTokenMiniGame) in slots
+// 1, 11, 86 and 96 (tools/vtdiff.py against _vt.19AActorTokenMiniGame). The
 // constructor names it "patrick" and starts m_fIdleTime at 0.0f. Slot 86
 // plays "follow_me" or "idle_lp" and gives the timer a random value in
 // [0.5, 2.0); slot 11 counts the timer down and calls the parent.

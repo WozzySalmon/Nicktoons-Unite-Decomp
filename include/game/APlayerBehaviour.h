@@ -10,9 +10,9 @@ class AGhostTuning;
 class APropSeesaw;
 
 // The base of the player behaviours (0x1110 bytes), still an un-decompiled
-// unit (game/APlayerBehaviour.cpp). Its vtable is lbl_8005B150; the declarations
+// unit (game/APlayerBehaviour.cpp). Its vtable is _vt.16APlayerBehaviour; the declarations
 // below are the slots that differ from AAIBehaviour (tools/vtdecl.py). Only
-// the members this unit reads are named. The slot signatures are main's.
+// the members this unit reads are named. The slot signatures are AAIBehaviour's.
 class APlayerBehaviour : public AAIBehaviour {
     TDECLARE_CLASS();
 
@@ -38,11 +38,11 @@ public:
     virtual TFLOAT GetThreatWeight(ANTWorldEntity *a_pEnemy); // slot 43
     virtual TFLOAT GetCombatFollowDistance(); // slot 44
     virtual TFLOAT GetFollowDistance(); // slot 45
-    // Slot 47: APlayerEntity's fn_7F0A31BC passes itself (unread). Returns
+    // Slot 47: APlayerEntity's CommandFollow passes itself (unread). Returns
     // the schedule's slot-12 result, or TFALSE.
     virtual TBOOL OnFollowCommand(ANTWorldEntity *a_pCaller); // slot 47
-    // Slot 48: offers a_pSeesaw to the behaviour (fn_7F0B0F9C reads both; the
-    // player's fn_7F0A3124 stops at the first that returns TTRUE).
+    // Slot 48: offers a_pSeesaw to the behaviour (APlayerBehaviour::OnSeesawCommand reads both; the
+    // player's APlayerEntity::CommandUseSeesaw stops at the first that returns TTRUE).
     virtual TBOOL OnSeesawCommand(ANTWorldEntity *a_pEntity, APropSeesaw *a_pSeesaw); // slot 48
     virtual TBOOL OnAttackCommand(TINT a_iUnk, void *a_pEntity); // slot 49
 

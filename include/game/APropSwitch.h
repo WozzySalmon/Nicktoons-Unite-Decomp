@@ -10,18 +10,18 @@ class APropSwitch : public AWorldPropAnimated {
     TDECLARE_CLASS();
 
 public:
-    APropSwitch(); // fn_7F156BE0
-    APropSwitch(const TPString8 &a_rName); // fn_7F156C5C
-    virtual ~APropSwitch(); // slot 1: fn_7F156CEC
+    APropSwitch();
+    APropSwitch(const TPString8 &a_rName);
+    virtual ~APropSwitch(); // slot 1
 
-    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: fn_7F156E9C
-    virtual void PreRenderUpdate(); // slot 22: fn_7F157188
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F1571A8
-    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34: fn_7F156D34
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43: fn_7F156E90
-    virtual TBOOL CanInteract(); // slot 48: fn_7F156E48
-    void UpdateGlow(TFLOAT a_fDeltaTime); // fn_7F156F48
-    void Press(); // fn_7F1571D0
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void PreRenderUpdate(); // slot 22
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual TBOOL CanInteract(); // slot 48
+    void UpdateGlow(TFLOAT a_fDeltaTime);
+    void Press();
 
     // Slot 84: the countdown state. Slot 85 is tested before the model's
     // sound state is changed; the base class always returns 1.

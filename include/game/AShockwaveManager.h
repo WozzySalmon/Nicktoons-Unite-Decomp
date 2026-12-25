@@ -9,7 +9,7 @@
 class ANTCharEntity;
 class AParticleEmitter;
 
-// The ground shockwaves (0xA20 bytes, in lbl_80195D50): 16 shots
+// The ground shockwaves (0xA20 bytes, in AShockwaveManager::ms_pSingleton): 16 shots
 // (AShockwave, "dust_ring") and the particle emitters of the three kinds
 // of shockwave ("shockwave", "shockwave_phase_sholdier" and
 // "shockwave_fleabot"), made when first used and dropped when no shot is
@@ -22,11 +22,11 @@ public:
     AShockwaveManager();
     virtual ~AShockwaveManager();
     // Starts a shockwave of kind a_iKind at a_pPos; the entity is the owner.
-    // fn_7F1E0B30 reads only r4-r7 and f1-f4; r8/r9 at its call sites are
+    // AShockwaveManager::StartShockwave reads only r4-r7 and f1-f4; r8/r9 at its call sites are
     // leftovers (a constant address and a zero), not arguments.
     void StartShockwave(ANTCharEntity *a_pEntity, TINT a_iUnk, TVector4 *a_pPos, TINT a_iKind,
         TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4);
-    // Called once per frame (fn_7F1E0D34).
+    // Called once per frame.
     void Update(TFLOAT a_fDeltaTime);
     // The first shot that isn't running (TNULL: none).
     AShockwave *GetFreeShot();

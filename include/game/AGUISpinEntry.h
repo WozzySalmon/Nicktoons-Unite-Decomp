@@ -136,9 +136,9 @@ public:
     TINT m_iTurning;            // 0x84: the picture is turning
 };
 
-// The slider entry (0x138 bytes, vtable lbl_800A48F8, destructor
-// fn_7F213EE8, constructor fn_7F213E64; AGUIMenu::AddSliderEntry makes one):
-// a label, a knob on a track, and the value as a percentage.
+// The slider entry (0x138 bytes, vtable _vt.14AGUIMenuSlider, destructor
+// AGUIMenuSlider::~AGUIMenuSlider, constructor AGUIMenuSlider::AGUIMenuSlider;
+// AGUIMenu::AddSliderEntry makes one): a label, a knob on a track, and the value as a percentage.
 struct AGUIMenuSliderRecord;
 class AGUIMenuSlider : public AGUIPictureEntry {
 public:
@@ -189,9 +189,9 @@ public:
     TWCHAR m_wszValue[0x40];   // 0xB8
 };
 
-// The menu's text box (0xEC bytes, constructor fn_7F214FF0, destructor
-// fn_7F215070; vtable lbl_800A4A50): a text over a frame of three pieces and
-// two knob pictures.
+// The menu's text box (0xEC bytes, constructor AGUIFramedText::AGUIFramedText, destructor
+// AGUIFramedText::~AGUIFramedText; vtable _vt.14AGUIFramedText): a text over a frame of three
+// pieces and two knob pictures.
 class AGUIFramedText : public AGUIMenuEntry {
 public:
     AGUIFramedText();

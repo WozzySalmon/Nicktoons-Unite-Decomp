@@ -10,9 +10,9 @@ class ANamedAnimation;
 
 // An animated world prop (0x170 bytes), with ATriggerUtil at 0x150: the doors
 // derive from it. Its source is src/game/AWorldPropAnimated.cpp. Its main
-// vtable is lbl_8007A1A8: the slots below are the ones whose function differs
+// vtable is _vt.18AWorldPropAnimated: the slots below are the ones whose function differs
 // from ANTWorldEntityAnimated's (tools/vtdecl.py wrote them), then its new
-// slots, 81-83. lbl_8007A188 is its table for ATriggerUtil, whose second
+// slots, 81-83. _vt.18AWorldPropAnimated.12ATriggerUtil is its table for ATriggerUtil, whose second
 // slot is slot 34's function.
 class AWorldPropAnimated : public ANTWorldEntityAnimated, public ATriggerUtil {
     TDECLARE_CLASS();

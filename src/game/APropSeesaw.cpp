@@ -18,7 +18,7 @@
 
 TDEFINE_CLASS(APropSeesaw, AWorldPropAnimated, 0x10000, 16);
 
-// The vector at lbl_8012B160, built in the static initialiser from the four
+// The vector at s_vSeesawHalfSize, built in the static initialiser from the four
 // floats after the class's name.
 TVector4 s_vSeesawHalfSize(2.175f, 0.65f, 0.48f, 1.0f);
 

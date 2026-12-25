@@ -4,7 +4,7 @@
 #include "game/AActorTokenMiniGame.h"
 
 // One of the actors of the mini-games (0x4c0 bytes). Its main vtable is
-// lbl_80090CB0, which differs from AActorTokenMiniGame's in three slots:
+// _vt.9AActorSam, which differs from AActorTokenMiniGame's in three slots:
 // the destructor and two inline functions. The code is in
 // src/game/AActorSam.cpp.
 class AActorSam : public AActorTokenMiniGame {

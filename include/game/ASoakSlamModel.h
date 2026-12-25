@@ -10,7 +10,7 @@ class TVector4;
 // One model of the soak-slam shockwave (0x28 bytes, no vtable; the effect in
 // game/ASoakSlamShockwave.cpp holds four). Over a time line it fades in, stays,
 // fades out and is hidden, and its scale goes from a start value to a middle
-// value and on to an end value. Address names; the code is in
+// value and on to an end value. The code is in
 // src/game/ASoakSlamModel.cpp.
 class ASoakSlamModel {
 public:

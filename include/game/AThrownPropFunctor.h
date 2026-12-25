@@ -17,7 +17,7 @@
 #endif
 
 // The small search callback the interactable props stack-allocate. Its vtable
-// is lbl_800883E8, written by game/APropInteractable.cpp, which also owns the
+// is _vt.18AThrownPropFunctor, written by game/APropInteractable.cpp, which also owns the
 // functions in its slots; this class only replaces slots 5 and 7. The
 // object keeps the searching prop at +4.
 class ACarryableProp;

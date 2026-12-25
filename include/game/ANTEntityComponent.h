@@ -24,7 +24,7 @@ public:
     virtual void OnVisibilityChanged(TBOOL a_bVisible); // slot 7
     virtual void ResetComponent(); // slot 8
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
-    // fn_7F0F7988 passes the owner as r4 to this slot.
+    // AGhostRat::CreateBehaviour passes the owner as r4 to this slot.
     virtual void SetOwner(void *a_pUnk); // slot 10
 
 

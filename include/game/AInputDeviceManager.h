@@ -13,7 +13,7 @@
 
 class TVibrator;
 
-// The command fn_7F027BF4 gives for a device (16 bytes, returned by value):
+// The command AInputDeviceManager::GetCommandFor gives for a device (16 bytes, returned by value):
 // word 0 the controller's index (-1 unless the device is a
 // TInputGCDeviceController), word 1 -1, word 2 the command (7 when there is
 // no device) and word 3 the device itself.
@@ -52,8 +52,8 @@ inline void ClearCommand(ADeviceCommand *a_pCommand)
     a_pCommand->m_pDevice = TNULL;
 }
 
-// The input map singleton at lbl_801956A0 (its unit is game/ACheatManager.cpp),
-// with only what the game states call.
+// The input map singleton at AInputDeviceManager::ms_pSingleton (its unit is
+// game/ACheatManager.cpp), with only what the game states call.
 class AInputDeviceManager : public TSingleton<AInputDeviceManager> { // 0x70 bytes, vtable at 0x6C
 public:
     class DeviceNode : public T2DList<DeviceNode>::Node {
@@ -81,13 +81,13 @@ public:
     };
 
     // This unit defines these; other units use the renamed symbols.
-    AInputDeviceManager(); // fn_7F0274D8
-    virtual ~AInputDeviceManager(); // fn_7F027638
-    TBOOL Init();    // fn_7F0276E4
-    void Shutdown(); // fn_7F02779C
-    void Update(TFLOAT a_fDeltaTime); // fn_7F0277D4
+    AInputDeviceManager();
+    virtual ~AInputDeviceManager();
+    TBOOL Init();
+    void Shutdown();
+    void Update(TFLOAT a_fDeltaTime);
 
-    void AddDevice(TInputDevice *a_pDevice); // fn_7F0278CC, defined here
+    void AddDevice(TInputDevice *a_pDevice); // Defined here
 
     TBOOL IsActive(TInputDevice *a_pDevice) const;
     void RemoveDevice(TInputDevice *a_pDevice);

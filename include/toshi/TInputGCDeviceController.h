@@ -14,7 +14,7 @@ class TInputGCDeviceController : public TInputDeviceController {
     TDECLARE_CLASS();
 
 public:
-    // Something that is given to the pad's motor (fn_7F2AB9C8): only the
+    // Something that is given to the pad's motor (TInputGCDeviceController::SetMotor): only the
     // command at 0x4 is read (0 rumble, 1 stop, 2 stop hard).
     struct MotorCommand {
         enum {
@@ -44,8 +44,6 @@ public:
     virtual TBOOL IsDown(Doodad a_iDoodad) const;
     virtual TINT GetAxisInt(Doodad a_iDoodad, TINT a_iAxis) const;
     virtual TFLOAT GetAxisFloat(Doodad a_iDoodad, TINT a_iAxis) const;
-    // SetVibration and Unknown2 keep their addresses' names, as the base's
-    // (include/toshi/TInputDeviceController.h).
     virtual void SetVibration(VIBRATION_ACTUATOR a_eActuator, TFLOAT a_fValue, TBOOL a_bUnknown);
     virtual TBOOL WasDown(Doodad a_iDoodad) const;
     virtual TINT GetPortIndex() { return m_iPort; }

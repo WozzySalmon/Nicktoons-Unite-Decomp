@@ -7,7 +7,7 @@
 class ALocaleEnumMap;
 
 // The empty first base of the locale name table: its constructor stores the
-// object in lbl_80195F28 before anything else (TSingleton's shape, with an
+// object in ALocaleEnumMap::ms_pSingleton before anything else (TSingleton's shape, with an
 // address-named pointer), its destructor clears it.
 class ALocaleEnumMapSingleton {
 public:

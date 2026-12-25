@@ -14,7 +14,7 @@ class ANTWorldEntity;
 // character around what blocks its move. Free directions (suggestions) and
 // blocked ones (constraints) around the wanted facing are probed and handed
 // to an AAIMoveSolver; the solution becomes a temporary waypoint. The code
-// is in game/AAISteer.cpp; fn_7F074AB4 reads its class object.
+// is in game/AAISteer.cpp; AEntityComponentList::AddComponent reads its class object.
 class AAISteer : public ANTEntityComponent {
     TDECLARE_CLASS();
 

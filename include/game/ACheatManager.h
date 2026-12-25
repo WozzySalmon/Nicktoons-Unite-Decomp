@@ -17,8 +17,8 @@ struct ACheatSequence {
 // method names are not identified.
 class ACheatManager { // 0x38 bytes, as in AApplication.cpp
 public:
-    ACheatManager(); // fn_7F026E40, defined in this unit
-    ~ACheatManager(); // fn_7F026E88, defined in this unit
+    ACheatManager(); // Defined in this unit
+    ~ACheatManager(); // Defined in this unit
 
     void SetEnabled(TINT a_iEnabled, TINT a_iMode);
     void OnButton(const TInputInterface::InputEvent &a_rEvent);
@@ -28,7 +28,7 @@ public:
 
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static ACheatManager *GetSingleton() { return ms_pSingleton; }
-    static ACheatManager *ms_pSingleton; // lbl_80195698 in AApplication.cpp
+    static ACheatManager *ms_pSingleton; // ACheatManager::ms_pSingleton in AApplication.cpp
 
     TINT m_iUnk00;                // 0x00
     T2Array<TINT, 10> m_aSequence; // 0x04

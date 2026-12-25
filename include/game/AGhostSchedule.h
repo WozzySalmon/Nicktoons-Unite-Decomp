@@ -7,8 +7,8 @@
 #include "game/AEnemy.h"
 #include "game/AAIBehaviour.h"
 
-// Placeholder for the ghost schedules (0x80 bytes). Its unit is
-// game/AGhostSchedule.cpp. The slots below are the ones whose function differs
+// The ghosts' schedule (0x80 bytes). The code is in
+// src/game/AGhostSchedule.cpp. The slots below are the ones whose function differs
 // from AEnemySchedule's vtable; slot 27 is the one it adds (tools/vtdiff.py).
 class AEnemy;
 class AGhost;

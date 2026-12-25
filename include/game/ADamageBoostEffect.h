@@ -10,7 +10,7 @@
 // 0x250, stride 0x80: its constructor calls this class's constructor at
 // that stride and stores no other vtable). It owns the "DamageBoost" model, a matrix and a glow
 // controller; the code is in src/game/APickupSubquestToken.cpp. Its one-slot
-// vtable is lbl_8007F7C8.
+// vtable is _vt.18ADamageBoostEffect.
 class ADamageBoostEffect {
 public:
     ADamageBoostEffect();
@@ -34,7 +34,7 @@ public:
     // puts it after all of a class's own data, so the size of 0x80 can't
     // come from more members: the class is 16-byte aligned (the original's
     // TClass records alignment 0x10 for most classes with vectors or
-    // matrices; main's TVector4 and TMatrix44 don't model it yet).
+    // matrices; TVector4 and TMatrix44 don't model it here).
 } __attribute__((aligned(16)));
 
 #endif

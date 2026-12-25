@@ -7,12 +7,12 @@
 // The game's special-effect manager (0x1214 bytes). It owns 16 effect slots
 // at 0x10; the virtual destructor introduced here puts the vptr at 0x1210.
 // Its vtable (one destructor slot) belongs to the earlier source file of
-// this unit. It is a TSingleton (pointer at lbl_80195D90). All names are addresses: this
-// class has no TClass and no name in a Toshi decompilation.
+// this unit. It is a TSingleton (pointer at APowerupEffectManager::ms_pSingleton). All names are
+// addresses: this class has no TClass and no name in a Toshi decompilation.
 class APowerupEffectManager : public TSingleton<APowerupEffectManager> {
 public:
     APowerupEffectManager();
-    virtual ~APowerupEffectManager(); // fn_7F1F9E48
+    virtual ~APowerupEffectManager();
 
     APowerupEffect *StartEffect(TINT a_iType, void *a_pUnk);
     void Update(TFLOAT a_fDeltaTime);

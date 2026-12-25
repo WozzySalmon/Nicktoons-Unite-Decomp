@@ -15,6 +15,5 @@ run it, what the gate checks, the review checklist and the lessons learned:
 - `worker_guard.ts`: lightweight Pi extension (caps >12 KB bash output, blocks forbidden paths/commands, enforces turn budget, and catches leftover `#if VARIANT` / hack patterns before exit).
 - `common.py`: paths (`NU_SWARM_DATA`) and `sync_mtimes`.
 - `calibrate.py`: test a model on already-matched functions before real jobs.
-- `cleanup_todo.md`: smells found in landed patches, to fix later.
 - `unit/`: the earlier unit swarm (2026-11-28 to 12-01), stopped; kept as a
   record. Its scripts still expect to run from `/root/projects/nu-swarm`.

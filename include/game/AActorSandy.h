@@ -4,10 +4,10 @@
 #include "game/AActorTokenMiniGame.h"
 
 // One of the actors of the mini-games (0x4c0 bytes). Its vtables are at
-// 0x14 (lbl_80091078), 0x18 (lbl_80091388) and 0x154 (lbl_80091058).
-// tools/vtdiff.py against AActorTokenMiniGame's lbl_800914F8 shows three
-// changed slots: the destructor, slot 94 (which pushes an ASSeqState named
-// "L5_CS2") and slot 96 (which returns 0x17). The code is in
+// 0x14 (_vt.11AActorSandy), 0x18 (_vt.11AActorSandy.7TObject) and 0x154
+// (_vt.11AActorSandy.12ATriggerUtil). tools/vtdiff.py against AActorTokenMiniGame's
+// _vt.19AActorTokenMiniGame shows three changed slots: the destructor, slot 94 (which pushes an
+// ASSeqState named "L5_CS2") and slot 96 (which returns 0x17). The code is in
 // src/game/AActorSandy.cpp.
 class AActorSandy : public AActorTokenMiniGame {
     TDECLARE_CLASS();

@@ -7,8 +7,8 @@
 class TVector4;
 
 // A gorilla (0x300 bytes): its TClass derives from AFriendEntity's. The
-// overrides come from tools/vtdiff.py on lbl_80094920 against AFriendEntity's
-// lbl_80053DB0, with the slots' names from the parent headers. Slot 150 is
+// overrides come from tools/vtdiff.py on _vt.8AGorilla against AFriendEntity's
+// _vt.13AFriendEntity, with the slots' names from the parent headers. Slot 150 is
 // new here. The code is in src/game/AGorilla.cpp.
 class AGorilla : public AFriendEntity {
     TDECLARE_CLASS();

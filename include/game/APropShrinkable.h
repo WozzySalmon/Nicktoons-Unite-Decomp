@@ -8,8 +8,8 @@
 
 // 0x190 bytes. APropShrinkable's TClass parent is AWorldPropStatic, whose
 // shared header already has the 0x110-byte base with ATriggerUtil at +0x100.
-// The overrides are the slots tools/vtdecl.py prints for lbl_80089860 against
-// lbl_8007A528, plus the new slot 72. The code is in
+// The overrides are the slots tools/vtdecl.py prints for _vt.15APropShrinkable against
+// _vt.16AWorldPropStatic, plus the new slot 72. The code is in
 // src/game/APropShrinkable.cpp.
 class APropShrinkable : public AWorldPropStatic {
     TDECLARE_CLASS();

@@ -332,4 +332,4 @@ TClass AGiantClam::ms_oClass("AGiantClam", &AEnemy::ms_oClass, AGiantClam::Creat
 
 
 // The vector's virtual destructor; the compiler's delete branch is the
-// original's fn_7F0E15F0.
+// original's T2DynamicVector<ANTCharEntity *>::~T2DynamicVector.

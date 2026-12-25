@@ -6,7 +6,7 @@
 class AModelInstance;
 
 // The 0x50-byte marker the "Unk7F0899C0" player component creates
-// (constructor fn_7F089CDC, vtable lbl_80055D70). It shows a "prop_shrink"
+// (constructor AShrinkMarker::AShrinkMarker, vtable lbl_80055D70). It shows a "prop_shrink"
 // model three times (at 0x30, 0x34 and 0x38, scaled by 1, 0.8 and 0.6) that
 // blinks over time (the three floats at 0x3C, 0x40 and 0x44 follow a timer
 // at 0x48 that wraps at 1.33).

@@ -77,7 +77,7 @@ public:
     void SetParameter(TINT a_iIndex);
 
     // The original's callers leave the formatted text in the register after
-    // the five declared arguments (fn_7F27BBD0); the value is in r9.
+    // the five declared arguments; the value is in r9.
     void FormatText(PPropertyValue *a_pParameters, TINT &a_rWidth, TINT &a_rHeight,
                     TINT a_iMaxWidth, TINT a_iMaxHeight, TGUIFormattedText *a_pText) const;
 

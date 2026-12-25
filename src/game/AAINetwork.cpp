@@ -770,7 +770,7 @@ TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 extern const TFLOAT g_fProbeGroundCos __asm__("g_fProbeGroundCos");
 
 // The link builder's ground search: only floors flatter than 50 degrees.
-// The original's vtable (lbl_80096588) has a null destructor slot.
+// The original's vtable (_vt.22AAINetworkGroundFilter) has a null destructor slot.
 class AAINetworkGroundFilter : public AGroundSearchFunctor {
 public:
     virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal) { return a_rcNormal.y < -g_fProbeGroundCos; }

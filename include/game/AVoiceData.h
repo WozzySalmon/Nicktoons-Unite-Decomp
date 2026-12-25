@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// Placeholder for the object whose pointer is at lbl_80195718. Only the fields
+// The voice settings of the characters (AVoiceData::ms_pSingleton). Only the fields
 // APatrick and ADanny read are declared. Danny reads m_pPlayers, Patrick
 // m_pPatrick: the inner type is assumed to be the same.
 class ACharacterVoiceData {

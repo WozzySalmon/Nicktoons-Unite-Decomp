@@ -67,7 +67,7 @@ TINT APropMiniGameTrigger::GetMiniGameType(const TCHAR *a_szName)
 // The original's .rodata has these three property names after "MiniGame" and
 // before the vtables, and its mini-game name table in .data points at them.
 // They are named so that table can still refer to them after this unit is
-// linked (the original labels are renamed to these names in link.json).
+// linked.
 extern const TCHAR g_szRatCatching[] = "rat_catching";
 extern const TCHAR g_szRebelFinding[] = "rebel_finding";
 extern const TCHAR g_szSandyEscort[] = "sandy_escort";

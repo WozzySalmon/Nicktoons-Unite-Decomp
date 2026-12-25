@@ -163,4 +163,3 @@ void AShieldBob::OnShieldBroken(const TVector4 &a_rcPosition, const TVector4 &a_
         pEmitter->EmitCount(pEmitter->m_pData->m_pType->m_iNumToPreEmit);
     }
 }
-

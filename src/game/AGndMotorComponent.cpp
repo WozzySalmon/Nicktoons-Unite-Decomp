@@ -57,15 +57,15 @@ extern TFLOAT g_fMinWalkStep __asm__("g_fMinWalkStep");
 // g_fProbeGroundCos by the static initialiser; defined at the end).
 extern TFLOAT g_fMotorGroundCos __asm__("g_fMotorGroundCos");
 
-// AGndMotorComponent::UpdatePlayerVelocity's collision callback (vtable lbl_8005BEA0, a function-local
-// static): slot 7 ignores everything but the entities whose slot 54
-// returns 0.
+// AGndMotorComponent::UpdatePlayerVelocity's collision callback (vtable
+// _vt.21AGndMotorEntityFilter, a function-local static): slot 7 ignores everything but the entities
+// whose slot 54 returns 0.
 class AGndMotorEntityFilter : public ACollisionFunctor {
 public:
     virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity);
 };
 
-// Slot 14's collision callback (vtable lbl_8005BE58): its four polygon
+// Slot 14's collision callback (vtable _vt.21AGndMotorGroundFilter): its four polygon
 // filters reject the polygons that are too steep to stand on, and it keeps
 // the group hit.
 class AGndMotorGroundFilter : public ACollisionFunctor {
@@ -124,7 +124,7 @@ void AGndMotorComponent::OnVisibilityChanged(TBOOL a_bVisible)
         m_fTickInterval = 1.0f / 30.0f;
 }
 
-// The three axes fn_7F0B6918 pushes the owner along (extern: the original
+// The three axes AGndMotorComponent::PushOutOfEntity pushes the owner along (extern: the original
 // writes the table here, before the function).
 extern const TFLOAT s_aafAGndMotorComponentAxes[3][4];
 const TFLOAT s_aafAGndMotorComponentAxes[3][4] = {
@@ -190,7 +190,7 @@ void AGndMotorComponent::PushOutOfEntity()
     }
 }
 
-// The 16 directions and the 6 distances fn_7F0B6D54 tries, as plain floats
+// The 16 directions and the 6 distances AGndMotorComponent::TrySpotAround tries, as plain floats
 // (the original's tables are initialised data, with no constructor calls).
 extern const TFLOAT s_aafAGndMotorComponentTryDirections[16][4];
 const TFLOAT s_aafAGndMotorComponentTryDirections[16][4] __attribute__((aligned(16))) = {

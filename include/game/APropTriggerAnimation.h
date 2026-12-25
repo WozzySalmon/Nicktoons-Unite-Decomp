@@ -6,8 +6,7 @@
 #include "toshi/TPString8.h"
 
 // APropTrigger that plays an animation on the first prop in its trigger list
-// (include/game/APropTrigger.h is a placeholder for the still undecompiled
-// parent). Its own data starts at 0x100, after the parent's 0x100 bytes.
+// (include/game/APropTrigger.h). Its own data starts at 0x100, after the parent's 0x100 bytes.
 class APropTriggerAnimation : public APropTrigger {
     TDECLARE_CLASS();
 

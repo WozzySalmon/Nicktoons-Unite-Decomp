@@ -10,10 +10,10 @@
 
 class TString8;
 
-// The base class of the particle quad renderers (constructor fn_7F221854,
-// vtable _vt.19AParticleSystemBase): 0x30 bytes, vptr at 0x2C. Its slots 12 and 14 to
-// 18 are pure. APagedParticles keeps the per-particle data in three paged arrays
-// and writes the quads; its subclasses (further down the binary) supply the
+// The base class of the particle quad renderers (constructor
+// AParticleSystemBase::AParticleSystemBase, vtable _vt.19AParticleSystemBase): 0x30 bytes, vptr at
+// 0x2C. Its slots 12 and 14 to 18 are pure. APagedParticles keeps the per-particle data in three
+// paged arrays and writes the quads; its subclasses (further down the binary) supply the
 // pure slots 16 to 18. The class names are made up from the constructors'
 // addresses: no string or RTTI names them.
 class AParticleSystemBase {

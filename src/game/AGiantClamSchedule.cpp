@@ -102,4 +102,3 @@ TClass AGiantClamSchedule::ms_oClass("AGiantClamSchedule", &AEnemySchedule::ms_o
                                       0x10000, sizeof(AGiantClamSchedule), 4);
 
 AAIScheduleTable<4> g_oGiantClamSchedules;
-

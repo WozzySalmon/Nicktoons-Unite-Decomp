@@ -3,9 +3,8 @@
 
 #include "game/ANTCharEntity.h"
 
-// The entity this behaviour drives. Its own header is not written yet;
-// this placeholder keeps the shared character entity's layout and adds the
-// fields this unit reads beyond it. It has no vtable of its own.
+// The entity this behaviour drives (AGhostPirate): the shared character
+// entity's layout and the fields this unit reads beyond it. It has no vtable of its own.
 class AGhostPirateView : public ANTCharEntity {
 public:
     AGhostPirateView();

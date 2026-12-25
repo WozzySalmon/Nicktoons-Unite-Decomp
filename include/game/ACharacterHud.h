@@ -9,8 +9,8 @@
 class APlayerEntity;
 class AMenuFont;
 
-// The HUD of a character (constructor fn_7F204E20, code in
-// game/ACharacterHud.cpp; vtable lbl_800A35D8): the icons of AHudCharacterIcon,
+// The HUD of a character (constructor ACharacterHud::ACharacterHud, code in
+// game/ACharacterHud.cpp; vtable _vt.13ACharacterHud): the icons of AHudCharacterIcon,
 // two AHudIcon and AHudWeaponIcon, which its functions pass the orders
 // on to. ACamera.h has an older partial declaration of this class.
 class ACharacterHud : public T2GUIElement {

@@ -4,7 +4,7 @@
 #include "game/ADoomsdayTrooper.h"
 
 // A shielded Doomsday trooper (0x610 bytes). Its TClass parent and its
-// constructor's parent are ADoomsdayTrooper; its main vtable lbl_800628B0
+// constructor's parent are ADoomsdayTrooper; its main vtable _vt.24ADoomsdayTrooperShielded
 // differs from lbl_800613A0 in only six slots (tools/vtdiff.py), so it
 // derives from that shared class and declares only those six. The types and
 // names come from the shared headers; the functions are from its vtable.
@@ -15,7 +15,7 @@ public:
     TDECLARE_CLASS();
 
     ADoomsdayTrooperShielded(TINT a_iUnk = 0);
-    virtual ~ADoomsdayTrooperShielded(); // slot 1: fn_7F0D34AC
+    virtual ~ADoomsdayTrooperShielded(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20

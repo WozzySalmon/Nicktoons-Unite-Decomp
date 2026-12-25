@@ -27,8 +27,6 @@ T2Vector<ATeleportEntry, 8>::Iterator APropPlayerTeleportList::GetIterator(TINT 
 template <>
 T2Vector<ATeleportEntry, 8>::Iterator APropPlayerTeleportList::Erase(const Iterator &a_rIterator);
 
-
-
 TDEFINE_CLASS(APropPlayerTeleport, ANTWorldEntity, 0x0, 16);
 
 APropPlayerTeleport::APropPlayerTeleport()

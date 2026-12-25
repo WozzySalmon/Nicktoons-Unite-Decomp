@@ -80,5 +80,5 @@ TClass ABikiniBottomRebelSchedule::ms_oClass("ABikiniBottomRebelSchedule", &AAIS
                                              ABikiniBottomRebelSchedule::DeinitialiseClass,
                                              0x10000, sizeof(ABikiniBottomRebelSchedule), 4);
 
-// The schedule definition table at lbl_80127818 (one record, id 0x7B).
+// The schedule definition table at g_oBikiniBottomRebelSchedules (one record, id 0x7B).
 AAIScheduleTable<1> g_oBikiniBottomRebelSchedules;

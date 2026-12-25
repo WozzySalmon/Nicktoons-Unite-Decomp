@@ -38,8 +38,8 @@ public:
 };
 
 // A camera of the level (0x30 bytes: the vtable pointer is at 0x2C). The
-// destructors are out of line (fn_7F06D2B0 and, in the camera below,
-// fn_7F06D2E4).
+// destructors are out of line (ALevelCameraBase::~ALevelCameraBase and, in the camera below,
+// ALevelCamera::~ALevelCamera).
 class ALevelCameraBase {
 public:
     virtual ~ALevelCameraBase() {}
@@ -165,7 +165,7 @@ class ALevelWorld : public TStaticSingletonCleared<ALevelWorld> {
 public:
     ALevelWorld(const ALevelLoadParams *a_pParams, TINT a_iUnk);
     virtual ~ALevelWorld();
-    // The per-frame update of the world's systems (fn_7F06ADE0).
+    // The per-frame update of the world's systems.
     virtual void Update(TFLOAT a_fDeltaTime);
 
     // Runs the next loading step and times it; TTRUE once all are done.
@@ -174,29 +174,28 @@ public:
     // HUD. It doesn't use the world.
     void CreatePlayers();
 
-    // The region that holds the point, or -1 (fn_7F06BE74).
+    // The region that holds the point, or -1.
     TUINT FindRegion(const TVector4 &a_rPoint);
-    // Lists the regions every region overlaps (fn_7F06BEF8).
+    // Lists the regions every region overlaps.
     void FindNeighbours();
-    // Rebuilds the terrain from the names in the parameters (fn_7F06AE7C);
+    // Rebuilds the terrain from the names in the parameters;
     // a_pNames is the second list, or TNULL.
     void RebuildTerrain(const ALevelLoadParams *a_pParams, T2DynamicVector<TString8> *a_pNames);
-    // Prints the time of each loading step (fn_7F06C644).
+    // Prints the time of each loading step.
     void PrintLoadingTimes();
-    // Reads the cameras of levelnfo.trb's "cameras" block (fn_7F06B158).
+    // Reads the cameras of levelnfo.trb's "cameras" block.
     void LoadCameras(const PProperties *a_pCameras);
-    // Makes the two phase materials of both slots (fn_7F06CAD4).
+    // Makes the two phase materials of both slots.
     void CreatePhaseMaterials();
-    // Reads the regions of levelnfo.trb's "regions" block (fn_7F06B528).
+    // Reads the regions of levelnfo.trb's "regions" block.
     void LoadRegions(const PProperties *a_pRegions);
-    // Reads the cameras and regions of the level (fn_7F06AF1C).
+    // Reads the cameras and regions of the level.
     TBOOL LoadLevelInfo(const TString8 &a_rcFileName);
-    // Frees the phase materials and lets go of their textures (fn_7F06CC6C).
+    // Frees the phase materials and lets go of their textures.
     void DestroyPhaseMaterials();
-    // The phase material slot (fn_7F06CDA0).
+    // The phase material slot.
     APhaseMaterialSlot *GetPhase(TINT a_iIndex);
-    // The camera of an index: with a_iMode 1 the one it hands over to, if any
-    // (fn_7F06CDB0).
+    // The camera of an index: with a_iMode 1 the one it hands over to, if any.
     ALevelCameraBase *GetCamera(TINT a_iIndex, TINT a_iMode);
 
     ATerrainInterface *m_pTerrain;     // 0x4

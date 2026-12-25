@@ -8,7 +8,7 @@
 // writes 1 at the enemy's 0x404 and slot 40 stores the target at 0xC4.
 // Slot 14 chooses between the "MiniFleabot_Move" (0x63) and
 // "MiniFleabot_Missile" (0x64) schedules from a distance and an angle. Only the slots it
-// overrides are declared; the rest come from AEnemyBehaviour and main's
+// overrides are declared; the rest come from AEnemyBehaviour and
 // AAIBehaviour.
 class AMiniFleabotBehaviour : public AEnemyBehaviour {
     TDECLARE_CLASS();
@@ -20,7 +20,7 @@ public:
     virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
     virtual void SelectSchedule(); // slot 14
     virtual TFLOAT GetSightRange(); // slot 29
-    // The original's fn_7F0C3618 stores its second argument at 0xC4, so
+    // The original's AEnemyBehaviour::SetSelectedEnemy stores its second argument at 0xC4, so
     // this slot takes the target pointer (AAIBehaviour's declaration had
     // no argument).
     virtual void SetSelectedEnemy(AAIEnemyNode *a_pTarget); // slot 40

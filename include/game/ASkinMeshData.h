@@ -5,8 +5,8 @@
 #include "toshi/TTexture.h"
 #include "toshi/Defines.h"
 
-// Objects read by ASkinShaderHAL::Render (fn_7F049C5C). Their code is in
-// other units; these placeholders hold only the fields that function uses.
+// Objects read by ASkinShaderHAL::Render (ASkinShaderHAL::Render). Their code is in
+// other units; these hold only the fields that function uses.
 
 class ABoneWeights {
 public:

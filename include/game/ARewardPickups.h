@@ -9,7 +9,7 @@ class ANTWorldEntity;
 // The nine counts are another unit's .rodata table (see notes.md).
 extern const TINT g_aiPickupPoolSizes[9];
 
-// The singleton at lbl_80195BD0: it owns the array of the six pickups a power
+// The singleton at ARewardPickups::ms_pSingleton: it owns the array of the six pickups a power
 // pickup can turn into. The functions that build and use it are static
 // functions in game/APickupUnlimitedPower.cpp.
 class ARewardPickups : public TStaticSingletonCleared<ARewardPickups> {

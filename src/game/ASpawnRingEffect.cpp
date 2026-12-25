@@ -189,4 +189,3 @@ void ASpawnRingEffect::GrowRing(TFLOAT a_fDeltaTime, TINT a_iRing)
     else
         m_aModels[a_iRing]->SetOpacity(fFade * 1.5151515f);
 }
-

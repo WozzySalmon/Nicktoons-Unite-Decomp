@@ -18,7 +18,7 @@ public:
     virtual TBOOL OnDeviceRemoved(void *a_pUnk);
     // Opens the in-game menu on command 6.
     virtual TBOOL OnDeviceInserted(void *a_pInputEvent);
-    // Called with a controller (fn_7F013040 in game/AInputHelpers.cpp).
+    // Called with a controller (TryJoin in game/AInputHelpers.cpp).
     virtual TBOOL OnPlayerDeviceRemoved(TInputDevice *a_pDevice);
     // TTRUE unless a_pObject is a game state.
     virtual TBOOL IsNotGameState(TObject *a_pObject);

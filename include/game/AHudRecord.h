@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// A walk-bar's record (0x24 bytes), passed by value to fn_7F018998.
+// A walk-bar's record (0x24 bytes), passed by value to APictureHudElement::SetHudRecord.
 struct AHudRecord {
     void *m_pName;
     const TCHAR *m_szPicture;

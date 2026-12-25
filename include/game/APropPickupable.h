@@ -7,8 +7,8 @@
 #include "toshi/TVector4.h"
 
 // The base of the pickupable props. Its unit, game/APropPickupable.cpp, is being
-// decompiled as game/APropPickupable.cpp; the constructor is fn_7F16877C and
-// the destructor fn_7F168968. The main vtable is lbl_80088D08;
+// decompiled as game/APropPickupable.cpp; the constructor is APropPickupable::APropPickupable and
+// the destructor APropPickupable::~APropPickupable. The main vtable is _vt.15APropPickupable;
 // tools/vtdiff.py against AWorldPropAnimated's gives the overrides below and
 // the eight new slots, 84-91 (84-87 are ACarryableProp's pure virtuals).
 class APropPickupable : public ACarryableProp {

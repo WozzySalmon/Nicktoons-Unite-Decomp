@@ -41,9 +41,9 @@ struct ABreakpointTimeSort {
 };
 
 // The 0x48-byte named animation (OpenBarnyard's ANamedAnimation, without the
-// transition set): built by fn_7F022F6C (its constructor takes an allocator)
-// and filled by fn_7F02338C from a "NamedAnimation" property block, or by
-// fn_7F02322C from a name. ANamedAnimationSet keeps them by name. The code
+// transition set): built by ANamedAnimation::ANamedAnimation (its constructor takes an allocator)
+// and filled by ANamedAnimation::CreateFromProperties from a "NamedAnimation" property block, or by
+// ANamedAnimation::Create from a name. ANamedAnimationSet keeps them by name. The code
 // is in game/ANamedAnimation.cpp.
 class ANamedAnimation {
 public:
@@ -51,19 +51,19 @@ public:
         BreakpointList;
 
     ANamedAnimation(T2Allocator *a_pAllocator);
-    // fn_7F022FFC, renamed: a destructor can't carry an __asm__ name.
+    // Renamed: a destructor can't carry an __asm__ name.
     ~ANamedAnimation();
     // Fills in the animation of the sequence a_pString names (the exported
     // name) in the skeleton, with the settings a_rVec; returns 1 on success.
     TBOOL Create(TPString8 *a_pString, TSkeletonView *a_pObj, const ANamedAnimationSettings &a_rVec);
     // AWalkerShockwave passes its animation to this function when it is placed.
     void SetSpeed(TFLOAT a_fUnk) __asm__("SetSpeed__18AToshiAnimationReff");
-    // Gives the animation the name "null" and no sequence (fn_7F02312C).
+    // Gives the animation the name "null" and no sequence.
     TBOOL CreateNull();
-    // Reads the "NamedAnimation" properties (fn_7F02338C).
+    // Reads the "NamedAnimation" properties.
     TBOOL CreateFromProperties(const PProperties *a_pProperties, TSkeleton *a_pSkeleton);
-    // Makes room for a_iCount breakpoints (fn_7F0235A8) and for two more
-    // (fn_7F0235CC).
+    // Makes room for a_iCount breakpoints and for two more
+    // (ANamedAnimation::GrowBreakpoints).
     void ReserveBreakpoints(TINT a_iCount);
     void GrowBreakpoints();
     // Adds the breakpoint to this named animation, in time order (the

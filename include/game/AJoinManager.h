@@ -4,7 +4,7 @@
 #include "game/AVibrationEntry.h"
 #include "toshi/TSingleton.h"
 
-// A TSingleton manager (pointer at lbl_801956B4; vtable at 0xF0).
+// A TSingleton manager (pointer at AJoinManager::ms_pSingleton; vtable at 0xF0).
 class AJoinManager : public TSingleton<AJoinManager> {
 public:
     AJoinManager();

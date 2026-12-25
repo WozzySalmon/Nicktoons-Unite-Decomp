@@ -33,7 +33,7 @@ public:
 extern AAIScheduleTable<6> g_oJellyFishSchedules;
 
 // The goal position attached to a schedule id; AJellyFish reads it in its
-// slot 11 and its movement helper (fn_7F12A1E4).
+// slot 11 and its movement helper (ADoodleLure::GetDoodlePosition).
 
 inline const TCHAR *AJellyFishSchedule::UnkStripped() { return ""; }
 

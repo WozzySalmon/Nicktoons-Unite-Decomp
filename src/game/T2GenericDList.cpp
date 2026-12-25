@@ -43,4 +43,3 @@ TUINT T2GenericDList::Size() const
         uiSize++;
     return uiSize;
 }
-

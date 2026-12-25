@@ -103,8 +103,6 @@ TClass *GetEnemyClass(TINT a_iUnk)
     }
 }
 
-
-
 // The breakable-toy spawner at the start of the unit.
 AToyPool::AToyPool()
 {

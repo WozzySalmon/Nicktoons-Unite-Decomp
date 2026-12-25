@@ -4,7 +4,7 @@
 #include "game/ATargetMarkers.h"
 #include "game/ANTWorldEntity.h"
 
-// A player component (vtable lbl_80055C40, constructor fn_7F0899C0).
+// A player component (vtable _vt.15APossessMarkers, constructor APossessMarkers::APossessMarkers).
 class APossessMarkers : public ATargetMarkers {
 public:
     APossessMarkers(ANTWorldEntity *a_pOwner);

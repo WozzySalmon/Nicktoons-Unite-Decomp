@@ -5,7 +5,7 @@
 
 // A world entity that reads its collision box from "AABBDimensions" and its
 // collision mask from "CollisionMask", then copies them into the collision
-// filter at ANTWorldEntity+0x20. vtdiff.py lbl_80086A58 lbl_80054DD8 shows
+// filter at ANTWorldEntity+0x20. vtdiff.py _vt.8ABarrier _vt.14ANTWorldEntity shows
 // four overrides: slots 1 (destructor), 12, 14 and 34, all with the names of
 // ANTWorldEntity's slots. The class adds no data of its own (size 0xD0).
 class ABarrier : public ANTWorldEntity {

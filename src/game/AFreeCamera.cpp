@@ -1,5 +1,5 @@
 // Unit 0x7F01FCE8-0x7F0204C4: the camera manager (the object at
-// lbl_80195670) and AFreeCamera (include/game/AFreeCamera.cpp).
+// ACameraManager::ms_pSingleton) and AFreeCamera (include/game/AFreeCamera.cpp).
 
 #include <new>
 #include "toshi/TInputInterface.h"

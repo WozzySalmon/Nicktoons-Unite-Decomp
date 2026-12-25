@@ -10,7 +10,7 @@ class AParticleSystemGeneric;
 
 // A one-particle ring effect (0xC bytes, no vtable): it plays a particle
 // effect, keeps its first particle and grows and fades it over 1.33 seconds,
-// sized to a share of the screen width at its position. Address names; the
+// sized to a share of the screen width at its position. The
 // code is in src/game/AScreenRingEffect.cpp.
 class AScreenRingEffect {
 public:
@@ -38,7 +38,7 @@ private:
 // and ADoubleRingEffect.cpp), so other units including this header don't get
 // their strings.
 
-// The ring with a second effect at its start (0xC bytes). Address names; the
+// The ring with a second effect at its start (0xC bytes). The
 // code is in src/game/ADoubleRingEffect.cpp.
 class ADoubleRingEffect {
 public:

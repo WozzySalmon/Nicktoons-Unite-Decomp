@@ -14,7 +14,7 @@ class APlayerEntity;
 // only GetNumFollowers is in the player's unit (an inline function that GCC
 // wrote there).
 // One of the four slots at 0x10: the target at 0x0 and the position it was
-// given at 0x10 (0x20 bytes; the constructor, fn_7F0A87BC, clears the target).
+// given at 0x10 (0x20 bytes; the constructor, AFollowPosition::AFollowPosition, clears the target).
 struct AFollowPosition {
     AFollowPosition();
 
@@ -41,10 +41,10 @@ class AFollowPositions {
 public:
     AFollowPositions(APlayerEntity *a_pPlayer);
 
-    // fn_7F0A806C: the destructor with its in-charge flag (3 deletes the
+    // The destructor with its in-charge flag (3 deletes the
     // object); the player calls it directly.
     void Destruct(TINT a_iFlags);
-    // Adds a_pTarget (fn_7F0A8094).
+    // Adds a_pTarget.
     void Add(ANTCharEntity *a_pTarget);
     // Looks for a_pTarget (AFollowPositions::GetPosition); returns its entry.
     void *GetPosition(ANTCharEntity *a_pTarget);
@@ -57,7 +57,7 @@ public:
     void UpdatePositions();
     AFollowPosition *PushBack();
     // An iterator at a_iIndex. Not a constructor: the call returns nothing
-    // in r3, so the caller sets r3 before r4 (fn_7F0A8144).
+    // in r3, so the caller sets r3 before r4 (AFollowPositions::Remove).
     AFollowPositionsIterator GetIterator(TINT a_iIndex);
     // Takes an entry out and moves the later ones down (AFollowPositions::EraseEntry);
     // returns an iterator to the same index.

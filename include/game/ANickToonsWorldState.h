@@ -11,20 +11,19 @@
 #include "game/APlayerManager.h"
 #include "game/AInputDeviceManager.h"
 
-// The object at ANickToonsWorldState+0x64 (named after one of its
-// functions); its functions keep their addresses' names. Its 0x14-byte
+// The object at ANickToonsWorldState+0x64. Its 0x14-byte
 // data base is followed by a vtable whose slot 11 the world state calls.
 class ACameraControllerViewData {
 public:
     TUINT8 m_aUnk00[0x14];
 };
 
-// The first eleven slots of lbl_80052D98 (the world object's vtable at
+// The first eleven slots of _vt.17ACameraController (the world object's vtable at
 // ACameraControllerView+0x14), each named after the function in that slot. Only
 // slot 11 is called here; the others are declared to keep the slot numbers.
 class ACameraControllerViewVTable : public ACameraControllerViewData {
 public:
-    virtual ~ACameraControllerViewVTable(); // slot 1 (fn_7F070468): the world state deletes it
+    virtual ~ACameraControllerViewVTable(); // slot 1 (ACameraController::~ACameraController): the world state deletes it
     virtual void Delete__7TObject() = 0; // slot 2
     virtual void SetActorName(const TCHAR *a_szName) = 0; // slot 3
     virtual void Unk7F0846D4() = 0;  // slot 4
@@ -52,7 +51,7 @@ public:
     TINT m_iUnk178;        // 0x178
 };
 
-// A pair of values that fn_7F06F36C builds from an input event. The
+// A pair of values that ANickToonsWorldState::GetStickAxes builds from an input event. The
 // original copies the pair with word loads and stores, so the fields are
 // unions and its copy constructor copies the words.
 class AStickAxes {
@@ -115,7 +114,7 @@ public:
     virtual ~ANickToonsWorldState();
 
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent); // fn_7F06F144, in game/ANTWorldGameState.cpp
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent); // In game/ANTWorldGameState.cpp
     virtual TBOOL OnDeviceRemoved(void *a_pUnk);
     virtual TBOOL OnDeviceInserted(void *a_pUnk);
     virtual void HideMessage();
@@ -129,7 +128,7 @@ public:
     virtual TINT PauseOnControllerReinserted();
     virtual TBOOL OnPlayerDeviceRemoved(TInputDevice *a_pDevice);
 
-    // Non-virtual members, named after their addresses.
+    // Non-virtual members.
     TBOOL OpenPauseMenu(TInputDevice *a_pDevice) __asm__("OpenPauseMenu__15AWorldStateViewP12TInputDevice");
     void StartPlayerHudFades(TINT a_iValue) __asm__("StartPlayerHudFades__15AWorldStateViewi");
     void ShowHUD() __asm__("ShowHUD__15AWorldStateView");

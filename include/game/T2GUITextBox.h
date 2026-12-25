@@ -9,7 +9,7 @@
 class T2GUITextBox : public T2GUIElement {
 public:
     T2GUITextBox();
-    // fn_7F2AE9A0, renamed so derived classes can call it.
+    // Renamed so derived classes can call it.
     virtual ~T2GUITextBox();
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);

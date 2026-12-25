@@ -152,4 +152,3 @@ void ATriggerUtil::TriggerAllTargets(ANTWorldEntity *a_pEntity)
             it->m_pEntity->OnTriggered(a_pEntity, TNULL);
     }
 }
-

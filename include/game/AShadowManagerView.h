@@ -6,12 +6,11 @@
 
 class ANTCharEntity;
 
-// Placeholder for the object whose pointer is at g_pShadowManager. Only the
-// function APickupSolid's constructor calls on it is known. The name is the
-// singleton's address.
+// The object g_pShadowManager points to. Only the function APickupSolid's
+// constructor calls on it is declared.
 class AShadowManagerView {
 public:
-    // The caller passes the pickup and 2.0f; fn_7F1D947C uses only its this
+    // The caller passes the pickup and 2.0f; AShadowManager::AddShadow uses only its this
     // (checked in its own code), but the original's caller has both.
     void AddShadow(void *a_pPickup, TFLOAT a_fUnk) __asm__("AddShadow__14AShadowManagerPvf");
     void Unk7F1DC898() __asm__("__11ABeamEffect");

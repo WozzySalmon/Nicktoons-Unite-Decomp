@@ -8,10 +8,10 @@ class ACollisionObject;
 
 // A collision hit (0x30 bytes): the collision object hit, the surface
 // normal and the collision group. ANTCharEntity::MoveAndCollide (game/ANTCharEntity.cpp)
-// fills an array of them, which AGndMotorComponent's fn_7F0B8BC0 walks (the
+// fills an array of them, which AGndMotorComponent's MoveOwner walks (the
 // hit's type at 0x3C and entity at 0x34, the normal's y). The normal is
 // 16-byte aligned: the original's copies (the array's Clear and Add) copy
-// only the three fields, and fn_7F077F10 builds one with a brace
+// only the three fields, and ACharCollisionHits::AddHit builds one with a brace
 // initialiser (GCC clears all 0x30 bytes with memset, then stores them).
 class ACharCollisionHit {
 public:
@@ -20,7 +20,7 @@ public:
     TPString8 m_strGroup;                         // 0x20
 };
 
-// AGndMotorComponent's ground probe result (slot 14, read by fn_7F0B6F5C):
+// AGndMotorComponent's ground probe result (slot 14, read by AGndMotorComponent::CheckGround):
 // the same three fields and the distance to the ground after the group.
 class AGroundHit {
 public:
@@ -36,7 +36,7 @@ class ACharCollisionHits {
 public:
     ACharCollisionHits() : m_iCount(0) {}
     // Inline, but defined after its use in game/AGndMotorComponent.cpp, so that
-    // unit has its own copy (0x7F0BAE48) that fn_7F0B8BC0 calls.
+    // unit has its own copy (0x7F0BAE48) that AGndMotorComponent::MoveOwner calls.
     ~ACharCollisionHits();
     void Clear();
     TINT GetCount();

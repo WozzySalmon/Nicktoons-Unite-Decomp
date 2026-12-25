@@ -6,9 +6,9 @@
 #include "game/AIceCube.h"
 
 // A prop that raises a shield while a player is near it (0x190 bytes). Its
-// unit is src/game/APropCrockerValve.cpp. Its main vtable is lbl_80074F98,
-// its table for ATriggerUtil lbl_80074F78 and its TObject vtable
-// lbl_80075240. The pooled name of the world prop is "TT_Generator".
+// unit is src/game/APropCrockerValve.cpp. Its main vtable is _vt.17APropCrockerValve,
+// its table for ATriggerUtil _vt.17APropCrockerValve.12ATriggerUtil and its TObject vtable
+// _vt.17APropCrockerValve.7TObject. The pooled name of the world prop is "TT_Generator".
 class APropCrockerValve : public AWorldPropAnimated {
     TDECLARE_CLASS();
 
@@ -26,7 +26,7 @@ public:
 
     // GCC writes these inline virtual functions after the static
     // initialiser, in this order.
-    // fn_7F1296AC stores its argument.
+    // APropCrockerValve::OnFrozen stores its argument.
     virtual void OnFrozen(TINT a_iUnk) { m_iFrozen = a_iUnk; } // slot 58
     virtual TBOOL IsAttackableProp() { return !m_iOpened; } // slot 47
     virtual TINT IsDead() { return m_iOpened == 1; } // slot 45

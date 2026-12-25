@@ -24,8 +24,8 @@ public:
     virtual TFLOAT GetMaxSpeed() = 0;
     virtual void SetMaxSpeed(TFLOAT a_fUnk) = 0;
     virtual TINT FindGroundContact(TFLOAT a_fUnk, void *a_pUnk) = 0;
-    // fn_7F0BAB28 reads no floating-point argument (only the word at 0x80
-    // and the two floats at 0x84/0x88), and main's calls pass none: this
+    // AGndMotorComponent::IsOnGround reads no floating-point argument (only the word at 0x80
+    // and the two floats at 0x84/0x88), and the callers pass none: this
     // slot takes no argument.
     virtual TBOOL IsOnGround() = 0;
     virtual TBOOL IsOnTerrain() = 0;

@@ -8,7 +8,7 @@
 
 // A 0x70-byte, 16-aligned projectile that throws itself along a vector,
 // bounces off surfaces and spins the model instance it draws with. The code
-// is in src/game/AProjectileDebris.cpp. The two functions with address names
+// is in src/game/AProjectileDebris.cpp. Two functions of its own
 // set the model from a position and a particle effect name.
 class AProjectileDebris : public AProjectile {
     TDECLARE_CLASS();

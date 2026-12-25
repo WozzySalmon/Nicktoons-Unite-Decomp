@@ -661,7 +661,7 @@ void SetUpOpacity(AModelInstance *a_pThis, TFLOAT a_fOpacity)
 }
 
 // Stores an opacity on the scene object and flags it (the same as
-// fn_7F05C5A0, a second copy).
+// AModelInstance::SetOpacity, a second copy).
 void AModelInstance::SetObjectOpacity(TFLOAT a_fUnk)
 {
     TUINT8 *pObject = (TUINT8 *)m_pSceneObject;

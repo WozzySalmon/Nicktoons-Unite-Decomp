@@ -37,7 +37,7 @@
 // arguments"). The return type is not mangled.
 void GetRandomInBox(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
 
-// The enemies the prop spawns (fn_7F16A9E8, slot 33): an AEnemy subclass
+// The enemies the prop spawns (APropShakable::HandleMessage, slot 33): an AEnemy subclass
 // that keeps the prop at 0x400. Its real class is unknown.
 class AShakableEnemy : public AEnemy {
 public:

@@ -6,7 +6,8 @@
 #include "game/AGUIFadingText.h"
 
 // A HUD icon with six children and a counter that runs while it is shown
-// (constructor fn_7F20E668, code in game/AHudCountIcon.cpp; vtable lbl_800A4188).
+// (constructor AHudCountIcon::AHudCountIcon, code in game/AHudCountIcon.cpp; vtable
+// _vt.13AHudCountIcon).
 class AHudCountIcon : public AGUIFader {
 public:
     AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight);

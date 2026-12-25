@@ -13,7 +13,7 @@
 #include "toshi/T2Allocator.h"
 #include "toshi/TMemory.h"
 
-// Allocates from Toshi's global memory block (vtable lbl_800AEA88).
+// Allocates from Toshi's global memory block (vtable _vt.17T2GlobalAllocator).
 class T2GlobalAllocator : public T2Allocator {
 public:
     virtual void *Malloc(TUINT a_uiSize) { return TMalloc(a_uiSize); }
@@ -26,7 +26,7 @@ public:
     virtual void *TryMalloc(TUINT a_uiSize, TUINT a_uiAlignment) { return TMemalign(a_uiAlignment, a_uiSize); }
 };
 
-// Allocates from one memory block (vtable lbl_800AEA30), like OpenBarnyard's
+// Allocates from one memory block (vtable _vt.20AMemoryPoolAllocator), like OpenBarnyard's
 // AMemoryPoolAllocator; the game keeps three at g_aPoolAllocators.
 class AMemoryPoolAllocator : public T2Allocator {
 public:

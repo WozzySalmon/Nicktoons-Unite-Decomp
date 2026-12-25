@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TUtil.h"
 
-// Placeholders for the classes whose TClass objects this unit references and
+// The classes whose TClass objects this unit references and
 // for the strings its stripped inline members leave in .rodata. No header
 // guard for another header is defined here.
 // The enemy-attribute table: three TClass pointers followed by a pointer to

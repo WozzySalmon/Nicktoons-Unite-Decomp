@@ -6,7 +6,7 @@
 // The ghost pirate's AI behaviour (0x130 bytes), in
 // src/game/AGhostPirateBehaviour.cpp. Only the slots it overrides are
 // declared: slots 12, 14, 29, 33 and 60. Everything else is inherited from
-// AGhostBehaviour, AEnemyBehaviour and main's AAIBehaviour.
+// AGhostBehaviour, AEnemyBehaviour and AAIBehaviour.
 class AGhostPirateBehaviour : public AGhostBehaviour {
     TDECLARE_CLASS();
 

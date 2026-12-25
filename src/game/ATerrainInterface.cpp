@@ -24,8 +24,6 @@ static void RenderModelCallback() __asm__("RenderModelCallback__FP14TModelInstan
 
 extern TMemory::MemBlock *g_apPoolBlocks[3] __asm__("g_apPoolBlocks");
 
-
-
 TDEFINE_CLASS(ATerrainInterface, TResource, 0x10000, 4);
 inline ATerrainSection::ATerrainSection(TINT a_iMode)
     : m_oUnkC(), m_oList28E4(), m_oFilter2900(static_cast<TObject *>(this), a_iMode)

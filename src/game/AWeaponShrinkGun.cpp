@@ -171,4 +171,3 @@ void AWeaponShrinkGun::StopRays()
             m_aRays[i].UpdateBillboards();
     }
 }
-

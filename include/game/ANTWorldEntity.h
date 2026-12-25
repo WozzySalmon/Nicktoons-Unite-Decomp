@@ -38,9 +38,9 @@ class AEntityParams;
 class ASSeqActor {
 public:
     ASSeqActor();
-    virtual ~ASSeqActor(); // slot 1: fn_7F23A0D8
+    virtual ~ASSeqActor(); // slot 1
     // ANTEntityManager::FindByName calls this slot and passes the returned
-    // pointer to TString8::CompareNoCase; fn_7F23A12C leaves that pointer in r3.
+    // pointer to TString8::CompareNoCase; ASSeqActor::GetActorName leaves that pointer in r3.
     virtual TString8 *GetActorName(); // slot 2
     virtual void SetActorName(const TCHAR *a_szName); // slot 3
     // Slot 4 takes the frame time (ANTWorldEntity's passes f1 on to slot 11;
@@ -54,7 +54,7 @@ public:
     // Slot 7 updates the running command (its type, the command, the frame
     // time). It returns TTRUE once the command is done.
     virtual TBOOL UpdateSeqCommand(TINT a_iType, void *a_pCommand, TFLOAT a_fDeltaTime) = 0;
-    // TTRUE when the entity is idle (fn_7F083348 tests the state at 0x30).
+    // TTRUE when the entity is idle (ANTWorldEntity::IsIdle tests the state at 0x30).
     virtual TBOOL IsIdle() = 0;
     virtual TINT Unk7F23A158(); // slot 9
     // Detaches an entity (ANTWorldEntityAnimated's reads r4).
@@ -195,7 +195,7 @@ public:
     virtual TBOOL IsAttackableProp() { return TFALSE; } // slot 47
     virtual TBOOL CanInteract() { return TFALSE; } // slot 48
     virtual TBOOL CanBePickedUpBy(ANTWorldEntity *a_pOther) { return TFALSE; } // slot 49: a_pOther is the entity asking (callers pass themselves or TNULL; no override reads it)
-    // fn_7F10AAC8 compares this slot's float result with the task's time.
+    // APlanktonSchedule::UpdateTask compares this slot's float result with the task's time.
     virtual TINT IsPlayer() { return 0; } // slot 50: every override returns a word in r3 (the collision queries test it)
     virtual TINT IsWater() { return 0; } // slot 51
     virtual TBOOL IsHostile() { return TFALSE; } // slot 52
@@ -246,13 +246,13 @@ public:
     // The model at 0x20 and the radius at 0x80. Read through these getters
     // from a derived class whose ANTWorldEntity part isn't at offset 0, the
     // base address is shared with the virtual calls' `this` (AMiniFleabot
-    // fn_7F0FB6CC); the members written directly add the full offset.
+    // AMiniFleabot::UpdateJump); the members written directly add the full offset.
     class ACollisionObject *GetCollision() const TSTRIPPED;
     TFLOAT GetEntityRadius() const TSTRIPPED;
 
     // The first component of class T (TNULL if none). Inline: the
-    // behaviours' slot 12 overrides (AJackFentonBehaviour's fn_7F0FA970)
-    // and AAIBehaviour's fn_7F1B7760 walk the list the same way.
+    // behaviours' slot 12 overrides (AJackFentonBehaviour's SelectSchedule)
+    // and AAIBehaviour's SelectSchedule walk the list the same way.
     template <class T>
     T *FindComponent()
     {
@@ -282,7 +282,7 @@ public:
     enum SeqAction { SEQACTION_NONE, SEQACTION_MOVE, SEQACTION_TURN, SEQACTION_ANIM };
     TINT m_iSeqAction;
     TFLOAT m_fCameraDistanceSq;               // 0x34: the squared distance to the camera
-    // APropCrockerValve's fn_7F129380 calls Explode on this effect.
+    // APropCrockerValve's SetShielded calls Explode on this effect.
     AIceCube *m_pIceCube;           // 0x38
     ATargetMarker *m_pMarker;       // 0x3C: the first marker (slot 62)
     ATargetMarker *m_pMarker2;      // 0x40: the second marker
@@ -292,7 +292,7 @@ public:
     // 0x70: the entity's size (y: the height); APropShakable reads a spawned
     // entity's here.
     TVector4 m_vEntityHalfSize;
-    TFLOAT m_fEntityRadius;               // 0x80: the radius (scaled by APickupSolid's fn_7F148100)
+    TFLOAT m_fEntityRadius;               // 0x80: the radius (scaled by APickupSolid's CreateTrail)
     // 0x84: flags, a TBitField (Set gives the zero-index lwzx/stwx). Bit 0
     // (path finder: fly?), 1 network, 2 jump (cleared by Vlad, Patrick,
     // Popper, Gorilla, the Doomsday trooper), 4 walk.

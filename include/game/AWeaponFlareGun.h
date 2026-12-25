@@ -14,7 +14,7 @@ public:
     AWeaponFlareGun();
     virtual ~AWeaponFlareGun();
 
-    // Inline: emitted after the static initialiser (fn_7F18FB78).
+    // Inline: emitted after the static initialiser.
     TINT GetWeaponType() { return 0xA; }
     void Update(TFLOAT a_fDeltaTime);
     void SetVisible(TBOOL a_bUnk);

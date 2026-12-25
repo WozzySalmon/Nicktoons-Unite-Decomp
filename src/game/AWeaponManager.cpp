@@ -1,5 +1,5 @@
 // Unit 0x7F1948BC-0x7F196DB0: the weapon-state manager (the singleton at
-// lbl_80195C40, include/game/AWeaponManager.h) and its helper classes.
+// AWeaponManager::ms_pSingleton, include/game/AWeaponManager.h) and its helper classes.
 #include <new>
 #include "game/ADefaultCollisionFlags.h"
 #include "toshi/TString8.h"

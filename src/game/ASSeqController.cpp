@@ -495,4 +495,3 @@ void ASSeqController::OnScriptEnded(ASSeq *a_pScript)
         m_strNextSequence = "L1_CS_TXT1";
     }
 }
-

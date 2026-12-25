@@ -8,9 +8,9 @@ class TString8;
 // The base of the pickups (0x180 bytes; APickupSolid and APickupSphere derive
 // from it). Its code is in src/game/APickup2.cpp; its constructor is at
 // 0x7F14218C and its destructor at 0x7F14233C. Its main vtable
-// is lbl_8007C168: the slots below are the ones whose function differs from
+// is _vt.8APickup2: the slots below are the ones whose function differs from
 // AWorldPropStatic's (tools/vtdecl.py wrote them), then its new slots, 72-79
-// (73 is pure). lbl_8007C148 is its table for ATriggerUtil.
+// (73 is pure). _vt.8APickup2.12ATriggerUtil is its table for ATriggerUtil.
 class APickup2 : public AWorldPropStatic {
     TDECLARE_CLASS();
 
@@ -18,8 +18,8 @@ public:
     // a_iUnk160 is stored at 0x160 and a_fUnk110 at 0x110; a_rName is passed
     // on, and a_iUnk is tested against 0 (APickupSolid passes 0). The default
     // constructor is inline: APickupSolid's create functions call only
-    // fn_7F13E784 and then set the derived vtables.
-    // TSTRIPPED: the stub unit that includes this header must not emit an
+    // AWorldPropStatic::AWorldPropStatic and then set the derived vtables.
+    // TSTRIPPED: a unit that includes this header must not emit an
     // out-of-line copy of the inline default constructor.
     APickup2() TSTRIPPED;
     APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk110);

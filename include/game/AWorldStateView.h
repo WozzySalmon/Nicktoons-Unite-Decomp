@@ -20,7 +20,7 @@ public:
     void (*m_pfUnk64)(void *, const TWCHAR *, TINT, TFLOAT); // 0x64
 };
 
-// The object in lbl_80195958. Only the members the decompiled units read.
+// The object in ANickToonsWorldState::ms_pSingleton. Only the members the decompiled units read.
 class AWorldStateView : public AGameState {
 public:
     ALevelWorldMessageView *m_pLevelWorld; // 0x58

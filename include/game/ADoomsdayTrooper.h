@@ -23,7 +23,7 @@ public:
 
 public:
     ADoomsdayTrooper(TINT a_iUnk = 0);
-    virtual ~ADoomsdayTrooper(); // slot 1: fn_7F0CE578
+    virtual ~ADoomsdayTrooper(); // slot 1
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
@@ -57,7 +57,7 @@ public:
     virtual void PutInPoofer(); // slot 167
     virtual void KnockDown(); // slot 170
     virtual void OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174
-    virtual TINT IsShieldedType(); // slot 179 (new): fn_7F0D17D0 returns 0 in r3
+    virtual TINT IsShieldedType(); // slot 179 (new): ADoomsdayTrooper::IsShieldedType returns 0 in r3
 
     // Stand-ins for inline members removed by the original linker; their
     // strings and constant stay in this unit's .rodata.
@@ -69,7 +69,7 @@ public:
     TBOOL HasShield();
     TINT TakeKnockbackFlag();
     TINT IsTrooperShieldUp();
-    
+
     void AttackFrontOrBack(TINT a_iUnk);
     void AttackFront();
     void FireMissile();

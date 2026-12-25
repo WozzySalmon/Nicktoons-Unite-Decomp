@@ -14,7 +14,7 @@ class APlankton;
 
 // A bubble bomb (0x290 bytes), created for APropCalamitousBarrier and thrown
 // by AWeaponBubbleWand. Its unit is game/APropBomb.cpp (was
-// game/APropBomb.cpp). The overrides are the ones in lbl_80074710 that
+// game/APropBomb.cpp). The overrides are the ones in _vt.9APropBomb that
 // differ from APropPickupable's vtable (tools/vtdiff.py); slots 92 and 93
 // are new, and are the two the bomb manager calls.
 class APropBomb : public APropPickupable {

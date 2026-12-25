@@ -12,8 +12,7 @@
 #include "game/AModel.h"
 
 // 0x24 bytes, at AApplication+0x40. The two functions here are the ones the
-// ghost weapons' unit calls; the rest of the class is still the original's
-// code, so they keep their addresses' names.
+// ghost weapons' unit calls.
 class TManagedModel;
 
 // Orders the model map's TString8 keys with TString8::Compare.
@@ -38,7 +37,7 @@ public:
     typedef T2Map<TString8, AModel *, AModelNameComparator> ModelMap;
 
     AModelManager();
-    ~AModelManager(); // fn_7F05EFD4
+    ~AModelManager();
 
     static AModelManager *ms_pModelManager __asm__("g_pModelManager");
     // Finds a model by its name; the caller passes the result's slot in r3.

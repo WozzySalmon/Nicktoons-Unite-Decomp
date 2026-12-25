@@ -17,8 +17,8 @@
 extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
 
 // One 0x50-byte entry of the waves vector. The first word holds the enemy
-// type number (fn_7F0C877C) until the enemy is spawned, then its AEnemy
-// pointer. The copy constructor is fn_7F0C84BC.
+// type number (GetEnemyType) until the enemy is spawned, then its AEnemy
+// pointer. The copy constructor is AEnemyTriggerEntry::AEnemyTriggerEntry.
 class AEnemyTriggerEntry {
 public:
     AEnemyTriggerEntry()

@@ -13,7 +13,7 @@
 
 class AProjectile;
 
-// The object fn_7F16D5C4 allocates (fn_7F16D7CC) and fills in.
+// The object AProjectileManager::Fire allocates (T2DList<AProjectile>::PopBack) and fills in.
 class AProjectileShotView {
 public:
     // Attaches the projectile to the thrower's bone (as
@@ -59,7 +59,7 @@ public:
 
 };
 
-// The projectile manager (0x128 bytes, vtable lbl_80089F78), in .vmtext
+// The projectile manager (0x128 bytes, vtable _vt.18AProjectileManager), in .vmtext
 // 0x7F16C7F8-0x7F16D8D4 (src/game/AProjectileManager.cpp). The constructor makes a
 // pool of each of the 32 projectile types; Fire moves one from its
 // type's free list to the active list, and a projectile that has finished

@@ -5,8 +5,7 @@
 
 // The GameCube/HAL line shader, its material and its mesh (the same three
 // classes as in OpenBarnyard's DX8 port). The code is in
-// src/game/ALineShaderHAL.cpp. The own functions that do nothing keep their
-// addresses' names; OnDestroy, Create, StartFlush, EndFlush, Render,
+// src/game/ALineShaderHAL.cpp. OnDestroy, Create, StartFlush, EndFlush, Render,
 // CreateMaterial, CreateMesh, AddLines, AddLineDirect and AddTriangle are
 // the parents' slots.
 class ALineShaderHAL : public ALineShader {

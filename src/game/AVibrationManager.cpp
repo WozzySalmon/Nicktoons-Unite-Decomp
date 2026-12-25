@@ -1,4 +1,5 @@
-// Unit 0x7F02F338-0x7F02FE88: AVibrationManager (the singleton at lbl_801956B8) and AVibratorManager.
+// Unit 0x7F02F338-0x7F02FE88: AVibrationManager (the singleton at AVibrationManager::ms_pSingleton)
+// and AVibratorManager.
 #include <new>
 #include "game/AGUIMenu.h"
 #include "toshi/TObject.h"

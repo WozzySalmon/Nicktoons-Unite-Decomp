@@ -738,14 +738,6 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
     }
 }
 
-// Not written yet: the original function is still linked from the game bytes.
-
-// Not written yet: the original function is still linked from the game bytes.
-
-// Not written yet: the original function is still linked from the game bytes.
-
-// Not written yet: the original function is still linked from the game bytes.
-
 // Animation events: the fall start loops into the fall, the knockback ends
 // in state 2 and the strafe start goes on into the strafe.
 void ACrocker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)

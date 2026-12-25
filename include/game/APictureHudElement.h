@@ -14,7 +14,7 @@ class AGUIFadingPicture;
 class AGUIText;
 
 // The HUD element showing floating scores and health bars over the four
-// playable characters (fn_7F018898, vtable lbl_80046700). The base is
+// playable characters (APictureHudElement::APictureHudElement, vtable lbl_80046700). The base is
 // AWalkBarHudElement; the derived class's data begins at 0x18.
 class APictureHudElement : public AHudElement {
 public:

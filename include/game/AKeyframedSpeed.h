@@ -10,7 +10,7 @@
 // (within 0.01); when the direction changes the speed is cleared. The code
 // is game/AKeyframedSpeed.cpp. As with AKeyframedValue, the destructor is inline:
 // #pragma interface here and #pragma implementation in that unit give its
-// vtable (lbl_8009BD48) and out-of-line copy.
+// vtable (_vt.15AKeyframedSpeed) and out-of-line copy.
 class AKeyframedSpeed {
 public:
     struct Key {

@@ -3,7 +3,7 @@
 
 #include "game/ATargetMarkers.h"
 
-// A player component (vtable lbl_80055E28, constructor fn_7F08A78C).
+// A player component (vtable _vt.14AShrinkMarkers, constructor AShrinkMarkers::AShrinkMarkers).
 class AShrinkMarkers : public ATargetMarkers {
 public:
     AShrinkMarkers(ANTWorldEntity *a_pOwner);

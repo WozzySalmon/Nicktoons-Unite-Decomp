@@ -3,7 +3,7 @@
 #include "game/ALoadingScreenState.h"
 
 // A picture that takes itself out of its parent when it goes (vtable
-// lbl_800496A0, the last thing of its source file). Nothing builds one; its
+// _vt.22ASelfRemovingRectangle, the last thing of its source file). Nothing builds one; its
 // destructor is here because its vtable is.
 class ASelfRemovingRectangle : public T2GUIRectangle {
 public:

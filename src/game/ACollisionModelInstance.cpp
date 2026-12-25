@@ -158,4 +158,3 @@ void ACollisionModelInstance::CollideBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a
     for (TINT i = 0; i < iCount; i++)
         MESH(i)->CollideBox(this, a_i1, a_i2, a_i3, a_i4);
 }
-

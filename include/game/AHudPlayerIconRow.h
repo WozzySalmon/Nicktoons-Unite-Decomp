@@ -5,7 +5,7 @@
 #include "game/AHudPlayerIcon.h"
 #include "toshi/T2Vector.h"
 
-// A row of the four players' HUD icons (0x84 bytes, vtable lbl_800A3B30,
+// A row of the four players' HUD icons (0x84 bytes, vtable _vt.17AHudPlayerIconRow,
 // code in game/AHudPlayerIconRow.cpp), each icon the child of the one before.
 class AHudPlayerIconRow : public T2GUIElement {
 public:

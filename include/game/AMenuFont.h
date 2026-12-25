@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// The font whose pointer is lbl_801956C0 (game/AFrontEndSplashState.cpp and
+// The font whose pointer is AMenuFont::ms_pSingleton (game/AFrontEndSplashState.cpp and
 // game/AWeaponUpgradeInfoState.cpp measure text with it).
 // include/game/ALoadingScreenState.h's ALargeFont, the font in
 // g_pLargeFont, calls the same width function.

@@ -1,6 +1,6 @@
 // Unit 0x7F1F0074-0x7F1F0768: AShieldDanny (include/game/AShieldDanny.h).
 // The small shield effects it creates live in the AShieldBob unit just after
-// this one (fn_7F1F0768 and fn_7F1F0CBC).
+// this one (AShieldGhostEffect::AShieldGhostEffect and AShieldImpactEffect::AShieldImpactEffect).
 
 #include <new>
 #include "game/AShieldDanny.h"

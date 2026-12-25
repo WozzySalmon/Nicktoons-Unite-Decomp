@@ -65,7 +65,7 @@ public:
     }
 
     // (a_fUpper - a_fLower) times a random float in [0, 1): GetFloatMinMax
-    // without adding a_fLower (AEnemy's pickup-drop roll, fn_7F0BE5E0).
+    // without adding a_fLower (AEnemy's pickup-drop roll, AEnemy::DropPickups).
     TFLOAT GetFloatRange(TFLOAT a_fLower, TFLOAT a_fUpper)
     {
         return (a_fUpper - a_fLower) * GetFloat();

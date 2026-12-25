@@ -15,9 +15,9 @@ public:
 };
 
 // The 0x30-byte object at ANTWorldEntityStaticMesh's 0xD0. Its constructor
-// (fn_7F059C10) takes the two owner vectors the mesh passes it and zeroes
+// (AStaticMesh::AStaticMesh) takes the two owner vectors the mesh passes it and zeroes
 // the pointer at 0x2C. Only the members this unit reads are named, from
-// their offsets; the code is in game/ARenderer.cpp (not decompiled).
+// their offsets; the code is in src/game/AStaticMesh.cpp.
 class AStaticMesh {
 public:
     AStaticMesh(void *a_pUnk4, void *a_pUnk8);
@@ -38,7 +38,7 @@ public:
 
     AModelInstance *GetModel() const { return m_pModelInstance; }
 
-    void *m_pUnk0;         // 0x00: the object itself (set by fn_7F059C10)
+    void *m_pUnk0;         // 0x00: the object itself (set by AStaticMesh::AStaticMesh)
     void *m_pRotation;         // 0x04: the entity's rotation
     ATranslationRecord *m_pTranslation; // 0x08: the entity's translation as a vector record
     TUINT8 m_aUnk0C[0x4];  // 0x0C

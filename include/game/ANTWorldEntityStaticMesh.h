@@ -10,7 +10,7 @@ class AEntityParams;
 // A world entity with a static mesh (0x100 bytes, 16-byte aligned). Its
 // constructor builds the 0x30-byte mesh object at 0xD0 from the owner's
 // rotation (0x50) and translation (0x60). Slot 34 reads the "Model" property
-// and asks the manager at lbl_80195870 to attach it; slot 20 tests the
+// and asks the manager at AStaticMeshManager::ms_pSingleton to attach it; slot 20 tests the
 // model's bounding sphere against a list of 0x10-byte planes and changes the
 // state word at 0xCC. The main vtable is lbl_80055498 (the overrides
 // below are the slots that differ from ANTWorldEntity's); the TObject

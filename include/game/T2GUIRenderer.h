@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 #include "toshi/T2GUITransform.h"
 
-// The abstract base of the GUI renderer (0x20 bytes; the vtable lbl_800B0A38
+// The abstract base of the GUI renderer (0x20 bytes; the vtable _vt.13T2GUIRenderer
 // has 14 slots, most of them pure virtual). It holds the renderer's current
 // transform and one value after it. Code in game/T2GUIRenderer.cpp.
 class T2GUIRenderer {
@@ -23,9 +23,9 @@ public:
     virtual void BeginScene() = 0;
     virtual void EndScene() = 0;
     virtual void SetMaterial(void *a_pMaterial) = 0;
-    // Copies the transform into the renderer (fn_7F2AE904).
+    // Copies the transform into the renderer.
     virtual void SetTransform(const T2GUITransform &a_rTransform);
-    // Stores the value at 0x18 (fn_7F2AE938).
+    // Stores the value at 0x18.
     virtual void SetColour(TINT a_iUnk);
     // Draws the rectangle between two corners with the texture coordinates of
     // two opposite corners.

@@ -7,14 +7,13 @@
 #include "toshi/T2SList.h"
 #include "toshi/TMatrix44.h"
 
-// The model manager whose pointer is lbl_80195870. Its function
-// fn_7F059F60 registers a mesh under a pooled name; both the class and the
-// function are named after the pointer/address, as there is no name for
-// either in a Toshi decompilation or in a string.
+// The model manager whose pointer is AStaticMeshManager::ms_pSingleton. Its function
+// AStaticMeshManager::RegisterMesh registers a mesh under a pooled name; both names are
+// ours: there is none for either in a Toshi decompilation or in a string.
 class AStaticMeshManager;
 class TPlane;
 
-// An empty base like TSingleton, whose static keeps the name lbl_80195870.
+// An empty base like TSingleton, whose static keeps the name AStaticMeshManager::ms_pSingleton.
 class AStaticMeshManagerSingleton {
 public:
     inline AStaticMeshManagerSingleton();
@@ -61,7 +60,7 @@ public:
     static AStaticMeshManager *ms_pSingleton __asm__("_18AStaticMeshManager.ms_pSingleton");
 
 
-    // fn_7F059F60 takes the model's name (r4) and the mesh to set up (r5).
+    // AStaticMeshManager::RegisterMesh takes the model's name (r4) and the mesh to set up (r5).
     TBOOL RegisterMesh(const TString8 *a_pName, AStaticMesh *a_pNode);
     void CullItems(const TPlane *a_pPlanes, TINT a_iNumPlanes);
     void RemoveMesh(AStaticMesh *a_pNode);

@@ -11,7 +11,7 @@
 // The missile's 0xC0-byte helper at projectile +0x80: a AShockwave member
 // (0xA0 bytes), the owner at 0xA0, a value at 0xA4, the pooled name of the
 // particle effect at 0xA8, the effect at 0xAC and a vtable pointer at 0xB0
-// (the class introduces its virtual destructor, fn_7F1E6BEC). Its code is in
+// (the class introduces its virtual destructor, AMissileEffect::~AMissileEffect). Its code is in
 // game/AMissileEffect.cpp. The destructor is inline (the missile inlines it
 // into its own); #pragma interface here and #pragma implementation in that
 // unit keep its one out-of-line copy there.
@@ -30,7 +30,7 @@ public:
     void StartShot(const TVector4 &a_rPos, TINT a_iUnk, TFLOAT a_fUnk);
     // Advances the shot and lets the effect go when it has ended.
     void Update(TFLOAT a_fDeltaTime);
-    // The foam gloves start a ribbon effect on this helper (fn_7F1E6AEC).
+    // The foam gloves start a ribbon effect on this helper.
     // The float comes before the two ints: the gloves' calls set f1 before
     // r5 and r6 (AWeaponFoamGloves::ReleaseGloves).
     void StartRibbon(const TVector4 &a_rVec, TFLOAT a_fUnk, TINT a_iUnk1, TINT a_iUnk2);

@@ -45,7 +45,7 @@
 #include "game/TLevelEntry.h"
 
 
-// Other units' functions, with their addresses as names.
+// Other units' data and functions.
 extern TPString8 g_strANickToonsIngameState __asm__("g_strANickToonsIngameState");
 extern TINT g_iWorldStateActive;
 extern TINT g_pMenuInputDevice;
@@ -68,7 +68,7 @@ void MoveLeft(TFLOAT a_fValue) __asm__("MoveLeft__17ACameraControllerf");
 
 TDEFINE_CLASS(ANickToonsWorldState, ANTWorldGameState, 0x10000, 4);
 
-// The singleton pointer is lbl_80195958 (AWorldStateView in other units).
+// The singleton pointer is ANickToonsWorldState::ms_pSingleton (AWorldStateView in other units).
 template <> ANickToonsWorldState *TSingleton<ANickToonsWorldState>::ms_pSingleton = TNULL;
 
 ANickToonsWorldState::ANickToonsWorldState()

@@ -4,15 +4,15 @@
 #include "game/T2GUIElement.h"
 
 // The 0x68-byte object embedded in ASSeqState at 0xD0: a GUI element that owns
-// the chapter title (fn_7F218D74) and a fading overlay.
+// the chapter title (AHudTimer::CreateText) and a fading overlay.
 class T2GUITextBox;
 class T2GUITextBox;
 class AHudTimer : public T2GUIElement {
 public:
     AHudTimer();
-    // Slot 0 (fn_7F218CDC): releases the font and the text element.
+    // Slot 0: releases the font and the text element.
     virtual ~AHudTimer();
-    // Slot 3 (fn_7F218E94): draws nothing.
+    // Slot 3: draws nothing.
     virtual void Render();
 
     // Makes the text element (font "Rekord_16") and puts it in the middle.

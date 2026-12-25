@@ -6,9 +6,8 @@
 
 // The walking boss entity as its behaviour sees it: an ANTWorldEntity with
 // the behaviour pointer at 0xB0 and the fields the behaviour reads at
-// 0x864, 0xA5C and 0xAB8. The class name is the address of the behaviour's
-// slot-14 override, which reads all four; the entity's own unit is still
-// the original's code.
+// 0x864, 0xA5C and 0xAB8. The behaviour's
+// slot-14 override reads all four.
 class AWalkerView : public ANTWorldEntity {
 public:
     TUINT8 m_aUnkD0[0x864 - 0xD0];   // 0xD0..0x863

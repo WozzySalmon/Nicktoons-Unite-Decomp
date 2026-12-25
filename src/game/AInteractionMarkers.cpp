@@ -13,7 +13,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TPString8Static.h"
 
-// The 0x40-byte object slot 4 allocates (constructor fn_7F087768, in
+// The 0x40-byte object slot 4 allocates (constructor AModelMarker::AModelMarker, in
 // game/ACharacterVoice.cpp).
 class AModelMarker {
 public:

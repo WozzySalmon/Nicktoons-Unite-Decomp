@@ -7,7 +7,7 @@
 
 // The game's AAIWaypoint (OpenToshi's class of the same name), 0x30 bytes.
 // The list node is first here; the TObject part of the object is at 0x2c
-// (fn_7F1B721C stores lbl_80097660 there, fn_7F1B7290 reads it).
+// (AAIWaypoint::AAIWaypoint stores _vt.11AAIWaypoint there, AAIWaypoint::~AAIWaypoint reads it).
 // The global free list. Its (empty) destructor is why the unit has a static
 // destructor entry, as T2DList's does.
 class AAIWaypointFreeList : public T2GenericDList {

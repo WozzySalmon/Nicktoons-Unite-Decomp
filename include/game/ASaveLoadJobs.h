@@ -21,7 +21,7 @@ class TKeyframeLibrary;
 // no destructor: with a declared empty one the register numbers differ.
 
 // A main-thread step: a list node, a flag, then the vtable pointer at 0xC,
-// with one pure virtual. Its vtable is _vt.12ASaveLoadJob (lbl_800A85C8).
+// with one pure virtual. Its vtable is _vt.12ASaveLoadJob (_vt.12ASaveLoadJob).
 class ASaveLoadJob : public T2GenericDList::Node {
 public:
     virtual ~ASaveLoadJob() {}
@@ -55,7 +55,7 @@ public:
     TCHAR m_szName[64];
 };
 
-// Builds the job's object from its TRB (fn_7F23F294).
+// Builds the job's object from its TRB (AStreamTexturesStep::Process).
 class AStreamTexturesStep : public ASaveLoadJob {
 public:
     virtual ~AStreamTexturesStep() {}
@@ -72,7 +72,7 @@ public:
     AStreamTexturesStep m_oLoadStep;     // 0x54
 };
 
-// Loads the job's model from its TRB (fn_7F23F340).
+// Loads the job's model from its TRB (AStreamModelStep::Process).
 class AStreamModelStep : public ASaveLoadJob {
 public:
     virtual ~AStreamModelStep() {}
@@ -90,7 +90,7 @@ public:
 };
 
 // Gives the loaded model to the job's managed model and marks the job done
-// (fn_7F23F3BC).
+// (AStreamManagedModelStep::Process).
 class AStreamManagedModelStep : public ASaveLoadJob {
 public:
     virtual ~AStreamManagedModelStep() {}

@@ -5,7 +5,7 @@
 #include "game/AShieldEffect.h"
 
 // A shield that replaces four of AShield's virtual functions. Its primary
-// vtable is lbl_8009EE70 and its TObject vtable lbl_8009F130.
+// vtable is _vt.19AShieldCrockerValve and its TObject vtable _vt.19AShieldCrockerValve.7TObject.
 class AShieldCrockerValve : public AShield {
     TDECLARE_CLASS();
 

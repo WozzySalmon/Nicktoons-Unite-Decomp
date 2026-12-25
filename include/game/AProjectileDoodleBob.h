@@ -12,7 +12,7 @@
 // A 0xC0-byte projectile named by the unit's "AProjectileDoodleBob" string.
 // It flies towards DoodleBob, turns towards a pressure switch when it finds
 // one, and bounces off the world and the player. The virtual slots after
-// AProjectile's ten are from the unit's vtable (lbl_8008B2C8).
+// AProjectile's ten are from the unit's vtable (_vt.20AProjectileDoodleBob).
 class AProjectileDoodleBob : public AProjectile {
     TDECLARE_CLASS();
 

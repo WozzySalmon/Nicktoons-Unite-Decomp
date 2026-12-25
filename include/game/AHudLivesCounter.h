@@ -4,8 +4,8 @@
 #include "game/AGUIFadingPicture.h"
 #include "game/AGUIFadingText.h"
 
-// A HUD counter (0x118 bytes, constructor fn_7F20A894, code in
-// game/AHudLivesCounter.cpp; vtable lbl_800A3890): a number in a text element
+// A HUD counter (0x118 bytes, constructor AHudLivesCounter::AHudLivesCounter, code in
+// game/AHudLivesCounter.cpp; vtable _vt.16AHudLivesCounter): a number in a text element
 // (0xB8) over a picture (0xBC) with a holder (0xC0). ACamera.h has an
 // older partial declaration of this class.
 class AHudLivesCounter : public AGUIFader {

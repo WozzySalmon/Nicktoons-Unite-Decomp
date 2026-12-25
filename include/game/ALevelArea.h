@@ -30,7 +30,7 @@ public:
 };
 
 // A block stack (game/T2GenericDynamicStack.cpp's class, 0x24 bytes) of TString8s.
-// fn_7F1ACB80 and fn_7F1ACBB4 are this unit's copies of the two functions
+// AStringStack::Back and AStringStack::PushBack are this unit's copies of the two functions
 // that look at its last item and push a string.
 class AStringStack {
 public:

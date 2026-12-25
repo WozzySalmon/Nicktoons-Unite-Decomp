@@ -4,7 +4,7 @@
 #include "toshi/ACurve.h"
 
 // A 0x50-byte vector element: the curve plus four bytes of padding. The
-// elements are constructed by fn_7F2015DC.
+// elements are constructed by T2DynamicVector<ACurveElement>::PushBack.
 class ACurveElement {
 public:
     ACurve m_oCurve; // 0x0

@@ -5,8 +5,8 @@
 #include "toshi/Defines.h"
 
 // The 0x34-byte header of an entry, copied into the by-value argument of
-// fn_7F14FDE4 and fn_7F14FC98: the first word, a 0x10-byte position and five
-// floats. Its implicit copy constructor copies exactly those members.
+// APropPlatform::UpdateDelay and APropPlatform::UpdateRotation: the first word, a 0x10-byte
+// position and five floats. Its implicit copy constructor copies exactly those members.
 struct APlatformStopData {
     TINT m_iPathIndex;               // 0x00
     TUINT8 m_aUnk04[0xC];     // 0x04

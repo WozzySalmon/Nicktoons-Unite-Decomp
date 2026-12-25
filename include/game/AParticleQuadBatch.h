@@ -32,8 +32,8 @@ struct AParticleQuadIndex {
 };
 
 // A block of quad vertices in a locked ASysMesh (OpenBarnyard's particle mesh
-// lock), handed out by fn_7F21E884, filled in and handed back with
-// fn_7F21BF6C. Four vertices per quad. The code is in game/AParticleQuadBatch.cpp.
+// lock), handed out by AParticleManager::GetBatch, filled in and handed back with
+// AParticleQuadBatch::Advance. Four vertices per quad. The code is in game/AParticleQuadBatch.cpp.
 // The particle manager's material entries (AParticleMaterialNode) hold one at 0x18;
 // it starts as an unlinked list node with everything else cleared.
 struct AParticleQuadBatch : public TNodeList<AParticleQuadBatch>::TNode {

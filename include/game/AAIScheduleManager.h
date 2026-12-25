@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // The schedule definitions: tables of 0x14-byte records filled by
-// fn_7F1C27E4, which ignores its first argument (the id). Each table starts
+// AAIScheduleRecord::SetSchedule, which ignores its first argument (the id). Each table starts
 // with a base id (-1 before the class's InitialiseClass sets it), then its
 // records, indexed relative to that id. AAIDefaultSchedules has 12 records
 // (g_oDefaultSchedules), AEnemySchedule's derived schedules their own tables
@@ -33,8 +33,8 @@ struct AAITask {
     TFLOAT m_fTimeLimit;
 };
 
-// The manager object AAISchedule keeps at 0x18, built by fn_7F1C2810 (0x14
-// bytes: it has a vtable pointer at 0x10). Its task override is the pair at
+// The manager object AAISchedule keeps at 0x18, built by AAIScheduleManager::AAIScheduleManager
+// (0x14 bytes: it has a vtable pointer at 0x10). Its task override is the pair at
 // m_iUnk0 in m_ppTasks, and m_fTaskTime is the current task's time.
 struct AAIScheduleManager {
     AAIScheduleManager();

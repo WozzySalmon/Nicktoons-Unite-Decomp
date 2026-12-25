@@ -110,9 +110,9 @@ static TPString8Static s_strEntityInstance15("NToons Entity Instance15");
 static TPString8Static s_strEntityInstance111("NToons Entity Instance111");
 
 // Entity-hash callback used by the interactable's searches (UpdatePhysics,
-// Unk96). Its vtable is lbl_80088438 (slot 1 is fn_7F168248, Unk1).
-// The other callback, AThrownPropFunctor (include/game/AThrownPropFunctor.h, vtable
-// lbl_800883E8), filters the sweep tests.
+// Unk96). Its vtable is _vt.21ASplashDamageCallback (slot 1 is ASplashDamageCallback::Accept,
+// Unk1). The other callback, AThrownPropFunctor (include/game/AThrownPropFunctor.h, vtable
+// _vt.18AThrownPropFunctor), filters the sweep tests.
 class ASplashDamageCallback : public AEntityHashCallback {
 public:
     ASplashDamageCallback(ANTWorldEntity *a_pEntity) : m_pEntity4(a_pEntity) {}

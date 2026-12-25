@@ -18,7 +18,7 @@ struct APreloadedSound {
     TINT m_iFlag;  // 0x4
 };
 
-// The sound loader at lbl_8019570C (0x38 bytes): it loads the sound banks
+// The sound loader at ASoundBankLoader::ms_pSingleton (0x38 bytes): it loads the sound banks
 // a level asks for and remembers them, so that they can be freed together.
 // The code is in game/AGUIAnimatedPicture.cpp.
 class ASoundBankLoader : public TStaticSingletonCleared<ASoundBankLoader> {

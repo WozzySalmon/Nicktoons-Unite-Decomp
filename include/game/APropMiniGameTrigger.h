@@ -14,15 +14,15 @@ class APropMiniGameTrigger : public APropTrigger {
     TDECLARE_CLASS();
 
 public:
-    APropMiniGameTrigger(); // fn_7F151ED0, now __20APropMiniGameTrigger
-    virtual ~APropMiniGameTrigger(); // fn_7F151F34
+    APropMiniGameTrigger();
+    virtual ~APropMiniGameTrigger();
 
-    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32, fn_7F151F7C
-    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34, fn_7F1520BC
-    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43, fn_7F152004
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
     // Compares the property with the three mini-game names in g_apszMiniGameNames.
-    TINT GetMiniGameType(const TCHAR *a_szName); // fn_7F152164
+    TINT GetMiniGameType(const TCHAR *a_szName);
 
     TINT m_iMiniGame; // 0x100: 0..2 (or 4 when the name is unknown)
     TINT m_iStarted; // 0x104: set after the state has been created

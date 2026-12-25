@@ -8,7 +8,7 @@ class APropBomb;
 class ABombManager;
 
 // A counted array of three bomb entities: the count is at 0 and the pointers
-// follow it. The functions at fn_7F127A94..fn_7F127B5C operate on it; the
+// follow it. The functions at ABombManager::PushEntity..ABombArray::Remove operate on it; the
 // last three return an iterator by value (Begin, End, Remove).
 class ABombArray {
 public:
@@ -39,9 +39,9 @@ public:
         ABombArray *m_pArray; // 0x4
     };
 
-    Iterator Begin();                    // fn_7F127B34
-    Iterator End();                      // fn_7F127B48
-    Iterator Remove(Iterator a_oIt);     // fn_7F127B5C: closes the gap
+    Iterator Begin();
+    Iterator End();
+    Iterator Remove(Iterator a_oIt);     // Closes the gap
 
     TINT m_iCount;            // 0x0
     APropBomb *m_apEntities[3]; // 0x4..0xF
@@ -63,9 +63,9 @@ public:
 };
 
 // The 0x2C-byte manager the bubble wand allocates (fn_7F18CF74 calls
-// TMalloc(0x2C) then fn_7F1277E8). It creates the bombs, hands one to the
+// TMalloc(0x2C) then ABombManager::ABombManager). It creates the bombs, hands one to the
 // player on request and returns exploded ones to the entity list. Its vtable
-// is lbl_80074A90, whose only slot is fn_7F127834.
+// is _vt.12ABombManager, whose only slot is ABombManager::~ABombManager.
 class ABombManager : public ABombManagerBase {
 public:
     ABombManager();

@@ -685,4 +685,3 @@ inline TINT AMiniFleabot::CanBeFrozen()
 inline TINT AMiniFleabot::GetEnemyType() { return 0x15; }
 inline TBOOL AMiniFleabot::CanBeKnockedDown() { return ((AEnemy *)this)->IsKnockedDown() ^ 1; }
 inline TBOOL AMiniFleabot::CanBeLaunched() { return ((AEnemy *)this)->IsKnockedDown() ^ 1; }
-

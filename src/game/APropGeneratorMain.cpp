@@ -729,4 +729,3 @@ void APropGeneratorMain::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a
     if (m_iState1E0 != 0)
         ANTWorldEntity::OnTouched(a_rObject, a_pUnk, a_pUnk2, TNULL);
 }
-

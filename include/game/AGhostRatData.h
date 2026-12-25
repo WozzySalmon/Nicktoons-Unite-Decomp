@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// Placeholder for the global object behind g_pGhostRatData. The ghost-rat
+// The object g_pGhostRatData points to. The ghost-rat
 // schedule copies its float at +0x10 into its own timer, passes +0x14 to
 // its behaviour, and interpolates between +0x1C and +0x20.
 struct AGhostRatData {

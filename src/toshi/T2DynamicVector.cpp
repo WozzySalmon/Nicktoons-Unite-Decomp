@@ -115,4 +115,3 @@ void T2GenericDynamicVector::InsertGap(TINT a_iIndex, TINT a_iCount, TINT a_iEle
         m_iNumElements += a_iCount;
     }
 }
-

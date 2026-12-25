@@ -20,8 +20,7 @@
 
 // Strings the database's loader uses. They live in the previous source
 // file's .rodata range, so they are only referenced here.
-// The out-of-line T2DList copies used by this unit. Their original names
-// are fn_... and are mapped to these mangled names in link.json.
+// The out-of-line T2DList copies used by this unit.
 template <> TBOOL T2DList<AAnimatableObject>::IsEmpty() const;
 
 template <> AAnimatableObject *T2DList<AAnimatableObject>::PopFront();

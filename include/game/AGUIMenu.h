@@ -54,7 +54,7 @@ struct AGUIMenuSlot {
 
 class T2GUIRectangle;
 
-// What fn_7F20F818 builds a menu's on/off entry from (0x30 bytes). The
+// What AGUIMenu::AddToggleEntry builds a menu's on/off entry from (0x30 bytes). The
 // empty texts are a 4-byte L"" in the original's .rodata (GCC's wchar_t),
 // first in the string pool of the unit that builds one.
 struct AGUIMenuToggleRecord {
@@ -87,8 +87,8 @@ struct AGUIMenuToggleRecord {
     TINT m_iValue;             // 0x2C
 };
 
-// A menu's on/off entry (0x84 bytes, constructor fn_7F2107E0, code in
-// game/AGUIMenuToggle.cpp; vtable lbl_800A4368): a picture entry
+// A menu's on/off entry (0x84 bytes, constructor AGUIMenuToggle::AGUIMenuToggle, code in
+// game/AGUIMenuToggle.cpp; vtable _vt.14AGUIMenuToggle): a picture entry
 // (AGUIPictureEntry) with five more elements.
 class AGUIMenuToggle : public AGUIPictureEntry {
 public:
@@ -121,7 +121,7 @@ public:
 
 class AGUIMenuSlider;
 
-// What fn_7F20F76C builds a slider entry (AGUIMenuSlider, in
+// What AGUIMenu::AddSliderEntry builds a slider entry (AGUIMenuSlider, in
 // game/AGUISpinEntry.h) from (0x4C bytes; read by its Init).
 struct AGUIMenuSliderRecord {
     AGUIMenuSliderRecord()
@@ -168,7 +168,7 @@ struct AGUIMenuSliderRecord {
     TFLOAT m_fScale;            // 0x48: of the font's line height
 };
 
-// The menu built at fn_7F20EFA4 (0x74 bytes); the vtable pointer is at 0x70,
+// The menu built at AGUIMenu::AGUIMenu (0x74 bytes); the vtable pointer is at 0x70,
 // after the data. One class, no base: its constructor stores the vtable
 // pointer before it builds the strings at 0x3C-0x5C.
 // The menu's two floats at 0x18 (nothing reads them): an object with its own
@@ -242,7 +242,7 @@ public:
 };
 
 // The 0x68-byte record a save slot's menu entry is built from
-// (fn_7F20F8C4). The empty texts are the 4-byte L"" (as in AGUIMenuToggleRecord).
+// (AGUIMenu::AddSaveSlotEntry). The empty texts are the 4-byte L"" (as in AGUIMenuToggleRecord).
 struct AGUISaveSlotRecord {
     AGUISaveSlotRecord()
     {

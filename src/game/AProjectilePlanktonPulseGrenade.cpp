@@ -270,6 +270,3 @@ void AProjectilePlanktonPulseGrenade::SetUp(TINT a_iUnk1, TINT a_iUnk2)
 }
 
 TFLOAT AProjectilePlanktonPulseGrenade::StrippedNegOne() { return -1.0f; }
-
-
-

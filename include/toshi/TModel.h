@@ -22,7 +22,7 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 
 // A model's collision mesh (0x28 bytes), as in OpenBarnyard. Its vectors
 // have no virtual destructor, and their template copies are written out as
-// ordinary functions at the end of src/toshi/TModel.cpp (address names).
+// ordinary functions at the end of src/toshi/TModel.cpp.
 class TModelCollisionData {
 public:
     // A pair of 16-bit values (OpenBarnyard: nothing reads them).

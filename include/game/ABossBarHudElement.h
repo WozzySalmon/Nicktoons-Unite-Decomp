@@ -31,7 +31,7 @@ struct ABossBarRect {
     TINT m_iHeight;
 };
 
-// The two-bar boss walk-bar (0xB8 bytes, constructor fn_7F016E88, vtable
+// The two-bar boss walk-bar (0xB8 bytes, constructor ABossBarHudElement::ABossBarHudElement, vtable
 // _vt.18ABossBarHudElement; code in game/ABossBarHudElement.cpp). It derives from
 // APictureHudElement (0x7C bytes, the score-label element) and shows a
 // background picture ("WalkerBackground") and a bar ("WalkerBar") that it
@@ -60,7 +60,7 @@ public:
     // The old name of slot 12 (AFriendEntity calls it).
     void Unk7F017438(TINT a_iUnk) TSTRIPPED;
 
-    // Scales the bar to a_fFraction of its length (fn_7F017674).
+    // Scales the bar to a_fFraction of its length.
     void SetBarFraction(TFLOAT a_fFraction);
 
     ANTCharEntity *m_pTrackedCharacter;     // 0x7C

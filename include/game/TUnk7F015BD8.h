@@ -5,7 +5,7 @@
 #include "toshi/TDList.h"
 #include "toshi/TObject.h"
 
-// Placeholders for the objects the first two source files of the unit destroy.
+// The objects the first two source files of the unit destroy.
 // The vtable of the first one sits at +0x5A4, after a 0x5A4-byte base; the
 // second one's is at +0x50. Every name below is an address from the unit:
 // no Toshi decomp has these classes.

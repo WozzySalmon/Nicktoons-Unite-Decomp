@@ -3,7 +3,7 @@
 
 #include "game/ANTGameState.h"
 
-// Placeholder for the object the world states hold at 0x58: its vtable
+// The object the world states hold at 0x58: its vtable
 // pointer is at 0x560 and its first virtual slot is the destructor.
 class ALevelWorldUpdateView {
 public:

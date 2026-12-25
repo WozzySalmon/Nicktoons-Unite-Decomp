@@ -6,7 +6,7 @@
 
 // Danny's shield (0x1A0 bytes): it adds three small ghost effects at 0x180
 // and three impact effects in AShield's m_apUnk150 array. Its primary vtable
-// is lbl_8009DD78 and its TObject vtable lbl_8009DD78+0x20.
+// is _vt.12AShieldDanny.7TObject and its TObject vtable _vt.12AShieldDanny.7TObject+0x20.
 class AShieldDanny : public AShield {
     TDECLARE_CLASS();
 

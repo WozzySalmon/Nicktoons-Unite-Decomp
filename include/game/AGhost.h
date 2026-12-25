@@ -13,9 +13,9 @@ class AAnimationBreakpointFrame;
 
 // The shared ghost base (0x470 bytes, TClass parent AEnemy), the common
 // parent of the ghost enemies. Its code is in src/game/AGhost.cpp. The
-// overrides and new slots come from tools/vtdecl.py on lbl_80063FB0 against
-// AEnemy's lbl_8005C838; the TObject vtable is lbl_80064578 and the
-// ATriggerUtil base's is lbl_80063F90. Slot 55 is pure in this class.
+// overrides and new slots come from tools/vtdecl.py on _vt.6AGhost against
+// AEnemy's _vt.6AEnemy; the TObject vtable is _vt.6AGhost.7TObject and the
+// ATriggerUtil base's is _vt.6AGhost.12ATriggerUtil. Slot 55 is pure in this class.
 class AGhost : public AEnemy {
     TDECLARE_CLASS();
 

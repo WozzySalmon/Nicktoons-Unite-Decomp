@@ -7,7 +7,7 @@
 // A door trigger (0x1b0 bytes, alignment 16). It adds a delay, a countdown,
 // a flag and the name of the entity that may open the door to APropDoor
 // (0x1a0 bytes). It overrides the destructor, slot 11, slot 34 and slot 43;
-// slot 32 stays APropDoor's fn_7F0836B8. The code is in
+// slot 32 stays APropDoor's ANTWorldEntity::OnTouched. The code is in
 // src/game/APropDoorTrigger.cpp.
 class APropDoorTrigger : public APropDoor {
     TDECLARE_CLASS();

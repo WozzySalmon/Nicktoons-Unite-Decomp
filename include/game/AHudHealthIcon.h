@@ -5,8 +5,8 @@
 
 class ANTCharEntity;
 
-// The health icon of a character (0xD8 bytes, constructor fn_7F204C60,
-// code in game/AHudHealthIcon.cpp; vtable lbl_800A34C0): the two-picture icon
+// The health icon of a character (0xD8 bytes, constructor AHudHealthIcon::AHudHealthIcon,
+// code in game/AHudHealthIcon.cpp; vtable _vt.14AHudHealthIcon): the two-picture icon
 // of AHudIcon that follows the character's health.
 class AHudHealthIcon : public AHudIcon {
 public:

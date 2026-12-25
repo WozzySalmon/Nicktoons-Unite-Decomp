@@ -4,7 +4,7 @@
 #include "game/T2GUIElement.h"
 #include "game/AGUIFrame.h"
 
-// The menu's highlight-bar object (fn_7F038698, code in
+// The menu's highlight-bar object (AGUIHighlightBar::AGUIHighlightBar, code in
 // game/AGUIHighlightBar.cpp), a GUI element: the
 // movies screen scales it through its transform at 0xC.
 class AGUIHighlightBar : public AGUIFrame {

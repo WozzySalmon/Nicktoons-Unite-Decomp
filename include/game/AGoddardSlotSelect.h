@@ -20,7 +20,7 @@ class ASavePrompt;
 class AQuestionDialogState;
 class ASaveFile;
 
-// The callback record written by fn_7F1D8838 and passed to fn_7F20F8C4.
+// The callback record written by SlotChosenCallback and passed to AGUIMenu::AddSaveSlotEntry.
 class AGoddardSlotCallback {
 public:
     class AGoddardSlotSelect *m_pOwner; // 0x0
@@ -32,7 +32,7 @@ void AddSaveSlotEntry(AGUIMenu *a_pMenu, void *a_p0, TUnk7F1D8838CallbackFn a_pC
 
 // The save-slot selection state of a Goddard game (0x354 bytes). Its code is
 // in src/game/AGoddardSlotSelect.cpp. The overrides take their names from
-// AGameState; the others are named after their addresses.
+// AGameState.
 class AGoddardSlotSelect : public ANTGameState {
     TDECLARE_CLASS();
 

@@ -30,14 +30,14 @@ public:
     // when it is a known 0 (~AWeapon, ABoxGhost's temporaries).
     ~TRef() { *this = (T *)TNULL; }
 
-    // The other pointer is read first (AAnimatableObject's AAnimatableObject::CreateFromModel loads
+    // The other pointer is read first (AAnimatableObject's CreateFromModel loads
     // it before its own) and again after the release (AWeaponWaterSpray's
     // AWeaponWaterSpray::SetModel reloads it: the delete could have changed it). The new
     // reference is added through that second read, held in a local: testing
     // the stored member instead (OpenBarnyard's Increment) lets GCC see that
     // a GetString8 test after a TPString8 copy is the same test and jump
     // straight to the empty string; the original doesn't
-    // (ANickToonsWorldState's fn_7F06EE14, ASoundBank::LoadBank).
+    // (ANickToonsWorldState's TriggerEntitiesNamed, ASoundBank::LoadBank).
     TRef &operator=(const TRef &a_rOther)
     {
         T *pOther = a_rOther.m_pPtr;

@@ -14,7 +14,7 @@ class AWeaponShrinkGun : public AWeapon {
 
 public:
     AWeaponShrinkGun();
-    virtual ~AWeaponShrinkGun(); // fn_7F19A8D4
+    virtual ~AWeaponShrinkGun();
 
     virtual TINT GetWeaponType();
     virtual void Update(TFLOAT a_fDeltaTime);

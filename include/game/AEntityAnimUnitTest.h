@@ -6,7 +6,7 @@
 // A world entity (0xE0 bytes) that carries the player standing on it when it
 // moves: slot 11 casts a ray along -Y from its collision filter, moves the
 // entity it hits, then copies that entity's position back into the filter.
-// vtdiff.py lbl_800539B0 lbl_80054DD8 gives three overrides (slots 1, 11 and
+// vtdiff.py _vt.19AEntityAnimUnitTest _vt.14ANTWorldEntity gives three overrides (slots 1, 11 and
 // 31), all with the names of the parent's slots.
 class AEntityAnimUnitTest : public ANTWorldEntity {
     TDECLARE_CLASS();

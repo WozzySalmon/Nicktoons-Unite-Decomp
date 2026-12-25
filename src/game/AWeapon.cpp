@@ -4,7 +4,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/AWeapon.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
-// Declares fn_7F196500 as TINT, as its other caller in the game uses it.
+// Declares AWeaponManager::GetWeaponOwner as TINT, as its other caller in the game uses it.
 #include "game/AWeaponFlareGunImpl.h"
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"

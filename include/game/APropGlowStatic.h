@@ -17,8 +17,8 @@ public:
     APropGlowStatic();
     virtual ~APropGlowStatic();
 
-    // Virtual slots 34 and 11 of AWorldPropStatic (addresses' names from
-    // include/game/ANTWorldEntity.h).
+    // Virtual slots 34 and 11 of AWorldPropStatic
+    // (include/game/ANTWorldEntity.h).
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void Tick(TFLOAT a_fDelta);
 

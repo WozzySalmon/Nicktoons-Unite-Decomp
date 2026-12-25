@@ -9,7 +9,7 @@
 // The 0x18-byte helper embedded in APickupUnlimitedPower (at 0x328, stride
 // 0x18). It owns the "powerupsmall" model and two optional models found by
 // name; the code is in src/game/APickupSubquestToken.cpp. Its one-slot
-// vtable is lbl_8007F708.
+// vtable is _vt.21AUnlimitedPowerEffect.
 class AUnlimitedPowerEffect {
 public:
     AUnlimitedPowerEffect();

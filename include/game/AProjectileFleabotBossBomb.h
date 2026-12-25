@@ -26,7 +26,7 @@ public:
     virtual void OnLifeTimeEnd();
     virtual TFLOAT GetShadowHeight() { return m_fSize; }
 
-    // Sets the second vector and the second effect (fn_7F17247C).
+    // Sets the second vector and the second effect.
     void Launch(const TVector4 &a_rUnk20);
     // Inline; the linker dropped the unit's out-of-line copy.
     void SetBone(TINT a_iBone) TSTRIPPED;

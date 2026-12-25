@@ -6,9 +6,9 @@
 #include "game/AConsoleVar.h"
 
 // A 0x30-byte object with a position, a float and four ints and a vtable
-// (lbl_800559A8) at 0x24. The int at 0x20 is the kind its callers pass to
+// (_vt.13ATargetMarker) at 0x24. The int at 0x20 is the kind its callers pass to
 // the constructor (0, 1, 2 and 5). Its constructor is
-// fn_7F0882E4. GetDistanceScale scales a value between two console-variable
+// ATargetMarker::ATargetMarker. GetDistanceScale scales a value between two console-variable
 // limits by the distance from this position to the camera.
 class ATargetMarker {
 public:

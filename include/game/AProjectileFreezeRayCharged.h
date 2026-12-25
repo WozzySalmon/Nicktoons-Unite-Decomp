@@ -29,7 +29,7 @@ public:
     virtual void Finish();
     virtual void OnLifeTimeEnd();
 
-    // Sets the entity the charge belongs to and starts charging (fn_7F183518).
+    // Sets the entity the charge belongs to and starts charging.
     void StartCharging(ANTWorldEntity *a_pCharger);
     void UpdateCrystal(TFLOAT a_fDeltaTime);
     void UpdateFlight(TFLOAT a_fDeltaTime);

@@ -4,7 +4,7 @@
 #include "game/AActorTokenMiniGame.h"
 
 // One of the actors of the mini-games (0x4c0 bytes). Its main vtable is
-// lbl_800904F0 and differs from AActorTokenMiniGame's (lbl_800914F8) in
+// _vt.12AActorJorgen and differs from AActorTokenMiniGame's (_vt.19AActorTokenMiniGame) in
 // three slots (tools/vtdiff.py): the destructor, slot 35 and slot 96.
 // The code is in src/game/AActorJorgen.cpp.
 class AActorJorgen : public AActorTokenMiniGame {

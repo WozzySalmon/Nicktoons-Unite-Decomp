@@ -8,7 +8,7 @@
 #include "game/AGUISpinEntry.h"
 
 class AInGameMessageScreen;
-// The base of the in-game menu's start-up screens (vtable lbl_800995A8): a
+// The base of the in-game menu's start-up screens (vtable _vt.20AInGameMessageScreen): a
 // full-screen backdrop and a text overlay.
 class AInGameMessageScreen : public AInGameMenuScreen {
 public:
@@ -35,7 +35,7 @@ public:
     TINT m_iPromptShown;                // 0x134
 };
 
-// The start-up screen with a picture (vtable lbl_80099430).
+// The start-up screen with a picture (vtable _vt.17AInGameHintScreen).
 class AInGameHintScreen : public AInGameMessageScreen {
 public:
     AInGameHintScreen(AInGameMainMenuState *a_pState);
@@ -49,7 +49,7 @@ public:
     T2GUIRectangle *m_pHolder;       // 0x140
 };
 
-// The other start-up screen (vtable lbl_800994C0, 0x13C bytes): a
+// The other start-up screen (vtable _vt.22AInGameCharacterScreen, 0x13C bytes): a
 // character's picture under the message.
 class AInGameCharacterScreen : public AInGameMessageScreen {
 public:

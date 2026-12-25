@@ -23,7 +23,7 @@
 #include "toshi/TUtil.h"
 
 // TSingleton<AInputMapManager>::ms_pSingleton, which the other units read
-// under its address name (game/AInputMapManager.cpp).
+// (game/AInputMapManager.cpp).
 extern AInputMapManager *g_pInputMapManager __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 
 extern "C" {

@@ -4,11 +4,11 @@
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
 
-// The 0x700-byte table ACrockerBehaviour allocates in fn_7F111F98. It holds
+// The 0x700-byte table ACrockerBehaviour allocates in ACrockerBehaviour::CreateWaypoints. It holds
 // the waypoints named "Stage%dwaypoint_%.2d" (three stages, numbered from 1),
 // each waypoint keeping its translation and the indices of its neighbours,
 // plus the random-neighbour and nearest-waypoint searches on that table.
-// Every function only has an address name. Defined in
+// Defined in
 // src/game/ACrockerBehaviour.cpp.
 struct ACrockerStageWaypoint {
     TVector4 m_vecPosition;    // 0x0

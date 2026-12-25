@@ -153,7 +153,8 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    declaration has a name and still an `__asm__("fn_...")` label.
    `tools/rename_class.py OLD=NEW` and `tools/rename_method.py CLASS::OLD=NEW`
    rename a class or a method everywhere (source, symbols, docs, logs).
-   `tools/rename_slot.py CLASS.Unk5=NEW` renames a numbered function in a class
+   `tools/commentnames.py [--apply]` replaces addresses in comments with the
+   names `symbols.txt` has by now. `tools/rename_slot.py CLASS.Unk5=NEW` renames a numbered function in a class
    and all classes derived from it, `tools/rename_member.py CLASS::m_iUnk18=NEW`
    a class variable. How names are chosen, and how a new name
    can change the code: docs/toshi_engine.md, "Function names".

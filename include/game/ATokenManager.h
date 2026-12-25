@@ -24,7 +24,7 @@ public:
     static TBOOL IsSingletonCreated() TSTRIPPED;
     static ATokenManager *ms_pSingleton __asm__("_13ATokenManager.ms_pSingleton");
 
-    T2Array<TINT, 4> m_aiOld; // 0x4..0x13: copied to 0x14 by fn_7F1D6084
+    T2Array<TINT, 4> m_aiOld; // 0x4..0x13: copied to 0x14 by AWeaponUpgradeState::OnInsertion
     T2Array<TINT, 4> m_aiNew; // 0x14..0x23: the current four controller words
 };
 

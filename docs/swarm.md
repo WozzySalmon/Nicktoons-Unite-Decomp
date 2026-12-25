@@ -116,7 +116,6 @@ The gate can't see these; look for them in every accepted patch:
 - Agents' explanations of why something doesn't match are unreliable; only
   fncmp, the build and the full link count.
 
-Known smells left in the code are listed in `tools/swarm/cleanup_todo.md`.
 
 ## Operating lessons
 

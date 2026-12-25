@@ -555,7 +555,7 @@ void ABob::FireWeapon()
     SetState(2, -1.0f);
 }
 
-void ABob::PlayChargeAnimation() { 
+void ABob::PlayChargeAnimation() {
     m_iAttackState = 2;
     switch (m_iWeapon) {
     case 1:

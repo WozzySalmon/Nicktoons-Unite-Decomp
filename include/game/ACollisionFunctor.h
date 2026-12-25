@@ -20,11 +20,12 @@ public:
     // ground filter reads the normal's y in both.
     virtual TBOOL PreFilterSweptSpherePoly(const TVector4 &a_rcNormal) __asm__("PreFilterSweptSpherePoly__12ATeamFunctorRC8TVector4");
     virtual TBOOL PreFilterSpherePoly(const TVector4 &a_rcNormal) __asm__("PreFilterSpherePoly__12ATeamFunctorRC8TVector4");
-    // Slot 4 tests a surface normal (fn_7F0698F8 returns TFALSE; the
+    // Slot 4 tests a surface normal (ATeamFunctor::PreFilterAABBPoly returns TFALSE; the
     // ground search below and the AI network's probe override it).
     virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal) __asm__("PreFilterAABBPoly__12ATeamFunctorRC8TVector4");
-    // The base's slots 5 and 7 return TFALSE (fn_7F069938, fn_7F069940;
-    // game/ACollisionFunctor.cpp): AAIMoveProbe's vtables keep them.
+    // The base's slots 5 and 7 return TFALSE (AGroundSearchFunctorBase::HitNonSolidObject,
+    // AGroundSearchFunctorBase::HitIgnorableObject; game/ACollisionFunctor.cpp): AAIMoveProbe's
+    // vtables keep them.
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit) __asm__("HitNonSolidObject__24AGroundSearchFunctorBaseP16ACollisionObject");
     // Slot 6 is told the collision group hit (OpenToshi's HitGroup; the
     // base does nothing, AAIMoveProbe's step filters keep the name).
@@ -32,11 +33,11 @@ public:
     virtual TBOOL HitIgnorableObject(ANTWorldEntity *a_pEntity) __asm__("HitIgnorableObject__24AGroundSearchFunctorBaseP14ANTWorldEntity");
 };
 
-// A ground search callback (vtable lbl_8004FF50, also in
+// A ground search callback (vtable _vt.24AGroundSearchFunctorBase, also in
 // game/ACollisionModelInstance.cpp): slot 4 accepts the surfaces whose normal points
-// up enough (fn_7F06997C dots it with VEC_NEGY), slots 5 and 7 return
-// TFALSE. Its destructor (fn_7F069948, slot 8) isn't declared: an asm name
-// on a virtual destructor breaks the derived classes' destructors.
+// up enough (AGroundSearchFunctorBase::PreFilterAABBPoly dots it with VEC_NEGY), slots 5 and 7
+// return TFALSE. Its destructor (AGroundSearchFunctorBase::~AGroundSearchFunctorBase, slot 8) isn't
+// declared: an asm name on a virtual destructor breaks the derived classes' destructors.
 class AGroundSearchFunctor : public ACollisionFunctor {
 public:
     virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal) __asm__("PreFilterAABBPoly__24AGroundSearchFunctorBaseRC8TVector4");

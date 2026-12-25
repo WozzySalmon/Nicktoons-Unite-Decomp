@@ -4,9 +4,9 @@
 #include "game/AActorTokenMiniGame.h"
 
 // One of the actors of the mini-games (0x4d0 bytes; its TClass says the size).
-// Its main vtable differs from AActorTokenMiniGame's (lbl_800914F8) in the
+// Its main vtable differs from AActorTokenMiniGame's (_vt.19AActorTokenMiniGame) in the
 // destructor and slots 11, 35, 61, 94 and 96 (tools/vtdiff.py). Slot 61
-// keeps main's no-argument slot 61 (the original writes its result through
+// keeps the base's no-argument slot 61 (the original writes its result through
 // r4). Slot 61's code is in src/game/AFlyingDutchman.cpp; the
 // two other inline functions are emitted after the static initialiser, in
 // declaration order.

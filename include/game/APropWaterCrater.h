@@ -18,8 +18,7 @@ public:
     APropWaterCrater();
     virtual ~APropWaterCrater();
 
-    // Slots of AWorldPropStatic (the address names come from
-    // include/game/ANTWorldEntity.h).
+    // Slots of AWorldPropStatic (include/game/ANTWorldEntity.h).
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void SetMatrix(const TMatrix44 &a_rcTransform);
     virtual void SetPosition(const TVector4 &a_rcPosition);

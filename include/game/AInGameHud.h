@@ -22,8 +22,8 @@ struct ACharacterIconNames {
 typedef TKeyedArray<TINT, const TCHAR *> TUnk80195DE0Icons;
 typedef TKeyedArray<TINT, ACharacterIconNames> TUnk80195DE0Icons2;
 
-// The in-game HUD's manager (0x44 bytes, constructor fn_7F205A24, code in
-// game/AInGameHud.cpp; vtable lbl_800A37E8 after its data). AApplication
+// The in-game HUD's manager (0x44 bytes, constructor AInGameHud::AInGameHud, code in
+// game/AInGameHud.cpp; vtable _vt.10AInGameHud after its data). AApplication
 // creates it. Its two roots (0x24 and 0x28) hang under the GUI system's
 // root element.
 class AInGameHud : public TSingleton<AInGameHud> {
@@ -33,9 +33,8 @@ public:
     AInGameHud();
     void Update(TFLOAT a_fDeltaTime);
     virtual ~AInGameHud();
-    // Fill the icon tables (not written yet).
+    // Fill the icon tables.
     void InitWeaponIcons();
-    // Written, not matching (see docs/unit_notes.md).
     void InitCharacterIcons();
     // TTRUE while a fly-through state is on.
     TBOOL IsFlyThroughPlaying();

@@ -7,8 +7,8 @@
 #include "toshi/TVector4.h"
 
 // The 0x250-byte parent of APickupHealth. Its unit is game/ABoneGlow.cpp; its
-// constructor is fn_7F1477A0 and its destructor fn_7F147A4C. Its main vtable is
-// lbl_8007EC38: only slot 11 differs from APickupSphere's (tools/vtdecl.py).
+// constructor is APickupSmall::APickupSmall and its destructor APickupSmall::~APickupSmall. Its
+// main vtable is _vt.12APickupSmall: only slot 11 differs from APickupSphere's (tools/vtdecl.py).
 // The inline destructor is emitted in APickupHealth's unit, as in the original.
 class APickupSmall : public APickupSphere {
 public:

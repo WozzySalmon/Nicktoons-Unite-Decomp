@@ -10,9 +10,9 @@
 // at 0x4 (OpenBarnyard's T2DList<AHudElement>::Node): the constructor links
 // the node to itself before it stores the vtable pointer, as a base class's
 // constructor does. Unlike OpenBarnyard's, an element starts hidden, Show
-// returns TTRUE and there is no m_bOwnedByManager. The virtual functions
-// keep their addresses' names (only Show, Hide and OnAttach do something,
-// so the parameters are OpenBarnyard's). The code is in
+// returns TTRUE and there is no m_bOwnedByManager. Of the virtual functions
+// only Show, Hide and OnAttach do something, so the parameters are
+// OpenBarnyard's. The code is in
 // src/game/AHudElement.cpp.
 class AHudElement : public TObject, public T2GenericDList::Node {
     TDECLARE_CLASS();

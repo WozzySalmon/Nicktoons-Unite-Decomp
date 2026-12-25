@@ -14,9 +14,6 @@
 // file: its static initialisers are named after it.
 template <> APowerupEffectManager *TSingleton<APowerupEffectManager>::ms_pSingleton = TNULL;
 
-
-
-
 // Stands for an inline member the original linker stripped: its 0.0f
 // constant is the first float after ACrystal's "bad_alloc".
 TSTRIPPED TFLOAT ACrystal::UnkStripped1() { return 0.0f; }

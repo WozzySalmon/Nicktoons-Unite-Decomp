@@ -6,8 +6,8 @@
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"
 
-// The 0x40-byte record fn_7F16B0DC copies into the vector: a target type,
-// two vectors, three flag bytes, a pooled name and the entity found by that
+// The 0x40-byte record T2DynamicVector<AShakableSpawn>::PushBack copies into the vector: a target
+// type, two vectors, three flag bytes, a pooled name and the entity found by that
 // name.
 // The quaternion a new record starts with (in .bss).
 extern const TQuaternion g_oIdentityQuat __asm__("g_oIdentityQuat");
@@ -29,9 +29,9 @@ public:
         m_strTargetName = a_rOther.m_strTargetName;
         m_pTarget = a_rOther.m_pTarget;
     }
-    // Plain member-by-member copy: fn_7F16B0DC stores a 0 at +0x34 before
-    // copying the pooled string. Defining it inline keeps GCC from emitting
-    // a separate __as__14AShakableSpawn... for main's PushBack(const T&).
+    // Plain member-by-member copy: T2DynamicVector<AShakableSpawn>::PushBack stores a 0 at +0x34
+    // before copying the pooled string. Defining it inline keeps GCC from emitting
+    // a separate __as__14AShakableSpawn... for PushBack(const T&).
     void operator=(const AShakableSpawn &a_rOther)
     {
         m_iEnemyType = a_rOther.m_iEnemyType;

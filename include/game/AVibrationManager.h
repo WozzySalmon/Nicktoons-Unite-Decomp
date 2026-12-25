@@ -6,7 +6,7 @@
 #include "toshi/T2Array.h"
 #include "toshi/TSingleton.h"
 
-// A TSingleton (pointer at lbl_801956B8). Its vtable is at 0x40C.
+// A TSingleton (pointer at AVibrationManager::ms_pSingleton). Its vtable is at 0x40C.
 class AVibrationManager;
 
 class AVibrationManager : public TSingleton<AVibrationManager> {

@@ -39,7 +39,7 @@ struct ACollisionManager2BoxQuery {
     TVector4 m_vUnk50;        // 0x50
 };
 
-// The OPCODE collision world in lbl_801958E8 (game/ACollisionManager2.cpp).
+// The OPCODE collision world in ACollisionManager2::ms_pSingleton (game/ACollisionManager2.cpp).
 // Only the trace called by the projectiles is declared.
 class ACollisionObject;
 
@@ -67,7 +67,7 @@ public:
 
 class ACollisionManager2;
 
-// The empty base that stores the object in lbl_801958E8 before the vtable
+// The empty base that stores the object in ACollisionManager2::ms_pSingleton before the vtable
 // pointer is set (the address-named static can't be TSingleton's own).
 class ACollisionManager2Singleton {
 public:
@@ -94,7 +94,7 @@ public:
                       TVector4 *a_pvOut, TFLOAT a_fDistance, TINT *a_piOut,
                       void *a_pIgnored, void *a_pOwner, TINT a_iFlags,
                       TINT a_iMask, TINT a_iUnk);
-    // The ray cast: the first hit, or TNULL (fn_7F063540 returns r21, set
+    // The ray cast: the first hit, or TNULL (ACollisionManager2::CollideRay returns r21, set
     // from a list entry's word at 0x20 or a found record).
     ACollisionObject *CollideRay(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
                                         void *a_pHits, void *a_pFilter, void *a_pCallback, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5);
@@ -108,12 +108,12 @@ public:
     ACollisionObject *CollideSphere(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
                                 void *a_pIgnored, void *a_pUnk2, TINT a_iUnk1, TINT a_iUnk2,
                                 TINT a_iUnk3);
-    // The swept sphere test (fn_7F0640D8): the first hit, or TNULL. Called by
+    // The swept sphere test: the first hit, or TNULL. Called by
     // AProjectilePocketPoofer and the AI units.
     ACollisionObject *CollideSweptSphere(const TVector4 &a_rStart, TFLOAT a_fRadius, TFLOAT a_fExtra, void *a_pUnk,
                               TFLOAT *a_pfDistance, void *a_pUnk2, void *a_pUnk3, void *a_pFilter,
                               void *a_pIgnored, TINT a_iMask, TINT a_iFlags, TINT a_iType);
-    // The shorter ray cast (fn_7F063D0C): the first hit, or TNULL.
+    // The shorter ray cast: the first hit, or TNULL.
     ACollisionObject *CollideRaySolidFast(const TVector4 &a_rStart, const TVector4 &a_rDirection,
                      TFLOAT &a_rDistance, void *a_pFilter, void *a_pCallback,
                      TINT a_iFlags, TINT a_iMask, TINT a_iUnk);
@@ -138,8 +138,6 @@ inline ACollisionManager2Singleton::ACollisionManager2Singleton()
     ACollisionManager2::ms_pSingleton = static_cast<ACollisionManager2 *>(this);
 }
 
-
-
 // The trace returns a list of 0x14-byte records. Each record has a four-word
 // header before the hit data; the list iterators below point at the headers.
 struct ACollisionHitRecord {
@@ -156,7 +154,7 @@ struct ACollisionHitArray {
     ACollisionHitRecord m_oHit;
 };
 
-// The count followed by 0x100 records passed to fn_7F063540 by the crocker
+// The count followed by 0x100 records passed to ACollisionManager2::CollideRay by the crocker
 // projectiles, the flare and the water cannon (constructed on the stack: the
 // records' constructor loop is inlined).
 struct ACollisionHitList;
@@ -200,7 +198,7 @@ struct ACollisionHitList {
     TINT Size();
     ACollisionHitRecord *PushBack();
     ACollisionHitListIterator Erase(const ACollisionHitListIterator &a_rIterator);
-    // The record added last (fn_7F069710).
+    // The record added last.
     ACollisionHitRecord *Back();
     TINT m_iCount;
     ACollisionHitRecord m_aHits[0x100];
@@ -211,7 +209,7 @@ inline ACollisionHitRecord *ACollisionHitListIterator::operator->() const
     return &m_pHits->m_aHits[m_iIndex];
 }
 
-// fn_7F18A578 passes the search's list here, AProjectileDrip passes a hit.
+// AProjectileWaterSpray::Update passes the search's list here, AProjectileDrip passes a hit.
 TVector4 GetHitNormal(void *a_pUnk);
 
 // Turns a collision result into the world entity it hit (GetHitEntity).

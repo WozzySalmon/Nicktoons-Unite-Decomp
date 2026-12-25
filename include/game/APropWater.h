@@ -21,7 +21,7 @@ class AStaticMesh;
 // "InfiniteWater" properties set its rise/fall; "Model%d" names up to three
 // extra models whose UV scroll is set with "UVScroll%d_U"/"UVScroll%d_V".
 // The code is in src/game/APropWater.cpp; the virtual slots are numbered as
-// in the parent's headers (tools/vtdiff.py lbl_800797E0 lbl_8007A528).
+// in the parent's headers (tools/vtdiff.py _vt.10APropWater _vt.16AWorldPropStatic).
 class APropWater : public AWorldPropStatic {
     TDECLARE_CLASS();
 

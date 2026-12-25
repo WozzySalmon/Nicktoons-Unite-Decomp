@@ -209,4 +209,3 @@ inline TFLOAT AWalkerBehaviour::GetSightRange()
 {
     return g_pBossData->m_pSightRanges->m_fWalker;
 }
-

@@ -4,7 +4,7 @@
 #include "game/AGUIFadingPicture.h"
 
 // A HUD icon made of two animated pictures (0xCC bytes, constructor
-// fn_7F203F38, code in game/AHudIcon.cpp; vtable lbl_800A3340): a frame
+// AHudIcon::AHudIcon, code in game/AHudIcon.cpp; vtable _vt.8AHudIcon): a frame
 // (0xB8), a copy of it (0xBC) and the icon (0xC4) in a holder (0xC8). It
 // adds slot 18, which starts or stops both pictures' animations.
 class AHudIcon : public AGUIFader {

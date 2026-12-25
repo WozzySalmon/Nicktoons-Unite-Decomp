@@ -6,7 +6,7 @@
 #include "toshi/TString8.h"
 
 // A crystal (0x190 bytes). Its unit is game/APowerupEffectManager.cpp. The
-// declarations are the three slots of its vtable (lbl_800A0EE8) that differ
+// declarations are the three slots of its vtable (_vt.8ACrystal) that differ
 // from ANTWorldEntityStaticMesh's: an inline destructor, an override of slot 11
 // and the new slot 72. The two keyframed values are initialised by its
 // constructor and advanced by its update.

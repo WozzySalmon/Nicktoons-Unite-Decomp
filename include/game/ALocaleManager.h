@@ -5,7 +5,7 @@
 
 // The game's locale (OpenBarnyard's ALocaleManager): it gives the file name
 // of each of the seven languages and owns the string buffer (0x1D8 bytes
-// after T2Locale's; its vtable is lbl_800A9760). Code in game/ALocaleManager.cpp.
+// after T2Locale's; its vtable is _vt.14ALocaleManager). Code in game/ALocaleManager.cpp.
 class ALocaleManager : public T2Locale {
 public:
     ALocaleManager();

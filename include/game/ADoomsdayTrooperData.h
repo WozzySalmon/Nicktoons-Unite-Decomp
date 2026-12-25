@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// Placeholder for the object whose pointer is at g_pDoomsdayTrooperData. Only the
+// The object g_pDoomsdayTrooperData points to. Only the
 // members the Doomsday trooper's code reads are described here.
 struct ADoomsdayTrooperRangesView {
     TFLOAT m_afAttackWaits[4]; // 0x00..0x0F: three axis values read by slot 19

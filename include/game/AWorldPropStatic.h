@@ -6,15 +6,17 @@
 
 // A world prop with a static mesh (0x110 bytes), with ATriggerUtil at 0x100.
 // Its source is src/game/AWorldPropStatic.cpp; the default constructor is
-// fn_7F13E784. Its main vtable is lbl_8007A528 (the slots below differ from
-// ANTWorldEntityStaticMesh's; tools/vtdecl.py), and lbl_8007A508 is its
-// table for ATriggerUtil, whose second slot is slot 34's function.
+// AWorldPropStatic::AWorldPropStatic. Its main vtable is _vt.16AWorldPropStatic (the slots below
+// differ from ANTWorldEntityStaticMesh's; tools/vtdecl.py), and
+// _vt.16AWorldPropStatic.12ATriggerUtil is its table for ATriggerUtil, whose second slot is slot
+// 34's function.
 class AWorldPropStatic : public ANTWorldEntityStaticMesh, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:
     AWorldPropStatic();
-    // Takes the entity's pooled name (fn_7F13E804 calls fn_7F086DD0).
+    // Takes the entity's pooled name (AWorldPropStatic::AWorldPropStatic calls
+    // ANTWorldEntityStaticMesh::ANTWorldEntityStaticMesh).
     AWorldPropStatic(const TPString8 &a_rName);
     virtual ~AWorldPropStatic(); // slot 1
 

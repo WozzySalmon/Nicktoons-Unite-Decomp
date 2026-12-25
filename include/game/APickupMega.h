@@ -12,9 +12,9 @@ class TUnk7F18AF44;
 class ANamedAnimation;
 
 // The 0x2E0-byte parent of APickupMegaHealth. Its unit is game/APickupMega.cpp;
-// its constructor is fn_7F145650 and its destructor fn_7F145BCC (renamed to
-// _._11APickupMega). Its vtable is lbl_8007D3B0: the overrides below are the
-// ones tools/vtdecl.py prints against APickupSphere's lbl_8007F3A0. Its TClass
+// its constructor is APickupMega::APickupMega and its destructor APickupMega::~APickupMega (renamed
+// to _._11APickupMega). Its vtable is _vt.11APickupMega: the overrides below are the
+// ones tools/vtdecl.py prints against APickupSphere's _vt.13APickupSphere. Its TClass
 // is configured with APickupSphere as the parent.
 class APickupMega : public APickupSphere {
     TDECLARE_CLASS();
@@ -38,8 +38,8 @@ private:
     void CreateAnimations();
 
 public:
-    // The constructor stores fn_7F02149C's result here (stw r3, 0x240), and
-    // APickupUnlimitedPower reads the counted model through it (lwz 0x240,
+    // The constructor stores AAnimatableObjectManager::CreateObjectFromType's result here (stw r3,
+    // 0x240), and APickupUnlimitedPower reads the counted model through it (lwz 0x240,
     // then lwz 0x3C): a pointer, not an embedded object.
     AAnimatableObject *m_pAnimatable;    // 0x240
     ANamedAnimation *m_pAnimation; // 0x244: its named animation

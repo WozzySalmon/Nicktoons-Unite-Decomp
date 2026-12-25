@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // The object whose pointer is at g_pGhostData (a pooled table of movement
-// offsets, to judge by the neighbouring unit fn_7F0DA1E4). Only the fields
+// offsets, to judge by the neighbouring unit AGhostBehaviour::GetPreferredRange). Only the fields
 // read here are declared.
 class AGhostTuning {
 public:

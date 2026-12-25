@@ -6,21 +6,21 @@
 
 // AShieldCalamitous (0x1C0 bytes): a shield for the Calamitous boss. It adds
 // a fourth vector at 0x1B0 to AShieldJimmy and replaces six virtual
-// functions. Its main vtable is lbl_8009F228, its TObject vtable
-// lbl_8009F4E8, and its TClass name is the string at lbl_8009F510.
+// functions. Its main vtable is _vt.17AShieldCalamitous, its TObject vtable
+// _vt.17AShieldCalamitous.7TObject, and its TClass name is the string at lbl_8009F510.
 class AShieldCalamitous : public AShieldJimmy {
     TDECLARE_CLASS();
 
 public:
     AShieldCalamitous(void *a_pUnk, const TVector4 &a_rVec);
 
-    virtual ~AShieldCalamitous(); // slot 1: fn_7F1F35D0
+    virtual ~AShieldCalamitous(); // slot 1
 
-    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: fn_7F1F36DC
-    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14: fn_7F1F36FC
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F1F37BC
-    virtual void Raise(); // slot 81: fn_7F1F3608
-    virtual void Lower(); // slot 82: fn_7F1F36BC
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Raise(); // slot 81
+    virtual void Lower(); // slot 82
 
     // Stand-ins for removed inline functions: their -1.0f and 0.0f are in
     // this unit's .rodata, after the constructor's 1.0f (as in

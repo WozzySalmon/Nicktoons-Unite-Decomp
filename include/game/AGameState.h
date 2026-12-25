@@ -12,7 +12,7 @@ class AGUIPicture;
 // code is a source file of its own (game/AGUIGameHudChange.cpp) among the GUI files,
 // between AGUIEffectManager's and AGUIGameHudChange's, so it is likely a class
 // of its own here: the name is its constructor's address. Apply calls a
-// function of the GUI system (fn_7F03682C) without using the parameters; Remove
+// function of the GUI system (AGUISystem::ApplyHUDParams) without using the parameters; Remove
 // does nothing.
 class AHUDParams {
 public:

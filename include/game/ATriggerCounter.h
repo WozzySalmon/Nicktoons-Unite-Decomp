@@ -8,8 +8,8 @@
 
 // A world entity (0x3D0 bytes, alignment 16) with the shared ATriggerUtil
 // base at 0xD0, like ATimer. The string in its TClass is its only name.
-// vtdiff.py lbl_80083D90 lbl_80054DD8 gives four overrides (slots 1, 34,
-// 35 and 43); the later base's vtable (lbl_80083D70) uses the same two
+// vtdiff.py _vt.15ATriggerCounter _vt.14ANTWorldEntity gives four overrides (slots 1, 34,
+// 35 and 43); the later base's vtable (_vt.15ATriggerCounter.12ATriggerUtil) uses the same two
 // functions as slots 1 and 2. Slot 34 reads "Activator", "Counter",
 // "ShowCounterHud", "StartTargets" and "CounterType"; slot 35 resolves
 // those strings to the entities themselves.

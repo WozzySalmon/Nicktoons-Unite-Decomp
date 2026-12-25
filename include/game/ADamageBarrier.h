@@ -11,9 +11,9 @@ class AEntityParams;
 
 // A world entity (0xE0 bytes) that reads the "Model" and "AABBDimensions"
 // properties, looks up its model in the model manager and keeps a collision
-// filter ACollisionObject at 0x20. Slot 43 and fn_7F15E184 switch its enabled
+// filter ACollisionObject at 0x20. Slot 43 and ADamageBarrier::SetEnabled switch its enabled
 // state at 0xD0; the counted model pointer is at 0xD4. vtdiff.py
-// lbl_80086D28 lbl_80054DD8 lists the overrides: slots 1, 11, 12, 14, 32,
+// _vt.14ADamageBarrier _vt.14ANTWorldEntity lists the overrides: slots 1, 11, 12, 14, 32,
 // 34, 35 and 43, all keeping the names of ANTWorldEntity's slots.
 class ADamageBarrier : public ANTWorldEntity {
     TDECLARE_CLASS();

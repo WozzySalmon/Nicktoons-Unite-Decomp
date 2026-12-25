@@ -8,7 +8,7 @@
 class TPString8;
 class ACrocker;
 
-// The list of waypoint indices built by fn_7F111074. Its count is at +0x30.
+// The list of waypoint indices built by FillIndexList. Its count is at +0x30.
 class AWaypointIndexList {
 public:
     AWaypointIndexList();
@@ -28,7 +28,7 @@ public:
     virtual TBOOL IsPositionAllowed(const TVector4 &a_rcPosition) = 0; // slot 1
 };
 
-// The test that accepts every position (vtable lbl_80070460; its function
+// The test that accepts every position (vtable _vt.16AAnyPositionTest; its function
 // is emitted after the unit's static initialiser, so it is inline).
 class AAnyPositionTest : public AWaypointTest {
 public:
@@ -52,7 +52,7 @@ public:
     TUINT8 m_aUnkDC[0x4];            // 0xDC..0xDF
 };
 
-// The object constructed by fn_7F110AD4: two pointers and a position list.
+// The object constructed by AWaypointSearch::AWaypointSearch: two pointers and a position list.
 class AWaypointSearch {
 public:
     AWaypointSearch();
@@ -62,7 +62,8 @@ public:
     AWaypointIndexList m_oIndices;           // 0x8: the indices
 };
 
-// The strafe-point test built at fn_7F110C64 (vtable lbl_80070448).
+// The strafe-point test built at AStrafePointTest::AStrafePointTest (vtable
+// _vt.16AStrafePointTest).
 class AStrafePointTest : public AWaypointTest {
 public:
     AStrafePointTest(const TVector4 &a_r1, const TVector4 &a_r2, const TVector4 &a_r3);
@@ -76,8 +77,8 @@ public:
     TVector4 m_vHalfSize;
 };
 
-// The small cut-scene state built at fn_7F110EBC: an AFadeTransitionState
-// that keeps the boss (no TClass of its own: its vtable at 0x80070350 has
+// The small cut-scene state built at ACrockerCutSceneState::ACrockerCutSceneState: an
+// AFadeTransitionState that keeps the boss (no TClass of its own: its vtable at 0x80070350 has
 // the base's GetClass).
 class ACrockerCutSceneState : public AFadeTransitionState {
 public:

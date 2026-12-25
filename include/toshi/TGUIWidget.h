@@ -129,8 +129,9 @@ public:
     virtual TBOOL Serialise(PProperties *a_pProperties);
     virtual PropertySet *GetPropertyInfoSet() const;
     // Main had this as Tick(TFLOAT); the original's slot 11 is
-    // fn_7F276674, a no-argument getter (lbl_80195FB4), so that signature
-    // belongs to another class. TGUIWindow's vtable proves this one.
+    // TGUIWindow::GetPropertyInfoOrderedSet, a no-argument getter
+    // (TGUIWindow::ms_oPropertySetOrdered), so that signature belongs to another class.
+    // TGUIWindow's vtable proves this one.
     virtual PropertySet *GetPropertyInfoOrderedSet() const;
     virtual void *GetWidgetInfo(); // slot 12
 
@@ -384,7 +385,7 @@ inline void TGUIWidget::Pack() {}
 // TGUIStateVarSpec): the widget reads and writes the variable's bit with
 // member functions that take its mask. Its virtual functions are inline in
 // the header; the linker kept the ones of this unit (the vtable is at
-// lbl_800ABB88).
+// _vt.16TGUIStateVarSpec).
 class TGUIStateVarSpec : public TGUIPropertySpec {
 public:
     typedef void (TGUIDeserialisable::*t_Setter)(const PPropertyValue &a_rcValue, TUINT a_uiMask);

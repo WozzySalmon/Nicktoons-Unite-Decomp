@@ -8,7 +8,7 @@
 class AEnemy;
 class AEnemyBehaviour;
 
-// Placeholder for AEnemySchedule, for the derived schedules. Only what the
+// The enemies' schedule, the parent of the other schedules. Only what the
 // schedules' code shows is declared. AAISchedule comes from AAISchedule.h;
 // the slots below are the ones whose function differs from its vtable
 // _vt.11AAISchedule (tools/vtdecl.py against _vt.14AEnemySchedule), with the
@@ -21,27 +21,25 @@ public:
     virtual ~AEnemySchedule() {} // slot 3
     AEnemySchedule();
 
-    // Inherited virtual slots 15 and 16 (main's declarations carry the
-    // original fn_ names for other units' calls).
-
-    // Returns the AI behaviour at 0x20 (fn_7F0C59F8).
+    // Returns the AI behaviour at 0x20.
     AEnemyBehaviour *GetEnemyBehaviour();
     AEnemy *GetEnemy() const;
     TBOOL StartKnockbackTask();
     TBOOL IsKnockbackDone(TFLOAT a_fDeltaTime);
 
     virtual void ResetComponent(); // slot 8
-    // fn_7F0E2468 uses this slot's id and returns the schedule-table record.
+    // AGiantClamSchedule::GetScheduleData uses this slot's id and returns the schedule-table
+    // record.
     virtual void *GetScheduleData(TINT a_iUnk); // slot 11
     virtual TBOOL StartSchedule(TINT a_iUnk); // slot 12
-    // fn_7F0E23DC calls slot 15 with (id, 0).
+    // AGiantClamSchedule::UpdateTask calls slot 15 with (id, 0).
     virtual void OnTaskFailed(TINT a_iUnk); // slot 14
     // Slots 15 and 16 are inherited from AAISchedule; this unit overrides
-    // their bodies without repeating main's __asm__ labels.
+    // them.
     virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk);
     virtual TBOOL StartTask(TINT a_iUnk);
     virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
-    // fn_7F0E23DC calls slot 18 and tests its result.
+    // AGiantClamSchedule::UpdateTask calls slot 18 and tests its result.
     virtual TBOOL IsTaskTimeUp(); // slot 18
     virtual TFLOAT GetAttackWaitTime(); // slot 19: the original returns a float in f1
     virtual TFLOAT GetBackOffDistance(); // slot 20

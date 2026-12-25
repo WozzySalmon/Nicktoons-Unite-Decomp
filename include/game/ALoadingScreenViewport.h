@@ -11,7 +11,7 @@ class ALoadingScreenViewport : public TViewport {
 public:
     ALoadingScreenViewport();
     // No written destructor: the implicit one (which only calls the
-    // base's) is the one in the vtable at fn_7F062264.
+    // base's) is the one in the vtable at ALoadingScreenViewport::~ALoadingScreenViewport.
 
     // Slot 2 (BeginSKU), 4, 5 and 6 are empty; slot 3 does the copy.
     virtual void BeginSKU();

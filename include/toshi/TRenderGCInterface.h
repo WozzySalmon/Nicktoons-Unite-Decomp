@@ -13,7 +13,7 @@
 // 0x20 bytes of the 0x6C0-byte object. The code is in
 // src/toshi/TRenderGCInterface.cpp.
 
-// The two 16-bit video mode values the renderer reads at fn_7F2BA0A8.
+// The two 16-bit video mode values the renderer reads at TRenderGCInterface::CreateDisplay.
 struct AVideoModeView {
     TUINT8 m_aUnk00[0x18];
     TUINT16 m_uFrameBufferWidth;
@@ -22,7 +22,7 @@ struct AVideoModeView {
 };
 extern AVideoModeView g_oVideoMode __asm__("g_oVideoMode");
 
-// A 0xC-byte object made by fn_7F2B9FB4 and released by fn_7F2BA00C.
+// A 0xC-byte object made by TRenderGCInterface::Create and released by TRenderGCInterface::Destroy.
 class TTextureFactoryHAL {
 public:
     TTextureFactoryHAL();
@@ -60,7 +60,7 @@ public:
     TBOOL Unk7F2BCE00(TINT a_i1, TINT a_i2) __asm__("fn_7F2BCE00");
 };
 
-// The object fn_7F2BA23C releases: its vtable pointer is at 0.
+// The object TRenderGCInterface::DestroyCapture releases: its vtable pointer is at 0.
 class TRenderCaptureView {
 public:
     virtual void Unk00(TINT a_iFlag);
@@ -69,7 +69,7 @@ public:
 };
 
 // The 0x20 bytes at the end of the renderer: five words, then a pointer and
-// the intrusive list of things released by fn_7F2BA554.
+// the intrusive list of things released by TRenderGCInterface::FlushOrderTables.
 struct TRenderGCMode {
     TRenderGCMode() : m_uiWidth(0x280), m_uiHeight(0x1E0), m_uiColourDepth(0x20), m_uiDepthFormat(0), m_bWindowed(1) {}
 

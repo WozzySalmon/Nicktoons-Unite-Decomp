@@ -13,7 +13,7 @@
 // flags at 0x1C, two three-node caches at 0x20 and 0x50, and the vector of
 // network nodes being made into a path at 0x80. The class registration and
 // the functions below are in game/AAIPathFinder.cpp. The names of the path
-// entry points are the ones main's header already gives (OpenToshi's).
+// entry points are OpenToshi's.
 struct AAIPathNodeCache {
     AAIPathNodeCache() : m_iFilledSize(0) {}
 

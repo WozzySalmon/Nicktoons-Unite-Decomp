@@ -14,7 +14,7 @@ public:
     TINT m_iNumMeshes;                          // 0x30
 };
 
-// The object at +0x4 of the argument of fn_7F045D98 (moved here from
+// The object at +0x4 of the argument of PreRenderCallback (moved here from
 // game/ATerrainInterface.h so files can use it without that header's
 // strings). Its callback slots are at +0x8 and +0xC.
 class TModelInstanceView {

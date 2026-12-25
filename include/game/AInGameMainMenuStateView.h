@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 class AInGameMessageScreenView;
 
-// Placeholder for AInGameMainMenuState (game/AInGameMainMenuState.h, 0xA4 bytes)
+// A partial AInGameMainMenuState (game/AInGameMainMenuState.h, 0xA4 bytes)
 // and the object at its 0x5C, which AInGameCharacterScreen::ShowCharacterMessage fills with a message. Only
 // the members these units need are declared.
 class AInGameMainMenuStateView {

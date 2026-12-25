@@ -5,11 +5,11 @@
 #include "toshi/T2GUITransform.h"
 #include "toshi/TVector2.h"
 
-// Placeholders for the GUI classes the front-end states and AGameState use,
-// with only what they use.
+// The GUI classes the front-end states and AGameState use, with only what
+// they use.
 
 // A GUI element (OpenBarnyard's T2GUIElement; its constructor is
-// fn_7F2AC23C, its vtable lbl_800B07E8 with 11 slots): its vtable pointer
+// T2GUIElement::T2GUIElement, its vtable _vt.12T2GUIElement with 11 slots): its vtable pointer
 // comes after its first 0x48 bytes. The element is a list node (next at
 // 0x0, previous at 0x4, as OpenBarnyard's T2GUIElementNode), and its
 // children are a list whose root is at 0x24.
@@ -39,8 +39,8 @@ public:
     // parent through the element's address (AFrontEndSplashState's picture
     // member).
     void RemoveFromParent() TSTRIPPED;
-    // OpenBarnyard's names. fn_7F2AC310 links the child in before the root
-    // (as the root's previous node; OpenBarnyard's LinkAfter), fn_7F2AC354
+    // OpenBarnyard's names. T2GUIElement::AddChildHead links the child in before the root
+    // (as the root's previous node; OpenBarnyard's LinkAfter), T2GUIElement::AddChildTail
     // after it (LinkBefore). Tick and Render walk the children backwards
     // from the root's previous node, so AddChildHead's children come first
     // and are drawn below the others.
@@ -53,7 +53,7 @@ public:
     void InsertChildBefore(T2GUIElement *a_pChild1, T2GUIElement *a_pChild2);
     void InsertChildAfter(T2GUIElement *a_pChild1, T2GUIElement *a_pChild2);
     void Unk7F2AC9D8(TFLOAT a_fWidth, TFLOAT a_fHeight) TSTRIPPED;
-    // The base class's GetDimensions (fn_7F2AC9C4), slot 5; Unk7F2AC9D8 is
+    // The base class's GetDimensions (T2GUIElement::GetDimensions), slot 5; Unk7F2AC9D8 is
     // its SetDimensions. Calls on a member object go straight to them.
     void Unk7F2AC9C4(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) TSTRIPPED;
     // Offsets of the element inside its parent (fourth argument unused here).
@@ -100,10 +100,10 @@ public:
     TUINT32 m_uiVisibilityMask;         // 0x44
 
     virtual ~T2GUIElement();
-    // Ticks the children (Tick__12T2GUIElementf, formerly fn_7F2AC424).
+    // Ticks the children (Tick__12T2GUIElementf, formerly T2GUIElement::Tick).
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void PreRender();
-    // Draws the element and its children when shown (fn_7F2AC85C).
+    // Draws the element and its children when shown.
     virtual void Render();
     virtual void PostRender();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
@@ -113,7 +113,7 @@ public:
     virtual void GetMaxs(TFLOAT &a_rfX, TFLOAT &a_rfY);
     // Sets or clears flag 2 (OpenBarnyard's FLAGS_FOCUSED).
     virtual void SetFocus(TBOOL a_bFocused);
-    // IsPointInside (fn_7F2ACFD4): tells if the point (two floats) is inside.
+    // IsPointInside: tells if the point (two floats) is inside.
     virtual TBOOL IsPointInside(const TFLOAT *a_pfPoint);
 
     // A stand-in for a function the original linker removed: its 0.5f is
@@ -189,7 +189,7 @@ public:
 };
 
 // A GUI element with 9 more slots (0x58 bytes, in game/AGUIAnimatedPicture.cpp:
-// constructor fn_7F038B90, vtable lbl_80049418), the base of the text box
+// constructor AGUIMenuEntry::AGUIMenuEntry, vtable lbl_80049418), the base of the text box
 // and of AGameState's rectangle. Its slots 11 to 14 do nothing here.
 class AGUIMenuEntry : public T2GUIElement {
 public:
@@ -198,12 +198,11 @@ public:
 
     virtual void Highlight();
     virtual void Unhighlight();
-    // The text box's takes a time (fn_7F215A10).
+    // The text box's takes a time.
     virtual void UpdateEntry(TFLOAT a_fUnk);
-    // Tells what a_puiFlags holds: 2 if bit 0x20 is set, 1 for 0x10, else 0
-    // (fn_7F038C18).
+    // Tells what a_puiFlags holds: 2 if bit 0x20 is set, 1 for 0x10, else 0.
     virtual TINT HandleButtons(const TUINT32 *a_puiFlags);
-    // Stores a_bEnabled at 0x54 (fn_7F038C5C); the text box also switches
+    // Stores a_bEnabled at 0x54; the text box also switches
     // its colour between 0x00FF00FF and the dimmer 0x007F00FF.
     virtual void SetEnabled(TBOOL a_bEnabled);
     // Return 0 and two constants of .rodata (lbl_800494C8, lbl_800494CC);

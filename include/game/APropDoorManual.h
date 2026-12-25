@@ -4,7 +4,7 @@
 #include "game/APropDoorToggle.h"
 
 // APropDoorToggle with the three inherited vtable pointers overwritten:
-// its create functions call this constructor (fn_7F14099C).
+// its create functions call this constructor (APropDoorManual::APropDoorManual).
 class APropDoorManual : public APropDoorToggle {
     TDECLARE_CLASS();
 

@@ -25,7 +25,7 @@
 // the entity's slot 98 takes (GetAttackKnockback).
 TINT GetAttackPlayer(TINT a_iId) __asm__("GetAttackPlayer__Fi");
 TINT GetAttackKnockback(TINT a_iId) __asm__("GetAttackKnockback__Fi");
-// Functions of the players object (lbl_80195D14) not in APlayerManager.h.
+// Functions of the players object (APlayerManager::ms_pSingleton) not in APlayerManager.h.
 TBOOL IsAnyInChains(APlayerManager *a_pPlayers) __asm__("IsAnyInChains__14APlayerManager");
 TBOOL AreAllControlledDead(APlayerManager *a_pPlayers) __asm__("AreAllControlledDead__14APlayerManager");
 TBOOL IsOnlyDannyPossessing(APlayerManager *a_pPlayers) __asm__("IsOnlyDannyPossessing__14APlayerManager");

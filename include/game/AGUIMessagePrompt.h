@@ -5,7 +5,7 @@
 #include "toshi/TString16.h"
 #include "game/AGUIFrame.h"
 
-// The 0xDC-byte prompt of the front end and ASSeqState (vtable lbl_800A4CF0,
+// The 0xDC-byte prompt of the front end and ASSeqState (vtable _vt.17AGUIMessagePrompt,
 // code in game/AGUIMessagePrompt.cpp): the glowing picture of AGUIFrame with a
 // text next to it. The text is the first key the front-end input map has
 // for a command.
@@ -15,10 +15,10 @@ class AGUIMessagePrompt : public AGUIFrame {
 public:
     AGUIMessagePrompt();
     virtual ~AGUIMessagePrompt();
-    // Slot 1 (fn_7F218BEC): makes the text blink.
+    // Slot 1: makes the text blink.
     virtual void Tick(TFLOAT a_fDeltaTime);
 
-    // Sets the text and whether it blinks (fn_7F218894).
+    // Sets the text and whether it blinks.
     void SetMessage(const TWCHAR *a_wszText, TINT a_iUnk2);
     // Switches the prompt on (1) or off.
     void SetPromptEnabled(TINT a_iEnabled);

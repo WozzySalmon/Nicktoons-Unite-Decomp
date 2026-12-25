@@ -67,8 +67,8 @@ public:
     TTRB m_oTRB;                    // 0x20
 };
 
-// The scene loader (the object in lbl_801958B8): the list of graphics files
-// at 4 (the 4 bytes before it are a singleton base).
+// The scene loader (the object in AMaterialLibraryManagerList::ms_pSingleton): the list of graphics
+// files at 4 (the 4 bytes before it are a singleton base).
 class AMaterialLibraryManagerList {
 public:
     AMaterialLibrary *LoadTextures(TTRB *a_pTRB, const TCHAR *a_szName);

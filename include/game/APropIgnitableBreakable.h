@@ -22,8 +22,8 @@ public:
     APropIgnitableBreakable();
     virtual ~APropIgnitableBreakable(); // slot 1
 
-    // The overrides are the differences between lbl_800768B8 and its
-    // parent's lbl_80087978 (tools/vtdiff.py); their signatures come from
+    // The overrides are the differences between _vt.23APropIgnitableBreakable and its
+    // parent's _vt.14APropBreakable (tools/vtdiff.py); their signatures come from
     // the parent's headers.
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void PreRenderUpdate(); // slot 22

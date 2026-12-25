@@ -4,7 +4,7 @@
 #include "game/AShieldEffect.h"
 
 // A small effect of the Calamitous shield. Its vtable is the original's
-// lbl_8009F198; its stripped constructor gives the base the pooled name
+// _vt.23ACalamitousShieldEffect; its stripped constructor gives the base the pooled name
 // "fx_ttshieldimpact" and 1.0f. Its destructor and two overrides are defined
 // in src/game/ACalamitousShieldEffect.cpp, after the constructor.
 class ACalamitousShieldEffect : public AShieldEffect {

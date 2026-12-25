@@ -5,10 +5,9 @@
 #include "toshi/TVector4.h"
 
 // The ribbon-particle effect returned by AParticleManager::TakeEffect for
-// "interp_ribbon_particles". Its constructor fn_7F229A9C stores the vtable
-// lbl_800A6170 at +0x2C; the base of that table is lbl_800A62E0, whose slots
-// 5, 9 and 20 have the same functions. No Toshi decomp names the class, so it
-// keeps the address of its vtable.
+// "interp_ribbon_particles". Its constructor AInterpRibbonParticles::~AInterpRibbonParticles stores
+// the vtable lbl_800A6170 at +0x2C; the base of that table is lbl_800A62E0, whose slots
+// 5, 9 and 20 have the same functions. No Toshi decomp names the class.
 class ARibbonParticlesViewData {
 public:
     TUINT16 m_uNumPoints;      // 0x0: AProjectileGhostFist reads it as a count
@@ -25,7 +24,7 @@ public:
     void SetInterval(TFLOAT a_fValue) __asm__("SetInterval__22AInterpRibbonParticlesf");
     void SetFlag(TINT a_iFlag, TBOOL a_bSet) __asm__("SetFlag__16ARibbonParticlesUsi");
     // AGhost attaches the ribbon to a bone of its weapon's model and sets two
-    // flags (fn_7F2298EC, fn_7F229B84).
+    // flags (ABoneRibbonParticles::SetBone, AInterpRibbonParticles::SetInterpFlag).
     void SetBone(class AModelInstance *a_pModel, TINT a_iBone) __asm__("SetBone__20ABoneRibbonParticlesP14AModelInstancei");
     void SetInterpFlag(TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("SetInterpFlag__22AInterpRibbonParticlesii");
     // The ribbon's ring of sampled points, as called by AProjectileGhostFist.
@@ -37,8 +36,8 @@ public:
 
     // The original's .rodata keeps these two effect names before this
     // unit's floats: inline members whose code the linker removed. The
-    // vtable's slot 15 is the name-comparison function (fn_7F229F24 for
-    // "interp_ribbon_particles", fn_7F22C05C for "ribbon_particles").
+    // vtable's slot 15 is the name-comparison function (AInterpRibbonParticles::IsType for
+    // "interp_ribbon_particles", ARibbonParticles::IsType for "ribbon_particles").
     const TCHAR *UnkStripped1() TSTRIPPED;
     const TCHAR *UnkStripped2() TSTRIPPED;
 

@@ -35,8 +35,8 @@ public:
     ASaveFile *m_pSaveFile;
 };
 
-// The menu that asks where to save (0xB4 bytes, constructor fn_7F00F70C).
-// 0xB4 bytes: the slot-select state's TMalloc(0xB4) before fn_7F00F70C
+// The menu that asks where to save (0xB4 bytes, constructor ASavePrompt::ASavePrompt).
+// 0xB4 bytes: the slot-select state's TMalloc(0xB4) before ASavePrompt::ASavePrompt
 // proves this size; the members beyond the parent are not read here.
 class ASavePrompt : public SaveLoadSKU {
 public:

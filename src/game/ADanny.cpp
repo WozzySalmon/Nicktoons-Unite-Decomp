@@ -56,8 +56,8 @@ extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 // lis/addi, not through r13, so it is bigger than 8 bytes; a vector is a guess.
 
 // The one-slot callback used when Danny looks for nearby enemies. Its vtable
-// is lbl_80056C78; the slot is fn_7F095728, so the class and its function
-// are named after that address. GCC writes the inline function out of line
+// is _vt.20APossessableCallback; the slot is APossessableCallback::Accept, so the class and its
+// function are named after that address. GCC writes the inline function out of line
 // after this unit's static initialiser. Defined here, after ADanny's class,
 // so its vtable comes first in .rodata (vtables come out in the reverse of
 // the classes' order).

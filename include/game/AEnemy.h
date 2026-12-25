@@ -26,7 +26,7 @@ public:
 // 0x24, TObject at 0x28) and ATriggerUtil at 0x2F0. The first slots below
 // are the ones whose function differs from ANTCharEntity's, then its new
 // slots, 145-178. Slot 34's override is also ATriggerUtil's slot 2 (its
-// table for that base is lbl_8005C818).
+// table for that base is _vt.6AEnemy.12ATriggerUtil).
 class AEnemy : public TStubBaseNode10, public ANTCharEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
@@ -63,12 +63,12 @@ public:
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
 
-    // Plays a reachable animation on the object at 0xE0 (fn_7F0BFAB4).
+    // Plays a reachable animation on the object at 0xE0.
     TBOOL PlayLoopingAnimation(const TPString8 &a_rName);
     // Plays sound a_iSound (and the hit sound) at the enemy.
     void PlayHitSound(TINT a_iSound);
     void StopHitAnimation();
-    // Asks the object at 0x3F4 (fn_7F0C4FDC) for a flag.
+    // Asks the object at 0x3F4 (AHitAnimations::IsDone) for a flag.
     TBOOL IsHitAnimationDone();
     TBOOL GetLurePosition(TVector4 *a_pOut);
 
@@ -104,7 +104,7 @@ public:
     virtual TBOOL IsInHitCooldown(TINT a_iUnk); // slot 169: returns a flag; AGhostRat passes r4
     virtual void KnockDown(); // slot 170
     virtual void EndStun(); // slot 171
-    // fn_7F0BE268 tests r4; AGhostPirate's fn_7F0DDEF0 passes a flag.
+    // AEnemy::SetStunEffect tests r4; AGhostPirate's SetStunned passes a flag.
     virtual void SetStunEffect(TINT a_iUnk); // slot 172
     // AEnemy::MeleeAttack reads r4-r7 and f1-f2: every caller passes the facing
     // direction (GetFacing's result) in r4 and a copy of a vector in r7.
@@ -113,7 +113,7 @@ public:
     // AGhost).
     virtual TBOOL MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a_fUnk2,
                              TINT a_iUnk1, TINT a_iUnk2, TVector4 a_vVector); // slot 173
-    // fn_7F0D8B6C reads r4 and r5; ADoomsdayTrooper compares r5 with 0x40.
+    // AGhost::OnHitBy reads r4 and r5; ADoomsdayTrooper compares r5 with 0x40.
     virtual void OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174
     virtual void SetEnemyOpacity(TFLOAT a_fUnk); // slot 175
     virtual TINT CanBePossessed(); // slot 176: AGhost's override returns 0/1

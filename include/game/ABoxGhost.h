@@ -3,7 +3,7 @@
 
 #include "game/AActorTokenMiniGame.h"
 
-// A mini-game actor (0x4d0 bytes): the main vtable lbl_80092358 overrides
+// A mini-game actor (0x4d0 bytes): the main vtable _vt.9ABoxGhost overrides
 // AActorTokenMiniGame's destructor, slots 11, 61, 69 and 96. Its own data are
 // the two words at 0x4c0 (a registered/unregistered flag) and 0x4c4 (the bone
 // index of "c__spine" in its model). The pooled entity name is

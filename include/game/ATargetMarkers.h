@@ -50,9 +50,11 @@ void T2FixedStack<T, N>::Push(const T &a_rItem)
 }
 
 // The base of the five player components (APlayerEntity's constructor builds
-// them with fn_7F0895D8, fn_7F087F70, fn_7F08A78C, fn_7F0899C0 and
-// fn_7F08B260, each followed by fn_7F08875C): 0x3C bytes with the vtable at
-// 0x38. Its constructor is fn_7F08861C. Each component picks, for the
+// them with AInteractionMarkers::AInteractionMarkers, ACleftMarkers::ACleftMarkers,
+// AShrinkMarkers::AShrinkMarkers, APossessMarkers::APossessMarkers and
+// AWaterMarkers::AWaterMarkers, each followed by ATargetMarkers::CreateMarkers): 0x3C bytes with
+// the vtable at
+// 0x38. Its constructor is ATargetMarkers::ATargetMarkers. Each component picks, for the
 // entity it belongs to, the best targets (up to Unk8() of them). Slots 3, 4
 // and 10 are pure. The names are guesses from the code.
 class ATargetMarkers {
@@ -60,7 +62,7 @@ public:
     ATargetMarkers(ANTWorldEntity *a_pOwner);
     virtual ~ATargetMarkers();
 
-    // fn_7F089508: returns the owner.
+    // ATargetMarkers::GetOwner: returns the owner.
 #ifdef ATARGETMARKERS_DEFINE_INLINES
     virtual ANTWorldEntity *GetOwner() { return m_pOwner; }
 #else
@@ -68,31 +70,31 @@ public:
 #endif
     virtual TINT GetMarkerSlot() = 0;
     virtual void *CreateMarker() = 0;
-    // fn_7F089510 returns 2.
+    // ATargetMarkers::GetMode returns 2.
 #ifdef ATARGETMARKERS_DEFINE_INLINES
     virtual TINT GetMode() { return 2; }
 #else
     virtual TINT GetMode();
 #endif
-    // fn_7F089518 returns 0.
+    // ATargetMarkers::MarksOwner returns 0.
 #ifdef ATARGETMARKERS_DEFINE_INLINES
     virtual TINT MarksOwner() { return 0; }
 #else
     virtual TINT MarksOwner();
 #endif
-    // fn_7F089520 returns 5.
+    // ATargetMarkers::GetMaxTargets returns 5.
 #ifdef ATARGETMARKERS_DEFINE_INLINES
     virtual TINT GetMaxTargets() { return 5; }
 #else
     virtual TINT GetMaxTargets();
 #endif
-    // fn_7F089528 returns GetMaxTargets().
+    // ATargetMarkers::GetNumMarkers returns GetMaxTargets().
 #ifdef ATARGETMARKERS_DEFINE_INLINES
     virtual TINT GetNumMarkers() { return GetMaxTargets(); }
 #else
     virtual TINT GetNumMarkers();
 #endif
-    // fn_7F08955C returns 1.0f.
+    // ATargetMarkers::GetRange returns 1.0f.
 #ifdef ATARGETMARKERS_DEFINE_INLINES
     virtual TFLOAT GetRange() { return 1.0f; }
 #else
@@ -104,26 +106,26 @@ public:
     // of range, finds new ones around the owner and gives each a marker
     // object.
     void UpdateTargets();
-    // fn_7F08875C: fills the stack of markers.
+    // Fills the stack of markers.
     void CreateMarkers();
-    // fn_7F0890E0: takes a marker from the stack.
+    // Takes a marker from the stack.
     ATargetMarker *TakeMarker();
-    // fn_7F089158: resets a marker and puts it back on the stack.
+    // Resets a marker and puts it back on the stack.
     void ReturnMarker(ATargetMarker *a_pMarker);
-    // fn_7F0891AC: inserts an entry into the list, which is sorted by its
+    // Inserts an entry into the list, which is sorted by its
     // distance.
     void InsertTarget(ATargetMarkerEntry a_oEntry);
 
-    // The four functions fn_7F0892CC, fn_7F0892D8, fn_7F0892E4 and
-    // fn_7F0892F0 ignore this: they return the second, first, third and
-    // fourth player (lbl_80195D14's 0x8, 0x4, 0xC and 0x10).
+    // The four functions ATargetMarkers::GetTimmy, ATargetMarkers::GetJimmy, ATargetMarkers::GetBob
+    // and ATargetMarkers::GetDanny ignore this: they return the second, first, third and
+    // fourth player (APlayerManager::ms_pSingleton's 0x8, 0x4, 0xC and 0x10).
     ANTWorldEntity *GetTimmy();
     ANTWorldEntity *GetJimmy();
     ANTWorldEntity *GetBob();
     ANTWorldEntity *GetDanny();
 
     ANTWorldEntity *m_pOwner;                       // 0x00
-    T2DynamicVector<ATargetMarkerEntry> m_oTargets;  // 0x04..0x1B: vtable at 0x18 (lbl_80055B08)
+    T2DynamicVector<ATargetMarkerEntry> m_oTargets;  // 0x04..0x1B: vtable at 0x18 (_vt.t15T2DynamicVector1Z18ATargetMarkerEntry)
     T2FixedStack<ATargetMarker *, 5> m_oMarkers;     // 0x1C..0x33
     TINT m_iPreviousMode;                                  // 0x34
 };

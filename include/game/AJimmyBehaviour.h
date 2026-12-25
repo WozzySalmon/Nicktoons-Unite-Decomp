@@ -5,7 +5,7 @@
 
 // Jimmy's behaviour (0x1110 bytes, aligned to 16), in
 // src/game/AJimmyBehaviour.cpp. Its vtable is _vt.15AJimmyBehaviour;
-// tools/vtdecl.py against APlayerBehaviour (lbl_8005B150) gives the four
+// tools/vtdecl.py against APlayerBehaviour (_vt.16APlayerBehaviour) gives the four
 // overrides below. The names are those of the parent's slots (AAIBehaviour.h
 // and APlayerBehaviour.h); the new members are named by offset.
 class AJimmyBehaviour : public APlayerBehaviour {

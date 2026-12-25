@@ -129,8 +129,7 @@ public:
     AAINode *CreateNode();
     void DeleteNode(AAINode *a_pNode);
 
-    // The closest node within a_fRange that isn't one of a_ppIgnore. (One
-    // register differs: it keeps its address's name.)
+    // The closest node within a_fRange that isn't one of a_ppIgnore.
     AAINode *GetClosestNode(const TVector4 &a_rvPosition, TFLOAT a_fRange, AAINode **a_ppIgnore, TINT a_iNumIgnore);
     // Adds the nodes within a_fRange to a_rNodes, sorted by distance (at
     // most a_iMaxNodes: then a nearer node replaces the farthest).
@@ -157,7 +156,7 @@ public:
     TFLOAT AStarHeuristic(AStarNode *a_pNode, AAINode *a_pGoal);
     TFLOAT MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_pEntity, TINT a_iStaleFlags);
 
-    // Does nothing (the network editor and fn_7F06ADE0 call it every frame
+    // Does nothing (the network editor and ALevelWorld::Update call it every frame
     // with the frame time).
     void Unk7F1AFBB8(TFLOAT a_fDeltaTime);
     // Deletes the links flagged 1 of every node.
