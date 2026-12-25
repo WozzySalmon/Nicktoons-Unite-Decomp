@@ -17,7 +17,7 @@
 #include "game/ASSeqController.h"
 #include "game/AEntityParams.h"
 #include "game/ATargetMarker.h"
-#include "game/TUnk7F28FEA4.h"
+#include "game/TMathAngleBetweenXZ.h"
 #include "game/AGameplayData.h"
 #include "game/ACollisionObject.h"
 #include "toshi/T2GlobalAllocator.h"

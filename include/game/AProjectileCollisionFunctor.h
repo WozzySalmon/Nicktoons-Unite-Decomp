@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK8008C780_H
-#define GAME_TUNK8008C780_H
+#ifndef GAME_APROJECTILECOLLISIONFUNCTOR_H
+#define GAME_APROJECTILECOLLISIONFUNCTOR_H
 
 #include "toshi/TVector4.h"
 #include "game/APropTrigger.h"

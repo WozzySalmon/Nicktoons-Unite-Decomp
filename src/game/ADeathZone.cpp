@@ -21,7 +21,7 @@
 #include "game/ASSeqController.h"
 #include "game/AWeaponGhostFist.h"
 #include "game/AWeaponShrinkGunTargets.h"
-#include "game/TUnk7F2913C4.h"
+#include "game/TMathAABBVsAABB.h"
 #include "toshi/TStringManager.h"
 
 TDEFINE_CLASS(ADeathZone, ANTWorldEntity, 0x10000, 16);

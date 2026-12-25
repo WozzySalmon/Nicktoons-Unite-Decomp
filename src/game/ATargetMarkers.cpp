@@ -23,7 +23,7 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 // constant of a function the linker removed (TSTRIPPED,
 // include/toshi/Defines.h). This stand-in gives it; what the function was is
 // unknown.
-static TSTRIPPED TFLOAT Unk7F08861C_StrippedConstant()
+static TSTRIPPED TFLOAT ATargetMarkers_StrippedConstant()
 {
     return 0.0f;
 }

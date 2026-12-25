@@ -10,7 +10,7 @@
 // writes, before the name lists' strings. Nothing that survives uses it before
 // the table (TestWorld's empty .tso name), so it came from code the linker
 // removed.
-TSTRIPPED static const TCHAR *Unk7F06D3C0_StrippedEmpty()
+TSTRIPPED static const TCHAR *ALevelTable_StrippedEmpty()
 {
     return "";
 }
@@ -38,7 +38,7 @@ const TCHAR *g_apszSoundBanksJimmy4[2] = { "grunt", "doomsday" };
 const TCHAR *g_apszSoundBanksJimmyLab[2] = { "props", "ai" };
 
 // The world names of the levels, in table order; no surviving code uses them.
-TSTRIPPED static const TCHAR *Unk7F06D3C0_StrippedWorldName(TINT a_iLevel)
+TSTRIPPED static const TCHAR *ALevelTable_StrippedWorldName(TINT a_iLevel)
 {
     switch (a_iLevel) {
     case 0: return "NickToonWorld_DannyL1";

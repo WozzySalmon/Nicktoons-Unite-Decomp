@@ -2,7 +2,7 @@
 #define GAME_AVIBRATIONMANAGER_H
 
 #include "game/AVibrationEffect.h"
-#include "game/TUnk800B7048.h"
+#include "game/AVibrationPattern.h"
 #include "toshi/T2Array.h"
 #include "toshi/TSingleton.h"
 

@@ -13,7 +13,7 @@
 #include "game/AElektronFont.h"
 #include "game/APlayerEntity.h"
 #include "game/AApplication.h"
-#include "game/TUnk800B7048.h"
+#include "game/AVibrationPattern.h"
 #include "game/ANickToonsWorldState.h"
 #include "toshi/TInputDeviceController.h"
 

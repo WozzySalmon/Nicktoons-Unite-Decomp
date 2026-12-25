@@ -213,4 +213,4 @@ TBOOL SweptSphereVsBox(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVecto
 
 // The original's last function constant, -1.0f, belongs to no function left
 // in the file (a stripped one).
-static TSTRIPPED TFLOAT Unk7F068444_StrippedMinusOne() { return -1.0f; }
+static TSTRIPPED TFLOAT ACollisionObject_StrippedMinusOne() { return -1.0f; }

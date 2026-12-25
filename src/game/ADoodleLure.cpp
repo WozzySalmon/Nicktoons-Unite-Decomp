@@ -14,7 +14,7 @@
 #include "game/AWorldStateView.h"
 #include "game/AGameplayData.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk7F12A46C.h"
+#include "game/AEntityResultList.h"
 #include "game/AEnemy.h"
 #include "game/APlankton.h"
 #include "game/AJellyFish.h"
@@ -337,4 +337,4 @@ ADoodleTargetList::Iterator ADoodleTargetList::Remove(Iterator a_oIt)
 
 // The original's last function constant, -1.0f, belongs to no function left
 // in the file (a stripped one).
-static TSTRIPPED TFLOAT Unk7F129738_StrippedMinusOne() { return -1.0f; }
+static TSTRIPPED TFLOAT ADoodleLure_StrippedMinusOne() { return -1.0f; }

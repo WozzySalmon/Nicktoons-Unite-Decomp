@@ -48,7 +48,7 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
 
     // Beam i + 1 runs from target i to target i + 1 once there is one.
     ANTWorldEntity **ppTargets = m_aUnk2E8;
-    TUnk7F1DDAA8 *pEffect = &m_aRays[1];
+    AShrinkAimEffect *pEffect = &m_aRays[1];
     ANTWorldEntity **ppTarget = &ppTargets[1];
     for (TINT i = 0; i < 4; i++) {
         TVector4 oFrom;
@@ -69,7 +69,7 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
         (static_cast<ANTCharEntity *>(m_pEntity))->EndShrinkGun();
 
     if (m_iCurrentTarget > -1) {
-        TUnk7F1DDAA8 &rEffect = m_aRays[m_iCurrentTarget];
+        AShrinkAimEffect &rEffect = m_aRays[m_iCurrentTarget];
         TUINT uiState = (TUINT)(rEffect.m_iPhase - 2);
         if (uiState <= 1 && m_iCurrentTarget <= 3) {
             if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(9), 9) == 2) {
@@ -111,7 +111,7 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
 
 void AWeaponShrinkGun::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 {
-    TUnk7F1DDAA8 *pEffect = m_aRays;
+    AShrinkAimEffect *pEffect = m_aRays;
     TINT iActive = pEffect->m_iPhase != 0;
     if (iActive == 0) {
         TMatrix44 oMatrix;

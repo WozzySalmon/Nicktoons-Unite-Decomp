@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F2913C4_H
-#define GAME_TUNK7F2913C4_H
+#ifndef GAME_TMATHAABBVSAABB_H
+#define GAME_TMATHAABBVSAABB_H
 
 #include "game/ANTWorldEntity.h"
 

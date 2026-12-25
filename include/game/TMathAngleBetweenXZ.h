@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F28FEA4_H
-#define GAME_TUNK7F28FEA4_H
+#ifndef GAME_TMATHANGLEBETWEENXZ_H
+#define GAME_TMATHANGLEBETWEENXZ_H
 
 #include "toshi/TVector4.h"
 

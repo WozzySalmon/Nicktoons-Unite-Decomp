@@ -178,4 +178,4 @@ TBOOL AShockwave::Update(TFLOAT a_fDeltaTime)
 }
 
 // Stand-in for the constant of a function stripped from the retail build.
-static TSTRIPPED TFLOAT Unk7F1DFF10_StrippedMinusOne() { return -1.0f; }
+static TSTRIPPED TFLOAT AShockwave_StrippedMinusOne() { return -1.0f; }

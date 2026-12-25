@@ -30,8 +30,8 @@ ASnapToMarkers::~ASnapToMarkers() {}
 
 // The original's .rodata has a 0.0f before the 1.0f of Unk4 and no code
 // that reads it: a function the linker removed.
-TFLOAT Unk7F08AB2CStripped() TSTRIPPED;
-TFLOAT Unk7F08AB2CStripped() { return 0.0f; }
+TFLOAT ASnapToMarkers_Stripped() TSTRIPPED;
+TFLOAT ASnapToMarkers_Stripped() { return 0.0f; }
 
 void *ASnapToMarkers::CreateMarker()
 {

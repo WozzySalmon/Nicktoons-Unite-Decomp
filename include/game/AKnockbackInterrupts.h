@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK80197DE8_H
-#define GAME_TUNK80197DE8_H
+#ifndef GAME_AKNOCKBACKINTERRUPTS_H
+#define GAME_AKNOCKBACKINTERRUPTS_H
 
 #include "toshi/Defines.h"
 

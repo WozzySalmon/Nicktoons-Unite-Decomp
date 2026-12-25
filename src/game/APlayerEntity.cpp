@@ -1,7 +1,7 @@
 // APlayerEntity: the player character base class (ADanny, ATimmy, ABob, ...
 // derive from it). Its constructor is __13APlayerEntityiRC9TPString8.
 #pragma implementation "ASnapToCallback.h"
-#pragma implementation "TUnk7F0A7CCCPlayer.h"
+#pragma implementation "AEnemyInRangeCallbackPlayer.h"
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
@@ -30,7 +30,7 @@
 #include "game/APlayerBehaviour.h"
 #include "game/AGndMotorComponent.h"
 #include "game/AAINavigator.h"
-#include "game/TUnk7F28FEA4.h"
+#include "game/TMathAngleBetweenXZ.h"
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
 #include "game/AVoiceData.h"
@@ -2006,7 +2006,7 @@ public:
 };
 
 #include "game/ASnapToCallback.h"
-#include "game/TUnk7F0A7CCCPlayer.h"
+#include "game/AEnemyInRangeCallbackPlayer.h"
 
 // The inline callback functions.
 inline TBOOL AInteractableCallback::Accept(ANTWorldEntity *a_pEntity)

@@ -177,4 +177,4 @@ AShrinkRayBeam::AShrinkRayBeam()
 
 // Stand-in for the constant of a function stripped from the retail build
 // (the -1.0f between the beam constructor's constants and the vtable).
-static TSTRIPPED TFLOAT Unk7F1E28BC_StrippedMinusOne() { return -1.0f; }
+static TSTRIPPED TFLOAT AShrinkRayEffect_StrippedMinusOne() { return -1.0f; }

@@ -933,7 +933,7 @@ TFLOAT ACameraController::GetExactViewRadius()
 
 // The original has two unread words here, 0x20000000 and 0x40000000, the
 // constants of a stripped function.
-static TSTRIPPED TFLOAT Unk7F06FAC0_Stripped(TBOOL a_bFlag) { return a_bFlag ? 1.08420217e-19f : 2.0f; }
+static TSTRIPPED TFLOAT ACameraController_Stripped(TBOOL a_bFlag) { return a_bFlag ? 1.08420217e-19f : 2.0f; }
 
 void ACameraController::AddPoint(const TVector4 &a_rcVec)
 {
@@ -1258,4 +1258,4 @@ void ACameraController::UpdateBetweenPaths(TFLOAT a_fDeltaTime, TFLOAT a_fDistan
 
 // The original's last function constant, -1.0f, belongs to no function left
 // in the file (a stripped one).
-static TSTRIPPED TFLOAT Unk7F06FAC0_StrippedMinusOne() { return -1.0f; }
+static TSTRIPPED TFLOAT ACameraController_StrippedMinusOne() { return -1.0f; }

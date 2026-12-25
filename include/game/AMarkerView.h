@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F11A3C0_H
-#define GAME_TUNK7F11A3C0_H
+#ifndef GAME_AMARKERVIEW_H
+#define GAME_AMARKERVIEW_H
 
 #include "toshi/Defines.h"
 

@@ -36,7 +36,7 @@
 #include "toshi/TUtil.h"
 #include "toshi/TMath.h"
 #include "toshi/TLoopIndex.h"
-#include "game/TUnk7F16C240.h"
+#include "game/APickupKinds.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AApplication.h"
 #include "game/ANamedAnimation.h"

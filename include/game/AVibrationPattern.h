@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK800B7048_H
-#define GAME_TUNK800B7048_H
+#ifndef GAME_AVIBRATIONPATTERN_H
+#define GAME_AVIBRATIONPATTERN_H
 
 #include "toshi/Defines.h"
 

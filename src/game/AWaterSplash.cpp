@@ -11,7 +11,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
 #include "game/AWaterSplashManager.h"
-#include "game/TUnk7F1E147C.h"
+#include "game/ADripKinds.h"
 #include "game/AModelInstance.h"
 #include "game/AModelManager.h"
 #include "game/ARandom.h"

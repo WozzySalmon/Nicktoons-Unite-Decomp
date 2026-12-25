@@ -198,4 +198,4 @@ ARingEffect *AGlowManager::FindRing(TINT a_iKey, TINT a_iRow)
 AGlowManager::~AGlowManager() {}
 
 // Stand-in for the constant of a function stripped from the retail build.
-static TSTRIPPED TFLOAT Unk7F1D9754_StrippedMinusOne() { return -1.0f; }
+static TSTRIPPED TFLOAT AGlowManager_StrippedMinusOne() { return -1.0f; }

@@ -13,7 +13,7 @@
 #include "game/AWorldShaderHAL.h"
 #include "game/ASkinMeshHAL.h"
 #include "game/ALightingData.h"
-#include "game/TUnk7F055258.h"
+#include "game/AAmbientColour.h"
 #include "game/AApplication.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AFreeCamera.h"

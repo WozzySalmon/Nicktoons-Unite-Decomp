@@ -191,4 +191,4 @@ void AShrinkMarker::SetUnk18(TINT a_iUnk)
 
 // The original's .rodata has a -1.0f after the functions' constants that no
 // function here uses: a function the linker removed left it behind.
-static TSTRIPPED TFLOAT Unk7F089CDC_StrippedConstant() { return -1.0f; }
+static TSTRIPPED TFLOAT AShrinkMarker_StrippedConstant() { return -1.0f; }

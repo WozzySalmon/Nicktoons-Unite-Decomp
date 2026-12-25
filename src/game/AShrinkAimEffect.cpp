@@ -235,7 +235,7 @@ void AShrinkAimEffect::UpdateBillboards()
 
 // The original's last function constant, -1.0f, is read by no code: a
 // constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
-static TSTRIPPED TFLOAT Unk7F1DDAA8_StrippedConstant()
+static TSTRIPPED TFLOAT AShrinkAimEffect_StrippedConstant()
 {
     return -1.0f;
 }

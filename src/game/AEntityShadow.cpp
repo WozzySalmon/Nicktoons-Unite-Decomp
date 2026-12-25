@@ -137,4 +137,4 @@ void AEntityShadow::Update()
 }
 
 // Stand-in for the constant of a function stripped from the retail build.
-static TSTRIPPED TFLOAT Unk7F1D8D04_StrippedMinusOne() { return -1.0f; }
+static TSTRIPPED TFLOAT AEntityShadow_StrippedMinusOne() { return -1.0f; }

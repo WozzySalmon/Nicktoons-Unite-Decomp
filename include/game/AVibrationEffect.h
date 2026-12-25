@@ -1,7 +1,7 @@
 #ifndef GAME_AVIBRATIONEFFECT_H
 #define GAME_AVIBRATIONEFFECT_H
 
-#include "game/TUnk800B7048.h"
+#include "game/AVibrationPattern.h"
 
 #include "toshi/Defines.h"
 

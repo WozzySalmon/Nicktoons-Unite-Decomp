@@ -974,4 +974,4 @@ void DebugPrintf(const TCHAR *a_szFormat, ...)
 
 // The original's last constants, 0.0f and -1.0f, belong to no function left
 // in the file (a stripped one).
-static TSTRIPPED TFLOAT Unk7F062D44_Stripped(TBOOL a_bFlag) { return a_bFlag ? 0.0f : -1.0f; }
+static TSTRIPPED TFLOAT ACollisionManager2_Stripped(TBOOL a_bFlag) { return a_bFlag ? 0.0f : -1.0f; }

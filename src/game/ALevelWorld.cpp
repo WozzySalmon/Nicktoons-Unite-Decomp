@@ -910,7 +910,7 @@ const APhaseTextureNames g_aPhaseTextureNames[2] = {
 
 // The original's last constant, -1.0f, is read by no code: a constant of a
 // function the linker removed (TSTRIPPED). This stand-in gives it.
-static TSTRIPPED TFLOAT Unk7F06A114_StrippedConstant()
+static TSTRIPPED TFLOAT ALevelWorld_StrippedConstant()
 {
     return -1.0f;
 }

@@ -6,7 +6,7 @@
 
 // The linker removed a function that returned 0.0f; its constant stays in
 // .rodata between "bad_alloc" and the effect's name.
-static TSTRIPPED TFLOAT Unk7F1F4734_StrippedZero()
+static TSTRIPPED TFLOAT ACrockerShieldEffect_StrippedZero()
 {
     return 0.0f;
 }

@@ -3,7 +3,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/AEnemyTrigger.h"
-#include "game/TUnk7F16C240.h"
+#include "game/APickupKinds.h"
 #include "game/AGameplayData.h"
 #include "game/ASSeqController.h"
 #include "game/AEnemyManager.h"

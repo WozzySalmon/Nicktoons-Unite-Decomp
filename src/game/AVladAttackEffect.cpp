@@ -34,7 +34,7 @@ AVladAttackEffect::~AVladAttackEffect()
 // The functions below were left out by the linker (the effect's other
 // methods): only their strings and float constants remain in .rodata, the
 // four model names first, then the floats of four functions.
-TSTRIPPED static TFLOAT Unk7F1E3154_StrippedA(TFLOAT a_fValue)
+TSTRIPPED static TFLOAT AVladAttackEffect_StrippedA(TFLOAT a_fValue)
 {
     TString8 oName1("fx_vladfattack", 0);
     TString8 oName2("fx_vladfattackadd", 0);
@@ -43,17 +43,17 @@ TSTRIPPED static TFLOAT Unk7F1E3154_StrippedA(TFLOAT a_fValue)
     return a_fValue > 0.0f ? 1.0f : a_fValue;
 }
 
-TSTRIPPED static TFLOAT Unk7F1E3154_StrippedB(TFLOAT a_fValue)
+TSTRIPPED static TFLOAT AVladAttackEffect_StrippedB(TFLOAT a_fValue)
 {
     return a_fValue > 0.0f ? a_fValue : 0.0f;
 }
 
-TSTRIPPED static TFLOAT Unk7F1E3154_StrippedC(TFLOAT a_fValue)
+TSTRIPPED static TFLOAT AVladAttackEffect_StrippedC(TFLOAT a_fValue)
 {
     return a_fValue <= 0.0f ? a_fValue : a_fValue > 0.5f ? 0.5f : 1.0f;
 }
 
-TSTRIPPED static TFLOAT Unk7F1E3154_StrippedD(TRandom *a_pRandom, TFLOAT a_fValue)
+TSTRIPPED static TFLOAT AVladAttackEffect_StrippedD(TRandom *a_pRandom, TFLOAT a_fValue)
 {
     if (a_fValue > 0.0f)
         return a_pRandom->GetFloat();

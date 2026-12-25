@@ -203,7 +203,7 @@ public:
 };
 
 // One of the four slots of AColourMarkers: an id (0 when free) and the particle.
-// The aiming effect AWeaponShrinkGun keeps five of (include/game/TUnk7F1DDAA8.h
+// The aiming effect AWeaponShrinkGun keeps five of (include/game/AWeaponShrinkGun.h
 // describes it by offsets): three rows of two models, two animated values, a
 // target at 0x40 and a particle effect at 0x44.
 class AShrinkAimEffect {

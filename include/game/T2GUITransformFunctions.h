@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F2AF1E8_H
-#define GAME_TUNK7F2AF1E8_H
+#ifndef GAME_T2GUITRANSFORMFUNCTIONS_H
+#define GAME_T2GUITRANSFORMFUNCTIONS_H
 
 #include "toshi/Defines.h"
 class TVector4;

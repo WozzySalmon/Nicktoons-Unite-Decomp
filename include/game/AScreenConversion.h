@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F056B20_H
-#define GAME_TUNK7F056B20_H
+#ifndef GAME_ASCREENCONVERSION_H
+#define GAME_ASCREENCONVERSION_H
 
 #include "toshi/Defines.h"
 class TVector4;

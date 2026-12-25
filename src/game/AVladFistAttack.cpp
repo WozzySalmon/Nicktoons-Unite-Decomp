@@ -269,7 +269,7 @@ void AVladFistAttack::ShowModels(TINT a_iVisible)
 // a constant of a function the linker removed (TSTRIPPED,
 // include/toshi/Defines.h). This stand-in gives it; what the function was is
 // unknown.
-static TSTRIPPED TFLOAT Unk7F1E939C_StrippedConstant()
+static TSTRIPPED TFLOAT AVladFistAttack_StrippedConstant()
 {
     return -1.0f;
 }

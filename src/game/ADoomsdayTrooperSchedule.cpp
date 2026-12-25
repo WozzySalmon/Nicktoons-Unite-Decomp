@@ -11,7 +11,7 @@
 #include "game/AAINavigator.h"
 #include "game/AGndMotorComponent.h"
 #include "game/ADoomsdayTrooperData.h"
-#include "game/TUnk80197DE8.h"
+#include "game/AKnockbackInterrupts.h"
 
 // The task tables, in the original's .rodata order.
 extern const AAITask s_aADoomsdayTrooperScheduleChargeTasks[7] = {

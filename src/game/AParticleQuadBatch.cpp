@@ -77,32 +77,32 @@ TUINT16 AParticleQuadBatch::WriteQuadIndices(TUINT a_uiQuads)
 // an unsigned int-to-float double with 16384.0f and 2^-14, and one more
 // int-to-float double) belongs to functions the linker removed (no code
 // references it). These stand-ins give the same constants in that order.
-TFLOAT Unk7F21BEE4Stripped1(TINT a_iValue) TSTRIPPED;
-TFLOAT Unk7F21BEE4Stripped1(TINT a_iValue)
+TFLOAT AParticleQuadBatch_Stripped1(TINT a_iValue) TSTRIPPED;
+TFLOAT AParticleQuadBatch_Stripped1(TINT a_iValue)
 {
     return a_iValue;
 }
 
-TFLOAT Unk7F21BEE4Stripped2(TINT a_iValue) TSTRIPPED;
-TFLOAT Unk7F21BEE4Stripped2(TINT a_iValue)
+TFLOAT AParticleQuadBatch_Stripped2(TINT a_iValue) TSTRIPPED;
+TFLOAT AParticleQuadBatch_Stripped2(TINT a_iValue)
 {
     return a_iValue + 1.0f;
 }
 
-TFLOAT Unk7F21BEE4Stripped3(TINT a_iValue) TSTRIPPED;
-TFLOAT Unk7F21BEE4Stripped3(TINT a_iValue)
+TFLOAT AParticleQuadBatch_Stripped3(TINT a_iValue) TSTRIPPED;
+TFLOAT AParticleQuadBatch_Stripped3(TINT a_iValue)
 {
     return a_iValue + 28.0f;
 }
 
-TFLOAT Unk7F21BEE4Stripped4(TINT a_iValue, TUINT a_uiValue) TSTRIPPED;
-TFLOAT Unk7F21BEE4Stripped4(TINT a_iValue, TUINT a_uiValue)
+TFLOAT AParticleQuadBatch_Stripped4(TINT a_iValue, TUINT a_uiValue) TSTRIPPED;
+TFLOAT AParticleQuadBatch_Stripped4(TINT a_iValue, TUINT a_uiValue)
 {
     return (a_iValue + 1.0f) * (a_uiValue + 16384.0f) * 6.103515625e-05f;
 }
 
-TFLOAT Unk7F21BEE4Stripped5(TINT a_iValue) TSTRIPPED;
-TFLOAT Unk7F21BEE4Stripped5(TINT a_iValue)
+TFLOAT AParticleQuadBatch_Stripped5(TINT a_iValue) TSTRIPPED;
+TFLOAT AParticleQuadBatch_Stripped5(TINT a_iValue)
 {
     return a_iValue;
 }

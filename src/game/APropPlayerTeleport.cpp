@@ -10,7 +10,7 @@
 #include "game/AEntityParams.h"
 #include "game/APlayerManager.h"
 #include "game/ACameraController.h"
-#include "game/TUnk7F2913C4.h"
+#include "game/TMathAABBVsAABB.h"
 #include "toshi/TRenderName.h"
 #include "toshi/TPString8.h"
 

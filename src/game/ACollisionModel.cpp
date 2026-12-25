@@ -1093,7 +1093,7 @@ TBOOL ACollisionModel::TestBox(ACollisionModelInstance *a_pList, TVector4 *a_pCe
 }
 
 // Functions the original linker dropped left -1.0f and 0.0f here.
-static TSTRIPPED TFLOAT Unk7F064A8C_StrippedConstants(TFLOAT a_fValue)
+static TSTRIPPED TFLOAT ACollisionModel_StrippedConstants(TFLOAT a_fValue)
 {
     if (a_fValue == -1.0f)
         return 0.0f;
@@ -1237,7 +1237,7 @@ TBOOL ACollisionModel::CollideSweptBox(ACollisionModelInstance *a_pList, TVector
 }
 
 // A function the original linker dropped left 1.0f here.
-static TSTRIPPED TFLOAT Unk7F064A8C_StrippedOne()
+static TSTRIPPED TFLOAT ACollisionModel_StrippedOne()
 {
     return 1.0f;
 }
@@ -1406,7 +1406,7 @@ TModelCollisionData *ACollisionModel::GetCollisionData()
 }
 
 // A function the original linker dropped left -1.0f here.
-static TSTRIPPED TFLOAT Unk7F064A8C_StrippedMinusOne()
+static TSTRIPPED TFLOAT ACollisionModel_StrippedMinusOne()
 {
     return -1.0f;
 }

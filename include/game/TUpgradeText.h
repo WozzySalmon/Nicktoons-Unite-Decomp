@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK8009A1E8_H
-#define GAME_TUNK8009A1E8_H
+#ifndef GAME_TUPGRADETEXT_H
+#define GAME_TUPGRADETEXT_H
 
 #include "toshi/Defines.h"
 

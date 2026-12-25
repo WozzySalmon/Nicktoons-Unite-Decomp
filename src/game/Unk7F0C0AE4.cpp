@@ -15,7 +15,7 @@ public:
 
 // Stand-ins for two functions the original linker removed: each left a
 // 0.0f in .rodata (0x8005CEB4 and 0x8005CEB8), before the vtable.
-TSTRIPPED static TFLOAT TUnk7F0C0AE4StrippedZero1() { return 0.0f; }
-TSTRIPPED static TFLOAT TUnk7F0C0AE4StrippedZero2() { return 0.0f; }
+TSTRIPPED static TFLOAT Unk7F0C0AE4_StrippedZero1() { return 0.0f; }
+TSTRIPPED static TFLOAT Unk7F0C0AE4_StrippedZero2() { return 0.0f; }
 
 TUnk7F0C0AE4::~TUnk7F0C0AE4() {}

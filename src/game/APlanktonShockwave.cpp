@@ -181,7 +181,7 @@ void UpdateWaveScroll(TFLOAT a_fDeltaTime)
 
 // The original's last function constant, -1.0f, is read by no code: a
 // constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
-static TSTRIPPED TFLOAT Unk7F1E7DC8_StrippedConstant()
+static TSTRIPPED TFLOAT APlanktonShockwave_StrippedConstant()
 {
     return -1.0f;
 }

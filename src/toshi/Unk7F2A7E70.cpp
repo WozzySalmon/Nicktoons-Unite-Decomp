@@ -42,12 +42,12 @@ void TUnk7F2A7E70::Reset()
 // include/toshi/Defines.h). What they did is unknown: these only use the
 // same constants in the same order (0.0f and 1.0f, then the int-to-float
 // double, 8-aligned, and six floats).
-TSTRIPPED TFLOAT TUnk7F2A7E70_Stripped1(TFLOAT a_fValue)
+TSTRIPPED TFLOAT Unk7F2A7E70_Stripped1(TFLOAT a_fValue)
 {
     return a_fValue > 0.0f ? 1.0f : a_fValue;
 }
 
-TSTRIPPED void TUnk7F2A7E70_Stripped2(TFLOAT *a_pOut, TINT a_iValue)
+TSTRIPPED void Unk7F2A7E70_Stripped2(TFLOAT *a_pOut, TINT a_iValue)
 {
     a_pOut[0] = (TFLOAT)a_iValue;
     a_pOut[1] = 0.0f;
@@ -60,7 +60,7 @@ TSTRIPPED void TUnk7F2A7E70_Stripped2(TFLOAT *a_pOut, TINT a_iValue)
 
 // The 0x80 bytes of .bss at 0x80133360 are used by no code in the game; as
 // this file has removed functions, they are guessed to be one's static.
-TSTRIPPED TUINT8 *TUnk7F2A7E70_Stripped3()
+TSTRIPPED TUINT8 *Unk7F2A7E70_Stripped3()
 {
     static TUINT8 s_aUnk[0x80];
     return s_aUnk;

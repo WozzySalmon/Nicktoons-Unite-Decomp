@@ -11,7 +11,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F28FEA4.h"
+#include "game/TMathAngleBetweenXZ.h"
 #include "game/ASoundManager.h"
 #include "game/AAnimatableObject.h"
 #include "game/APropDoor.h"

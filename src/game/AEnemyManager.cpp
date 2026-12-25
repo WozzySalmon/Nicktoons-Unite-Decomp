@@ -424,8 +424,8 @@ inline AEnemyManagerNode::~AEnemyManagerNode()
 // The original's .rodata ends its function data with an unread "centreway"
 // and -2.0f, -5.0f, 1.0f: a function the linker removed (TSTRIPPED). These
 // stand-ins give them.
-static TSTRIPPED const TCHAR *Unk7F0C3DA8_StrippedName() { return "centreway"; }
-static TSTRIPPED TFLOAT Unk7F0C3DA8_StrippedConstants(TINT a_iIndex)
+static TSTRIPPED const TCHAR *AEnemyManager_StrippedName() { return "centreway"; }
+static TSTRIPPED TFLOAT AEnemyManager_StrippedConstants(TINT a_iIndex)
 {
     if (a_iIndex == 0)
         return -2.0f;

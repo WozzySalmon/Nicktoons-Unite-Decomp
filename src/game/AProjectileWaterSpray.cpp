@@ -7,7 +7,7 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TSingleton.h"
 #include "game/AProjectileWaterSpray.h"
-#include "game/TUnk8008C780.h"
+#include "game/AProjectileCollisionFunctor.h"
 #include "game/ACollisionHitView.h"
 #include "game/ACollisionManager2.h"
 #include "game/AWaterSplashManager.h"

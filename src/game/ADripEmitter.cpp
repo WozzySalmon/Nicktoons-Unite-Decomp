@@ -11,7 +11,7 @@
 #include "game/ARandom.h"
 #include "game/AProjectileManager.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F1E147C.h"
+#include "game/ADripKinds.h"
 
 TDEFINE_CLASS(ADripEmitter, ANTWorldEntity, 0x10000, 16);
 

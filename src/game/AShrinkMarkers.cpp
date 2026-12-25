@@ -6,8 +6,8 @@
 
 // The original's .rodata has an empty string between "bad_alloc" and the
 // "[ERROR]..." text: a function the linker removed.
-const char *Unk7F08A78CStripped() TSTRIPPED;
-const char *Unk7F08A78CStripped() { return ""; }
+const char *AShrinkMarkers_Stripped() TSTRIPPED;
+const char *AShrinkMarkers_Stripped() { return ""; }
 
 #include "game/AShrinkMarkers.h"
 #include "toshi/TRenderName.h"

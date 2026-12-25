@@ -17,7 +17,7 @@
 #include "game/AGoddardSlotSelect.h"
 #include "game/AMoviePlayer.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F2AF1E8.h"
+#include "game/T2GUITransformFunctions.h"
 #include "toshi/T2Locale.h"
 
 // The movies, by entry number (entry 0, "xsave", isn't on this screen).

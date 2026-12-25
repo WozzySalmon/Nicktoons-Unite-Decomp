@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F0AFAF8_H
-#define GAME_TUNK7F0AFAF8_H
+#ifndef GAME_APLAYERBEHAVIOURENEMYTABLE_H
+#define GAME_APLAYERBEHAVIOURENEMYTABLE_H
 
 #include "toshi/TObject.h"
 #include "toshi/TUtil.h"

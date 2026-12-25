@@ -257,4 +257,4 @@ void AFleabotShockwave::UpdateScrollCurve(TFLOAT a_fDeltaTime)
 }
 
 // Stand-in for the constant of a function stripped from the retail build.
-static TSTRIPPED TFLOAT Unk7F1E3E68_StrippedMinusOne() { return -1.0f; }
+static TSTRIPPED TFLOAT AFleabotShockwave_StrippedMinusOne() { return -1.0f; }

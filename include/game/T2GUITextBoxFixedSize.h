@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F2AE9EC_H
-#define GAME_TUNK7F2AE9EC_H
+#ifndef GAME_T2GUITEXTBOXFIXEDSIZE_H
+#define GAME_T2GUITEXTBOXFIXEDSIZE_H
 
 #include "toshi/Defines.h"
 

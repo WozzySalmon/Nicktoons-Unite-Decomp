@@ -32,7 +32,7 @@
 #include "game/ASoundManager.h"
 #include "toshi/TStringManager.h"
 #include "game/ASpawnedEnemyView.h"
-#include "game/TUnk7F11A3C0.h"
+#include "game/AMarkerView.h"
 #include "toshi/TMemory.h"
 #include "toshi/TRandom.h"
 #include "toshi/TMath.h"

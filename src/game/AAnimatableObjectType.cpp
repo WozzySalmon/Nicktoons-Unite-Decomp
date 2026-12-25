@@ -107,12 +107,12 @@ TBOOL AAnimatableObjectType::Load(TFile *a_pFile, const TCHAR *a_szName)
 
 // The original's .rodata has this format and a 0.0f after Load's,
 // from functions the linker stripped.
-static TSTRIPPED const TCHAR *Unk7F021D50_StrippedFormat()
+static TSTRIPPED const TCHAR *AAnimatableObjectType_StrippedFormat()
 {
     return "%s.trb";
 }
 
-static TSTRIPPED TFLOAT Unk7F021D50_StrippedZero()
+static TSTRIPPED TFLOAT AAnimatableObjectType_StrippedZero()
 {
     return 0.0f;
 }

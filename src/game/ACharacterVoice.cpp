@@ -14,8 +14,8 @@
 
 // The original's .rodata has a 0.0f before the constants of the constructor
 // and no code that reads it: a function the linker removed.
-TFLOAT Unk7F0873E0Stripped() TSTRIPPED;
-TFLOAT Unk7F0873E0Stripped() { return 0.0f; }
+TFLOAT ACharacterVoice_Stripped() TSTRIPPED;
+TFLOAT ACharacterVoice_Stripped() { return 0.0f; }
 
 ACharacterVoice::ACharacterVoice(ANTCharEntity *a_pEntity)
 {

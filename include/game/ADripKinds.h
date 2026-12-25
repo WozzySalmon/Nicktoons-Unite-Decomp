@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F1E147C_H
-#define GAME_TUNK7F1E147C_H
+#ifndef GAME_ADRIPKINDS_H
+#define GAME_ADRIPKINDS_H
 
 #include "toshi/Defines.h"
 

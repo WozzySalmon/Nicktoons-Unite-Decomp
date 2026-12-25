@@ -13,7 +13,7 @@
 #include "game/AWeaponManager.h"
 #include "game/APlayerManager.h"
 #include "game/ASeeSawPartnerList.h"
-#include "game/TUnk7F2913C4.h"
+#include "game/TMathAABBVsAABB.h"
 #include "game/ANTCharEntity.h"
 #include "game/AConsoleVar.h"
 #include "toshi/TMath.h"

@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F12A46C_H
-#define GAME_TUNK7F12A46C_H
+#ifndef GAME_AENTITYRESULTLIST_H
+#define GAME_AENTITYRESULTLIST_H
 
 #include "toshi/Defines.h"
 

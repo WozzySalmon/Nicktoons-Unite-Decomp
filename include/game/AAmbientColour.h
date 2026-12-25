@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F055258_H
-#define GAME_TUNK7F055258_H
+#ifndef GAME_AAMBIENTCOLOUR_H
+#define GAME_AAMBIENTCOLOUR_H
 
 #include "toshi/Defines.h"
 

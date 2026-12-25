@@ -34,7 +34,8 @@
 #include "game/ASSeqController.h"
 #include "game/AVoiceData.h"
 #include "game/AToshiAnimationRef.h"
-#include "game/TUnk7F1DDAA8.h"
+#include "game/AWeaponShrinkGunTargets.h"
+#include "game/AShadowManager.h"
 #include "game/TModelSceneObjectView.h"
 
 extern TINT g_iUseCutsceneModels __asm__("g_iUseCutsceneModels");
@@ -241,7 +242,7 @@ void AJimmy::Tick(TFLOAT a_fDeltaTime)
     m_pShrinkGun->Update(a_fDeltaTime);
     m_pFlareGun->Update(a_fDeltaTime);
     m_pQuarterBackGear->Update(a_fDeltaTime);
-    TUnk7F1DDAA8 &rAim = m_pShrinkGun->m_aRays[0];
+    AShrinkAimEffect &rAim = m_pShrinkGun->m_aRays[0];
     if (rAim.IsAiming() && rAim.m_pTarget) {
         TVector4 vTarget;
         m_pShrinkGun->GetAimDirection(vTarget);

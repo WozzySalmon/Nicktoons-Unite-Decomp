@@ -215,7 +215,7 @@ void ALineEffect::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 // The original's last two function constants, 0.0f and -1.0f, are read by
 // no code: constants of a function the linker removed (TSTRIPPED). This
 // stand-in gives them.
-static TSTRIPPED TFLOAT Unk7F1DE9D0_StrippedConstant(TFLOAT a_fValue)
+static TSTRIPPED TFLOAT ALineEffect_StrippedConstant(TFLOAT a_fValue)
 {
     if (a_fValue > 0.0f)
         return a_fValue;

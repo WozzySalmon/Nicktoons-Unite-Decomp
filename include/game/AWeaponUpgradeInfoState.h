@@ -6,7 +6,7 @@
 #include "game/ANTGameState.h"
 #include "game/AMenuFont.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk8009A1E8.h"
+#include "game/TUpgradeText.h"
 #include "game/T2GUIElement.h"
 #include "game/AGUIFrame.h"
 #include "toshi/TString8.h"

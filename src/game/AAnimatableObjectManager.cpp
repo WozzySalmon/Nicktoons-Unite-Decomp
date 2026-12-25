@@ -89,7 +89,7 @@ const TCHAR *g_aszCurrentSoundBPs[2] __asm__("g_aszCurrentSoundBPs") = { "Curren
 
 // The original's .rodata has these strings next, from a debug dump of the
 // sound breakpoints that the linker stripped.
-static TSTRIPPED const TCHAR *Unk7F02132C_StrippedDumpString(TINT a_iIndex)
+static TSTRIPPED const TCHAR *AAnimatableObjectManager_StrippedDumpString(TINT a_iIndex)
 {
     if (a_iIndex == 0)
         return "Dumped breakpoints for model [%s]\n";

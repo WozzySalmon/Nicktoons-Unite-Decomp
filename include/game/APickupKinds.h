@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F16C240_H
-#define GAME_TUNK7F16C240_H
+#ifndef GAME_APICKUPKINDS_H
+#define GAME_APICKUPKINDS_H
 
 #include "toshi/Defines.h"
 

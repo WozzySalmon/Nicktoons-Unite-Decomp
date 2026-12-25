@@ -123,7 +123,7 @@ static TPString8Static s_strPhaseJump = "phasejump";
 
 // Stand-in for a function the linker removed: its only trace is the pool
 // (1.0f, 0.0f) before the constructor's strings.
-TSTRIPPED void Unk80056B5CStripped(TFLOAT *a_pfOut)
+TSTRIPPED void ADanny_Stripped(TFLOAT *a_pfOut)
 {
     a_pfOut[0] = 1.0f;
     a_pfOut[1] = 0.0f;
@@ -1265,7 +1265,7 @@ void ADanny::PlaySpecialSound()
 
 // Stand-in for a function the linker removed after PlaySpecialSound: its only
 // trace is a second -1.0f at the end of the unit's constants.
-TSTRIPPED TFLOAT Unk80056C74Stripped()
+TSTRIPPED TFLOAT ADanny_Stripped2()
 {
     return -1.0f;
 }

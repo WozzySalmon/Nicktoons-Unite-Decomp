@@ -2,7 +2,7 @@
 #define GAME_AVIBRATORMANAGER_H
 
 #include "toshi/Defines.h"
-#include "game/TUnk800B7048.h"
+#include "game/AVibrationPattern.h"
 #include "toshi/TInputGCDeviceController.h"
 
 // The singleton at lbl_801956BC: the controller button glyphs. It owns an

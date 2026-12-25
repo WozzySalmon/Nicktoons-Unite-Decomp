@@ -402,7 +402,7 @@ void AVectorArray::Clear()
 // The original's last constant before the vtables, -1.0f, is read by no
 // code: a constant of a function the linker removed (TSTRIPPED). This
 // stand-in gives it.
-static TSTRIPPED TFLOAT Unk7F0777E4_StrippedConstant()
+static TSTRIPPED TFLOAT ACharCollision_StrippedConstant()
 {
     return -1.0f;
 }

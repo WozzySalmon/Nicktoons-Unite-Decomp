@@ -147,7 +147,7 @@ void ATwinEffect::Update(TFLOAT a_fDeltaTime)
 // Stand-in: the 0.0f and -1.0f in the original's .rodata, after Update's
 // constants and before the vtable, belong to a function the original linker
 // removed.
-TSTRIPPED TFLOAT TUnk7F1DAB10UnkStripped(TBOOL a_bUnk)
+TSTRIPPED TFLOAT ATwinEffect_Stripped(TBOOL a_bUnk)
 {
     return a_bUnk ? 0.0f : -1.0f;
 }

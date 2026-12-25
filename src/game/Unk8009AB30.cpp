@@ -6,7 +6,7 @@
 
 // Stand-ins for the removed functions: each writes its constants in the
 // order they sit in the .rodata (0x8009ABA4, 0x8009ABB8, 0x8009ABC8).
-TSTRIPPED void Unk8009ABA4Stripped(TFLOAT *a_pfOut)
+TSTRIPPED void Unk8009AB30_Stripped2(TFLOAT *a_pfOut)
 {
     a_pfOut[0] = 0.0f;
     a_pfOut[1] = 0.6f;
@@ -15,7 +15,7 @@ TSTRIPPED void Unk8009ABA4Stripped(TFLOAT *a_pfOut)
     a_pfOut[4] = 1.0f / 0.6f;
 }
 
-TSTRIPPED void Unk8009ABB8Stripped(TFLOAT *a_pfOut)
+TSTRIPPED void Unk8009AB30_Stripped(TFLOAT *a_pfOut)
 {
     a_pfOut[0] = 0.6f;
     a_pfOut[1] = 0.2f;
@@ -23,7 +23,7 @@ TSTRIPPED void Unk8009ABB8Stripped(TFLOAT *a_pfOut)
     a_pfOut[3] = 0.0f;
 }
 
-TSTRIPPED void Unk8009ABC8Stripped(TFLOAT *a_pfOut)
+TSTRIPPED void Unk8009AB30_Stripped3(TFLOAT *a_pfOut)
 {
     a_pfOut[0] = 1.5f;
     a_pfOut[1] = -15.0f;

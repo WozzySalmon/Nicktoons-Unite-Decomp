@@ -222,4 +222,4 @@ void ALocationIcon::SetFrameColour(TINT a_iUnk)
 
 // The original's last function constant, -1.0f, belongs to no function left
 // in the file (a stripped one).
-static TSTRIPPED TFLOAT Unk7F21B410_StrippedMinusOne() { return -1.0f; }
+static TSTRIPPED TFLOAT ALocationIcon_StrippedMinusOne() { return -1.0f; }

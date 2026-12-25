@@ -16,7 +16,7 @@
 #include "game/AZombieSchedule.h"
 #include "game/AEntityParams.h"
 #include "game/AEntityParamList.h"
-#include "game/TUnk7F16C240.h"
+#include "game/APickupKinds.h"
 #include "game/ADizzyStars.h"
 #include "game/AEnemyManager.h"
 #include "game/AZombieData.h"

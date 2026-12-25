@@ -6,7 +6,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F0AFAF8.h"
+#include "game/APlayerBehaviourEnemyTable.h"
 #include "game/AJackFenton.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AAIBehaviour.h"

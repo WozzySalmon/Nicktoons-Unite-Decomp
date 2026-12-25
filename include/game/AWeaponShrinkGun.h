@@ -2,7 +2,8 @@
 #define GAME_AWEAPONSHRINKGUN_H
 
 #include "game/AWeapon.h"
-#include "game/TUnk7F1DDAA8.h"
+#include "game/AWeaponShrinkGunTargets.h"
+#include "game/AShadowManager.h"
 #include "game/AModelManager.h"
 
 // The shrink gun (0x300 bytes): five aiming effects at 0x10, each 0x90
@@ -26,7 +27,7 @@ public:
     // copy of this one.
     TBOOL IsAiming() const TSTRIPPED;
 
-    TUnk7F1DDAA8 m_aRays[5];       // 0x10..0x2E0
+    AShrinkAimEffect m_aRays[5];       // 0x10..0x2E0
     TINT m_iNozzleBone;                 // 0x2E0: the nozzle bone index
     TINT m_iCurrentTarget;                 // 0x2E4: current target, -1 when none
     ANTWorldEntity *m_aUnk2E8[5]; // 0x2E8..0x2FC

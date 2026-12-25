@@ -6,4 +6,4 @@
 #include "toshi/TRenderName.h"
 
 // Stand-in for the removed function that named the string.
-static TSTRIPPED const TCHAR *Unk8005E2F0_StrippedName() { return "centreway"; }
+static TSTRIPPED const TCHAR *Unk8005E2F0_StrippedName2() { return "centreway"; }

@@ -169,7 +169,7 @@ void ARingEffect::FollowEntity()
 
 // Stand-in: the -1.0f and 0.0f at the end of the original's .rodata belong
 // to a function the original linker removed.
-TSTRIPPED TFLOAT TUnk7F1DA5E4UnkStripped(TBOOL a_bUnk)
+TSTRIPPED TFLOAT ARingEffect_Stripped(TBOOL a_bUnk)
 {
     return a_bUnk ? -1.0f : 0.0f;
 }

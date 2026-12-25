@@ -17,10 +17,10 @@
 #include "toshi/TPlane.h"
 #include "toshi/TMath.h"
 #include "game/ArcCosine.h"
-#include "game/TUnk7F2AF1E8.h"
-#include "game/TUnk7F20A7EC.h"
-#include "game/TUnk7F2AE9EC.h"
-#include "game/TUnk7F056B20.h"
+#include "game/T2GUITransformFunctions.h"
+#include "game/T2GUIElementAlpha.h"
+#include "game/T2GUITextBoxFixedSize.h"
+#include "game/AScreenConversion.h"
 #include "game/ACameraCollisionEdge.h"
 
 extern TFLOAT g_fDefaultFOV;

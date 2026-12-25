@@ -72,7 +72,7 @@ void APlacedParticle::UpdateParticle()
 
 // A function the linker removed: its constants -1.0 and 0.0 stay in .rodata
 // after the constructor's 1.0.
-TSTRIPPED static TFLOAT Unk7F1E1E94_StrippedConstants(TFLOAT a_fValue)
+TSTRIPPED static TFLOAT APlacedParticle_StrippedConstants(TFLOAT a_fValue)
 {
     return a_fValue == -1.0f ? 0.0f : a_fValue;
 }

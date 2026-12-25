@@ -1028,4 +1028,4 @@ inline void AGndMotorGroundFilter::HitGroup(const TPString8 &a_rName)
 
 // The original's last function constant, -1.0f, belongs to no function left
 // in the file (a stripped one).
-static TSTRIPPED TFLOAT Unk7F0B6614_StrippedMinusOne() { return -1.0f; }
+static TSTRIPPED TFLOAT AGndMotorComponent_StrippedMinusOne() { return -1.0f; }
