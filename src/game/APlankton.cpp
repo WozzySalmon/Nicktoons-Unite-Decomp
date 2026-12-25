@@ -180,16 +180,16 @@ void APlankton::PostCreate()
     for (TINT i = 0; i < 6; i++) {
         oName.Format("floorway0%d", i + 1);
         pPoint = ANTWorldEntity::FindEntity(
-            TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+            TPString8::Create(TStringPools::GetTPString8Pool(), oName, TNULL));
         m_aFloorways[i].m_vPosition = pPoint->m_vTranslation;
         m_aFloorways[i].m_vPosition.w = 1.0f;
     }
     pPoint = ANTWorldEntity::FindEntity(
-        TPString8::Create(TStringPools::GetTPString8Pool(), "centreway", (TBOOL *)TNULL));
+        TPString8::Create(TStringPools::GetTPString8Pool(), "centreway", TNULL));
     m_v4D0 = pPoint->m_vTranslation;
     m_vDestination = m_v4D0;
     m_pAlarmLight = ANTWorldEntity::FindEntity(
-        TPString8::Create(TStringPools::GetTPString8Pool(), "alarmlight01", (TBOOL *)TNULL));
+        TPString8::Create(TStringPools::GetTPString8Pool(), "alarmlight01", TNULL));
 }
 
 void APlankton::PreRenderUpdate()
@@ -440,7 +440,6 @@ TINT APlankton::KnockBack(TObject &a_rObject, TVector4 *a_pPosition)
     return 1;
 }
 
-
 // The movement state machine: 0 waits at the centre, then dashes (2 once
 // health is at least half, otherwise 1); 1 and 2 go back after three dashes.
 TINT APlankton::UpdateMoveState()
@@ -615,7 +614,7 @@ void APlankton::OnDeath()
     m_vKnockDirection = vForward;
     StopBeams();
     if (!ASSeqController::ms_pSingleton->FindScript(((const TString8 *)s_strL8CS2.m_oString)->m_pBuffer)->m_bWasPlayed)
-        AGameStateController::ms_pSingleton->PushState(new ASSeqState(*(const TString8 *)s_strL8CS2.m_oString, 1));
+        AGameStateController::ms_pSingleton->PushState(new ASSeqState(*s_strL8CS2.m_oString, 1));
 }
 
 // Animation frame events.
@@ -851,8 +850,8 @@ TFLOAT APlankton::GetBossHealthFraction()
 AAIBehaviour *APlankton::CreateBehaviour()
 {
     APlanktonBehaviour *pBehaviour = (APlanktonBehaviour *)APlanktonBehaviour::ms_oClass.CreateObject();
-    pBehaviour->SetOwner(static_cast<ANTCharEntity *>(this));
-    pBehaviour->m_pOwner = static_cast<ANTCharEntity *>(this);
+    pBehaviour->SetOwner(this);
+    pBehaviour->m_pOwner = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -861,8 +860,8 @@ AAIBehaviour *APlankton::CreateBehaviour()
 void APlankton::CreateSchedule()
 {
     APlanktonSchedule *pSchedule = (APlanktonSchedule *)APlanktonSchedule::ms_oClass.CreateObject();
-    pSchedule->SetOwner(static_cast<ANTCharEntity *>(this));
-    pSchedule->m_pOwner = static_cast<ANTCharEntity *>(this);
+    pSchedule->SetOwner(this);
+    pSchedule->m_pOwner = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
 }

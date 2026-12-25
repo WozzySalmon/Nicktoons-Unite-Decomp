@@ -40,7 +40,6 @@
 #include "game/AShield.h"
 #include "game/ADefaultCollisionFlags.h"
 
-
 extern TPString8 g_strJellyfishharvester;
 
 extern TPString8 g_strJfharvestAttack;
@@ -63,9 +62,7 @@ extern TPString8 g_strDdtrooperExplodeDark;
 
 extern TPString8 g_strDdtrooperExplodeLight;
 
-
 extern const TFLOAT g_fTwoPi;
-
 
 // Builds a_pOut looking along a_pUp with a_pDir as its up (Unk7F055728.cpp).
 void LookAlongWithUp(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir);
@@ -77,7 +74,6 @@ static const TFLOAT s_fDeceleration = 60.0f;
 typedef char AssertBossSize[sizeof(AEnemyBoss) == 0x410 ? 1 : -1];
 
 static TPString8Static s_strSoundImpact = "SoundImpact";
-
 
 TClass AJellyFishHarvester::ms_oClass("AJellyFishHarvester", &AEnemyBoss::ms_oClass,
                                       AJellyFishHarvester::CreateTObject,
@@ -195,7 +191,7 @@ void AJellyFishHarvester::SetSuckSound(TINT a_iUnk)
 
 void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
 {
-    if (static_cast<ANTCharEntity &>(*this).m_iLOD == 2)
+    if ((*this).m_iLOD == 2)
         SetSuckSound(0);
     else if (m_iHarvesterState != 4)
         SetSuckSound(1);
@@ -415,9 +411,9 @@ void AJellyFishHarvester::AimCannon()
         return;
     ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->GetSelectedEnemy();
     if (pTarget == TNULL) {
-        T2GenericDList::Node *pNode = ((AAIBehaviour *)m_oComponents.GetBehaviour())->FindBestEnemy();
+        T2GenericDList::Node *pNode = m_oComponents.GetBehaviour()->FindBestEnemy();
         if (pNode != TNULL)
-            pTarget = (ANTWorldEntity *)static_cast<AAIEnemyNode *>(pNode)->m_pEnemy;
+            pTarget = static_cast<AAIEnemyNode *>(pNode)->m_pEnemy;
     }
     TVector4 vDelta;
     TVector4 vTarget;
@@ -524,7 +520,7 @@ void AJellyFishHarvester::GetTurnSettings(TINT a_iState, TVector4 &a_rOut)
 
 AAIBehaviour *AJellyFishHarvester::CreateBehaviour()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     AAIBehaviour *pBehaviour = (AAIBehaviour *)AJellyFishHarvesterBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(pChar);
     pBehaviour->m_pOwner = pChar;
@@ -535,7 +531,7 @@ AAIBehaviour *AJellyFishHarvester::CreateBehaviour()
 
 void AJellyFishHarvester::CreateSchedule()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     ANTEntityComponent *pSchedule = (ANTEntityComponent *)AJellyFishHarvesterSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(pChar);
     pSchedule->m_pOwner = pChar;
@@ -735,13 +731,13 @@ void AJellyFishHarvester::HandleMessage(void *a_pSender, TINT a_iMessage, TVecto
 void AJellyFishHarvester::ApplyDamage(TINT a_iLifeChange, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
 {
     if (IsResized() != 0)
-        static_cast<ANTCharEntity &>(*this).ANTCharEntity::AddLife(a_iLifeChange);
+        (*this).ANTCharEntity::AddLife(a_iLifeChange);
 }
 
 void AJellyFishHarvester::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint *a_pBreakpoint)
 {
     const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
-    AAnimationBreakpoint *pBreakpoint = (AAnimationBreakpoint *)a_pBreakpoint;
+    AAnimationBreakpoint *pBreakpoint = a_pBreakpoint;
     if (pBreakpoint->GetClass() == pClass
         && ((AAnimationBreakpointFrame *)pBreakpoint)->m_strName.GetPtr() == s_strSoundImpact.m_oString.GetPtr())
         PlayHitSound(0x103);
@@ -749,7 +745,7 @@ void AJellyFishHarvester::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AA
 
 void AJellyFishHarvester::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    if (((AAnimationBreakpointFrame *)a_pEvent)->m_strName.GetPtr() == g_strJfharvestAttack.GetPtr())
+    if (a_pEvent->m_strName.GetPtr() == g_strJfharvestAttack.GetPtr())
         SetSuckEffect(0);
     AEnemyBoss::OnAnimationEnd(a_pObject, a_pEvent);
 }
@@ -833,7 +829,7 @@ void AJellyFishHarvester::OnDeath()
                                                TString8("fx_ddaytrooperexplosion"),
                                                TString8("fx_ddaytrooperexplosionadd"), 0,
                                                TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     m_pCollision->m_iFlags = 0;
     pChar->m_iCollisionFlags = 0;
     m_pBottom->m_pAnimatable->GetModelRef()->m_vScale.Set(1.0f, 1.0f, 1.0f, 1.0f);

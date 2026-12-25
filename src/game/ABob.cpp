@@ -55,7 +55,6 @@ extern TINT g_iUseCutsceneModels;
 
 extern TINT g_iSoakAnywhere;
 
-
 // The pooled "drip_water" (game/APooledStrings.cpp).
 extern TPString8 g_strDripWater;
 
@@ -555,16 +554,15 @@ void ABob::PlayChargeAnimation() {
     m_iAttackState = 2;
     switch (m_iWeapon) {
     case 1:
-        ((AAnimatableObject *)m_pAnimatable)->PlayAnimation( s_strWandCharging.m_oString);
+        m_pAnimatable->PlayAnimation( s_strWandCharging.m_oString);
         return;
     case 3:
-        ((AAnimatableObject *)m_pAnimatable)->PlayAnimation( s_strSpatulaCharging.m_oString);
+        m_pAnimatable->PlayAnimation( s_strSpatulaCharging.m_oString);
         return;
     case 0:
-        ((AAnimatableObject *)m_pAnimatable)->PlayAnimation( s_strKarateCharging.m_oString);
+        m_pAnimatable->PlayAnimation( s_strKarateCharging.m_oString);
         return;
     }
-
 
 }
 

@@ -92,7 +92,6 @@ TClass APlayerSchedule::ms_oClass("APlayerSchedule", &AAISchedule::ms_oClass,
 
 AAIScheduleTable<6> g_oAPlayerScheduleDefinitions;
 
-
 TObject *APlayerSchedule::CreateTObject() { return new APlayerSchedule(); }
 
 TObject *APlayerSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APlayerSchedule(); }
@@ -135,7 +134,7 @@ void APlayerSchedule::OnTaskFailed(TINT a_iTask)
     TINT iFirst = 0x11;
     if (a_iTask <= 0x15) {
         if (a_iTask >= iFirst)
-            (m_pOwner)->SetState(2, -1.0f);
+            m_pOwner->SetState(2, -1.0f);
     }
     AAISchedule::OnTaskFailed(a_iTask);
 }
@@ -148,7 +147,7 @@ void APlayerSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
         break;
     case 0x14:
     case 0x15:
-        (m_pOwner)->SetState(2, -1.0f);
+        m_pOwner->SetState(2, -1.0f);
         break;
     case 6:
         (static_cast<ANTCharEntity *>(m_pOwner))->m_fSpeedBoost = 0.0f;
@@ -162,13 +161,13 @@ void APlayerSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
 
 TBOOL APlayerSchedule::IsEnemyInRange()
 {
-    if ((static_cast<AAIBehaviour *>(m_pBehaviour))->GetSelectedEnemy() == TNULL)
+    if (m_pBehaviour->GetSelectedEnemy() == TNULL)
         return 0;
     TVector4 vec;
-    (static_cast<AAIBehaviour *>(m_pBehaviour))->GetEnemyPosition(&vec);
-    TFLOAT fDist = TVector4::Distance((m_pOwner)->m_vTranslation, vec);
+    m_pBehaviour->GetEnemyPosition(&vec);
+    TFLOAT fDist = TVector4::Distance(m_pOwner->m_vTranslation, vec);
     TFLOAT f1, f2;
-    (static_cast<AAIBehaviour *>(m_pBehaviour))->GetAttackRange(&f1, &f2);
+    m_pBehaviour->GetAttackRange(&f1, &f2);
     TBOOL bResult = 0;
     if (fDist + 1.44f >= f1 * f1)
         bResult = fDist - 1.44f <= f2 * f2;
@@ -535,7 +534,7 @@ TBOOL APlayerSchedule::StartMoveToNode(AAINode *a_pSteerNode)
     if (CanScheduleInterrupt(0x71)) {
         TBOOL bResult = 0;
         m_pSteerNode = TNULL;
-        if ((static_cast<AAINavigator *>(m_pNavigator))->BuildPathLocal(a_pSteerNode, TNULL, 0.01f, TNULL) == 0) {
+        if (m_pNavigator->BuildPathLocal(a_pSteerNode, TNULL, 0.01f, TNULL) == 0) {
             bResult = StartSchedule(0x71);
             if (bResult != 0)
                 m_pSteerNode = a_pSteerNode;
@@ -555,7 +554,6 @@ void *APlayerSchedule::GetScheduleData(TINT a_iSchedule)
         return g_oAPlayerScheduleDefinitions.Get(a_iSchedule);
     return AAISchedule::GetScheduleData(a_iSchedule);
 }
-
 
 // The original's last function constant, -1.0f, is read by no code: a
 // constant of a function the linker removed (TSTRIPPED). This stand-in gives it.

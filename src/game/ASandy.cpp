@@ -41,7 +41,6 @@
 template <>
 TINT T2Vector<AAINodeHash::NodeRef, AAINetwork::MAX_NODES>::Size() const;
 
-
 extern TPString8 g_strDeathIdle;
 extern TPString8 g_strDeathStart;
 
@@ -196,7 +195,6 @@ void ASandy::Tick(TFLOAT a_fDeltaTime)
         m_fIdleDelay -= a_fDeltaTime;
     AFriendEntity::Tick(a_fDeltaTime);
 }
-
 
 void ASandy::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {

@@ -87,7 +87,6 @@ TBOOL IsMoveState(TINT a_iState);
 // The largest float (.sdata2).
 extern const TFLOAT g_fMaxFloat;
 
-
 TDEFINE_CLASS(AGndMotorComponent, AMotorComponent, 0x10000, 16);
 
 // cos 50 degrees: the steepest ground the probes accept (the collision
@@ -397,7 +396,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
             GetOwner()->GetCentre(), *GetOwner()->GetHalfSize(), vDirection, &fDistance, &vNormal, 0.0f, &iUnk,
             GetOwner()->m_pCollision, (ACollisionFunctor *)pHit, 2, -0xB1, 0x27);
     }
-    if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1 && pHit->m_pOwner != (TObject *)m_pGroundEntity) {
+    if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1 && pHit->m_pOwner != m_pGroundEntity) {
         TVector4 vAway = GetOwner()->GetCentre() - pHit->m_vCentre;
         vAway.NormaliseXZ();
         TVector4 vPush = GetHitEntity(pHit)->GetReactionForce(vAway, this);

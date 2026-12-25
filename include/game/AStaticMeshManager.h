@@ -60,7 +60,6 @@ public:
 
     static AStaticMeshManager *ms_pSingleton;
 
-
     // AStaticMeshManager::RegisterMesh takes the model's name (r4) and the mesh to set up (r5).
     TBOOL RegisterMesh(const TString8 *a_pName, AStaticMesh *a_pNode);
     void CullItems(const TPlane *a_pPlanes, TINT a_iNumPlanes);

@@ -58,7 +58,6 @@
 
 // ---- AHudWeaponIcon: the constructor ----
 
-
 AHudWeaponIcon::AHudWeaponIcon(APlayerEntity *a_pOwner, TFLOAT a_fAngle)
 {
     m_fShownTime = 0.0f;

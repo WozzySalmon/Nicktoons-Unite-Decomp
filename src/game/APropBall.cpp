@@ -48,7 +48,7 @@ void APropBall::Tick(TFLOAT a_fDeltaTime)
 void APropBall::CreateCollision()
 {
     if (!m_pCollision) {
-        m_pCollision = new ACollisionObject((ACameraCollisionEdge *)(TObject *)this, ADefaultCollisionFlags::ms_iFlags);
+        m_pCollision = new ACollisionObject(this, ADefaultCollisionFlags::ms_iFlags);
         TUINT32 iSet = (TUINT32)m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
         if (iSet != 0) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
@@ -65,9 +65,9 @@ void APropBall::CreateModel(TPString8 &a_rName)
     AAnimatableObjectManager *pTable = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pTable->FindType(&a_rName);
     if (pFound == TNULL)
-        m_pAnimatable = (AAnimatableObject *)pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk254, 0);
+        m_pAnimatable = pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk254, 0);
     else
-        m_pAnimatable = (AAnimatableObject *)pTable->CreateObjectFromType(pFound, m_iUnk254, 0);
+        m_pAnimatable = pTable->CreateObjectFromType(pFound, m_iUnk254, 0);
     SetAnimatable(m_pAnimatable);
     m_pAnimatable->GetModelRef()->SetBlendModeAlpha();
 }

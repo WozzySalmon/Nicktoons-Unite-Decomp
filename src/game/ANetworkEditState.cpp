@@ -39,7 +39,6 @@
 // in the file's .rodata; like AModelViewState, nothing makes one, so it has
 // no constructor and no TClass of its own.
 
-
 class ANetworkEditState : public AGameState {
 public:
     virtual ~ANetworkEditState();

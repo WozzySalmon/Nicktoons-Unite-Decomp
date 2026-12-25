@@ -63,15 +63,15 @@ TBOOL AGhostRatSchedule::StartTask(TINT a_iTask)
     m_pManager->m_fTaskTime = fZero;
     switch (a_iTask) {
     case 0x6C: {
-        TVector4 oDir = ((ANTCharEntity *)m_pOwner)->GetFacing();
+        TVector4 oDir = m_pOwner->GetFacing();
         oDir.Multiply(-3.0f);
         oDir.y = fZero;
         ANTWorldEntity *pEntity = m_pOwner;
         TVector4 oTarget = pEntity->m_vTranslation + oDir;
-        return !((AAINavigator *)m_pNavigator)->BuildPath(oTarget, 0, 0.01f, 0);
+        return !m_pNavigator->BuildPath(oTarget, 0, 0.01f, 0);
     }
     case 0x6D:
-        return !((AAINavigator *)m_pNavigator)->BuildPath(GetRat()->m_pChased->m_vTranslation, 0,
+        return !m_pNavigator->BuildPath(GetRat()->m_pChased->m_vTranslation, 0,
                                                         GetRat()->m_pChased->m_fEntityRadius, 0);
     case 0x6E:
         GetRat()->Disappear();
@@ -79,8 +79,8 @@ TBOOL AGhostRatSchedule::StartTask(TINT a_iTask)
     case 0x6F: {
         m_fWanderRepathTime = g_pGhostRatData->m_fWanderRepathTime;
         m_pOwner->SetState(1, -1.0f);
-        return !((AAINavigator *)m_pNavigator)
-                    ->BuildPath(((AAIBehaviour *)m_pBehaviour)->GetWanderPosition(g_pGhostRatData->m_fWanderRadius), 0, 0.01f, 0);
+        return !(m_pNavigator)
+                    ->BuildPath(m_pBehaviour->GetWanderPosition(g_pGhostRatData->m_fWanderRadius), 0, 0.01f, 0);
     }
     case 0x0F: {
         m_fHiddenTimeLeft = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_pGhostRatData->m_fMinHiddenTime, g_pGhostRatData->m_fMaxHiddenTime);
@@ -99,7 +99,7 @@ void AGhostRatSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
     case 0x6F:
         m_fWanderRepathTime -= a_fDeltaTime;
         if (m_fWanderRepathTime <= 0.0f) {
-            if (((AAINavigator *)m_pNavigator)
+            if ((m_pNavigator)
                     ->BuildPath(((AAIBehaviour *)m_pBehaviour)->GetWanderPosition(g_pGhostRatData->m_fWanderRadius), 0, 0.01f, 0))
                 OnTaskFinished(0x6F, TFALSE);
             else

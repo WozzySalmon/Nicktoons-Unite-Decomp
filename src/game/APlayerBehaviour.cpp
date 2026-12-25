@@ -50,14 +50,12 @@
 #include "game/AAttackTables.h"
 #include "game/ANTWorldEntity.h"
 
-
 // FLT_MAX, in .sdata2 (another unit's constant).
 extern const TFLOAT g_fMaxFloat;
 // 0x7FFFFFFF, in .sdata2 (another unit's constant, next to FLT_MAX).
 extern const TINT g_iMaxInt;
 
 // Functions of other units.
-
 
 TFLOAT DotProduct3(const TVector4 &a_rVec1, const TVector4 &a_rVec2);
 
@@ -384,7 +382,7 @@ AAIEnemyNode *APlayerBehaviour::ChooseEnemy()
             if (pItem == TNULL)
                 break;
             if (s_aAPlayerBehaviourList.IsTaken(pItem->m_pEnemy) == 0 ||
-                pItem->m_pEnemy == (ANTCharEntity *)m_pCommandedTarget)
+                pItem->m_pEnemy == m_pCommandedTarget)
                 return pItem;
         }
     }
@@ -531,7 +529,7 @@ TBOOL APlayerBehaviour::IsFarFromPlayers()
     APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
-        if (pPlayer != TNULL && (APlayerEntity *)m_pOwner != pPlayer &&
+        if (pPlayer != TNULL && m_pOwner != pPlayer &&
             TVector4::Distance(pPlayer->m_vTranslation, m_pOwner->m_vTranslation) < s_fAPlayerBehaviourCloseRange)
             return TFALSE;
     }
@@ -553,7 +551,7 @@ TINT APlayerBehaviour::ChooseNearbySchedule()
         APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         for (TINT i = 0; i < 4; i++) {
             APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
-            if (pPlayer != TNULL && (APlayerEntity *)m_pOwner != pPlayer &&
+            if (pPlayer != TNULL && m_pOwner != pPlayer &&
                 pPlayer->IsPlayerControlled() == 0)
                 pPlayer->m_oComponents.m_pBehaviour->AskToFollow();
         }
@@ -591,7 +589,7 @@ TINT APlayerBehaviour::StartReturnSearch()
 {
     if (m_iUnkF0 == 0 && AAINetwork::IsSingletonCreated()) {
         m_fReturnDelay = s_fAPlayerBehaviourSpeed;
-        ANTWorldEntity *pTarget = (ANTWorldEntity *)m_pFollowedPlayer;
+        ANTWorldEntity *pTarget = m_pFollowedPlayer;
         if (pTarget == TNULL)
             return 0;
         // DEADLOCAL: 16 bytes of the original's frame that no instruction
@@ -729,7 +727,7 @@ TBOOL ATeleportSearch::UpdateSearch()
         AAINode *pCandidate = m_itCandidate.Value().pNode;
         if (pCandidate->m_uiSegmentID != m_pClosestNode->m_uiSegmentID || pCandidate->IsFlagged(0x100))
             continue;
-        vDelta = ((ANTWorldEntity *)m_pFollower)->m_vTranslation - pCandidate->m_vPosition;
+        vDelta = m_pFollower->m_vTranslation - pCandidate->m_vPosition;
         vDelta.NormaliseXZ();
         if (TVector4::DotProduct3(vDelta, vDir) < -0.3f)
             continue;
@@ -771,7 +769,7 @@ inline TBOOL ATeleportBlockerFunctor::HitNonSolidObject(ACollisionObject *a_pHit
 {
     if (a_pHit->m_pOwner->IsExactly(&ATeleportBlocker::ms_oClass)) {
         ATeleportBlocker *pBlocker = static_cast<ATeleportBlocker *>(
-            static_cast<ANTWorldEntity *>(a_pHit->m_pOwner));
+            a_pHit->m_pOwner);
         if ((pBlocker->m_iPreventTeleportIntoArea != 0 && m_iAllowsIntoArea == 0) ||
             (pBlocker->m_iPreventTeleportOutOfArea != 0 && m_iAllowsOutOfArea == 0)) {
             m_bBlocked = 1;

@@ -2281,7 +2281,7 @@ void APlayerEntity::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_
         Respawn(&static_cast<ANTWorldEntity &>(rObject));
         break;
     case 0x79: {
-        APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
+        APickup2 *pPickup = static_cast<APickup2 *>(&rObject);
         AddLife(pPickup->GetAmount());
         for (TINT i = 0; i <= 3; i++) {
             if (i != m_iPlayerIndex) {
@@ -2295,7 +2295,7 @@ void APlayerEntity::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_
         break;
     }
     case 0x77: {
-        APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
+        APickup2 *pPickup = static_cast<APickup2 *>(&rObject);
         AddLife(pPickup->GetAmount());
         for (TINT i = 0; i <= 3; i++) {
             if (i != m_iPlayerIndex) {
@@ -2309,7 +2309,7 @@ void APlayerEntity::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_
         break;
     }
     case 0x7A: {
-        APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
+        APickup2 *pPickup = static_cast<APickup2 *>(&rObject);
         AddEnergy(pPickup->GetAmount());
         for (TINT i = 0; i <= 3; i++) {
             if (i != m_iPlayerIndex) {
@@ -2320,7 +2320,7 @@ void APlayerEntity::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_
         break;
     }
     case 0x78: {
-        APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
+        APickup2 *pPickup = static_cast<APickup2 *>(&rObject);
         AddEnergy(pPickup->GetAmount());
         for (TINT i = 0; i <= 3; i++) {
             if (i != m_iPlayerIndex) {
@@ -2333,7 +2333,7 @@ void APlayerEntity::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_
     case 0x7C:
     case 0x7D:
     case 0x7E: {
-        APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
+        APickup2 *pPickup = static_cast<APickup2 *>(&rObject);
         ATokenManager *pCounters = ATokenManager::ms_pSingleton;
         ATaggedText *pText = &m_oMessage;
         TINT iPlayer = m_iCharacterId;
@@ -2347,7 +2347,7 @@ void APlayerEntity::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_
         break;
     }
     case 0x82: {
-        APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
+        APickup2 *pPickup = static_cast<APickup2 *>(&rObject);
         ALivesManager *pLives = ALivesManager::ms_pSingleton;
         pLives->AddLives(pPickup->GetAmount());
         AExplosionEffect *pEffect;
@@ -2688,7 +2688,7 @@ void APlayerEntity::DropTokens(ANTWorldEntity *a_pSender)
         pToken->SetMatrix(GetTransform());
         pToken->SetPosition(GetTranslation() + TVector4::VEC_NEGY);
         vOffset = GetRandomThrowVelocity(2, 7.0f, 7.0f, 4);
-        static_cast<APickupSolid *>(pToken)->Throw(static_cast<ANTWorldEntity *>(this), vOffset);
+        static_cast<APickupSolid *>(pToken)->Throw(this, vOffset);
         static_cast<APickupSolid *>(pToken)->StartBlink();
     }
 }
@@ -3501,8 +3501,8 @@ void APlayerEntity::Rumble(TINT a_ia_i1, TINT a_ia_i2, TINT a_ia_i3)
 void APlayerEntity::SpawnAndPossess()
 {
     if (m_pPossessedCharacter == TNULL) {
-        AEnemy *pEnemy = reinterpret_cast<AEnemy *>(AEnemyManager::ms_pSingleton->SpawnEnemy(
-            0, m_vTranslation, g_oIdentityQuat, 0, 0, TNULL, 2, TNULL, 1));
+        AEnemy *pEnemy = AEnemyManager::ms_pSingleton->SpawnEnemy(
+            0, m_vTranslation, g_oIdentityQuat, 0, 0, TNULL, 2, TNULL, 1);
         StartPossession(pEnemy);
         m_iPossessionLocked = 1;
     }

@@ -29,7 +29,6 @@ TDEFINE_CLASS(APropStamper, AWorldPropAnimated, 0x10000, 16);
 extern TPString8 g_strAnimIdle;
 extern TPString8 g_strAnimStamp;
 
-
 APropStamper::APropStamper()
     : m_iStamperState(0),
       m_iStamperType(3),

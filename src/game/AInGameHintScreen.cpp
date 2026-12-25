@@ -7,7 +7,6 @@
 
 extern TCHAR g_apszFrameStyle[];
 
-
 AInGameHintScreen::AInGameHintScreen(AInGameMainMenuState *a_pState)
     : AInGameMessageScreen(a_pState)
 {

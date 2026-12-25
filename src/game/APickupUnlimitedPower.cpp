@@ -23,7 +23,6 @@ extern TPString8 g_strPickupUnlimitedPower;
 extern TPString8 g_strPickupUnlimitedPowerDown;
 extern const TFLOAT g_fTwoPi;
 
-
 // The pickup entity of kind a_iIndex. The caller passes a second, unused
 // argument (0 in r4).
 static ANTWorldEntity *CreateRewardPickup(TINT a_iIndex, TINT)
@@ -87,7 +86,7 @@ ANTWorldEntity *ARewardPickups::TakePickup(TINT a_iIndex)
     for (TINT i = iStart; i < iEnd; i++) {
         if (m_apPickups[i] != TNULL && ((APickup2 *)m_apPickups[i])->m_iPickupState == 1) {
             m_apPickups[i]->SetInHash(TTRUE);
-            ((APickup2 *)m_apPickups[i])->SetVisible(1);
+            m_apPickups[i]->SetVisible(1);
             ((APickup2 *)m_apPickups[i])->Activate();
             ((ATriggerUtil *)&static_cast<AWorldPropStatic *>(m_apPickups[i])->m_oList)->ClearTargets();
             return m_apPickups[i];
@@ -168,7 +167,7 @@ void APickupUnlimitedPower::OnVisibilityChanged(TBOOL a_bOn)
         if (a_bOn) {
             for (TINT i = 0; i < 2; i++) {
                 TPString8 aNames[2] = { g_strPickupUnlimitedPower, g_strPickupUnlimitedPowerDown };
-                m_apEffects[i] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+                m_apEffects[i] = AParticleManager::ms_pSingleton->StartEffect(
                     aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
             }
         } else {
@@ -204,7 +203,7 @@ void APickupUnlimitedPower::SetPickupFrozen(TINT a_iFrozen)
             for (TINT i = 0; i < 2; i++) {
                 if (m_apEffects[i] == TNULL) {
                     TPString8 aNames[2] = { g_strPickupUnlimitedPower, g_strPickupUnlimitedPowerDown };
-                    m_apEffects[i] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+                    m_apEffects[i] = AParticleManager::ms_pSingleton->StartEffect(
                         aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
                 }
             }
@@ -220,7 +219,7 @@ void APickupUnlimitedPower::Activate()
     if (m_ucEntityBits & 0x10) {
         for (TINT i = 0; i < 2; i++) {
             TPString8 aNames[2] = { g_strPickupUnlimitedPower, g_strPickupUnlimitedPowerDown };
-            m_apEffects[i] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+            m_apEffects[i] = AParticleManager::ms_pSingleton->StartEffect(
                 aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
         }
     }

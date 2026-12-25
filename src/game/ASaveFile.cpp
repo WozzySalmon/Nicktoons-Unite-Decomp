@@ -40,7 +40,7 @@ void ASaveFileData::Init()
 
 void ASaveFile::InitData()
 {
-    ((ASaveFileData *)m_pSaveData)->Init();
+    m_pSaveData->Init();
 }
 
 void ASaveFile::InitHeader()
@@ -86,7 +86,6 @@ void ASaveFile::CopyFrom(ASaveFile *a_pOther)
 {
     TUtil::MemCopy(m_pData, a_pOther->m_pData, m_uiSize);
 }
-
 
 void AGameSettings::SetDefaults()
 {

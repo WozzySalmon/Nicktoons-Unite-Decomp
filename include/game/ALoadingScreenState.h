@@ -24,7 +24,6 @@ class T2GUIFont;
 
 // The 0x568-byte world (ALevelWorld) is in game/ALevelWorld.h.
 
-
 // The texture record manager (AApplication.cpp's ATextureLibraryManager, 0x1C bytes).
 // TSingleton is its base (the empty base takes the first 4 bytes): the
 // constructor stores the singleton before the lists are set up.

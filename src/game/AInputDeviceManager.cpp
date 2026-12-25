@@ -268,7 +268,7 @@ TINT AInputDeviceManager::CountControllers()
     TINT iCount = 0;
     TInputDevice *pDevice;
     while ((pDevice = pInterface->GetDeviceByIndex(pClass, i++)) != TNULL) {
-        if (static_cast<TInputGCDeviceController *>(pDevice)->IsEnabled())
+        if (pDevice->IsEnabled())
             iCount++;
     }
     return iCount;

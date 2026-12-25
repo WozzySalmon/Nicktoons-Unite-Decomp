@@ -73,7 +73,7 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
 
     TVector4 vDirection;
     TVector4 vPosition;
-    AParticleEmitStrategy *pStrategy = (AParticleEmitStrategy *)m_pData->m_pType->m_pEmitStrategy;
+    AParticleEmitStrategy *pStrategy = m_pData->m_pType->m_pEmitStrategy;
     if (pStrategy) {
         pStrategy->PickDirectionAndPosition(this, &vDirection, &vPosition);
     } else {
@@ -243,7 +243,7 @@ TINT AParticleEmitterQuad::GetParticleCorners(AParticle *a_pParticle, void *a_pU
             a_rB.AsVector3().RotateZ(vRotation.z);
             a_rD.AsVector3().RotateZ(vRotation.z);
         }
-        TMatrix44 *pMatrix = (TMatrix44 *)a_pParticle->m_pMatrix;
+        TMatrix44 *pMatrix = a_pParticle->m_pMatrix;
         pMatrix->GetTranslation() = vPosition;
         TMatrix44::TransformVector(a_rA.AsVector3(), *pMatrix, a_rA.AsVector3());
         TMatrix44::TransformVector(a_rC.AsVector3(), *pMatrix, a_rC.AsVector3());

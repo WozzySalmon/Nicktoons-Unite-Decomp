@@ -53,7 +53,7 @@ void AAINodeHash::Hash(AAINode *a_pNode)
     if (m_oFreeRefs.IsEmpty())
         AddFreeRefs();
 
-    HashRef *pRef = static_cast<HashRef *>(m_oFreeRefs.PopBack());
+    HashRef *pRef = m_oFreeRefs.PopBack();
     pRef->m_pNode = a_pNode;
     m_aBuckets[iX & (BUCKETS_DIV - 1)][iY & (BUCKETS_DIV - 1)].PushBack(pRef);
 }

@@ -27,7 +27,6 @@ public:
     // constant is the first float in this unit's .rodata.
     TFLOAT UnkStripped1() TSTRIPPED;
 
-
     AKeyframedValue m_oGrowScale; // 0x100
     AKeyframedValue m_oOpacity; // 0x144
     TINT m_iActive;         // 0x188: whether the crystal is active

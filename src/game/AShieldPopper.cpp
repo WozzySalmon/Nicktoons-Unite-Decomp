@@ -47,7 +47,7 @@ void AShieldPopper::Raise()
     }
 
     TVector4 oVec;
-    ((APlayerEntity *)m_pProtected)->GetPosition(oVec);
+    m_pProtected->GetPosition(oVec);
     SetPosition(oVec);
     m_pModel168->SetVisible(1);
     SetInHash(1);

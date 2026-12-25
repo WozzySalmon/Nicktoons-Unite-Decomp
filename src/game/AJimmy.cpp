@@ -103,7 +103,6 @@ TPString8Static g_strAmusingAb01 = "amusing_AB01";
 TPString8Static g_strAmusingFg01 = "amusing_FG01";
 TPString8Static g_strSkid = "skid";
 
-
 // ---------------------------------------------------------------------------
 // AJimmy
 // ---------------------------------------------------------------------------
@@ -191,7 +190,7 @@ AAIBehaviour *AJimmy::CreateBehaviour()
     pBehaviour->SetOwner(this);
     pBehaviour->m_pOwner = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.AddComponent(static_cast<TObject *>(pBehaviour));
+    m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -201,7 +200,7 @@ void AJimmy::CreateSchedule()
     pSchedule->SetOwner(this);
     pSchedule->m_pOwner = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.AddComponent(static_cast<TObject *>(pSchedule));
+    m_oComponents.AddComponent(pSchedule);
 }
 
 void AJimmy::CheckLanding()

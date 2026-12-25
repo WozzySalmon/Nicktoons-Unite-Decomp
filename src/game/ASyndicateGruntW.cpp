@@ -11,7 +11,6 @@
 #include "game/ASyndicateGruntW.h"
 #include "game/ASyndicateGruntData.h"
 
-
 TDEFINE_CLASS(ASyndicateGruntW, ASyndicateGrunt, 0x10000, 16);
 
 ASyndicateGruntW::ASyndicateGruntW(TINT a_iGruntType)

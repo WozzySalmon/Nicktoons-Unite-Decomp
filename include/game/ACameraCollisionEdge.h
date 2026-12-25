@@ -26,7 +26,6 @@ class TModel;
 
 // An entry of the collision set: one collision mesh of a model.
 
-
 // ACameraCollisionEdge's filter. It declares no destructor: the one the
 // compiler writes (ACameraCollisionObject::~ACameraCollisionObject, in its vtable lbl_80052B78)
 // only calls the base destructor.
@@ -51,6 +50,5 @@ public:
     ACollisionModelSet *m_pSet;        // 0x10
     ACollisionModelInstance *m_pList;       // 0x14
 };
-
 
 #endif

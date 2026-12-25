@@ -61,7 +61,6 @@ extern const TINT g_uiSolidCollisionFlags;
 
 extern const TFLOAT g_fMaxFloat;
 
-
 extern const TFLOAT g_fTwoPi;
 
 extern TPString8 g_strFlashSparks;
@@ -188,7 +187,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
 {
     TUtil::MemClear(m_apTrails.GetArray(), 8);
     TUtil::MemClear(m_apTrailPoints.GetArray(), 8);
-    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), g_uiSolidCollisionFlags);
+    m_pCollision = new ACollisionObject(this, g_uiSolidCollisionFlags);
 
     TINT iSet;
     {
@@ -257,7 +256,7 @@ void ANTCharEntity::CreateBaseComponents()
 void ANTCharEntity::CreateInputComponent()
 {
     APlayerInputComponent *pInput = (APlayerInputComponent *)APlayerInputComponent::ms_oClass.CreateObject();
-    static_cast<ANTEntityComponent *>(pInput)->SetOwner(this);
+    pInput->SetOwner(this);
     pInput->m_pOwner = this;
     pInput->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pInput);
@@ -1189,7 +1188,7 @@ void ANTCharEntity::AddLife(TINT a_iLife)
 TVector4 ANTCharEntity::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
     if (a_rcVec.y > 0.0f) {
-        ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(a_pMotor->m_pOwner);
+        ANTWorldEntity *pOwner = a_pMotor->m_pOwner;
         TVector4 vDir = pOwner->GetTranslation() - GetTranslation();
         vDir.NormaliseXZ();
         return vDir;
@@ -1419,7 +1418,7 @@ void ANTCharEntity::UpdateTrail(TINT a_iIndex, TFLOAT a_fDeltaTime)
         return;
     pState->m_fTimer = g_aTrailTimes[a_iIndex][0];
     TINT iCount = 0;
-    AWeaponTrail *pNode = static_cast<AWeaponTrail *>(m_apTrailPoints[a_iIndex]->PopBack());
+    AWeaponTrail *pNode = m_apTrailPoints[a_iIndex]->PopBack();
     pNode->m_vPosition = m_vTranslation;
     pNode->m_fTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
     pNode->InsertAfter(&m_apTrailPoints[a_iIndex]->m_oRoot);

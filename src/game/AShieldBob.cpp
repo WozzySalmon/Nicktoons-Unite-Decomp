@@ -40,7 +40,6 @@ AShieldBob::AShieldBob(void *a_pOwner)
     m_iHumCue = 0x4A;
 }
 
-
 AShieldBob::~AShieldBob()
 {
     AShieldEffect **pp = m_apEffects;
@@ -74,7 +73,6 @@ void AShieldBob::Raise()
         m_pParticleEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strBubblesShield);
 }
 
-
 void AShieldBob::Lower()
 {
     if (m_iShieldUp != 0) {
@@ -92,7 +90,7 @@ void AShieldBob::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iShieldUp == 0)
         return;
-    SetPosition(((ANTWorldEntity *)m_pProtected)->m_vTranslation);
+    SetPosition(m_pProtected->m_vTranslation);
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
     m_fGlowPhase += a_fDeltaTime;
     if (m_fGlowPhase >= 6.0f)
@@ -131,7 +129,6 @@ void AShieldBob::Tick(TFLOAT a_fDeltaTime)
     }
     UpdateHumSound();
 }
-
 
 TFLOAT AShieldBob::GetGlowOpacity()
 {

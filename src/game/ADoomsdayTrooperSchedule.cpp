@@ -82,7 +82,7 @@ TBOOL ADoomsdayTrooperSchedule::StartTask(TINT a_iTask)
         ADoomsdayTrooper *pEnemy = (ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10);
         pEnemy->SetDashing(1);
         (static_cast<AEnemyBehaviour *>(m_pBehaviour))->FaceSelectedEnemy(0);
-        return (static_cast<AEnemyBehaviour *>(m_pBehaviour))->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x2C);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x2C);
     }
     case 0x2D:
     case 0x2E:
@@ -92,27 +92,27 @@ TBOOL ADoomsdayTrooperSchedule::StartTask(TINT a_iTask)
     case 0x33:
     case 0x35:
     case 0x36:
-        return (static_cast<AEnemyBehaviour *>(m_pBehaviour))->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, a_iTask);
+        return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, a_iTask);
     case 0x34: {
         // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
         if (((ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10))->IsTrooperShieldUp() != 0) {
             m_pManager->ExpireTask();
             return TTRUE;
         }
-        void *pTarget = (static_cast<AEnemyBehaviour *>(m_pBehaviour))->GetSelectedEnemy();
+        void *pTarget = m_pBehaviour->GetSelectedEnemy();
         if (pTarget != TNULL) {
-            TFLOAT fTime = (m_pOwner)->m_fEntityRadius + (static_cast<ANTWorldEntity *>(pTarget))->m_fEntityRadius;
+            TFLOAT fTime = m_pOwner->m_fEntityRadius + (static_cast<ANTWorldEntity *>(pTarget))->m_fEntityRadius;
             TVector4 vPoint;
-            AEnemyBehaviour *pBehaviour = static_cast<AEnemyBehaviour *>(GetEnemyBehaviour());
+            AEnemyBehaviour *pBehaviour = GetEnemyBehaviour();
             if (pBehaviour->FindPointAroundTarget(&vPoint, fTime, -1, 0, 1, 1, 1))
-                return (static_cast<AEnemyBehaviour *>(m_pBehaviour))->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x34);
+                return m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1, 0x34);
         }
         return TFALSE;
     }
     case 0x1F:
         return AEnemySchedule::StartTask(0x1F);
     case 0x1A:
-        if ((static_cast<AEnemyBehaviour *>(m_pBehaviour))->GetSelectedEnemy() != TNULL)
+        if (m_pBehaviour->GetSelectedEnemy() != TNULL)
             return AEnemySchedule::StartTask(0x1A);
         return TFALSE;
     default:
@@ -136,7 +136,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
             return;
         case 0:
         default:
-            if ((TUINT)((static_cast<AAINavigator *>(m_pNavigator))->GetState() - 1) <= 1U)
+            if ((TUINT)(m_pNavigator->GetState() - 1) <= 1U)
                 UpdateMoveTask(a_fDeltaTime);
             if (IsTaskTimeUp() != 0)
                 OnTaskFinished(a_iTask, 0);
@@ -144,7 +144,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
         }
     }
     case 0x2D:
-        if (IsTaskTimeUp() != 0 || (m_pOwner)->GetState() == 2)
+        if (IsTaskTimeUp() != 0 || m_pOwner->GetState() == 2)
             OnTaskFinished(0x2D, 0);
         return;
     case 0x34:
@@ -155,8 +155,8 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
         }
         if (!((static_cast<AEnemyBehaviour *>(m_pBehaviour))->GetSelectedEnemyDistanceSq() >
               g_pDoomsdayTrooperData->m_pRanges->m_fChargeMaxDistance * g_pDoomsdayTrooperData->m_pRanges->m_fChargeMaxDistance))
-            (static_cast<AAINavigator *>(m_pNavigator))->Stop(1);
-        if ((TUINT)((static_cast<AAINavigator *>(m_pNavigator))->GetState() - 1) <= 1U)
+            m_pNavigator->Stop(1);
+        if ((TUINT)(m_pNavigator->GetState() - 1) <= 1U)
             UpdateMoveTask(a_fDeltaTime);
         return;
     case 9:
@@ -207,12 +207,12 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
 void ADoomsdayTrooperSchedule::OnTaskFailed(TINT a_iTask)
 {
     if (a_iTask == 0x1D) {
-        (static_cast<AAINavigator *>(m_pNavigator))->Stop(1);
+        m_pNavigator->Stop(1);
         OnTaskFinished(0x1D, 0);
         return;
     }
     if (a_iTask == 0x2C) {
-        (static_cast<AAINavigator *>(m_pNavigator))->Stop(1);
+        m_pNavigator->Stop(1);
         // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
         ((ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10))->SetDashing(0);
     }
@@ -228,7 +228,7 @@ void ADoomsdayTrooperSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
     case 0x2C: {
         ADoomsdayTrooper *pTarget = m_pOwner != TNULL ? pEnemy : TNULL;
         pTarget->SetDashing(0);
-        AGndMotorComponent *pMotor = ((ANTWorldEntity *)pThis->m_pOwner)->FindComponent<AGndMotorComponent>();
+        AGndMotorComponent *pMotor = pThis->m_pOwner->FindComponent<AGndMotorComponent>();
         pMotor->SetGroundFriction(10.0f);
         break;
     }

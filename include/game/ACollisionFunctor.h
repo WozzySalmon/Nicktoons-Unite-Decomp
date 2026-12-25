@@ -5,7 +5,6 @@
 
 class TPString8;
 
-
 // The base of the collision callbacks (OpenToshi's ACollisionFunctor): seven
 // slots. The functions a callback doesn't override belong to
 // game/ACollisionModelInstance.cpp and game/ACollisionFunctor.cpp; the base's

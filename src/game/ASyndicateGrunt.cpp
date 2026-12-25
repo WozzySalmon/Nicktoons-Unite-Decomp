@@ -62,7 +62,6 @@
 #include "game/AJackFentonBehaviour.h"
 #include "game/ADizzyStars.h"
 
-
 // The pooled names built by this unit's static initialiser, in their order.
 static TPString8Static s_strGruntgSG = "gruntg";
 static TPString8Static s_strGruntwSG = "gruntw";
@@ -146,10 +145,10 @@ AAIBehaviour *ASyndicateGrunt::CreateBehaviour()
 {
     ASyndicateGruntBehaviour *pBehaviour = (ASyndicateGruntBehaviour *)
         ASyndicateGruntBehaviour::ms_oClass.CreateObject();
-    pBehaviour->SetOwner(static_cast<ANTWorldEntity *>(this));
-    pBehaviour->m_pOwner = static_cast<ANTWorldEntity *>(this);
-    pBehaviour->GetListNode()->InsertAfter(&static_cast<ANTWorldEntity *>(this)->m_oComponentList.m_oRoot);
-    ((AEntityComponentList *)&(static_cast<ANTWorldEntity *>(this)->m_oComponents.m_pMotor))->AddComponent(pBehaviour);
+    pBehaviour->SetOwner(this);
+    pBehaviour->m_pOwner = this;
+    pBehaviour->GetListNode()->InsertAfter(&m_oComponentList.m_oRoot);
+    ((AEntityComponentList *)&(m_oComponents.m_pMotor))->AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -157,9 +156,9 @@ void ASyndicateGrunt::CreateSchedule()
 {
     ASyndicateGruntSchedule *pSchedule = (ASyndicateGruntSchedule *)
         ASyndicateGruntSchedule::ms_oClass.CreateObject();
-    pSchedule->SetOwner(static_cast<ANTWorldEntity *>(this));
-    pSchedule->m_pOwner = static_cast<ANTWorldEntity *>(this);
-    pSchedule->GetListNode()->InsertAfter(&static_cast<ANTWorldEntity *>(this)->m_oComponentList.m_oRoot);
+    pSchedule->SetOwner(this);
+    pSchedule->m_pOwner = this;
+    pSchedule->GetListNode()->InsertAfter(&m_oComponentList.m_oRoot);
     ((AEntityComponentList *)&(static_cast<ANTWorldEntity *>(this)->m_oComponents.m_pMotor))->AddComponent(pSchedule);
 }
 
@@ -236,20 +235,20 @@ void ASyndicateGrunt::OnDeath()
 
 void ASyndicateGrunt::StartKnockback1()
 {
-    ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pEntity = this;
     if (pEntity->m_iPossessed == 1) {
         SetState(3, -1.0f);
         return;
     }
     if (IsKnockedDown() == 1)
-        static_cast<ANTWorldEntity *>(this)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x17);
+        FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x17);
     else
-        static_cast<ANTWorldEntity *>(this)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x26);
+        FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x26);
 }
 
 void ASyndicateGrunt::StartHitCooldown()
 {
-    TFLOAT *pf = &static_cast<ANTCharEntity *>(this)->m_fHitCooldown;
+    TFLOAT *pf = &m_fHitCooldown;
     switch (m_iGruntType) {
     case 0: *pf = g_pGruntData->m_pAttack->m_fHitCooldown; return;
     case 2: *pf = g_pGruntData->m_pAttack->m_fUnk10; return;
@@ -428,12 +427,12 @@ void ASyndicateGrunt::SetState(TINT a_iState, TFLOAT a_fTime)
 
 void ASyndicateGrunt::StartKnockback3(const TVector4 &a_rcDirection)
 {
-    ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pEntity = this;
     if (pEntity->m_iPossessed == 1) {
         SetState(0xB, -1.0f);
         return;
     }
-    ((ANTWorldEntity *)pEntity)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x27);
+    pEntity->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x27);
 }
 
 void ASyndicateGrunt::StartKnockback2(const TVector4 &a_rcDirection)
@@ -443,7 +442,7 @@ void ASyndicateGrunt::StartKnockback2(const TVector4 &a_rcDirection)
         SetState(0x81, -1.0f);
         return;
     }
-    ((ANTWorldEntity *)pEntity)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x26);
+    pEntity->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x26);
 }
 
 void ASyndicateGrunt::PossessedAttack()

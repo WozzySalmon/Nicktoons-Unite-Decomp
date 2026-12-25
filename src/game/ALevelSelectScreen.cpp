@@ -303,7 +303,6 @@ void ALevelSelectScreen::CreateArrows()
     m_apArrows[1]->m_oTransform.Scale(1.0f, AHudData::ms_pSingleton->m_pMenu->m_fArrowScale);
 }
 
-
 void ALevelSelectScreen::DeleteArrows()
 {
     for (TINT i = 0; i < 2; i++) {

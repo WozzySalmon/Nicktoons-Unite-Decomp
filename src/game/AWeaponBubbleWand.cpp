@@ -115,8 +115,8 @@ void AWeaponBubbleWand::SetVisible(TBOOL a_bVisible)
     AWeapon::SetVisible(a_bVisible);
     if (a_bVisible) {
         if (!m_pEffect)
-            m_pEffect = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(
-                g_strBubbleTrail, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 0));
+            m_pEffect = AParticleManager::ms_pSingleton->StartEffect(
+                g_strBubbleTrail, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 0);
     }
     else if (m_pEffect) {
         m_pEffect->StopEmitting(0, 1);

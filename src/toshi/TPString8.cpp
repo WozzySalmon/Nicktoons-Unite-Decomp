@@ -179,7 +179,7 @@ void TPString8Initialiser::Deinitialise(TPString8Pool *a_pPool)
     TINT i;
     for (i = 0; i < m_iCount; i++) {
         a_pPool->Unk7F29E6BC(m_pStrings[i].m_pString8);
-        *m_pStrings[i].m_pString8 = TPString8((TPooledString8 *)TNULL);
+        *m_pStrings[i].m_pString8 = TPString8(TNULL);
     }
     if (m_bCanReinitialise) {
         for (i = 0; i < m_iCount; i++)

@@ -5,7 +5,6 @@
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
 
-
 TUnk8012EF50::TUnk8012EF50()
 {
     m_iUnk00 = 0;

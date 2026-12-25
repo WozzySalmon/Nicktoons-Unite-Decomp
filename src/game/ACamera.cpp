@@ -21,7 +21,6 @@ TFLOAT g_fDefaultFOV = DegToRad(60.0f);
 TVector4 s_afCameraTuning(1339.0f, -10.0f, 1495.0f, 1.0f);
 TVector4 s_oCameraDirection(0.0f, -1.0f, 0.0f, 1.0f);
 
-
 ACamera::ACamera()
 {
 }
@@ -34,7 +33,6 @@ TFLOAT ACamera::UnkStripped0()
 ACamera::~ACamera()
 {
 }
-
 
 void ACamera::LookAtPoint(const TVector4 &a_rcEye, const TVector4 &a_rcTarget)
 {

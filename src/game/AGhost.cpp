@@ -46,7 +46,6 @@
 #include "game/AGhostPirateSchedule.h"
 #include "game/ADefaultCollisionFlags.h"
 #include "game/ACollisionObject.h"
-#include "game/AGndMotorComponent.h"
 #include "toshi/TMathFunctions.h"
 #include "game/AAttackTables.h"
 
@@ -84,8 +83,6 @@ TDEFINE_CLASS_NORUNTIME(AGhost, AEnemy, 0x10000, 1);
 // Functions of other units.
 extern const TFLOAT g_fProbeSkin;
 
-#define GHOST_CHAR (static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this)))
-
 AGhost::AGhost(const TPString8 &a_rName)
     : AEnemy(a_rName), m_pWeapon(TNULL), m_iUnk408(0), m_iUnk40C(1), m_iUnk410(1), m_iCanPossess(1),
       m_iWeaponBone2(-1), m_uiRibbonColour(0), m_fRibbonScale(0.0f), m_iFloatStep(-1), m_iUnk434(0),
@@ -101,7 +98,7 @@ AGhost::~AGhost()
 
 void AGhost::CreateComponents()
 {
-    ANTCharEntity *pChar = GHOST_CHAR;
+    ANTCharEntity *pChar = this;
 
     pChar->CreateBaseComponents();
     pChar->CreateAIComponents();
@@ -110,34 +107,34 @@ void AGhost::CreateComponents()
 
 void AGhost::ResetGhost()
 {
-    ANTCharEntity *pChar = GHOST_CHAR;
-    GHOST_CHAR->SetVisible(1);
+    ANTCharEntity *pChar = this;
+    SetVisible(1);
     pChar->SetPlayerControlled(0);
     SetGhostState(0);
     pChar->m_fSpeed = AGhostData::ms_pSingleton->m_pTuning->m_fUnk4;
     pChar->m_fMoveSpeed = AGhostData::ms_pSingleton->m_pTuning->m_fUnk8;
-    GHOST_CHAR->SetHalfSize(TVector4(0.35f, 0.85f, 0.35f, 1.0f));
+    SetHalfSize(TVector4(0.35f, 0.85f, 0.35f, 1.0f));
     m_fPossessRange = 0.3f;
-    GHOST_CHAR->FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
+    FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
 
-    ANTCharEntity *pOwner = GHOST_CHAR;
+    ANTCharEntity *pOwner = this;
     m_pDizzyStars = new ADizzyStars(pOwner, -0.4f);
     TINT iUnk = AGhostData::ms_pSingleton->m_pTuning->m_iHealth;
     pOwner->m_iMaxHealth = iUnk;
-    GHOST_CHAR->m_iHealth = iUnk;
+    m_iHealth = iUnk;
     m_vPushDirection = TVector4::VEC_ZERO;
     {
         TRef<AModelInstance> oModel(pOwner->m_pAnimatable->GetModelRef());
         oModel->SetPhase1();
     }
-    GHOST_CHAR->ShowPhased(1);
-    AShadowManager::ms_pSingleton->AddShadow(GHOST_CHAR, 0.85f);
-    GHOST_CHAR->FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
+    ShowPhased(1);
+    AShadowManager::ms_pSingleton->AddShadow(this, 0.85f);
+    FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
 }
 
 AAIBehaviour *AGhost::CreateBehaviour()
 {
-    ANTCharEntity *pChar = GHOST_CHAR;
+    ANTCharEntity *pChar = this;
     AGhostBehaviour *pBehaviour =
         static_cast<AGhostBehaviour *>(AGhostBehaviour::ms_oClass.CreateObject());
 
@@ -150,7 +147,7 @@ AAIBehaviour *AGhost::CreateBehaviour()
 
 void AGhost::CreateSchedule()
 {
-    ANTCharEntity *pChar = GHOST_CHAR;
+    ANTCharEntity *pChar = this;
     AGhostSchedule *pSchedule =
         (AGhostSchedule *)AGhostSchedule::ms_oClass.CreateObject();
 
@@ -182,8 +179,8 @@ void AGhost::Reset(TINT a_iOpaque)
 void AGhost::Tick(TFLOAT a_fDeltaTime)
 {
     AEnemy::Tick(a_fDeltaTime);
-    ANTCharEntity *pChar = GHOST_CHAR;
-    if (pChar->m_iPossessed != 0 && m_iGhostState == 3 && GHOST_CHAR->GetState() != 0x32 && m_fChargeTime > 0.0f) {
+    ANTCharEntity *pChar = this;
+    if (pChar->m_iPossessed != 0 && m_iGhostState == 3 && GetState() != 0x32 && m_fChargeTime > 0.0f) {
         m_fChargeTime -= a_fDeltaTime;
         if (m_fChargeTime <= 0.0f)
             SetGhostState(0);
@@ -192,13 +189,13 @@ void AGhost::Tick(TFLOAT a_fDeltaTime)
         m_fHitCountTime -= a_fDeltaTime;
         if (m_fHitCountTime <= 0.0f) {
             m_iHitCount = 0;
-            static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->ResetTaskHistory();
+            static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))->ResetTaskHistory();
         }
     }
     switch (m_iGhostState) {
     case 5:
     case 6:
-        GHOST_CHAR->SetPosition(((ANTWorldEntity *)static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->m_pPossessTarget)->m_vTranslation);
+        SetPosition((static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))->m_pPossessTarget)->m_vTranslation);
         return;
     case 2:
         if (m_iFloatStep == 1) {
@@ -211,7 +208,7 @@ void AGhost::Tick(TFLOAT a_fDeltaTime)
         }
         break;
     }
-    switch (GHOST_CHAR->GetState()) {
+    switch (GetState()) {
     case 0x81:
     case 0x82:
         UpdateGetUp();
@@ -222,8 +219,8 @@ void AGhost::Tick(TFLOAT a_fDeltaTime)
 void AGhost::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPosition)
 {
     TObject &rObject = *static_cast<TObject *>(a_pSender);
-    ANTCharEntity *pChar = GHOST_CHAR;
-    if (GHOST_CHAR->GetState() == 0x83 || m_iGhostState == 5 || m_iGhostState == 6)
+    ANTCharEntity *pChar = this;
+    if (GetState() == 0x83 || m_iGhostState == 5 || m_iGhostState == 6)
         return;
 
     switch (a_iMessage) {
@@ -273,7 +270,7 @@ TINT AGhost::CanBePossessed()
 {
     TINT iResult = 0;
     if (AEnemy::CanBePossessed() != 0) {
-        AGhostBehaviour *pBehaviour2 = static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour));
+        AGhostBehaviour *pBehaviour2 = static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour));
         iResult = (pBehaviour2->m_pPossessTarget == TNULL);
     }
     return iResult;
@@ -281,14 +278,14 @@ TINT AGhost::CanBePossessed()
 
 void AGhost::OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iAttack)
 {
-    if (GHOST_CHAR->GetState() == 3 && m_iGhostState != 1) {
+    if (GetState() == 3 && m_iGhostState != 1) {
         TVector4 vFacing = a_pEntity->GetFacing();
-        TVector4 vToGhost = GHOST_CHAR->GetTranslation() - a_pEntity->GetTranslation();
+        TVector4 vToGhost = GetTranslation() - a_pEntity->GetTranslation();
         if (TMath::Abs(vFacing.GetAngleBetweenVector(vToGhost)) < 0.25f) {
-            TVector4 vAway = a_pEntity->GetTranslation() - GHOST_CHAR->GetTranslation();
+            TVector4 vAway = a_pEntity->GetTranslation() - GetTranslation();
             vAway.NormaliseXZ();
-            GHOST_CHAR->m_oComponents.m_pMotor->SetFacing(vAway);
-            GHOST_CHAR->FindComponent<AGhostSchedule>()->StartSchedule(0x32);
+            m_oComponents.m_pMotor->SetFacing(vAway);
+            FindComponent<AGhostSchedule>()->StartSchedule(0x32);
         }
     }
 }
@@ -306,20 +303,20 @@ void AGhost::OnPossessedHit(void *a_pAttacker, TINT a_iAttack, const TVector4 *a
 {
     if (GetGhostState() == 5 || GetGhostState() == 6) {
         {
-            ANTCharEntity *pChar = GHOST_CHAR;
+            ANTCharEntity *pChar = this;
             TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
             oModel->SetOpacity(1.0f);
         }
-        ANTCharEntity *pChar = GHOST_CHAR;
+        ANTCharEntity *pChar = this;
         if (m_pWeapon != TNULL) {
             m_pWeapon->SetVisible(1);
             m_pWeapon->GetModel()->SetOpacity(1.0f);
         }
         SetGhostState(3);
-        GHOST_CHAR->SetVisible(1);
+        SetVisible(1);
         for (TUINT i = 0; i <= 3; i++)
             APlayerManager::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->ResetComponent();
-        AEntityComponentList &rComponents = GHOST_CHAR->m_oComponents;
+        AEntityComponentList &rComponents = m_oComponents;
 
         AGhostBehaviour *pBehaviour =
             static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(rComponents.m_pBehaviour));
@@ -327,10 +324,10 @@ void AGhost::OnPossessedHit(void *a_pAttacker, TINT a_iAttack, const TVector4 *a
         m_vPushDirection = TVector4::VEC_ZERO;
 
         if (a_pPosition != TNULL) {
-            TVector4 vDirection = *a_pPosition - GHOST_CHAR->GetTranslation();
+            TVector4 vDirection = *a_pPosition - GetTranslation();
             vDirection.NormaliseXZ();
-            GHOST_CHAR->m_oComponents.m_pMotor->SetFacing(vDirection);
-            m_vPushDirection = GHOST_CHAR->GetTranslation() - *a_pPosition;
+            m_oComponents.m_pMotor->SetFacing(vDirection);
+            m_vPushDirection = GetTranslation() - *a_pPosition;
             m_vPushDirection.y = 0.0f;
             m_vPushDirection.NormaliseXZ();
         }
@@ -350,25 +347,25 @@ void AGhost::OnDeath()
 {
     SetStunEffect(0);
     SetGhostState(7);
-    static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->ReleaseTarget();
+    static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))->ReleaseTarget();
     AEnemy::OnDeath();
 }
 
 void AGhost::Die()
 {
-    GHOST_CHAR->FindComponent<AGhostSchedule>()->StartSchedule(0x38);
+    FindComponent<AGhostSchedule>()->StartSchedule(0x38);
 }
 
 void AGhost::SetFloating(TINT a_iUnk)
 {
     if (a_iUnk) {
         m_iFloatStep = 0;
-        GHOST_CHAR->m_oComponents.m_pMotor->StopImmediate();
+        m_oComponents.m_pMotor->StopImmediate();
     } else {
         m_iFloatStep = -1;
-        ANTCharEntity *pChar = GHOST_CHAR;
+        ANTCharEntity *pChar = this;
         pChar->m_iMoveProbeFlags = 1;
-        GHOST_CHAR->m_oEntityFlags.Set(0, TTRUE);
+        m_oEntityFlags.Set(0, TTRUE);
         pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags;
         // The flags are stored in each branch: the two stores are merged
         // only after scheduling, so the motor load after them is free to
@@ -377,28 +374,28 @@ void AGhost::SetFloating(TINT a_iUnk)
             pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x108;
         else
             pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0xA;
-        ANTCharEntity *pOwner = GHOST_CHAR;
-        GHOST_CHAR->m_oComponents.m_pMotor->SetMaxSpeed(pOwner->m_fMoveSpeed * pOwner->m_fSpeedBoost + pOwner->m_fMoveSpeed);
-        GHOST_CHAR->m_oComponents.m_pMotor->StopImmediate();
-        AGndMotorComponent *pMotor = (AGndMotorComponent *)GHOST_CHAR->m_oComponents.m_pMotor;
+        ANTCharEntity *pOwner = this;
+        m_oComponents.m_pMotor->SetMaxSpeed(pOwner->m_fMoveSpeed * pOwner->m_fSpeedBoost + pOwner->m_fMoveSpeed);
+        m_oComponents.m_pMotor->StopImmediate();
+        AGndMotorComponent *pMotor = (AGndMotorComponent *)m_oComponents.m_pMotor;
         pMotor->m_fSpeed = pMotor->m_vVelocity.MagnitudeXZ();
     }
 }
 
 void AGhost::UpdateDashVelocity(TFLOAT a_fDeltaTime)
 {
-    const TVector4 &rDirection = GHOST_CHAR->GetFacing();
+    const TVector4 &rDirection = GetFacing();
     TVector4 vVelocity;
-    GHOST_CHAR->m_oComponents.m_pMotor->GetVelocity(vVelocity);
+    m_oComponents.m_pMotor->GetVelocity(vVelocity);
     vVelocity.x = rDirection.x * m_fPushSpeed;
     vVelocity.z = rDirection.z * m_fPushSpeed;
-    GHOST_CHAR->m_oComponents.m_pMotor->SetVelocity(vVelocity);
+    m_oComponents.m_pMotor->SetVelocity(vVelocity);
 }
 
 TFLOAT AGhost::GetFreeDistanceAhead()
 {
     TFLOAT fDistance = 0.0f;
-    TVector4 vDirection = GHOST_CHAR->GetFacing();
+    TVector4 vDirection = GetFacing();
     vDirection.NormaliseXZ();
     AGhostTuning *pTable = AGhostData::ms_pSingleton->m_pAttack;
     TINT iCount = pTable->m_iTries;
@@ -406,8 +403,8 @@ TFLOAT AGhost::GetFreeDistanceAhead()
     TFLOAT fStep = pTable->m_fUnk20;
     for (TINT i = 0; i < iCount; i++) {
         fDistance = fStart - (TFLOAT)i * fStep;
-        AAINavigator *pNavigator = GHOST_CHAR->m_oComponents.GetNavigator();
-        TVector4 vTarget = GHOST_CHAR->GetTranslation() + vDirection * fDistance;
+        AAINavigator *pNavigator = m_oComponents.GetNavigator();
+        TVector4 vTarget = GetTranslation() + vDirection * fDistance;
         if (pNavigator->DestinationValid(vTarget, TNULL))
             break;
     }
@@ -416,14 +413,14 @@ TFLOAT AGhost::GetFreeDistanceAhead()
 
 void AGhost::SetPhased(TINT a_iPhased)
 {
-    GHOST_CHAR->m_oEntityFlags.Set(0, TTRUE);
-    ANTCharEntity *pChar = GHOST_CHAR;
+    m_oEntityFlags.Set(0, TTRUE);
+    ANTCharEntity *pChar = this;
     if (a_iPhased) {
         if (m_pWeapon) {
             m_pWeapon->SetVisible(TTRUE);
             m_pWeapon->SetGhostly(TTRUE);
         }
-        GHOST_CHAR->SetPhasedOut(1);
+        SetPhasedOut(1);
         pChar->m_pCollision->m_iFlags = 0x10;
         pChar->m_iCollisionFlags = 0x50;
     } else {
@@ -431,8 +428,8 @@ void AGhost::SetPhased(TINT a_iPhased)
             m_pWeapon->SetVisible(TTRUE);
             m_pWeapon->SetGhostly(TFALSE);
         }
-        GHOST_CHAR->SetPhasedOut(0);
-        GHOST_CHAR->ShowPhased(0);
+        SetPhasedOut(0);
+        ShowPhased(0);
         pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
         if (pChar->m_iPossessed != 0)
             pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x108;
@@ -443,7 +440,7 @@ void AGhost::SetPhased(TINT a_iPhased)
 
 void AGhost::OnPossessed()
 {
-    ANTCharEntity *pChar = GHOST_CHAR;
+    ANTCharEntity *pChar = this;
 
     if (pChar->m_iPhasedOut != 0)
         m_pCollision->m_iFlags = 0x10;
@@ -457,29 +454,29 @@ void AGhost::SetGhostState(TINT a_iGhostState)
     m_iGhostState = a_iGhostState;
     switch (a_iGhostState) {
     case 0: {
-        ANTCharEntity *pChar = GHOST_CHAR;
+        ANTCharEntity *pChar = this;
         pChar->m_iMoveProbeFlags = 7;
-        GHOST_CHAR->ShowPhased(1);
+        ShowPhased(1);
         SetPhased(1);
         break;
     }
     case 1: {
-        ANTCharEntity *pChar = GHOST_CHAR;
-        GHOST_CHAR->ShowPhased(0);
+        ANTCharEntity *pChar = this;
+        ShowPhased(0);
         pChar->m_iMoveProbeFlags = 1;
         SetPhased(0);
         break;
     }
     case 3: {
-        ANTCharEntity *pChar = GHOST_CHAR;
-        GHOST_CHAR->ShowPhased(0);
+        ANTCharEntity *pChar = this;
+        ShowPhased(0);
         pChar->m_iMoveProbeFlags = 1;
         SetPhased(0);
         break;
     }
     case 2: {
         SetPhased(0);
-        ANTCharEntity *pChar = GHOST_CHAR;
+        ANTCharEntity *pChar = this;
         pChar->m_oEntityFlags.Set(0, TFALSE);
         pChar->m_iMoveProbeFlags = 0xF;
         pChar->m_pCollision->m_iFlags = 0x10;
@@ -487,8 +484,8 @@ void AGhost::SetGhostState(TINT a_iGhostState)
         break;
     }
     case 5: {
-        ANTCharEntity *pChar = GHOST_CHAR;
-        ANTWorldEntity *pTarget = (ANTWorldEntity *)static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->m_pPossessTarget;
+        ANTCharEntity *pChar = this;
+        ANTWorldEntity *pTarget = static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))->m_pPossessTarget;
         AEntityComponentList &rComponents = pTarget->m_oComponents;
         rComponents.m_pMotor->SetMovementLocked(0);
         TClass *pClass = &AZombieBase::ms_oClass;
@@ -502,18 +499,18 @@ void AGhost::SetGhostState(TINT a_iGhostState)
         m_iGhostState = 5;
     case 6: {
         {
-            ANTCharEntity *pChar = GHOST_CHAR;
+            ANTCharEntity *pChar = this;
             TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
             oModel->SetOpacity(1.0f);
         }
-        ANTCharEntity *pChar = GHOST_CHAR;
-        GHOST_CHAR->ShowPhased(0);
+        ANTCharEntity *pChar = this;
+        ShowPhased(0);
         pChar->m_oEntityFlags.Set(0, TTRUE);
         SetPhased(1);
         pChar->m_iMoveProbeFlags = 0xF;
-        static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour)->SetEnabled(0);
+        m_oComponents.m_pBehaviour->SetEnabled(0);
         pChar->m_pAnimatable->KillAllAnimations();
-        GHOST_CHAR->SetVisible(0);
+        SetVisible(0);
         if (m_pWeapon != TNULL)
             m_pWeapon->SetVisible(0);
         for (TUINT i = 0; i <= 3; i++)
@@ -521,9 +518,9 @@ void AGhost::SetGhostState(TINT a_iGhostState)
         break;
     }
     case 7: {
-        ANTCharEntity *pChar = GHOST_CHAR;
-        GHOST_CHAR->SetPhasedOut(0);
-        GHOST_CHAR->ShowPhased(0);
+        ANTCharEntity *pChar = this;
+        SetPhasedOut(0);
+        ShowPhased(0);
         if (m_pWeapon != TNULL) {
             m_pWeapon->SetVisible(1);
             m_pWeapon->SetGhostly(0);
@@ -535,7 +532,7 @@ void AGhost::SetGhostState(TINT a_iGhostState)
 
 TBOOL AGhost::MatchTargetPhase()
 {
-    AEntityComponentList &rComponents = GHOST_CHAR->m_oComponents;
+    AEntityComponentList &rComponents = m_oComponents;
 
     if (rComponents.m_pBehaviour->GetSelectedEnemy() != TNULL) {
         ANTCharEntity *pTarget = static_cast<ANTCharEntity *>(rComponents.m_pBehaviour->GetSelectedEnemy());
@@ -550,9 +547,9 @@ TBOOL AGhost::MatchTargetPhase()
 
 void AGhost::UpdateScale(TFLOAT a_fDeltaTime)
 {
-    GHOST_CHAR->ANTCharEntity::UpdateScale(a_fDeltaTime);
+    ANTCharEntity::UpdateScale(a_fDeltaTime);
     AModelInstance *pModel = m_pWeapon->GetModel();
-    TFLOAT fScale = GHOST_CHAR->m_fCurrentScale;
+    TFLOAT fScale = m_fCurrentScale;
     pModel->m_vScale.Set(fScale, fScale, fScale, 1.0f);
 }
 
@@ -574,13 +571,13 @@ void AGhost::ReleaseFromPoofer()
 // on to the behaviour.
 TBOOL AGhost::AcceptsTarget(ANTWorldEntity *a_pEntity)
 {
-    return static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->SetPossessTarget(a_pEntity);
+    return static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))->SetPossessTarget(a_pEntity);
 }
 
 TBOOL AGhost::SetWeapon(TINT a_iState)
 {
     if (a_iState == 0xE) {
-        ANTCharEntity *pChar = GHOST_CHAR;
+        ANTCharEntity *pChar = this;
         pChar->m_iMoveProbeFlags = GetMoveProbeFlags() | 4;
     }
     m_iWeapon = a_iState;
@@ -644,16 +641,16 @@ void AGhost::PlayStateAnimation(TINT a_iState)
 
 void AGhost::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    if (a_pEvent->m_strName == s_strAGhostSwing.m_oString && GHOST_CHAR->GetPossessed() == 1) {
+    if (a_pEvent->m_strName == s_strAGhostSwing.m_oString && GetPossessed() == 1) {
         m_fChargeTime = AGhostData::ms_pSingleton->m_pTuning->m_fUnk14;
-        GHOST_CHAR->m_oComponents.m_pMotor->SetMovementLocked(0);
-        GHOST_CHAR->SetState(2, -1.0f);
-    } else if (a_pEvent->m_strName == s_strAGhostCharge.m_oString && GHOST_CHAR->GetPossessed() == 1) {
-        GHOST_CHAR->m_oComponents.m_pMotor->SetSteeringEnabled(1);
-        ANTCharEntity *pChar = GHOST_CHAR;
+        m_oComponents.m_pMotor->SetMovementLocked(0);
+        SetState(2, -1.0f);
+    } else if (a_pEvent->m_strName == s_strAGhostCharge.m_oString && GetPossessed() == 1) {
+        m_oComponents.m_pMotor->SetSteeringEnabled(1);
+        ANTCharEntity *pChar = this;
         if (pChar->m_pAnimatable->m_oAnimations.GetMainAnimation() == TNULL) {
             m_fChargeTime = AGhostData::ms_pSingleton->m_pTuning->m_fUnk14;
-            GHOST_CHAR->SetState(2, -1.0f);
+            SetState(2, -1.0f);
         }
     }
     AEnemy::OnAnimationEnd(a_pObject, a_pEvent);
@@ -667,7 +664,7 @@ void AGhost::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreak
         return;
 
     if (pFrame->m_strName == s_strAGhostImpactStart.m_oString) {
-        ANTCharEntity *pChar = GHOST_CHAR;
+        ANTCharEntity *pChar = this;
         if (pChar->m_iWeapon != 0xC || pChar->m_iPossessed == 0)
             return;
 
@@ -676,21 +673,21 @@ void AGhost::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreak
         if (pTarget == TNULL) {
             vDirection = pChar->GetFacing();
         } else {
-            TVector4 vToTarget = pTarget->GetTranslation() - GHOST_CHAR->GetTranslation();
+            TVector4 vToTarget = pTarget->GetTranslation() - GetTranslation();
             vToTarget.NormaliseXZ();
             vDirection = vToTarget;
-            GHOST_CHAR->m_oComponents.m_pMotor->SetFacing(vDirection);
+            m_oComponents.m_pMotor->SetFacing(vDirection);
         }
-        GHOST_CHAR->m_oComponents.m_pMotor->Push(vDirection * 4.0f, 0.85f, -15.0f);
-        GHOST_CHAR->m_oComponents.m_pMotor->SetSteeringEnabled(0);
+        m_oComponents.m_pMotor->Push(vDirection * 4.0f, 0.85f, -15.0f);
+        m_oComponents.m_pMotor->SetSteeringEnabled(0);
     } else if (pFrame->m_strName == s_strAGhostImpactEnd.m_oString) {
     } else if (pFrame->m_strName == s_strAGhostChargeStart.m_oString) {
         SetGhostState(2);
         m_iFloatStep = 1;
         TFLOAT fSpeed = GetFreeDistanceAhead();
-        AGndMotorComponent *pMotor = (AGndMotorComponent *)GHOST_CHAR->m_oComponents.m_pMotor;
+        AGndMotorComponent *pMotor = (AGndMotorComponent *)m_oComponents.m_pMotor;
         pMotor->m_fSpeed = pMotor->m_vVelocity.MagnitudeXZ();
-        ((AGndMotorComponent *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iDashing = 1;
+        ((AGndMotorComponent *)m_oComponents.m_pMotor)->m_iDashing = 1;
         fSpeed *= 1.1764705f;
         TFLOAT fMax = AGhostData::ms_pSingleton->m_pAttack->m_fMaxChargeSpeed;
         TFLOAT fCharge;
@@ -702,16 +699,16 @@ void AGhost::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreak
         MeleeSwing();
     } else if (pFrame->m_strName == s_strAGhostChargeEnd.m_oString) {
         m_iFloatStep = 2;
-        TVector4 vDirection = GHOST_CHAR->GetFacing();
+        TVector4 vDirection = GetFacing();
         vDirection.NormaliseXZ();
-        ((AGndMotorComponent *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iDashing = 0;
-        m_fPushSlowdown = GHOST_CHAR->m_oComponents.m_pMotor->GetCurrentSpeed() * 5.0f;
+        ((AGndMotorComponent *)m_oComponents.m_pMotor)->m_iDashing = 0;
+        m_fPushSlowdown = m_oComponents.m_pMotor->GetCurrentSpeed() * 5.0f;
     } else if (pFrame->m_strName == s_strAGhostTrailStart.m_oString) {
         StartRibbon();
     } else if (pFrame->m_strName == s_strAGhostTrailEnd.m_oString) {
         StopRibbon();
     } else if (pFrame->m_strName == s_strAGhostTrigger.m_oString) {
-        ANTCharEntity *pChar = GHOST_CHAR;
+        ANTCharEntity *pChar = this;
         if (pChar->m_iWeapon == 0xD) {
             TINT iBone = 0x43;
             if (pChar->m_iPossessed != 0)
@@ -727,7 +724,7 @@ void AGhost::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreak
 void AGhost::MeleeSwing()
 {
     TINT iBone = 0x44;
-    ANTCharEntity *pChar = GHOST_CHAR;
+    ANTCharEntity *pChar = this;
     if (pChar->m_iPossessed != 0)
         iBone = 0x32;
 
@@ -737,10 +734,10 @@ void AGhost::MeleeSwing()
         TFLOAT fDistance = 1.5f;
         ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
         ACollisionObject *pHit = pCollision->CollideRaySolidFast(
-            GHOST_CHAR->GetCentre(), pChar->GetFacing(), fDistance, pChar->m_pCollision, TNULL, 0x28, -0xB1, 0x27);
+            GetCentre(), pChar->GetFacing(), fDistance, pChar->m_pCollision, TNULL, 0x28, -0xB1, 0x27);
         if (pHit == TNULL) {
-            TVector4 vEnd = GHOST_CHAR->GetCentre() + pChar->GetFacing() * fDistance;
-            TFLOAT fHeight = 2.0f * (GHOST_CHAR->GetHalfSize()->y + g_fProbeSkin);
+            TVector4 vEnd = GetCentre() + pChar->GetFacing() * fDistance;
+            TFLOAT fHeight = 2.0f * (GetHalfSize()->y + g_fProbeSkin);
             if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vEnd, TVector4::VEC_POSY, fHeight, pChar->m_pCollision,
                                                          TNULL, 0, -0xB1, 0x27) != TNULL)
                 return;
@@ -751,13 +748,13 @@ void AGhost::MeleeSwing()
 
 void AGhost::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iAttack)
 {
-    if (GHOST_CHAR->m_iPossessed == 0 && a_pEntity != TNULL) {
+    if (m_iPossessed == 0 && a_pEntity != TNULL) {
         TClass *pClass = &APlayerEntity::ms_oClass;
         if (!a_pEntity->GetClass()->IsA(pClass) || a_iAttack != 0x44)
             return;
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(a_pEntity);
         if (pPlayer->IsShieldUp() || pPlayer->IsGuarded())
-            GHOST_CHAR->FindComponent<AAISchedule>()->StartSchedule(0x36);
+            FindComponent<AAISchedule>()->StartSchedule(0x36);
     }
 }
 
@@ -766,7 +763,7 @@ void AGhost::PossessedAttack()
     if (m_iGhostState != 3)
         SetGhostState(3);
 
-    ANTCharEntity *pChar = GHOST_CHAR;
+    ANTCharEntity *pChar = this;
     SetWeapon(0xD);
     SetState(0x32, -1.0f);
 
@@ -779,7 +776,7 @@ void AGhost::PossessedAttack()
         if (pFound[i].m_pEntity->GetClass()->IsA(&AEnemy::ms_oClass))
             m_pAttackTarget = pFound[i].m_pEntity;
     }
-    GHOST_CHAR->TurnTowardsTarget();
+    TurnTowardsTarget();
 }
 
 void AGhost::PossessedChargeAttack(TINT a_iPressed)
@@ -868,7 +865,7 @@ inline TINT AGhost::CanBeControlled() { return 1; }
 
 inline void AGhost::StartHitCooldown()
 {
-    ANTCharEntity *pChar = GHOST_CHAR;
+    ANTCharEntity *pChar = this;
 
     pChar->m_fHitCooldown = AGhostData::ms_pSingleton->m_pTuning->m_fUnk18;
 }
@@ -878,6 +875,6 @@ inline TFLOAT AGhost::GetDeceleration()
     TFLOAT fResult = m_fPushSlowdown;
 
     if (fResult == 0.0f)
-        fResult = GHOST_CHAR->ANTCharEntity::GetDeceleration();
+        fResult = ANTCharEntity::GetDeceleration();
     return fResult;
 }

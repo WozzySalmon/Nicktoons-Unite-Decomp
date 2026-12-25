@@ -71,11 +71,11 @@ T2GenericDList::Node *ADannyBehaviour::FindBestEnemy()
     T2DList<AAIEnemyNode>::Iterator end = pList->End();
     while (it != end) {
         TClass *pClass = &ANTCharEntity::ms_oClass;
-        if (((ANTCharEntity *)m_pOwner)->GetClass()->IsA(pClass)
+        if (m_pOwner->GetClass()->IsA(pClass)
             && ((AAIEnemyNode *)it.m_pNode)->m_pEnemy->GetClass()->IsA(pClass)
             && (((ANTCharEntity *)m_pOwner)->GetPhasedOut() == ((AAIEnemyNode *)it.m_pNode)->m_pEnemy->GetPhasedOut()
                 || ((ANTCharEntity *)m_pOwner)->m_iWeapon == 3)) {
-            TFLOAT fDist = TVector4::DistanceSq(((ANTCharEntity *)m_pOwner)->m_vTranslation,
+            TFLOAT fDist = TVector4::DistanceSq(m_pOwner->m_vTranslation,
                                                 ((AAIEnemyNode *)it.m_pNode)->m_pEnemy->m_vTranslation);
             if (fDist < fMin) {
                 pBest = (AAIEnemyNode *)it.m_pNode;
@@ -84,5 +84,5 @@ T2GenericDList::Node *ADannyBehaviour::FindBestEnemy()
         }
         ++it;
     }
-    return (T2GenericDList::Node *)pBest;
+    return pBest;
 }

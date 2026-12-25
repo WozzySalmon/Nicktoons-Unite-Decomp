@@ -51,22 +51,22 @@ void AGhostPirateSchedule::DeinitialiseClass() {}
 
 TINT AGhostPirateSchedule::StartTask(TINT a_iTask)
 {
-    (m_pManager)->m_fTaskTime = 0.0f;
+    m_pManager->m_fTaskTime = 0.0f;
 
     // The schedule is a component; its owner's AEnemy subobject is at -0x10.
     switch (a_iTask) {
     case 0x56:
     case 0x5A:
-        return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), a_iTask);
+        return m_pBehaviour->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), a_iTask);
     case 0x58: {
         m_pOwner->m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
-        AGndMotorComponent *pMotor = static_cast<AGndMotorComponent *>(static_cast<AMotorComponent *>(m_pOwner->m_oComponents.m_pMotor));
+        AGndMotorComponent *pMotor = static_cast<AGndMotorComponent *>(m_pOwner->m_oComponents.m_pMotor);
         pMotor->m_fSpeed = pMotor->m_vVelocity.MagnitudeXZ();
-        return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), 0x58);
+        return m_pBehaviour->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), 0x58);
     }
     case 0x59:
         ((AGhostPirate *)((TUINT8 *)m_pOwner - 0x10))->SetStunned(1);
-        return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), 0x59);
+        return m_pBehaviour->HandleTaskStart((m_pManager->m_ppTasks != TNULL ? m_pManager->m_iSchedule : -1), 0x59);
     case 0x57: {
         ((AGhostPirate *)((TUINT8 *)m_pOwner - 0x10))->SetGhostly(1);
         ((AGhostPirate *)((TUINT8 *)m_pOwner - 0x10))->m_bCanRage = 1;
@@ -74,7 +74,7 @@ TINT AGhostPirateSchedule::StartTask(TINT a_iTask)
         TVector4 vPoint;
         if (static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->FindPointAroundTarget(&vPoint, AGhostPirateData::ms_pSingleton->m_fAroundTargetDistance, -1, 0, 1, 0, 0) != 0) {
             m_fAttackTimeLeft = GetRepathTime();
-            return static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
+            return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iTask);
         }
         return 0;
     }
@@ -107,7 +107,7 @@ void AGhostPirateSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
             m_fAttackTimeLeft = GetRepathTime();
             TVector4 vPoint;
             if (static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->FindPointAroundTarget(&vPoint, AGhostPirateData::ms_pSingleton->m_fAroundTargetDistance, -1, 0, 1, 0, 0) != 0)
-                static_cast<AGhostPirateBehaviour *>(m_pBehaviour)->HandleTaskStart(m_pManager->GetSchedule(), 0x57);
+                m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x57);
             else
                 OnTaskFailed(0x57);
             break;
@@ -150,7 +150,7 @@ void AGhostPirateSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
     case 0x57:
         if (IsTaskTimeUp() == 0)
             return;
-        static_cast<AAINavigator *>(m_pNavigator)->Stop(1);
+        m_pNavigator->Stop(1);
         ((AGhostPirate *)((TUINT8 *)m_pOwner - 0x10))->SetGhostly(0);
         break;
     case 0x2A:

@@ -5,7 +5,6 @@
 #include "toshi/Defines.h"
 #include "toshi/TInputInterface.h"
 
-
 // The debug free camera (0x110 bytes): no data of its own, all of it is in
 // ACamera. Its .rodata has the vtable, the class name and the camera input
 // constants; the code is in src/game/AFreeCamera.cpp.

@@ -9,7 +9,6 @@
 #include "toshi/TFile.h"
 #include "toshi/TStringManager.h"
 
-
 TClass *TFileLexerUTF8::GetClass() const { return &ms_oClass; }
 TObject *TFileLexerUTF8::CreateTObject() { return new TFileLexerUTF8(); }
 TObject *TFileLexerUTF8::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) TFileLexerUTF8(); }
@@ -31,7 +30,6 @@ static inline TINT LexerRoundUpToPowerOfTwo(TINT a_iSize)
     TFLOAT fValue = (TFLOAT)((a_iSize << 1) - 1);
     return 1 << (((TINT)LexerFloatBits(fValue) >> 23) - 0x7F);
 }
-
 
 void TFileLexerUTF8::DefinePlatformSymbols()
 {
@@ -175,7 +173,6 @@ TFileLexerUTF8::Token TFileLexerUTF8::GetNextToken()
     }
     return Token(m_oToken);
 }
-
 
 // Word buffer shared by get_next_token and skipWhiteSpace. The original has
 // 0x804 bytes here (from the start of the label to the next one in .bss).
@@ -457,7 +454,6 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
     }
 }
 
-
 void TFileLexerUTF8::Define(const TCHAR *a_szDefinition)
 {
     TPString8 strDefinition = TPString8::Create(TStringPools::GetTPString8Pool(), a_szDefinition);
@@ -671,7 +667,7 @@ void TFileLexerUTF8::Token::assign(const Token &a_rOther)
     // Release the string if the new value isn't one; start an empty one if
     // it is and the old value wasn't.
     if (IsStringType(m_eType) && !IsStringType(a_rOther.m_eType))
-        GetString() = (TPooledString8 *)TNULL;
+        GetString() = TNULL;
     else if (!IsStringType(m_eType) && IsStringType(a_rOther.m_eType))
         new (&GetString()) TPString8();
 

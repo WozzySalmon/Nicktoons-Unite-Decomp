@@ -30,7 +30,7 @@ void AMissileEffect::SetEffectOwner(TINT a_iFlags)
 
 void AMissileEffect::StartShot(const TVector4 &a_rPos, TINT a_iPhase, TFLOAT a_fScale)
 {
-    m_pEffectAC = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffectAC = AParticleManager::ms_pSingleton->StartEffect(
         m_strEffect, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffectAC) {
         AParticle *pParticle = m_pEffectAC->GetEmitter(m_strEffect)->EmitOne();
@@ -42,7 +42,7 @@ void AMissileEffect::StartShot(const TVector4 &a_rPos, TINT a_iPhase, TFLOAT a_f
 void AMissileEffect::StartRibbon(const TVector4 &a_rVec, TFLOAT a_fScale, TINT a_iUnk1, TINT a_iPhase)
 {
     m_iAttack = a_iUnk1;
-    m_pEffectAC = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffectAC = AParticleManager::ms_pSingleton->StartEffect(
         m_strEffect, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffectAC) {
         AParticle *pParticle = m_pEffectAC->GetEmitter(m_strEffect)->EmitOne();

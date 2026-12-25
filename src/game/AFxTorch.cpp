@@ -14,7 +14,6 @@
 #include "game/AApplication.h"
 #include "game/AFreeCamera.h"
 
-
 TDEFINE_CLASS(AFxTorch, ANTWorldEntity, 0x10000, 16);
 
 AFxTorch::AFxTorch()

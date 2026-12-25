@@ -82,5 +82,4 @@ public:
     static TINT ms_iUnk04;
 };
 
-
 #endif

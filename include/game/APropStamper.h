@@ -57,5 +57,4 @@ public:
     TUINT8 m_aUnk234[0xC];                                  // 0x234
 };
 
-
 #endif

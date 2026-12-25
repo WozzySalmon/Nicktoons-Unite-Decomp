@@ -61,12 +61,12 @@ APopperVacuum::~APopperVacuum()
 {
     AModelInstance *pModel = m_pModel1;
     if (pModel) {
-        m_pModel1 = (AModelInstance *)TNULL;
+        m_pModel1 = TNULL;
         AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     pModel = m_pModel2;
     if (pModel) {
-        m_pModel2 = (AModelInstance *)TNULL;
+        m_pModel2 = TNULL;
         AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }

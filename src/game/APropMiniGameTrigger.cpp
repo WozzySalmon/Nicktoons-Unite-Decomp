@@ -31,7 +31,7 @@ void APropMiniGameTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, 
 
 void APropMiniGameTrigger::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 {
-    AGameState *pState = (AGameState *)ANickToonsWorldState::ms_pSingleton;
+    AGameState *pState = ANickToonsWorldState::ms_pSingleton;
 
     switch (m_iMiniGame) {
     case 0:

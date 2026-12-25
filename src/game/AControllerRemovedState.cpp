@@ -15,8 +15,6 @@
 
 // Other units' objects and functions, with only what this unit uses.
 
-
-
 TDEFINE_CLASS(AControllerRemovedState, AGameState, 0x0, 4);
 
 AControllerRemovedState::AControllerRemovedState(TINT a_iKind, TINT a_iResumesOnReturn)
@@ -106,7 +104,7 @@ void AControllerRemovedState::OnInsertion()
     m_pBackground = new T2GUIRectangle();
     m_pBackground->m_iColour = 0xFF;
     m_pBackground->SetDimensions(f0, f1);
-    pRoot->AddChildTail((T2GUIElement *)m_pBackground);
+    pRoot->AddChildTail(m_pBackground);
     pRoot->AddChildTail(m_pPrompt);
     AGameState::OnInsertion();
     m_iWasInGame = g_oTheApp.m_iInGame;

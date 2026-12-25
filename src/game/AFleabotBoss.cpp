@@ -46,7 +46,6 @@
 
 // Pooled strings held in other units.
 
-
 extern TPString8 g_strBreakpoint;
 extern const TFLOAT g_fPi;
 extern TPString8 g_strFleabotboss;
@@ -162,10 +161,10 @@ void AFleabotBoss::FindWaypoints()
     TString8 oName((T2Allocator *)TNULL);
     for (TINT i = 0; i <= 4; i++) {
         oName.Format("waypoint0%d", i + 1);
-        TPString8 oPooled = TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL);
+        TPString8 oPooled = TPString8::Create(TStringPools::GetTPString8Pool(), oName, TNULL);
         m_apWaypoints[i] = ANTWorldEntity::FindEntity(oPooled);
     }
-    TPString8 oPooled = TPString8::Create(TStringPools::GetTPString8Pool(), "recharge", (TBOOL *)TNULL);
+    TPString8 oPooled = TPString8::Create(TStringPools::GetTPString8Pool(), "recharge", TNULL);
     m_apHomeWaypoints[0] = ANTWorldEntity::FindEntity(oPooled);
 }
 TVector4 AFleabotBoss::GetWantedPosition()
@@ -181,7 +180,7 @@ TVector4 AFleabotBoss::GetWantedPosition()
     }
     if (GetPhase() == 2) {
         TFLOAT fBest = 0.0f;
-        TVector4 vBest = static_cast<ANTWorldEntity *>(this)->m_vTranslation;
+        TVector4 vBest = m_vTranslation;
         for (TINT i = 0; i <= 4; i++) {
             TVector4 v = m_apWaypoints[i]->m_vTranslation;
             TFLOAT f = GetNearestCharacterDistanceSq(v, 8.0f);
@@ -218,7 +217,7 @@ TVector4 AFleabotBoss::GetWantedFacing()
         TVector4 vUnused;
         oName.Format("FleabBossPropTrigger");
         ANTWorldEntity *pTrigger = ANTWorldEntity::FindEntity(
-            TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+            TPString8::Create(TStringPools::GetTPString8Pool(), oName, TNULL));
         vDirection = pTrigger->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
         return vDirection;
@@ -324,22 +323,22 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
 }
 void AFleabotBoss::CheckPhase(TFLOAT a_fDeltaTime)
 {
-    if (m_iPhase == 2 && ((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth) {
+    if (m_iPhase == 2 && m_iHealth < m_iMaxHealth) {
         if (m_fPhaseTime < 0.0f ||
-            (TFLOAT)m_iDamageLeft > ((ANTCharEntity *)this)->m_iMaxHealth * ABossData::ms_pSingleton->m_pTuning->m_fFleabotStaggerDamage) {
+            (TFLOAT)m_iDamageLeft > m_iMaxHealth * ABossData::ms_pSingleton->m_pTuning->m_fFleabotStaggerDamage) {
             SetPhase(3);
         }
     } else if (m_iPhase == 4) {
-        if (m_fPhaseTime < 0.0f || ((ANTCharEntity *)this)->m_iHealth >= ((ANTCharEntity *)this)->m_iMaxHealth) {
-            if ((TFLOAT)((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth * ABossData::ms_pSingleton->m_pTuning->m_fFleabotLowHealth) {
+        if (m_fPhaseTime < 0.0f || m_iHealth >= m_iMaxHealth) {
+            if ((TFLOAT)m_iHealth < m_iMaxHealth * ABossData::ms_pSingleton->m_pTuning->m_fFleabotLowHealth) {
                 SetPhase(6);
             } else {
                 SetPhase(1);
             }
         } else if (m_fHealTimer < 0.0f && m_iRecharging != 0) {
-            ((ANTCharEntity *)this)->AddLife(1);
+            AddLife(1);
             ABossTuning *pTuning = ABossData::ms_pSingleton->m_pTuning;
-            m_fHealTimer = pTuning->m_fFleabotRechargeTime / (pTuning->m_fFleabotRechargeFraction * (TFLOAT)((ANTCharEntity *)this)->m_iMaxHealth);
+            m_fHealTimer = pTuning->m_fFleabotRechargeTime / (pTuning->m_fFleabotRechargeFraction * (TFLOAT)m_iMaxHealth);
         }
     } else if (m_iPhase == 6 && m_iWaypoint > 4) {
         m_iWaypoint = 0;
@@ -354,7 +353,7 @@ void AFleabotBoss::SetPhase(TINT a_iState)
     switch (a_iState) {
     case 2: {
         ABossTuning *pTuning = ABossData::ms_pSingleton->m_pTuning;
-        if ((TFLOAT)((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth * pTuning->m_fFleabotLowHealth)
+        if ((TFLOAT)m_iHealth < m_iMaxHealth * pTuning->m_fFleabotLowHealth)
             m_fPhaseTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(pTuning->m_fFleabotMinDelay2, pTuning->m_fFleabotMaxDelay2);
         else
             m_fPhaseTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(pTuning->m_fFleabotMinDelay1, pTuning->m_fFleabotMaxDelay1);
@@ -484,7 +483,7 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
 }
 AAIBehaviour *AFleabotBoss::CreateBehaviour()
 {
-    ANTWorldEntity *pOwner = static_cast<AEnemy *>(this);
+    ANTWorldEntity *pOwner = this;
     AFleabotBossBehaviour *pBehaviour =
         (AFleabotBossBehaviour *)AFleabotBossBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(pOwner);
@@ -495,7 +494,7 @@ AAIBehaviour *AFleabotBoss::CreateBehaviour()
 }
 void AFleabotBoss::CreateSchedule()
 {
-    ANTWorldEntity *pOwner = static_cast<AEnemy *>(this);
+    ANTWorldEntity *pOwner = this;
     AFleabotBossSchedule *pSchedule =
         (AFleabotBossSchedule *)AFleabotBossSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(pOwner);
@@ -818,7 +817,6 @@ void AFleabotBoss::NotifyRemoved()
     AEnemyManager::ms_pSingleton->ReturnEnemy(this);
 }
 
-
 void AFleabotBoss::Reset(TINT a_iOpaque)
 {
     AEnemyBoss::Reset(a_iOpaque);
@@ -828,7 +826,7 @@ void AFleabotBoss::Reset(TINT a_iOpaque)
             ANTWorldEntity::ms_oNameMap.Insert(s_strFleaBotBoss.m_oString, pEntity);
         }
         SetPhase(2);
-        AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)this)->FindComponent<AFleabotBossSchedule>();
+        AFleabotBossSchedule *pSchedule = FindComponent<AFleabotBossSchedule>();
         pSchedule->StartSchedule(0x13);
         if (!m_oGroundParticle.HasParticle()) {
             AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(

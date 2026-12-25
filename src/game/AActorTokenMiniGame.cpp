@@ -255,7 +255,7 @@ void AActorTokenMiniGame::TriggerCompleteTargets()
 TVector4 AActorTokenMiniGame::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
     if (a_rcVec.y > 0.0f) {
-        ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(a_pMotor->m_pOwner);
+        ANTWorldEntity *pEntity = a_pMotor->m_pOwner;
         TVector4 oVec = pEntity->GetTranslation() - GetTranslation();
         oVec.NormaliseXZ();
         return oVec;

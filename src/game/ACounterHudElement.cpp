@@ -298,7 +298,7 @@ void ACounterHudElement::GetSize(TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
     TFLOAT fX1, fY1, fX2, fY2;
     m_pCount->GetDimensions(fX1, fY1);
-    ((T2GUITextBox *)m_pBackground)->GetDimensions(fX2, fY2);
+    m_pBackground->GetDimensions(fX2, fY2);
     a_rfX = fX1 + fX2 + 4.0f;
     a_rfY = fY2;
 }

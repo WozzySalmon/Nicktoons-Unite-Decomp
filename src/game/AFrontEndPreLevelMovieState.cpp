@@ -24,7 +24,6 @@
 #include "game/AApplication.h"
 #include "game/AGoddardSaveState.h"
 
-
 TDEFINE_CLASS(AFrontEndPreLevelMovieState, AFrontEndState, 0x10000, 4);
 
 const TINT AFrontEndPreLevelMovieState::ms_aiLevels[4] = { 14, 4, 17, 18 };

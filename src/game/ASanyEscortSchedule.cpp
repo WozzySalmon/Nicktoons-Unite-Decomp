@@ -68,12 +68,12 @@ TBOOL ASanyEscortSchedule::StartTask(TINT a_iTask)
     switch (a_iTask) {
     case 0x90:
         bFound = ((ASandyBehaviourEscort *)pUnk20)->GetEscortGoal(vec);
-        if (bFound != 0 && ((AAINavigator *)m_pNavigator)->BuildPath(vec, 0, 0.01f, 0) == 0)
+        if (bFound != 0 && m_pNavigator->BuildPath(vec, 0, 0.01f, 0) == 0)
             return TTRUE;
         return TFALSE;
     case 0x91:
         bFound = ((ASandyBehaviourEscort *)pUnk20)->GetPointOnPath(vec);
-        if (bFound != 0 && ((AAINavigator *)m_pNavigator)->BuildPath(vec, 0, 0.01f, 0) == 0)
+        if (bFound != 0 && m_pNavigator->BuildPath(vec, 0, 0.01f, 0) == 0)
             return TTRUE;
         return TFALSE;
     case 0x92:
@@ -81,7 +81,7 @@ TBOOL ASanyEscortSchedule::StartTask(TINT a_iTask)
         return TTRUE;
     case 0x0F:
         m_pOwner->SetState(2, -1.0f);
-        ((AAINavigator *)m_pNavigator)->Stop(1);
+        m_pNavigator->Stop(1);
         return TTRUE;
     case 0x10:
         m_pOwner->SetState(0x83, -1.0f);

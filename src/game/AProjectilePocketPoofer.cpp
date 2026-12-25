@@ -54,14 +54,14 @@ void AProjectilePocketPoofer::SetUp(ANTWorldEntity *a_pOwner, TINT a_iType)
 
     TVector4 oDirection(m_vVelocity);
     oDirection.Normalise();
-    m_pEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect1 = AParticleManager::ms_pSingleton->StartEffect(
         g_strStarTrail, m_vPosition, oDirection, TTRUE);
-    m_pEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect2 = AParticleManager::ms_pSingleton->StartEffect(
         g_strPooferStar, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffect2) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect2)->GetEmitter(g_strPooferStar);
+        AParticleEmitter *pObj = m_pEffect2->GetEmitter(g_strPooferStar);
         TINT iType = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xC), 0xC);
-        AParticle *pParticle = (AParticle *)pObj->EmitOne();
+        AParticle *pParticle = pObj->EmitOne();
         if ((m_pParticle = pParticle) != TNULL) {
             TFLOAT fUnk5C;
             if (a_iType != 0) {

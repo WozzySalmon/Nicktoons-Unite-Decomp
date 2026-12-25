@@ -309,7 +309,7 @@ ASysMeshHAL::~ASysMeshHAL()
 TBOOL ASysMeshHAL::Render()
 {
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
-    TRegMaterial *pRegMaterial = (TRegMaterial *)m_pMaterial->m_pRegMaterial;
+    TRegMaterial *pRegMaterial = m_pMaterial->m_pRegMaterial;
     TRenderPacket *pPacket = pRegMaterial->AddRenderPacket(this);
     pPacket->SetModelViewMatrix(pContext->m_oModelViewMatrix);
     return TTRUE;

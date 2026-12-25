@@ -25,7 +25,6 @@
 #include "game/AFreeCamera.h"
 #include "game/T2GUITextureSectionManager.h"
 
-
 // ---- ALocationIcon: the location icon ----
 
 ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)

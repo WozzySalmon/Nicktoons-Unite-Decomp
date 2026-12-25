@@ -97,7 +97,7 @@ void AWalkerSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
         pEnemy->NotifyRemoved();
         AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
-        ASSeqState *pState = new ASSeqState(*static_cast<const TString8 *>(s_strAWalkerScheduleL1CS2.m_oString), 1);
+        ASSeqState *pState = new ASSeqState(*s_strAWalkerScheduleL1CS2.m_oString, 1);
         pSingleton->PushState(pState);
         return;
     }
@@ -146,7 +146,7 @@ TBOOL AWalkerSchedule::StartTask(TINT a_iTask)
         if (m_pBehaviour->GetSelectedEnemy()) {
             TVector4 oTarget;
             TVector4 oPos;
-            ((AAIBehaviour *)GetEnemyBehaviour())->GetEnemyPosition(&oTarget);
+            GetEnemyBehaviour()->GetEnemyPosition(&oTarget);
             m_pOwner->GetPosition(oPos);
             oTarget -= oPos;
             // The distance becomes the step length: 3 beyond 4.5, 2 beyond
@@ -162,7 +162,7 @@ TBOOL AWalkerSchedule::StartTask(TINT a_iTask)
             else
                 fForce = 0.0f;
             if (fForce > 0.0f) {
-                AAINavigator *pNavigator = (AAINavigator *)m_pOwner->m_oComponents.m_pNavigator;
+                AAINavigator *pNavigator = m_pOwner->m_oComponents.m_pNavigator;
                 return !pNavigator->BuildPath(oPos + oTarget * fForce, 0, 0.5f, 0);
             }
         }

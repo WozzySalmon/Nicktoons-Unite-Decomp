@@ -16,7 +16,6 @@
 #include "toshi/TVector4.h"
 #include "toshi/TMathFunctions.h"
 
-
 // Jimmy's foam gloves (0x74 bytes). No Toshi decomp has this class. It keeps
 // two glove models and two effects, and trails the fists with a ribbon effect.
 class AWeaponFoamGloves : public AWeapon {

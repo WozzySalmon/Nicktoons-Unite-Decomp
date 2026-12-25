@@ -14,7 +14,6 @@
 #include "game/AParticleSystemGeneric.h"
 #include "game/AProjectileManager.h"
 
-
 // The 16 pooled names in g_apszWeaponNames (the weapons' names).
 extern const TCHAR *g_apszWeaponNames[16];
 

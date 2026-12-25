@@ -66,7 +66,6 @@ public:
 
 class AParticleDefinitionNode;
 
-
 class AParticleLibraryNode : public TNodeList<AParticleLibraryNode>::TNode {
 public:
     inline AParticleLibraryNode();
@@ -100,8 +99,6 @@ public:
     ASysMaterial *m_pObj;   // 0x70
     AT2TextureNode *m_pRef;    // 0x74
 };
-
-
 
 extern TINT g_iMaxParticleDetail;
 
@@ -329,7 +326,7 @@ AParticleSystemGeneric *AParticleManager::StartEffect(const TPString8 &a_rName, 
                                                   const TVector4 &a_rcDirection, TBOOL a_bUnk)
 {
     const TCHAR *szType = "ParticleSystemType";
-    AParticleSystemBase *pObj = TakeEffect(szType, (const TCHAR *)*(const TString8 *)a_rName);
+    AParticleSystemBase *pObj = TakeEffect(szType, *a_rName);
     if (!pObj)
         return TNULL;
     AParticleSystemGeneric *pSystem = (AParticleSystemGeneric *)pObj;
@@ -499,7 +496,7 @@ TINT AParticleManager::ReadLibrary(PProperties &a_rProperties, TINT a_iUnk)
         ASysMaterial *pMaterial = TNULL;
         AT2TextureNode *pTexture = TNULL;
         if (pMaterialProperties->GetOptionalPropertyValue(strTexture, g_strTextureFileName)) {
-            pTexture = CreateTextureMaterial(&pMaterial, *(const TString8 *)strTexture);
+            pTexture = CreateTextureMaterial(&pMaterial, *strTexture);
             TPString8 strBlendMode(TNULL);
             pMaterialProperties->GetRequiredPropertyValue(strBlendMode, g_strBlendMode);
             pMaterial->SetBlendMode(GetEffectKind(strBlendMode));
@@ -513,7 +510,7 @@ TINT AParticleManager::ReadLibrary(PProperties &a_rProperties, TINT a_iUnk)
         }
         AParticleMaterialNode *pNode = new AParticleMaterialNode;
         pNode->m_pObj = pMaterial;
-        pNode->m_strName.Copy(*(const TString8 *)strName);
+        pNode->m_strName.Copy(*strName);
         pNode->m_pRef = pTexture;
         m_oMaterials.InsertHead(pNode);
     }
@@ -577,13 +574,13 @@ AParticleQuadBatch *AParticleManager::GetBatch(TUINT a_uiMinVertices, TUINT a_ui
             if (it->m_pMesh->m_uiMaxVertices >= a_uiMinVertices) {
                 pNode = m_oFreeMeshes.Remove(it);
                 m_oUsedMeshes.InsertTail(pNode);
-                pBatch->Begin(pNode->m_pMesh, (TMaterial *)a_pMaterial);
+                pBatch->Begin(pNode->m_pMesh, a_pMaterial);
                 return pBatch;
             }
         }
         pNode = m_oFreeMeshes.RemoveTail();
         m_oUsedMeshes.InsertTail(pNode);
-        pBatch->Begin(pNode->m_pMesh, (TMaterial *)a_pMaterial);
+        pBatch->Begin(pNode->m_pMesh, a_pMaterial);
         return pBatch;
     }
     return TNULL;

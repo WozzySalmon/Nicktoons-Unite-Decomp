@@ -8,7 +8,6 @@
 #include "toshi/TMath.h"
 #include "toshi/TMathFunctions.h"
 
-
 TFLOAT GetAngleDegrees(TVector4 &a_rvDirection);
 TVector4 &GetDirectionFromAngle(TVector4 &a_rvOut, TFLOAT a_fAngle);
 TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWorldEntity *a_pTarget,

@@ -114,7 +114,6 @@ AGUIEffectList::Iterator AGUIEffectList::End() const
     return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
 }
 
-
 // A stand-in for removed code (TSTRIPPED: the build drops it, as the
 // original linker did): a direct, non-virtual call of the effect's
 // destructor is what makes the compiler write the effect's vtable and its

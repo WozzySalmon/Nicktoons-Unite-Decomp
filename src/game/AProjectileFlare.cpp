@@ -50,10 +50,10 @@ void AProjectileFlare::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_
     m_vDirection = a_rcVelocity;
     m_fBoostTime = 0.5f;
 
-    m_pFlameEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pFlameEffect = AParticleManager::ms_pSingleton->StartEffect(
         g_strFlare, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pFlameEffect) {
-        m_pFlame = (AParticle *)((AParticleSystemGeneric *)m_pFlameEffect)->GetEmitter(g_strFlare)->EmitOne();
+        m_pFlame = m_pFlameEffect->GetEmitter(g_strFlare)->EmitOne();
         if (m_pFlame) {
             m_pFlame->m_vPosition = a_rcPosition;
             m_pFlame->m_fSize = 1.5625f;
@@ -62,9 +62,9 @@ void AProjectileFlare::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_
 
     TVector4 vDirection(a_rcVelocity);
     vDirection.Normalise();
-    m_pEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect1 = AParticleManager::ms_pSingleton->StartEffect(
         g_strFlareTrail, m_vPosition, vDirection, TTRUE);
-    m_pEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect2 = AParticleManager::ms_pSingleton->StartEffect(
         g_strFlareSmoke, m_vPosition, TVector4::VEC_NEGY, TTRUE);
     m_oShadow.Start();
 }
@@ -268,7 +268,6 @@ inline TBOOL AFlareCollisionFunctor::HitNonSolidObject(ACollisionObject *a_pHit)
     }
     return TFALSE;
 }
-
 
 // Stand-in for a stripped function: its -1.0f sits after GetShadowHeight's constant,
 // before the vtables.

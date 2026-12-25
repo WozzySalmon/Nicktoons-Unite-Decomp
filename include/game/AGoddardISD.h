@@ -60,5 +60,4 @@ public:
     TUINT8 m_aUnk4F8[0x8]; // 0x4F8..0x4FF
 };
 
-
 #endif

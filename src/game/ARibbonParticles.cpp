@@ -8,7 +8,6 @@
 #include "game/ARibbonParticlesInline.h"
 #include "game/AParticleManager.h"
 
-
 // --- "ribbon_particles" -------------------------------------------------------
 
 ARibbonParticles::ARibbonParticles()

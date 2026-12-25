@@ -211,7 +211,6 @@ inline ACollisionHitRecord *ACollisionHitListIterator::operator->() const
 TVector4 GetHitNormal(void *a_pUnk);
 
 // Turns a collision result into the world entity it hit (GetHitEntity).
-class ANTWorldEntity;
 ANTWorldEntity *GetHitEntity(void *a_pResult);
 
 #endif

@@ -7,7 +7,6 @@
 #include "toshi/TMath.h"
 #include "game/AInterpRibbonParticlesInline.h"
 
-
 // --- "interp_ribbon_particles" ------------------------------------------------
 
 AInterpRibbonParticles::AInterpRibbonParticles()

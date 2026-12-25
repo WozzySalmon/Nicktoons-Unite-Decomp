@@ -130,7 +130,7 @@ TBOOL AWalkerBehaviour::IsFacingEnemy()
     TVector4 oDirection;
     pThis->GetEnemyPosition(&oDirection);
     TVector4 *pDir = &oDirection;
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)pThis->m_pOwner;
+    ANTWorldEntity *pOwner = pThis->m_pOwner;
     TFLOAT fX = pDir->x;
     TFLOAT fY = pDir->y;
     TFLOAT fZ = pDir->z;
@@ -142,7 +142,7 @@ TBOOL AWalkerBehaviour::IsFacingEnemy()
 
     TVector4 oFacingCopy;
     TVector4 *pCopy = &oFacingCopy;
-    TVector4 oFacing = ((ANTWorldEntity *)pThis->m_pOwner)->GetFacing();
+    TVector4 oFacing = pThis->m_pOwner->GetFacing();
     *pCopy = oFacing;
     pCopy->NormaliseXZ();
     TFLOAT fAngle = pCopy->GetAngleBetweenVector(*pDir);

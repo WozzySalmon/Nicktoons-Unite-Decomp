@@ -9,7 +9,6 @@ class TMatrix44;
 class TVector4;
 class AEntityParams;
 
-
 // One of the three 0x34-byte electric beams of APropDoorElectric. It holds a
 // counted model instance and the indexed state at +0x4. The constructor,
 // destructor and the other functions below are in

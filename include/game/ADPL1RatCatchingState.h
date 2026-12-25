@@ -6,7 +6,6 @@
 
 class ANTWorldEntity;
 class AActorBoxGhost;
-class AActorBoxGhost;
 
 // The rat-catching mini-game state (0x170 bytes). The three doors it finds
 // by name are the rat room door, the box-shadow door and the box ghost.

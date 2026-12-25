@@ -17,7 +17,6 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TRef.h"
 
-
 extern TPString8 g_strAnimBounce;
 
 extern TPString8 g_strMat;

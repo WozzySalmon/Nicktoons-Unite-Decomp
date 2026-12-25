@@ -25,14 +25,13 @@
 #include "game/AIceCube.h"
 #include "toshi/TMathFunctions.h"
 
-
 // 50 degrees in radians: evaluated by the unit's static initialiser.
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }
 static const TFLOAT s_fShotMaxTilt = DegreesToRadians(50.0f);
 
 AShockwave::AShockwave(TINT a_iMask, const TPString8 &a_rName, TFLOAT a_fScale)
     : m_pParticle(TNULL), m_fTimeLeft(0.0f), m_iPhase(0), m_iMask(a_iMask),
-      m_oDustRing(a_rName, *(const TINT *)&AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount,
+      m_oDustRing(a_rName, AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount,
                AGameplayData::ms_pSingleton->m_pEffects->m_fDustRingDelay)
 {
     m_fScale = a_fScale;

@@ -36,7 +36,7 @@ AIceCube::AIceCube()
     : ANTWorldEntityStaticMesh(g_strFxIcecube), m_oCubeGrow(0.0f), m_oCubeFade(1.0f), m_oPoolGrow(0.0f), m_oPoolFade(1.0f),
       m_pFrozen(TNULL), m_vCubeSize(1.0f, 1.0f, 1.0f, 1.0f), m_iPhase(-1), m_fFrozenTime(0.0f)
 {
-    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
+    m_pCollision = new ACollisionObject(this, 0);
 
     m_oCubeGrow.AddKey(4.0f, 1.0f);
     m_oCubeGrow.AddKey(-2.5f, 0.8f);

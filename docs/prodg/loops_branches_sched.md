@@ -473,14 +473,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1365-L1367 -->
 - **A zero test before a `switch`:** `cmpwi 0; beq end` followed by the
   compare tree of the other values is `if (x == 0) break; switch (x) {...}`;
-  `case 0: break;` puts 0 inside the tree instead (GCDeleteFileState::Unk27).
+  `case 0: break;` puts 0 inside the tree instead (GCDeleteFileState::RunStep).
 
 <!-- archive: L1371-L1378 -->
 - **Which copy cross-jumping keeps:** when whole `case` blocks are
   identical, GCC keeps the last one in source order and turns the earlier
   copies into jumps to it. So when a switch's early cases jump forward into
   another case's block, write every case in full, in the order of the blocks
-  that survive (`GCCheckCardState::Unk27`: four nested switches, each `case 0`,
+  that survive (`GCCheckCardState::RunStep`: four nested switches, each `case 0`,
   `case -13: case -6`, `case -5`, `case -2`, `default`). A copy that differs
   only in the register holding a pointer stays, and jumps into the later block
   after its first differing store.
@@ -692,7 +692,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   before the loop, indexed loads after). The same loop in an inline member
   that `return`s instead of `break`ing compiles as one plain loop
   (`lbzx` from index 0), as the original has (Nicktoons Unite!
-  `APlayerManager::ReplaceUnk2DC`).
+  `APlayerManager::ReplaceInJoinOrder`).
 
 <!-- archive: L2161-L2165 -->
 - **A counted fill loop written forwards comes out backwards.**

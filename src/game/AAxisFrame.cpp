@@ -3,10 +3,8 @@
 #include "toshi/TMath.h"
 #include "toshi/TMathFunctions.h"
 
-
 extern const TFLOAT g_fPi; // PI
 extern const TFLOAT g_fTwoPi; // 2 PI
-
 
 // The frames round x (pitch) and y (yaw).
 static AAxisFrame s_aFrames[2] = {

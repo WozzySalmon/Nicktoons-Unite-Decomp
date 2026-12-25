@@ -50,10 +50,8 @@ public:
     TFLOAT m_fUnk1D8;  // 0x1D8
     TFLOAT m_fUnk1DC;  // 0x1DC
 
-
     static AHudData *ms_pSingleton;
 };
-
 
 // The huddata block at AHudData+0x38: the players' icon row
 // (AHudPlayerIconRow) and its icons (AHudPlayerIcon).

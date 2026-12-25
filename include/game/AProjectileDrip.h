@@ -25,7 +25,6 @@ public:
     // constant stays in .rodata before the vtable.
     TSTRIPPED TFLOAT StrippedNegOne();
 
-
     // ADripEmitter passes 0, the particle, its gravity, friction and type
     // (the type is evaluated first, so it is the last argument).
     void SetUp(ACollisionObject *a_pIgnoredObject, AParticle *a_pParticle, TFLOAT a_fGravity, TFLOAT a_fDrag, TINT a_iSplashType);

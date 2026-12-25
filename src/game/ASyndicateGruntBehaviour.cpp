@@ -23,7 +23,6 @@
 #include "game/ASyndicateGruntData.h"
 #include "toshi/T2DList.h"
 
-
 TClass *ASyndicateGruntBehaviour::GetClass() const { return &ms_oClass; }
 TObject *ASyndicateGruntBehaviour::CreateTObject() { return new ASyndicateGruntBehaviour(); }
 TObject *ASyndicateGruntBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ASyndicateGruntBehaviour(); }
@@ -166,7 +165,7 @@ TINT ASyndicateGruntBehaviour::OnHitByAttack(void *a_pSender, TINT a_iAttack, co
 
 TINT ASyndicateGruntBehaviour::OnAttackedByPlayer(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition)
 {
-    AAIEnemyNode *pNode = (AAIEnemyNode *)FindPlayerNode(a_iAttack);
+    AAIEnemyNode *pNode = FindPlayerNode(a_iAttack);
     if (pNode != TNULL) {
         if (CountAttackers((ANTCharEntity *)GetSelectedEnemy()) <= 1)
             static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pOwner - 0x10))->m_iWantsRetreat = 1;

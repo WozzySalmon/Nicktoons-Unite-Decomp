@@ -93,7 +93,6 @@ public:
     TTRB *m_pTRB;             // 0x2C
 };
 
-
 ATextureLibraryManager::ATextureLibraryManager()
 {
 }
@@ -151,7 +150,7 @@ void ATextureLibraryManager::UnloadLibrary(TINT a_iLibrary)
 {
     TTextureLibrary *pLibrary = (TTextureLibrary *)a_iLibrary;
     for (TINT i = 0; i < pLibrary->m_oRecords.Size(); i++) {
-        AT2TextureNode *pNode = *(AT2TextureNode **)pLibrary->m_oRecords.At(i);
+        AT2TextureNode *pNode = *pLibrary->m_oRecords.At(i);
         pNode->m_iNumUsers--;
         pNode->Remove();
         pNode->Release();

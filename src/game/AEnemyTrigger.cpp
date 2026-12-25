@@ -14,7 +14,6 @@
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 
-
 static TPString8Static s_strAEnemyTrigger = "";
 
 TDEFINE_CLASS(AEnemyTrigger, ANTWorldEntity, 0x10000, 16);

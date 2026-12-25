@@ -6,7 +6,6 @@
 #include "toshi/TMemory.h"
 #include "toshi/TMath.h"
 
-
 ACurve::ACurve()
 {
     m_oP0 = TVector4::VEC_ZERO;

@@ -17,7 +17,6 @@
 #include "toshi/TPString8.h"
 #include "toshi/TMatrix44.h"
 
-
 TDEFINE_CLASS(AProjectileWaterCannon, AProjectile, 0x10000, 16);
 
 AProjectileWaterCannon::AProjectileWaterCannon()
@@ -139,7 +138,7 @@ void AProjectileWaterCannon::FireFrom(const TVector4 &a_rcPosition, const TVecto
 {
     TVector4 vDirection(a_rcVelocity);
     vDirection.Normalise();
-    m_pEffect = static_cast<AParticleSystemGeneric *>(
+    m_pEffect = (
         AParticleManager::ms_pSingleton->StartEffect(g_strHarvesterWaterCannon, m_vPosition, vDirection, TTRUE));
 
     AModelInstance *pModel;

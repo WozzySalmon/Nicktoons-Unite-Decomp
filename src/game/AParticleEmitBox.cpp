@@ -25,7 +25,6 @@ extern TVector4 s_oCameraDirection;
 extern const TFLOAT g_fTwoPi;
 extern const TQuaternion g_oIdentityQuat;
 
-
 TDEFINE_CLASS(AParticleEmitBox, AParticleEmitStrategy, 0x10000, 4);
 
 AParticleEmitBox::AParticleEmitBox()

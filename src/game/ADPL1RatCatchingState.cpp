@@ -13,8 +13,6 @@
 
 // Functions and data defined in other files.
 
-
-
 TDEFINE_CLASS(ADPL1RatCatchingState, AMiniGameState, 0, 4);
 
 ADPL1RatCatchingState::ADPL1RatCatchingState() : AMiniGameState()

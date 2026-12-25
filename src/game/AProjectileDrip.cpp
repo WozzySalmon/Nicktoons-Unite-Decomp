@@ -49,7 +49,7 @@ void AProjectileDrip::Update(TFLOAT a_fDeltaTime)
     if (ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, m_pIgnoredObject, TNULL, 0, -0xB1, 0x27)) {
         ASoundManager::ms_pSingleton->PlayCue3D(100, m_vPosition.AsVector3(), -1.0f);
 
-        ACollisionHitListIterator oIt(0, (ACollisionHitList *)TNULL);
+        ACollisionHitListIterator oIt(0, TNULL);
         oIt = oHits.Begin();
         while (oIt != oHits.End()) {
             ACollisionHitRecord &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];

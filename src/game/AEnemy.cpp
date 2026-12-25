@@ -537,7 +537,7 @@ void AEnemy::DropPickups()
                 pPickup->SetMatrix(GetTransform());
                 pPickup->SetPosition(m_vTranslation);
                 vOffset.RotateY(fAngle);
-                pPickup->Throw(static_cast<ANTWorldEntity *>(this), vOffset);
+                pPickup->Throw(this, vOffset);
                 if (pPickup->IsA(&APickupSolid::ms_oClass)) {
                     if (!pPickup->IsA(&APickupSubquestToken::ms_oClass))
                         ((APickupSolid *)pPickup)->StartBlink();

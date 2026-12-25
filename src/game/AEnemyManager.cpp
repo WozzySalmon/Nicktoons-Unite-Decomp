@@ -52,46 +52,37 @@
 // name for each), in the original's .sdata.
 extern TTRB *g_pGruntDataTRB;
 
-
 extern const TCHAR *g_szGruntDataFile;
 
 extern TTRB *g_pGhostPirateDataTRB;
-
 
 extern const TCHAR *g_szGhostPirateDataFile;
 
 extern TTRB *g_pGhostDataTRB;
 
-
 extern const TCHAR *g_szGhostDataFile;
 
 extern TTRB *g_pPhaseSoldierDataTRB;
-
 
 extern const TCHAR *g_szPhaseSoldierDataFile;
 
 extern TTRB *g_pGoddardISDDataTRB;
 
-
 extern const TCHAR *g_szGoddardISDDataFile;
 
 extern TTRB *g_pGhostRatDataTRB;
-
 
 extern const TCHAR *g_szGhostRatDataFile;
 
 extern TTRB *g_pDoomsdayTrooperDataTRB;
 
-
 extern const TCHAR *g_szDoomsdayTrooperDataFile;
 
 extern TTRB *g_pMiniFleabotDataTRB;
 
-
 extern const TCHAR *g_szMiniFleabotDataFile;
 
 extern TTRB *g_pPopperDataTRB;
-
 
 extern const TCHAR *g_szPopperDataFile;
 
@@ -415,7 +406,6 @@ ANTWorldEntity *AEnemyManager::FindWaitingEnemy(const TString8 &a_rName)
 inline AEnemyManagerNode::~AEnemyManagerNode()
 {
 }
-
 
 // The original's .rodata ends its function data with an unread "centreway"
 // and -2.0f, -5.0f, 1.0f: a function the linker removed (TSTRIPPED). These

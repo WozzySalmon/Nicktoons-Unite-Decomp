@@ -157,7 +157,7 @@ void ALoadingScreenState::OnInsertion()
     T2GUIFont *pFontCC = g_pLargeFont;
     T2GUITextBox *pText = new T2GUITextBox();
     m_pNameText = pText;
-    pText->SetFont(pFontCC, ((T2GUIFont *)pFontCC)->GetTextWidth((const TWCHAR *)pName, fOne));
+    pText->SetFont(pFontCC, pFontCC->GetTextWidth((const TWCHAR *)pName, fOne));
     m_pNameText->SetText((const TWCHAR *)pName);
     m_pNameText->SetAlignment(1);
     pParent->AddChildTail(m_pNameText);
@@ -169,7 +169,7 @@ void ALoadingScreenState::OnInsertion()
     T2GUITextBox *pText2 = new T2GUITextBox();
     T2GUIFont *pFontC0 = g_pMenuFont;
     m_pSecondText = pText2;
-    pText2->SetFont(pFontC0, ((T2GUIFont *)pFontC0)->GetTextWidth((const TWCHAR *)pString, fOne));
+    pText2->SetFont(pFontC0, pFontC0->GetTextWidth((const TWCHAR *)pString, fOne));
     m_pSecondText->SetText((const TWCHAR *)pString);
     m_pSecondText->SetTransform(0.0f, fScale * 0.75f, 0.0f);
     m_pSecondText->SetAlignment(1);

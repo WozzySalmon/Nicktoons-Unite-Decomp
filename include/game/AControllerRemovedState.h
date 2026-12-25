@@ -17,7 +17,6 @@
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 
-
 // The object whose destructor is ALoadingIcon::~ALoadingIcon; its vtable is in this unit.
 class TUnk7F013530Base {
 public:
@@ -36,7 +35,6 @@ struct AInputDeviceNode {
     void *m_pUnk04;            // 0x4
     void *m_pUnk08;            // 0x8
 };
-
 
 // The two-word controller records in the state's list at 0x2C8.
 struct AControllerRecord {

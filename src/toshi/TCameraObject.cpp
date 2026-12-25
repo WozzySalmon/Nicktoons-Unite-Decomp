@@ -8,7 +8,6 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TMathFunctions.h"
 
-
 // TMath::Max and Min: the code takes the values through references.
 template <class T>
 static inline const T &CamMax(const T &a_rA, const T &a_rB)

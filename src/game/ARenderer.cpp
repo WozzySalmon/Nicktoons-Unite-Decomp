@@ -70,13 +70,9 @@
 #include "game/AGUIRenderObject.h"
 #include "game/AParticleManager.h"
 
-
 extern ALightingData *g_pLightingData;
 
-
 void Unk7F2BA864(T2GUI *a_pGUI) __asm__("fn_7F2BA864");
-
-
 
 template <class T>
 static inline void DestroyShader(T *a_pShader)
@@ -85,7 +81,6 @@ static inline void DestroyShader(T *a_pShader)
     a_pShader->OnDestroy();
     delete a_pShader;
 }
-
 
 extern TINT g_iSceneInitialised;
 
@@ -177,9 +172,9 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
             AMultiViewportManager::ms_pSingleton->Render(a_fDeltaTime);
         } else {
             AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
-            TMatrix44 mView = ((ACamera *)pCamera)->GetMatrix();
-            mView.Multiply(((ACamera *)pCamera)->m_oMatrix.m_mShakeMatrix);
-            SetCameraObject(&mView, (ACamera *)pCamera);
+            TMatrix44 mView = pCamera->GetMatrix();
+            mView.Multiply(pCamera->m_oMatrix.m_mShakeMatrix);
+            SetCameraObject(&mView, pCamera);
             m_pViewport->AllowDepthClear(0);
             RenderMainScene(a_fDeltaTime);
         }

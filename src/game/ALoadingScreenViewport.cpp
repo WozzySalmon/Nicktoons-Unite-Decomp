@@ -106,7 +106,7 @@ void ALoadingScreenViewport::EndSKU()
 {
     if (g_iScreenEffectsOn != 0) {
         m_pFrameBuffer = (void *)(((TINT)TOrderTable::TakePacketMemory(0x3C020) + 0x1F) & ~0x1F);
-        g_pfnOldTexRegionCallback = GXSetTexRegionCallback((void *)ResetTextureRegions);
+        g_pfnOldTexRegionCallback = GXSetTexRegionCallback(ResetTextureRegions);
         GXTexModeSync();
         GXSetAlphaUpdate(1);
         for (TINT i = 0; i < 2; i++) {

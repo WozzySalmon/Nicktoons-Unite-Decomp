@@ -12,7 +12,6 @@ inline void ASBL1SandyEscortState::UnkPrint(const TCHAR *) {}
 #include "game/ACamera.h"
 #include "game/ALevelWorld.h"
 
-
 TDEFINE_CLASS(ASBL1SandyEscortState, AMiniGameState, 0, 16);
 
 // Declared after the class's TClass so the string is constructed second.
@@ -59,7 +58,7 @@ TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
             T2DList<AGameState> &rStates = m_pOwnerState->m_ChildStates;
             T2DList<AGameState>::Iterator it, itEnd;
             for (it = rStates.Begin(), itEnd = rStates.End(); it != itEnd; ++it) {
-                if (((AGameState *)it)->GetClass()->IsA(&AMiniGameState::ms_oClass)) {
+                if (it->GetClass()->IsA(&AMiniGameState::ms_oClass)) {
                     AGameState *pState = it;
                     if (pState != this)
                         ((AMiniGameState *)pState)->m_bRunning = TFALSE;

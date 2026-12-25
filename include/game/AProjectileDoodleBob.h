@@ -60,7 +60,6 @@ public:
     TUINT8 m_aUnkBC[4];      // 0xBC
 };
 
-
 // GCC emits the class's inline functions after the static initialiser.
 inline void AProjectileDoodleBob::SetThrower(void *a_pThrower) { m_pThrower = a_pThrower; }
 

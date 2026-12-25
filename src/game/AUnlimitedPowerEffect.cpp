@@ -14,7 +14,6 @@
 // argument; the code here passes 0 and the address of a model reference.
 TBOOL RefDiffers(TINT a_iUnk, TRef<class AModelInstance> *a_pRef);
 
-
 AUnlimitedPowerEffect::AUnlimitedPowerEffect()
 {
     AModelManager *pManager = AModelManager::ms_pSingleton;
@@ -52,7 +51,7 @@ void AUnlimitedPowerEffect::Create(const TString8 &a_rName1, const TString8 &a_r
     m_fTurnSpeed2 = a_fTurnSpeed2;
     m_apModels[0] = AModelManager::ms_pSingleton->CreateInstance(a_rName1);
     if (a_rName2.Length() == 0)
-        m_apModels[1] = (AModelInstance *)TNULL;
+        m_apModels[1] = TNULL;
     else
         m_apModels[1] = AModelManager::ms_pSingleton->CreateInstance(a_rName2);
 

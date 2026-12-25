@@ -33,7 +33,6 @@ extern TPString8 g_strDropglowMegahealth;
 extern TPString8 g_strRemedyRain;
 extern TPString8 g_strRemedySparks;
 
-
 TClass *AWeaponRemedy::GetClass() const { return &ms_oClass; }
 TObject *AWeaponRemedy::CreateTObject() { return TNULL; }
 TObject *AWeaponRemedy::CreateTObjectInPlace(void *a_pPtr) { return TNULL; }
@@ -63,10 +62,10 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
     AAnimatableObjectManager *pManager = AAnimatableObjectManager::ms_pSingleton;
     void *pObj = pManager->FindType(a_pString);
     if (pObj == TNULL) {
-        m_pAnimatable = (AAnimatableObject *)pManager->CreateObjectFromModel(a_pString->GetString(), 0, 0);
+        m_pAnimatable = pManager->CreateObjectFromModel(a_pString->GetString(), 0, 0);
     }
     else {
-        m_pAnimatable = (AAnimatableObject *)pManager->CreateObjectFromType(pObj, 0, 0);
+        m_pAnimatable = pManager->CreateObjectFromType(pObj, 0, 0);
     }
 
     {
@@ -258,7 +257,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
             }
 
             if (m_pEmitter == TNULL) {
-                AParticleSystemGeneric *pEff = static_cast<AParticleSystemGeneric *>(
+                AParticleSystemGeneric *pEff = (
                     AParticleManager::ms_pSingleton->StartEffect(g_strRemedySparks, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
                 if (pEff != TNULL)
                     m_pEmitter = pEff->GetEmitter(g_strRemedySparks);
@@ -273,8 +272,8 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
             if (m_fStartTime > 0.0f) {
                 m_fStartTime -= a_fDeltaTime;
                 if (m_fStartTime <= 0.0f)
-                    m_pEffect2 = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(
-                        g_strRemedyRain, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
+                    m_pEffect2 = AParticleManager::ms_pSingleton->StartEffect(
+                        g_strRemedyRain, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1);
                 if (m_fStartTime > 0.0f)
                     break;
             }
@@ -325,7 +324,7 @@ void AWeaponRemedy::StartHealBeam()
     m_pAnimatable->StopAnimation(g_strAnimIdle);
     m_pAnimatable->PlayAnimation(g_strAnimOpen);
     m_iRemedyState = 2;
-    m_pEffect1 = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(g_strDropglowMegahealth, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1));
+    m_pEffect1 = AParticleManager::ms_pSingleton->StartEffect(g_strDropglowMegahealth, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (m_pEffect1 != TNULL) {
         AParticle *pParticle = m_pEffect1->GetEmitter(g_strDropglowMegahealth)->EmitOne();
         if (pParticle != TNULL) {

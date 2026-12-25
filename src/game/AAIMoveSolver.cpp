@@ -13,7 +13,6 @@
 // The global allocator (OpenToshi's GetGlobalAllocator()).
 extern T2GlobalAllocator g_oGlobalAllocator;
 
-
 // The weight range of each constraint type: { weight 0, weight 1 }.
 static const TFLOAT s_aContraintTypeWeights[3][2] = {
     { 0.2f, 0.8f },   // CONSTRAINTTYPE_Suggestion

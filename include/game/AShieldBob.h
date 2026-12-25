@@ -32,5 +32,4 @@ public:
     TUINT8 m_aUnk194[0xC];        // 0x194..0x19F
 };
 
-
 #endif

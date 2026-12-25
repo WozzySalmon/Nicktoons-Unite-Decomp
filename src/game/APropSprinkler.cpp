@@ -18,7 +18,7 @@ APropSprinkler::APropSprinkler()
     ACollisionModelSet *pSet;
     ACollisionModelInstance *pList;
     m_iSpraying = 1;
-    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
+    m_pCollision = new ACollisionObject(this, 0);
 
     pSet = m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
     pList = TNULL;

@@ -15,7 +15,6 @@
 #include "game/ATimmyWeapon.h"
 #include "game/APropLever.h"
 
-
 TDEFINE_CLASS(APropLever, APropSwitch, 0x10000, 16);
 
 // The pooled animation name is this unit's TPString8Static at 0x8012AF90.

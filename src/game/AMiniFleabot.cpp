@@ -143,7 +143,7 @@ void AMiniFleabot::Tick(TFLOAT a_fDeltaTime)
         vForward.NormaliseXZ();
         if (vForward.GetAngleBetweenVector(vTarget) > g_fPi * 0.2f) {
             StopJumpEffect();
-            ((ANTWorldEntity *)this)->FindComponent<AMiniFleabotSchedule>()->StartSchedule(0x64);
+            FindComponent<AMiniFleabotSchedule>()->StartSchedule(0x64);
         }
     }
 
@@ -211,7 +211,7 @@ void AMiniFleabot::StopJumpEffect()
 
 AAIBehaviour *AMiniFleabot::CreateBehaviour()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
+    ANTCharEntity *pChar = this;
     AMiniFleabotBehaviour *pBehaviour =
         static_cast<AMiniFleabotBehaviour *>(AMiniFleabotBehaviour::ms_oClass.CreateObject());
 
@@ -224,7 +224,7 @@ AAIBehaviour *AMiniFleabot::CreateBehaviour()
 
 void AMiniFleabot::CreateSchedule()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
+    ANTCharEntity *pChar = this;
     AMiniFleabotSchedule *pSchedule =
         static_cast<AMiniFleabotSchedule *>(AMiniFleabotSchedule::ms_oClass.CreateObject());
 
@@ -287,7 +287,7 @@ void AMiniFleabot::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimatio
 void AMiniFleabot::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
     if (a_pEvent->m_strName.GetPtr() == g_strSpawn)
-        static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->SetState(2, -1.0f);
+        SetState(2, -1.0f);
     AEnemy::OnAnimationEnd(a_pObject, a_pEvent);
 }
 
@@ -479,7 +479,7 @@ void AMiniFleabot::PlanJump()
                     vStart, vNext - vStart, fLength, &oPathHits, TNULL, TNULL, 0x28, -0x93, 0x27);
                 if (pHit != TNULL) {
                     TObject *pObject = pHit->m_pOwner;
-                    if (pObject != static_cast<TObject *>(this)) {
+                    if (pObject != this) {
                         m_iLineOfSight = 0;
                         break;
                     }
@@ -528,7 +528,7 @@ void AMiniFleabot::OnDeath()
 void AMiniFleabot::Reset(TINT a_iOpaque)
 {
     AEnemy::Reset(a_iOpaque);
-    ((ANTWorldEntity *)this)->FindComponent<AMiniFleabotSchedule>()->StartSchedule(0x13);
+    FindComponent<AMiniFleabotSchedule>()->StartSchedule(0x13);
 }
 
 void AMiniFleabot::StartShockwave()
@@ -632,7 +632,7 @@ void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
         if (apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);
             if (pChar->GetPhasedOut() == m_iPhasedOut) {
-                AMotorComponent *pMotor = (AMotorComponent *)pChar->m_oComponents.m_pMotor;
+                AMotorComponent *pMotor = pChar->m_oComponents.m_pMotor;
                 if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround())
                     pChar->HandleMessage(static_cast<TObject *>(this), 0x55, &m_vTranslation);
             }
@@ -680,5 +680,5 @@ inline TINT AMiniFleabot::CanBeFrozen()
     return iResult;
 }
 inline TINT AMiniFleabot::GetEnemyType() { return 0x15; }
-inline TBOOL AMiniFleabot::CanBeKnockedDown() { return ((AEnemy *)this)->IsKnockedDown() ^ 1; }
-inline TBOOL AMiniFleabot::CanBeLaunched() { return ((AEnemy *)this)->IsKnockedDown() ^ 1; }
+inline TBOOL AMiniFleabot::CanBeKnockedDown() { return IsKnockedDown() ^ 1; }
+inline TBOOL AMiniFleabot::CanBeLaunched() { return IsKnockedDown() ^ 1; }

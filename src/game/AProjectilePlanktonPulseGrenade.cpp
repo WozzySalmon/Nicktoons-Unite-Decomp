@@ -109,7 +109,7 @@ void AProjectilePlanktonPulseGrenade::Launch(const TVector4 &a_rVelocity)
         pVec->z = 1.0f;
         pVec->w = 1.0f;
     }
-    m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect = AParticleManager::ms_pSingleton->StartEffect(
         g_strPlanktonBallTrail, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
@@ -212,7 +212,7 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
 
             AParticleManager::ms_pSingleton->StartEffect(g_strPlanktonExplosionSparks, vSound, TVector4::VEC_NEGY, TTRUE);
 
-            ACollisionHitListIterator oIt(0, (ACollisionHitList *)TNULL);
+            ACollisionHitListIterator oIt(0, TNULL);
             oIt = oHits.Begin();
             while (oIt != oHits.End()) {
                 ACollisionHitRecord &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];

@@ -13,7 +13,6 @@
 #include "toshi/TClass.h"
 #include "toshi/TStringManager.h"
 
-
 TClass *TGUIHorizontalTripletComponent::GetClass() const
 {
     return &ms_oClass;

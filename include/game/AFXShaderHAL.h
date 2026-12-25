@@ -96,5 +96,4 @@ public:
     TUINT8 m_aUnk24[0x4];       // 0x24
 };
 
-
 #endif

@@ -129,7 +129,7 @@ inline void PPropertyValue::ReleaseReference()
     } else if (pType == TYPE_PROPS) {
         GetPropertiesMP().Release();
     } else if (pType == TYPE_ARRAY) {
-        GetPropArrayMP() = (PPropertyValueArray *)TNULL;
+        GetPropArrayMP() = TNULL;
     } else if (pType == TYPE_PROPNAME) {
         if (m_uValue.m_pName)
             delete m_uValue.m_pName;

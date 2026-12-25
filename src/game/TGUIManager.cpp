@@ -19,7 +19,6 @@
 #include "game/T2GUIFontManager.h"
 #include "toshi/TGUIElement.h"
 
-
 TClass *TGUIManager::GetClass() const { return &ms_oClass; }
 TObject *TGUIManager::CreateTObject() { return new TGUIManager(); }
 TObject *TGUIManager::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) TGUIManager(); }

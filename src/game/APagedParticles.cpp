@@ -7,9 +7,6 @@
 #include "game/AParticleManager.h"
 #include "toshi/TMathFunctions.h"
 
-
-
-
 // Makes the three arrays hold pages for m_uiCount particles; the count is cut
 // to what the pool could supply.
 inline void APagedParticles::AllocatePages()
@@ -30,7 +27,6 @@ APagedParticles::APagedParticles()
 }
 
 APagedParticles::~APagedParticles() {}
-
 
 void APagedParticles::SetCount(TINT a_iCount)
 {
@@ -55,7 +51,6 @@ TBOOL APagedParticles::Update(TFLOAT a_fDeltaTime)
     }
     return TTRUE;
 }
-
 
 // Gives every particle a random age, the emitter position and a white colour.
 void APagedParticles::InitParticles()

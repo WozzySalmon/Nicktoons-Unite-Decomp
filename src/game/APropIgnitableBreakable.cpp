@@ -40,7 +40,7 @@ APropIgnitableBreakable::~APropIgnitableBreakable()
 {
     AModelInstance *pModel = m_pGlowModel.Get();
     if (pModel) {
-        m_pGlowModel = (AModelInstance *)TNULL;
+        m_pGlowModel = TNULL;
         AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     SetFireSound(0);
@@ -127,7 +127,7 @@ void APropIgnitableBreakable::ProcessParams(AEntityParams *a_pProperties)
 
     TPString8 oModelName;
     if (a_pProperties->GetString(oModelName, "GlowModel") == 1 && ((const TString8 *)oModelName)->Length() > 0) {
-        m_pGlowModel = AModelManager::ms_pSingleton->CreateInstance(*(const TString8 *)oModelName);
+        m_pGlowModel = AModelManager::ms_pSingleton->CreateInstance(*oModelName);
         m_pGlowModel->SetMatrix(TMatrix44::IDENTITY);
         m_pGlowModel->SetVisible(0);
         m_pGlowModel->SetBlendModeAlpha();
@@ -268,7 +268,7 @@ void APropIgnitableBreakable::StartFire()
         m_pGlowModel->SetPosition(vPos);
         m_pGlowModel->SetVisible(1);
     }
-    m_pFireEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(m_strFireType, vPos, TVector4::VEC_NEGY, 1);
+    m_pFireEffect = AParticleManager::ms_pSingleton->StartEffect(m_strFireType, vPos, TVector4::VEC_NEGY, 1);
 }
 
 void APropIgnitableBreakable::UpdateFirePosition()
@@ -325,10 +325,10 @@ void APropIgnitableBreakable::StartFlameEffect(TBOOL a_bUnk)
         vPos.y -= GetHalfSize()->y;
     }
     if (a_bUnk != 0) {
-        m_pSmokeEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(m_strSmokeOffType, vPos, TVector4::VEC_NEGY, 1);
+        m_pSmokeEffect = AParticleManager::ms_pSingleton->StartEffect(m_strSmokeOffType, vPos, TVector4::VEC_NEGY, 1);
     } else {
         vPos.y -= m_fSmokeOffset;
-        m_pSmokeEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(m_strSmokeType, vPos, TVector4::VEC_NEGY, 1);
+        m_pSmokeEffect = AParticleManager::ms_pSingleton->StartEffect(m_strSmokeType, vPos, TVector4::VEC_NEGY, 1);
     }
 }
 
@@ -347,7 +347,7 @@ void APropIgnitableBreakable::PlayStateAnimationNamed(TPString8 *a_pName)
     const TString8 *pName = &a_pName->GetString8();
     if (pName->m_iStrLen > 0) {
         m_bAnimationPlayed = 1;
-        ((AAnimatableObject *)m_pAnimatable)->KillAllAnimations();
+        m_pAnimatable->KillAllAnimations();
         PlayNamedAnimation(*a_pName, 1.0f, 0);
     }
 }

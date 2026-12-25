@@ -56,7 +56,6 @@ public:
     void StopHelperEffect();
     TFLOAT GetAttackDelay();
 
-
     AShieldVlad *m_pShield410;          // 0x410
     TINT m_iPhaseActive;                     // 0x414
     TINT m_iHasFired;                     // 0x418
@@ -80,6 +79,5 @@ public:
     AVladFistAttack m_oFistAttack;             // 0x4B0: the fast fist attack
     TUINT8 m_aUnk508[0x8];              // 0x508..0x50F: no code seen using it (ACalamitous also leaves 8 bytes after its copy)
 };
-
 
 #endif

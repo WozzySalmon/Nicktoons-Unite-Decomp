@@ -47,7 +47,7 @@ void AFollowPositions::Remove(ANTWorldEntity *a_pOwner)
 {
     for (TINT i = 0; i < GetNumFollowers(); i++) {
         AFollowPosition *pEntries = m_aEntries;
-        if (pEntries[i].m_pTarget == (ANTCharEntity *)a_pOwner) {
+        if (pEntries[i].m_pTarget == a_pOwner) {
             pEntries[i].m_pTarget = TNULL;
             EraseEntry(GetIterator(i));
             UpdatePositions();

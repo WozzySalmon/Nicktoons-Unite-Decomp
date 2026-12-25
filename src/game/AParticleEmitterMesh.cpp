@@ -16,7 +16,6 @@
 #include "toshi/TModel.h"
 #include "toshi/TMesh.h"
 
-
 TClass *AParticleEmitterMesh::GetClass() const { return &ms_oClass; }
 
 TObject *AParticleEmitterMesh::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AParticleEmitterMesh(); }
@@ -45,7 +44,7 @@ AParticle *AParticleEmitterMesh::EmitParticle(TFLOAT a_fUnused)
 
     TVector4 vDirection;
     TVector4 vPosition;
-    AParticleEmitStrategy *pStrategy = (AParticleEmitStrategy *)m_pData->m_pType->m_pEmitStrategy;
+    AParticleEmitStrategy *pStrategy = m_pData->m_pType->m_pEmitStrategy;
     if (pStrategy) {
         pStrategy->PickDirectionAndPosition(this, &vDirection, &vPosition);
     } else {

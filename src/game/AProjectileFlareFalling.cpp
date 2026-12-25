@@ -18,7 +18,6 @@
 // A pooled name (a TPString8Initialiser table fills it in).
 extern TPString8 g_strFlare;
 
-
 TDEFINE_CLASS(AProjectileFlareFalling, AProjectile, 0x10000, 16);
 
 AProjectileFlareFalling::AProjectileFlareFalling()
@@ -37,11 +36,11 @@ void AProjectileFlareFalling::FireFrom(const TVector4 &a_rcPosition, const TVect
     ResetLifeTime();
 
     m_fTimeLeft = 4.0f;
-    m_pFlameEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pFlameEffect = AParticleManager::ms_pSingleton->StartEffect(
         g_strFlare, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pFlameEffect) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pFlameEffect)->GetEmitter(g_strFlare);
-        m_pFlame = (AParticle *)pObj->EmitOne();
+        AParticleEmitter *pObj = m_pFlameEffect->GetEmitter(g_strFlare);
+        m_pFlame = pObj->EmitOne();
         if (m_pFlame) {
             m_pFlame->m_vPosition = a_rcPosition;
             m_pFlame->m_fSize = 1.5625f;

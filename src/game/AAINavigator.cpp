@@ -22,7 +22,6 @@ extern const TFLOAT g_fSkipWaypointRangeSq;
 // two 0.3f words); the owner of that word is not known yet.
 extern const TFLOAT g_fNavigatorTickInterval;
 
-
 TDEFINE_CLASS(AAINavigator, ANavigatingComponent, 0x10000, 16);
 
 AConsoleVar AAINavigator::cvShowWaypoints("ai_show_waypoints", false);

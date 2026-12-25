@@ -45,7 +45,7 @@ void APropTriggerSS::StartSequence()
                 || ASSeqController::ms_pSingleton->FindScript(
                     ((const TString8 *)m_strSequence)->m_pBuffer)->m_bWasPlayed != 1) {
                 AGameStateController::ms_pSingleton->PushState(
-                    new ASSeqState(*(const TString8 *)m_strSequence, m_iEndLevel));
+                    new ASSeqState(*m_strSequence, m_iEndLevel));
             }
         }
     }

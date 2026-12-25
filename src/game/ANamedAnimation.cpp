@@ -60,7 +60,7 @@ TBOOL ANamedAnimation::CreateNull()
 
 TBOOL ANamedAnimation::Create(TPString8 *a_pString, TSkeleton *a_pObj, const ANamedAnimationSettings &a_rVec)
 {
-    TSkeleton *pSkeleton = (TSkeleton *)a_pObj;
+    TSkeleton *pSkeleton = a_pObj;
     m_oName = *a_pString;
     m_oExportedName = *a_pString;
     m_iLoop = a_rVec.m_iLoop;
@@ -145,7 +145,7 @@ void ANamedAnimation::ListBreakpoints()
         // The sound breakpoint's sound number is at 0x8.
         AAnimationBreakpoint *pBreakpoint = m_oBreakpoints.At(i);
         TUtil::Log("\tanim=[%s] snd=[%d] time=[%.2f]\n", m_oExportedName.GetString(),
-                   *(TINT *)((TUINT8 *)pBreakpoint + 8), pBreakpoint->m_fTime);
+                   *(pBreakpoint + 8), pBreakpoint->m_fTime);
     }
 }
 

@@ -235,7 +235,6 @@ public:
     {
     }
 
-
     void Delete();
 
     TAnimation *AddAnimation(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed);

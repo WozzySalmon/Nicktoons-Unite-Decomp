@@ -9,13 +9,10 @@
 #include "game/AModelManager.h"
 #include "game/AElectricBeam.h"
 
-
-
 // The beam state's destructor is inline here (out of line in
 // game/ARandomKeyframedPair.cpp, which has its vtable); AKeyframedPair's is inline in
 // its header.
 inline ARandomKeyframedPair::~ARandomKeyframedPair() {}
-
 
 AElectricBeam::AElectricBeam() : m_oState(1.0f / 15.0f)
 {

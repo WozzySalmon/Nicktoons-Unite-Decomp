@@ -88,14 +88,14 @@ TINT AWeaponPhaseShift::SetPhased(TINT a_iMode)
         SetPhasedFist(1);
         m_fDrainTime = 0.0f;
         m_fPhaseDelay = AGameplayData::ms_pSingleton->m_pWeapons->m_fPhaseDelay;
-        ASoundManager::ms_pSingleton->PlayCue3D(0x74, ((APlayerEntity *)m_pEntity)->m_vTranslation.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(0x74, m_pEntity->m_vTranslation.AsVector3(), -1.0f);
     } else {
         SetPhasedCollision(0);
         SetPhasedFist(0);
         SetHovering(0);
         m_fDrainTime = 0.0f;
         if (((APlayerEntity *)m_pEntity)->PlaysPhaseSound() == 1)
-            ASoundManager::ms_pSingleton->PlayCue3D(0x7B, ((APlayerEntity *)m_pEntity)->m_vTranslation.AsVector3(), -1.0f);
+            ASoundManager::ms_pSingleton->PlayCue3D(0x7B, m_pEntity->m_vTranslation.AsVector3(), -1.0f);
     }
     return 1;
 }

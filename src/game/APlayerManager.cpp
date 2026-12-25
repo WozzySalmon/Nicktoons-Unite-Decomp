@@ -178,7 +178,6 @@ void APlayerManager::ClearController(TINT a_iValue)
     }
 }
 
-
 // The largest float (FLT_MAX), shared by many units.
 extern const TFLOAT g_fMaxFloat;
 

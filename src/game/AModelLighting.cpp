@@ -29,12 +29,7 @@
 // Other units' functions and data, kept under the original's names.
 extern const TFLOAT g_fMaxFloat;
 
-
 extern ALightingData *g_pLightingData;
-
-
-
-
 
 template <> AModelLighting *TSingleton<AModelLighting>::ms_pSingleton = TNULL;
 TFLOAT g_fShadeCoefficient = 1.0f;

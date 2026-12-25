@@ -9,7 +9,6 @@
 #include "game/ASoundManager.h"
 #include "game/AShockwave.h"
 
-
 extern TPString8 g_strDustRingVlad;
 extern TPString8 g_strExplosionVlad;
 extern TPString8 g_strFlare;
@@ -40,12 +39,12 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rcPosition, co
     m_iHasHit = 0;
     m_fFlyTime = 1.6f;
 
-    m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect = AParticleManager::ms_pSingleton->StartEffect(
         g_strFlare, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (!m_pEffect)
         return;
 
-    m_pParticle = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(g_strFlare)->EmitOne();
+    m_pParticle = m_pEffect->GetEmitter(g_strFlare)->EmitOne();
     if (!m_pParticle) {
         m_pEffect->Kill();
         m_pEffect = TNULL;
@@ -62,7 +61,7 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rcPosition, co
 
     m_oShadow.Start();
 
-    m_pTrail = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pTrail = AParticleManager::ms_pSingleton->StartEffect(
         g_strVladFastMissileTrail, m_vPosition, TVector4::VEC_POSY, TTRUE);
 }
 

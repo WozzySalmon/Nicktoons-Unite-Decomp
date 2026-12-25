@@ -70,7 +70,7 @@ void APropPortal::ProcessParams(AEntityParams *a_pProperties)
 
     TPString8 strType;
     if (a_pProperties->GetString(strType, "Type")) {
-        if (TStringManager::String8CompareNoCase("ghost", *(const TString8 *)strType) == 0) {
+        if (TStringManager::String8CompareNoCase("ghost", *strType) == 0) {
             m_iGhostPortal = 1;
             {
                 TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
@@ -78,7 +78,7 @@ void APropPortal::ProcessParams(AEntityParams *a_pProperties)
             }
             if (m_pPortalModel.Get())
                 m_pPortalModel->SetVisible(0);
-        } else if (TStringManager::String8CompareNoCase("reality", *(const TString8 *)strType) == 0) {
+        } else if (TStringManager::String8CompareNoCase("reality", *strType) == 0) {
             m_iGhostPortal = 0;
         }
     }

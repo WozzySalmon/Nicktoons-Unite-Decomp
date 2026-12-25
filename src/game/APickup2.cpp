@@ -164,7 +164,7 @@ void APickup2::CollectByPlayer()
 {
     APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->FindByCharacter(m_iCharacter);
     if (pPlayer != TNULL) {
-        OnTouched(static_cast<TObject &>(*pPlayer), TNULL, TNULL, TNULL);
+        OnTouched((*pPlayer), TNULL, TNULL, TNULL);
         if (pPlayer->IsPlayerControlled() != 0) {
             if (pPlayer->IsDead() == 0)
                 return;
@@ -186,7 +186,7 @@ void APickup2::OnCollected()
     else
         ASoundManager::ms_pSingleton->PlayCue(m_uiCue);
 
-    pBase = static_cast<ATriggerUtil *>(this);
+    pBase = this;
     if (pBase->GetFirstTarget() != TNULL) {
         ANTWorldEntity *pOther = pBase->GetFirstTarget();
         pOther->OnTriggered(this, TNULL);

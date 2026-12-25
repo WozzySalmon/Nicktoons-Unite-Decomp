@@ -33,5 +33,4 @@ public:
 
 inline const TCHAR *AGiantClamBehaviour::UnkStrippedEmpty() { return ""; }
 
-
 #endif

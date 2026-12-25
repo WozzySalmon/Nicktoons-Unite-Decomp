@@ -12,7 +12,6 @@
 class TCameraObject;
 class TRenderInterface;
 
-
 // The renderer's state for one view (0x3D0 bytes), as in OpenBarnyard's
 // TRenderContext without the light IDs and the lighting bounds. The code is
 // in src/toshi/TRenderContext.cpp; members other code uses keep the names it

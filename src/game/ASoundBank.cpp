@@ -18,7 +18,7 @@ ASoundBank::ASoundBank(const TPString8 &a_rName, const TPString8 &a_rPath, TINT 
 {
     TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     TString8 strPath(g_szSoundPath, TNULL);
-    strPath.Concat(*(const TString8 *)a_rPath);
+    strPath.Concat(*a_rPath);
     m_strPath = TPString8::Create(pPool, strPath);
     ms_oBanks.Insert(a_rName, this);
 }
@@ -60,7 +60,7 @@ ASoundBank *ASoundBank::LoadBank(const TString8 &a_rName, TINT a_iUnk)
         PProperties *pBankProperties = pProperty->m_oValue.GetProperties();
         TPString8 oName = pProperty->m_oName.m_strSubName;
         const TString8 &rName = oName.GetString8();
-        rName.Compare((const TCHAR *)a_rName);
+        rName.Compare(a_rName);
         Find(oName);
 
         const PPropertyValue *pValue = pBankProperties->GetProperty(strVersion);

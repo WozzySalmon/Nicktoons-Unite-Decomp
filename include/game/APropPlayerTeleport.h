@@ -32,7 +32,6 @@ public:
     virtual void PostCreate(); // slot 35
     virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
 
-
     TVector4 GetPlayerSpot(TINT a_iIndex) const;
     void AddPlayers();
     void UpdateTeleports(TFLOAT a_fDelta, TINT a_iArg);

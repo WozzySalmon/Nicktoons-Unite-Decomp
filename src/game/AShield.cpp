@@ -32,7 +32,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
       m_iSound(-1), m_iHumCue(-1), m_fSize(a_fSize)
 {
     ANTWorldEntityAnimated::SetMatrix(TMatrix44::IDENTITY);
-    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
+    m_pCollision = new ACollisionObject(this, 0);
 
     ACollisionModelSet *pSet;
     {
@@ -73,7 +73,7 @@ AShield::~AShield()
     if (m_pModel168) {
         AModelInstance *pModel = m_pModel168.Get();
         m_pModel168 = TNULL;
-        AModelManager::ms_pSingleton->DestroyInstance((AModelInstance *)pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     {
         TRef<ANamedAnimationSet> oSet(m_pAnimatable->m_oAnimations.m_pNamedAnimationSet);

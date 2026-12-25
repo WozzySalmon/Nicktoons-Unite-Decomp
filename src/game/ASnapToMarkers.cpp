@@ -36,7 +36,6 @@ TINT ASnapToMarkers::GetMode()
     return ((APlayerEntity *)GetOwner())->m_iHoldingProp == 1 ? 2 : 0;
 }
 
-
 TINT ASnapToMarkers::RateTarget(ANTWorldEntity &a_rTarget)
 {
     if (a_rTarget.IsA(&APropSnapTo::ms_oClass)) {

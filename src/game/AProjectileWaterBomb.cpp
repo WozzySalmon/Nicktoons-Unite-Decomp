@@ -67,9 +67,9 @@ void AProjectileWaterBomb::FireFrom(const TVector4 &a_rcPosition, const TVector4
     m_iActive = 1;
     ResetLifeTime();
 
-    m_pSplashEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(g_strGruntBall, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    m_pSplashEffect1 = AParticleManager::ms_pSingleton->StartEffect(g_strGruntBall, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pSplashEffect1) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pSplashEffect1)->GetEmitter(g_strGruntBall);
+        AParticleEmitter *pObj = m_pSplashEffect1->GetEmitter(g_strGruntBall);
         for (TINT i = 0; i <= 1; i++) {
             m_apSprayParticles[i] = pObj->EmitOne();
             if (m_apSprayParticles[i] == TNULL)
@@ -86,7 +86,7 @@ void AProjectileWaterBomb::FireFrom(const TVector4 &a_rcPosition, const TVector4
         SetAngularSpeed(m_apSprayParticles[1], 0.0f, 0.0f, -g_fPi);
 
     m_oShadow.Start();
-    m_pSplashEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(g_strGruntBallTrail, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+    m_pSplashEffect2 = AParticleManager::ms_pSingleton->StartEffect(g_strGruntBallTrail, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AProjectileWaterBomb::Finish()

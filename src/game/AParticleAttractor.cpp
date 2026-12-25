@@ -19,7 +19,6 @@ extern TPString8 g_strMagnitude;
 extern TPString8 g_strPosition;
 extern TPString8 g_strRadius;
 
-
 // The emitter the particle came from.
 static inline AParticleEmitterData *GetEmitter(AParticle *a_pParticle)
 {

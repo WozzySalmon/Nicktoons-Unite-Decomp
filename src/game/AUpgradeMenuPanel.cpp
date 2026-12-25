@@ -43,7 +43,6 @@ extern TCHAR g_apszFrameStyle[];
 // starts; defined at the end of the unit).
 extern TFLOAT g_fGrowAngleEnd;
 
-
 // The element's size while it opens or closes: grows with the sine of the
 // angle at 0xE4.
 

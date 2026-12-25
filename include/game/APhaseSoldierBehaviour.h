@@ -54,5 +54,4 @@ inline TFLOAT APhaseSoldierBehaviour::GetSightRange()
     return g_pPhaseSoldierData->m_pTuning->m_fUnk4;
 }
 
-
 #endif

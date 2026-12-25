@@ -6,7 +6,6 @@
 #include "game/AHudTimer.h"
 #include "game/T2GUIFontManager.h"
 
-
 // ---- AHudTimer: the chapter title of ASSeqState ----
 
 AHudTimer::AHudTimer()

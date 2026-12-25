@@ -18,7 +18,7 @@ ADamageBarrier::~ADamageBarrier()
     AModelInstance *pModel = m_pModel.Get();
     if (pModel != TNULL) {
         m_pModel = TNULL;
-        AModelManager::ms_pSingleton->DestroyInstance((AModelInstance *)pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 
     if (m_pCollision != TNULL) {
@@ -37,12 +37,12 @@ void ADamageBarrier::ProcessParams(AEntityParams *a_pProperties)
         if (((const TString8 *)oName)->Length() > 0) {
             AModelManager *pManager = AModelManager::ms_pSingleton;
             const TString8 *pName = oName;
-            AModelInstance *pNew = (AModelInstance *)pManager->CreateInstance(*pName);
+            AModelInstance *pNew = pManager->CreateInstance(*pName);
             m_pModel = pNew;
         }
     }
 
-    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), -1);
+    m_pCollision = new ACollisionObject(this, -1);
 
     TVector4 oVec;
     a_pProperties->GetVector(oVec, "AABBDimensions");

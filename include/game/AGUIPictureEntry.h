@@ -6,7 +6,6 @@
 
 class T2GUIRectangle;
 
-
 // What AGUIPictureEntry::CreatePicture builds a picture entry from (0x14 bytes). The default
 // colour is built with the colour helper (opaque black, 0xFF): it names
 // 1.0 and 255.0 in the constant pool, and AGUIMenuToggle::Create keeps that 255.0 load

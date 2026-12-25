@@ -8,7 +8,6 @@
 #include "game/AEntityHash.h"
 #include "game/ANTEntityManager.h"
 
-
 TDEFINE_CLASS(AEntityHash, TObject, 0x10000, 16);
 
 // A stripped function's 0.0 comes before the constructor's.

@@ -20,7 +20,6 @@ public:
     virtual void Raise(); // slot 81
     virtual void Lower(); // slot 82
 
-
     // Stand-in for an inline member removed by the original linker: only its
     // -1.0f constant, after the two functions' 1.0f constants, remains.
     TSTRIPPED TFLOAT UnkStrippedMinusOne();

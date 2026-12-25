@@ -34,12 +34,11 @@ TDeathZoneList s_aADeathZoneFreeList80197404;
 
 extern TINT g_iDeathZonesOff;
 
-
 ADeathZone::ADeathZone()
     : m_iState1C8(3)
     , m_fDamageTime(0.5f)
 {
-    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
+    m_pCollision = new ACollisionObject(this, 0);
     for (TINT i = 14; i >= 0; i--)
         m_apRespawnPoints[i] = TNULL;
 }

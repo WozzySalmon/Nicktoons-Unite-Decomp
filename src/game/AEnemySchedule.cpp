@@ -42,7 +42,6 @@ extern const AAITask s_aAEnemyScheduleGetEntityTasks[3] = {{0x24, 0.0f}, {4, 0.0
 extern const AAITask s_aAEnemyScheduleFreezeTasks[2] = {{7, 0.0f}, {0x23, 0.0f}};
 extern const AAITask s_aAEnemyScheduleStunnedTasks[4] = {{7, 0.0f}, {0x27, 0.0f}, {0x26, 0.0f}, {0x29, 0.0f}};
 
-
 TClass *AEnemySchedule::GetClass() const { return &ms_oClass; }
 TObject *AEnemySchedule::CreateTObject() { return new AEnemySchedule(); }
 TObject *AEnemySchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AEnemySchedule(); }
@@ -497,7 +496,7 @@ TBOOL AEnemySchedule::StartKnockbackTask()
 // The owner's motor component.
 static inline AMotorComponent *OwnerMotor(const AEnemySchedule *a_pSchedule)
 {
-    return static_cast<ANTWorldEntity *>(a_pSchedule->m_pOwner)->m_oComponents.GetMotor();
+    return a_pSchedule->m_pOwner->m_oComponents.GetMotor();
 }
 
 TBOOL AEnemySchedule::IsKnockbackDone(TFLOAT a_fDeltaTime)

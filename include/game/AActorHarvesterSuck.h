@@ -14,7 +14,6 @@ public:
     AActorHarvesterSuck();
     virtual ~AActorHarvesterSuck();
 
-
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetVisible(TINT a_iVisible); // slot 18
     virtual void PreRenderUpdate(); // slot 22

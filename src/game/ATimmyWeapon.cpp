@@ -13,8 +13,6 @@
 #include "game/ANamedAnimationSet.h"
 #include "game/AToshiAnimationInterface.h"
 
-
-
 TDEFINE_CLASS(ATimmyWeapon, AWeapon, 0x10000, 4);
 
 AAnimatableObject *ATimmyWeapon::CreateModel(TPString8 *a_pString)

@@ -21,7 +21,6 @@
 #include "toshi/TModel.h"
 #include "toshi/TStringManager.h"
 
-
 TDEFINE_CLASS(APropPlatform, AWorldPropAnimated, 0x10000, 16);
 
 APropPlatform::APropPlatform()
@@ -359,7 +358,6 @@ void APropPlatform::GetStep(APlatformPosition a_oFrom, APlatformPosition a_oTo,
     }
 }
 
-
 // Each step component between -0.001 and 0.001 (but not 0) is pushed out to
 // -0.001 or 0.001 first.
 TBOOL APropPlatform::StepTowards(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vStep,
@@ -541,7 +539,6 @@ void APropPlatform::UpdateSoundVolume(TFLOAT a_fDistance)
             fOne - (a_fDistance - m_fMinSoundDistance) / (m_fMaxSoundDistance - m_fMinSoundDistance));
     }
 }
-
 
 // The original's last function constant, -1.0f, belongs to no function left
 // in the file (a stripped one).

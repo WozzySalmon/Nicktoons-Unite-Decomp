@@ -53,9 +53,9 @@ AGhostPirate::AGhostPirate()
     CreateComponents();
     ResetGhost();
 
-    m_iWeaponBone = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimatable->GetModelRef()->GetBone(TString8("ch_r_locator"));
+    m_iWeaponBone = m_pAnimatable->GetModelRef()->GetBone(TString8("ch_r_locator"));
 
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
+    ANTCharEntity *pChar = this;
     m_pWeapon = new AWeaponGhostCutlass();
     m_pWeapon->SetOwner(pChar);
 
@@ -89,7 +89,7 @@ AGhostPirate::~AGhostPirate()
 
 void AGhostPirate::CreateComponents()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
+    ANTCharEntity *pChar = this;
 
     pChar->CreateBaseComponents();
     pChar->CreateAIComponents();
@@ -98,7 +98,7 @@ void AGhostPirate::CreateComponents()
 
 AAIBehaviour *AGhostPirate::CreateBehaviour()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
+    ANTCharEntity *pChar = this;
     AGhostPirateBehaviour *pBehaviour =
         (AGhostPirateBehaviour *)AGhostPirateBehaviour::ms_oClass.CreateObject();
 
@@ -111,7 +111,7 @@ AAIBehaviour *AGhostPirate::CreateBehaviour()
 
 void AGhostPirate::CreateSchedule()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
+    ANTCharEntity *pChar = this;
     AGhostPirateSchedule *pSchedule =
         (AGhostPirateSchedule *)AGhostPirateSchedule::ms_oClass.CreateObject();
 
@@ -133,18 +133,18 @@ void AGhostPirate::Tick(TFLOAT a_fDeltaTime)
         m_fAttackTime -= a_fDeltaTime;
 
     if (GetState() == 0x39) {
-        ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
+        ANTCharEntity *pChar = this;
         TVector4 vDirection = pChar->GetFacing();
 
         TFLOAT fTurn = a_fDeltaTime / 0.27f;
         vDirection.RotateY(2.0f * -g_fPi * fTurn);
-        static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor->SetFacing(vDirection);
+        m_oComponents.m_pMotor->SetFacing(vDirection);
         MeleeSwing();
 
         if (m_pRageProjectile == TNULL) {
             if (m_bCanRage) {
                 m_bCanRage = TFALSE;
-                m_pRageProjectile = (AProjectile *)AProjectileManager::ms_pSingleton->Fire(
+                m_pRageProjectile = AProjectileManager::ms_pSingleton->Fire(
                     0x17, pChar->m_vTranslation, TVector4::VEC_ZERO);
                 if (m_pRageProjectile != TNULL)
                     ((AProjectileGhostRageVortex *)m_pRageProjectile)->StartRage(
@@ -215,7 +215,7 @@ void AGhostPirate::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iAttack)
     if (a_pEntity == TNULL)
         return;
 
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
+    ANTCharEntity *pChar = this;
     TVector4 *pTargetPos = &a_pEntity->m_vTranslation;
     TFLOAT fDistance = TVector4::DistanceSq(pChar->m_vTranslation, *pTargetPos);
     TFLOAT fThreshold = fDistance - a_pEntity->m_fEntityRadius;
@@ -254,8 +254,8 @@ void AGhostPirate::UpdateAttachments()
 {
     TMatrix44 mBone, mLocal, mOut;
 
-    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimatable->GetModelRef()->GetBoneLocalMatrix(m_iWeaponBone, mBone);
-    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimatable->GetModelRef()->m_pSceneObject->m_TransformObject.GetLocalMatrixImp(mLocal);
+    m_pAnimatable->GetModelRef()->GetBoneLocalMatrix(m_iWeaponBone, mBone);
+    m_pAnimatable->GetModelRef()->m_pSceneObject->m_TransformObject.GetLocalMatrixImp(mLocal);
 
     mOut = Multiply(mLocal, mBone);
 
@@ -270,7 +270,7 @@ void AGhostPirate::UpdateAttachmentsCallback(void *a_pArg)
 void AGhostPirate::SetGhostly(TINT a_iUnk)
 {
     if (a_iUnk != 0) {
-        ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
+        ANTCharEntity *pChar = this;
 
         pChar->m_iMoveProbeFlags = 0xF;
         pChar->m_pCollision->m_iFlags = 0x10;
@@ -279,7 +279,7 @@ void AGhostPirate::SetGhostly(TINT a_iUnk)
     }
 
     if (GetPhasedOut() != 0) {
-        ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
+        ANTCharEntity *pChar = this;
 
         pChar->m_iMoveProbeFlags = 7;
         pChar->m_pCollision->m_iFlags = 0x10;
@@ -287,7 +287,7 @@ void AGhostPirate::SetGhostly(TINT a_iUnk)
         return;
     }
 
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
+    ANTCharEntity *pChar = this;
 
     pChar->m_iMoveProbeFlags = 1;
     pChar->m_pCollision->m_iFlags = g_uiSolidCollisionFlags & ~0x10;
@@ -325,7 +325,7 @@ void AGhostPirate::OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData)
 void AGhostPirate::Die()
 {
     if (m_iTouchedCounter != 0) {
-        ATriggerUtil *pList = static_cast<ATriggerUtil *>(static_cast<AEnemy *>(this));
+        ATriggerUtil *pList = this;
         if (pList->GetFirstTarget() != TNULL) {
             pList->GetFirstTarget()->OnTriggered(TNULL, TNULL);
             FindComponent<AGhostSchedule>()->StartSchedule(0x37);
@@ -366,7 +366,7 @@ void AGhostPirate::PlayStateAnimation(TINT a_iState)
 
 void AGhostPirate::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
+    ANTCharEntity *pChar = this;
 
     TINT iState = GetState();
 
@@ -385,15 +385,15 @@ void AGhostPirate::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 
 void AGhostPirate::SetStunned(TINT a_iUnk)
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
+    ANTCharEntity *pChar = this;
 
     if (a_iUnk != 0) {
         m_fAttackTime = AGhostPirateData::ms_pSingleton->m_fStunnedAttackTime;
-        ((AEnemy *)this)->SetStunEffect(1);
+        SetStunEffect(1);
         return;
     }
     m_fAttackTime = 0.0f;
-    ((AEnemy *)this)->SetStunEffect(0);
+    SetStunEffect(0);
 }
 
 void AGhostPirate::EndStun()
@@ -427,7 +427,7 @@ inline TINT AGhostPirate::GetEnemyType() { return 0xA; }
 inline TINT AGhostPirate::CanBeControlled() { return 0; }
 inline void AGhostPirate::StartHitCooldown()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
+    ANTCharEntity *pChar = this;
     pChar->m_fHitCooldown = AGhostPirateData::ms_pSingleton->m_fHitCooldown;
 }
 

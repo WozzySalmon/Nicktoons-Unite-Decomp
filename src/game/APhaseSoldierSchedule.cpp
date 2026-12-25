@@ -82,7 +82,7 @@ TBOOL APhaseSoldierSchedule::StartTask(TINT a_iTask)
         if (TVector4::VEC_ZERO.IsEqual(*pVec) != 1) {
             GetSoldier()->SetPosition(*pVec);
             GetSoldierBehaviour()->FaceSelectedEnemy(0);
-            ((AAINavigator *)m_pNavigator)->Stop(1);
+            m_pNavigator->Stop(1);
             return 1;
         }
         return 0;

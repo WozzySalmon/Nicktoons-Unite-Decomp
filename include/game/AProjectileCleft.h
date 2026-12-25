@@ -43,5 +43,4 @@ public:
     static TFLOAT UnkStripped() TSTRIPPED;
 };
 
-
 #endif

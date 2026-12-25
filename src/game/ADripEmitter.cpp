@@ -97,7 +97,7 @@ void ADripEmitter::EmitDrip()
 
     TVector4 oPosition;
     oPosition = m_vTranslation;
-    oPosition.y -= 2.0f * ((TVector4 *)GetHalfSize())->y;
+    oPosition.y -= 2.0f * GetHalfSize()->y;
     pProjectile = (AProjectileDrip *)AProjectileManager::ms_pSingleton->Fire(3, oPosition,
         TVector4::VEC_POSY * m_fInitSpeed);
     if (!pProjectile)

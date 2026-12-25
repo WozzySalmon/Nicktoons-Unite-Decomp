@@ -12,11 +12,8 @@
 
 // Functions and data defined in other files.
 
-
-
 // The name of the bubbles effect.
 extern TPString8 g_strAmbientBubbles;
-
 
 AWeatherManager::AWeatherManager()
 {

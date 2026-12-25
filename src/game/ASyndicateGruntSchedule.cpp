@@ -25,8 +25,8 @@ static const TINT s_aiASyndicateGruntScheduleKnockTasks[9] = {
 };
 
 TClass *ASyndicateGruntSchedule::GetClass() const { return &ms_oClass; }
-TObject *ASyndicateGruntSchedule::CreateTObject() { return (TObject *)new ASyndicateGruntSchedule(); }
-TObject *ASyndicateGruntSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASyndicateGruntSchedule(); }
+TObject *ASyndicateGruntSchedule::CreateTObject() { return new ASyndicateGruntSchedule(); }
+TObject *ASyndicateGruntSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ASyndicateGruntSchedule(); }
 
 ASyndicateGruntSchedule::ASyndicateGruntSchedule()
 {
@@ -89,7 +89,7 @@ TBOOL ASyndicateGruntSchedule::StartTask(TINT a_iTask)
         return bResult;
     }
     case 0x3A:
-        static_cast<ASyndicateGrunt *>((ANTCharEntity *)m_pOwner)->m_iWantsRetreat = 0;
+        static_cast<ASyndicateGrunt *>(m_pOwner)->m_iWantsRetreat = 0;
         return TTRUE;
     case 0x3B:
     case 0x3C:
@@ -156,7 +156,7 @@ TBOOL ASyndicateGruntSchedule::IsEnemyInMeleeRange()
     ASyndicateGruntData *pData = g_pGruntData;
     TFLOAT fRadius = pData->m_pAttack->m_fUnk8;
     TVector4 oPoint;
-    if (((AAIBehaviour *)m_pBehaviour)->GetEnemyPosition(&oPoint)) {
+    if (m_pBehaviour->GetEnemyPosition(&oPoint)) {
         ANTWorldEntity *pEntity = m_pOwner;
         TFLOAT fDx = oPoint.x - pEntity->m_vTranslation.x;
         TFLOAT fDz = oPoint.z - pEntity->m_vTranslation.z;

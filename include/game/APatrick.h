@@ -42,5 +42,4 @@ public:
 inline const TCHAR *APatrick::UnkStrippedPatrickFace() { return "PatrickFace"; }
 inline const TCHAR *APatrick::UnkStrippedError() { return "[ERROR] %s is to long, needs to be less then %d characters\n"; }
 
-
 #endif

@@ -128,21 +128,21 @@ void FillNodePool()
 void DestroyNodePool()
 {
     while (!g_oFreeTriggerNodes.IsEmpty())
-        delete static_cast<ATriggerUtilNode *>(g_oFreeTriggerNodes.PopBack());
+        delete g_oFreeTriggerNodes.PopBack();
 }
 
 ATriggerUtilNode *NewTriggerNode()
 {
     if (g_oFreeTriggerNodes.IsEmpty())
         FillNodePool();
-    return static_cast<ATriggerUtilNode *>(g_oFreeTriggerNodes.PopBack());
+    return g_oFreeTriggerNodes.PopBack();
 }
 
 ANTWorldEntity *ATriggerUtil::GetFirstTarget()
 {
     if (m_oList.IsEmpty())
         return TNULL;
-    return static_cast<ATriggerUtilNode *>(m_oList.Begin())->m_pEntity;
+    return m_oList.Begin()->m_pEntity;
 }
 
 void ATriggerUtil::TriggerAllTargets(ANTWorldEntity *a_pEntity)

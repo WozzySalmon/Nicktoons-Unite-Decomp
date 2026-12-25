@@ -49,7 +49,6 @@ T2GUITextureSection *T2GUITextureSectionManager::GetTextureSection(const TCHAR *
     return TNULL;
 }
 
-
 void T2GUITextureSectionManager::CreateMaterials()
 {
     T2GUIRenderer *pRenderer = (T2GUIRenderer *)g_pT2GUI->GetRenderer();

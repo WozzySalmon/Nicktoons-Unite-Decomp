@@ -27,7 +27,6 @@ AGUIMenuSlider::AGUIMenuSlider()
     m_fValue = 0.0f;
 }
 
-
 AGUIMenuSlider::~AGUIMenuSlider()
 {
     if (m_pTrackEnds) {
@@ -92,7 +91,6 @@ AGUIMenuSlider::~AGUIMenuSlider()
     }
     TFree(m_wszLabel);
 }
-
 
 void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
 {
@@ -232,7 +230,6 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     Unhighlight();
 }
 
-
 void AGUIMenuSlider::Highlight()
 {
     AGUIPictureEntry::Highlight();
@@ -246,7 +243,6 @@ void AGUIMenuSlider::Highlight()
     m_pValueText->SetChosen(1);
 }
 
-
 void AGUIMenuSlider::Unhighlight()
 {
     m_iSelected = 0;
@@ -257,27 +253,20 @@ void AGUIMenuSlider::Unhighlight()
     AGUIPictureEntry::Unhighlight();
 }
 
-
 void AGUIMenuSlider::SetEnabled(TBOOL a_bEnabled) { AGUIPictureEntry::SetEnabled(a_bEnabled); }
-
 
 void AGUIMenuSlider::Render() { AGUIPictureEntry::Render(); }
 
-
 TFLOAT AGUIMenuSlider::GetMarginTop() { return m_fEntryMargin; }
 
-
 TFLOAT AGUIMenuSlider::GetMarginBottom() { return m_fEntryMargin; }
-
 
 void AGUIMenuSlider::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     m_pHolder->GetDimensions(a_rfWidth, a_rfHeight);
 }
 
-
 void AGUIMenuSlider::UpdateEntry(TFLOAT a_fDeltaTime) { AGUIPictureEntry::UpdateEntry(a_fDeltaTime); }
-
 
 TINT AGUIMenuSlider::HandleButtons(const TUINT32 *a_puiFlags)
 {
@@ -291,7 +280,6 @@ TINT AGUIMenuSlider::HandleButtons(const TUINT32 *a_puiFlags)
     }
     return AGUIMenuEntry::HandleButtons(a_puiFlags);
 }
-
 
 void AGUIMenuSlider::Step(TINT a_iDirection)
 {
@@ -318,12 +306,10 @@ void AGUIMenuSlider::Step(TINT a_iDirection)
     }
 }
 
-
 void AGUIMenuSlider::PlaceKnob(TFLOAT a_fValue)
 {
     m_pKnob->SetTransform(a_fValue * m_fTrackLength + m_fKnobMin, m_pKnob->m_oTransform.m_aVectors[2].y, 0.0f);
 }
-
 
 void AGUIMenuSlider::SetValue(TFLOAT a_fValue)
 {
@@ -333,7 +319,6 @@ void AGUIMenuSlider::SetValue(TFLOAT a_fValue)
     PlaceKnob(fValue);
     UpdateValueText();
 }
-
 
 void AGUIMenuSlider::UpdateValueText()
 {

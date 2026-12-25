@@ -11,7 +11,6 @@
 #include "game/ANTWorldEntity.h"
 #include "game/ANTCharEntity.h"
 #include "game/ACalamitous.h"
-#include "game/ACalamitous.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/APropShieldGenerator.h"
 #include "toshi/TStringManager.h"
@@ -109,7 +108,7 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iMessage, co
         TString8 oName((T2Allocator *)TNULL);
         oName.Format("barrier%.2d", iIndex);
         ANTWorldEntity *pBarrier = ANTWorldEntity::FindEntity(
-            TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+            TPString8::Create(TStringPools::GetTPString8Pool(), oName, TNULL));
         if (pBarrier != TNULL)
             pBarrier->OnTriggered(m_pOwner, TNULL);
     }
@@ -133,7 +132,7 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iMessage, co
         TString8 oName((T2Allocator *)TNULL);
         oName.Format("generator_%.2d", iIndex);
         ANTWorldEntity *pGenerator = ANTWorldEntity::FindEntity(
-            TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+            TPString8::Create(TStringPools::GetTPString8Pool(), oName, TNULL));
         ((APropShieldGenerator *)pGenerator)->Overload();
     }
 

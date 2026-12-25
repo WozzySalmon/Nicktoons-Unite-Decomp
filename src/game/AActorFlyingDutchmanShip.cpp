@@ -43,18 +43,18 @@ AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
     AAnimatableObjectManager *pManager = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pManager->FindType(&s_strDMAnchor.m_oString);
     if (pFound == TNULL)
-        m_pAnchor = (AAnimatableObject *)pManager->CreateObjectFromModel(s_strDMAnchor.m_oString.GetString8().m_pBuffer, (TINT)this, 0);
+        m_pAnchor = pManager->CreateObjectFromModel(s_strDMAnchor.m_oString.GetString8().m_pBuffer, (TINT)this, 0);
     else
-        m_pAnchor = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, (TINT)this, 0);
+        m_pAnchor = pManager->CreateObjectFromType(pFound, (TINT)this, 0);
 
     m_pAnimation = new ANamedAnimation(&g_oGlobalAllocator);
     ANamedAnimationSet *pSet = m_pAnchor->m_oAnimations.GetNamedAnimationSet();
 
     pFound = pManager->FindType(&s_strSails.m_oString);
     if (pFound == TNULL)
-        m_pSails = (AAnimatableObject *)pManager->CreateObjectFromModel(s_strSails.m_oString.GetString8().m_pBuffer, (TINT)this, 0);
+        m_pSails = pManager->CreateObjectFromModel(s_strSails.m_oString.GetString8().m_pBuffer, (TINT)this, 0);
     else
-        m_pSails = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, (TINT)this, 0);
+        m_pSails = pManager->CreateObjectFromType(pFound, (TINT)this, 0);
 
     pSet->RemoveAnimation(m_pAnimation);
     m_pAnimation->Create(&s_strL6CS2.m_oString, m_pAnchor->GetModelRef()->GetSkeleton(), g_oDefaultAnimationSettings);

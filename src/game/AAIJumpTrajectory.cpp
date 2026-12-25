@@ -13,7 +13,6 @@
 #include "toshi/TRenderContext.h"
 #include "toshi/TMathFunctions.h"
 
-
 void ALevelArea::Init(const TVector3 *a_pCentre, const TVector3 *a_pHalfExtents, const TCHAR *const *a_ppNames,
                         TINT a_iNumNames)
 {

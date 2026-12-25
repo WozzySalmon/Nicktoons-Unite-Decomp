@@ -149,7 +149,6 @@ void APropAnemone::SetLinksOpen(TINT a_iState)
         pNode->ClearFlag(8);
 }
 
-
 // Inline: the original emits these after the static initialiser, in this
 // order (slot 48, then slot 47, then slot 85).
 

@@ -39,7 +39,7 @@ ADebugButton::~ADebugButton()
 void ADebugButton::SetText(const TWCHAR *a_wszText)
 {
     m_strText = a_wszText;
-    m_pText->SetText((const TWCHAR *)m_strText.GetString(0));
+    m_pText->SetText(m_strText.GetString(0));
     TFLOAT fScale = m_pFont->GetTextWidth(m_strText.GetString(0), 1.0f);
     m_pText->SetLayoutWidth(fScale);
     TFLOAT fWidth, fHeight;

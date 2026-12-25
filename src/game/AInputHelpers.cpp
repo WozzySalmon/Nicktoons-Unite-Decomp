@@ -100,7 +100,7 @@ void RumbleDevice(TObject *a_pDevice)
         const AVibrationStep *pSounds = TNULL;
         TINT iCount = 0;
         if (AVibratorManager::ms_pSingleton->GetPattern(0, &pSounds, &iCount) == 1) {
-            TVibrator *pEntry = reinterpret_cast<TVibrator *>(
+            TVibrator *pEntry = (
                 AInputDeviceManager::ms_pSingleton->GetVibrator(static_cast<TInputDevice *>(a_pDevice)));
             pEntry->RunScript(
                 reinterpret_cast<TInputGCDeviceController::MotorCommand *>(const_cast<AVibrationStep *>(pSounds)),

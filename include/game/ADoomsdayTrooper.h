@@ -11,7 +11,6 @@ class AAnimationBreakpoint;
 #include "game/ADashEffect.h"
 #include "toshi/TRef.h"
 
-class AAnimationBreakpoint;
 class TPString8;
 class TVector4;
 

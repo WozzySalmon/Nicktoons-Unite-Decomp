@@ -32,7 +32,6 @@ public:
     Data *FindData(const TGUIComponent *a_pComponent) const;
     const TGUIRectangle &GetBBox() const { return m_oBBox; }
 
-
     static TINT ms_iNumCaches;
 
 private:

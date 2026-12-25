@@ -13,7 +13,6 @@
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntityAnimated.h"
 
-
 TClass *AWeaponDoodleBob::GetClass() const { return &ms_oClass; }
 TObject *AWeaponDoodleBob::CreateTObject() { return new AWeaponDoodleBob(); }
 TObject *AWeaponDoodleBob::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AWeaponDoodleBob(); }

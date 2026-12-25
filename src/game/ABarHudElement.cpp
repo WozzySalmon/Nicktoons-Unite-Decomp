@@ -13,7 +13,6 @@ inline TFLOAT ANTCharEntity::GetHealthFloat() const { return (TFLOAT)m_iHealth; 
 
 TDEFINE_CLASS_NORUNTIME(ABarHudElement, AHudElement, 0x10000, 1);
 
-
 ABarHudElement::~ABarHudElement()
 {
 }

@@ -30,11 +30,11 @@ extern TMemory::MemBlock *g_apPoolBlocks[3];
 
 TDEFINE_CLASS(ATerrainInterface, TResource, 0x10000, 4);
 inline ATerrainSection::ATerrainSection(TINT a_iMode)
-    : m_oUnkC(), m_oList28E4(), m_oFilter2900(static_cast<TObject *>(this), a_iMode)
+    : m_oUnkC(), m_oList28E4(), m_oFilter2900(this, a_iMode)
 {
 }
 inline ATerrainSection::ATerrainSection(TModelSceneObject *a_pEntity, TINT a_iMode)
-    : m_pModel(a_pEntity), m_oUnkC(), m_uiFlags28DF(1), m_pCollisionSet28E0(TNULL), m_oList28E4(), m_oFilter2900(static_cast<TObject *>(this), a_iMode), m_pNode2950(TNULL)
+    : m_pModel(a_pEntity), m_oUnkC(), m_uiFlags28DF(1), m_pCollisionSet28E0(TNULL), m_oList28E4(), m_oFilter2900(this, a_iMode), m_pNode2950(TNULL)
 {
     m_sName28D0[0] = '\0';
 }
@@ -191,7 +191,7 @@ void ATerrainInterface::DestroyResource()
     T2SList<ATerrainSection>::Iterator it(m_llSections.Begin());
     T2SList<ATerrainSection>::Iterator end(m_llSections.End());
     while (!m_llSections.IsEmpty()) {
-        ATerrainSection *pSection = static_cast<ATerrainSection *>(m_llSections.PopFront());
+        ATerrainSection *pSection = m_llSections.PopFront();
         ACollisionObject *pFilter = &pSection->m_oFilter2900;
         if (pFilter->m_oNode.IsLinked()) {
             pFilter->m_pList = TNULL;
@@ -202,7 +202,7 @@ void ATerrainInterface::DestroyResource()
         delete pSection;
     }
     while (!m_llModels.IsEmpty()) {
-        ATerrainModelNode *pNode = static_cast<ATerrainModelNode *>(m_llModels.PopFront());
+        ATerrainModelNode *pNode = m_llModels.PopFront();
         AModelManager::ms_pSingleton->DestroyInstance(pNode->m_pModel);
         TFree(pNode);
     }

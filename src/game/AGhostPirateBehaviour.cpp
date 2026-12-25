@@ -118,7 +118,7 @@ void AGhostPirateBehaviour::SwitchEnemy()
     TFLOAT fBest = g_fMaxFloat;
     T2DList<AAIEnemyNode>::Iterator end = pList->End();
     for (it = pList->Begin(); it != end; ++it) {
-        if ((void *)it->m_pEnemy != GetSelectedEnemy()) {
+        if (it->m_pEnemy != GetSelectedEnemy()) {
             TFLOAT fDistance = TVector4::DistanceSq(m_pOwner->m_vTranslation, it->m_pEnemy->m_vTranslation);
             if (fDistance < fBest) {
                 pBest = it;

@@ -28,7 +28,6 @@
 #include "toshi/TVector3.h"
 #include "toshi/TMathFunctions.h"
 
-
 // Tests one of the entity's flags (bit 2: it can jump).
 static inline TBOOL HasPathFlag(ANTWorldEntity *a_pEntity, TINT a_iBit)
 {
@@ -81,13 +80,13 @@ void AAINetwork::Clear()
         while (!m_pLinks->IsEmpty()) {
             TLoadingCallback::ms_pInstance->RunCallback();
             TResetMonitor::ms_pSingleton->CheckReset(1);
-            AAILink *pLink = (AAILink *)m_pLinks->PopBack();
+            AAILink *pLink = m_pLinks->PopBack();
             if (pLink)
                 delete pLink;
         }
 
         while (!m_pNodes->IsEmpty()) {
-            AAINode *pNode = (AAINode *)m_pNodes->PopBack();
+            AAINode *pNode = m_pNodes->PopBack();
             if (pNode)
                 delete pNode;
         }
@@ -754,7 +753,6 @@ void AAINetwork::DeleteAllLinks()
 // The console variables network_build_segment (-1: every terrain section)
 // and network_clear_isolated_nodes (1: the link builder deletes the dead
 // ends, DeleteIsolatedNodes) are in game/AConsoleVars.cpp.
-
 
 // a_rOut = a_rcVector rotated by a_rcMatrix, without the translation. The
 // code reads only these three arguments (TMatrix44.h declares it with the

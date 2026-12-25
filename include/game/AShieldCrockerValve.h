@@ -26,5 +26,4 @@ public:
     TSTRIPPED TFLOAT UnkStrippedOne();
 };
 
-
 #endif

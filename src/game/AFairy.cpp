@@ -27,7 +27,6 @@ extern TPString8 g_strPooferStarExplosion;
 extern TPString8 g_strStarsShield;
 extern const TFLOAT g_fTwoPi;
 
-
 TDEFINE_CLASS(AFairy, AWorldPropAnimated, 0x10000, 16);
 
 static TPString8Static s_strAnimDestAFairy = "anim_dest";

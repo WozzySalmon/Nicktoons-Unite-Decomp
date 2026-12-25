@@ -39,9 +39,9 @@ void AModelMarker::CreateModel(TPString8 a_oName)
     void *pFound = pManager->FindType(&a_oName);
     if (pFound == TNULL) {
         const TCHAR *szName = a_oName.GetString8().m_pBuffer;
-        m_pAnimatable = (AAnimatableObject *)pManager->CreateObjectFromModel(szName, 0, 0);
+        m_pAnimatable = pManager->CreateObjectFromModel(szName, 0, 0);
     } else {
-        m_pAnimatable = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, 0, 0);
+        m_pAnimatable = pManager->CreateObjectFromType(pFound, 0, 0);
     }
     m_pAnimatable->SetVisible(0);
     m_pAnimatable->GetModelRef()->SetFXBlendMode2();

@@ -39,7 +39,7 @@ void ASBL1BoulderChaseState::CreateCurves(const TCHAR *a_szName, T2DynamicVector
     if (pEntity == TNULL)
         return;
 
-    AWaypointEntity *pNode = (AWaypointEntity *)pEntity->m_pNextInPath;
+    AWaypointEntity *pNode = pEntity->m_pNextInPath;
     if (pNode == TNULL)
         return;
 
@@ -57,7 +57,7 @@ void ASBL1BoulderChaseState::CreateCurves(const TCHAR *a_szName, T2DynamicVector
         v20 = pNode->m_vTranslation;
 
         if (pNode->m_pNextInPath != TNULL) {
-            v40 = ((AWaypointEntity *)pNode->m_pNextInPath)->m_vTranslation - pNode->m_vTranslation;
+            v40 = pNode->m_pNextInPath->m_vTranslation - pNode->m_vTranslation;
             v40.Normalise();
             v40.Multiply(fScale);
         } else {
@@ -69,7 +69,7 @@ void ASBL1BoulderChaseState::CreateCurves(const TCHAR *a_szName, T2DynamicVector
 
         a_pCurves->PushBack()->m_oCurve.Set(v10, v30, v20, v40);
         v10 = v20;
-        pNode = (AWaypointEntity *)pNode->m_pNextInPath;
+        pNode = pNode->m_pNextInPath;
         v30 = v40;
     }
 }

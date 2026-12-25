@@ -20,7 +20,6 @@
 #include "toshi/TUtil.h"
 #include "game/AGameStateController.h"
 
-
 // The pooled name passed to the parent's constructor.
 extern TPString8Static s_strAPropGoddard;
 

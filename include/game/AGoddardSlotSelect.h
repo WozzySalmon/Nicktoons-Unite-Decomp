@@ -43,7 +43,6 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
 
-
     void Init(AGoddardSaveState *a_pState, ASaveFile *a_pMemory);
     void ChooseSlot();
     void UpdateEmptySlots();
@@ -64,6 +63,5 @@ public:
     ATaggedText m_oProp2D0;          // 0x2D0
     TINT m_iSavedSlotState;                   // 0x350
 };
-
 
 #endif

@@ -205,7 +205,6 @@ static const TLevelEntry g_aLevelTable[18] = {
     { 17, TNULL, TNULL, g_apszPacksJimmyLab, 4, 0, TNULL, "Data/JimmyNeutronLab/Network.trb", "Data/JimmyNeutronLab/Camera.ini", "Data/JimmyNeutronLab/Entities.trb", "Data/JimmyNeutronLab/ParticlesData.trb", "Data/JimmyNeutronLab/SkyData.trb", g_apszCommonSounds, 2, g_apszLevelSoundsJimmyLab, 2, "Data/JimmyNeutronLab/SS_JN_LAB.tso", "Data/JimmyNeutronLab/RenderParams.trb", g_aiProjectileCounts, 0 },
 };
 
-
 const TLevelEntry *GetLevelEntry(TINT a_iLevel)
 {
     return &g_aLevelTable[a_iLevel];

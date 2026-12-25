@@ -29,7 +29,6 @@ public:
     // AGhostRat::CreateBehaviour passes the owner as r4 to this slot.
     virtual void SetOwner(ANTWorldEntity *a_pOwner); // slot 10
 
-
     T2GenericSList::Node *GetListNode() TSTRIPPED; // the list node is at +4
 
     // Set by the constructor.

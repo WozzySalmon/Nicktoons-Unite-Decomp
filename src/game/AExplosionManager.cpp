@@ -10,8 +10,6 @@
 
 // Functions and data defined in other files.
 
-
-
 AExplosionManager::AExplosionManager()
 {
     StopAll();

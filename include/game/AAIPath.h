@@ -40,9 +40,7 @@ public:
 
     static OptimiseParams ms_oOptimiseParams;
 
-
     T2DList<AAIWaypoint> m_Path; // 0x18
 };
-
 
 #endif

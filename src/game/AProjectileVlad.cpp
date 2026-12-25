@@ -270,15 +270,15 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_r
     vDirection.Normalise();
     m_vPosition = a_rcPosition;
 
-    m_pSpawnEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pSpawnEffect = AParticleManager::ms_pSingleton->StartEffect(
         g_strVladMissileTrail, m_vPosition, vDirection, TTRUE);
 
     AAnimatableObjectManager *pManager = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pManager->FindType(&g_strFxVladchargemissile);
     if (pFound == TNULL)
-        m_pChargeAnimatable = (AAnimatableObject *)pManager->CreateObjectFromModel("fx_vladchargemissile", 0, 0);
+        m_pChargeAnimatable = pManager->CreateObjectFromModel("fx_vladchargemissile", 0, 0);
     else
-        m_pChargeAnimatable = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, 0, 0);
+        m_pChargeAnimatable = pManager->CreateObjectFromType(pFound, 0, 0);
 
     if (m_pChargeAnimatable) {
         CreateAnimations();

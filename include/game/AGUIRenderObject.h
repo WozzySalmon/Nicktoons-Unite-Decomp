@@ -6,7 +6,6 @@
 
 class TGUIScreen;
 
-
 class AGUIRenderObject;
 
 // The 8-byte object at AGUIRenderObject+0x2c: its 0x4 points back to the

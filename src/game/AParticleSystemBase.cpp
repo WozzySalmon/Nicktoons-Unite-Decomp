@@ -3,7 +3,6 @@
 #include "game/AParticleSystemBase.h"
 #include "game/AParticleManager.h"
 
-
 AParticleSystemBase::AParticleSystemBase()
 {
     m_uiCount = 0;
@@ -14,7 +13,6 @@ AParticleSystemBase::AParticleSystemBase()
 }
 
 AParticleSystemBase::~AParticleSystemBase() {}
-
 
 void AParticleSystemBase::SetMaterial(ASysMaterial *a_pMaterial)
 {
@@ -153,7 +151,6 @@ void SplitAngle(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle)
         *a_pfFraction = 0.9999f;
 }
 
-
 void CutCorners(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD);
 
 // Cuts the corners of a closed four-point polygon by a_fT, in place; a_iMode
@@ -192,7 +189,6 @@ void CutCorners(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVec
         break;
     }
 }
-
 
 void AParticleSystemBase::Reset() { SetCount(0); }
 

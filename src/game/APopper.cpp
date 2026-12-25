@@ -58,7 +58,6 @@ extern TPooledString8 *g_strShootLeft;
 
 extern TPooledString8 *g_strShootRight;
 
-
 static TPString8Static s_strSoundImpact __asm__("s_strSoundImpact_APopper") = "SoundImpact";
 
 TDEFINE_CLASS(APopper, AEnemy, 0x10000, 16);

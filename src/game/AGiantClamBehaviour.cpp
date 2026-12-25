@@ -156,7 +156,7 @@ T2GenericDList::Node *AGiantClamBehaviour::FindBestEnemy()
         }
         ++it;
     }
-    return (T2GenericDList::Node *)pBest;
+    return pBest;
 }
 
 // Out of line so its -1.0f goes before the vtable, as in the original.

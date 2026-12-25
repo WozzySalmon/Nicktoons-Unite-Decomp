@@ -22,7 +22,6 @@
 // The global allocator object, in toshi/TMemory.cpp.
 extern T2GlobalAllocator g_oGlobalAllocator;
 
-
 TPString8Static *TPString8Static::ms_pHead = TNULL;
 TPString8Static *TPString8Static::ms_pTail = TNULL;
 TBOOL TPString8Static::ms_bInitialised = TFALSE;
@@ -36,7 +35,7 @@ TCHAR g_szEmpty[4] = { 0 };
 T2Allocator *(*g_pfnStringAllocator)() = TString8::GetDefaultAllocatorCB;
 
 TPString8Static::TPString8Static(const TCHAR *a_szString)
-    : m_oString((TPooledString8 *)TNULL)
+    : m_oString(TNULL)
 {
     m_szString = a_szString;
     m_pNext = TNULL;
@@ -66,7 +65,7 @@ void TPString8Static::InitialiseStatic(TPString8Pool *a_pPool)
 void TPString8Static::DeinitialiseStatic()
 {
     ms_bInitialised = TFALSE;
-    TPString8 oNull((TPooledString8 *)TNULL);
+    TPString8 oNull(TNULL);
 
     for (TPString8Static *pString = ms_pHead; pString; pString = pString->m_pNext)
         pString->m_oString = oNull;

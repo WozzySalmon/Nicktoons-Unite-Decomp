@@ -55,7 +55,7 @@ AGiantClam::AGiantClam()
     : AEnemy(g_strGiantclam), m_vecPlayers(&g_oGlobalAllocator, 4, 4),
       m_aUnk418(), m_vVictimPosition(TVector4::VEC_ZERO), m_pVictim(TNULL), m_aUnk434()
 {
-    ANTCharEntity *pChar = &static_cast<ANTCharEntity &>(*this);
+    ANTCharEntity *pChar = &(*this);
     pChar->ANTWorldEntityAnimated::SetVisible(1);
     pChar->CreateBaseComponents();
     pChar->CreateAIComponents();
@@ -73,12 +73,12 @@ AGiantClam::~AGiantClam()
 void *AGiantClam::CreateMotor()
 {
     AGiantClam *pThis = this;
-    ANTWorldEntity *pOwner = &static_cast<ANTCharEntity &>(*this);
+    ANTWorldEntity *pOwner = &(*this);
     AStaticMotor *pMotor = (AStaticMotor *)AStaticMotor::ms_oClass.CreateObject();
     pMotor->SetOwner(pOwner);
     pMotor->m_pOwner = pOwner;
     pMotor->InsertAfter(&pThis->m_oComponentList.m_oRoot);
-    static_cast<ANTWorldEntity &>(*this).m_oComponents.AddComponent(pMotor);
+    (*this).m_oComponents.AddComponent(pMotor);
     return pMotor;
 }
 
@@ -142,7 +142,7 @@ void AGiantClam::Tick(TFLOAT a_fDeltaTime)
 AAIBehaviour *AGiantClam::CreateBehaviour()
 {
     AGiantClam *pThis = this;
-    ANTWorldEntity *pOwner = &static_cast<ANTCharEntity &>(*this);
+    ANTWorldEntity *pOwner = &(*this);
     AAIBehaviour *p = (AAIBehaviour *)AGiantClamBehaviour::ms_oClass.CreateObject();
     p->SetOwner(pOwner);
     p->m_pOwner = pOwner;
@@ -154,7 +154,7 @@ AAIBehaviour *AGiantClam::CreateBehaviour()
 void AGiantClam::CreateSchedule()
 {
     AGiantClam *pThis = this;
-    ANTWorldEntity *pOwner = &static_cast<ANTCharEntity &>(*this);
+    ANTWorldEntity *pOwner = &(*this);
     ANTEntityComponent *p = (ANTEntityComponent *)AGiantClamSchedule::ms_oClass.CreateObject();
     p->SetOwner(pOwner);
     p->m_pOwner = pOwner;
@@ -171,7 +171,7 @@ void AGiantClam::GetTurnSettings(TINT a_iState, TVector4 &a_rOut)
 void AGiantClam::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_pNormal, TPString8 *a_pGroup)
 {
     if (g_strMat == *a_pGroup && a_rObject.IsA(&ANTCharEntity::ms_oClass)) {
-        static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>()->StartSchedule(0x3E);
+        (*this).FindComponent<AGiantClamSchedule>()->StartSchedule(0x3E);
         ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(&a_rObject);
         const TVector4 &rPosition = m_vTranslation;
         if (pEntity->m_vTranslation.y <= rPosition.y
@@ -191,12 +191,12 @@ void AGiantClam::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationB
         return;
 
     if (GetState() == 0x3D) {
-        AAIBehaviour *pBehaviour = (AAIBehaviour *)m_oComponents.GetBehaviour();
+        AAIBehaviour *pBehaviour = m_oComponents.GetBehaviour();
         if (pBehaviour->GetSelectedEnemy() == TNULL)
-            static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>()->StartSchedule(0x3C);
+            (*this).FindComponent<AGiantClamSchedule>()->StartSchedule(0x3C);
         else
             GrabCharacter(static_cast<ANTCharEntity *>(
-                ((AAIBehaviour *)m_oComponents.GetBehaviour())->GetSelectedEnemy()));
+                m_oComponents.GetBehaviour()->GetSelectedEnemy()));
     } else if (GetState() == 0x3E) {
         GrabCharacter(TNULL);
         m_vVictimPosition = TVector4::VEC_ZERO;
@@ -314,7 +314,7 @@ void AGiantClam::Reset(TINT a_iOpaque)
         m_vVictimPosition = TVector4::VEC_ZERO;
     }
     AEnemy::Reset(a_iOpaque);
-    static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>()->StartSchedule(1);
+    (*this).FindComponent<AGiantClamSchedule>()->StartSchedule(1);
 }
 
 void AGiantClam::OnLODChanging(TINT a_iOldLOD, TINT a_iNewLOD)
@@ -328,7 +328,6 @@ void AGiantClam::OnLODChanging(TINT a_iOldLOD, TINT a_iNewLOD)
 TClass AGiantClam::ms_oClass("AGiantClam", &AEnemy::ms_oClass, AGiantClam::CreateTObject,
                              AGiantClam::CreateTObjectInPlace, AGiantClam::InitialiseClass,
                              AGiantClam::DeinitialiseClass, 0x10000, sizeof(AGiantClam), 16);
-
 
 // The vector's virtual destructor; the compiler's delete branch is the
 // original's T2DynamicVector<ANTCharEntity *>::~T2DynamicVector.

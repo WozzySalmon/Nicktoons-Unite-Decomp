@@ -14,7 +14,6 @@
 // as the original has it.
 #define MESH(a_i) (*(ACollisionModel **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
 
-
 // OpenBarnyard's one-argument TMatrix44::Multiply: a_rMatrix = a_rMatrix *
 // a_rcRight, through a copy.
 static inline void Multiply(TMatrix44 &a_rMatrix, const TMatrix44 &a_rcRight)

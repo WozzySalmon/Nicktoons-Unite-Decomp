@@ -189,7 +189,7 @@ void APlayerMarkerHudElement::Update(TFLOAT a_fDeltaTime)
         TFLOAT fPlayer = reinterpret_cast<ANTCharEntity *>(m_iCharacter)->GetCameraDistance();
         TMath::Clip(fPlayer, AGameplayData::ms_pSingleton->GetHud()->m_fMarkerMinDistance,
                     AGameplayData::ms_pSingleton->GetHud()->m_fMarkerMaxDistance);
-        AHudTuning *pInner = (AHudTuning *)AGameplayData::ms_pSingleton->GetHud();
+        AHudTuning *pInner = AGameplayData::ms_pSingleton->GetHud();
         m_fHeightScale = ((pInner->m_fMarkerFar - pInner->m_fMarkerNear) * (fPlayer / pInner->m_fMarkerMaxDistance) + pInner->m_fMarkerNear + fX) * 0.5f;
         if (m_iTextShown == 1) {
             SetTextX((TINT)GetHeadScreenPosition().x);

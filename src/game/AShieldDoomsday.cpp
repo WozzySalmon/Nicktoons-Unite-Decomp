@@ -47,7 +47,7 @@ void AShieldDoomsday::Raise()
     }
 
     TVector4 vec;
-    ((APlayerEntity *)m_pProtected)->GetPosition(vec);
+    m_pProtected->GetPosition(vec);
     SetPosition(vec);
     m_pModel168->SetVisible(1);
     SetInHash(1);

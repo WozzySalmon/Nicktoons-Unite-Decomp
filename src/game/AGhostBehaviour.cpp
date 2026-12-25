@@ -75,7 +75,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
         static_cast<AGhost *>(GetGhostEnemy())->SetGhostState(3);
     if (a_iSchedule == 0x33 && a_pFailed != TNULL) {
         if (m_pPossessTarget != TNULL) {
-            if (static_cast<TObject *>(m_pPossessTarget)->IsA(&AZombieBase::ms_oClass))
+            if (m_pPossessTarget->IsA(&AZombieBase::ms_oClass))
                 ((AZombieBase *)m_pPossessTarget)->Unreserve((ANTCharEntity *)m_pOwner);
         }
         {
@@ -112,7 +112,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
 
 void AGhostBehaviour::SelectSchedule()
 {
-    if (m_fThinkDelay > 0.0f || ((ANTCharEntity *)m_pOwner)->GetState() == 0x83)
+    if (m_fThinkDelay > 0.0f || m_pOwner->GetState() == 0x83)
         return;
     if (GetGhost()->m_iGhostState == 1) {
         GetOwner()->FindComponent<AGhostSchedule>()->StartSchedule(0x17);

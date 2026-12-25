@@ -13,7 +13,6 @@
 #include "game/TResetMonitor.h"
 #include "toshi/T2Locale.h"
 
-
 TDEFINE_CLASS(GCSaveLoadState, ANTGameState, 0x10000, 4);
 
 GCSaveLoadState::GCSaveLoadState()

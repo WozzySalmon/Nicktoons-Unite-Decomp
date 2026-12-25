@@ -37,9 +37,7 @@
 
 extern TPString8 g_strBubbleBomb;
 
-
 extern const TFLOAT g_fTwoPi;
-
 
 extern TPString8 g_strBubbleBombCharged;
 
@@ -381,7 +379,7 @@ void APropBomb::HitEntitiesInFlight()
         ANTWorldEntity *pEntity = AEntityHashResultAt(aResults, i).m_pEntity;
         if (pEntity->IsHostile() && !pEntity->IsDead()) {
             if (pEntity->IsA(&APlankton::ms_oClass) == TTRUE && pEntity->GetState() == 0x77)
-                pEntity->OnTouched(*static_cast<TObject *>(this), &m_vTranslation, TNULL, TNULL);
+                pEntity->OnTouched(*this, &m_vTranslation, TNULL, TNULL);
             else if (((ANTCharEntity *)pEntity)->m_iPossessed == 0) {
                 m_fFuseTime = 0.0f;
                 m_iBombState = 6;
@@ -393,7 +391,7 @@ void APropBomb::HitEntitiesInFlight()
 void APropBomb::CreateCollision()
 {
     if (!m_pCollision) {
-        m_pCollision = new ACollisionObject(static_cast<TObject *>(this), ADefaultCollisionFlags::ms_iFlags);
+        m_pCollision = new ACollisionObject(this, ADefaultCollisionFlags::ms_iFlags);
         TUINT32 iSet = (TUINT32)m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
         if (iSet != 0) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
@@ -411,9 +409,9 @@ void APropBomb::CreateModel(TPString8 &a_rName)
     AAnimatableObjectManager *pTable = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pTable->FindType(&a_rName);
     if (pFound == TNULL)
-        m_pAnimatable = (AAnimatableObject *)pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk25C, 0);
+        m_pAnimatable = pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk25C, 0);
     else
-        m_pAnimatable = (AAnimatableObject *)pTable->CreateObjectFromType(pFound, m_iUnk25C, 0);
+        m_pAnimatable = pTable->CreateObjectFromType(pFound, m_iUnk25C, 0);
     SetAnimatable(m_pAnimatable);
     m_pAnimatable->GetModelRef()->SetBlendModeAlpha();
 }
@@ -575,7 +573,7 @@ void APropBomb::StartExplosion()
 TVector4 APropBomb::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
     if (a_rcVec.y > 0.0f) {
-        TVector4 vDir = ((ANTWorldEntity *)a_pMotor->m_pOwner)->GetTranslation() - GetTranslation();
+        TVector4 vDir = a_pMotor->m_pOwner->GetTranslation() - GetTranslation();
         vDir.NormaliseXZ();
         return vDir;
     }

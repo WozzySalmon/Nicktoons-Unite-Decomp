@@ -142,8 +142,8 @@ void AWeaponShrinkGun::GetMaxTargets()
     TINT iValue = 5;
     if (bValue)
         iValue = 4;
-    AWeaponTuning *pArg08 = (AWeaponTuning *)AGameplayData::ms_pSingleton->m_pWeapons;
-    AShockwaveManager::ms_pSingleton->StartShockwave(pEntity, iValue, &(static_cast<ANTCharEntity *>(m_pEntity))->m_vTranslation,
+    AWeaponTuning *pArg08 = AGameplayData::ms_pSingleton->m_pWeapons;
+    AShockwaveManager::ms_pSingleton->StartShockwave(pEntity, iValue, &m_pEntity->m_vTranslation,
                 0, pArg08->m_fShrinkAimRange, 16.0f, -90.0f, 0.35f);
     GetShotCost(TTRUE, TTRUE);
 }
@@ -159,7 +159,7 @@ void AWeaponShrinkGun::GetAimDirection(TVector4 &a_rVec)
         }
     }
     oAverage /= iCount;
-    TVector4 oDelta = oAverage - (static_cast<ANTCharEntity *>(m_pEntity))->m_vTranslation;
+    TVector4 oDelta = oAverage - m_pEntity->m_vTranslation;
     a_rVec = oDelta;
     a_rVec.y = 0.0f;
     a_rVec.Normalise();

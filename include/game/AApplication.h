@@ -20,13 +20,11 @@ class AGameState;
 // A comment "vtable at 0xNN" means GCC 2.95 puts the vtable pointer there,
 // after the data.
 
-
 #include "game/ADebugDisplay.h" // at AApplication+0xD0
 #include "game/AGUISystem.h"   // at AApplication+0x5C
 
 class TPString8;
 
-class AGameState;
 
 #include "game/AHudElementManager.h"
 #include "game/AVibratorManager.h"  // at AApplication+0x28
@@ -238,7 +236,6 @@ public:
 
 inline ARendererSingleton::ARendererSingleton() { ARenderer::ms_pSingleton = static_cast<ARenderer *>(this); }
 inline ARendererSingleton::~ARendererSingleton() { ARenderer::ms_pSingleton = TNULL; }
-
 
 // The loading icon (code in game/ALoadingIcon.cpp): a black picture over the
 // whole screen and a spinning "LoadIcon.tga" picture in the corner.

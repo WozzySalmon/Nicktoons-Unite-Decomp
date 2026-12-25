@@ -99,7 +99,7 @@ AHudCountIcon::AHudCountIcon(TINT a_iTarget, TFLOAT a_fWidth, TFLOAT a_fHeight)
     FormatTags(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
     m_oCounter.m_pFont = g_pMediumFont;
     m_pText2 = new AGUIFadingText();
-    m_pText2->SetUpText(m_oCounter.m_pFont, m_oCounter.m_awszText, ((T2GUIFont *)m_oCounter.m_pFont)->GetTextWidth(m_oCounter.m_awszText, 1.0f));
+    m_pText2->SetUpText(m_oCounter.m_pFont, m_oCounter.m_awszText, m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, 1.0f));
     m_pText2->SetAttachment(5, 5);
     m_pText2->SetFlag(1, TTRUE);
     m_pText2->m_oText.m_iColour = uiColour;
@@ -192,8 +192,8 @@ void AHudCountIcon::Tick(TFLOAT a_fDeltaTime)
         if (m_oCounter.m_pFont) {
             TFLOAT fWidth, fHeight;
             m_pText2->GetText()->GetDimensions(fWidth, fHeight);
-            m_pText2->SetDimensions(((T2GUIFont *)m_oCounter.m_pFont)->GetTextWidth(m_oCounter.m_awszText, 1.0f), fHeight);
-            m_pText2->GetText()->SetLayoutWidth(((T2GUIFont *)m_oCounter.m_pFont)->GetTextWidth(m_oCounter.m_awszText, 1.0f));
+            m_pText2->SetDimensions(m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, 1.0f), fHeight);
+            m_pText2->GetText()->SetLayoutWidth(m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, 1.0f));
         }
     } else {
         SetCountSound(0);

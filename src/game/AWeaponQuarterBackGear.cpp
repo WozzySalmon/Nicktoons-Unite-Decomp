@@ -82,7 +82,7 @@ void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
                     m_bRunning = TFALSE;
                     ((AJimmy *)m_pEntity)->EndGearCharge(1);
 
-                    TVector4 vDirection = ((AJimmy *)m_pEntity)->GetFacing();
+                    TVector4 vDirection = m_pEntity->GetFacing();
                     TVector4 vNormal = m_pEntity->FindComponent<AGndMotorComponent>()->m_vWallNormal;
                     TFLOAT fDot = TVector4::DotProduct3(vDirection, vNormal);
                     TVector4 vReflected = vNormal;
@@ -90,7 +90,7 @@ void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
                     vDirection -= vReflected;
                     vDirection.Multiply(AGameplayData::ms_pSingleton->m_pGeneral->m_fGearDashSpeed * 0.6f);
                     vDirection.y = -4.0f;
-                    ((AJimmy *)m_pEntity)->m_oComponents.m_pMotor->Push(vDirection,
+                    m_pEntity->m_oComponents.m_pMotor->Push(vDirection,
                         AGameplayData::ms_pSingleton->m_pGeneral->m_fGearAttackTime * 0.5f, -15.0f);
                     Rumble(1, 2, 2);
                 }
@@ -119,7 +119,7 @@ void AWeaponQuarterBackGear::Update(TFLOAT a_fDeltaTime)
         }
     }
 
-    if (((APlayerEntity *)m_pEntity)->GetState() == 0x87 || ((APlayerEntity *)m_pEntity)->GetState() == 0x88) {
+    if (m_pEntity->GetState() == 0x87 || m_pEntity->GetState() == 0x88) {
         if (m_fDashEnergyTime > 0.0f) {
             m_fDashEnergyTime = 0.0f;
         }
@@ -138,11 +138,11 @@ void AWeaponQuarterBackGear::StartDash(const TVector4 &a_rDirection, TBOOL a_bUn
     TVector4 vDirection = a_rDirection;
     vDirection.Multiply(AGameplayData::ms_pSingleton->m_pGeneral->m_fGearDashSpeed);
     StopCharge();
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Push(vDirection,
+    m_pEntity->m_oComponents.m_pMotor->Push(vDirection,
         AGameplayData::ms_pSingleton->m_pGeneral->m_fGearAttackTime, -15.0f);
     ((APlayerEntity *)m_pEntity)->m_fMoveSpeed = AGameplayData::ms_pSingleton->m_pGeneral->m_fGearDashSpeed;
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetMaxSpeed(AGameplayData::ms_pSingleton->m_pGeneral->m_fGearMaxSpeed);
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGroundTraction(AGameplayData::ms_pSingleton->m_pGeneral->m_fGearTraction);
+    m_pEntity->m_oComponents.m_pMotor->SetMaxSpeed(AGameplayData::ms_pSingleton->m_pGeneral->m_fGearMaxSpeed);
+    m_pEntity->m_oComponents.m_pMotor->SetGroundTraction(AGameplayData::ms_pSingleton->m_pGeneral->m_fGearTraction);
 
     if (a_bUnk == 1) {
         AGeneralTuning *pData = AGameplayData::ms_pSingleton->m_pGeneral;
@@ -172,15 +172,15 @@ void AWeaponQuarterBackGear::ResetGear()
     m_fEnergyOwed = 0.0f;
     StopRun();
     StopCharge();
-    ((AGndMotorComponent *)((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor)->ClearPush();
+    ((AGndMotorComponent *)m_pEntity->m_oComponents.m_pMotor)->ClearPush();
 }
 
 void AWeaponQuarterBackGear::StopRun()
 {
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->StopImmediate();
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGroundTraction(AGameplayData::ms_pSingleton->m_pGround->m_fGroundTraction);
+    m_pEntity->m_oComponents.m_pMotor->StopImmediate();
+    m_pEntity->m_oComponents.m_pMotor->SetGroundTraction(AGameplayData::ms_pSingleton->m_pGround->m_fGroundTraction);
     ((APlayerEntity *)m_pEntity)->m_fMoveSpeed = m_fSavedSpeed;
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetFaceVelocity(1);
+    m_pEntity->m_oComponents.m_pMotor->SetFaceVelocity(1);
     m_bRunning = TFALSE;
     m_bDashing = TFALSE;
 }
@@ -190,24 +190,24 @@ void AWeaponQuarterBackGear::TryDashAtTarget()
     ANTWorldEntity *pTarget = ((APlayerEntity *)m_pEntity)->FindTarget(1, 0);
     if (pTarget != TNULL) {
         TFLOAT fLimit = AGameplayData::ms_pSingleton->m_pGeneral->m_fGearTargetLimit;
-        TVector4 vDirection = pTarget->m_vTranslation - ((APlayerEntity *)m_pEntity)->m_vTranslation;
+        TVector4 vDirection = pTarget->m_vTranslation - m_pEntity->m_vTranslation;
         vDirection.NormaliseXZ();
-        TVector4 vForward = ((APlayerEntity *)m_pEntity)->GetFacing();
+        TVector4 vForward = m_pEntity->GetFacing();
         if (vForward.GetAngleBetweenVector(vDirection) <= fLimit) {
             TINT iType = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xB), 0xB);
             if (m_bRunning == 1) {
                 switch (iType) {
                 case 1:
-                    pTarget->HandleMessage(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
-                                         0xC, &((APlayerEntity *)m_pEntity)->m_vTranslation);
+                    pTarget->HandleMessage(m_pEntity ? static_cast<TObject *>(m_pEntity) : TNULL,
+                                         0xC, &m_pEntity->m_vTranslation);
                     break;
                 case 2:
                     pTarget->HandleMessage(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
-                                         0xD, &((APlayerEntity *)m_pEntity)->m_vTranslation);
+                                         0xD, &m_pEntity->m_vTranslation);
                     break;
                 default:
                     pTarget->HandleMessage(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
-                                         0xB, &((APlayerEntity *)m_pEntity)->m_vTranslation);
+                                         0xB, &m_pEntity->m_vTranslation);
                     break;
                 }
             }
@@ -215,15 +215,15 @@ void AWeaponQuarterBackGear::TryDashAtTarget()
                 switch (iType) {
                 case 1:
                     pTarget->HandleMessage(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
-                                         9, &((APlayerEntity *)m_pEntity)->m_vTranslation);
+                                         9, &m_pEntity->m_vTranslation);
                     break;
                 case 2:
                     pTarget->HandleMessage(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
-                                         0xA, &((APlayerEntity *)m_pEntity)->m_vTranslation);
+                                         0xA, &m_pEntity->m_vTranslation);
                     break;
                 default:
                     pTarget->HandleMessage(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
-                                         8, &((APlayerEntity *)m_pEntity)->m_vTranslation);
+                                         8, &m_pEntity->m_vTranslation);
                     break;
                 }
             }
@@ -307,10 +307,10 @@ TBOOL AWeaponQuarterBackGear::HasEnergyLeft()
 
 void AWeaponQuarterBackGear::LockMotor()
 {
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetMovementLocked(1);
+    m_pEntity->m_oComponents.m_pMotor->SetMovementLocked(1);
 }
 
 void AWeaponQuarterBackGear::StopCharge()
 {
-    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetMovementLocked(0);
+    m_pEntity->m_oComponents.m_pMotor->SetMovementLocked(0);
 }

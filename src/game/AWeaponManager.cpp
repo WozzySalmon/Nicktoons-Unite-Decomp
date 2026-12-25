@@ -461,7 +461,7 @@ AWeaponSlotMap::~AWeaponSlotMap()
 
 AWeaponNameMap::Iterator AWeaponNameMap::Begin()
 {
-    return Iterator((T2GenericRedBlackTreeNode *)GetFirstNode());
+    return Iterator(GetFirstNode());
 }
 
 AWeaponNameMap::Iterator AWeaponNameMap::End()
@@ -502,14 +502,14 @@ AWeaponNameMap::Iterator AWeaponNameMap::InsertValue(const AWeaponNameKey &a_rVa
                                                 : pCurrent->m_pRight);
         }
     }
-    pNode->m_pParent = (T2GenericRedBlackTreeNode *)pInsertTo;
+    pNode->m_pParent = pInsertTo;
     if (pInsertTo == (T2RedBlackTreeNode<AWeaponNameKey> *)&a_pTree->m_oRoot ||
         TStringManager::String8CompareNoCase(pInsertTo->m_Value.m_pzName, pValue->m_pzName, -1) > 0)
-        pInsertTo->m_pLeft = (T2GenericRedBlackTreeNode *)pNode;
+        pInsertTo->m_pLeft = pNode;
     else
-        pInsertTo->m_pRight = (T2GenericRedBlackTreeNode *)pNode;
-    a_pTree->T2GenericRedBlackTree::Insert((T2GenericRedBlackTreeNode *)pNode);
-    return Iterator((T2GenericRedBlackTreeNode *)pNode);
+        pInsertTo->m_pRight = pNode;
+    a_pTree->T2GenericRedBlackTree::Insert(pNode);
+    return Iterator(pNode);
 }
 
 AWeaponNameMap::Iterator AWeaponNameMap::Insert(TCHAR *const &a_rpzName, const TINT &a_riIndex)

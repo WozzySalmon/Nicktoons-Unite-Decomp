@@ -9,7 +9,6 @@
 #include "toshi/TPString8.h"
 
 class AEnemy;
-class AEnemy;
 class ANTWorldEntity;
 class TClass;
 class TString8;
@@ -68,7 +67,6 @@ public:
     TINT GetNumWaiting(TINT a_iId);
     void ReturnEnemy(AEnemy *a_pEnemy);
     TINT GetNumOut(TINT a_iId);
-
 
     T2DList<AEnemyManagerNode> m_aoWaiting[27]; // 0x04: enemies waiting, for each type
     T2DList<AEnemyManagerNode> m_aoOut[27]; // 0xDC: enemies out in the level

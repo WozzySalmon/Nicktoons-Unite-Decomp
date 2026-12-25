@@ -213,9 +213,9 @@ void APropPickupable::Tick(TFLOAT a_fDeltaTime)
         oCallback.m_pThrower = m_pThrower;
 
     TINT iOut;
-    ACollisionObject *pHit = static_cast<ACollisionObject *>(ACollisionManager2::GetSingleton()->CollideSweptAABB(
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideSweptAABB(
         GetCentre(), *GetHalfSize(), oDir, &fDistance, &oHitNormal, 0.0f, &iOut, GetCollision(), &oCallback, 0,
-        GetCollisionFlags(), 0x27));
+        GetCollisionFlags(), 0x27);
     if (m_iIgnoresThrower == 1 && oCallback.m_iHitThrower == 0)
         m_iIgnoresThrower = 0;
 

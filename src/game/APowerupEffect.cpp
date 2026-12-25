@@ -39,7 +39,7 @@ APowerupEffect::APowerupEffect()
 {
     m_fSpiralAngle = 0.0f;
     for (TINT i = 0; i < 3; i++)
-        m_aoModels[i] = (AModelInstance *)TNULL;
+        m_aoModels[i] = TNULL;
     for (TINT i = 0; i < 1; i++)
         m_apSystems[i] = TNULL;
 }
@@ -236,7 +236,7 @@ void APowerupEffect::Stop()
     for (TINT i = 0; i < 3; i++) {
         if (m_aoModels[i]) {
             AModelInstance *pModel = m_aoModels[i].Get();
-            m_aoModels[i] = (AModelInstance *)TNULL;
+            m_aoModels[i] = TNULL;
             AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }

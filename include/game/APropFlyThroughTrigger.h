@@ -36,5 +36,4 @@ public:
     TPString8 m_strOnEndTarget;     // 0x10C: property "OnEndTarget"
 };
 
-
 #endif

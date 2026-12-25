@@ -17,9 +17,7 @@
 #include "game/ACameraCollisionEdge.h"
 #include "toshi/TMathFunctions.h"
 
-
 extern const TFLOAT g_fTwoPi;
-
 
 TDEFINE_CLASS(APropCalamitousBarrier, AWorldPropAnimated, 0x10000, 16);
 

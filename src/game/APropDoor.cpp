@@ -22,7 +22,6 @@
 extern TPString8 g_strAnimClose;
 extern TPString8 g_strAnimOpen;
 
-
 TDEFINE_CLASS_NORUNTIME(APropDoor, AWorldPropAnimated, 0x10000, 1);
 
 APropDoor::APropDoor()
@@ -114,7 +113,7 @@ void APropDoor::Open()
     if (m_bStayOpen == 0) {
         if (m_iDoorState == 1) {
             m_iDoorState = 2;
-            m_pPlaying = (AToshiAnimationRef *)m_pAnimatable->PlayAnimation(g_strAnimClose);
+            m_pPlaying = m_pAnimatable->PlayAnimation(g_strAnimClose);
         } else if (m_iDoorState == 0) {
             m_iDoorState = 2;
             PlayDoorAnimation(g_strAnimClose);
@@ -126,7 +125,7 @@ void APropDoor::Close()
 {
     if (m_iDoorState == 3) {
         m_iDoorState = 0;
-        m_pPlaying = (AToshiAnimationRef *)m_pAnimatable->PlayAnimation(g_strAnimOpen);
+        m_pPlaying = m_pAnimatable->PlayAnimation(g_strAnimOpen);
     } else if (m_iDoorState == 2) {
         m_iDoorState = 0;
         PlayDoorAnimation(g_strAnimOpen);
@@ -156,7 +155,7 @@ void APropDoor::PlayDoorAnimation(const TPString8 &a_rName)
     }
 
     pObject->KillAllAnimations();
-    m_pPlaying = (AToshiAnimationRef *)m_pAnimatable->PlayAnimation(a_rName);
+    m_pPlaying = m_pAnimatable->PlayAnimation(a_rName);
     m_pPlaying->SetTime(fSpeed);
     m_pPlaying->SetWeight(1.0f);
 }

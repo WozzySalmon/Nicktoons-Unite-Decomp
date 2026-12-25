@@ -30,7 +30,6 @@ TDEFINE_CLASS(APropCrockerValve, ANTWorldEntityAnimated, 0x10000, 16);
 // The pooled name passed to AWorldPropAnimated (at 0x8012A294).
 static TPString8Static s_strAPropCrockerValveTTGenerator = "TT_Generator";
 
-
 APropCrockerValve::APropCrockerValve()
     : AWorldPropAnimated(s_strAPropCrockerValveTTGenerator.m_oString)
 {

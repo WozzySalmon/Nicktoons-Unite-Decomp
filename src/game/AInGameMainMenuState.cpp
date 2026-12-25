@@ -25,7 +25,6 @@
 #include "toshi/TMath.h"
 #include "toshi/TMathFunctions.h"
 
-
 TDEFINE_CLASS_NORUNTIME(AInGameMainMenuState, ANTGameState, 0x10000, 1);
 
 AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind)

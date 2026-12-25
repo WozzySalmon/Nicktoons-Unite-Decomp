@@ -30,7 +30,7 @@ void AZombieBehaviour::SelectSchedule()
     // m_pUnk0C is the zombie that owns this behaviour. Its slot 24 gives a
     // state; 3 restarts the timer. AAIBehaviour's slot 36 runs afterwards.
     if (m_fThinkDelay <= 0.0f) {
-        if (((AZombieBase *)m_pOwner)->GetState() == 3)
+        if (m_pOwner->GetState() == 3)
             m_fThinkDelay = 0.2f;
         UpdateEnvironment();
         TBOOL bBusy = ((AZombieBase *)m_pOwner)->m_oSpawn.m_iType != -1 ||
@@ -47,7 +47,7 @@ void AZombieBehaviour::SelectSchedule()
 
 TINT AZombieBehaviour::ChoosePossessedSchedule()
 {
-    if ((ANTWorldEntity *)GetSelectedEnemy() == TNULL) {
+    if (GetSelectedEnemy() == TNULL) {
         TINT iRoll = ARandom::GetSingleton()->m_oRandom.GetInt(10);
         return iRoll <= 3;
     }
@@ -59,7 +59,7 @@ TINT AZombieBehaviour::ChoosePossessedSchedule()
 
 TINT AZombieBehaviour::ChooseFreeSchedule()
 {
-    if ((ANTWorldEntity *)GetSelectedEnemy() != TNULL) {
+    if (GetSelectedEnemy() != TNULL) {
         TFLOAT fDistance = GetSelectedEnemyDistanceSq();
         TFLOAT fRange = AZombieData::ms_pSingleton->m_fRange;
         if (fDistance <= fRange * fRange)
@@ -123,7 +123,7 @@ TINT AZombieBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 
 TFLOAT AZombieBehaviour::GetSelectedEnemyDistanceSq()
 {
-    if ((ANTWorldEntity *)GetSelectedEnemy() != TNULL)
+    if (GetSelectedEnemy() != TNULL)
         return TVector4::DistanceSq(m_pOwner->m_vTranslation,
                                     ((ANTWorldEntity *)GetSelectedEnemy())->m_vTranslation);
     return -1.0f;

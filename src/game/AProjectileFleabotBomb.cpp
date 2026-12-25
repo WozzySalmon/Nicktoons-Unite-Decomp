@@ -76,10 +76,10 @@ void AProjectileFleabotBomb::FireFrom(const TVector4 &a_rcPosition, const TVecto
     ResetLifeTime();
 
     m_fSize = 0.0f;
-    m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect = AParticleManager::ms_pSingleton->StartEffect(
         g_strFleabotBall, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffect) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(g_strFleabotBall);
+        AParticleEmitter *pObj = m_pEffect->GetEmitter(g_strFleabotBall);
         for (TINT i = 0; i <= 1; i++) {
             m_apParticles[i] = pObj->EmitOne();
             if (m_apParticles[i] == TNULL)
@@ -103,7 +103,7 @@ void AProjectileFleabotBomb::Launch(const TVector4 &a_rVelocity)
 {
     m_vVelocity = a_rVelocity;
     m_iHeld = 0;
-    m_pImpactEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pImpactEffect = AParticleManager::ms_pSingleton->StartEffect(
         g_strFleabotBallTrail, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
@@ -205,7 +205,7 @@ void AProjectileFleabotBomb::Update(TFLOAT a_fDeltaTime)
             vBack.Set(-vBack.x, -vBack.y, -vBack.z, vBack.w);
             AParticleManager::ms_pSingleton->StartEffect(g_strExplosionSparksRed, vSound, vBack, TTRUE);
 
-            ACollisionHitListIterator oIt(0, (ACollisionHitList *)TNULL);
+            ACollisionHitListIterator oIt(0, TNULL);
             oIt = oHits.Begin();
             while (oIt != oHits.End()) {
                 ACollisionHitRecord &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];

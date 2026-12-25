@@ -114,13 +114,13 @@ void AParticleEmitterType::Create(const PProperties *a_pProperties)
 
     TPString8 strMaterialName;
     if (a_pProperties->GetOptionalPropertyValue(strMaterialName, g_strMaterialName))
-        m_pMaterial = AParticleManager::ms_pSingleton->FindMaterial(*(const TString8 *)strMaterialName);
+        m_pMaterial = AParticleManager::ms_pSingleton->FindMaterial(*strMaterialName);
     else
         m_pMaterial = AParticleManager::ms_pSingleton->FindMaterial("null");
 
     TPString8 strModel;
     if (a_pProperties->GetOptionalPropertyValue(strModel, g_strModel)) {
-        m_pModel = AModelManager::ms_pSingleton->FindModel(*(const TString8 *)strModel)->m_pModel;
+        m_pModel = AModelManager::ms_pSingleton->FindModel(*strModel)->m_pModel;
         m_pSkeleton = m_pModel->GetModel()->m_pSkeleton->CreateInstance(TTRUE);
     }
 

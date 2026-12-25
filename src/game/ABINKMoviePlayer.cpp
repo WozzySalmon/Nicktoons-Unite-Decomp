@@ -80,8 +80,8 @@ ABINKMoviePlayer::~ABINKMoviePlayer()
 TBOOL ABINKMoviePlayer::OnCreate()
 {
     BinkSetMemory(BinkAlloc, BinkFree);
-    m_apSoundFuncs[0] = (void *)BinkSoundAlloc;
-    m_apSoundFuncs[1] = (void *)BinkSoundFree;
+    m_apSoundFuncs[0] = BinkSoundAlloc;
+    m_apSoundFuncs[1] = BinkSoundFree;
     BinkSetSoundSystem(BinkSoundUseAX, m_apSoundFuncs);
     return AMoviePlayer::OnCreate();
 }

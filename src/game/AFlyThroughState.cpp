@@ -10,7 +10,6 @@
 #include "game/APropFlyThroughTrigger.h"
 #include "game/AGameStateController.h"
 
-
 // The input map's name: a pooled string in another unit's .sbss.
 extern TPString8 g_strANickToonsIngameState;
 

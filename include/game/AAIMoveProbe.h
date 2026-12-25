@@ -72,7 +72,6 @@ public:
     virtual ~AAIMoveProbe();
     virtual void ResetComponent(); // slot 8: OpenToshi's ResetComponent
 
-
     TINT CheckGroundMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags);
     // ABob's karate lunge passes the target, a distance, 2 and 1.0f.
     TBOOL IsStandablePosition(const TVector4 &a_rvPosition, TFLOAT a_fProbeDist, TINT a_iUnk, TFLOAT a_fUnk);

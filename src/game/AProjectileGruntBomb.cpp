@@ -79,10 +79,10 @@ void AProjectileGruntBomb::FireFrom(const TVector4 &a_rcPosition, const TVector4
     ResetLifeTime();
 
     m_fPhase = 0.0f;
-    m_pEffect = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(g_strGruntBall, TVector4::VEC_ZERO,
-                                                        TVector4::VEC_NEGY, TTRUE));
+    m_pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strGruntBall, TVector4::VEC_ZERO,
+                                                        TVector4::VEC_NEGY, TTRUE);
     if (m_pEffect) {
-        AParticleEmitter *pEffect = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(g_strGruntBall);
+        AParticleEmitter *pEffect = m_pEffect->GetEmitter(g_strGruntBall);
         for (TINT i = 0; i <= 1; i++) {
             m_apParticles[i] = pEffect->EmitOne();
             if (m_apParticles[i] == TNULL)
@@ -107,8 +107,8 @@ void AProjectileGruntBomb::Launch(const TVector4 &a_rVelocity)
 {
     m_vVelocity = a_rVelocity;
     m_iTrailActive = 0;
-    m_pImpactEffect = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(g_strGruntBallTrail, m_vPosition,
-                                                        TVector4::VEC_NEGY, TTRUE));
+    m_pImpactEffect = AParticleManager::ms_pSingleton->StartEffect(g_strGruntBallTrail, m_vPosition,
+                                                        TVector4::VEC_NEGY, TTRUE);
     SetFuseSound(TFALSE);
 }
 
@@ -219,7 +219,7 @@ void AProjectileGruntBomb::Update(TFLOAT a_fDeltaTime)
             vBack.Set(-vBack.x, -vBack.y, -vBack.z, vBack.w);
             AParticleManager::ms_pSingleton->StartEffect(g_strExplosionSparks, vSound, vBack, TTRUE);
 
-            ACollisionHitListIterator oIt(0, (ACollisionHitList *)TNULL);
+            ACollisionHitListIterator oIt(0, TNULL);
             oIt = oHits.Begin();
             while (oIt != oHits.End()) {
                 ACollisionHitRecord &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];

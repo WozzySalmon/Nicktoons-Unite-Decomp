@@ -54,7 +54,7 @@ void ADamageBoostEffect::Create(const TString8 &a_rName1, const TString8 &a_rNam
     m_fTurnSpeed2 = a_fTurnSpeed2;
     m_apModels[0] = AModelManager::ms_pSingleton->CreateInstance(a_rName1);
     if (a_rName2.Length() == 0)
-        m_apModels[1] = (AModelInstance *)TNULL;
+        m_apModels[1] = TNULL;
     else
         m_apModels[1] = AModelManager::ms_pSingleton->CreateInstance(a_rName2);
 

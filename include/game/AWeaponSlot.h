@@ -119,5 +119,4 @@ public:
     TINT m_aiCurrentWeapons[4];          // 0x278..0x288: 8, 0xC, 7, 0
 };
 
-
 #endif

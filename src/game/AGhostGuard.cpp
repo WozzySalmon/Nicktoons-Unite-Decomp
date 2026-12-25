@@ -23,9 +23,9 @@ AGhostGuard::AGhostGuard()
     CreateComponents();
     ResetGhost();
 
-    m_iWeaponBone = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimatable->GetModelRef()->GetBone(TString8("ch_r_locator"));
+    m_iWeaponBone = m_pAnimatable->GetModelRef()->GetBone(TString8("ch_r_locator"));
 
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
+    ANTCharEntity *pChar = this;
     m_pWeapon = new AWeaponGhostBaton();
     m_pWeapon->SetOwner(pChar);
 
@@ -64,8 +64,8 @@ void AGhostGuard::UpdateAttachments()
 {
     TMatrix44 mBone, mLocal, mOut;
 
-    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimatable->GetModelRef()->GetBoneLocalMatrix(m_iWeaponBone, mBone);
-    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimatable->GetModelRef()->m_pSceneObject->m_TransformObject.GetLocalMatrixImp(mLocal);
+    m_pAnimatable->GetModelRef()->GetBoneLocalMatrix(m_iWeaponBone, mBone);
+    m_pAnimatable->GetModelRef()->m_pSceneObject->m_TransformObject.GetLocalMatrixImp(mLocal);
 
     mOut = Multiply(mLocal, mBone);
 

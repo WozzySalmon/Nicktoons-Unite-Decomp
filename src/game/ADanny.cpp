@@ -36,7 +36,6 @@ extern TBOOL IsMoveState(TINT);
 // The pooled animation names of this unit, in the order of its static
 // initialiser (their addresses are in config/GNOE78/symbols.txt).
 
-
 extern TINT g_iUseCutsceneModels;
 extern TPString8 g_strDanny;
 extern TPString8 g_strDannycs;

@@ -52,7 +52,7 @@ TDEFINE_CLASS(AGhostRat, AEnemy, 0x10000, 16);
 AGhostRat::AGhostRat()
     : AEnemy(s_strAGhostRatName.m_oString), m_pChased(TNULL)
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     pChar->CreateBaseComponents();
     pChar->CreateAIComponents();
     pChar->ResetComponents();
@@ -66,7 +66,7 @@ AGhostRat::AGhostRat()
     GetChar().m_fSpeed = g_pGhostRatData->m_fSpeed;
     GetChar().m_fMoveSpeed = g_pGhostRatData->m_fMoveSpeed;
     GetChar().GetAnimatable()->GetModelRef()->SetPhase1();
-    ANTCharEntity *pChar2 = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar2 = this;
     AShadowManager::ms_pSingleton->AddShadow(pChar2, 0.85f);
     m_iHealth = pChar2->m_iMaxHealth = g_pGhostRatData->m_iUnk0;
 }
@@ -86,7 +86,7 @@ void AGhostRat::Tick(TFLOAT a_fDeltaTime)
         m_fChaseTime -= a_fDeltaTime;
 
     TVector4 oDirection = m_oComponents.m_pMotor->GetFacing();
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     oDirection.NormaliseXZ();
 
     if (GetState() == 1) {
@@ -107,7 +107,7 @@ void AGhostRat::Tick(TFLOAT a_fDeltaTime)
 
 AAIBehaviour *AGhostRat::CreateBehaviour()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     AGhostRatBehaviour *pBehaviour = (AGhostRatBehaviour *)AGhostRatBehaviour::ms_oClass.CreateObject();
 
     pBehaviour->SetOwner(pChar);
@@ -120,7 +120,7 @@ AAIBehaviour *AGhostRat::CreateBehaviour()
 
 void AGhostRat::CreateSchedule()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     AGhostRatSchedule *pSchedule = (AGhostRatSchedule *)AGhostRatSchedule::ms_oClass.CreateObject();
 
     pSchedule->SetOwner(pChar);
@@ -133,7 +133,7 @@ void AGhostRat::CreateSchedule()
 void AGhostRat::Reset(TINT a_iOpaque)
 {
     AEnemy::Reset(a_iOpaque);
-    static_cast<ANTCharEntity *>(this)->SetPhasedOut(a_iOpaque);
+    SetPhasedOut(a_iOpaque);
     if (a_iOpaque != 0) {
         m_fChaseTime = g_pGhostRatData->m_fChaseTime;
         m_pChased = TNULL;
@@ -147,10 +147,10 @@ void AGhostRat::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPos
     (void)a_pPosition;
 
     if (IsPlayerAttack((TINT)a_iMessage) || IsPropAttack((TINT)a_iMessage)) {
-        ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+        ANTCharEntity *pChar = this;
         if (pChar->m_iPossessed == 0 && IsInHitCooldown(-1) == TFALSE) {
             OnDeath();
-            AGhostRatSchedule *pSchedule = ((ANTWorldEntity *)pChar)->FindComponent<AGhostRatSchedule>();
+            AGhostRatSchedule *pSchedule = pChar->FindComponent<AGhostRatSchedule>();
             pSchedule->StartSchedule(0x5E);
         }
     }
@@ -167,7 +167,7 @@ void AGhostRat::OnDeath()
 
 void AGhostRat::SetPhasedOut(TINT a_iPhasedOut)
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
 
     ANTCharEntity::SetPhasedOut(a_iPhasedOut);
     ShowPhased(a_iPhasedOut);
@@ -193,7 +193,7 @@ void AGhostRat::PlayStateAnimation(TINT a_iState)
     case 1:
     case 2:
     case 0x83: {
-        ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+        ANTCharEntity *pChar = this;
         pChar->m_pAnimatable->StopAnimation(s_strAGhostRatTurnRight.m_oString);
         pChar->m_pAnimatable->StopAnimation(s_strAGhostRatTurnLeft.m_oString);
         AEnemy::PlayStateAnimation(a_iState);
@@ -216,7 +216,7 @@ TBOOL AGhostRat::CanSteal()
 
 void AGhostRat::Disappear()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     SetPhasedOut(0);
     pChar->m_iMoveProbeFlags = GetMoveProbeFlags() & ~4;
     NotifyRemoved();
@@ -226,7 +226,7 @@ void AGhostRat::Disappear()
 
 void AGhostRat::StartChase()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
 
     m_fChaseTime = g_pGhostRatData->m_fChaseTime;
     pChar->m_iMoveProbeFlags = GetMoveProbeFlags() & ~4;

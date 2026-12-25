@@ -19,7 +19,6 @@ struct TTMD;
 // The global allocator object, in toshi/TMemory.cpp.
 extern T2GlobalAllocator g_oGlobalAllocator;
 
-
 // A model's collision mesh (0x28 bytes), as in OpenBarnyard. Its vectors
 // have no virtual destructor, and their template copies are written out as
 // ordinary functions at the end of src/toshi/TModel.cpp.

@@ -122,10 +122,10 @@ void AScrewHudElement::SetFadesRunning(TINT a_iRunning)
     // The elements are TUnk7F20DA24s (slot 14: the alpha animation).
     for (TINT i = 0; i < 6; i++) {
         if (m_apScrews[i] != TNULL)
-            ((AGUIFader *)m_apScrews[i])->SetAlphaAnimation(a_iRunning, 0, 1);
+            m_apScrews[i]->SetAlphaAnimation(a_iRunning, 0, 1);
     }
     if (m_pWire != TNULL)
-        ((AGUIFader *)m_pWire)->SetAlphaAnimation(a_iRunning, 0, 1);
+        m_pWire->SetAlphaAnimation(a_iRunning, 0, 1);
 }
 
 void AScrewHudElement::SetTargetAlphas(TFLOAT a_fAlpha)

@@ -14,7 +14,6 @@
 
 // Functions and data defined in other files.
 
-
 // The rats' shared particle emitter and how many rats use it.
 extern AParticleEmitter *g_pExplosionGlowEmitter;
 
@@ -22,7 +21,6 @@ extern TINT g_iNumExplosionEffects;
 
 // 2 pi, a constant in .sdata2 that several units read.
 extern const TFLOAT g_fTwoPi;
-
 
 // The name of the rats' shadow emitter.
 extern TPString8 g_strDropglowMegahealth;

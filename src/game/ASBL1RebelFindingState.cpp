@@ -18,7 +18,6 @@
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 
-
 TDEFINE_CLASS(ASBL1RebelFindingState, AMiniGameState, 0x10000, 4);
 
 ASBL1RebelFindingState::ASBL1RebelFindingState()
@@ -126,7 +125,7 @@ void ASBL1RebelFindingState::StopOtherMiniGames()
     T2DList<AGameState>::Iterator it, itEnd;
     if (!rStates.IsEmpty()) {
         for (it = rStates.Begin(), itEnd = rStates.End(); it != itEnd; ++it) {
-            if (((AGameState *)it)->GetClass()->IsA(&AMiniGameState::ms_oClass)) {
+            if (it->GetClass()->IsA(&AMiniGameState::ms_oClass)) {
                 AGameState *pState = it;
                 if (pState != this)
                     ((AMiniGameState *)pState)->m_bRunning = TFALSE;

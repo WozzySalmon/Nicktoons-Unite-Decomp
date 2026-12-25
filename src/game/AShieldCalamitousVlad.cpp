@@ -8,7 +8,6 @@
 #include "game/AShieldCalamitousVlad.h"
 #include "game/ACameraCollisionEdge.h"
 
-
 // Written first so GetClass is the file's first global symbol and the
 // _GLOBAL_.I/.D names match the original's.
 TDEFINE_CLASS_NORUNTIME(AShieldCalamitousVlad, AShield, 0x10000, 1);

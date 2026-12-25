@@ -67,7 +67,7 @@ void AWeaponFreezeRay::AttachTo(ANTWorldEntity *a_pEntity)
 {
     {
         TRef<AModelInstance> oRef = m_pAnimatable->GetModelRef();
-        ((AModelInstance *)oRef.Get())->SetCallback(&ANTWorldEntity::UpdateAttachmentsCallback, a_pEntity);
+        oRef.Get()->SetCallback(&ANTWorldEntity::UpdateAttachmentsCallback, a_pEntity);
     }
     m_pEntity = a_pEntity;
 }
@@ -82,7 +82,7 @@ void AWeaponFreezeRay::SetVisible(TBOOL a_bVisible)
     if (a_bVisible) {
         TMatrix44 oMatrix;
         m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iNozzleBone, oMatrix);
-        m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+        m_pEffect = AParticleManager::ms_pSingleton->StartEffect(
             g_strGloveSnowflake, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
     } else if (m_pEffect) {
         m_pEffect->StopEmitting(0, 1);

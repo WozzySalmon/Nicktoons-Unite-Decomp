@@ -61,7 +61,6 @@ TINT AShrinkMarkers::GetMode()
     return 0;
 }
 
-
 TINT AShrinkMarkers::RateTarget(ANTWorldEntity &a_rTarget)
 {
     if (a_rTarget.IsA(&ADanny::ms_oClass))

@@ -1349,8 +1349,8 @@ TGUIWidget *TGUIWidget::HitTestDeepest(TINT a_iX, TINT a_iY, TINT &a_rX, TINT &a
 }
 TGUIWidgetAction *TGUIWidget::AddAction(TINT a_iDoodad, const TWCHAR *a_wszLabel, TINT a_iCommand)
 {
-    TGUIWidgetAction *pAction = static_cast<TGUIWidgetAction *>(m_oActions.Begin());
-    while (static_cast<TGenericDList::TNode *>(pAction) != m_oActions.End()) {
+    TGUIWidgetAction *pAction = m_oActions.Begin();
+    while (pAction != m_oActions.End()) {
         if (pAction->GetDoodadID() == a_iDoodad) {
             pAction->SetLabel(a_wszLabel);
             return pAction;

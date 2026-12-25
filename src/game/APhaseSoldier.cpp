@@ -31,11 +31,9 @@
 #include "game/AProjectileDoomsdayLaser.h"
 #include "toshi/TMathFunctions.h"
 
-
 extern TPString8 g_strPhaseSoldierExplodeDark;
 
 extern TPString8 g_strPhaseSoldierExplodeLight;
-
 
 static TPString8Static s_strPhaseSoldier = "phasesoldier";
 
@@ -121,8 +119,8 @@ APhaseSoldier::~APhaseSoldier()
 AAIBehaviour *APhaseSoldier::CreateBehaviour()
 {
     APhaseSoldierBehaviour *pBehaviour = (APhaseSoldierBehaviour *)APhaseSoldierBehaviour::ms_oClass.CreateObject();
-    pBehaviour->SetOwner(static_cast<ANTCharEntity *>(this));
-    pBehaviour->m_pOwner = static_cast<ANTCharEntity *>(this);
+    pBehaviour->SetOwner(this);
+    pBehaviour->m_pOwner = this;
     pBehaviour->InsertAfter(&this->m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -131,8 +129,8 @@ AAIBehaviour *APhaseSoldier::CreateBehaviour()
 void APhaseSoldier::CreateSchedule()
 {
     APhaseSoldierSchedule *pSchedule = (APhaseSoldierSchedule *)APhaseSoldierSchedule::ms_oClass.CreateObject();
-    pSchedule->SetOwner(static_cast<ANTCharEntity *>(this));
-    pSchedule->m_pOwner = static_cast<ANTCharEntity *>(this);
+    pSchedule->SetOwner(this);
+    pSchedule->m_pOwner = this;
     pSchedule->InsertAfter(&this->m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
 }
@@ -192,10 +190,10 @@ void APhaseSoldier::OnDeath()
 {
     CancelSummon();
     SetIdleMode(3);
-    static_cast<AEnemy *>(this)->SetVisible(0);
+    SetVisible(0);
     {
         AExplosionManager *pEffects = AExplosionManager::ms_pSingleton;
-        TVector4 vTransform = static_cast<AEnemy *>(this)->GetCentre();
+        TVector4 vTransform = GetCentre();
         TString8 sEffect1("fx_phasesoldierexplosion");
         TString8 sEffect2("fx_phasesoldierexplosionadd");
         TVector4 oColour(0.607843f, 0.607843f, 1.0f, 1.0f);
@@ -262,7 +260,7 @@ void APhaseSoldier::PlayStateAnimation(TINT a_iState)
 
 void APhaseSoldier::SetState(TINT a_iState, TFLOAT a_fTime)
 {
-    if (a_iState != static_cast<AEnemy *>(this)->GetState()) {
+    if (a_iState != GetState()) {
         switch (a_iState) {
         case 0x44:
             StartSummon();
@@ -351,28 +349,28 @@ void APhaseSoldier::SetIdleMode(TINT a_iState)
 
 TINT APhaseSoldier::GetPhasedOut()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    if (static_cast<AEnemy *>(this)->GetState() != 0x42)
+    ANTCharEntity *pChar = this;
+    if (GetState() != 0x42)
         return pChar->m_iPhasedOut;
     return TNULL;
 }
 
 TINT APhaseSoldier::CanBeFrozen()
 {
-    if (static_cast<AEnemy *>(this)->GetState() == 0x42)
+    if (GetState() == 0x42)
         return 0;
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     (void)pChar;
     TINT iResult = 0;
-    if (!static_cast<AEnemy *>(this)->GetPhasedOut() && AEnemy::CanBeFrozen())
+    if (!GetPhasedOut() && AEnemy::CanBeFrozen())
         iResult = 1;
     return iResult;
 }
 
 void APhaseSoldier::PutInPoofer()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    if (static_cast<AEnemy *>(this)->GetPhasedOut() == 0)
+    ANTCharEntity *pChar = this;
+    if (GetPhasedOut() == 0)
         AEnemy::PutInPoofer();
 }
 

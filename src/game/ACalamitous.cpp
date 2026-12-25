@@ -94,16 +94,9 @@ extern const TFLOAT g_fMaxFloat;
 
 extern const TFLOAT g_fTwoPi;
 
-
 extern const TQuaternion g_oIdentityQuat;
 
-
-
-
-
 extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
-
-
 
 // The entity's model, through its animated object (an inline the original
 // expands with its own copy of the base pointer).
@@ -146,7 +139,6 @@ static inline TFLOAT DistanceSqXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
     return fX * fX + fZ * fZ;
 }
 
-
 TINT GetSpawnLimit(TINT a_iUnk);
 
 TINT GetSpawnGroupSize(TINT a_iUnk);
@@ -160,11 +152,7 @@ static const TINT s_aiCalamitousSpawns[3][8] = {
     { 0x17, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-
-
 // Helpers from other units.
-
-
 
 // Written out rather than TDEFINE_CLASS: the constructor and destructor sit
 // between the create functions and the initialise functions in this unit.
@@ -294,7 +282,7 @@ void ACalamitous::PostCreate()
 
     oName.Format("generator_01");
     pGenerator = (APropShieldGenerator *)ANTWorldEntity::FindEntity(
-        TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+        TPString8::Create(TStringPools::GetTPString8Pool(), oName, TNULL));
     pGenerator->m_pfnOnDestroyed = (void (*)(void *, TINT))OnGeneratorDestroyed;
     pGenerator->m_iOnDestroyedArg = (TINT)this;
     pGenerator->m_iToggledCallback = (TINT)OnGeneratorToggled;
@@ -330,7 +318,7 @@ void ACalamitous::PostCreate()
 
     oName.Format("irisdoor");
     m_pArenaDoor = (APropDoorManual *)ANTWorldEntity::FindEntity(
-        TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+        TPString8::Create(TStringPools::GetTPString8Pool(), oName, TNULL));
     m_pArenaDoor->CloseManuallyAtOnce();
 
     // The cages and switches whose models are reset when the fight starts
@@ -341,7 +329,7 @@ void ACalamitous::PostCreate()
     for (TINT i = 0; s_apszCages[i]; i++) {
         oName.Format(s_apszCages[i]);
         ANTWorldEntity *pEntity = ANTWorldEntity::FindEntity(
-            TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+            TPString8::Create(TStringPools::GetTPString8Pool(), oName, TNULL));
         if (pEntity)
             GetModelRef((ANTWorldEntityAnimated *)pEntity)->DisableMultiTexture();
     }
@@ -354,8 +342,8 @@ void ACalamitous::PostCreate()
 AAIBehaviour *ACalamitous::CreateBehaviour()
 {
     ACalamitousBehaviour *pBehaviour = (ACalamitousBehaviour *)ACalamitousBehaviour::ms_oClass.CreateObject();
-    pBehaviour->SetOwner(static_cast<ANTCharEntity *>(this));
-    pBehaviour->m_pOwner = static_cast<ANTCharEntity *>(this);
+    pBehaviour->SetOwner(this);
+    pBehaviour->m_pOwner = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -364,8 +352,8 @@ AAIBehaviour *ACalamitous::CreateBehaviour()
 void ACalamitous::CreateSchedule()
 {
     ACalamitousSchedule *pSchedule = (ACalamitousSchedule *)ACalamitousSchedule::ms_oClass.CreateObject();
-    pSchedule->SetOwner(static_cast<ANTCharEntity *>(this));
-    pSchedule->m_pOwner = static_cast<ANTCharEntity *>(this);
+    pSchedule->SetOwner(this);
+    pSchedule->m_pOwner = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
 }
@@ -1025,7 +1013,7 @@ void ACalamitous::LobAirBlastGrenade()
         (AProjectileAirBlastGrenade *)AProjectileManager::ms_pSingleton->Fire(9, vPosition, vVelocity);
     if (pGrenade) {
         TFLOAT fTwoPi = g_fTwoPi;
-        pGrenade->Start(static_cast<ANTCharEntity *>(this), 100, fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
+        pGrenade->Start(this, 100, fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
         // A plain cast, not AsVector3(): the inline's this register would
         // stand in for the position's address here.
         ASoundManager::ms_pSingleton->PlayCue3D(0x9C, reinterpret_cast<TVector3 &>(vPosition), -1.0f);

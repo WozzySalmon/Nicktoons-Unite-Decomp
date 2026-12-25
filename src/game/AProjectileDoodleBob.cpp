@@ -32,7 +32,6 @@ extern TPString8 g_strPooledIdle;
 
 extern TPString8 g_strOpen;
 
-
 // Free functions in game/ADoodleLure.cpp, which keeps the original's code.
 
 // The vector template's functions (game/APropStamper.cpp).
@@ -51,9 +50,9 @@ AProjectileDoodleBob::AProjectileDoodleBob()
     AAnimatableObjectManager *pTable = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pTable->FindType(&g_strBobPaperplane);
     if (!pFound) {
-        m_pPlane = (AAnimatableObject *)pTable->CreateObjectFromModel(g_strBobPaperplane.GetString(), 0, 0);
+        m_pPlane = pTable->CreateObjectFromModel(g_strBobPaperplane.GetString(), 0, 0);
     } else {
-        m_pPlane = (AAnimatableObject *)pTable->CreateObjectFromType(pFound, 0, 0);
+        m_pPlane = pTable->CreateObjectFromType(pFound, 0, 0);
     }
     m_pPlane->SetVisible(0);
     CreateAnimations();

@@ -161,7 +161,7 @@ AAIEnemyNode *AEnemyBehaviour::FindPlayerNode(TINT a_iId)
     AAIEnemyList::Iterator it = m_oEnemies.Begin();
     AAIEnemyList::Iterator end = m_oEnemies.End();
     for (; it != end; ++it) {
-        if (it->m_pEnemy == (ANTCharEntity *)pPlayer)
+        if (it->m_pEnemy == pPlayer)
             return it;
     }
     return TNULL;
@@ -310,7 +310,7 @@ void AEnemyBehaviour::HandleMessage(TObject *a_pSender, TINT a_iMessage, const T
             GetOwner()->m_oComponents.m_pNavigator->FaceDirection(vDir);
         }
     }
-    AGlowManager::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(pEnemy));
+    AGlowManager::ms_pSingleton->StartStunRing(pEnemy);
     if (pEnemy->IsDead() == 1) {
         if (pEnemy->GetState() == 0x83)
             return;

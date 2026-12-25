@@ -22,7 +22,6 @@
 
 extern const TFLOAT g_fTwoPi; // 2 pi
 
-
 TDEFINE_CLASS(AWorldPropAnimated, ANTWorldEntityAnimated, 0x10000, 16);
 
 // Two colours (no names are known): APropCrockerValve and APropGeneratorMain

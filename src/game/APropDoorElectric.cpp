@@ -55,7 +55,7 @@ TSTRIPPED TFLOAT APropDoorElectric::UnkStripped() { return -1.0f; }
 void APropDoorElectric::ProcessParams(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::ProcessParams(a_pProperties);
-    ATriggerUtil *pBase = static_cast<ATriggerUtil *>(this);
+    ATriggerUtil *pBase = this;
     pBase->ATriggerUtil::ProcessParams(a_pProperties);
 }
 

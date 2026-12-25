@@ -61,9 +61,6 @@
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
 
-
-
-
 // Finds the slot with a key (or TNULL).
 // The model an instance draws.
 static inline TModel *ModelOf(AModelInstance *a_pInstance)
@@ -100,7 +97,7 @@ void AStaticMesh::GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rOut)
     TMatrix44 mBone;
     m_pModelInstance->m_pSceneObject->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
     mBone.GetTranslation().Multiply(m_vScale);
-    a_rOut.SetFromQuaternion(*(const TQuaternion *)m_pRotation);
+    a_rOut.SetFromQuaternion(*m_pRotation);
     a_rOut.GetTranslation() = m_pTranslation->m_vPosition;
     a_rOut.Multiply(mBone);
 }
@@ -158,7 +155,7 @@ void AStaticMeshManager::RemoveMesh(AStaticMesh *a_pNode)
     T2SList<T2GenericSList::Node>::Iterator it = m_oList4.Begin();
     T2SList<T2GenericSList::Node>::Iterator itEnd = m_oList4.End();
     while (it != itEnd) {
-        if ((T2GenericSList::Node *)it == (T2GenericSList::Node *)a_pNode) {
+        if (it == (T2GenericSList::Node *)a_pNode) {
             AStaticMeshEntry *pEntry = FindEntry((TINT)a_pNode->m_pModelInstance);
             if (--pEntry->m_sUsers == 0) {
                 AModelManager::ms_pSingleton->DestroyInstance((AModelInstance *)pEntry->m_iKey);

@@ -296,7 +296,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1494-L1502 -->
 - **Inline members defined in a header leak their strings into every unit
   that includes it.** Define a stripped inline whose strings belong to one
-  unit in that unit's `.cpp` (ARibbonParticlesView's two ribbon strings live in
+  unit in that unit's `.cpp` (ARibbonParticles's two ribbon strings live in
   APickupSolid.cpp).
   This includes a constructor's member initialisers: `ASSeqActor()
   : m_strUnk8("") {}` in `ANTWorldEntity.h` put an unused `""` into the
@@ -566,7 +566,7 @@ look at what is missing, extra, or in another order:
   level, so a constant argument gets its pool entry when the call is
   expanded, before `1.0f * 255.0f` folds to a constant; a later use of the
   same value reuses that early entry. Opaque white with a computed alpha
-  (`(TINT)(a * 255.0f) | 0xFFFFFF00`) is `Unk7F211480Colour(1.0f, 1.0f,
+  (`(TINT)(a * 255.0f) | 0xFFFFFF00`) is `MakeColourFromFloats(1.0f, 1.0f,
   1.0f, a)` from `toshi/TColor.h` (AProjectileFlareFalling, AScreenRingEffect,
   whose register choice changed too).
 

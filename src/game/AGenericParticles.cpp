@@ -13,8 +13,6 @@
 #include "game/AGenericParticles.h"
 #include "game/AGenericParticlesInline.h"
 
-
-
 void AParticleSystemOwner::Unused() { this->AParticleSystemOwner::~AParticleSystemOwner(); }
 
 void AGenericParticleSettings::V1(const PProperties *a_pProperties)

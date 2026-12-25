@@ -178,7 +178,7 @@ AAIBehaviour *ATimmy::CreateBehaviour()
     pBehaviour->SetOwner(this);
     pBehaviour->m_pOwner = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.AddComponent(static_cast<TObject *>(pBehaviour));
+    m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
 }
 
@@ -188,7 +188,7 @@ void ATimmy::CreateSchedule()
     pSchedule->SetOwner(this);
     pSchedule->m_pOwner = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
-    m_oComponents.AddComponent(static_cast<TObject *>(pSchedule));
+    m_oComponents.AddComponent(pSchedule);
 }
 
 void ATimmy::Tick(TFLOAT a_fDeltaTime)
@@ -1060,7 +1060,7 @@ TINT ATimmy::CanUseSpecial()
     if (m_iEnergy + m_iPendingEnergy > 0)
         bCan = 0;
     if (bCan == 1) {
-        ((APlayerEntity *)this)->SayOutOfEnergy();
+        SayOutOfEnergy();
         return 0;
     }
     return CanUseRemedy();

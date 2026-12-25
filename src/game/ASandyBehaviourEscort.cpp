@@ -49,23 +49,23 @@ void ASandyBehaviourEscort::Tick(TFLOAT a_fDeltaTime)
 
 void ASandyBehaviourEscort::SelectSchedule()
 {
-    if (((ANTCharEntity *)m_pOwner)->IsDead() != 0)
+    if (m_pOwner->IsDead() != 0)
         return;
     if (m_fCountdown > 0.0f)
         return;
     if (m_pOwner == TNULL)
         return;
     TClass *pSandyClass = &ASandy::ms_oClass;
-    if (((ANTCharEntity *)m_pOwner)->GetClass()->IsA(pSandyClass) != TFALSE &&
+    if (m_pOwner->GetClass()->IsA(pSandyClass) != TFALSE &&
         ((ASandy *)m_pOwner)->IsPlayingFollowMe() != 0)
         return;
     if (m_pNextEscortTarget == TNULL)
         return;
 
-    TFLOAT fDX = ((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation.x -
-                 ((ANTCharEntity *)m_pOwner)->m_vTranslation.x;
-    TFLOAT fDZ = ((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation.z -
-                 ((ANTCharEntity *)m_pOwner)->m_vTranslation.z;
+    TFLOAT fDX = m_pNextEscortTarget->m_vTranslation.x -
+                 m_pOwner->m_vTranslation.x;
+    TFLOAT fDZ = m_pNextEscortTarget->m_vTranslation.z -
+                 m_pOwner->m_vTranslation.z;
     if (fDX * fDX + fDZ * fDZ <= g_fEscortReachDistance * g_fEscortReachDistance) {
         if (m_iEscorting != TNULL)
             return;
@@ -79,17 +79,17 @@ void ASandyBehaviourEscort::SelectSchedule()
         m_pPreviousTarget = m_pNextEscortTarget;
         m_pNextEscortTarget = static_cast<AWaypointEntity *>(m_pNextEscortTarget)->m_pNextWaypoint;
         if (m_pNextEscortTarget == TNULL) {
-            ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(1);
+            m_pOwner->FindComponent<AAISchedule>()->StartSchedule(1);
             return;
         }
     }
     if (m_iEscorting == TNULL && Unk7F0B558C() == 0) {
-        AAINavigator *pNav = (AAINavigator *)((ANTCharEntity *)m_pOwner)->m_oComponents.m_pNavigator;
-        if (pNav->BuildPath(((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation, TNULL, 0.01f, 0) == 0) {
-            ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0x77);
+        AAINavigator *pNav = m_pOwner->m_oComponents.m_pNavigator;
+        if (pNav->BuildPath(m_pNextEscortTarget->m_vTranslation, TNULL, 0.01f, 0) == 0) {
+            m_pOwner->FindComponent<AAISchedule>()->StartSchedule(0x77);
             return;
         }
-        ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0x78);
+        m_pOwner->FindComponent<AAISchedule>()->StartSchedule(0x78);
         m_fCountdown = 1.0f;
     }
 
@@ -99,13 +99,13 @@ TBOOL ASandyBehaviourEscort::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg1) {
     case 0x77:
-        ((ANTCharEntity *)m_pOwner)->SetState(1, -1.0f);
+        m_pOwner->SetState(1, -1.0f);
         return TTRUE;
     case 0x78:
-        ((ANTCharEntity *)m_pOwner)->SetState(0x6C, -1.0f);
+        m_pOwner->SetState(0x6C, -1.0f);
         return TTRUE;
     case 0x79:
-        ((ANTCharEntity *)m_pOwner)->SetState(0xE, -1.0f);
+        m_pOwner->SetState(0xE, -1.0f);
         return TTRUE;
     }
     return TFALSE;
@@ -114,8 +114,8 @@ TBOOL ASandyBehaviourEscort::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition)
 {
     if (IsEnemyAttack(a_iMessage) && m_iIgnoresAttacks == 0) {
-        if (((ANTCharEntity *)m_pOwner)->m_ucEntityBits & 0x10)
-            ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0x79);
+        if (m_pOwner->m_ucEntityBits & 0x10)
+            m_pOwner->FindComponent<AAISchedule>()->StartSchedule(0x79);
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
         if (pOwner->m_fHitCooldown <= 0.0f) {
             TVector4 vec = a_rcPosition - pOwner->m_vTranslation;
@@ -124,9 +124,9 @@ void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iMessage, c
             AGlowManager::ms_pSingleton->StartStunRing(pOwner);
             pOwner->AddLife(-GetAttackDamage(a_iMessage));
         }
-        if (((ANTCharEntity *)m_pOwner)->IsDead() && ((ANTCharEntity *)m_pOwner)->GetState() != 0x83) {
-            ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(7);
-            ((ANTCharEntity *)m_pOwner)->OnDeath();
+        if (m_pOwner->IsDead() && m_pOwner->GetState() != 0x83) {
+            m_pOwner->FindComponent<AAISchedule>()->StartSchedule(7);
+            m_pOwner->OnDeath();
         }
     }
 }
@@ -140,9 +140,9 @@ TBOOL ASandyBehaviourEscort::GetEscortGoal(TVector4 &a_rOut)
 
     if (m_fPathDistance < 0.0f) {
         if (m_pPreviousTarget != TNULL) {
-            TMath::DistancePointToLineSq(((ANTCharEntity *)m_pOwner)->m_vTranslation.AsVector3(),
-                        ((ANTCharEntity *)m_pPreviousTarget)->m_vTranslation.AsVector3(),
-                        ((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation.AsVector3(), m_fPathDistance);
+            TMath::DistancePointToLineSq(m_pOwner->m_vTranslation.AsVector3(),
+                        m_pPreviousTarget->m_vTranslation.AsVector3(),
+                        m_pNextEscortTarget->m_vTranslation.AsVector3(), m_fPathDistance);
             m_fPathDistance = TMath::Max(m_fPathDistance, 0.0f);
         } else {
             m_fPathDistance = 0.0f;
@@ -166,11 +166,11 @@ TBOOL ASandyBehaviourEscort::GetPointOnPath(TVector4 &a_rOut)
         return TFALSE;
     if (m_pPreviousTarget != TNULL) {
         ANTWorldEntity *pTarget = m_pNextEscortTarget;
-        ANTWorldEntity *pPrev = (ANTWorldEntity *)m_pPreviousTarget;
+        ANTWorldEntity *pPrev = m_pPreviousTarget;
         TVector4 vDiff = pTarget->m_vTranslation - pPrev->m_vTranslation;
         a_rOut = pPrev->m_vTranslation + vDiff * m_fPathDistance;
     } else {
-        a_rOut = ((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation;
+        a_rOut = m_pNextEscortTarget->m_vTranslation;
     }
     return TTRUE;
 }
@@ -183,7 +183,7 @@ void ASandyBehaviourEscort::ResetPathProgress()
 TBOOL ASandyBehaviourEscort::IsPlayerTooFar()
 {
     TFLOAT f = APlayerManager::ms_pSingleton->GetClosestPlayerDistanceSq(
-        ((ANTCharEntity *)m_pOwner)->m_vTranslation, 1);
+        m_pOwner->m_vTranslation, 1);
     return f >= AGameplayData::ms_pSingleton->m_pGeneral->m_fEscortDistance * 1.1f;
 }
 

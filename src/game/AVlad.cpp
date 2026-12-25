@@ -63,7 +63,6 @@ static TPString8Static s_strVladFastMissileFire("FastMissileFire");
 
 static TPString8Static s_strVladFastMissileStopFiring("FastMissileStopFiring");
 
-
 // Helpers from other units.
 
 TDEFINE_CLASS(AVlad, AEnemyBoss, 0x10000, 16);
@@ -89,13 +88,13 @@ AVlad::AVlad()
     , m_fInvisibleTime(0.0f)
     , m_oVec480(&g_oGlobalAllocator, 4, 4)
     , m_oFistEffect(&g_strVladFistFire, &g_strVladFistChargeup)
-    , m_oFistAttack(static_cast<ANTCharEntity *>(this))
+    , m_oFistAttack(this)
 {
     // The first steps go through a pointer to the ANTCharEntity base; the
     // later ones convert this again (the original computes this + 0x10 a
     // second time after the model call).
     {
-        ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+        ANTCharEntity *pChar = this;
         pChar->ANTWorldEntityAnimated::SetVisible(1);
         pChar->CreateBaseComponents();
         pChar->CreateAIComponents();
@@ -112,7 +111,7 @@ AVlad::AVlad()
         GetModel(pChar)->SetPhase1();
     }
     ANTCharEntity::ShowPhased(0);
-    AShadowManager::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 1.5f);
+    AShadowManager::ms_pSingleton->AddShadow(this, 1.5f);
     m_iRightHandBone = GetModel(this)->GetBone(TString8("c_r_hand"));
     m_iLeftHandBone = GetModel(this)->GetBone(TString8("c_l_hand"));
     m_pStunStars = new ADizzyStars(this, -1.2f);
@@ -152,7 +151,7 @@ void AVlad::FindPoints()
 
 void AVlad::Tick(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     AEntityComponentList *pComponents = &m_oComponents;
     if (pComponents->m_pActorComponent->m_iEnabled != 0) {
         pChar->ANTCharEntity::Tick(a_fDeltaTime);
@@ -161,7 +160,7 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
 
     T2DynamicVector<ANTCharEntity *> *pNearby = &m_oVec480;
     AVladFistAttack *pFists = &m_oFistAttack;
-    void *pTarget = static_cast<AAIBehaviour *>((void *)pComponents->m_pBehaviour)->GetSelectedEnemy();
+    void *pTarget = pComponents->m_pBehaviour->GetSelectedEnemy();
     if (IsDead() != 0 && GetState() != 0x83) {
         OnDeath();
         if (m_pStunStars->m_iShown != 0)
@@ -214,7 +213,7 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
     // The nearby players: start again when one has gone, then add the
     // missing ones.
     for (TINT i = 0; i < pNearby->Size(); i++) {
-        if (static_cast<ANTCharEntity *>(pNearby->At(i))->IsPlayerControlled() == 0) {
+        if (pNearby->At(i)->IsPlayerControlled() == 0) {
             pNearby->Clear();
             break;
         }
@@ -317,7 +316,7 @@ TFLOAT AVlad::GetBossHealthFraction()
 
 void AVlad::UpdateHandEffect(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     if (GetState() == 0x4F) {
         TMatrix44 oHand;
         TVector4 vHand;
@@ -341,7 +340,7 @@ void AVlad::FireAtTarget()
     TVector4 vDirection;
     TVector4 vTarget;
     TMatrix44 oHand;
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     pChar->m_pAnimatable->GetModelRef()->GetBoneMatrix(m_iRightHandBone, oHand);
     vHand = oHand.GetTranslation();
     if (m_iVolleyShot > 5)
@@ -392,7 +391,7 @@ void AVlad::FireAtTarget()
 
 AAIBehaviour *AVlad::CreateBehaviour()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     AVladBehaviour *pBehaviour = (AVladBehaviour *)AVladBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(pChar);
     pBehaviour->m_pOwner = pChar;
@@ -403,7 +402,7 @@ AAIBehaviour *AVlad::CreateBehaviour()
 
 void AVlad::CreateSchedule()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     AVladSchedule *pSchedule = (AVladSchedule *)AVladSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(pChar);
     pSchedule->m_pOwner = pChar;
@@ -437,7 +436,7 @@ void AVlad::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPositio
         }
         if (m_iAttackState == 4) {
             m_iPhaseActive = 1;
-            ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+            ANTCharEntity *pChar = this;
             ShowPhased(1);
             pChar->m_pCollision->m_iFlags = 0x10;
             pChar->m_iCollisionFlags = 0x50;
@@ -453,7 +452,7 @@ ANTCharEntity *AVlad::GetCurrentTarget()
 {
     if (m_iNextTarget >= m_oVec480.Size())
         m_iNextTarget = 0;
-    ANTCharEntity *pTarget = static_cast<ANTCharEntity *>(m_oVec480.At(m_iNextTarget));
+    ANTCharEntity *pTarget = m_oVec480.At(m_iNextTarget);
     if (pTarget == TNULL)
         pTarget = static_cast<ANTCharEntity *>(m_pEnemyBehaviour->GetSelectedEnemy());
     return pTarget;
@@ -463,7 +462,7 @@ void AVlad::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEve
 {
     if (a_pEvent->m_strName == g_strVladCluster) {
         m_iPhaseActive = 1;
-        ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+        ANTCharEntity *pChar = this;
         ShowPhased(1);
         pChar->m_pCollision->m_iFlags = 0x10;
         pChar->m_iCollisionFlags = 0x50;
@@ -481,7 +480,7 @@ void AVlad::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakp
         return;
 
     if (pFrame->m_strName == g_strBreakpoint) {
-        ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+        ANTCharEntity *pChar = this;
         if (GetState() == 0x52) {
             m_iPhaseActive = 0;
             if (m_iAttackState == 5) {
@@ -572,7 +571,7 @@ void AVlad::PlayStateAnimation(TINT a_iState)
     case 0x51: {
         if (m_pAnimatable->IsPlayingAnimation(g_strPhaseout) == 0)
             m_pAnimatable->PlayAnimation(g_strPhaseout);
-        ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+        ANTCharEntity *pChar = this;
         ShowPhased(1);
         pChar->m_pCollision->m_iFlags = 0x10;
         pChar->m_iCollisionFlags = 0x50;
@@ -583,13 +582,13 @@ void AVlad::PlayStateAnimation(TINT a_iState)
     case 0xB:
     case 0x81:
         if (IsKnockedDown()) {
-            ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+            ANTCharEntity *pChar = this;
             if (pChar->m_pAnimatable->IsPlayingAnimation(g_strStunnedFlinch) == 0) {
                 pChar->m_pAnimatable->PlayAnimation(g_strStunnedFlinch);
                 SetStateTimeOut(pChar->m_pAnimatable->GetAnimationDuration(g_strStunnedFlinch));
             }
         } else {
-            ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+            ANTCharEntity *pChar = this;
             if (pChar->m_pAnimatable->IsPlayingAnimation(g_strRecoil) == 0) {
                 pChar->m_pAnimatable->PlayAnimation(g_strRecoil);
                 SetStateTimeOut(pChar->m_pAnimatable->GetAnimationDuration(g_strRecoil));
@@ -626,7 +625,7 @@ void AVlad::OnDeath()
 void AVlad::Reset(TINT a_iOpaque)
 {
     AEnemyBoss::Reset(a_iOpaque);
-    AVladSchedule *pSchedule = static_cast<ANTWorldEntity *>(static_cast<ANTCharEntity *>(this))->FindComponent<AVladSchedule>();
+    AVladSchedule *pSchedule = FindComponent<AVladSchedule>();
     pSchedule->StartSchedule(1);
 }
 
@@ -732,7 +731,7 @@ TBOOL AVlad::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 
 void AVlad::SetFrozen(TINT a_iFrozen)
 {
-    static_cast<ANTWorldEntity *>(this)->SetVisible(a_iFrozen ^ 1);
+    SetVisible(a_iFrozen ^ 1);
     if (m_pShield410->IsUp() != 0)
         m_pShield410->Lower();
     ADizzyStars *pEffect = m_pStunStars;

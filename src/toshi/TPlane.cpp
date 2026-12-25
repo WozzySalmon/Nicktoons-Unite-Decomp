@@ -5,7 +5,6 @@
 #include "toshi/TPlane.h"
 #include "toshi/TMath.h"
 
-
 void TPlane::SetFromPoints(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3)
 {
     TMath::TriangleNormalCounterClockwise(m_Normal, a_rcPoint1, a_rcPoint2, a_rcPoint3);

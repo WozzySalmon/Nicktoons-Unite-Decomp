@@ -8,7 +8,6 @@
 #include "game/ALoadingScreenState.h"
 #include "game/T2GUIFontManager.h"
 
-
 T2GUIFont *g_pMenuFont = TNULL;
 T2GUIFont *g_pMediumFont = TNULL;
 T2GUIFont *g_pElektronFont = TNULL;

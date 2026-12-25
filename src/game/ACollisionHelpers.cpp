@@ -6,7 +6,6 @@
 #include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 
-
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
 TBOOL ACollisionObject::CollideSweptSphere(const TVector4 &a_rStart, TFLOAT a_fRadius, const TVector4 &a_rDirection,

@@ -32,10 +32,10 @@ void AProjectileRemedy::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a
 
     TVector4 oDirection(a_rcVelocity);
     oDirection.Normalise();
-    m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect = AParticleManager::ms_pSingleton->StartEffect(
         g_strRemedyProjectile, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffect) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(g_strRemedyProjectile);
+        AParticleEmitter *pObj = m_pEffect->GetEmitter(g_strRemedyProjectile);
         m_pParticle = pObj->EmitOne();
         if (m_pParticle) {
             m_pParticle->m_vPosition = a_rcPosition;

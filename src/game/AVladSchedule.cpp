@@ -56,7 +56,6 @@ static const TINT s_aiInterruptingSchedules[14] = {
     0x52, 0x51, 0x53, 0x4F, 0x50, 4, 0x16, 0x17, 0x10, 9, 0xA, 0xB, 0x13, 0x14,
 };
 
-
 // Defined after the static objects below so that their constructors run first.
 extern TPString8Static s_strL4CS2;
 

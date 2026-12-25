@@ -40,7 +40,6 @@ public:
     // .rodata after UpdateTask's 0.0f.
     static TSTRIPPED TFLOAT StrippedNegOne();
 
-
     TUINT8 m_aUnk80[0x90 - 0x80]; // 0x80..0x8F
 };
 

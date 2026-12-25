@@ -83,9 +83,9 @@ void APickupLife::CreateModel(const TString8 &a_rName)
         pFound = pManager->FindType(&strName);
     }
     if (pFound == TNULL)
-        m_pAnimatable = (AAnimatableObject *)pManager->CreateObjectFromModel(a_rName.m_pBuffer, 0, 0);
+        m_pAnimatable = pManager->CreateObjectFromModel(a_rName.m_pBuffer, 0, 0);
     else
-        m_pAnimatable = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, 0, 0);
+        m_pAnimatable = pManager->CreateObjectFromType(pFound, 0, 0);
 
     m_pAnimatable->GetModelRef()->SetBlendModeAlpha();
     m_pAnimatable->GetModelRef()->m_iFlags |= 0x10;

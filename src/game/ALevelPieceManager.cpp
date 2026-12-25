@@ -22,8 +22,6 @@ void *MallocDefault(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignme
 void FreeDefault(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk,
                  void *a_pUserData);
 
-
-
 // A terrain piece that is in (0x18 bytes).
 class ALoadedPiece : public T2SList<ALoadedPiece>::Node {
 public:
@@ -120,7 +118,7 @@ TBOOL ALevelPieceManager::UpdateLoading()
         if (pNode->m_pEntry->m_iFromFile == 0) {
             m_oLoading.Erase(oCur);
             s_oFreeLoading.PushBack(oCur);
-            ALoadedPiece *pLoaded = static_cast<ALoadedPiece *>(s_oFreeLoaded.PopBack());
+            ALoadedPiece *pLoaded = s_oFreeLoaded.PopBack();
             m_oLoaded.PushBack(pLoaded);
             pLoaded->m_pSection = ATerrainInterface::ms_pSingleton->AddModel(oCur->m_oName);
             pLoaded->m_oName = oCur->m_oName;
@@ -201,7 +199,7 @@ void ALevelPieceManager::Update(void *a_pUnk)
             }
         }
         if (!bFound) {
-            ALoadingPiece *pNode = static_cast<ALoadingPiece *>(s_oFreeLoading.PopBack());
+            ALoadingPiece *pNode = s_oFreeLoading.PopBack();
             TString8 oTtl(ALevelWorld::ms_pSingleton->m_oParams.m_szDirectory, TNULL);
             oTtl += pNames->At(j)->m_pBuffer;
             oTtl += ".ttl";
@@ -246,7 +244,7 @@ void ALevelPieceManager::LoadPieceNow(const TCHAR *a_szName)
     TString8 oTrb(ALevelWorld::ms_pSingleton->m_oParams.m_szDirectory, TNULL);
     oTrb += a_szName;
     oTrb += ".trb";
-    ALoadedPiece *pNode = static_cast<ALoadedPiece *>(s_oFreeLoaded.PopBack());
+    ALoadedPiece *pNode = s_oFreeLoaded.PopBack();
     m_oLoaded.PushBack(pNode);
     TString8 oTtl(ALevelWorld::ms_pSingleton->m_oParams.m_szDirectory, TNULL);
     oTtl += a_szName;

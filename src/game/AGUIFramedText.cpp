@@ -57,7 +57,6 @@
 #include "toshi/T2GUITransform.h"
 #include "game/A2GUIRenderer.h"
 
-
 void ShakeTextCallback(TINT a_iCharIndex, TFLOAT *a_pfX, TFLOAT *a_pfY);
 
 // ---- AGUIFramedText: the menu's text box ----

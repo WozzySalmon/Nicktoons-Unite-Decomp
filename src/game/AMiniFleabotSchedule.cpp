@@ -24,8 +24,8 @@ static const TINT s_aiMiniFleabotTasks[10] = {
 };
 
 TClass *AMiniFleabotSchedule::GetClass() const { return &ms_oClass; }
-TObject *AMiniFleabotSchedule::CreateTObject() { return (TObject *)new AMiniFleabotSchedule(); }
-TObject *AMiniFleabotSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AMiniFleabotSchedule(); }
+TObject *AMiniFleabotSchedule::CreateTObject() { return new AMiniFleabotSchedule(); }
+TObject *AMiniFleabotSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AMiniFleabotSchedule(); }
 
 void AMiniFleabotSchedule::InitialiseClass()
 {

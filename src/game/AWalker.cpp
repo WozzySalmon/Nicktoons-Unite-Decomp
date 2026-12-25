@@ -260,7 +260,7 @@ void AWalker::SetPhase(TINT a_iState)
                                                                         ABossData::ms_pSingleton->m_pTuning->m_fState3TimeHigh);
         m_fFidgetTime = -1.0f;
         m_fPhaseTime = fTime;
-        ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+        ANTCharEntity *pChar = this;
         SetPhasedOut(1);
         ShowPhased(1);
         pChar->m_iMoveProbeFlags = 7;
@@ -274,7 +274,7 @@ void AWalker::SetPhase(TINT a_iState)
         break;
     }
     case 5: {
-        ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+        ANTCharEntity *pChar = this;
         SetPhasedOut(0);
         ShowPhased(0);
         pChar->m_iMoveProbeFlags = a_iState;
@@ -336,7 +336,7 @@ void AWalker::GrabPlayerInHand()
 
 AAIBehaviour *AWalker::CreateBehaviour()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     AWalkerBehaviour *pBehaviour = (AWalkerBehaviour *)AWalkerBehaviour::ms_oClass.CreateObject();
 
     pBehaviour->SetOwner(pChar);
@@ -348,7 +348,7 @@ AAIBehaviour *AWalker::CreateBehaviour()
 
 void AWalker::CreateSchedule()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     AWalkerSchedule *pSchedule = (AWalkerSchedule *)AWalkerSchedule::ms_oClass.CreateObject();
 
     pSchedule->SetOwner(pChar);
@@ -435,7 +435,7 @@ void AWalker::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBrea
         m_oTrail.Stop();
     } else if (pFrame->m_strName == g_strBreakpoint) {
         if (GetState() == 0x5A) {
-            AGlowManager::ms_pSingleton->StartGlow(static_cast<ANTCharEntity *>(this));
+            AGlowManager::ms_pSingleton->StartGlow(this);
         } else if (GetState() == 0x55) {
             m_iHitCount = 0;
             m_iAttacking = 1;
@@ -445,7 +445,7 @@ void AWalker::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBrea
 
 void AWalker::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     if (m_oComponents.m_pActorComponent->m_iEnabled == 1)
         return;
     const void *iId = a_pEvent->m_strName.GetPtr();
@@ -577,7 +577,6 @@ void AWalker::PickFarthestPoint()
         }
     }
 }
-
 
 void AWalker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
@@ -738,8 +737,8 @@ void AWalker::UpdateAttachments()
         return;
 
     TMatrix44 mTransform;
-    GetModel(static_cast<ANTCharEntity *>(this))->GetBoneMatrix(m_iLeftHandBone, mTransform);
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    GetModel(this)->GetBoneMatrix(m_iLeftHandBone, mTransform);
+    ANTCharEntity *pChar = this;
     TVector4 vOffset = pChar->GetFacing() * 0.4f;
     vOffset.y -= 0.5f;
     TMatrix44::TransformVector(mTransform.GetTranslation(), mTransform, vOffset);
@@ -750,7 +749,7 @@ void AWalker::UpdateAttachments()
 static void UpdateWalkerAttachments(void *a_pArg)
 {
     AWalker *pWalker = static_cast<AWalker *>(a_pArg);
-    AEnemyBoss *pBoss = static_cast<AEnemyBoss *>(pWalker);
+    AEnemyBoss *pBoss = pWalker;
     pBoss->UpdateAttachments();
 }
 
@@ -786,7 +785,7 @@ TBOOL AWalker::UpdateSequenceAnimation(void *a_pUnk)
 
 void AWalker::SetFrozen(TINT a_iFrozen)
 {
-    AEnemyBoss *pBoss = static_cast<AEnemyBoss *>(this);
+    AEnemyBoss *pBoss = this;
     pBoss->SetVisible(a_iFrozen ^ 1);
     AEnemy::SetFrozen(a_iFrozen);
 }

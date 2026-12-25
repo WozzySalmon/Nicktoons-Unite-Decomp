@@ -174,7 +174,6 @@ public:
     TNodeList<TGUIComponent> m_oComponents;   // 0x14
 };
 
-
 // OpenBarnyard's TGUIStyleRootComponent: the margins and the states of one of
 // the root components of the widget class.
 class TGUIStyleRootComponent

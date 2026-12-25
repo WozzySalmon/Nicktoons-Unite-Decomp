@@ -19,7 +19,6 @@
 
 extern TCHAR g_apszFrameStyle[];
 
-
 // A colour from its channels, as 0xRRGGBBAA.
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {
@@ -342,7 +341,7 @@ void AWeaponUpgradeList::Tick(TFLOAT a_fDeltaTime)
     oColour.m_uiValue = m_iColourB;
     oColour.SetAlpha(m_fAlpha);
     for (TINT i = 0; i < m_iCount; i++)
-        ((T2GUIElement *)m_ppItems[i])->m_iColour = oColour.m_uiValue;
+        m_ppItems[i]->m_iColour = oColour.m_uiValue;
     const TFLOAT fZero = 0.0f;
     if (m_iSelected >= 0 && m_iSelected < m_iCount)
         SelectItem(m_iSelected);
@@ -398,7 +397,7 @@ void AWeaponUpgradeList::Tick(TFLOAT a_fDeltaTime)
         break;
     }
     for (TINT i = 0; i < m_iCount; i++)
-        ((T2GUIElement *)m_ppItems[i])->Tick(a_fDeltaTime);
+        m_ppItems[i]->Tick(a_fDeltaTime);
 }
 
 void AWeaponUpgradeList::SetPanelAlpha(TFLOAT a_fAlpha)
@@ -416,7 +415,7 @@ void AWeaponUpgradeList::SetPanelAlpha(TFLOAT a_fAlpha)
 void AWeaponUpgradeList::ScrollTo(TINT a_iSelected)
 {
     for (TINT i = 0; i < m_iCount; i++) {
-        T2GUIElement *pItem = (T2GUIElement *)m_ppItems[i];
+        T2GUIElement *pItem = m_ppItems[i];
         pItem->RemoveFromParent();
         m_ppItems[i]->SetSelected(TFALSE, 0);
     }
@@ -432,11 +431,11 @@ void AWeaponUpgradeList::ScrollTo(TINT a_iSelected)
     m_pCursorText->GetDimensions(fArrowWidth, fArrowHeight);
     TINT k = 0;
     for (TINT j = a_iSelected; j <= a_iSelected + 1 && j < m_iCount; j++, k++) {
-        T2GUIElement *pItem = (T2GUIElement *)m_ppItems[j];
+        T2GUIElement *pItem = m_ppItems[j];
         pItem->m_iPivot = pItem->m_iAnchor = 0;
-        ((T2GUIElement *)m_ppItems[j])->SetDimensions(fWidth, 48.0f);
-        ((T2GUIElement *)m_ppItems[j])->SetTransform(0.0f, fHeight, 0.0f);
-        m_pItemHolder->AddChildTail((T2GUIElement *)m_ppItems[j]);
+        m_ppItems[j]->SetDimensions(fWidth, 48.0f);
+        m_ppItems[j]->SetTransform(0.0f, fHeight, 0.0f);
+        m_pItemHolder->AddChildTail(m_ppItems[j]);
         m_apArrows[k]->SetTransform(0.0f, fY, 0.0f);
         fHeight += 50.0f;
         fY += fArrowHeight + 50.0f;

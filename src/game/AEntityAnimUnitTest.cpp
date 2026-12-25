@@ -30,7 +30,7 @@ AEntityAnimUnitTest::AEntityAnimUnitTest()
     TFLOAT fOne = 1.0f;
     TFLOAT fHalf = 0.5f;
     SetHalfSize(TVector4(fOne, fHalf, fOne, fOne));
-    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), -1);
+    m_pCollision = new ACollisionObject(this, -1);
     m_pCollision->m_vHalfSize = TVector4(fOne, fHalf, fOne, fOne);
 }
 

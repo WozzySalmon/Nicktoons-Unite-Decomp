@@ -52,7 +52,6 @@ extern const TCHAR *g_szZombieDataFile;
 void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName);
 void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol);
 
-
 TClass *AZombieBase::GetClass() const { return &ms_oClass; }
 TObject *AZombieBase::CreateTObject() { return new AZombieBase(); }
 TObject *AZombieBase::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AZombieBase(); }

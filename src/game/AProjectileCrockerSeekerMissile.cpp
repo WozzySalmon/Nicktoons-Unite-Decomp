@@ -44,12 +44,12 @@ void AProjectileCrockerSeekerMissile::FireFrom(const TVector4 &a_rcPosition, con
 
     TVector4 oDirection(m_vVelocity);
     oDirection.Normalise();
-    m_pEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect2 = AParticleManager::ms_pSingleton->StartEffect(
         g_strCrockerstarseekerTrail, m_vPosition, oDirection, TTRUE);
-    m_pEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect1 = AParticleManager::ms_pSingleton->StartEffect(
         g_strCrockerstarseeker, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffect1) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect1)->GetEmitter(g_strCrockerstarseeker);
+        AParticleEmitter *pObj = m_pEffect1->GetEmitter(g_strCrockerstarseeker);
         m_pParticle = pObj->EmitOne();
         if (m_pParticle) {
             m_pParticle->m_fSize = 1.0f;
@@ -120,7 +120,7 @@ void AProjectileCrockerSeekerMissile::Finish()
     AParticleManager::ms_pSingleton->StartEffect(g_strCrockerstarseekerPuff, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 
     if (m_pEffect2) {
-        ((AParticleSystemGeneric *)m_pEffect2)->StopEmitting(0, 1);
+        m_pEffect2->StopEmitting(0, 1);
         m_pEffect2 = TNULL;
     }
     if (m_pParticle) {

@@ -26,7 +26,6 @@ void AFleabotBossBehaviour::DeinitialiseClass() {}
 AFleabotBossBehaviour::AFleabotBossBehaviour() {}
 AFleabotBossBehaviour::~AFleabotBossBehaviour() {}
 
-
 TClass AFleabotBossBehaviour::ms_oClass("AFleabotBossBehaviour", &AEnemyBehaviour::ms_oClass,
                                         AFleabotBossBehaviour::CreateTObject,
                                         AFleabotBossBehaviour::CreateTObjectInPlace,

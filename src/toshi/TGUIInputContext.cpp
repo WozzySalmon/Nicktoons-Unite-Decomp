@@ -46,14 +46,14 @@ void TGUIInputContext::UpdateStatusDisplay()
             SetContextCommand(*pCommand, 0, rActionMap.GetActionLabel(uiActions & iCommandActions));
 
         TGUIWidgetAction *pAction = m_pScreen->m_pFocusedWidget->m_oActions.Begin();
-        if (pAction != (TGUIWidgetAction *)m_pScreen->m_pFocusedWidget->m_oActions.End()) {
+        if (pAction != m_pScreen->m_pFocusedWidget->m_oActions.End()) {
             do {
                 if (pAction->m_iDoodad == pCommand->m_iCommand && pAction->m_bEnabled) {
                     SetContextCommand(*pCommand, pAction->m_iCommand, pAction->m_pLabel);
                     break;
                 }
                 pAction = (TGUIWidgetAction *)pAction->m_pNext;
-            } while (pAction != (TGUIWidgetAction *)m_pScreen->m_pFocusedWidget->m_oActions.End());
+            } while (pAction != m_pScreen->m_pFocusedWidget->m_oActions.End());
         }
     }
 }

@@ -9,7 +9,6 @@
 #include "game/ARandom.h"
 #include "game/APopperShieldEffect.h"
 
-
 extern const TFLOAT g_fShieldForwardOffset;
 
 static TPString8Static s_strStarsShieldImpact = "stars_shield_impact";

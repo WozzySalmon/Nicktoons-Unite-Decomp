@@ -13,7 +13,6 @@
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 
-
 TDEFINE_CLASS(APropWater, AWorldPropStatic, 0x10000, 16);
 
 static const TFLOAT s_fScrollSpeed = 0.3f;

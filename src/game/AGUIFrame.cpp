@@ -7,7 +7,6 @@
 
 // ---- AGUIFrame: the glowing picture with eight icons ----
 
-
 // The metal frame, the style most pictures use (the other users declare it as
 // its name table).
 extern const AGUIFrameStyle g_apszFrameStyle = {

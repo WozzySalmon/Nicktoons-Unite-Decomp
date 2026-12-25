@@ -113,7 +113,7 @@ void AAISchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
         if (m_pManager->GetTaskTimeLimit() == 0.0f || m_pManager->GetTaskTime() <= m_pManager->GetTaskTimeLimit())
             bDone = TFALSE;
         ANTWorldEntity *pOwner = m_pOwner;
-        if (!((AMotorComponent *)pOwner->m_oComponents.m_pMotor)->IsOnGround())
+        if (!pOwner->m_oComponents.m_pMotor->IsOnGround())
             bDone = TFALSE;
         if (m_pOwner->IsA(&AEnemy::ms_oClass)) {
             ANTWorldEntity &rOwner = *m_pOwner;
@@ -126,7 +126,7 @@ void AAISchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
             bDone = TTRUE;
         if (bDone) {
             OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
-            ((AMotorComponent *)m_pOwner->m_oComponents.m_pMotor)->SetSteeringEnabled(1);
+            m_pOwner->m_oComponents.m_pMotor->SetSteeringEnabled(1);
         }
         break;
     }

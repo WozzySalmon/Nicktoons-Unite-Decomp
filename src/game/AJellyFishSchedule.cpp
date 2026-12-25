@@ -77,48 +77,48 @@ TBOOL AJellyFishSchedule::StartTask(TINT a_iTask)
     switch (a_iTask) {
     case 0x3D:
         GetJellyFish()->SetStage(0);
-        ((AJellyFish *)m_pOwner)->SetState(0x2D, -1.0f);
+        m_pOwner->SetState(0x2D, -1.0f);
         return TTRUE;
     case 0x3E:
         GetJellyFish()->SetStage(1);
-        ((AJellyFish *)m_pOwner)->SetState(0x2E, -1.0f);
+        m_pOwner->SetState(0x2E, -1.0f);
         return TTRUE;
     case 0x3F:
         GetJellyFish()->SetStage(2);
-        ((AJellyFish *)m_pOwner)->SetState(2, -1.0f);
+        m_pOwner->SetState(2, -1.0f);
         return TTRUE;
     case 0x40:
         GetJellyFish()->SetStage(4);
-        ((AJellyFish *)m_pOwner)->SetState(2, -1.0f);
+        m_pOwner->SetState(2, -1.0f);
         return TTRUE;
     case 0x41:
         GetJellyFish()->SetStage(3);
-        ((AJellyFish *)m_pOwner)->SetState(2, -1.0f);
+        m_pOwner->SetState(2, -1.0f);
         return TTRUE;
     case 0x45:
         GetJellyFish()->SetStage(5);
-        ((AJellyFish *)m_pOwner)->SetState(0x2F, -1.0f);
+        m_pOwner->SetState(0x2F, -1.0f);
         return TTRUE;
     case 0x44:
-        ((AJellyFish *)m_pOwner)->SetState(0x30, -1.0f);
+        m_pOwner->SetState(0x30, -1.0f);
         return TTRUE;
     case 0x42:
         return GetJellyFish()->ChooseDestination();
     case 0x43: {
         GetJellyFish()->ChooseDestination();
         TVector4 oOut;
-        TVector4 oFrom = ((AJellyFish *)m_pOwner)->m_vTranslation;
+        TVector4 oFrom = m_pOwner->m_vTranslation;
         TVector4 oTo = GetJellyFish()->m_vMoveTo;
         GetJellyFish()->StartMove(oFrom, oTo, oOut);
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, 0x43) == TFALSE)
-            ((AJellyFish *)m_pOwner)->SetState(0x31, -1.0f);
+            m_pOwner->SetState(0x31, -1.0f);
         return TTRUE;
     }
     case 0x07:
         GetJellyFish()->EndMove(0);
         return TTRUE;
     case 0x0F:
-        ((AJellyFish *)m_pOwner)->SetState(2, -1.0f);
+        m_pOwner->SetState(2, -1.0f);
         return TTRUE;
     default:
         return AAISchedule::StartTask(a_iTask);
@@ -149,7 +149,7 @@ void AJellyFishSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
     case 0x43:
         if (TVector4::VEC_ZERO.IsEqual(GetJellyFish()->GetMoveTarget())) {
             OnTaskFailed(0x43);
-        } else if (TVector4::DistanceSq(((AJellyFish *)m_pOwner)->m_vTranslation, GetJellyFish()->GetMoveTarget()) <= 0.01f) {
+        } else if (TVector4::DistanceSq(m_pOwner->m_vTranslation, GetJellyFish()->GetMoveTarget()) <= 0.01f) {
             OnTaskFinished(0x43, TFALSE);
         }
         break;

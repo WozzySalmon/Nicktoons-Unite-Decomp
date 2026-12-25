@@ -150,14 +150,14 @@ TBOOL AGhostSchedule::StartTask(TINT a_iTask)
         return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x4F);
     case 0x46: {
         if (static_cast<AGhostBehaviour *>(GetBehaviour())
-                ->IsWithinAttackRange(1.0f, (ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)) {
+                ->IsWithinAttackRange(1.0f, static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)) {
             OnTaskFinished(0x46, TFALSE);
             return TTRUE;
         }
         TVector4 vPoint;
         if (static_cast<AGhostBehaviour *>(GetBehaviour())
                 ->FindPointAroundTarget(&vPoint, -1.0f, -1,
-                              (ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget, TTRUE, TTRUE,
+                              static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget, TTRUE, TTRUE,
                               TTRUE))
             return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x46);
         return TFALSE;
@@ -170,7 +170,7 @@ TBOOL AGhostSchedule::StartTask(TINT a_iTask)
             if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_iPursuitState == 0) {
                 if (pTarget->IsPossessed())
                     return TFALSE;
-                static_cast<AMotorComponent *>(pTarget->m_oComponents.m_pMotor)->SetMovementLocked(1);
+                pTarget->m_oComponents.m_pMotor->SetMovementLocked(1);
             }
             TFLOAT fDistance =
                 TVector4::Distance(pTarget->m_vTranslation, m_pOwner->m_vTranslation);
@@ -246,7 +246,7 @@ void AGhostSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
         UpdateMoveTask(a_fDeltaTime);
         return;
     case 0x46: {
-        ANTWorldEntity *pTarget = (ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget;
+        ANTWorldEntity *pTarget = static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget;
         if (pTarget == TNULL)
             OnTaskFailed(0x46);
         if ((IsTaskTimeUp() && static_cast<AGhostBehaviour *>(GetBehaviour())->IsWithinAttackRange(1.0f, pTarget)) ||
@@ -269,7 +269,7 @@ void AGhostSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
         return;
     case 0x48:
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget == TNULL ||
-            ((ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->IsVisible() == 0) {
+            (static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->IsVisible() == 0) {
             OnTaskFailed(0x48);
             return;
         }
@@ -287,7 +287,7 @@ void AGhostSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
         UpdateMoveTask(a_fDeltaTime);
         return;
     case 0x47: {
-        TVector4 vTarget = ((ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->m_vTranslation;
+        TVector4 vTarget = (static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->m_vTranslation;
         if (TVector4::DistanceSqXZ(vTarget, m_pOwner->m_vTranslation) <= m_fArriveDistanceSq)
             OnTaskFinished(0x47, TFALSE);
         else
@@ -302,15 +302,15 @@ void AGhostSchedule::OnTaskFailed(TINT a_iTask)
 {
     switch (a_iTask) {
     case 0x4F:
-        static_cast<AGhost *>(GetGhost())->SetFloating(0);
-        static_cast<AGhost *>(GetGhost())->SetGhostState(3);
+        GetGhost()->SetFloating(0);
+        GetGhost()->SetGhostState(3);
         m_vEnemyPosition = TVector4::VEC_ZERO;
         m_iUnk58 = 0;
-        ((AAINavigator *)m_pNavigator)->Stop(1);
+        m_pNavigator->Stop(1);
         AEnemySchedule::OnTaskFailed(0x4F);
         break;
     case 0x48:
-        ((AAINavigator *)m_pNavigator)->Stop(1);
+        m_pNavigator->Stop(1);
         static_cast<AGhostBehaviour *>(GetBehaviour())->CancelPossession();
         AEnemySchedule::OnTaskFailed(0x48);
         break;
@@ -394,7 +394,6 @@ void *AGhostSchedule::GetScheduleData(TINT a_iSchedule)
 }
 
 TFLOAT AGhostSchedule::StrippedNegOne() { return -1.0f; }
-
 
 TClass AGhostSchedule::ms_oClass("AGhostSchedule", &AEnemySchedule::ms_oClass,
                                   AGhostSchedule::CreateTObject,

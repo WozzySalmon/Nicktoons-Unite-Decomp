@@ -15,7 +15,6 @@
 #include "game/ACollisionModel.h"
 #include "game/ACollisionFunctor.h"
 
-
 // A logging stub: it does nothing, but a function with `...` still saves the
 // argument registers.
 void DebugPrintf(const TCHAR *a_szFormat, ...);
@@ -23,7 +22,6 @@ void DebugPrintf(const TCHAR *a_szFormat, ...);
 // The ray against a set of triangles: the nearest hit distance is stored.
 TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
                   ACollisionHitBlockOwner *a_pHits, ACollisionFunctor *a_pFilter) __asm__("CollideRayWithTriangles__FRC8TVector4T0PfP21ACollisionTriangleSetP17ACollisionFunctor");
-
 
 // Defined at the end, in the original's order.
 template <>

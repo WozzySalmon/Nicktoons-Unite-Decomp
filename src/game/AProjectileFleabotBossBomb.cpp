@@ -75,10 +75,10 @@ void AProjectileFleabotBossBomb::FireFrom(const TVector4 &a_rcPosition, const TV
     ResetLifeTime();
 
     m_fSize = 0.0f;
-    m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect = AParticleManager::ms_pSingleton->StartEffect(
         g_strFleabotbossBall, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffect) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(g_strFleabotbossBall);
+        AParticleEmitter *pObj = m_pEffect->GetEmitter(g_strFleabotbossBall);
         for (TINT i = 0; i <= 1; i++) {
             m_apParticles[i] = pObj->EmitOne();
             if (m_apParticles[i] == TNULL)
@@ -102,11 +102,11 @@ void AProjectileFleabotBossBomb::Launch(const TVector4 &a_rVelocity)
 {
     m_vVelocity = a_rVelocity;
     m_iAttachedToBone = 0;
-    m_pImpactEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pImpactEffect = AParticleManager::ms_pSingleton->StartEffect(
         g_strFleabotbossBallTrail, m_vPosition, TVector4::VEC_NEGY, TTRUE);
     m_fSize = 1.0f;
     if (m_pEffect)
-        m_fSize = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(g_strFleabotbossBall)->m_pData->m_pType->m_afSize[1];
+        m_fSize = m_pEffect->GetEmitter(g_strFleabotbossBall)->m_pData->m_pType->m_afSize[1];
 
     for (TINT i = 0; i <= 1; i++) {
         if (m_apParticles[i])
@@ -160,7 +160,7 @@ void AProjectileFleabotBossBomb::Update(TFLOAT a_fDeltaTime)
         TFLOAT fMax = 1.0f;
         m_fSize += a_fDeltaTime;
         if (m_pEffect)
-            fMax = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(g_strFleabotbossBall)->m_pData->m_pType->m_afSize[1];
+            fMax = m_pEffect->GetEmitter(g_strFleabotbossBall)->m_pData->m_pType->m_afSize[1];
         if (fMax < m_fSize)
             m_fSize = fMax;
 
@@ -213,7 +213,7 @@ void AProjectileFleabotBossBomb::Update(TFLOAT a_fDeltaTime)
 
             AParticleManager::ms_pSingleton->StartEffect(g_strFleabotbossExplosionSparks, vSound, TVector4::VEC_NEGY, TTRUE);
 
-            ACollisionHitListIterator oIt(0, (ACollisionHitList *)TNULL);
+            ACollisionHitListIterator oIt(0, TNULL);
             oIt = oHits.Begin();
             while (oIt != oHits.End()) {
                 ACollisionHitRecord &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];

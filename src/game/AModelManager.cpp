@@ -11,7 +11,6 @@
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 
-
 typedef AModelManager::ModelMap ModelMap;
 
 AModelManager::AModelManager()
@@ -85,7 +84,7 @@ void AModelManager::DestroyInstance(AModelInstance *a_pModel)
 void AModelManager::UnloadAll()
 {
     while (!m_oActive.IsEmpty()) {
-        JobNode *pNode = static_cast<JobNode *>(m_oActive.PopBack());
+        JobNode *pNode = m_oActive.PopBack();
         while (!pNode->m_oJob.IsFinished())
             ;
         delete pNode;
@@ -188,7 +187,7 @@ AModel *AModelManager::LoadModelAsync(const TString8 &a_rName, const TString8 &a
     m_oModels.Insert(oFile, pEntry);
     if (m_oFree.IsEmpty())
         m_oFree.PushBack(new JobNode);
-    JobNode *pNode = static_cast<JobNode *>(m_oFree.PopBack());
+    JobNode *pNode = m_oFree.PopBack();
     TTRB *pTRB = new TTRB;
     if (a_fnAlloc != TNULL)
         pTRB->SetMemoryFunctions(a_fnAlloc, a_fnDealloc, TNULL);

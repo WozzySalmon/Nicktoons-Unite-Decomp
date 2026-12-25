@@ -227,7 +227,7 @@ void APropSeesaw::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 
         T2SList<SNode>::Iterator itEnd(m_oList1A0.List()->End());
         SNode *pNode = TNULL;
         for (; it != itEnd; it++) {
-            if (static_cast<TObject *>(it->m_pEntity) == &a_rObject) {
+            if (it->m_pEntity == &a_rObject) {
                 pNode = it;
                 break;
             }
@@ -350,7 +350,7 @@ TVector4 APropSeesaw::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent 
 {
     if (a_rcVec.y <= 0.0f)
         return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
-    ANTWorldEntity *pEntity = (ANTWorldEntity *)a_pMotor->m_pOwner;
+    ANTWorldEntity *pEntity = a_pMotor->m_pOwner;
     const TVector4 &rTranslation = pEntity->m_vTranslation;
     TMatrix44 oInverse;
     oInverse.InvertOrthogonal(GetTransform());

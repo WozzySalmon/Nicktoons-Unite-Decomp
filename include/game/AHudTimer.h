@@ -8,7 +8,6 @@ class T2GUIFont;
 // The 0x68-byte object embedded in ASSeqState at 0xD0: a GUI element that owns
 // the chapter title (AHudTimer::CreateText) and a fading overlay.
 class T2GUITextBox;
-class T2GUITextBox;
 class AHudTimer : public T2GUIElement {
 public:
     AHudTimer();

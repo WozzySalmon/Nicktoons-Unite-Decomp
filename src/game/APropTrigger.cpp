@@ -20,7 +20,7 @@ APropTrigger::APropTrigger()
     , m_bTriggerOnce(TFALSE)
     , m_oClasses(&g_oGlobalAllocator, 8, 8)
 {
-    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
+    m_pCollision = new ACollisionObject(this, 0);
     SetMatrix(TMatrix44::IDENTITY);
 }
 

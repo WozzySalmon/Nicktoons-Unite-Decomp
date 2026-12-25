@@ -306,7 +306,7 @@ void ASSeqController::FindActors()
 {
     for (TINT i = 0; i < m_iNumActors; i++) {
         if (i >= m_iFirstActor && i <= m_iLastActor) {
-            SetActor(i, static_cast<ANTWorldEntity *>(ACameraController::ms_pSingleton), 0);
+            SetActor(i, ACameraController::ms_pSingleton, 0);
         } else if (i == 0) {
             SetActor(i, TNULL, 0);
         } else {
@@ -338,7 +338,7 @@ void ASSeqController::LoadList(const TCHAR *a_szFileName)
     PProperties *pActors = oProperties.GetPropertiesNamed(s_strASSeqControllerActorList.m_oString);
     TINT iIndex = 0;
     for (TQList<PProperty>::Iterator it = pActors->m_llProperties.Begin(),
-                                     itEnd = (PProperty *)pActors->m_llProperties.End();
+                                     itEnd = pActors->m_llProperties.End();
          it != itEnd; ++it, iIndex++) {
         TPString8 oId;
         TPString8 oMesh;

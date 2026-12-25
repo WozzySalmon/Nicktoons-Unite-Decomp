@@ -164,7 +164,6 @@ public:
     TGenericListener m_oListener;           // 0x664
 };
 
-
 typedef TINT TUnk48Offset;
 
 #endif

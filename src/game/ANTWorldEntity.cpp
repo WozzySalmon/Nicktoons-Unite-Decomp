@@ -162,7 +162,7 @@ void ANTWorldEntity::ProcessParams(AEntityParams *a_pProperties)
     }
     TPString8 strActorID;
     if (a_pProperties->GetString(strActorID, "ActorID") == TTRUE)
-        m_strActorName = *(const TString8 *)strActorID;
+        m_strActorName = *strActorID;
     TBOOL bCameraFade;
     if (a_pProperties->GetIntAsBool(bCameraFade, "CameraFade")) {
         if (bCameraFade)

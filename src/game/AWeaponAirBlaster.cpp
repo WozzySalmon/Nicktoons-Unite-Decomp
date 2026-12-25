@@ -106,7 +106,7 @@ void AWeaponAirBlaster::StartCharge()
     }
     m_pSphereModel->SetVisible(1);
     m_pGlowModel->SetVisible(1);
-    m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect = AParticleManager::ms_pSingleton->StartEffect(
         g_strAirBlastGround, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (m_pEffect) {
         AParticleEmitter *pObjects = m_pEffect->GetEmitter(g_strAirBlastGround);

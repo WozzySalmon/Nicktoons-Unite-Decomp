@@ -7,7 +7,6 @@ class AAnimationBreakpoint;
 
 #include "game/AEnemy.h"
 
-class AAnimationBreakpoint;
 class AAnimationBreakpointFrame;
 class TClass;
 class AProjectileGruntBomb;

@@ -222,5 +222,4 @@ public:
     TUINT8 m_aUnk364[0xC]; // 0x364..0x36F
 };
 
-
 #endif

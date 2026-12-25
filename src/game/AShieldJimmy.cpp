@@ -19,7 +19,6 @@
 extern TPString8 g_strFxJnshield;
 extern TPString8 g_strShieldBreakJimmy;
 
-
 TDEFINE_CLASS_NORUNTIME(AShieldJimmy, AShield, 0x10000, 1);
 
 AShieldJimmy::AShieldJimmy(void *a_pOwner, TFLOAT a_fSize)

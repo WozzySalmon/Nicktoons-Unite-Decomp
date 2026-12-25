@@ -11,7 +11,7 @@ TDEFINE_CLASS(ACalamitousCollisionEntity, ANTWorldEntity, 0x10000, 16);
 
 ACalamitousCollisionEntity::ACalamitousCollisionEntity()
 {
-    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), g_uiSolidCollisionFlags);
+    m_pCollision = new ACollisionObject(this, g_uiSolidCollisionFlags);
 
     TVector4 oVector(3.5f, 10.0f, 3.0f, 1.0f);
     ACalamitousCollisionEntity::SetHalfSize(oVector);

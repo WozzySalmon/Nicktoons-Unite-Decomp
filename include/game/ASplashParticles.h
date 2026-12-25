@@ -17,7 +17,6 @@
 // back they go to a pool shared by every table of the same element type, and
 // new blocks come from there.
 
-
 // The class of this unit (constructor ASplashParticles::ASplashParticles, vtable
 // _vt.16ASplashParticles, 28 slots; "splash_particles"), 0x120 bytes.
 class ASplashParticles : public APagedParticles {

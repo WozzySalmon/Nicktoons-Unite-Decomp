@@ -43,7 +43,6 @@ ACrockerBehaviour::~ACrockerBehaviour()
     }
 }
 
-
 TClass ACrockerBehaviour::ms_oClass("ACrockerBehaviour", &AEnemyBehaviour::ms_oClass,
                                     ACrockerBehaviour::CreateTObject,
                                     ACrockerBehaviour::CreateTObjectInPlace,

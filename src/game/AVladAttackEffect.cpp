@@ -8,7 +8,6 @@
 #include "toshi/TString8.h"
 #include "toshi/TRandom.h"
 
-
 AVladAttackEffect::~AVladAttackEffect()
 {
     if (m_oGlowAdd != TNULL) {

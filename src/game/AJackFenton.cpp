@@ -28,7 +28,6 @@
 
 extern TPString8 g_strJackfenton;
 
-
 extern TPString8 g_strFentonpunch1;
 
 extern TPString8 g_strFentonpunch2;
@@ -57,11 +56,11 @@ AJackFenton::AJackFenton()
     : AEnemy(g_strJackfenton), m_iGloveState(0),
       m_oGloveScroll1(0.0f, 1.5f), m_oGloveScroll2(0.0f, 1.5f)
 {
-    static_cast<ANTCharEntity *>(this)->CreateBaseComponents();
-    static_cast<ANTCharEntity *>(this)->CreateAIComponents();
-    static_cast<ANTWorldEntity *>(this)->ResetComponents();
-    static_cast<ANTCharEntity *>(this)->SetPlayerControlled(0);
-    static_cast<ANTCharEntity *>(this)->ANTCharEntity::SetHalfSize(TVector4(0.5f, 1.0f, 0.5f, 1.0f));
+    CreateBaseComponents();
+    CreateAIComponents();
+    ResetComponents();
+    SetPlayerControlled(0);
+    ANTCharEntity::SetHalfSize(TVector4(0.5f, 1.0f, 0.5f, 1.0f));
 
     AAIPathFinder *pPath = FindComponent<AAIPathFinder>();
     ANTWorldEntity *pEntity = this;
@@ -264,7 +263,7 @@ void AJackFenton::PossessedAttack()
 
 void AJackFenton::PossessedChargeAttack(TINT a_iPressed)
 {
-    static_cast<AEnemy *>(this)->PossessedAttack();
+    PossessedAttack();
 }
 
 void AJackFenton::PlayStateAnimation(TINT a_iState)
@@ -336,11 +335,11 @@ void AJackFenton::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pP
         ANTCharEntity *pChar = this;
         pChar->m_fSpeed = 1.0f;
         pChar->m_fMoveSpeed = 1.0f;
-        static_cast<ANTWorldEntity *>(this)->SetState(2, -1.0f);
+        SetState(2, -1.0f);
         AEnemy::HandleMessage(pArg, 0x8C, pOut);
         return;
     }
-    if (static_cast<ANTCharEntity *>(this)->m_iPossessed != 0)
+    if (m_iPossessed != 0)
         AEnemy::HandleMessage(pArg, a_iMessage, pOut);
 }
 
@@ -388,7 +387,7 @@ void AJackFenton::SetFrozen(TINT a_iFrozen)
     ADizzyStars *pEffect = m_pDizzyStars;
     if (pEffect->m_iShown != 0)
         pEffect->Stop();
-    static_cast<ANTWorldEntity *>(this)->SetVisible(a_iFrozen ^ 1);
+    SetVisible(a_iFrozen ^ 1);
 }
 
 // The rest are the original's inline virtual functions: GCC writes them
@@ -401,7 +400,7 @@ inline TBOOL AJackFenton::CanBeLaunched() { return TFALSE; }
 
 inline TINT AJackFenton::CanBeShrunk() { return 0; }
 
-inline TINT AJackFenton::IsKnockedDown() { return static_cast<ANTCharEntity *>(this)->m_iPossessed ^ 1; }
+inline TINT AJackFenton::IsKnockedDown() { return m_iPossessed ^ 1; }
 
 inline void AJackFenton::JumpAwayFrom(const TVector4 &a_rcFrom) {}
 
@@ -415,7 +414,7 @@ inline TINT AJackFenton::IsAttacking()
     return iResult;
 }
 
-inline TBOOL AJackFenton::IsPlayerControlled() { return static_cast<ANTCharEntity *>(this)->m_iPossessed; }
+inline TBOOL AJackFenton::IsPlayerControlled() { return m_iPossessed; }
 
 inline TFLOAT AJackFenton::GetChargeTime() { return 0.1f; }
 

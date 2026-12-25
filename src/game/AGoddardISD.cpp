@@ -79,7 +79,7 @@ AGoddardISD::AGoddardISD()
         SetHalfSize(vColour);
     }
     {
-        ANTCharEntity *pThis = static_cast<ANTCharEntity *>(this);
+        ANTCharEntity *pThis = this;
         pThis->m_fSpeed = g_pGoddardISDData->m_pTuning->m_afUnk04[1];
         pThis->m_fMoveSpeed = g_pGoddardISDData->m_pTuning->m_afUnk04[2];
     }
@@ -88,7 +88,7 @@ AGoddardISD::AGoddardISD()
 
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
 
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTCharEntity *pChar = this;
     m_iHealth = pChar->m_iMaxHealth = g_pGoddardISDData->m_pTuning->m_iUnk00;
 
     m_iBone408 = GetAnimatable()->GetModelRef()->GetBone(TString8("ch_slow_missile"));
@@ -99,7 +99,7 @@ AGoddardISD::AGoddardISD()
 
     m_pModel4F0 = new ANTWorldEntityAnimated(s_strGoddardImmShield.m_oString);
     SetImmuneShield(0);
-    AShadowManager::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(this, 0.85f);
 }
 
 AGoddardISD::~AGoddardISD()
@@ -376,10 +376,10 @@ void AGoddardISD::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pP
         if ((fAngle >= -g_fHalfPi && fAngle <= g_fHalfPi) || IsResized() != 0) {
             StopBeam();
             AEnemy::HandleMessage(a_pSender, a_iMessage, a_pPosition);
-            AGlowManager::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(this));
+            AGlowManager::ms_pSingleton->StartStunRing(this);
         }
     } else {
-        AGlowManager::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(this));
+        AGlowManager::ms_pSingleton->StartStunRing(this);
     }
 }
 
@@ -391,7 +391,6 @@ void AGoddardISD::SetImmuneShield(TINT a_iImmune)
         m_pModel4F0->SetInHash(a_iImmune);
     }
 }
-
 
 void AGoddardISD::PossessedAttack()
 {

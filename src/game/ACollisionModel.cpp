@@ -39,7 +39,6 @@ void Unk7F246870(void *a_pThis, TINT a_iFlags) __asm__("fn_7F246870");
 void Unk7F24F49C(void *a_pThis, TINT a_iFlags) __asm__("fn_7F24F49C");
 void Unk7F254618(void *a_pThis, TINT a_iFlags) __asm__("fn_7F254618");
 
-
 // A collision mesh section: its two members are classes of the collision
 // library.
 void Unk7F251F1C(void *a_pThis, TINT a_iFlags) __asm__("fn_7F251F1C");
@@ -194,7 +193,6 @@ TUnk7F066A50HitVector::Iterator TUnk7F066A50HitVector::InsertBefore(Iterator a_i
 
 void Unk7F2546E8(void *a_pQuery, TFLOAT *a_pRay, OpcodeModel *a_pMesh, TMatrix44 *a_pMatrix, TINT *a_pOut) __asm__("fn_7F2546E8");
 
-
 // Defined at the end, in the original's order.
 template <>
 ACollisionHitBlock *&TStack<ACollisionHitBlock *, 0x80>::AtUnsafe(TINT a_iIndex);
@@ -202,7 +200,6 @@ ACollisionHitBlock *&TStack<ACollisionHitBlock *, 0x80>::AtUnsafe(TINT a_iIndex)
 // The three axes, for the side of the box a sweep hit.
 extern const TVector4 *const s_apAxes[3];
 extern const TFLOAT g_fEpsilon;
-
 
 // The ray against a set of triangles: the nearest hit distance is stored.
 TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,

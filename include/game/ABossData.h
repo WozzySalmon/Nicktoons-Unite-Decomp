@@ -170,5 +170,4 @@ struct ABossData {
     ABossEffectTuning *m_pEffects; // 0x10: the aiming values read by the pulse grenade
 };
 
-
 #endif

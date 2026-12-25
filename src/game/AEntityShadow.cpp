@@ -40,7 +40,7 @@ AEntityShadow::AEntityShadow(ANTWorldEntity *a_pOwner, TFLOAT a_fSize)
     m_pParticle = TNULL;
     m_fSize = a_fSize;
     if (g_pEntityShadowEmitter == TNULL) {
-        AParticleSystemGeneric *pSystem = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+        AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
             g_strPooledShadow, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         g_pEntityShadowEmitter = pSystem->GetEmitter(g_strPooledShadow);
     }

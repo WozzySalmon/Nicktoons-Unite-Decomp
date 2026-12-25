@@ -26,7 +26,6 @@
 #include "toshi/TModel.h"
 #include "game/ASkinMaterialHAL.h"
 
-
 extern const TFLOAT g_fEpsilon;
 
 extern TINT g_iSkinPassMatrixReady;
@@ -35,14 +34,11 @@ extern TINT g_iSkinMatrixReady;
 
 extern ALightingData *g_pLightingData;
 
-
 extern TMatrix44 g_mSkinPassModelView;
 
 extern TMatrix44 g_mSkinModelView;
 
-
 extern TMaterial *g_pSkinMaterial;
-
 
 // Mixes two packed colours' channel (shifted right by a_iShift) 255/256 of
 // the way from a_uiFrom to a_uiTo.
@@ -130,7 +126,6 @@ static inline TMaterial *GetMeshMaterial(const Mesh *a_pMesh, const TINT &a_riSt
 // model-view matrix scaled by the instance's scale. Skin meshes take the
 // material the instance picks (0xA8); effects meshes too, blending into a
 // second one's texture (0xAC) by m_fUnkB0.
-
 
 void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
 {

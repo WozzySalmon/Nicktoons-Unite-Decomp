@@ -39,7 +39,7 @@ AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
       m_pCharger(TNULL),
       m_oPulse(1.0f, 0.1f, 30.0f),
       m_iChargeState(0),
-      m_oChargeBurst(g_strIceRing, *(const TINT *)&AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount, 0.0f),
+      m_oChargeBurst(g_strIceRing, AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount, 0.0f),
       m_pChargeEffect(TNULL)
 {
     for (TINT i = 0; i < 2; i++) {
@@ -127,7 +127,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
     if (g_fDebrisLifeTime == m_fLifeTime) {
         m_aSnowflakes[0]->SetVisible(1);
         m_aSnowflakes[1]->SetVisible(1);
-        m_pChargeEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+        m_pChargeEffect = AParticleManager::ms_pSingleton->StartEffect(
             g_strGloveSnowflake, m_vPosition, TVector4::VEC_POSY, TTRUE);
     }
 

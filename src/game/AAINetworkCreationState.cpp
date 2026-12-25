@@ -30,7 +30,6 @@
 #include "toshi/TUtil.h"
 #include "toshi/TVector2.h"
 
-
 TDEFINE_CLASS(AAINetworkCreationState, AGameState, 0x10000, 16);
 
 TINT AAINetworkCreationState::ms_iNumInstances = 0;

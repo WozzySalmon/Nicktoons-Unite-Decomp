@@ -28,7 +28,6 @@ static TGXMatrix s_aFXNormalMatrices[0x500];
 
 extern TINT g_iFXFogEnabled;
 
-
 extern TFLOAT g_fMinAlphaFX;
 
 TDEFINE_CLASS(AFXShaderHAL, AFXShader, 0x10000, 16);
@@ -353,7 +352,7 @@ TBOOL AFXMeshHAL::Render()
     if (g_fMinAlphaFX >= pContext->m_fAlphaBlend)
         return TTRUE;
 
-    TRegMaterial *pReg = (TRegMaterial *)m_pMaterial->m_pRegMaterial;
+    TRegMaterial *pReg = m_pMaterial->m_pRegMaterial;
     TRenderPacket *pPacket = pReg->AddRenderPacket(this);
     pPacket->SetModelViewMatrix(pContext->m_oModelViewMatrix);
     pPacket->m_uiSkeletonInstance = (TUINT32)pContext->m_pCurrentSkeletonInstance;

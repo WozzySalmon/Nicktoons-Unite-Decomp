@@ -24,7 +24,6 @@
 
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
-
 // The picture-name table in this unit's .sdata: the first two words are
 // empty in the original. Three words are used so GCC puts each in .sdata.
 static const TCHAR *s_pszUnk0 = TNULL;

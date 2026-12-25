@@ -273,7 +273,7 @@ void AProjectileCrockerPowerDrain::HitPlayersNearby()
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&APlayerEntity::ms_oClass)) {
             ANTWorldEntity *pEntity = apFound[i].m_pEntity;
-            AMotorComponent *pMotor = (AMotorComponent *)pEntity->m_oComponents.m_pMotor;
+            AMotorComponent *pMotor = pEntity->m_oComponents.m_pMotor;
             if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround())
                 pEntity->HandleMessage(static_cast<TObject *>(m_pOwner), 0x5B, &m_vPosition);
         }

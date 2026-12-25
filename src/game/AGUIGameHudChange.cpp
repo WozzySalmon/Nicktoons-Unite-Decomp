@@ -54,7 +54,7 @@ inline void AGUIGameHudChange::Throw()
 {
     // Notify this event's listeners (the next listener is read before the
     // callback, as in TGlobalEmitter<T>::Throw), then the catch-all ones.
-    AThrowableEvent *pBase = static_cast<AThrowableEvent *>(this);
+    AThrowableEvent *pBase = this;
     AGUIGameHudChange *pEvent = static_cast<AGUIGameHudChange *>(pBase);
     typedef TGenericGlobalListener<AGUIGameHudChange> Listener;
     typedef TQList<Listener>::TNode Node;

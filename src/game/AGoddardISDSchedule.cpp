@@ -12,10 +12,9 @@ static const TINT s_aiGoddardTasks[9] = {
     4, 0x16, 0x17, 0x10, 9, 0xA, 0xB, 0x13, 0x14,
 };
 
-
 TClass *AGoddardISDSchedule::GetClass() const { return &ms_oClass; }
-TObject *AGoddardISDSchedule::CreateTObject() { return (TObject *)new AGoddardISDSchedule(); }
-TObject *AGoddardISDSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGoddardISDSchedule(); }
+TObject *AGoddardISDSchedule::CreateTObject() { return new AGoddardISDSchedule(); }
+TObject *AGoddardISDSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AGoddardISDSchedule(); }
 
 AGoddardISDSchedule::AGoddardISDSchedule()
 {
@@ -105,7 +104,7 @@ void AGoddardISDSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
     }
     case 0x10: {
         AGoddardISD *pEnemy = m_pOwner
-            ? static_cast<AGoddardISD *>(static_cast<ANTCharEntity *>(m_pOwner))
+            ? static_cast<AGoddardISD *>(m_pOwner)
             : TNULL;
         pEnemy->NotifyRemoved();
         break;

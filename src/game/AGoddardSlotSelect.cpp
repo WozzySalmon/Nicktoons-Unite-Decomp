@@ -15,7 +15,6 @@
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ATextFormat.h"
 
-
 TDEFINE_CLASS(AGoddardSlotSelect, ANTGameState, 0, 4);
 
 AGoddardSlotSelect::AGoddardSlotSelect()

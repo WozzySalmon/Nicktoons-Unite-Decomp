@@ -91,9 +91,6 @@ static AVibrationPattern s_aVibrationPatterns[10] = {
 
 void RunScript(TINT a_i0, TINT a_i1);
 
-
-
-
 AVibrationManager::AVibrationManager()
 {
     AVibrationEffect *p = m_aEntries.GetArray();
@@ -161,7 +158,7 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
                     TVibrator *pMap = pInput->GetVibrator(pDevice);
                     if (pMap != TNULL && m_iDisabled == 0) {
                         AVibrationEffect *p = &pEntries[iIndex];
-                        reinterpret_cast<TVibrator *>(pMap)->RunScript(
+                        pMap->RunScript(
                             (TInputGCDeviceController::MotorCommand *)p->m_pSounds, p->m_iNumSounds);
                     }
                 }

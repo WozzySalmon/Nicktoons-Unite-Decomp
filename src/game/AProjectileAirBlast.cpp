@@ -23,9 +23,7 @@ extern TPString8 g_strAirPuffMoving;
 
 extern TPString8 g_strAirPuffMovingBig;
 
-
 extern TINT g_uiProjectileHitMask;
-
 
 TDEFINE_CLASS(AProjectileAirBlast, AProjectile, 0x10000, 16);
 
@@ -37,9 +35,9 @@ AProjectileAirBlast::AProjectileAirBlast()
     m_fTimeLeft = -1.0f;
     void *pFound = pUnk->FindType(&g_strJimmyWpncone);
     if (pFound == TNULL) {
-        m_pAnimatable = (AAnimatableObject *)pUnk->CreateObjectFromModel("jimmy_wpncone", 0, 0);
+        m_pAnimatable = pUnk->CreateObjectFromModel("jimmy_wpncone", 0, 0);
     } else {
-        m_pAnimatable = (AAnimatableObject *)pUnk->CreateObjectFromType(pFound, 0, 0);
+        m_pAnimatable = pUnk->CreateObjectFromType(pFound, 0, 0);
     }
 
     {

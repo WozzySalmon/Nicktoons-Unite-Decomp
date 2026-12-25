@@ -12,7 +12,6 @@
 #include "toshi/TKernelInterface.h"
 #include "toshi/TMath.h"
 
-
 template <class T>
 static inline const T &AnimMax(const T &a_rA, const T &a_rB)
 {

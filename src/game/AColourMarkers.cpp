@@ -174,6 +174,5 @@ void AColourMarkers::ShowFor(ANTWorldEntity *a_pEntity, TINT a_iOn)
     }
 }
 
-
 // Stand-in for the constant of a function stripped from the retail build.
 static TSTRIPPED TFLOAT AColourMarkers_StrippedMinusOne() { return -1.0f; }

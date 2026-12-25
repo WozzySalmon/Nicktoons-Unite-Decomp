@@ -75,7 +75,7 @@ void AProjectileAirBlastVortex::StartAt(const TMatrix44 &a_rcTransform)
     m_iStage = 0;
     m_oWander.Reset();
 
-    AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
         g_strAirVortex, m_vPosition, a_rcTransform.AsBasisVector4(BASISVECTOR_RIGHT), 1);
     m_pEffect = pEffect ? pEffect->GetEmitter(g_strAirVortex) : TNULL;
 

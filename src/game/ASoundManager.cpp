@@ -52,7 +52,6 @@ void fn_7F2D7C44(TFLOAT);
 
 TDEFINE_CLASS(ASoundManager, TTask, 0x10000, 16);
 
-
 // FMOD's memory statistics (current and highest use).
 extern "C" void fn_7F2D4DA8(TUINT *a_pCurrent, TUINT *a_pMax);
 
@@ -431,7 +430,7 @@ void ASoundManager::LoadSoundBank(TTRB *a_pTRB)
                         TPString8 strBank = TPString8::Create(pPool, pBanks->m_pValues[n].GetString(), TNULL);
                         ASoundBank *pBank = ASoundBank::Find(strBank);
                         if (pBank == TNULL)
-                            pBank = ASoundBank::LoadBank(*(const TString8 *)strBank, 0);
+                            pBank = ASoundBank::LoadBank(*strBank, 0);
                         if (pBank != TNULL) {
                             oSample.m_pBank = pBank;
                             TPString8 strWave = TPString8::Create(pPool, pWaves->m_pValues[n].GetString(), TNULL);

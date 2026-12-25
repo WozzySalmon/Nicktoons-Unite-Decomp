@@ -67,8 +67,6 @@
 #include "toshi/TMathFunctions.h"
 #include "game/AT2TextureNode.h"
 
-
-
 extern const TFLOAT g_fTwoPi;
 
 void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT);

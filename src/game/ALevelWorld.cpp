@@ -58,7 +58,6 @@
 #include "game/ACharacterHudElement.h"
 #include "game/AT2TextureNode.h"
 
-
 extern const TFLOAT g_fEpsilon;
 
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
@@ -107,7 +106,6 @@ static TPString8Static s_strMulticam("multicam");
 // The save-load unit's file reader (game/SaveLoad.cpp; its name lists four
 // arguments, the code reads five).
 
-
 // Loads the global TRB and its symbol (LoadTRB, game/ATRBLoad.cpp).
 void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName);
 
@@ -121,7 +119,6 @@ extern TINT g_iUseCutsceneModels;
 
 // Clears the global TRB and its symbol (UnloadTRB, game/ATRBLoad.cpp).
 void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol);
-
 
 // The skin textures of the two phase materials: the names of three textures
 // for each slot.
@@ -162,19 +159,19 @@ void ALevelWorld::CreatePlayers()
     T2SList<ANTWorldEntity>::Iterator it = pManager->m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = pManager->m_oEntities.End();
     for (; it != end; it++) {
-        if (((ANTWorldEntity *)it)->IsA(&AJimmy::ms_oClass) == TTRUE) {
+        if (it->IsA(&AJimmy::ms_oClass) == TTRUE) {
             pJimmy = (APlayerEntity *)(ANTWorldEntity *)it;
             continue;
         }
-        if (((ANTWorldEntity *)it)->IsA(&ATimmy::ms_oClass) == TTRUE) {
+        if (it->IsA(&ATimmy::ms_oClass) == TTRUE) {
             pTimmy = (APlayerEntity *)(ANTWorldEntity *)it;
             continue;
         }
-        if (((ANTWorldEntity *)it)->IsA(&ABob::ms_oClass) == TTRUE) {
+        if (it->IsA(&ABob::ms_oClass) == TTRUE) {
             pBob = (APlayerEntity *)(ANTWorldEntity *)it;
             continue;
         }
-        if (((ANTWorldEntity *)it)->IsA(&ADanny::ms_oClass) == TTRUE) {
+        if (it->IsA(&ADanny::ms_oClass) == TTRUE) {
             pDanny = (APlayerEntity *)(ANTWorldEntity *)it;
         }
     }
@@ -203,20 +200,20 @@ void ALevelWorld::CreatePlayers()
     TVector2 oPosJimmy(pHud->m_fJimmyX, pHud->m_fJimmyY);
     TVector2 oSizeJimmy(pHud->m_fJimmyNameX, pHud->m_fJimmyNameY);
     pJimmy->CreateHUD(oPosJimmy, oSizeJimmy, pHud->m_fHudWidth, pHud->m_fHudHeight, pHud->m_fJimmyAngle, 8, 8, 1);
-    ((ACharacterHudElement *)pJimmy->m_pHudElement)->SetWeaponAttachment(7, 7);
-    ((ACharacterHudElement *)pJimmy->m_pHudElement)->SetWeaponScale(pHud->m_fJimmyScale);
+    pJimmy->m_pHudElement->SetWeaponAttachment(7, 7);
+    pJimmy->m_pHudElement->SetWeaponScale(pHud->m_fJimmyScale);
     TVector2 oPosTimmy(pHud->m_fTimmyX, pHud->m_fTimmyY);
     TVector2 oSizeTimmy(pHud->m_fTimmyNameX, pHud->m_fTimmyNameY);
     pTimmy->CreateHUD(oPosTimmy, oSizeTimmy, pHud->m_fHudWidth, pHud->m_fHudHeight, pHud->m_fTimmyAngle, 2, 2, 0);
-    ((ACharacterHudElement *)pTimmy->m_pHudElement)->SetWeaponScale(pHud->m_fTimmyScale);
+    pTimmy->m_pHudElement->SetWeaponScale(pHud->m_fTimmyScale);
     TVector2 oPosDanny(pHud->m_fDannyX, pHud->m_fDannyY);
     TVector2 oSizeDanny(pHud->m_fDannyNameX, pHud->m_fDannyNameY);
     pDanny->CreateHUD(oPosDanny, oSizeDanny, pHud->m_fHudWidth, pHud->m_fHudHeight, pHud->m_fDannyAngle, 7, 7, 0);
-    ((ACharacterHudElement *)pDanny->m_pHudElement)->SetWeaponScale(pHud->m_fDannyScale);
+    pDanny->m_pHudElement->SetWeaponScale(pHud->m_fDannyScale);
     TVector2 oPosBob(pHud->m_fBobX, pHud->m_fBobY);
     TVector2 oSizeBob(pHud->m_fBobNameX, pHud->m_fBobNameY);
     pBob->CreateHUD(oPosBob, oSizeBob, pHud->m_fHudWidth, pHud->m_fHudHeight, pHud->m_fBobAngle, 5, 5, 1);
-    ((ACharacterHudElement *)pBob->m_pHudElement)->SetWeaponScale(pHud->m_fBobScale);
+    pBob->m_pHudElement->SetWeaponScale(pHud->m_fBobScale);
     pJimmy->SetHumanControlled(0);
     pBob->SetHumanControlled(0);
     pDanny->SetHumanControlled(0);
@@ -350,7 +347,7 @@ TBOOL ALevelWorld::LoadLevelInfo(const TString8 &a_rcFileName)
 void ALevelWorld::LoadCameras(const PProperties *a_pCameras)
 {
     TQList<PProperty>::Iterator it = a_pCameras->m_llProperties.Begin();
-    TQList<PProperty>::Iterator itEnd = (PProperty *)a_pCameras->m_llProperties.End();
+    TQList<PProperty>::Iterator itEnd = a_pCameras->m_llProperties.End();
     for (TINT i = 0; it != itEnd; ++it, i++) {
         const PProperties *pProperties = it->GetValue().GetProperties();
         TVector4 vTarget;
@@ -399,7 +396,7 @@ void ALevelWorld::LoadCameras(const PProperties *a_pCameras)
 void ALevelWorld::LoadRegions(const PProperties *a_pRegions)
 {
     TQList<PProperty>::Iterator it = a_pRegions->m_llProperties.Begin();
-    TQList<PProperty>::Iterator itEnd = (PProperty *)a_pRegions->m_llProperties.End();
+    TQList<PProperty>::Iterator itEnd = a_pRegions->m_llProperties.End();
     for (TINT i = 0; it != itEnd; ++it, i++) {
         const PProperties *pProperties = it->GetValue().GetProperties();
         // DEADLOCAL: 32 bytes of the original's frame that no instruction

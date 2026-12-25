@@ -56,7 +56,7 @@ TBOOL TPile::RawIsInside(void *a_pRaw)
 {
     Block *pBlock = m_pBlocksHead;
     while (pBlock != TNULL) {
-        if (a_pRaw > (void *)pBlock && a_pRaw < (TCHAR *)pBlock + m_iBlockSize)
+        if (a_pRaw > pBlock && a_pRaw < (TCHAR *)pBlock + m_iBlockSize)
             return TTRUE;
         pBlock = pBlock->m_pNext;
     }

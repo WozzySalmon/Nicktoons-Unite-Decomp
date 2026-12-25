@@ -98,7 +98,7 @@ void AFleabotBossSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
         pEnemy->NotifyRemoved();
         if (m_iSequencePushed == 0) {
             AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
-            ASSeqState *pState = new ASSeqState(*static_cast<const TString8 *>(s_strL13CS2.m_oString), 1);
+            ASSeqState *pState = new ASSeqState(*s_strL13CS2.m_oString, 1);
             pSingleton->PushState(pState);
             m_iSequencePushed = 1;
         }
@@ -149,7 +149,7 @@ void AFleabotBossSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
     case 0x8C: {
         // As in OnTaskFinished: a cast adds a null check.
         AFleabotBoss *pBoss = (AFleabotBoss *)((TUINT8 *)pThis->m_pOwner - 0x10);
-        if (pBoss->m_iStateAnimationPlaying == 0 && ((ANTWorldEntity *)pThis->m_pOwner)->GetState() == 0x63)
+        if (pBoss->m_iStateAnimationPlaying == 0 && pThis->m_pOwner->GetState() == 0x63)
             pThis->OnTaskFinished(a_iTask, 0);
         if (pThis->IsTaskTimeUp())
             pThis->OnTaskFinished(a_iTask, 0);

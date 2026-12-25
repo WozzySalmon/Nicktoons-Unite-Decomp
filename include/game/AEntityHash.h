@@ -46,7 +46,6 @@ inline AEntityHashResult &AEntityHashResultAt(AEntityHashResult *a_pResults, TUI
     return *(AEntityHashResult *)(a_uiIndex * sizeof(AEntityHashResult) + (TUINT)a_pResults);
 }
 
-
 template <class T>
 class AEntityHashSingleton {
 protected:

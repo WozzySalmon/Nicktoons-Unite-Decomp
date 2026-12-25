@@ -70,7 +70,7 @@ void APlayerInputComponent::OnVisibilityChanged(TBOOL a_bVisible)
 
 void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
 {
-    if (!((TInputDevice *)APlayerManager::ms_pSingleton
+    if (!(APlayerManager::ms_pSingleton
               ->m_apDevices[(TINT)((APlayerEntity *)m_pOwner)->m_iPlayerIndex])
              ->IsEnabled())
         ReleaseAllButtons();
@@ -96,14 +96,14 @@ void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
         if (iState == 0x10)
             fScale = 10.0f;
         if (iState != 0xB && iState != 0x81) {
-            ((AMotorComponent *)m_pMotor)->SetStick(m_vMovement * fScale, a_fDeltaTime);
+            m_pMotor->SetStick(m_vMovement * fScale, a_fDeltaTime);
         }
 
         if (iState == 2 || iState == 0 || iState == 1 || iState == 0xF ||
             (iState == 0x17 && ((APlayerEntity *)m_pOwner)->m_pAnimatable->IsPlayingAnimation(g_strJumpEnd) == 0)) {
             TFLOAT fLimit = (pPlayer->m_fSpeed * pPlayer->m_fSpeedBoost + pPlayer->m_fSpeed) /
                             (pPlayer->m_fMoveSpeed * pPlayer->m_fSpeedBoost + pPlayer->m_fMoveSpeed);
-            if (((AMotorComponent *)m_pMotor)->IsMovementLocked() == 0) {
+            if (m_pMotor->IsMovementLocked() == 0) {
                 if (m_vMovement.Magnitude() > fLimit)
                     pPlayer->SetState(1, -1.0f);
                 else
@@ -196,7 +196,6 @@ TVector2 GetStickAxes(TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad)
     oAxes.y = -a_pEvent->m_pSource->GetAxisFloat(a_iDoodad, 1);
     return oAxes;
 }
-
 
 TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputEvent *a_pEvent)
 {

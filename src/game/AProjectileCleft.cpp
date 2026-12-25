@@ -20,7 +20,6 @@ extern TINT g_uiProjectileHitMask;
 
 TDEFINE_CLASS(AProjectileCleft, AProjectile, 0x10000, 16);
 
-
 AProjectileCleft::AProjectileCleft()
     : AProjectile(0x16)
     , m_pShooter(TNULL)
@@ -138,10 +137,10 @@ void AProjectileCleft::FireFrom(const TVector4 &a_rcPosition, const TVector4 &a_
     m_vLastFireCrack = a_rcPosition;
     m_fTrailTime = 0.0f;
 
-    AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
         g_strCleftguyFragments, a_rcPosition, TVector4::VEC_NEGY, TTRUE);
     if (pEffect != TNULL) {
-        m_pEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strCleftguyFragments);
+        m_pEffect = pEffect->GetEmitter(g_strCleftguyFragments);
         m_fEmitRemainder = 0.0f;
         m_iNextMatrix = 0;
         for (TINT i = 0; i <= 0x13; i++)

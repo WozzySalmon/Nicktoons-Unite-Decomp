@@ -18,7 +18,6 @@ AGUIMenuToggle::AGUIMenuToggle()
     m_iIsHighlighted = 0;
 }
 
-
 AGUIMenuToggle::~AGUIMenuToggle()
 {
     if (m_pTitle) {
@@ -52,7 +51,6 @@ AGUIMenuToggle::~AGUIMenuToggle()
         m_pFrame = TNULL;
     }
 }
-
 
 void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
 {
@@ -137,7 +135,6 @@ void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
     m_pTitle->SetEnabled(TTRUE);
 }
 
-
 void AGUIMenuToggle::Highlight()
 {
     AGUIPictureEntry::Highlight();
@@ -157,7 +154,6 @@ void AGUIMenuToggle::Highlight()
     }
 }
 
-
 void AGUIMenuToggle::Unhighlight()
 {
     AGUIPictureEntry::Unhighlight();
@@ -166,7 +162,6 @@ void AGUIMenuToggle::Unhighlight()
     m_pValue0->Unhighlight();
     m_pValue1->Unhighlight();
 }
-
 
 void AGUIMenuToggle::SetEnabled(TBOOL a_bEnabled)
 {
@@ -182,24 +177,20 @@ void AGUIMenuToggle::SetEnabled(TBOOL a_bEnabled)
     }
 }
 
-
 void AGUIMenuToggle::Render()
 {
     AGUIPictureEntry::Render();
 }
-
 
 TFLOAT AGUIMenuToggle::GetMarginTop()
 {
     return m_fEntryMargin;
 }
 
-
 TFLOAT AGUIMenuToggle::GetMarginBottom()
 {
     return m_fEntryMargin;
 }
-
 
 // The size of the entry is the size of its first element.
 void AGUIMenuToggle::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
@@ -207,12 +198,10 @@ void AGUIMenuToggle::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     m_pFrame->GetDimensions(a_rfWidth, a_rfHeight);
 }
 
-
 void AGUIMenuToggle::UpdateEntry(TFLOAT a_fDeltaTime)
 {
     AGUIPictureEntry::UpdateEntry(a_fDeltaTime);
 }
-
 
 // Inputs 4 and 8 flip the value.
 TINT AGUIMenuToggle::HandleButtons(const TUINT32 *a_puiFlags)
@@ -233,7 +222,6 @@ TINT AGUIMenuToggle::HandleButtons(const TUINT32 *a_puiFlags)
     }
     return AGUIPictureEntry::HandleButtons(a_puiFlags);
 }
-
 
 void AGUIMenuToggle::SetValue(TINT a_iValue, TINT a_iUnk)
 {

@@ -15,7 +15,6 @@
 #include "game/ATimmy.h"
 #include "game/APropValve.h"
 
-
 // The pooled animation name. Its definition is after TDEFINE_CLASS so GCC
 // writes the class name before it in .rodata and in .bss.
 extern TPString8Static s_strAPropValveValveOpen;

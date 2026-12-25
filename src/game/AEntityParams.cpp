@@ -5,7 +5,6 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TPString8Static.h"
 
-
 // The property list's entries: 0x14 bytes each, the name and its length at
 // the start, the type at 8 and the value at 0x10 (a byte at 0x13).
 struct AEntityParamEntry {
@@ -126,7 +125,7 @@ TBOOL AEntityParams::GetValue(TFLOAT &a_rValue, const char *a_pName) const
 
 TBOOL AEntityParams::GetFlag(TINT &a_rValue, const char *a_pName) const
 {
-    return GetIntAsBool((TBOOL &)a_rValue, a_pName);
+    return GetIntAsBool(a_rValue, a_pName);
 }
 
 TBOOL AEntityParams::GetValue(TVector4 &a_rValue, const char *a_pName) const

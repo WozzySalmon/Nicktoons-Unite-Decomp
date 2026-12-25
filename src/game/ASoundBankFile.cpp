@@ -63,7 +63,7 @@ TINT ASoundBankFile::LoadSounds()
     TINT iResult = 0;
     TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     TFileManager *pFileManager = TFileManager::ms_pSingleton;
-    TString8 strFile(*(const TString8 *)m_strPath, TNULL);
+    TString8 strFile(*m_strPath, TNULL);
     strFile.Concat(".");
     strFile.Concat("fsb");
     if (strFile.Find("Music", 0) <= 0) {
@@ -81,7 +81,7 @@ TINT ASoundBankFile::LoadSounds()
     while (fn_7F2D6C28(iFSB) == -2)
         SOUNDBANK_WAIT();
     if (iFSB == 0) {
-        TString8 strAlt(*(const TString8 *)m_strPath, TNULL);
+        TString8 strAlt(*m_strPath, TNULL);
         TINT iPos;
         if ((iPos = strAlt.Find("11", 0)) > 0 || (iPos = strAlt.Find("22", 0)) > 0 || (iPos = strAlt.Find("44", 0)) > 0) {
             TString8 strHead = strAlt.Left(iPos);
@@ -208,10 +208,10 @@ TINT ASoundBankSamples::LoadSounds()
     if (((const TString8 *)m_strExtension)->Length() == 0)
         strExtension = ms_strExtension.m_pBuffer;
     else
-        strExtension = *(const TString8 *)m_strExtension;
+        strExtension = *m_strExtension;
     TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     TFileSystem *pFileSystem = ASoundManager::ms_pFileSystem;
-    TString8 strDirectory(*(const TString8 *)m_strPath, TNULL);
+    TString8 strDirectory(*m_strPath, TNULL);
     {
         TString8 strInternal = pFileSystem->MakeInternalPath(strDirectory);
         strDirectory = strInternal;
@@ -267,11 +267,11 @@ TINT ASoundBankSamples::GetHandle(TINT a_iIndex, TINT a_iUnk)
     if (((const TString8 *)m_strExtension)->Length() == 0)
         strExtension = ms_strExtension.m_pBuffer;
     else
-        strExtension = *(const TString8 *)m_strExtension;
-    TString8 strPath(*(const TString8 *)m_strPath, TNULL);
+        strExtension = *m_strExtension;
+    TString8 strPath(*m_strPath, TNULL);
     if (strPath[strPath.Length() - 1] != 0x5C && strPath[strPath.Length() - 1] != 0x2F)
         strPath.Concat("/");
-    strPath.Concat(*(const TString8 *)rEntry.m_strName);
+    strPath.Concat(*rEntry.m_strName);
     strPath.Concat(".");
     strPath.Concat(strExtension);
     ASoundFileInfo oInfo;
@@ -326,7 +326,7 @@ TINT ASoundBankDir::LoadSounds()
         strExtension = *(const TString8 *)m_strExtension;
     TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     TFileSystem *pFileSystem = ASoundManager::ms_pFileSystem;
-    TString8 strDirectory(*(const TString8 *)m_strPath, TNULL);
+    TString8 strDirectory(*m_strPath, TNULL);
     TINT iCount = 0;
     {
         TString8 strInternal = pFileSystem->MakeInternalPath(strDirectory);
@@ -343,10 +343,10 @@ TINT ASoundBankDir::LoadSounds()
                 TINT iIndex = FindIndex(strKey);
                 if (iIndex != -1) {
                     ASoundBankEntry &rEntry = GetEntry(iIndex);
-                    TString8 strPath(*(const TString8 *)m_strPath, TNULL);
+                    TString8 strPath(*m_strPath, TNULL);
                     if (strPath[strPath.Length() - 1] != 0x5C && strPath[strPath.Length() - 1] != 0x2F)
                         strPath.Concat("/");
-                    strPath.Concat(*(const TString8 *)rEntry.m_strName);
+                    strPath.Concat(*rEntry.m_strName);
                     strPath.Concat(".");
                     strPath.Concat(strExtension);
                     ASoundFileInfo oInfo;

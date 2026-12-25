@@ -100,7 +100,7 @@ void APropTravelator::Tick(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < m_oEntries.Size(); i++) {
         if (IsTouching(m_oEntries.At(i).m_pEntity) == 0) {
             if (m_oEntries.At(i).m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
-                static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor->SetMaxSpeed(m_oEntries.At(i).m_afOldSpeeds[3]);
+                m_oEntries.At(i).m_pEntity->m_oComponents.m_pMotor->SetMaxSpeed(m_oEntries.At(i).m_afOldSpeeds[3]);
                 static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fMoveSpeed = m_oEntries.At(i).m_afOldSpeeds[3];
                 static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fSpeed = m_oEntries.At(i).m_afOldSpeeds[5];
             }
@@ -149,7 +149,7 @@ void APropTravelator::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVect
     oEntry.m_vMoved = TVector4::VEC_ZERO;
     oEntry.m_afOldSpeeds[0] = 0.0f;
     if (oEntry.m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
-        oEntry.m_afOldSpeeds[1] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_oComponents.m_pMotor->GetMaxSpeed();
+        oEntry.m_afOldSpeeds[1] = oEntry.m_pEntity->m_oComponents.m_pMotor->GetMaxSpeed();
         oEntry.m_afOldSpeeds[3] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fMoveSpeed;
         oEntry.m_afOldSpeeds[5] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fSpeed;
         // The largest of the three: each arm compares its own value with
@@ -180,7 +180,7 @@ void APropTravelator::MoveEntities(TFLOAT a_fDeltaTime)
         TVector4 oPosition = m_oEntries.At(i).m_pEntity->m_vTranslation + m_oEntries.At(i).m_vMoved;
 
         if (m_oEntries.At(i).m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
-            AMotorComponent *pMotor = static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor;
+            AMotorComponent *pMotor = m_oEntries.At(i).m_pEntity->m_oComponents.m_pMotor;
             TVector4 oDirection = m_oEntries.At(i).m_vMoved / m_oEntries.At(i).m_fTime;
             pMotor->Push(m_oEntries[i].m_vMoved, m_oEntries[i].m_fTime, -15.0f);
             if (m_oEntries.At(i).m_afOldSpeeds[0] > 0.0f) {

@@ -15,7 +15,6 @@
 #include "toshi/TMath.h"
 #include "game/ADefaultCollisionFlags.h"
 
-
 typedef T2Vector<ATeleportEntry, 8> APropPlayerTeleportList;
 
 template <>
@@ -32,7 +31,7 @@ TDEFINE_CLASS(APropPlayerTeleport, ANTWorldEntity, 0x0, 16);
 APropPlayerTeleport::APropPlayerTeleport()
     : m_vRespawnPoint(TVector4::VEC_ZERO), m_iArmed(1), m_iTriggerOnce(0), m_iForceUnshadow(1), m_fDelay(1.0f)
 {
-    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
+    m_pCollision = new ACollisionObject(this, 0);
 }
 
 APropPlayerTeleport::~APropPlayerTeleport()

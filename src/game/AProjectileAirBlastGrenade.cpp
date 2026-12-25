@@ -27,20 +27,17 @@ extern TINT g_uiProjectileHitMask;
 
 extern const TFLOAT g_fDebrisLifeTime;
 
-
 extern const TFLOAT g_fTwoPi;
-
 
 // The vortex's model matrix, returned by value (the other unit declares the
 // same function with no result, but the caller here supplies r4).
 void GetVortexPosition(AProjectileAirBlastVortex *a_pObject, TVector4 &a_rOut);
 
-
 TDEFINE_CLASS(AProjectileAirBlastGrenade, AProjectile, 0x10000, 16);
 
 AProjectileAirBlastGrenade::AProjectileAirBlastGrenade()
     : AProjectile(9), m_fCountdown(-1.0f), m_pThrower(TNULL), m_iStage(0),
-      m_oEffect(g_strAirRing, *(TINT *)&AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount, 0.0f)
+      m_oEffect(g_strAirRing, AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount, 0.0f)
 {
     m_pVortex = TNULL;
     m_pEffect = TNULL;

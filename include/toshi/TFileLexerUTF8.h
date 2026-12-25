@@ -247,7 +247,6 @@ public:
     void Undef(const TCHAR *a_szDefinition);
     TBOOL IfDef(const TCHAR *a_szDefinition);
 
-
     TBOOL Expect(TokenType a_eType);
     TBOOL Expect(TokenType a_eType, Token &a_rToken);
 
@@ -307,13 +306,11 @@ private:
     TBitField<32> m_oFlags;           // 0xE8
     Emitter m_oEmitter;               // 0xEC
 
-
 };
 
 // Written out of line where the lexer's vtable is; the original linker
 // dropped that copy.
 inline TPString8 &TFileLexerUTF8::Token::GetString() { return *(TPString8 *)&m_uValue.pString; }
-
 
 // GCC writes out-of-line copies of every inline member of a class whose
 // vtable is emitted here; the original linker discarded these, leaving their

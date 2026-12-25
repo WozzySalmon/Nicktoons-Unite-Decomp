@@ -50,7 +50,6 @@ public:
     void Hide();
     void StartExplosion();
 
-
     TINT m_iBombIndex;      // 0x250: the bomb's index, read by the manager
     TINT m_iBombState;      // 0x254: the bomb's state
     TFLOAT m_fFuseTime;    // 0x258: the countdown

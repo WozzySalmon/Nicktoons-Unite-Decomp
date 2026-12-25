@@ -49,7 +49,7 @@ TGUIComponentInfo::~TGUIComponentInfo()
 void TGUIComponentInfo::Clear()
 {
     if (IsLinked() == TTRUE)
-        GetList()->Remove(static_cast<TGUIComponentInfo *>(this));
+        GetList()->Remove(this);
 
     m_strComponentName = TPString8(TNULL);
     m_strComponentLabel = TPString8(TNULL);
@@ -196,7 +196,6 @@ TBOOL TGUIComponent::Deserialise(const PProperties *a_pProperties, TGUIStyle *a_
     return TTRUE;
 }
 
-
 TBOOL TGUIComponent::Serialise(PProperties *a_pProperties, TGUIStyle *a_pStyle)
 {
     TPString8Pool *pPool = TStringPools::GetTPString8Pool();
@@ -316,7 +315,7 @@ void TGUIComponentCache::SetData(const TGUIComponent *a_pComponent, void *a_pDat
 
 void TGUIComponentCache::Invalidate()
 {
-    for (TGUIComponentCache::Data *pNode = m_oList.Begin(); pNode != (TGUIComponentCache::Data *)m_oList.End(); pNode = m_oList.Begin()) {
+    for (TGUIComponentCache::Data *pNode = m_oList.Begin(); pNode != m_oList.End(); pNode = m_oList.Begin()) {
         pNode->pComponent->DestroyCache(pNode->pData);
         pNode->m_pPrev->m_pNext = pNode->m_pNext;
         pNode->m_pNext->m_pPrev = pNode->m_pPrev;
@@ -328,7 +327,7 @@ void TGUIComponentCache::Invalidate()
 
 TGUIComponentCache::Data *TGUIComponentCache::FindData(const TGUIComponent *a_pComponent) const
 {
-    for (Data *pNode = m_oList.Begin(); pNode != (Data *)m_oList.End(); pNode = pNode->Next()) {
+    for (Data *pNode = m_oList.Begin(); pNode != m_oList.End(); pNode = pNode->Next()) {
         if (pNode->pComponent == a_pComponent) {
             return pNode;
         }

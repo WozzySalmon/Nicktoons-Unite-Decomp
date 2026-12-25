@@ -30,12 +30,7 @@ TDEFINE_CLASS(AMultiViewportManager, TObject, 0x10000, 4);
 
 inline const TCHAR *AMultiViewportManager::UnkStripped() { return ""; }
 
-
-
-
-
 static const AAmbientColour s_oAMultiViewportManagerColour = { 0.4f, 0.4f, 0.4f, 0.0f };
-
 
 AMultiViewportManager::AMultiViewportManager()
     : m_iNumViewports(0), m_iCurrentViewport(0)

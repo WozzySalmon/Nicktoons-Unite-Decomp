@@ -11,7 +11,6 @@ inline TBOOL AMilkParticles::IsType(const TString8 &a_rName) { return a_rName.Co
 inline AParticleSystemBase *AMilkParticles::Create() { return new AMilkParticles(); }
 inline TINT AMilkParticles::GetType() { return 10; }
 
-
 AMilkParticles::AMilkParticles() : m_iCurved(0), m_iLastCount(0), m_fUnk1A0(-1.0f), m_oSpawnTimes(4, 10) {}
 
 AMilkParticles::~AMilkParticles() {}
@@ -76,7 +75,6 @@ TBOOL AMilkParticles::Update(TFLOAT a_fDelta)
     m_iLastCount = m_uiCount;
     return bResult;
 }
-
 
 // APagedParticles::Render with the corners moved along the curve.
 void AMilkParticles::Render()

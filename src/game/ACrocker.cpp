@@ -246,11 +246,11 @@ ACrocker::ACrocker()
     m_iRightWandBone = GetModelRef(this)->GetBone(TString8("ch_locator_wandr"));
     m_iPelvisBone = GetModelRef(this)->GetBone(TString8("c_pelvis"));
 
-    m_oWand55C = (AModelInstance *)AModelManager::ms_pSingleton->CreateInstance(TString8("crocker_wand"));
-    m_oWand560 = (AModelInstance *)AModelManager::ms_pSingleton->CreateInstance(TString8("crocker_wand"));
+    m_oWand55C = AModelManager::ms_pSingleton->CreateInstance(TString8("crocker_wand"));
+    m_oWand560 = AModelManager::ms_pSingleton->CreateInstance(TString8("crocker_wand"));
     m_oWand55C->SetVisible(1);
     m_oWand560->SetVisible(1);
-    m_oRecharge564 = (AModelInstance *)AModelManager::ms_pSingleton->CreateInstance(TString8("fx_crockerrecharge"));
+    m_oRecharge564 = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_crockerrecharge"));
     m_oRecharge564->SetVisible(0);
     m_oRecharge564->SetBlendModeAlpha();
     m_oRecharge564->m_iFlags |= 0x10;
@@ -263,7 +263,7 @@ ACrocker::ACrocker()
     pChar->m_iMaxHealth = iHealth;
     m_iHealth = iHealth;
     m_strActorName = "crocker";
-    SetHudElement((AHarvesterWalkBar *)new ACrockerBossBar(static_cast<ANTCharEntity *>(this)));
+    SetHudElement((AHarvesterWalkBar *)new ACrockerBossBar(this));
     AEnemyBoss::Reset(1);
     GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
     m_pBossBar->ShowElement(0);
@@ -341,7 +341,7 @@ void ACrocker::PostCreate()
     for (TINT i = 0; i < m_iNumSpawns; i++) {
         oName.Format("Stage1spawn_0%d", i + 1);
         ANTWorldEntity *pPoint = ANTWorldEntity::FindEntity(
-            TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+            TPString8::Create(TStringPools::GetTPString8Pool(), oName, TNULL));
         m_aavSpawnPoints[0][i] = pPoint->m_vTranslation;
     }
     for (TINT i = 0; i < m_iUnk454; i++) {
@@ -590,8 +590,8 @@ void ACrocker::OnVisibilityChanged(TBOOL a_bOn)
 AAIBehaviour *ACrocker::CreateBehaviour()
 {
     ACrockerBehaviour *pBehaviour = (ACrockerBehaviour *)ACrockerBehaviour::ms_oClass.CreateObject();
-    pBehaviour->SetOwner(static_cast<ANTCharEntity *>(this));
-    pBehaviour->m_pOwner = static_cast<ANTCharEntity *>(this);
+    pBehaviour->SetOwner(this);
+    pBehaviour->m_pOwner = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -600,8 +600,8 @@ AAIBehaviour *ACrocker::CreateBehaviour()
 void ACrocker::CreateSchedule()
 {
     ACrockerSchedule *pSchedule = (ACrockerSchedule *)ACrockerSchedule::ms_oClass.CreateObject();
-    pSchedule->SetOwner(static_cast<ANTCharEntity *>(this));
-    pSchedule->m_pOwner = static_cast<ANTCharEntity *>(this);
+    pSchedule->SetOwner(this);
+    pSchedule->m_pOwner = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
 }
@@ -1329,7 +1329,7 @@ TBOOL ACrocker::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 void ACrocker::MoveToWaypoint()
 {
     TVector4 v;
-    AAIBehaviour *pBehaviour = static_cast<ANTWorldEntity &>(*this).m_oComponents.m_pBehaviour;
+    AAIBehaviour *pBehaviour = (*this).m_oComponents.m_pBehaviour;
     static_cast<ACrockerBehaviour *>(pBehaviour)->GetWaypointPosition(v);
     m_vAimPoint = v;
 }
@@ -1422,7 +1422,7 @@ void ACrocker::SetHoverSound(TBOOL a_bOn)
 {
     if (a_bOn == 1) {
         if (m_iSoundCue == -1)
-            m_iSoundCue = ASoundManager::ms_pSingleton->PlayCue3D(0xA1, *(const TVector3 *)&static_cast<ANTWorldEntity &>(*this).m_vTranslation, -1.0f);
+            m_iSoundCue = ASoundManager::ms_pSingleton->PlayCue3D(0xA1, *(const TVector3 *)&(*this).m_vTranslation, -1.0f);
     } else if (m_iSoundCue != -1) {
         ASoundManager::ms_pSingleton->StopCue(m_iSoundCue);
         m_iSoundCue = -1;

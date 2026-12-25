@@ -91,7 +91,7 @@ void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rcPosition, const TVec
     m_pMissile->SetVisible(1);
 
     {
-        AParticleSystemGeneric *pEffect = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(g_strDdtrooperTrail, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE));
+        AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strDdtrooperTrail, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pEffect) {
             m_pTrail = pEffect->GetEmitter(g_strDdtrooperTrail);
         }
@@ -173,7 +173,7 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
             TFLOAT fDistStep = (TVector4::Distance(m_mStart.GetTranslation(), m_vPosition) - m_fSpiralDistance) / (TFLOAT)iCount;
             for (TINT i = 0; i < iCount; i++) {
                 TFLOAT fScale = 0.25f;
-                AParticle *pParticle = (AParticle *)m_pTrail->EmitOne();
+                AParticle *pParticle = m_pTrail->EmitOne();
                 TFLOAT fSin;
                 TFLOAT fCos;
                 TMath::SinCos(m_fSpiralAngle + m_fSpiralOffset, fSin, fCos);

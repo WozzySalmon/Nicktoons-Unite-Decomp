@@ -17,7 +17,6 @@ APhaseFunctor::APhaseFunctor()
     m_iPhasedOut = 0;
 }
 
-
 static inline TINT GetCharPhase(TObject &a_rObject)
 {
     ANTCharEntity &rChar = static_cast<ANTCharEntity &>(a_rObject);

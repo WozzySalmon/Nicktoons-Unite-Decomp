@@ -27,7 +27,6 @@ class TPString16;
 class TVector4;
 class TQuaternion;
 
-
 // A property's value (OpenBarnyard's PPropertyValue, src/toshi/PPropertyValue.cpp):
 // its type is a TClass, and the value is a word that the type says how to read.
 class PPropertyValue {

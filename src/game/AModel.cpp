@@ -69,7 +69,6 @@
 // The game's running number for these models.
 extern TINT g_iNextModelNumber;
 
-
 extern TINT g_iNextInstanceNumber;
 
 // The name is passed as a TString8 (the original keeps the temporary's

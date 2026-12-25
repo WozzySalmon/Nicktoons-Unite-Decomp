@@ -41,7 +41,7 @@ TBOOL AGorillaSchedule::StartTask(TINT a_iTask)
     case 9:
     case 0xF:
     case 0x99: {
-        AAIBehaviour *pBehaviour = (AAIBehaviour *)m_pBehaviour;
+        AAIBehaviour *pBehaviour = m_pBehaviour;
         return pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iSchedule : -1, iId);
     }
     default:

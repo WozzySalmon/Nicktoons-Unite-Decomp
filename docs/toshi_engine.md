@@ -430,7 +430,7 @@ purpose isn't clear. The middleware units aren't counted.
   class serves several pointers, its names are wrong for all but one: split it.
 - **Globals:** a shared string is `g_str` and its text (`g_strFlame` holds
   `"flame"`), from the table in `game/APooledStrings.cpp`; `g_strPooled...` when
-  a file already has that name. An enemy's data is `g_pPopperData`, after its
+  a file already has that name. An enemy's data is `APopperData::ms_pSingleton`, after its
   file `PopperData.trb`. A name in the symbol list is also the one in the
   source: `s_` for a file's own, `_9AHudData.ms_pSingleton` for a class's. A
   symbol can also be named in `config/GNOE78/config.yml` (its relocation
@@ -442,4 +442,4 @@ purpose isn't clear. The middleware units aren't counted.
   real class when its header can be included.
 - Two files may declare one label with different types; under a real name that
   becomes an error. Give the odd one its own C++ name and keep the label:
-  `extern void *g_pvGruntData __asm__("g_pGruntData");`.
+  `extern void *g_pGruntData __asm__("g_pGruntData");`.

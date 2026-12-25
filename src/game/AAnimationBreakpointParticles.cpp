@@ -50,7 +50,7 @@ void AAnimationBreakpointParticles::Execute(AAnimatableObject *a_pObject, TFLOAT
                 pTarget->GetModelRef()->GetBoneMatrix(iBone, oMatrix);
                 TVector4 vecPosition;
                 vecPosition = *(const TVector4 *)&oMatrix.m_f41;
-                AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+                AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
                     m_strDoubleSided, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 m_pEffect = pEffect;
                 if (pEffect)

@@ -258,7 +258,7 @@ void AMusicManager::Update(TFLOAT a_fDeltaTime)
     } else {
     NextCommand:
         if (!m_oCommands.IsEmpty()) {
-            m_pCommand = static_cast<AMusicCommand *>(m_oCommands.PopFront());
+            m_pCommand = m_oCommands.PopFront();
             m_pCommand->Start();
         }
     }
@@ -313,7 +313,7 @@ void AMusicManager::DeleteCommands()
 {
     T2SList<AMusicCommand> *pList = &m_oCommands;
     while (!pList->IsEmpty()) {
-        AMusicCommand *pCommand = static_cast<AMusicCommand *>(pList->PopFront());
+        AMusicCommand *pCommand = pList->PopFront();
         delete pCommand;
     }
     pList = &m_oHeldCommands;

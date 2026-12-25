@@ -111,7 +111,7 @@ TBOOL AZombieSchedule::StartTask(TINT a_iTask)
         // touches the 16 bytes at 0x8 here; the type and name are guesses.
         TVector4 vUnused;
         TVector4 vGoal = m_pBehaviour->GetWanderPosition(3.5f);
-        return !((AAINavigator *)m_pNavigator)->BuildPath(vGoal, 0, 0.01f, 0);
+        return !m_pNavigator->BuildPath(vGoal, 0, 0.01f, 0);
     }
     case 4: {
         if (m_pManager->GetSchedule() == 0x80) {

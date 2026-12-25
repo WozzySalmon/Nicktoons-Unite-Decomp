@@ -14,17 +14,12 @@
 #include "toshi/TPString8Static.h"
 #include "toshi/TMath.h"
 
-
-
 extern TGUIWidget *FindFocusNeighbour__10TGUIWindowP10TGUIWidgetQ210TGUIWidget18NeighbourDirection(
     TGUIWidget *a_pWidget, TGUIWidget *a_pFrom, TGUIWidget::NeighbourDirection a_eDirection);
-
 
 void PointerExitCallback(TGUIWidget *a_pWidget);
 
 void PointerEnterCallback(TGUIWidget *a_pWidget);
-
-
 
 TClass TGUIScreen::ms_oClass("TGUIScreen", &TGUIWidget::ms_oClass, TGUIScreen::CreateTObject,
                              TGUIScreen::CreateTObjectInPlace, TGUIScreen::InitialiseClass,
@@ -144,12 +139,12 @@ void TGUIScreen::Paint(TGUIWidget *a_pFrom)
     if (!a_pFrom) {
         m_pDisplayContext->PushClip(0, 0, m_iWidth, m_iHeight);
         iPhase = 0;
-        m_oScreenPaintEmitter.Throw((void *)&iPhase);
+        m_oScreenPaintEmitter.Throw(&iPhase);
     }
     m_pPaintContinuation = TGUIWidget::Paint(m_pDisplayContext, a_pFrom);
     if (!m_pPaintContinuation) {
         iPhase = 1;
-        m_oScreenPaintEmitter.Throw((void *)&iPhase);
+        m_oScreenPaintEmitter.Throw(&iPhase);
         if (m_pPointerImage && m_bPointerVisible) {
             TGUIColour oColour;
             m_pDisplayContext->Imp_DrawTextureSection(m_pPointerImage, oColour,
@@ -179,7 +174,7 @@ void TGUIScreen::ChangeWidgetFocus(TGUIWidget *a_pWidget, TBOOL a_bExact)
     if (pWidget && pWidget != this) {
         pWidget = pWidget->m_pParent->AllowsFocus(pWidget);
         if (!pWidget->AcceptsFocus())
-            pWidget = (pWidget == (TGUIWidget *)pWidget->GetWindow()) ? TNULL : pWidget;
+            pWidget = (pWidget == pWidget->GetWindow()) ? TNULL : pWidget;
     }
     if (!pWidget) {
         // The last child that can be focused.
@@ -417,7 +412,7 @@ TBOOL TGUIScreen::UpdateRollover(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY)
             aEvent[0] = m_pWidgetUnderPointer;
             aEvent[1] = a_pWidget;
             m_pWidgetUnderPointer = a_pWidget;
-            m_oRolloverEmitter.Throw((void *)aEvent);
+            m_oRolloverEmitter.Throw(aEvent);
         }
         m_pPointerGrabWidget->TransformDeviceToWidget(m_iPointerX, m_iPointerY, a_iX, a_iY);
         return m_pPointerGrabWidget->OnPointerMove(a_iX, a_iY);
@@ -431,7 +426,7 @@ TBOOL TGUIScreen::UpdateRollover(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY)
         aEvent[0] = m_pWidgetUnderPointer;
         aEvent[1] = pWidget;
         m_pWidgetUnderPointer = pWidget;
-        m_oRolloverEmitter.Throw((void *)aEvent);
+        m_oRolloverEmitter.Throw(aEvent);
     }
     for (TGUIWidget *pTarget = m_pWidgetUnderPointer; pTarget; pTarget = pTarget->m_pParent) {
         if (pTarget->OnPointerMove(a_iX, a_iY) == 1)
@@ -479,7 +474,7 @@ void TGUIScreen::NotifyDescendantCantFocus(TGUIWidget *a_pWidget)
                     PointerEnterCallback);
         TGUIRolloverEvent oEvent(m_pWidgetUnderPointer, a_pWidget);
         m_pWidgetUnderPointer = a_pWidget->m_pParent;
-        m_oRolloverEmitter.Throw((void *)&oEvent);
+        m_oRolloverEmitter.Throw(&oEvent);
     }
 }
 
@@ -512,7 +507,7 @@ void TGUIScreen::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
                     PointerEnterCallback);
         TGUIRolloverEvent oEvent(m_pWidgetUnderPointer, a_pWidget);
         m_pWidgetUnderPointer = a_pWidget->m_pParent;
-        m_oRolloverEmitter.Throw((void *)&oEvent);
+        m_oRolloverEmitter.Throw(&oEvent);
     }
     TGUIWidget::NotifyDescendantRemoval(a_pWidget);
 }
@@ -527,7 +522,7 @@ void TGUIScreen::NotifyDescendantRemoved(TGUIWidget *a_pWidget, TGUIWidget *a_pO
             pWidget = this;
         TGUIRolloverEvent oEvent(m_pWidgetUnderPointer, pWidget);
         m_pWidgetUnderPointer = pWidget;
-        m_oRolloverEmitter.Throw((void *)&oEvent);
+        m_oRolloverEmitter.Throw(&oEvent);
         TGUIWidget::WalkUpDownTree(a_pOldParent, m_pWidgetUnderPointer, PointerExitCallback,
                     PointerEnterCallback);
     }

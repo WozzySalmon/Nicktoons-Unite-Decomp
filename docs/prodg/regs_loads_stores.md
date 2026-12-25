@@ -157,7 +157,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   to an inline function there whose result folds away, and a later use of
   the same constant reuses the inline's parameter register (CSE keeps
   constant-pool loads across calls). Unk7F1D08E0 fn_7F1D0D3C: one text's
-  yellow written as `Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f)` (folds to
+  yellow written as `MakeColourFromFloats(1.0f, 1.0f, 0.0f, 1.0f)` (folds to
   `0xFFFF00FF`) puts `0.0f` into `f31` after the previous position call,
   and the next text's `SetTransform(0.0f, -10.0f, 0.0f)` reads it from
   there. That new register changed the whole function's allocation (an
@@ -167,14 +167,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   register; a direct call passing `0.0f` loads it into `f1` each time.
   The same goes for colour arguments that look like plain integers:
   AUpgradeQuestionPanel Create's `new AGUIFrame(-1, 0xFF, ...)` is
-  `Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f,
+  `MakeColourFromFloats(1.0f, 1.0f, 1.0f, 1.0f), MakeColourFromFloats(0.0f,
   0.0f, 0.0f, 1.0f)` (the pool starts `1.0f, 0.0f` and `0.0f` sits in
   `f31` from between `TMalloc` and the constructor call to the last
   `SetTransform(5.0f, 0.0f, 0.0f)`).
   A plain black member store (`m_uiUnk10C = 0xFF;`) in the HUD
-  constructors is `Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f)`: the pool
+  constructors is `MakeColourFromFloats(0.0f, 0.0f, 0.0f, 1.0f)`: the pool
   starts `0.0f, 1.0f, 255.0f`, `255.0f` stays in a saved FPR for the
-  later `Unk7F211480Colour(r, g, b, 1.0f)` colours and `1.0f`'s address
+  later `MakeColourFromFloats(r, g, b, 1.0f)` colours and `1.0f`'s address
   high half in a saved GPR (AHudLivesCounter, AHudIcon, AHudCharacterIcon).
 - **The same constant reloaded half way through a long function with no
   branches:** CSE empties its table every 1,000 insns (notes not counted)
@@ -1176,7 +1176,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   call in place of a hand-expanded body on a reused local (each inlined
   `this` is a new pseudo): AWalkBarHudElement `OnAttach` (`fn_7F01795C`, every
   saved register one too low) matched with `m_pUnk94->RemoveFromParent();`
-  for `pElement = m_pUnk94; pElement->Unk7F2AC218(); pElement->m_pParent =
+  for `pElement = m_pUnk94; pElement->Detach(); pElement->m_pParent =
   TNULL;` (four times) and the two "WalkerBar" lookups in their own
   pointer local.
 

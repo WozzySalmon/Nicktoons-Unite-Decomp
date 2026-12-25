@@ -13,7 +13,6 @@ class TVector2;
 class AMissileEffect;
 class AShield;
 class ADizzyStars;
-class AMissileEffect;
 class APropBomb;
 class AAbilityPod;
 struct ATargetQuery;

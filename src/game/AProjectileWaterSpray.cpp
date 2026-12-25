@@ -63,7 +63,7 @@ void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
         TVector4 vHit = vStart + vDir * fDistance;
         if (m_iUnk64 != 0) {
             TBOOL bFound = TFALSE;
-            ACollisionHitListIterator it(0, (ACollisionHitList *)TNULL);
+            ACollisionHitListIterator it(0, TNULL);
             it = oHits.Begin();
             for (; it != oHits.End(); ++it) {
                 ACollisionHitRecord *pHit = &it.m_pHits->m_aHits[it.m_iIndex];
@@ -129,7 +129,6 @@ void AProjectileWaterSpray::SetUp(AParticle *a_pParticle, void *a_pEntity,
     m_iUnk64 = a_iUnk64;
     a_pParticle->m_vPosition = m_vPosition;
 }
-
 
 inline TBOOL AProjectileCollisionFunctor::HitNonSolidObject(ACollisionObject *a_pHit)
 {

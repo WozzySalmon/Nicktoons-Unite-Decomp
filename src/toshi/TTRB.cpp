@@ -111,7 +111,6 @@ TBOOL TTRB::ProcessForm(TTSFI &a_rTTSF, TFORM *a_pForm)
 
         iLeftSize -= ((uiSize + 3) & ~3) + sizeof(TTSF::Hunk);
 
-
         switch (uiName) {
         case TFOURCC('F', 'O', 'R', 'M'): {
             TFORM oForm;

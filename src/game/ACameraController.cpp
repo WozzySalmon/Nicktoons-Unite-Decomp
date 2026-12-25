@@ -33,11 +33,7 @@
 #include "game/AToshiAnimationInterface.h"
 #include "toshi/TMathFunctions.h"
 
-
-
-
 // ANTWorldEntityAnimated's slot 5, which returns a value here.
-
 
 extern TFLOAT g_fSavedFogEnd;
 
@@ -47,7 +43,6 @@ extern const TFLOAT g_fMaxFloat;
 
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
 
-
 // Float globals of other units.
 extern TFLOAT g_fViewRadiusScale;
 
@@ -56,7 +51,6 @@ extern TFLOAT g_fCameraLookAbove;
 extern TFLOAT g_fFarViewRadiusScale;
 
 extern TFLOAT g_fDebugCameraSpeed;
-
 
 // Set by the static initialiser: two camera values from g_fHalfPi, and
 // the "flythru" name.
@@ -194,7 +188,7 @@ ACameraController::ACameraController(ALevelWorld *a_pWorld)
     pFound = pTable->FindType(&s_strFlyThru.m_oString);
     if (pFound == TNULL) {
         const TString8 *pString = s_strFlyThru.m_oString.GetPtr() ? &s_strFlyThru.m_oString.GetPtr()->m_oString : &TPString8::ms_sEmpty;
-        m_pCameraAnimatable = pTable->CreateObjectFromModel((const TCHAR *)*pString, (TINT)this, 0);
+        m_pCameraAnimatable = pTable->CreateObjectFromModel(*pString, (TINT)this, 0);
     } else {
         m_pCameraAnimatable = pTable->CreateObjectFromType(pFound, (TINT)this, 0);
     }
@@ -294,7 +288,7 @@ void ACameraController::UpdateCarriedEntity(TFLOAT)
 {
     if (m_iCarriesEntity != 0) {
         ANTWorldEntity *pEntity = m_pCarriedEntity;
-        ACamera *pCamera = (ACamera *)m_pCamera;
+        ACamera *pCamera = m_pCamera;
         const TVector4 &rPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
         pEntity->SetPosition(rPosition + pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * 4.0f);
     }
@@ -438,7 +432,7 @@ static inline void CopyCameraAxis(TVector4 &a_rDirection, const TVector4 &a_rAxi
 
 void ACameraController::MoveBack(TFLOAT a_fValue)
 {
-    ACamera *pCamera = (ACamera *)m_pCamera;
+    ACamera *pCamera = m_pCamera;
     if (pCamera != TNULL) {
         const TVector4 &rPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
         TVector4 vDirection;
@@ -512,7 +506,7 @@ TBOOL ACameraController::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iAct
         oMatrix.RotateY(DegToRad(180.0f));
         SetMatrix(oMatrix);
         SetVisible(0);
-        ACamera *pCamera = (ACamera *)m_pCamera;
+        ACamera *pCamera = m_pCamera;
         g_fSavedFogEnd = ARenderer::ms_pSingleton->m_fFogEnd;
         s_fSavedFOV = pCamera->m_oMatrix.m_fFOV;
         pCamera->m_oMatrix.m_fFOV = DegToRad(60.0f);
@@ -731,7 +725,7 @@ void ACameraController::UpdateSeeThroughEntities(TFLOAT a_fDeltaTime)
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
     TFLOAT fRange = TMath::Max(1.0f, TVector4::Distance(m_vEye, m_vLookAt));
     const TFLOAT fFade = 1.0f;
-    ACamera *pCamera = (ACamera *)m_pCamera;
+    ACamera *pCamera = m_pCamera;
     pWorld->CollideRay(pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD), fRange, &oHits, TNULL, TNULL, 2, -0xB1, 0x27);
     for (TINT i = 0; i < oHits.Size(); i++) {
         ANTWorldEntity *pEntity = (ANTWorldEntity *)oHits.m_aHits[i].m_iEntity;
@@ -1011,7 +1005,7 @@ void ACameraController::Spring(TVector4 *a_pPosition, const TVector4 *a_pTarget,
 
 void ACameraController::UpdatePathSpeed(TINT a_iDirection, TFLOAT a_fDeltaTime, TFLOAT a_fDistance)
 {
-    ACamera *pCamera = (ACamera *)m_pCamera;
+    ACamera *pCamera = m_pCamera;
     const TVector4 &rPlane = pCamera->m_aViewPlanes[1].AsVector4();
     TFLOAT fDot = Dot3(m_vLookAt, rPlane);
     TFLOAT fDistance = rPlane.w - fDot;
@@ -1223,7 +1217,6 @@ void ACameraController::UpdateBetweenPaths(TFLOAT a_fDeltaTime, TFLOAT a_fDistan
     *a_pfOut = TMath::Lerp(fFirstFOV, fSecondFOV, fRest);
     SetCurrentCamera(-1, -1);
 }
-
 
 // The original's last function constant, -1.0f, belongs to no function left
 // in the file (a stripped one).

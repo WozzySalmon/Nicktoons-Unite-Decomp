@@ -39,7 +39,6 @@
 #include "game/AControllerRemovedState.h"
 #include "game/ATextFormat.h"
 
-
 AInGameMenuScreen::AInGameMenuScreen(AInGameMainMenuState *a_pState, TINT a_iNumItems)
 {
     m_pState = a_pState;

@@ -172,6 +172,6 @@ template <> void T2Vector<TRef<ANamedAnimationSet>, 4>::PushBack(const TRef<ANam
 template <> void T2Vector<TRef<ANamedAnimationSet>, 4>::Clear()
 {
     for (TINT i = 0; i < m_iNumElements; i++)
-        m_aItems[i] = TRef<ANamedAnimationSet>((ANamedAnimationSet *)TNULL);
+        m_aItems[i] = TRef<ANamedAnimationSet>(TNULL);
     m_iNumElements = 0;
 }

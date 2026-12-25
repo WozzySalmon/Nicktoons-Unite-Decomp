@@ -388,7 +388,7 @@ TBOOL ASkinMeshHAL::Render()
     if (g_fTwoPassAlphaSkin >= pContext->m_fAlphaBlend)
         return TTRUE;
 
-    TRegMaterial *pReg = (TRegMaterial *)m_pMaterial->m_pRegMaterial;
+    TRegMaterial *pReg = m_pMaterial->m_pRegMaterial;
     TRenderPacket *pPacket = pReg->AddRenderPacket(this);
     pPacket->SetModelViewMatrix(pContext->m_oModelViewMatrix);
 

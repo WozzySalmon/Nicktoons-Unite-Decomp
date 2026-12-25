@@ -50,7 +50,6 @@
 #include "game/APlayerMarkerHudElement.h"
 #include "game/AMessageBoxHudElement.h"
 
-
 // Other units' data and functions.
 extern TPString8 g_strANickToonsIngameState;
 extern TINT g_iWorldStateActive;
@@ -98,7 +97,7 @@ void ANickToonsWorldState::OnActivate()
 void ANickToonsWorldState::OnDeactivate()
 {
     for (TINT i = 0; i <= 3; i++) {
-        ACharacterHudElement *pUnk = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(i)->m_pHudElement;
+        ACharacterHudElement *pUnk = APlayerManager::ms_pSingleton->GetPlayer(i)->m_pHudElement;
         if (pUnk != TNULL)
             pUnk->ShowCharacterPicture();
     }
@@ -396,7 +395,7 @@ void ANickToonsWorldState::StartPlayerHudFades(TINT a_iPlayer)
         for (TUINT i = 0; i <= 3; ++i) {
             APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
             if (pPlayer != TNULL) {
-                ACharacterHudElement *pUnk = (ACharacterHudElement *)pPlayer->m_pHudElement;
+                ACharacterHudElement *pUnk = pPlayer->m_pHudElement;
                 if (pUnk != TNULL) {
                     pUnk->StartFades();
                     pUnk->StartFades();
@@ -406,7 +405,7 @@ void ANickToonsWorldState::StartPlayerHudFades(TINT a_iPlayer)
     } else {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(a_iPlayer);
         if (pPlayer != TNULL) {
-            ACharacterHudElement *pUnk = (ACharacterHudElement *)pPlayer->m_pHudElement;
+            ACharacterHudElement *pUnk = pPlayer->m_pHudElement;
             if (pUnk != TNULL) {
                 pUnk->StartFades();
                 pUnk->StartFades();
@@ -414,9 +413,9 @@ void ANickToonsWorldState::StartPlayerHudFades(TINT a_iPlayer)
         }
     }
     if (m_pLivesHud != TNULL)
-        ((ALivesHudElement *)m_pLivesHud)->StartFades();
+        m_pLivesHud->StartFades();
     if (m_pScrew != TNULL)
-        ((AScrewHudElement *)m_pScrew)->StartFades();
+        m_pScrew->StartFades();
 }
 
 void ANickToonsWorldState::ShowHUD()
@@ -425,13 +424,13 @@ void ANickToonsWorldState::ShowHUD()
     TUINT j = 0;
     for (; i <= 3; ++i) {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
-        if (pPlayer != TNULL && (void *)pPlayer->m_pHudElement != TNULL)
-            ((ACharacterHudElement *)pPlayer->m_pHudElement)->SetFadesRunning(1);
+        if (pPlayer != TNULL && pPlayer->m_pHudElement != TNULL)
+            pPlayer->m_pHudElement->SetFadesRunning(1);
     }
     if (m_pLivesHud != TNULL)
-        ((ALivesHudElement *)m_pLivesHud)->SetFadesRunning(1);
+        m_pLivesHud->SetFadesRunning(1);
     if (m_pScrew != TNULL)
-        ((AScrewHudElement *)m_pScrew)->SetFadesRunning(1);
+        m_pScrew->SetFadesRunning(1);
 }
 
 void ANickToonsWorldState::FadeOutHUD()
@@ -439,14 +438,14 @@ void ANickToonsWorldState::FadeOutHUD()
     for (TUINT i = 0; i <= 3; ++i) {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
         if (pPlayer != TNULL && (void *)pPlayer->m_pHudElement != TNULL)
-            ((ACharacterHudElement *)pPlayer->m_pHudElement)->SetTargetAlphas(AHudData::ms_pSingleton->m_pBars->m_fWeaponAlpha);
+            pPlayer->m_pHudElement->SetTargetAlphas(AHudData::ms_pSingleton->m_pBars->m_fWeaponAlpha);
     }
     if (m_pLivesHud != TNULL)
-        ((ALivesHudElement *)m_pLivesHud)->SetTargetAlphas(AHudData::ms_pSingleton->m_pBars->m_fLivesAlpha);
+        m_pLivesHud->SetTargetAlphas(AHudData::ms_pSingleton->m_pBars->m_fLivesAlpha);
     if (m_pScrew != TNULL) {
-        ((AScrewHudElement *)m_pScrew)->SetTargetAlphas(AHudData::ms_pSingleton->m_pBars->m_fScrewAlpha);
-        ((AScrewHudElement *)m_pScrew)->SetAlphaSpeeds(AHudData::ms_pSingleton->m_pBars->m_fScrewFadeSpeed);
-        ((AScrewHudElement *)m_pScrew)->SetAlphaDelays(AHudData::ms_pSingleton->m_pBars->m_fScrewFadeDelay);
+        m_pScrew->SetTargetAlphas(AHudData::ms_pSingleton->m_pBars->m_fScrewAlpha);
+        m_pScrew->SetAlphaSpeeds(AHudData::ms_pSingleton->m_pBars->m_fScrewFadeSpeed);
+        m_pScrew->SetAlphaDelays(AHudData::ms_pSingleton->m_pBars->m_fScrewFadeDelay);
     }
 }
 

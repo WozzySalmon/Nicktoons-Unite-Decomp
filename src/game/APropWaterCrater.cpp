@@ -45,7 +45,7 @@ void APropWaterCrater::Tick(TFLOAT a_fDeltaTime)
         if (m_pEffect == TNULL) {
             TMatrix44 oMatrix;
             m_oStaticMesh.m_pModelInstance->GetBoneMatrix(m_iNozzleBone, oMatrix);
-            m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+            m_pEffect = AParticleManager::ms_pSingleton->StartEffect(
                 g_strHarvesterCraterBubbles, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
         }
     } else if (m_pEffect != TNULL) {

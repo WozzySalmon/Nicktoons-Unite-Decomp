@@ -254,12 +254,12 @@ void ADoodleLure::LureNearby()
             ANTWorldEntity *pFoundEntity = GetClosestTo(&oCandidates);
             if (pFoundEntity != TNULL) {
                 ANTWorldEntity *pEntity = pFoundEntity;
-                if (static_cast<TObject *>(pEntity)->GetClass()->IsA(&AEnemy::ms_oClass) == TTRUE) {
+                if (pEntity->GetClass()->IsA(&AEnemy::ms_oClass) == TTRUE) {
                     // AEnemy's ANTWorldEntity base is at +0x10.
                     static_cast<AEnemy *>(pEntity)->SetLure(this);
                     m_iHasLured = 1;
                 }
-                if (static_cast<TObject *>(pEntity)->GetClass()->IsA(&AJellyFish::ms_oClass) == TTRUE) {
+                if (pEntity->GetClass()->IsA(&AJellyFish::ms_oClass) == TTRUE) {
                     static_cast<AJellyFish *>(pEntity)->SetLure(this);
                     m_iHasLured = 1;
                 }

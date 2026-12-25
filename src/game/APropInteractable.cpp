@@ -47,17 +47,13 @@
 #include "toshi/TMathFunctions.h"
 #include "game/AAttackTables.h"
 
-
-
 extern const TQuaternion g_oIdentityQuat;
 
 extern const TFLOAT g_fMaxFloat;
 
 extern const TFLOAT g_fEpsilon;
 
-
 extern const TVector4 g_vPropPulseColour; // the glow colour
-
 
 extern TPString8 g_strAnimShake;
 
@@ -83,7 +79,6 @@ void GetRandomInBox(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TIN
 TVector4 GetRandomThrowVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
 
 TINT GetRandomInt(TINT a_iMin, TINT a_iMax);
-
 
 TDEFINE_CLASS(APropInteractable, AWorldPropAnimated, 0x10000, 16);
 
@@ -575,7 +570,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             TFLOAT fT = TMath::Min(fProgress, 1.0f);
             TVector4 vScale = s_vFullScale - (s_vFullScale - m_vShrunkenScale) * fT;
             m_pAnimatable->GetModelRef()->m_vScale = vScale;
-            if (*m_pAnimatable->GetModelRef()->GetModelName() == *(const TString8 *)s_strCarShrink.m_oString) {
+            if (*m_pAnimatable->GetModelRef()->GetModelName() == *s_strCarShrink.m_oString) {
                 if (TPString8(m_strEntityName) == s_strEntityInstance15.m_oString)
                     ANTWorldEntity::SetHalfSize(TVector4(vScale.z, vScale.x, vScale.y, 1.0f));
                 else if (TPString8(m_strEntityName) == s_strEntityInstance111.m_oString)
@@ -711,7 +706,7 @@ void APropInteractable::UpdatePhysics(TFLOAT a_fDeltaTime)
             TObject &rObject = *pHit->m_pOwner;
             TPString8 strName;
             ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-            rEntity.OnTouched(*static_cast<TObject *>(this), &pHit->m_vCentre, &vNormal, &strName);
+            rEntity.OnTouched(*this, &pHit->m_vCentre, &vNormal, &strName);
         }
         if (m_vPropVelocity.Magnitude() < a_fDeltaTime * 18.0f) {
             m_vPropVelocity = TVector4::VEC_ZERO;
@@ -748,10 +743,10 @@ void APropInteractable::UpdateRandomAnimation(TFLOAT a_fDeltaTime)
     if (m_strRandomAnimation.Length() == 0) {
         TINT iIndex = GetRandomInt(0, m_iNumRandomAnimations);
         if (m_pAnimatable->HasAnimation(
-                TPString8::Create(TStringPools::GetTPString8Pool(), *(const TString8 *)m_aAnimations2DC[iIndex]))) {
+                TPString8::Create(TStringPools::GetTPString8Pool(), *m_aAnimations2DC[iIndex]))) {
             if (m_pAnimatable->PlayAnimation(
-                    TPString8::Create(TStringPools::GetTPString8Pool(), *(const TString8 *)m_aAnimations2DC[iIndex])))
-                m_strRandomAnimation = *(const TString8 *)m_aAnimations2DC[iIndex];
+                    TPString8::Create(TStringPools::GetTPString8Pool(), *m_aAnimations2DC[iIndex])))
+                m_strRandomAnimation = *m_aAnimations2DC[iIndex];
         }
     } else {
         if (!m_pAnimatable->IsAnimationDone(TPString8::Create(TStringPools::GetTPString8Pool(), m_strRandomAnimation)))

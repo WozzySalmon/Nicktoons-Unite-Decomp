@@ -598,7 +598,7 @@ void APropGeneratorMain::AimBeam()
         vPos.w = 1.0f;
         TVector4 vForward = mFrame.AsBasisVector4(BASISVECTOR_FORWARD);
         vForward.w = 1.0f;
-        m_pEffect1D8 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(g_strGeneratorSparks, vPos, vForward, 1);
+        m_pEffect1D8 = AParticleManager::ms_pSingleton->StartEffect(g_strGeneratorSparks, vPos, vForward, 1);
     }
 
     mFrame.GetBasisVector4(BASISVECTOR_RIGHT, vRow);
@@ -629,7 +629,7 @@ void APropGeneratorMain::AimBeam()
         vPos.w = 1.0f;
         TVector4 vForward = mFrame.AsBasisVector4(BASISVECTOR_FORWARD);
         vForward.w = 1.0f;
-        m_pEffect1DC = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(g_strGeneratorSparks, vPos, vForward, 1);
+        m_pEffect1DC = AParticleManager::ms_pSingleton->StartEffect(g_strGeneratorSparks, vPos, vForward, 1);
     }
     m_fTimer1EC = 0.0f;
     m_fTimer1F0 = 0.0f;

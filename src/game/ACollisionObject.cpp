@@ -34,7 +34,6 @@
 #include "toshi/TSkeleton.h"
 #include "toshi/TStringManager.h"
 
-
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
 ACollisionObject::ACollisionObject(TObject *a_pOwner, TINT a_iFlags)
@@ -85,7 +84,6 @@ TBOOL ACollisionObject::CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_
         bResult = m_pList->CollideRay((TVector4 *)&a_rOrigin, (TVector4 *)&a_rDirection, &a_rDistance, a_iMeshMask);
     return bResult;
 }
-
 
 TBOOL ACollisionObject::CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
                                 ACollisionHitList *a_pHits, TINT a_iMeshMask)

@@ -289,7 +289,7 @@ void AAbilityPod::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pP
             TClass *pClass = &APlayerEntity::ms_oClass;
             if (((TObject *)a_pSender)->GetClass()->IsA(pClass) != 0) {
                 TObject &oObject = *static_cast<TObject *>(a_pSender);
-                APlayerEntity *pPlayer = static_cast<APlayerEntity *>(&static_cast<ANTWorldEntity &>(oObject));
+                APlayerEntity *pPlayer = static_cast<APlayerEntity *>(&oObject);
                 if (pPlayer->m_iPlayerIndex == m_iAbilityOwner) {
                     m_pPlayer194 = pPlayer;
                     if (m_iPickupState == 0)
@@ -508,10 +508,10 @@ TBOOL AAbilityPod::IsPlayerNear()
 TVector4 AAbilityPod::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
     if ((m_iPickupState == 0 && m_pAnimatable->IsPlayingAnimation(s_strAnimClose.m_oString) == 0) ||
-        (m_pPlayer194 != TNULL && static_cast<ANTWorldEntity *>(a_pMotor->m_pOwner) == static_cast<ANTWorldEntity *>(m_pPlayer194)))
+        (m_pPlayer194 != TNULL && a_pMotor->m_pOwner == m_pPlayer194))
         return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
     if (a_rcVec.y > 0.95f) {
-        TVector4 v = static_cast<ANTWorldEntity *>(a_pMotor->m_pOwner)->GetTranslation() - GetTranslation();
+        TVector4 v = a_pMotor->m_pOwner->GetTranslation() - GetTranslation();
         v.NormaliseXZ();
         return v * 4.0f;
     }

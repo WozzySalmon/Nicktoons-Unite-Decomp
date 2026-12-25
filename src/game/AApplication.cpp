@@ -68,7 +68,6 @@ void fn_7F2D75BC(void);
 void fn_80041F0C(void);
 }
 
-
 // Used by AApplication::OnCreate.
 // The game's memory pools (game/AMemoryPools.cpp).
 void CreatePool(TINT a_iPool);
@@ -79,10 +78,6 @@ TBOOL fn_7F2ADC30(void);
 }
 extern T2Allocator *(*g_pfnGetAllocator)();
 extern T2Allocator *(*g_pfnStringAllocator)();
-
-
-
-
 
 extern "C" {
 void fn_7F2ADC38(void);

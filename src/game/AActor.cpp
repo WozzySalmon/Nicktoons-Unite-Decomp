@@ -45,7 +45,7 @@ TBOOL AActor::ConnectToModel(const TString8 &a_rString, TINT a_iId)
     void *pFound = pManager->FindType(&strName);
 
     if (pFound == TNULL) {
-        m_pAnimatable = (AAnimatableObject *)pManager->CreateObjectFromModel(a_rString.m_pBuffer, (TINT)this, 0);
+        m_pAnimatable = pManager->CreateObjectFromModel(a_rString.m_pBuffer, (TINT)this, 0);
         if (m_pAnimatable == TNULL)
             return TFALSE;
         TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());

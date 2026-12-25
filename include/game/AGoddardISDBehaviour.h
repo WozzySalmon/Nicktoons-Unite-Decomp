@@ -36,7 +36,6 @@ public:
     TFLOAT UnkStripped2() TSTRIPPED;
 };
 
-
 // Inline: emitted after the static initialiser.
 inline TFLOAT AGoddardISDBehaviour::GetSightRange()
 {

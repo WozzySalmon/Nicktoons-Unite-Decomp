@@ -16,12 +16,10 @@
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TRef.h"
 
-
 class AAIBehaviour;
 // The objects the gun aims at are ANTWorldEntity's: its first vptr is at
 // +0x14 (slot 28 gives the aiming radius, slot 33 the target notification,
 // slot 41 the boolean test) and TObject's vptr is at +0x18 for GetClass.
-
 
 // Static data of the aiming code.
 extern const TFLOAT g_fMaxFloat;

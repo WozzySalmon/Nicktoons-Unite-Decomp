@@ -19,7 +19,6 @@ extern TPString8 g_strRadius;
 // 2 * PI, in .sdata2.
 extern const TFLOAT g_fTwoPi;
 
-
 TDEFINE_CLASS(AParticleEmitRing, AParticleEmitStrategy, 0x10000, 4);
 
 void AParticleEmitRing::LoadProperties(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)

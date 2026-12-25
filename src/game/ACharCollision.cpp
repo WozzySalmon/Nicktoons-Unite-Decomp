@@ -52,7 +52,6 @@
 
 void PushOutOfSurface(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale);
 
-
 // The array of plain vectors (up to 10) the ground search callback below
 // keeps (the vectors start at 0x10); the array of hit records is in
 // game/ACharCollisionHits.h.
@@ -142,7 +141,7 @@ TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition,
     TFLOAT fRadius = GetGroundCheckRadius();
     AHitCollectFunctor oHitFilter;
     oHitFilter.m_pHits = a_pHits;
-    ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
+    ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideSweptAABB(
         vStart, *GetHalfSize(), vDir, &fDist, &vNormal, fRadius, &iUnk, m_pCollision, &oHitFilter, 0, m_iCollisionFlags, 4);
     if (pHit == TNULL) {
         CentreToFeet(this, vEnd, a_rvPosition);
@@ -163,13 +162,13 @@ TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition,
         vStart.y -= fRadius;
         vEnd.y -= fRadius;
         fDist = fLength;
-        pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
+        pHit = ACollisionManager2::GetSingleton()->CollideSweptAABB(
             vStart, *GetHalfSize(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pCollision, TNULL, 0, m_iCollisionFlags, 4);
         if (pHit == TNULL) {
             ASteepMoveFunctor oGroundFilter;
             oGroundFilter.m_pHits = a_pHits;
             fRadius += g_fCollisionSkin;
-            pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
+            pHit = ACollisionManager2::GetSingleton()->CollideSweptAABB(
                 vEnd, *GetHalfSize(), TVector4::VEC_POSY, &fRadius, &vNormal, 0.0f, &iUnk, m_pCollision, &oGroundFilter, 0,
                 m_iCollisionFlags, 4);
             if (pHit != TNULL) {
@@ -279,7 +278,7 @@ TBOOL ANTCharEntity::SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMo
         vDir = a_rvMove;
         vDir /= fLength;
         oFilter.m_oNormals.Clear();
-        ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
+        ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideSweptAABB(
             a_rcStart, *GetHalfSize(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pCollision, &oFilter, 0, m_iCollisionFlags, 4);
         if (pHit == TNULL)
             return TTRUE;

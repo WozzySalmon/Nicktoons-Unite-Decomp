@@ -17,7 +17,6 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-
 extern const TFLOAT g_fShieldForwardOffset;
 
 // The animated value every wave's update reads in one place (a static of

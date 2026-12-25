@@ -46,7 +46,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   group was probably one inline call with those values as arguments: the
   arguments are evaluated before the body's stores. `pModel->SetUnk20(m_fA4)`
   instead of `pModel->m_vUnk20.Set(m_fA4, m_fA4, m_fA4, 1.0f)` matched
-  AProjectileCrockerToyBlast::Unk05, and one `SetUp(owner, i84, pB0)` on the
+  AProjectileCrockerToyBlast::FireFrom, and one `SetUp(owner, i84, pB0)` on the
   projectile matched both AWeaponFlareGun and AProjectileFlare.
 
 <!-- archive: L482-L483 -->
@@ -145,7 +145,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   calls. So when the original forms `addi rX, r1, N` at each call, the
   *first* call taking `&local` was made through an inline (AParticleEmitterSprite
   `Unk10`: `vAxis.Copy(...)` direct kept `&vAxis` in `r31` for two
-  later calls; an inline getter `p->GetUnk6C(vAxis)` wrapping the same call
+  later calls; an inline getter `p->GetAxis(vAxis)` wrapping the same call
   matched). The same goes for a test: APropCurvePlatform `Unk90`'s
   `!vPos.IsEqual(a_vPos1)` passed the saved `&vPos` register (`mr r3,r24`)
   where the original forms `addi r3,r1,0x18`; `!(vPos == a_vPos1)` through
@@ -176,7 +176,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   RTL) pools 1.0 before 255.0 even though both fold away into the `0xFF`
   alpha. The same code written with an integer shade, `(i << 24) | ... |
   0xFF`, pools only 255.0 there, and a later 1.0 lands after it
-  (game/AWeaponUpgradeState.cpp, `Unk7F211480Colour`).
+  (game/AWeaponUpgradeState.cpp, `MakeColourFromFloats`).
 
 <!-- archive: L729-L736 -->
 - **Pool order shows a branch written once per test:** when a constant of an
@@ -1046,7 +1046,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   pseudo, which moves the `ori` (permuter hint: the constant assigned
   through an extra `int` variable). Check whether the bytes are
   `(int)(f * 255)` of round floats: 0x7F7FE57F is
-  `Unk7F211480Colour(0.5f, 0.5f, 0.9f, 0.5f)` (Unk7F2220F8 `fn_7F22338C`).
+  `MakeColourFromFloats(0.5f, 0.5f, 0.9f, 0.5f)` (Unk7F2220F8 `fn_7F22338C`).
 
 - **`lhz` of the low half of a 32-bit field:** a halfword store of a
   `TUINT` value that is only a load (`a_uiVertex + m_uiNumVertices` with

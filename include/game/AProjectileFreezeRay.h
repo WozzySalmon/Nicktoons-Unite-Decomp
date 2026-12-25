@@ -55,7 +55,6 @@ public:
     TUINT8 m_aUnk47C[4];           // 0x47C..0x47F, alignment padding
 };
 
-
 // The collision-query callback (defined after AProjectileFreezeRay: ProDG
 // writes the vtables in the reverse order of class definition, and the
 // original has this one first). Slots 1-4, 6 and 7 come from

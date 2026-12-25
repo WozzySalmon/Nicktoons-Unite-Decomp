@@ -13,7 +13,6 @@
 #include "game/AShieldEffect.h"
 #include "game/APropShieldGenerator.h"
 
-
 TDEFINE_CLASS_NORUNTIME(AShieldCalamitous, AShield, 0x10000, 1);
 
 AShieldCalamitous::AShieldCalamitous(void *a_pOwner, const TVector4 &a_rVec)
@@ -74,7 +73,7 @@ void AShieldCalamitous::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4
     TObject *pObject = (TObject *)a_pSender;
     if (pObject->GetClass()->IsA(pBossClass))
         return;
-    if (HasEffectFor((TObject *)a_pSender))
+    if (HasEffectFor(a_pSender))
         return;
     AShieldEffect *pEffect = FindFreeEffect();
     if (!pEffect)

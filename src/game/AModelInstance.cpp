@@ -673,7 +673,7 @@ void AModelInstance::SetBillboardUp(const TVector4 &a_rVec)
 // it is (nearly) along the view direction.
 void AModelInstance::FaceCamera()
 {
-    ACamera *pCamera = (ACamera *)ACameraManager::ms_pSingleton->GetCurrentCamera();
+    ACamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
     TVector4 vCamera = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     TVector4 vDirection = vCamera;
     TVector4 vPosition;
@@ -686,7 +686,7 @@ void AModelInstance::FaceCamera()
     // The camera-up case is written twice; GCC merges the copies, but the
     // first one's 1.0f comes before 0.99f in the pool.
     if (m_vFacing.MagnitudeSq() < 0.01f) {
-        ACamera *pCamera2 = (ACamera *)ACameraManager::ms_pSingleton->GetCurrentCamera();
+        ACamera *pCamera2 = ACameraManager::ms_pSingleton->GetCurrentCamera();
         TVector4 vForward = pCamera2->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
         vForward.x = -vForward.x;
         vForward.y = -vForward.y;
@@ -694,7 +694,7 @@ void AModelInstance::FaceCamera()
         vForward.w = 1.0f;
         mTurn.LookAtDirection(vDirection, vForward);
     } else if (__builtin_fabsf(TVector4::DotProduct3(m_vFacing, vDirection)) > 0.99f) {
-        ACamera *pCamera2 = (ACamera *)ACameraManager::ms_pSingleton->GetCurrentCamera();
+        ACamera *pCamera2 = ACameraManager::ms_pSingleton->GetCurrentCamera();
         TVector4 vForward = pCamera2->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
         vForward.x = -vForward.x;
         vForward.y = -vForward.y;

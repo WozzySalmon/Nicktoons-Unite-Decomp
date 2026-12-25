@@ -5,7 +5,6 @@
 #include "toshi/TGUITextureAnimation.h"
 #include "toshi/TMathFunctions.h"
 
-
 TDEFINE_CLASS(TGUITextureAnimation, TGUITextureSection, 0x10000, 4);
 
 TGUITextureAnimation::TGUITextureAnimation()

@@ -33,7 +33,6 @@ AShieldDanny::AShieldDanny(void *a_pOwner)
         pp++;
     } while ((TINT)pp <= (TINT)ppEnd);
 
-
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     p0->SetUp(oMatrix, 0.0f, 1.0f);
     oMatrix = TMatrix44::IDENTITY;

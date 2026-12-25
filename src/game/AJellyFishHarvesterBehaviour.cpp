@@ -144,7 +144,6 @@ TBOOL AJellyFishHarvesterBehaviour::NeedsToTurn()
     return vFacing.GetAngleBetweenVector(vDirection) >= 0.3f;
 }
 
-
 // Stand-in for an inline member the original linker stripped: its -1.0f
 // follows the other float constants in this unit's .rodata.
 TFLOAT AJellyFishHarvesterBehaviour::UnkStripped() { return -1.0f; }

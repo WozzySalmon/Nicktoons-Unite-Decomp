@@ -104,7 +104,7 @@ TBOOL AAnimatableObject::CreateFromType(AAnimatableObjectType *a_pType, TINT a_i
 {
     m_iUnk10 = a_iUnk10;
     m_pType = a_pType;
-    m_refModelInstance = AModelManager::ms_pSingleton->CreateInstanceOf((AModel *)a_pType->m_pModel);
+    m_refModelInstance = AModelManager::ms_pSingleton->CreateInstanceOf(a_pType->m_pModel);
     if (m_refModelInstance) {
         TModelSceneObject *pSceneObject = m_refModelInstance->m_pSceneObject;
         pSceneObject->EnableOpacity();
