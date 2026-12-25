@@ -14,7 +14,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 758 | 45.6 KB | Constructors, destructors, and by-value ABI |
 | [`rodata_linker.md`](rodata_linker.md) | 90 | 769 | 47.4 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 542 | 36.9 KB | Stack frames, frame gaps, temporaries, and struct copies |
-| [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1648 | 103.4 KB | Loops, branches, switches, and instruction scheduling |
+| [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1654 | 103.9 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 430 | 27.4 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
 | [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1475 | 92.7 KB | Inline helpers/getters/setters, call arguments, references, and return values |
 | [`regs_loads_stores.md`](regs_loads_stores.md) | 118 | 1456 | 92.9 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |
@@ -503,6 +503,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `loops_branches_sched.md:1622` — `lwz r0; cmpw r0; mr r9,r0; beq`: the field is read again in the next block, hidden from the first CSE pass by a by-value argument's copy (global CSE adds the `mr`)
 - `loops_branches_sched.md:1632` — a field read again although nothing changed it (an empty `do {} while (0)` matches): a value compared through `const T &` parameters (`TComparator<T>::IsEqual`)
 - `loops_branches_sched.md:1641` — stores to a hardware register (GX FIFO) and loads from the stack in the wrong order: declare the register as a symbol (`GXWGFifo`), not a constant address
+- `loops_branches_sched.md:1649` — a lone unused compare, and a constant that should leave the loop but stays: unused code with a signed `% 4` made the loop longer
 
 ### [`floats_math.md`](floats_math.md) — Floating-point codegen, conversions, and arithmetic/bit idioms
 

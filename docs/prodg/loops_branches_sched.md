@@ -1646,3 +1646,9 @@ match in about 250,000 such spellings. What found it (2026-12-23):
   The instructions are the same (`lis 0xcc01`, store `-0x8000`), only their order
   changes: TViewport::BeginSKU, open for a long time as "a scheduling tie", matched
   at once, and all other users of the FIFO still match (include/dolphin/gx.h).
+- **Unused code that lasts until the loop passes: a signed `% 4`.** The clean-up before
+  them (`delete_trivially_dead_insns`) counts how often each register is read. `x % 4` on a
+  signed value reads its own quotient again, so the code around it stays until the flow
+  pass and makes the loop count as longer: constants stay in the loop, multiplications
+  aren't reduced. `& 3` goes away before that. A compare that nothing uses can be all that
+  is left (ASmokeParticles::Render).

@@ -1,84 +1,94 @@
 # Unit notes: `game/ASmokeParticles.cpp`
 
-Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.md) (active `NonMatching` unit; remove this file once `Matching`).
+Everything in the unit matches except `Render`. (The unit's older notes are in
+[`docs/archive/unit_notes.md`](../../archive/unit_notes.md).)
 
-## game/ASmokeParticles.cpp (0x7F2247B0-0x7F226548): ASmokeParticles, "smoke_particles" (NonMatching)
+## Render: matches with unused code that can't be told apart
 
-<!-- archive: L14136-L14140 -->
-- A third particle-system class on `APagedParticles` (0xC0 bytes, vtable
-  `lbl_800A5C78`, 20 slots, `GetType` 10 like "splash_particles"). It adds
-  two paged arrays: bytes at 0x70 (the sprite frame, 0-3) and floats at 0x80
-  (the time into the frame). Built with `cflags_game_norepo`; its static
-  initialiser sets up the byte pool and the float pool, in that order.
+The source below is exact (342 of 342 instructions, same constants), but two of
+its lines are a stand-in. The original read `m_oFrames[i]`, compared it with 1
+(`cmpwi r0,1`) and used nothing of it, right before
+`GetFrameUVs(..., 0, 0)`. Something was worked out there from the particle's
+frame, and its result was never used. Astra (gpt-6.3) found 690 exact versions
+on 2026-12-24, in at least two different families:
 
-<!-- archive: L14141-L14144 -->
-- The byte pool is `_t17TPagedArrayBlocks1ZUc.sm_oPool` (`.bss` 0x8017FE50,
-  guard `.sbss` 0x80197C00): AApplication's `fn_7F21EAB0` gives it blocks
-  of 0x20 bytes, and the page shift and mask it stores (`lbl_80195E2C/30`)
-  come from that size, so the elements are one byte (`lbzx`/`stbx` here).
+- the next frame, with one arm from the age: `iFrame = m_oFrames[i] == 1 ? iFrame :
+  (m_oFrames[i] + 1) % 4`; the tests `== 1`, `< 2`, `> 1`, the steps 1, 2, 3
+  and several factors (2.9f, 3.9f) all match;
+- three corner offsets turned by the frame: `if (iFrame != 1) { a1 = (iFrame + 1) % 4;
+  a2 = (iFrame + 2) % 4; a3 = (iFrame + 3) % 4; }`, with a reference to
+  `m_oAges` taken at the loop's start.
 
-<!-- archive: L14145-L14148 -->
-- The real base headers now carry the slot signatures this class proves:
-  slot 14 takes the frame time (`Unk14(TFLOAT)`), slots 16-18 are
-  `IsType`, `Create` and `GetType`, `APagedParticles` has a word at 0x6C,
-  and `GetFrameUVs` (verified in `Unk7F221854`).
+By the project's rule (CLAUDE.md, `DEADCODE`) none of them is written. No version
+that uses the result matched. What is certain:
 
-<!-- archive: L14149-L14169 -->
-- 10 of 13 verify (constructor, destructor, Reset, SetCount, the static
-  initialiser, IsType, Create, GetType and the two `_GLOBAL_` functions;
-  some only UNVERIFIED for unnamed targets). Still differing:
-  - `Unk12` (slot 12, the random start): 22 registers, the `--m_uiRndCnt`
-    of the second and later `GetFloatSigned`s goes into a new register in
-    the original. The statement forms tried didn't change it.
-  - `Unk14` (the update) matches since 2026-12-24, with a marked `DEADSTORE`
-    (`fAge` starts at 0.0f).
-  - `Unk15` (the quads), 76.6%: one vertex counter (`iVertex += 4`, the
-    other three corners `iVertex + 1/2/3` in the body) gives the original's
-    induction variables (corner 0's colour as an index, the others as byte
-    offsets); the four corners declared first in the body (frame 0x8-0x47,
-    `vFirst` at 0x48); `TVector2 vFirst = uv[iVertex];` (integer moves
-    through r1); the UV lerps through `TVector2::Lerp(end, t)` (the inline
-    two-argument form, so `&vFirst` is formed at the call); each position
-    `m_pPositions[iVertexN].Add(vCornerN.AsVector3(), m_oPositions[i].AsVector3())`
-    (the page table is read again for each corner); the batch size read
-    into a local before `GetBatch`. Left: the original reads
-    `m_oFrames[i]` and compares it with 1 right before `GetFrameUVs(..., 0, 0)`
-    with nothing using the result. That is a conditional jump deleted by
-    the last jump pass: after reload with sched2 on, `delete_computation`
-    deletes only the jump (jump.c), so its compare stays. Identical
-    `if`/`else` calls are not merged, and a dead store in a branch is
-    removed before reload, so what the branch held is still unknown.
+- The shape is AMilkParticles' `Render`. Outside: `uiVerticesLeft`, `iDone`, `i` in that
+  order.
+- The unused code had a signed `% 4`: its rounding step reads the
+  variable again, so the compiler's early clean-up can't remove it. With `& 3` it
+  goes too early, the loop is shorter, and `1.0f` moves out of the loop.
+- `m_oAges` was read before `m_oFrames` in the loop (the order of the two
+  addresses in the frame).
 
-## game/ASmokeParticles (.rodata counted)
+The source in the repo is still an older shape (76%): the right shape without the
+two lines scores lower in objdiff, because an address and a constant move.
 
-<!-- archive: L21238-L21242 -->
-- `.rodata` 0x800A5B88-0x800A5D28 (`"bad_alloc"` block 745), header strings
-  from `TRenderName.h` and `TTextureFactory.h`; `_vt.15ASmokeParticles` named
-  at 0x800A5C78 (0xB0, split from a 0x124 label that ran into the next
-  block).
+```cpp
+void ASmokeParticles::Render()
+{
+    if (m_uiUnk2 == 0)
+        return;
+    TINT iSize;
+    TUINT16 uiVerticesLeft = AParticleQuadBatch::GetQuadVertices(m_uiUnk2);
+    TINT iDone = 0;
+    TUINT i = 0;
+    TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
 
-
-## Unk15 (the quad writer): 4 of 342 off with unknown unused code
-
-With these changes, and at least 24 instructions of *any* unused code hung on
-the frame test, `Unk15` is 342/342 instructions with 4 differing (two hoisted
-addresses in swapped stack slots). Without the unused code objdiff drops from
-76% to 36%, so the source keeps its old shape.
-
-- As the matched writers (`Unk7F2220F8`, `Unk7F2204E4`): `TUINT16
-  uiVerticesLeft`, `AParticleQuadBatch::GetQuadVertices`, a separate `iMin`,
-  `for (TINT j = 0; j < iSize; j++) { TINT iVertex = j * 4; ...` with no outer
-  `if`, `pBatch->SetColour(iVertex, m_oColours[i])`.
-- Every `pBatch->m_pUVs[k]` through an inline `TVector2 &GetUV(TINT)` (the
-  original adds base + index, `add r3,r5,r26`).
-- The lone `cmpwi m_oFrames[i], 1` before `GetFrameUVs(..., 0, 0)`: branches
-  that only set a variable nothing reads. `uiNext = m_oFrames[i]; if (uiNext
-  == 1) uiNext = 0; else uiNext++;` leaves exactly that compare (flow deletes
-  the assignments, jump2 the branches, nothing the compare).
-- The original's loop had more unused code than that: loop.c left `1.0f` in
-  the loop and `iVertex * 4` unreduced, which needs more than 292
-  instructions in the loop (that form has 270). `this + 0x70` (m_oFrames)
-  comes after `this + 0x40` (m_oAges) in the frame, as if m_oFrames[i] were
-  read in several blocks. It doesn't use `j` (the loop is reversed). Tried:
-  next-frame forms, frame switches, corner rotation, the call in both
-  branches. Several forms could fit, so none is written (DEADCODE rule).
+    do {
+        TINT iMin = GetDataSize(1);
+        AParticleQuadBatch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iMin, m_iUnk24);
+        if (!pBatch) {
+            iDone = 1;
+            continue;
+        }
+        iSize = ((pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices) >> 2) & 0x3FFF;
+        if (iSize == 0)
+            return;
+        if (iSize + (TINT)i >= (TINT)m_uiUnk2) {
+            iSize = m_uiUnk2 - i;
+            iDone = 1;
+        }
+        uiVerticesLeft -= AParticleQuadBatch::GetQuadVertices(iSize);
+        for (TINT j = 0; j < iSize; j++) {
+            TINT iVertex = j * 4;
+            TINT iVertex1 = iVertex + 1;
+            TINT iVertex2 = iVertex + 2;
+            TINT iVertex3 = iVertex + 3;
+            // The next two lines are a stand-in: nothing uses iFrame.
+            TUINT8 iFrame = m_oAges[i] * 3.9f;
+            iFrame = m_oFrames[i] == 1 ? iFrame : (m_oFrames[i] + 1) % 4;
+            GetFrameUVs(&pBatch->GetUV(iVertex1), &pBatch->GetUV(iVertex3), &pBatch->GetUV(iVertex), &pBatch->GetUV(iVertex2), 0, 0);
+            TVector2 vFirst = pBatch->GetUV(iVertex);
+            pBatch->GetUV(iVertex).Lerp(pBatch->GetUV(iVertex1), m_oFrameTimes[i]);
+            pBatch->GetUV(iVertex1).Lerp(pBatch->GetUV(iVertex3), m_oFrameTimes[i]);
+            pBatch->GetUV(iVertex3).Lerp(pBatch->GetUV(iVertex2), m_oFrameTimes[i]);
+            pBatch->GetUV(iVertex2).Lerp(vFirst, m_oFrameTimes[i]);
+            pBatch->SetColour(iVertex, m_oColours[i]);
+            pBatch->SetColour(iVertex1, m_oColours[i]);
+            pBatch->SetColour(iVertex2, m_oColours[i]);
+            pBatch->SetColour(iVertex3, m_oColours[i]);
+            TFLOAT fSize = (1.0f - m_oAges[i]) * (m_fUnk64 - m_fUnk68) + m_fUnk68;
+            vCorner0.Multiply(g_pUnk7F221854View->m_aCorners[0], fSize);
+            vCorner1.Multiply(g_pUnk7F221854View->m_aCorners[2], fSize);
+            vCorner2.Multiply(g_pUnk7F221854View->m_aCorners[1], fSize);
+            vCorner3.Multiply(g_pUnk7F221854View->m_aCorners[3], fSize);
+            pBatch->m_pPositions[iVertex].Add(vCorner0.AsVector3(), m_oPositions[i].AsVector3());
+            pBatch->m_pPositions[iVertex1].Add(vCorner1.AsVector3(), m_oPositions[i].AsVector3());
+            pBatch->m_pPositions[iVertex2].Add(vCorner2.AsVector3(), m_oPositions[i].AsVector3());
+            pBatch->m_pPositions[iVertex3].Add(vCorner3.AsVector3(), m_oPositions[i].AsVector3());
+            i++;
+        }
+        pBatch->Advance(AParticleQuadBatch::GetQuadVertices(iSize), pBatch->WriteQuadIndices(iSize));
+    } while (!iDone);
+}
+```
