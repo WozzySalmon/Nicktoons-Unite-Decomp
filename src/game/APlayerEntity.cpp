@@ -3135,7 +3135,7 @@ void APlayerEntity::WalkTo(const TVector4 *a_pPosition, const TVector4 *a_pDirec
 void APlayerEntity::UpdateWalkTo(TFLOAT a_fDeltaTime)
 {
     m_fWalkTime += a_fDeltaTime;
-    if (m_oComponents.m_pNavigator->GetStateUnk18() == 2) {
+    if (m_oComponents.m_pNavigator->GetState() == 2) {
         if (FindComponent<AAINavigator>()->GetResult() == AAINavigator::RESULT_Reached) {
             SetState(2, -1.0f);
             TFLOAT fAngle = 0.0f;

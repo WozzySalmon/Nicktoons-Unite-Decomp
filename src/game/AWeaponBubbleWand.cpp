@@ -24,7 +24,7 @@ AWeaponBubbleWand::AWeaponBubbleWand()
         m_pWeaponModel = pManager->CreateInstance(oName);
     }
     m_pWeaponModel->SetVisible(0);
-    m_pWeaponModel->Unk7F05D0AC();
+    m_pWeaponModel->DisableMultiTexture();
     AModelInstance *pModel2 = m_pWeaponModel;
     {
         TString8 oNozzle("nozzle", 0);

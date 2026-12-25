@@ -186,10 +186,10 @@ void APropPortal::SetPortalScale(TFLOAT a_fScale)
 {
     {
         TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
-        SetModelUnk20(ref.Get(), a_fScale);
+        SetModelScale(ref.Get(), a_fScale);
     }
     if (m_pPortalModel.Get())
-        SetModelUnk20(m_pPortalModel.Get(), a_fScale);
+        SetModelScale(m_pPortalModel.Get(), a_fScale);
 }
 
 TBOOL APropPortal::StartSeqCommand(TINT a_iType, void *a_pCommand)

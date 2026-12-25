@@ -132,8 +132,8 @@ void AInGameQuitScreen::Update(TFLOAT a_fDeltaTime)
         AMusicManager::ms_pSingleton->CheckPlaying();
         m_pState->RequestClose();
         SwitchTo(TNULL);
-        g_oTheApp.SetUnk78(0);
-        g_oTheApp.SetUnk74(0);
+        g_oTheApp.SetPaused(0);
+        g_oTheApp.SetInGame(0);
     } else {
         m_fShownTime += a_fDeltaTime;
     }
@@ -146,7 +146,7 @@ void AInGameQuitScreen::OnActivate()
         pPlayers->ReleaseAllButtons();
         pPlayers->TickPlayers();
     }
-    g_oTheApp.SetUnk78(1);
+    g_oTheApp.SetPaused(1);
 }
 
 void AInGameQuitScreen::OnDeactivate()

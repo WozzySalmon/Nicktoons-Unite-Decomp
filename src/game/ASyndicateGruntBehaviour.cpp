@@ -65,7 +65,7 @@ void ASyndicateGruntBehaviour::SelectSchedule()
 
     TINT iSchedule = -1;
     UpdateEnvironment();
-    if (GetSelectedEnemy() != 0 && IsUnkC4AtZero()) {
+    if (GetSelectedEnemy() != 0 && CanSeeSelectedEnemy()) {
         TINT iResult = GetRangeZone(GetSelectedEnemyDistanceSq());
         if (RegisterAttacker((ANTCharEntity *)GetSelectedEnemy()) == 0) {
             switch (iResult) {

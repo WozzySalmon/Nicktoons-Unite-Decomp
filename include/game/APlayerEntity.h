@@ -143,7 +143,7 @@ public:
     // The word at 0x2E4 (the energy that HasEnergy and GetPossessionCost pay from).
     TINT GetEnergy() const TSTRIPPED;
     // ANTCharEntity's slot 33 tests it as a TBOOL before scaling a hit.
-    TBOOL HasUnk2F4() const TSTRIPPED;
+    TBOOL HasPendingEnergy() const TSTRIPPED;
     // APlayerBehaviour's ChooseSchedule tests it as a TBOOL (built in a
     // register).
     TBOOL HasChains() const TSTRIPPED;
@@ -326,7 +326,7 @@ public:
 
 inline TINT APlayerEntity::GetEnergy() const { return m_iEnergy; }
 inline TBOOL APlayerEntity::IsEmpty() const { return m_iEnergy + m_iPendingEnergy <= 0; }
-inline TBOOL APlayerEntity::HasUnk2F4() const { return m_iPendingEnergy != 0; }
+inline TBOOL APlayerEntity::HasPendingEnergy() const { return m_iPendingEnergy != 0; }
 inline TBOOL APlayerEntity::HasChains() const { return m_pChains != TNULL; }
 
 #endif

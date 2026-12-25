@@ -51,7 +51,7 @@ AWeaponAirBlaster::AWeaponAirBlaster()
         m_pWeaponModel = pManager->CreateInstance(oName);
     }
     m_pWeaponModel->SetVisible(0);
-    m_pWeaponModel->Unk7F05D0AC();
+    m_pWeaponModel->DisableMultiTexture();
     m_iNozzle = m_pWeaponModel->GetBone(TString8("nozzle", 0));
     {
         AModelManager *pManager = AModelManager::ms_pSingleton;

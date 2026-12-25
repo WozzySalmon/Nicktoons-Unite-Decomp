@@ -97,7 +97,7 @@ void AGUIFramedText::SetText(T2GUIFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *
     m_pFont = a_pFont;
     T2GUITextBox *pText = &m_oText;
     pText->SetFont(a_pFont, a_fWidth);
-    pText->SetColour(Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f));
+    pText->SetColour(MakeColourFromFloats(0.0f, 1.0f, 0.0f, 1.0f));
     pText->SetText(a_wszText);
     pText->SetScale(m_fTextScale);
     m_pFrame = new AGUIAnimatedPicture(3, 0.05f);

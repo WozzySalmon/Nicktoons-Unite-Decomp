@@ -303,7 +303,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
                 m_vVelocity.y = 0.0f;
             AAINavigator *pNavigator = GetOwner()->m_oComponents.GetNavigator();
             if (pNavigator->m_iEnabled) {
-                if ((TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
+                if ((TUINT)(pNavigator->GetState() - 1) > 1)
                     bStop = TTRUE;
             } else if (fPushSq <= g_fStopSpeedGround * g_fStopSpeedGround) {
                 bStop = TTRUE;
@@ -321,7 +321,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
             vCarry.Add(vPlatform);
             AAINavigator *pNavigator = GetOwner()->m_oComponents.GetNavigator();
             if (pNavigator->m_iEnabled) {
-                if ((TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
+                if ((TUINT)(pNavigator->GetState() - 1) > 1)
                     bStop = TTRUE;
             } else if (fPushSq <= g_fStopSpeedPlatform * g_fStopSpeedPlatform) {
                 bStop = TTRUE;
@@ -482,7 +482,7 @@ void AGndMotorComponent::UpdateAIVelocity(TFLOAT a_fDeltaTime)
             if (m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fGroundSkin)
                 m_vVelocity.y = 0.0f;
             AAINavigator *pNavigator = GetOwner()->m_oComponents.GetNavigator();
-            if (pNavigator->m_iEnabled && (TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
+            if (pNavigator->m_iEnabled && (TUINT)(pNavigator->GetState() - 1) > 1)
                 bStop = TTRUE;
         } else if (m_iGroundState == 2 && m_fGroundDistance <= m_fSlope * g_fProbeGroundCos + g_fGroundSkin) {
             {
@@ -498,7 +498,7 @@ void AGndMotorComponent::UpdateAIVelocity(TFLOAT a_fDeltaTime)
             }
             AAINavigator *pNavigator = GetOwner()->m_oComponents.GetNavigator();
             if (pNavigator->m_iEnabled) {
-                if ((TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
+                if ((TUINT)(pNavigator->GetState() - 1) > 1)
                     bStop = TTRUE;
             } else if (fPushSq <= g_fAIStopPushSpeed * g_fAIStopPushSpeed) {
                 bStop = TTRUE;

@@ -44,7 +44,7 @@ APropBubblePlatform::APropBubblePlatform()
     }
     {
         TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
-        oModel->Unk7F05D0AC();
+        oModel->DisableMultiTexture();
     }
 }
 

@@ -53,7 +53,7 @@ void AGameLoader::StartFrontEnd()
 void AGameLoader::LoadLevel(const void *a_pLevel)
 {
     AGameStateController::ms_pSingleton->Shutdown();
-    g_oTheApp.IsUnkReady();
+    g_oTheApp.ResetManagers();
     CreateLevelPools();
     AWeaponManager::ms_pSingleton->LoadFromSave(g_oTheApp.m_pProgress);
     ALoadingScreenState *pState = new ALoadingScreenState((void *)a_pLevel, 1, &ANickToonsWorldState::ms_oClass);
@@ -100,7 +100,7 @@ void AGameLoader::EndLevel(TINT a_iLevel, TBOOL a_bUnk)
         ;
 
     AGameStateController::ms_pSingleton->Shutdown();
-    g_oTheApp.IsUnkReady();
+    g_oTheApp.ResetManagers();
     AGUISystem::ms_pSingleton->Shutdown();
 
     while (AMusicManager::ms_pSingleton->IsBusy())

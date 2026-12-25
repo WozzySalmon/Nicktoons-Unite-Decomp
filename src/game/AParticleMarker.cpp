@@ -37,7 +37,7 @@ void AParticleMarker::CreateIconModel(TPString8 a_oName)
 
 void AParticleMarker::Reset()
 {
-    SetUnk18(0);
+    SetShown(0);
     ATargetMarker::Reset();
 }
 
@@ -56,8 +56,8 @@ void AParticleMarker::Update(TFLOAT a_fDeltaTime)
     m_oCurve.Update(a_fDeltaTime);
 }
 
-void AParticleMarker::SetUnk18(TINT a_iUnk)
+void AParticleMarker::SetShown(TINT a_iShown)
 {
-    m_pMarkerModel->SetVisible(a_iUnk);
-    m_iUnk18 = a_iUnk;
+    m_pMarkerModel->SetVisible(a_iShown);
+    m_iShown = a_iShown;
 }

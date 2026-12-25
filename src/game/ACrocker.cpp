@@ -163,7 +163,7 @@ static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity
 static inline AAnimatableObject *GetAnim(ANTWorldEntityAnimated *a_pEntity) { return a_pEntity->m_pAnimatable; }
 
 // Sets or clears bit 3 of the entity's flag byte at 0xB8.
-static inline void SetUnkB8Bit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
+static inline void SetEntityBit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
 {
     if (a_bSet)
         a_pEntity->m_ucEntityBits |= 8;
@@ -1286,7 +1286,7 @@ TBOOL ACrocker::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
     if (a_iStart != 0) {
         if (FindComponent<AActorComponent>()->m_iEnabled == 0) {
             m_pActorSlot = ASSeqController::ms_pSingleton->TakeSlot();
-            SetUnkB8Bit3(this, IsVisible());
+            SetEntityBit3(this, IsVisible());
             SetState(5, -1.0f);
             m_pActorSlot->m_oSavedTransform = GetTransform();
             SetVisible(1);

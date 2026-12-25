@@ -64,7 +64,7 @@ void AShrinkMarker::CreateModels()
 
 void AShrinkMarker::Reset()
 {
-    SetUnk18(0);
+    SetShown(0);
     m_iShowModels = 0;
     ATargetMarker::Reset();
 }
@@ -178,12 +178,12 @@ void AShrinkMarker::UpdateModel()
     }
 }
 
-void AShrinkMarker::SetUnk18(TINT a_iUnk)
+void AShrinkMarker::SetShown(TINT a_iShown)
 {
-    m_pModel1->SetVisible(a_iUnk);
-    m_pModel2->SetVisible(a_iUnk);
-    m_pModel3->SetVisible(a_iUnk);
-    m_iUnk18 = a_iUnk;
+    m_pModel1->SetVisible(a_iShown);
+    m_pModel2->SetVisible(a_iShown);
+    m_pModel3->SetVisible(a_iShown);
+    m_iShown = a_iShown;
 }
 
 // The original's .rodata has a -1.0f after the functions' constants that no

@@ -55,13 +55,13 @@ void AInGameMessageScreen::OnActivate()
         m_pBackdrop->m_uiFlags |= 1;
     }
     if (g_oTheApp.m_iPaused == 0)
-        g_oTheApp.SetUnk78(1);
+        g_oTheApp.SetPaused(1);
 }
 
 void AInGameMessageScreen::OnDeactivate()
 {
     ShowBox(0);
-    g_oTheApp.SetUnk78(0);
+    g_oTheApp.SetPaused(0);
 }
 
 TBOOL AInGameMessageScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)

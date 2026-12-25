@@ -182,7 +182,7 @@ void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
     m_aModels[3]->SetOpacity(fAlpha);
 
     m_fRadius = m_fGrowth * a_fDeltaTime + m_fRadius;
-    SetModelUnk20(m_aModels[0], m_fRadius);
+    SetModelScale(m_aModels[0], m_fRadius);
     m_aModels[2]->m_vScale.Set(m_fRadius, m_fRadius, m_fRadius, 1.0f);
     m_aModels[3]->m_vScale.Set(m_fRadius, m_fRadius, m_fRadius, 1.0f);
     TVector4 vScale = TVector4::VEC_ZERO;

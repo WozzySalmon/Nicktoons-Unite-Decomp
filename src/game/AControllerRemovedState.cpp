@@ -110,7 +110,7 @@ void AControllerRemovedState::OnInsertion()
     pRoot->AddChildTail(m_pPrompt);
     AGameState::OnInsertion();
     m_iWasInGame = g_oTheApp.m_iInGame;
-    g_oTheApp.SetUnk74(0);
+    g_oTheApp.SetInGame(0);
     m_iSoundWasPaused = ASoundManager::ms_pSingleton->IsPaused();
     ASoundManager::ms_pSingleton->PauseAllCues(1);
 }
@@ -124,7 +124,7 @@ void AControllerRemovedState::OnRemoval()
     delete m_pBackground;
     m_pBackground = TNULL;
     AGameState::OnRemoval();
-    g_oTheApp.SetUnk74(m_iWasInGame);
+    g_oTheApp.SetInGame(m_iWasInGame);
 
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame", 0), 0);
     ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "Music", 0), 0);

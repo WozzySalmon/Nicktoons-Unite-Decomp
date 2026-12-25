@@ -54,7 +54,7 @@ void AMiniFleabotBehaviour::SelectSchedule()
 
     UpdateEnvironment();
     TINT iSchedule;
-    if (GetSelectedEnemy() != TNULL && IsUnkC4AtZero()) {
+    if (GetSelectedEnemy() != TNULL && CanSeeSelectedEnemy()) {
         if (m_iUnk120 == 1) {
             m_iUnk120 = 0;
             iSchedule = 0x63;

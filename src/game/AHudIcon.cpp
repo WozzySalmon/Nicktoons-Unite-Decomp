@@ -66,7 +66,7 @@ AHudIcon::AHudIcon(TINT a_iPlayerIndex, const TCHAR *a_szName)
     m_iPlayerIndex = a_iPlayerIndex;
     m_pPicture1 = TNULL;
     m_pPicture2 = TNULL;
-    m_uiFrontColour = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
+    m_uiFrontColour = MakeColourFromFloats(0.0f, 0.0f, 0.0f, 1.0f);
     m_pHolder2 = TNULL;
     m_pHolder1 = TNULL;
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
@@ -79,7 +79,7 @@ AHudIcon::AHudIcon(TINT a_iPlayerIndex, const TCHAR *a_szName)
     m_pPicture1->Show();
     m_pPicture1->m_fAlphaDelay = pBlock->m_fBarFadeDelay;
     m_pPicture1->m_fAlphaSpeed = pBlock->m_fBarFadeSpeed;
-    TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fBarFlashRed, pBlock->m_fBarFlashGreen, pBlock->m_fBarFlashBlue, 1.0f);
+    TUINT32 uiColour = MakeColourFromFloats(pBlock->m_fBarFlashRed, pBlock->m_fBarFlashGreen, pBlock->m_fBarFlashBlue, 1.0f);
     m_pPicture1->m_uiBaseColour = uiColour;
     m_pPicture1->m_uiColourNow = uiColour;
     m_pPicture1->m_uiTargetColour = 0xFF;
@@ -94,7 +94,7 @@ AHudIcon::AHudIcon(TINT a_iPlayerIndex, const TCHAR *a_szName)
     m_pPicture2->Show();
     m_pPicture2->m_fAlphaDelay = pBlock->m_fBarFadeDelay;
     m_pPicture2->m_fAlphaSpeed = pBlock->m_fBarFadeSpeed;
-    uiColour = Unk7F211480Colour(pBlock->m_fBarFlashRed, pBlock->m_fBarFlashGreen, pBlock->m_fBarFlashBlue, 1.0f);
+    uiColour = MakeColourFromFloats(pBlock->m_fBarFlashRed, pBlock->m_fBarFlashGreen, pBlock->m_fBarFlashBlue, 1.0f);
     m_pPicture2->m_uiBaseColour = uiColour;
     m_pPicture2->m_uiColourNow = uiColour;
     m_pPicture2->m_fColourSpeed = pBlock->m_fBarFlashSpeed;
@@ -117,7 +117,7 @@ AHudIcon::AHudIcon(TINT a_iPlayerIndex, const TCHAR *a_szName)
     m_pHolder1->AddChildTail(m_pPicture1);
     AddChildTail(m_pHolder1);
     m_pHolder1->GetDimensions(fW, fH);
-    Unk7F2AC9D8(fW * pBlock->m_fBarHolderWidth, fH);
+    SetOwnDimensions(fW * pBlock->m_fBarHolderWidth, fH);
     Show();
 }
 

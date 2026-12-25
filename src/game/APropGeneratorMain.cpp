@@ -228,7 +228,7 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
             m_fChargeAngle += a_fDeltaTime;
             TFLOAT fScale = (1.0f - cosf(m_fChargeAngle * g_fTwoPi)) * 0.5f;
             TVector4 vScale = g_vPropPulseColour * fScale;
-            m_pAnimatable->GetModelRef()->SetUnk50(vScale);
+            m_pAnimatable->GetModelRef()->SetHitColour(vScale);
         } else if (m_fChargeAngle != 0.0f) {
             m_fChargeAngle += a_fDeltaTime;
             TFLOAT fScale = (1.0f - cosf(m_fChargeAngle * g_fTwoPi)) * 0.5f;
@@ -236,13 +236,13 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
                 m_fChargeAngle = 0.0f;
             } else {
                 TVector4 vScale = g_vPropPulseColour * fScale;
-                m_pAnimatable->GetModelRef()->SetUnk50(vScale);
+                m_pAnimatable->GetModelRef()->SetHitColour(vScale);
             }
         } else {
-            m_pAnimatable->GetModelRef()->SetUnk50(TVector4::VEC_ZERO);
+            m_pAnimatable->GetModelRef()->SetHitColour(TVector4::VEC_ZERO);
         }
     } else {
-        m_pAnimatable->GetModelRef()->SetUnk50(TVector4::VEC_ZERO);
+        m_pAnimatable->GetModelRef()->SetHitColour(TVector4::VEC_ZERO);
         m_fChargeAngle = 0.0f;
     }
     if (m_iState1E0 == 0)

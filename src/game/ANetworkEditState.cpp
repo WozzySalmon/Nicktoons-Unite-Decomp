@@ -113,7 +113,7 @@ void ANetworkEditState::OnInsertion()
         ACollisionManager2::ms_pSingleton->AddObject(m_pCollision);
     }
 
-    g_oTheApp.SetUnk74(1);
+    g_oTheApp.SetInGame(1);
     new AMultiViewportManager;
     new ATerrainInterface;
     AGUISystem::GetSingleton()->m_pScreen->SetPointerVisible(TTRUE);

@@ -83,11 +83,11 @@ AInGameOptionsScreen::~AInGameOptionsScreen()
 void AInGameOptionsScreen::Open()
 {
     AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pColours;
-    TUINT32 uiColour30 = Unk7F211480Colour(pLook->m_afChosenColour[0], pLook->m_afChosenColour[1], pLook->m_afChosenColour[2], 1.0f);
-    TUINT32 uiColour0C = Unk7F211480Colour(pLook->m_afSelectedColour[0], pLook->m_afSelectedColour[1], pLook->m_afSelectedColour[2], 1.0f);
-    TUINT32 uiColour18 = Unk7F211480Colour(pLook->m_afEnabledColour[0], pLook->m_afEnabledColour[1], pLook->m_afEnabledColour[2], 1.0f);
-    TUINT32 uiColour24 = Unk7F211480Colour(pLook->m_afDisabledColour[0], pLook->m_afDisabledColour[1], pLook->m_afDisabledColour[2], 1.0f);
-    TUINT32 uiColour = Unk7F211480Colour(pLook->m_afColour[0], pLook->m_afColour[1], pLook->m_afColour[2], 1.0f);
+    TUINT32 uiColour30 = MakeColourFromFloats(pLook->m_afChosenColour[0], pLook->m_afChosenColour[1], pLook->m_afChosenColour[2], 1.0f);
+    TUINT32 uiColour0C = MakeColourFromFloats(pLook->m_afSelectedColour[0], pLook->m_afSelectedColour[1], pLook->m_afSelectedColour[2], 1.0f);
+    TUINT32 uiColour18 = MakeColourFromFloats(pLook->m_afEnabledColour[0], pLook->m_afEnabledColour[1], pLook->m_afEnabledColour[2], 1.0f);
+    TUINT32 uiColour24 = MakeColourFromFloats(pLook->m_afDisabledColour[0], pLook->m_afDisabledColour[1], pLook->m_afDisabledColour[2], 1.0f);
+    TUINT32 uiColour = MakeColourFromFloats(pLook->m_afColour[0], pLook->m_afColour[1], pLook->m_afColour[2], 1.0f);
 
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x163));
 

@@ -128,7 +128,7 @@ inline ACalamitousSchedule *ACalamitous::GetSchedule()
 static inline AAnimatableObject *GetAnim(ANTWorldEntityAnimated *a_pEntity) { return a_pEntity->m_pAnimatable; }
 
 // Sets or clears bit 3 of the entity's flag byte at 0xB8.
-static inline void SetUnkB8Bit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
+static inline void SetEntityBit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
 {
     if (a_bSet)
         a_pEntity->m_ucEntityBits |= 8;
@@ -262,7 +262,7 @@ ACalamitous::ACalamitous()
     m_apTurret[3]->SetActorName("CalamitousB4");
     m_pCollision854 = (ACalamitousCollisionEntity *)ANTEntityManager::ms_pSingleton->CreateEntity(&ACalamitousCollisionEntity::ms_oClass);
     m_pCollision854->SetPosition(m_vBasePosition);
-    GetModelRef(pChar)->Unk7F05D0AC();
+    GetModelRef(pChar)->DisableMultiTexture();
     pChar->ANTWorldEntity::AddMarker(new AModelMarker(5, s_strACalamitousInteraction.m_oString, 1.0f));
     CreateVoice();
     SetBossIdleCue(0x267);
@@ -343,7 +343,7 @@ void ACalamitous::PostCreate()
         ANTWorldEntity *pEntity = ANTWorldEntity::FindEntity(
             TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
         if (pEntity)
-            GetModelRef((ANTWorldEntityAnimated *)pEntity)->Unk7F05D0AC();
+            GetModelRef((ANTWorldEntityAnimated *)pEntity)->DisableMultiTexture();
     }
 
     AEnemyManager::ms_pSingleton->CreateEnemies(0, GetSpawnLimit(0));
@@ -1299,7 +1299,7 @@ TBOOL ACalamitous::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
     if (a_iStart != 0) {
         if (FindComponent<AActorComponent>()->m_iEnabled == 0) {
             m_pActorSlot = ASSeqController::ms_pSingleton->TakeSlot();
-            SetUnkB8Bit3(this, IsVisible());
+            SetEntityBit3(this, IsVisible());
             SetState(5, -1.0f);
             m_pActorSlot->m_oSavedTransform = GetTransform();
             SetVisible(1);
@@ -1526,10 +1526,10 @@ void ACalamitous::SetMarkersFlag(TINT a_iUnk)
     // The entity's two markers (0x3C, 0x40); kind 5 is this unit's node.
     ATargetMarker *pNode = m_pMarker;
     if (pNode && pNode->m_iKind == 5)
-        pNode->SetUnk18(a_iUnk);
+        pNode->SetShown(a_iUnk);
     pNode = m_pMarker2;
     if (pNode && pNode->m_iKind == 5)
-        pNode->SetUnk18(a_iUnk);
+        pNode->SetShown(a_iUnk);
 }
 
 inline TINT ACalamitous::GetEnemyType() { return 0x1A; }

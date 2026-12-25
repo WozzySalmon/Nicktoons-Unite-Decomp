@@ -102,7 +102,7 @@ public:
     virtual void DestroyDebugText();
 
     void GXDrawDone() __asm__("GXDrawDone");
-    void Unk7F2BA138();
+    void WaitForDrawDone();
     // Flushes every order table (OpenBarnyard's FlushOrderTables).
     void FlushOrderTables();
 

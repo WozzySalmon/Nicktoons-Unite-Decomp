@@ -77,7 +77,7 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     m_fUnk7C = 0.0f;
     m_pOwner = a_pOwner;
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
-    Unk7F2AC9D8(a_fWidth, a_fHeight);
+    SetOwnDimensions(a_fWidth, a_fHeight);
 
     const TCHAR *szArrow = "SelectArrow";
     m_pCharacterIcon = new AHudCharacterIcon(a_pOwner, szArrow);
@@ -89,31 +89,31 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     m_pRoot->Create(fW, fH);
     m_pRoot->SetAttachment(4, 4);
     m_pRoot->Show();
-    m_pRoot->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
+    m_pRoot->SetColour(MakeColourFromFloats(0.0f, 0.0f, 0.0f, 0.0f));
 
     const TCHAR *szBar = "Bar";
     m_pBarHolder = new T2GUIRectangle();
     m_pBarHolder->Create(fW * pBlock->m_fCharacterBarWidth, fH);
-    m_pBarHolder->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
+    m_pBarHolder->SetColour(MakeColourFromFloats(0.0f, 0.0f, 0.0f, 0.0f));
     m_pBarHolder->SetAttachment(5, 5);
     m_pBarHolder->Show();
 
     m_pHealthIcon = new AHudHealthIcon(a_pOwner, szBar, a_iIndex);
     m_pHealthIcon->SetAttachment(3, 3);
-    m_pHealthIcon->SetFrontColour(Unk7F211480Colour(pBlock->m_fHealthRed, pBlock->m_fHealthGreen, pBlock->m_fHealthBlue, 1.0f));
-    m_pHealthIcon->SetBackColour(Unk7F211480Colour(pBlock->m_fBarBackRed, pBlock->m_fBarBackGreen, pBlock->m_fBarBackBlue, 1.0f));
+    m_pHealthIcon->SetFrontColour(MakeColourFromFloats(pBlock->m_fHealthRed, pBlock->m_fHealthGreen, pBlock->m_fHealthBlue, 1.0f));
+    m_pHealthIcon->SetBackColour(MakeColourFromFloats(pBlock->m_fBarBackRed, pBlock->m_fBarBackGreen, pBlock->m_fBarBackBlue, 1.0f));
 
     m_pEnergyIcon = new AHudEnergyIcon(a_pOwner, szBar, a_iIndex);
     m_pEnergyIcon->SetAttachment(5, 5);
-    m_pEnergyIcon->SetFrontColour(Unk7F211480Colour(pBlock->m_fEnergyRed, pBlock->m_fEnergyGreen, pBlock->m_fEnergyBlue, 1.0f));
-    m_pEnergyIcon->SetBackColour(Unk7F211480Colour(pBlock->m_fBarBackRed, pBlock->m_fBarBackGreen, pBlock->m_fBarBackBlue, 1.0f));
+    m_pEnergyIcon->SetFrontColour(MakeColourFromFloats(pBlock->m_fEnergyRed, pBlock->m_fEnergyGreen, pBlock->m_fEnergyBlue, 1.0f));
+    m_pEnergyIcon->SetBackColour(MakeColourFromFloats(pBlock->m_fBarBackRed, pBlock->m_fBarBackGreen, pBlock->m_fBarBackBlue, 1.0f));
     m_pBarHolder->AddChildTail(m_pHealthIcon);
     m_pBarHolder->AddChildTail(m_pEnergyIcon);
 
     m_pWeaponHolder = new T2GUIRectangle();
     m_pWeaponHolder->Create(fW * pBlock->m_fPowerWidth, fH);
     m_pWeaponHolder->SetAttachment(3, 3);
-    m_pWeaponHolder->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
+    m_pWeaponHolder->SetColour(MakeColourFromFloats(0.0f, 0.0f, 0.0f, 0.0f));
     m_pWeaponHolder->Show();
     m_pWeaponIcon = new AHudWeaponIcon(m_pOwner, -a_fAngle);
     m_pWeaponIcon->SetAttachment(4, 4);

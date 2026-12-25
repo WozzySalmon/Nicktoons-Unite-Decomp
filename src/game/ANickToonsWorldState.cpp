@@ -80,7 +80,7 @@ ANickToonsWorldState::~ANickToonsWorldState()
 
 void ANickToonsWorldState::OnActivate()
 {
-    g_oTheApp.SetUnk74(1);
+    g_oTheApp.SetInGame(1);
     m_pCameraController->SetCamera(g_oTheApp.m_pCameras->GetCurrentCamera());
     if (m_iLevelCompleted == 0 && m_iRestartLevel == 0) {
         m_HUDParams.SetFlags(m_iSavedHudFlags);
@@ -147,7 +147,7 @@ static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0
 
 void ANickToonsWorldState::OnInsertion()
 {
-    g_oTheApp.SetUnk74(1);
+    g_oTheApp.SetInGame(1);
     m_pCameraController = new ACameraController(m_pLevelWorld);
     ASSeqController::ms_pSingleton->FindActors();
     m_pCameraController->SetFreeMode((TINT)APlayerManager::ms_pSingleton->GetPlayer(0));
@@ -161,7 +161,7 @@ void ANickToonsWorldState::OnInsertion()
     FadeOutHUD();
     ShowHUD();
     AGameState::OnInsertion();
-    g_oTheApp.SetUnk74(1);
+    g_oTheApp.SetInGame(1);
     g_iWorldStateActive = 1;
     APlayerManager::ms_pSingleton->m_vSpawnPosition = APlayerManager::ms_pSingleton->GetCentre();
     StartOpeningSequence();
@@ -181,7 +181,7 @@ void ANickToonsWorldState::OnRemoval()
     AVibrationManager::ms_pSingleton->Reset();
     AJoinManager::ms_pSingleton->m_iJoinMode = 2;
     g_iWorldStateActive = 0;
-    g_oTheApp.SetUnk74(0);
+    g_oTheApp.SetInGame(0);
     AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pCounterHud);
     delete m_pCounterHud;
     m_pCounterHud = TNULL;
@@ -221,7 +221,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
         m_fEndDelay -= a_fDeltaTime;
         if (m_fEndDelay <= 0.0f) {
             if (m_pLevelWorld->m_oParams.m_iLevel == 0xC) {
-                g_oTheApp.SetUnk74(0);
+                g_oTheApp.SetInGame(0);
                 AGameLoader::EndLevel(0x12, 1);
                 return TTRUE;
             }
@@ -245,7 +245,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
                 AGameStateController::ms_pSingleton->PushState(new AWeaponUpgradeState());
             m_iUpgradesShown = 1;
         } else {
-            g_oTheApp.SetUnk74(0);
+            g_oTheApp.SetInGame(0);
             AGameLoader::EndLevel(iCmd, 0);
             m_iUpgradesShown = 0;
         }
@@ -253,13 +253,13 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
     }
     if (m_iRestartLevel != 0) {
         TINT iLevel = m_pLevelWorld->m_oParams.m_iLevel;
-        g_oTheApp.SetUnk74(0);
+        g_oTheApp.SetInGame(0);
         AGameLoader::EndLevel(iLevel, 0);
         m_iUpgradesShown = 0;
         return TTRUE;
     }
     if (m_iQuitLevel != 0) {
-        g_oTheApp.SetUnk74(0);
+        g_oTheApp.SetInGame(0);
         AGameLoader::EndLevel(0x12, 0);
         return TTRUE;
     }

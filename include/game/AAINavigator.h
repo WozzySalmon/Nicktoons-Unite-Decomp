@@ -52,7 +52,7 @@ public:
                       const TVector4 *a_pFacing);
 
     // The schedule reads the state word at 0x18 as an integer (1 or 2).
-    TSTRIPPED TINT GetStateUnk18() const;
+    TSTRIPPED TINT GetState() const;
     // AAISchedule reads the result and the current goal's move type.
     TSTRIPPED RESULT GetResult() const;
     TSTRIPPED TINT GetMoveType() const;
@@ -92,7 +92,7 @@ private:
 };
 
 // TSTRIPPED and defined after the class: no copies in AAINavigator.cpp.
-inline TINT AAINavigator::GetStateUnk18() const { return (TINT)m_eState; }
+inline TINT AAINavigator::GetState() const { return (TINT)m_eState; }
 inline AAINavigator::RESULT AAINavigator::GetResult() const { return m_eResult; }
 inline TINT AAINavigator::GetMoveType() const { return m_CurrentGoal.m_eMoveType; }
 

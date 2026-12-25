@@ -150,7 +150,7 @@ parent:
 
 void AFrontEndMainMenuState::OnActivate()
 {
-    g_oTheApp.SetUnk74(0);
+    g_oTheApp.SetInGame(0);
     AFrontEndState::OnActivate();
 
     if (m_pScreen)
@@ -188,7 +188,7 @@ void AFrontEndMainMenuState::OnDeactivate()
         ASoundManager::ms_pSingleton->Reset();
 
     AFrontEndState::OnDeactivate();
-    g_oTheApp.SetUnk74(0);
+    g_oTheApp.SetInGame(0);
 
     if (m_pScreen)
         m_pScreen->OnDeactivate();

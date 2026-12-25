@@ -117,9 +117,9 @@ void ASSeqState::OnInsertion()
     T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
     m_oTimer.SetAttachment(7, 7);
-    m_oTimer.Unk7F2AC9D8(fWidth, fHeight * 0.125f);
+    m_oTimer.SetOwnDimensions(fWidth, fHeight * 0.125f);
     if (g_oTheApp.m_iPR)
-        m_oTimer.Unk7F2AC9D8(fWidth, fHeight * 0.1f);
+        m_oTimer.SetOwnDimensions(fWidth, fHeight * 0.1f);
     m_oTimer.CreateText(fWidth * 0.9f);
     pRoot->AddChildTail(&m_oTimer);
 
@@ -183,7 +183,7 @@ void ASSeqState::OnRemoval()
 
     APlayerManager::ms_pSingleton->m_oColourMarkers.ShowAll(1);
     AHudTimer *pOverlay = &m_oTimer;
-    pOverlay->Unk7F2AC218();
+    pOverlay->Detach();
     pOverlay->m_pParent = TNULL;
     AEnemyManager::ms_pSingleton->SetAllFrozen(0);
     ACameraController::ms_pSingleton->m_pCamera->m_oMatrix.m_fFOV = m_fSavedFOV;

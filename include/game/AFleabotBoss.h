@@ -58,7 +58,7 @@ public:
     void RemoveLaser();
 
     // Inline; the linker dropped the unit's out-of-line copy.
-    TINT GetUnk410() const TSTRIPPED;
+    TINT GetPhase() const TSTRIPPED;
 
     TINT m_iPhase;      // 0x410
     TINT m_iShakeStep;      // 0x414
@@ -87,6 +87,6 @@ public:
     TINT m_iOriginBone;          // 0x5AC
 };
 
-inline TINT AFleabotBoss::GetUnk410() const { return m_iPhase; }
+inline TINT AFleabotBoss::GetPhase() const { return m_iPhase; }
 
 #endif

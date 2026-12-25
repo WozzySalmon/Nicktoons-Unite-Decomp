@@ -204,7 +204,7 @@ void T2GUIElement::SetAlpha(TFLOAT a_fAlpha)
 {
     TFLOAT fR, fG, fB, fA;
     GetColour(&fR, &fG, &fB, &fA);
-    m_iColour = Unk7F211480Colour(fR, fG, fB, a_fAlpha);
+    m_iColour = MakeColourFromFloats(fR, fG, fB, a_fAlpha);
 }
 
 TFLOAT T2GUIElement::GetAlpha()
@@ -218,7 +218,7 @@ void T2GUIElement::SetRGB(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB)
 {
     TFLOAT fR, fG, fB, fA;
     GetColour(&fR, &fG, &fB, &fA);
-    m_iColour = Unk7F211480Colour(a_fR, a_fG, a_fB, fA);
+    m_iColour = MakeColourFromFloats(a_fR, a_fG, a_fB, fA);
 }
 
 void AInGameHud::ScaleRoot(TFLOAT a_fScale)
@@ -274,7 +274,7 @@ TINT BlendColour(TUINT32 a_uiColour, TUINT32 a_uiTarget, TUINT32 *a_puiOut, TINT
             TMath::Clip(fA, 0.0f, fTargetA);
         }
     }
-    TUINT32 uiColour = Unk7F211480Colour(fR, fG, fB, fA);
+    TUINT32 uiColour = MakeColourFromFloats(fR, fG, fB, fA);
     *a_puiOut = uiColour;
     if (a_iAlpha == 1) {
         if (uiColour == a_uiTarget)

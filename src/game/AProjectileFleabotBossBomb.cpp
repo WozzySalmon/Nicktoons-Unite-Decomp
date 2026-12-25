@@ -55,7 +55,7 @@ static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY,
     }
 }
 
-static inline void SetUnk30(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+static inline void SetAngularSpeed(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 {
     TUINT32 uiFlags = a_pParticle->m_uiFlags;
     if (uiFlags & 0x1) {
@@ -90,9 +90,9 @@ void AProjectileFleabotBossBomb::FireFrom(const TVector4 &a_rcPosition, const TV
         }
 
         if (m_apParticles[0])
-            SetUnk30(m_apParticles[0], 0.0f, 0.0f, g_fPi);
+            SetAngularSpeed(m_apParticles[0], 0.0f, 0.0f, g_fPi);
         if (m_apParticles[1])
-            SetUnk30(m_apParticles[1], 0.0f, 0.0f, -g_fPi);
+            SetAngularSpeed(m_apParticles[1], 0.0f, 0.0f, -g_fPi);
     }
 
     m_oShadow.Start();

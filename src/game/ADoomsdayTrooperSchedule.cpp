@@ -136,7 +136,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
             return;
         case 0:
         default:
-            if ((TUINT)((static_cast<AAINavigator *>(m_pNavigator))->GetStateUnk18() - 1) <= 1U)
+            if ((TUINT)((static_cast<AAINavigator *>(m_pNavigator))->GetState() - 1) <= 1U)
                 UpdateMoveTask(a_fDeltaTime);
             if (IsTaskTimeUp() != 0)
                 OnTaskFinished(a_iTask, 0);
@@ -156,7 +156,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
         if (!((static_cast<AEnemyBehaviour *>(m_pBehaviour))->GetSelectedEnemyDistanceSq() >
               g_pDoomsdayTrooperData->m_pRanges->m_fChargeMaxDistance * g_pDoomsdayTrooperData->m_pRanges->m_fChargeMaxDistance))
             (static_cast<AAINavigator *>(m_pNavigator))->Stop(1);
-        if ((TUINT)((static_cast<AAINavigator *>(m_pNavigator))->GetStateUnk18() - 1) <= 1U)
+        if ((TUINT)((static_cast<AAINavigator *>(m_pNavigator))->GetState() - 1) <= 1U)
             UpdateMoveTask(a_fDeltaTime);
         return;
     case 9:

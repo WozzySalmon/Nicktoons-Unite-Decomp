@@ -16,10 +16,10 @@ struct AGUIMenuButtonRecord {
         m_fMargin = 0.0f;
         m_fScale = 1.0f;
         m_fSelectedScale = 1.25f;
-        m_uiSelectedColour = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
-        m_uiColour = Unk7F211480Colour(0.0f, 0.0f, 1.0f, 1.0f);
-        m_uiDisabledColour = Unk7F211480Colour(0.5f, 0.1f, 0.0f, 1.0f);
-        m_uiChosenColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
+        m_uiSelectedColour = MakeColourFromFloats(0.0f, 1.0f, 0.0f, 1.0f);
+        m_uiColour = MakeColourFromFloats(0.0f, 0.0f, 1.0f, 1.0f);
+        m_uiDisabledColour = MakeColourFromFloats(0.5f, 0.1f, 0.0f, 1.0f);
+        m_uiChosenColour = MakeColourFromFloats(1.0f, 1.0f, 1.0f, 1.0f);
         m_fWidth = 0.0f;
     }
 
@@ -40,8 +40,8 @@ struct AGUIMenuButtonRecord {
 struct AGUIMenuButtonStyle {
     AGUIMenuButtonStyle()
         : m_pFont(TNULL), m_wszText(TNULL), m_fMargin(0.0f), m_fScale(1.0f), m_fSelectedScale(1.25f),
-          m_uiSelectedColour(Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f)), m_uiColour(Unk7F211480Colour(0.0f, 0.0f, 1.0f, 1.0f)),
-          m_uiDisabledColour(Unk7F211480Colour(0.5f, 0.1f, 0.0f, 1.0f)), m_uiChosenColour(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f)),
+          m_uiSelectedColour(MakeColourFromFloats(0.0f, 1.0f, 0.0f, 1.0f)), m_uiColour(MakeColourFromFloats(0.0f, 0.0f, 1.0f, 1.0f)),
+          m_uiDisabledColour(MakeColourFromFloats(0.5f, 0.1f, 0.0f, 1.0f)), m_uiChosenColour(MakeColourFromFloats(1.0f, 1.0f, 1.0f, 1.0f)),
           m_fWidth(0.0f)
     {
     }

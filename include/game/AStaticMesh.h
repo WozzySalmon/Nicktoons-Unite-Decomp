@@ -28,7 +28,7 @@ public:
 
     // APickupSolid checks the pointer at 0x2C three times before writing
     // m_fOpacity; the original calls this inline helper on each occasion.
-    TBOOL Unk2C() const
+    TBOOL HasModelInstance() const
     {
         TBOOL bFlag = TTRUE;
         if (m_pModelInstance == TNULL)

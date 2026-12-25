@@ -871,7 +871,7 @@ void ABob::CreateSoakedModel()
         strJoint.Format("emitter_drip_0%d", i + 1);
         m_aiDripBones[i] = oModel->GetBone(strJoint.m_pBuffer);
     }
-    oModel->Unk7F05D0AC();
+    oModel->DisableMultiTexture();
 }
 
 void ABob::PlayStateAnimation(TINT a_iState)

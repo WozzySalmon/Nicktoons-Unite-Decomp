@@ -170,16 +170,16 @@ void AFleabotBoss::FindWaypoints()
 }
 TVector4 AFleabotBoss::GetWantedPosition()
 {
-    if (GetUnk410() == 3 || GetUnk410() == 4) {
+    if (GetPhase() == 3 || GetPhase() == 4) {
         return m_apHomeWaypoints[0]->m_vTranslation;
     }
-    if (GetUnk410() == 1) {
+    if (GetPhase() == 1) {
         return m_apWaypoints[0]->m_vTranslation;
     }
-    if (GetUnk410() == 5) {
+    if (GetPhase() == 5) {
         return m_apWaypoints[1]->m_vTranslation;
     }
-    if (GetUnk410() == 2) {
+    if (GetPhase() == 2) {
         TFLOAT fBest = 0.0f;
         TVector4 vBest = static_cast<ANTWorldEntity *>(this)->m_vTranslation;
         for (TINT i = 0; i <= 4; i++) {
@@ -199,7 +199,7 @@ TVector4 AFleabotBoss::GetWantedFacing()
     // The direction the boss should face, flat on the ground: towards the
     // behaviour's target, towards the prop trigger, or straight ahead.
     TVector4 vDirection;
-    if (GetUnk410() == 1 || GetUnk410() == 2 || GetUnk410() == 6 || GetUnk410() == 5) {
+    if (GetPhase() == 1 || GetPhase() == 2 || GetPhase() == 6 || GetPhase() == 5) {
         AEntityComponentList &rComponents = m_oComponents;
         ANTCharEntity *pChar = this;
         if (rComponents.GetBehaviour()->GetSelectedEnemy() != TNULL) {
@@ -210,7 +210,7 @@ TVector4 AFleabotBoss::GetWantedFacing()
         }
         return pChar->GetFacing();
     }
-    if (GetUnk410() == 3 || GetUnk410() == 4) {
+    if (GetPhase() == 3 || GetPhase() == 4) {
         TString8 oName((T2Allocator *)TNULL);
         // DEADLOCAL: 16 bytes of the original's frame that no instruction
         // touches; the function matches only with an unused local here. Its
@@ -293,7 +293,7 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
             // Landed: stomp.
             m_iHitsSinceLanding = 0;
             SetState(0x63, -1.0f);
-            if (GetUnk410() != 4 && GetUnk410() != 3 && m_iShakeStep == 0) {
+            if (GetPhase() != 4 && GetPhase() != 3 && m_iShakeStep == 0) {
                 ANTCharEntity *pChar = this;
                 for (TINT i = 0; i <= 1; i++) {
                     AFleabotShockwave *pLeg = &m_aLegs[i];

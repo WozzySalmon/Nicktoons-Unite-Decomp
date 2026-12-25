@@ -76,7 +76,7 @@ AHudCountIcon::AHudCountIcon(TINT a_iTarget, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_oCounter.m_fShown = 0.0f;
     m_oCounter.m_pFont = TNULL;
     AHudMenuData *pBlock = AHudData::ms_pSingleton->m_pMenu;
-    TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fCountRed, pBlock->m_fCountGreen, pBlock->m_fCountBlue, 1.0f);
+    TUINT32 uiColour = MakeColourFromFloats(pBlock->m_fCountRed, pBlock->m_fCountGreen, pBlock->m_fCountBlue, 1.0f);
 
     T2GUIFont *pFont = g_pElektronFont;
     m_pText1 = new AGUIFadingText();
@@ -85,7 +85,7 @@ AHudCountIcon::AHudCountIcon(TINT a_iTarget, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pText1->SetAttachment(3, 3);
     m_pText1->m_oText.SetAttachment(3, 3);
     m_pText1->m_oText.m_iColour = uiColour;
-    m_pText1->m_oText.SetUnk58(0);
+    m_pText1->m_oText.SetAlignment(0);
     m_pText1->SetFlag(1, TTRUE);
     TFLOAT fW1, fH1;
     m_pText1->GetDimensions(fW1, fH1);
@@ -103,7 +103,7 @@ AHudCountIcon::AHudCountIcon(TINT a_iTarget, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pText2->SetAttachment(5, 5);
     m_pText2->SetFlag(1, TTRUE);
     m_pText2->m_oText.m_iColour = uiColour;
-    m_pText2->m_oText.SetUnk58(0);
+    m_pText2->m_oText.SetAlignment(0);
     TFLOAT fW, fH;
     m_pText2->GetDimensions(fW, fH);
 
@@ -135,7 +135,7 @@ AHudCountIcon::AHudCountIcon(TINT a_iTarget, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pPictureHolder->AddChildTail(m_pPicture);
     m_pPictureHolder->AddChildTail(m_pText2Holder);
     AddChildTail(m_pPictureHolder);
-    Unk7F2AC9D8(a_fWidth, a_fHeight);
+    SetOwnDimensions(a_fWidth, a_fHeight);
     m_uiFlags |= 1;
 }
 

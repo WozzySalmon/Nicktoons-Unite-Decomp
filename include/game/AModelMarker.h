@@ -18,7 +18,7 @@ public:
 
     virtual void Reset();
     virtual void UpdateModel();
-    virtual void SetUnk18(TINT a_iUnk);
+    virtual void SetShown(TINT a_iShown);
 
     // AModelMarker::CreateModel: creates the animated model.
     void CreateModel(TPString8 a_oName);

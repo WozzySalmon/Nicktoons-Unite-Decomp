@@ -230,7 +230,7 @@ TBOOL AAISchedule::StartTask(TINT a_iTask)
     }
     case 4:
     case 5:
-        if ((TUINT)(m_pNavigator->GetStateUnk18() - 1) > 1U) {
+        if ((TUINT)(m_pNavigator->GetState() - 1) > 1U) {
             OnTaskFinished(a_iTask, TFALSE);
             return TTRUE;
         }
@@ -337,7 +337,7 @@ void AAISchedule::ResetComponent()
 void AAISchedule::UpdateMoveTask(TFLOAT a_fDeltaTime)
 {
     AAINavigator *pNavigator = m_pNavigator;
-    TINT iState = pNavigator->GetStateUnk18();
+    TINT iState = pNavigator->GetState();
     if ((TUINT)(iState - 1) > 1U) {
         if (pNavigator->GetResult() != AAINavigator::RESULT_Reached)
             OnTaskFailed(m_pManager->GetCurrentTask());

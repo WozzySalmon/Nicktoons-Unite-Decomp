@@ -51,7 +51,7 @@ TBOOL APagedParticles::Update(TFLOAT a_fDeltaTime)
         m_oPositions[i].x += sinf(fIndex);
         m_oPositions[i].z += cosf(fIndex);
         m_oAges[i] = 0.8f;
-        m_oColours[i] = Unk7F211480Colour(0.5f, 0.5f, 0.9f, 0.5f);
+        m_oColours[i] = MakeColourFromFloats(0.5f, 0.5f, 0.9f, 0.5f);
     }
     return TTRUE;
 }

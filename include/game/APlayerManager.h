@@ -104,13 +104,13 @@ public:
     // destructor truncates the result once, after the loop).
     // Stores a_uiPlayer in the first free (4) m_aJoinOrder entry and returns
     // its index, or 4 when there is none.
-    TSTRIPPED TUINT8 ClaimUnk2DC(TUINT8 a_uiPlayer);
+    TSTRIPPED TUINT8 ClaimJoinPlace(TUINT8 a_uiPlayer);
 
     // Puts a_uiNew in the m_aJoinOrder entry holding a_iPlayer (inline: a
     // `break` in ReleasePlayer itself makes GCC peel the loop's first test).
-    TSTRIPPED void ReplaceUnk2DC(TINT a_iPlayer, TUINT8 a_uiNew);
+    TSTRIPPED void ReplaceInJoinOrder(TINT a_iPlayer, TUINT8 a_uiNew);
 
-    TSTRIPPED TUINT8 FindUnk2DC(TINT a_iPlayer) const;
+    TSTRIPPED TUINT8 FindJoinPlace(TINT a_iPlayer) const;
 
     // A T2Array: indexing it with a variable computes the array's address
     // before the index (lwzx base, index), unlike a plain array.
@@ -145,7 +145,7 @@ inline APlayerEntity *APlayerManager::GetPlayer(TINT a_iIndex) const
     return TNULL;
 }
 
-inline TUINT8 APlayerManager::ClaimUnk2DC(TUINT8 a_uiPlayer)
+inline TUINT8 APlayerManager::ClaimJoinPlace(TUINT8 a_uiPlayer)
 {
     for (TUINT8 i = 0; i <= 3; i++) {
         if (m_aJoinOrder[i] == 4) {
@@ -156,7 +156,7 @@ inline TUINT8 APlayerManager::ClaimUnk2DC(TUINT8 a_uiPlayer)
     return 4;
 }
 
-inline void APlayerManager::ReplaceUnk2DC(TINT a_iPlayer, TUINT8 a_uiNew)
+inline void APlayerManager::ReplaceInJoinOrder(TINT a_iPlayer, TUINT8 a_uiNew)
 {
     for (TUINT8 i = 0; i <= 3; i++) {
         if (m_aJoinOrder[i] == a_iPlayer) {
@@ -166,7 +166,7 @@ inline void APlayerManager::ReplaceUnk2DC(TINT a_iPlayer, TUINT8 a_uiNew)
     }
 }
 
-inline TUINT8 APlayerManager::FindUnk2DC(TINT a_iPlayer) const
+inline TUINT8 APlayerManager::FindJoinPlace(TINT a_iPlayer) const
 {
     for (TUINT8 i = 0; i <= 3; i++) {
         if (m_aJoinOrder[i] == a_iPlayer)

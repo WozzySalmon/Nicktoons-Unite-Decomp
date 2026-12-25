@@ -105,7 +105,7 @@ public:
     TBOOL IsDirty() const;
     // The frustum planes in world space, and the same for the guard planes.
     const TPlane *GetWorldPlanes();
-    const TPlane *GetUnkPlanes();
+    const TPlane *GetGuardWorldPlanes();
     void GetWorldPlanes(TPlane *a_pOutPlanes, TINT a_iNumPlanes);
     // < 0: outside, 0: inside every plane, > 0: the planes it crosses.
     static TINT CullSphereToFrustum(const TSphere &a_rSphere, const TPlane *a_pPlanes, TINT a_iClipFlags,

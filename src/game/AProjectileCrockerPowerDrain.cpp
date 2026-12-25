@@ -254,7 +254,7 @@ void AProjectileCrockerPowerDrain::StopEffects()
 void AProjectileCrockerPowerDrain::UpdateRing(TFLOAT a_fDeltaTime, TINT a_iIndex)
 {
     m_afRingScales[a_iIndex] += a_fDeltaTime * 1.5f;
-    SetModelUnk20(m_aRings[a_iIndex], m_afRingScales[a_iIndex]);
+    SetModelScale(m_aRings[a_iIndex], m_afRingScales[a_iIndex]);
     m_afRingTimes[a_iIndex] -= a_fDeltaTime;
     if (m_afRingTimes[a_iIndex] < 0.0f)
         m_afRingTimes[a_iIndex] = 0.0f;

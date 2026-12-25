@@ -62,7 +62,7 @@ void AInGamePlayerScreen::Open()
     }
     FormatTags(m_wszPlayerName, 0x40, 0x15E, PPropertyValue((TWCHAR *)wszName, 0));
 
-    TUINT32 uiColour = Unk7F211480Colour(pColours->m_afPauseEntryColour[0], pColours->m_afPauseEntryColour[1], pColours->m_afPauseEntryColour[2], 1.0f);
+    TUINT32 uiColour = MakeColourFromFloats(pColours->m_afPauseEntryColour[0], pColours->m_afPauseEntryColour[1], pColours->m_afPauseEntryColour[2], 1.0f);
     T2GUIFont *pFont = g_pMenuFont;
     if (m_iMode == 0) {
         RebuildMenu(4);
@@ -111,7 +111,7 @@ void AInGamePlayerScreen::Open()
     T2GUIFont *pTextFont = g_pLargeFont;
     m_pMessage = new AGUIFadingText();
     m_pMessage->SetUpText(pTextFont, wszText, pTextFont->GetTextWidth(wszText, 1.0f));
-    m_pMessage->SetBaseColour(Unk7F211480Colour(pColours->m_afPauseMessageColour[0], pColours->m_afPauseMessageColour[1], pColours->m_afPauseMessageColour[2], 1.0f));
+    m_pMessage->SetBaseColour(MakeColourFromFloats(pColours->m_afPauseMessageColour[0], pColours->m_afPauseMessageColour[1], pColours->m_afPauseMessageColour[2], 1.0f));
     m_pMessage->m_fAlphaSpeed = pColours->m_fPlayerMessageFadeSpeed;
     m_pMessage->m_fAlphaDelay = pColours->m_fPlayerMessageFadeDelay;
     m_pMessage->m_fTargetAlpha = 1.0f;
@@ -148,8 +148,8 @@ void AInGamePlayerScreen::Update(TFLOAT a_fDeltaTime)
         ALivesManager::ms_pSingleton->Reset();
         m_pState->RequestQuit();
         SwitchTo(TNULL);
-        g_oTheApp.SetUnk78(0);
-        g_oTheApp.SetUnk74(0);
+        g_oTheApp.SetPaused(0);
+        g_oTheApp.SetInGame(0);
         break;
     case 1:
         AMusicManager::ms_pSingleton->FadeOut(1.0f);
@@ -157,8 +157,8 @@ void AInGamePlayerScreen::Update(TFLOAT a_fDeltaTime)
         ALivesManager::ms_pSingleton->Reset();
         m_pState->RequestClose();
         SwitchTo(TNULL);
-        g_oTheApp.SetUnk78(0);
-        g_oTheApp.SetUnk74(0);
+        g_oTheApp.SetPaused(0);
+        g_oTheApp.SetInGame(0);
         break;
     default:
         switch (m_iPlayerState) {
@@ -197,7 +197,7 @@ void AInGamePlayerScreen::OnActivate()
     ANickToonsWorldState *pWorldState = ANickToonsWorldState::ms_pSingleton;
     m_iSavedHudFlags = pWorldState->m_HUDParams.m_uiFlags;
     pWorldState->m_HUDParams.SetFlags(0);
-    g_oTheApp.SetUnk78(1);
+    g_oTheApp.SetPaused(1);
 }
 
 void AInGamePlayerScreen::OnDeactivate()

@@ -68,7 +68,7 @@ AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     m_pFont = g_pMediumFont;
     UpdateCount(a_pPlayer);
     FormatTags(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iNumber));
-    TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fNameR, pBlock->m_fNameG, pBlock->m_fNameB, 1.0f);
+    TUINT32 uiColour = MakeColourFromFloats(pBlock->m_fNameR, pBlock->m_fNameG, pBlock->m_fNameB, 1.0f);
 
     m_pNumber = new AGUIFadingText();
     m_pNumber->SetUpText(m_pFont, m_awszNumber, m_pFont->GetTextWidth(m_awszNumber, 1.0f));
@@ -78,7 +78,7 @@ AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     m_pNumber->m_oText.m_iColour = uiColour;
     m_pNumber->m_oText.SetFixedSize(1, pBlock->m_fNameWidth, m_pFont->GetLineHeight());
     m_pNumber->SetDimensions(pBlock->m_fNameWidth, m_pFont->GetLineHeight());
-    m_pNumber->m_oText.SetUnk58(0);
+    m_pNumber->m_oText.SetAlignment(0);
 
     T2GUITextureSection *pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(a_pPlayer->m_iPlayerIndex);
     m_pPortrait = new AGUIFadingPicture();

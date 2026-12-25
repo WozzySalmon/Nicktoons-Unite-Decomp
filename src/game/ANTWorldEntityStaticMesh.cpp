@@ -26,7 +26,7 @@ ANTWorldEntityStaticMesh::ANTWorldEntityStaticMesh()
 
 ANTWorldEntityStaticMesh::~ANTWorldEntityStaticMesh()
 {
-    if (m_oStaticMesh.Unk2C())
+    if (m_oStaticMesh.HasModelInstance())
         AStaticMeshManager::ms_pSingleton->RemoveMesh(&m_oStaticMesh);
 }
 
@@ -75,7 +75,7 @@ void ANTWorldEntityStaticMesh::SetPosition(const TVector4 &a_rcPosition)
 
 void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 {
-    if (!m_oStaticMesh.Unk2C()) {
+    if (!m_oStaticMesh.HasModelInstance()) {
         ANTWorldEntity::UpdateVisibility(a_pPlanes, a_iCount);
         return;
     }
@@ -127,7 +127,7 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 
 void ANTWorldEntityStaticMesh::SetOpacity(TFLOAT a_fOpacity)
 {
-    if (m_oStaticMesh.Unk2C())
+    if (m_oStaticMesh.HasModelInstance())
         m_oStaticMesh.m_fOpacity = a_fOpacity;
 }
 
@@ -135,6 +135,6 @@ void ANTWorldEntityStaticMesh::PreRenderUpdate()
 {
     ANTWorldEntity::PreRenderUpdate();
     AStaticMesh *pMesh = &m_oStaticMesh;
-    if (pMesh->Unk2C())
+    if (pMesh->HasModelInstance())
         pMesh->m_pModelInstance->UpdateBillboard();
 }

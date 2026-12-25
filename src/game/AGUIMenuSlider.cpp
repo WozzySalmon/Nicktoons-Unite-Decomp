@@ -192,7 +192,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
         m_pLabel->SetAttachment(3, 3);
         m_pLabel->SetDimensions(oText.m_fWidth * a_pRecord->m_fScale, a_pRecord->m_pFont->GetLineHeight());
     }
-    m_pLabel->m_oText.SetUnk58(0);
+    m_pLabel->m_oText.SetAlignment(0);
     m_pLabelHolder->AddChildTail(m_pLabel);
 
     m_pValueHolder = new T2GUIRectangle();

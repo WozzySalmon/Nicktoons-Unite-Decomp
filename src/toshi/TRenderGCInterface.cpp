@@ -86,7 +86,7 @@ TINT TRenderGCInterface::Update(TFLOAT a_fDeltaTime)
     return 1;
 }
 
-void TRenderGCInterface::Unk7F2BA138() { GXDrawDone(); }
+void TRenderGCInterface::WaitForDrawDone() { GXDrawDone(); }
 
 TINT TRenderGCInterface::BeginScene()
 {

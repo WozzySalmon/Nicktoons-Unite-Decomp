@@ -82,7 +82,7 @@ void AHardDeathZone::Tick(TFLOAT a_fDeltaTime)
         if (m_fTimer >= 1.0f)
             m_iState1C8 = 1;
         else
-            AGameState::SetColour(1, Unk7F211480Colour(0.0f, 0.0f, 0.0f, m_fTimer));
+            AGameState::SetColour(1, MakeColourFromFloats(0.0f, 0.0f, 0.0f, m_fTimer));
     } else if (m_iState1C8 == 1) {
         RespawnPlayers();
         m_fTimer -= a_fDeltaTime;
@@ -90,7 +90,7 @@ void AHardDeathZone::Tick(TFLOAT a_fDeltaTime)
             pState->SetColourIndex(0);
             m_iState1C8 = 3;
         } else {
-            AGameState::SetColour(1, Unk7F211480Colour(0.0f, 0.0f, 0.0f, TMath::Min(1.0f, m_fTimer)));
+            AGameState::SetColour(1, MakeColourFromFloats(0.0f, 0.0f, 0.0f, TMath::Min(1.0f, m_fTimer)));
         }
     }
     Unk7F15F814();

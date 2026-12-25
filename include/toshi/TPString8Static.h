@@ -5,7 +5,7 @@
 
 // A global pooled string with its text (0xC bytes). The constructor links it
 // into a list, and InitialiseStatic gives every string in the list its pooled
-// string once the pool exists (AApplication::CreateUnk59C4). The game has
+// string once the pool exists (AApplication::CreateStringPools). The game has
 // 638 of them, built in the static initialisers of 89 units. Not in the other
 // Toshi games: the class and function names are made up. The code is at the
 // start of src/toshi/TString.cpp.

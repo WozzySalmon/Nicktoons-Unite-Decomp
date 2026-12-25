@@ -434,7 +434,7 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
                                    const TGUIColour &a_rcColour, const TWCHAR *a_wszLabel)
 {
     if (a_wszLabel) {
-        A2GUIRenderer *pFactory = g_pT2GUI->GetUnk00();
+        A2GUIRenderer *pFactory = g_pT2GUI->GetRenderer();
         TINT iY = a_pRect->m_iY;
         // Filled (opaque black) and never used, as in the original.
         TGUIColour oShadow(0, 0, 0, 255);
@@ -482,7 +482,7 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
                                    const TGUIColour &a_rcColour, const TWCHAR *a_wszLabel,
                                    const TGUIRectangle *a_pOffset)
 {
-    A2GUIRenderer *pFactory = g_pT2GUI->GetUnk00();
+    A2GUIRenderer *pFactory = g_pT2GUI->GetRenderer();
     TINT iX = a_pRect->m_iX;
     TINT iY = a_pRect->m_iY;
     TGUIColour oShadow(0, 0, 0, 255);

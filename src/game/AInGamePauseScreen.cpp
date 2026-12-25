@@ -123,7 +123,7 @@ void AInGamePauseScreen::Update(TFLOAT a_fDeltaTime)
         AMusicManager::ms_pSingleton->CheckPlaying();
         m_pState->RequestClose();
         SwitchTo(TNULL);
-        g_oTheApp.SetUnk78(0);
+        g_oTheApp.SetPaused(0);
         break;
     case 1: {
         AInGameOptionsScreen *pScreen = new AInGameOptionsScreen(m_pState, 1);
@@ -142,7 +142,7 @@ void AInGamePauseScreen::Update(TFLOAT a_fDeltaTime)
 
 void AInGamePauseScreen::OnActivate()
 {
-    g_oTheApp.SetUnk78(1);
+    g_oTheApp.SetPaused(1);
 }
 
 void AInGamePauseScreen::OnDeactivate()

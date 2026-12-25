@@ -114,8 +114,8 @@ void APlanktonShockwave::Update(TFLOAT a_fDeltaTime)
     m_aoRefs[0]->SetOpacity(fAlpha);
     m_aoRefs[1]->SetOpacity(fAlpha);
     m_fRadius = m_fGrowth * a_fDeltaTime + m_fRadius;
-    SetModelUnk20(m_aoRefs[0], m_fRadius);
-    SetModelUnk20(m_aoRefs[1], m_fRadius);
+    SetModelScale(m_aoRefs[0], m_fRadius);
+    SetModelScale(m_aoRefs[1], m_fRadius);
     TFLOAT fValue = a_fDeltaTime * -0.125f + m_oScroll.GetSpeed1();
     if (fValue < 0.0f)
         fValue = 0.0f;

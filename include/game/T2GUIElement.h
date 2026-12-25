@@ -34,7 +34,7 @@ class T2GUIElement : public T2GUIElementNode {
 public:
     T2GUIElement();
     // Takes the element out of its parent's list.
-    void Unk7F2AC218() TSTRIPPED;
+    void Detach() TSTRIPPED;
     // Inline (OpenBarnyard's RemoveSelf): the front-end states clear the
     // parent through the element's address (AFrontEndSplashState's picture
     // member).
@@ -52,10 +52,10 @@ public:
     // Link a_pChild1 in before or after a_pChild2 (OpenBarnyard's LinkChildBefore).
     void InsertChildBefore(T2GUIElement *a_pChild1, T2GUIElement *a_pChild2);
     void InsertChildAfter(T2GUIElement *a_pChild1, T2GUIElement *a_pChild2);
-    void Unk7F2AC9D8(TFLOAT a_fWidth, TFLOAT a_fHeight) TSTRIPPED;
-    // The base class's GetDimensions (T2GUIElement::GetDimensions), slot 5; Unk7F2AC9D8 is
+    void SetOwnDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight) TSTRIPPED;
+    // The base class's GetDimensions (T2GUIElement::GetDimensions), slot 5; SetOwnDimensions is
     // its SetDimensions. Calls on a member object go straight to them.
-    void Unk7F2AC9C4(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) TSTRIPPED;
+    void GetOwnDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) TSTRIPPED;
     // Offsets of the element inside its parent (fourth argument unused here).
     void SetTransform(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ);
     // The transform from the element's own coordinates to the screen's
@@ -123,24 +123,24 @@ public:
 
 inline T2GUITransform &T2GUIElement::GetTransform() { return m_oTransform; }
 
-inline void T2GUIElement::Unk7F2AC9D8(TFLOAT a_fWidth, TFLOAT a_fHeight)
+inline void T2GUIElement::SetOwnDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
 }
 
-inline void T2GUIElement::Unk7F2AC9C4(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+inline void T2GUIElement::GetOwnDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     T2GUIElement::GetDimensions(a_rfWidth, a_rfHeight);
 }
 
-inline void T2GUIElement::Unk7F2AC218()
+inline void T2GUIElement::Detach()
 {
     Unlink();
 }
 
 inline void T2GUIElement::RemoveFromParent()
 {
-    Unk7F2AC218();
+    Detach();
     m_pParent = TNULL;
 }
 
@@ -236,10 +236,10 @@ public:
 class A2GUIRenderer;
 class T2GUI {
 public:
-    void *m_pUnk00;
+    A2GUIRenderer *m_pRenderer;   // 0x0
     T2GUIElement *m_pRootElement; // 0x4
-    void SetUnk00(A2GUIRenderer *a_pUnk) __asm__("fn_7F2BA828");
-    A2GUIRenderer *GetUnk00() __asm__("fn_7F2BA830");
+    void SetRenderer(A2GUIRenderer *a_pUnk) __asm__("fn_7F2BA828");
+    A2GUIRenderer *GetRenderer() __asm__("fn_7F2BA830");
     // Push and pop the element's transform (fn_7F2BA8DC, fn_7F2BAA34): the
     // second and third are where the element sits in its parent and its own
     // centre.

@@ -27,14 +27,14 @@ AWeaponFreezeRay::AWeaponFreezeRay()
     : m_pEffect(TNULL), m_iVisible(0)
 {
     m_pAnimatable = CreateModel(&g_oAWeaponFreezeRayName.m_oString);
-    m_pAnimatable->GetModelRef()->Unk7F05D0AC();
+    m_pAnimatable->GetModelRef()->DisableMultiTexture();
     m_iNozzleBone = m_pAnimatable->GetModelRef()->GetBone(TString8("nozzle", 0));
     m_pSnowflake = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_snowflake", 0));
     m_pSnowflake->SetMatrix(TMatrix44::IDENTITY);
     m_pSnowflake->SetVisible(0);
     m_pSnowflake->SetBlendModeAlpha();
     m_pSnowflake->m_iFlags = (TUINT8)(m_pSnowflake->m_iFlags | 0x10);
-    SetModelUnk20(m_pSnowflake, AGameplayData::ms_pSingleton->m_pEffects->m_fSnowflakeScale);
+    SetModelScale(m_pSnowflake, AGameplayData::ms_pSingleton->m_pEffects->m_fSnowflakeScale);
     m_pGlowModel = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_glowwhite", 0));
     m_pGlowModel->SetMatrix(TMatrix44::IDENTITY);
     m_pGlowModel->SetVisible(0);

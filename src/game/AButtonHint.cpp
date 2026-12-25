@@ -73,7 +73,7 @@ void AButtonHint::UpdateIcon()
     pText->m_iPivot = pText->m_iAnchor = 0;
     m_pText->SetText(m_strLabel.GetString(0));
     m_pText->SetScale(m_fScale);
-    m_pText->SetUnk58(0);
+    m_pText->SetAlignment(0);
     AddChildTail(m_pText);
     TFLOAT fW, fH;
     m_pText->GetDimensions(fW, fH);

@@ -23,7 +23,7 @@ AWeaponFlareGun::AWeaponFlareGun()
         m_pWeaponModel = pManager->CreateInstance(oName);
     }
     m_pWeaponModel->SetVisible(0);
-    m_pWeaponModel->Unk7F05D0AC();
+    m_pWeaponModel->DisableMultiTexture();
     AModelManager *pManager2 = AModelManager::ms_pSingleton;
     {
         TString8 oName("jimmy_flaregoggles", 0);

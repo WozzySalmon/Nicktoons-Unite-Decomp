@@ -338,7 +338,7 @@ void AEnemy::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_pPositi
         {
             ANTCharEntity *pChar = this;
             TRef<AModelInstance> ref(pChar->m_pAnimatable->GetModelRef());
-            ref->SetUnk50(GetHitFlashColour());
+            ref->SetHitColour(GetHitFlashColour());
         }
         m_fDamageFlashTime = 0.2f;
         if (g_iEveryHitCounts == 1 || (g_iEveryHitCounts == 0 && !IsInHitCooldown(a_iMessage))) {

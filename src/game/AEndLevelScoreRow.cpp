@@ -51,7 +51,7 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     const TFLOAT fTextScale = 1.0f;
     AHudMenuData *pData = AHudData::ms_pSingleton->m_pMenu;
     T2GUIFont *pFont = g_pElektronFont;
-    TUINT32 uiColour = Unk7F211480Colour(pData->m_afScoreNameColour[0], pData->m_afScoreNameColour[1], pData->m_afScoreNameColour[2], 1.0f);
+    TUINT32 uiColour = MakeColourFromFloats(pData->m_afScoreNameColour[0], pData->m_afScoreNameColour[1], pData->m_afScoreNameColour[2], 1.0f);
 
     // The name.
     m_pName = new AGUIFadingText();
@@ -60,7 +60,7 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_pName->SetAttachment(3, 3);
     m_pName->m_oText.SetAttachment(3, 3);
     m_pName->m_oText.m_iColour = uiColour;
-    m_pName->m_oText.SetUnk58(0);
+    m_pName->m_oText.SetAlignment(0);
     m_pName->Show();
     TFLOAT fNameWidth, fNameHeight;
     m_pName->GetDimensions(fNameWidth, fNameHeight);
@@ -92,13 +92,13 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     // The counter.
     FormatTags(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
     m_oCounter.m_pFont = g_pMediumFont;
-    TUINT32 uiCounterColour = Unk7F211480Colour(pData->m_afScoreCountColour[0], pData->m_afScoreCountColour[1], pData->m_afScoreCountColour[2], 1.0f);
+    TUINT32 uiCounterColour = MakeColourFromFloats(pData->m_afScoreCountColour[0], pData->m_afScoreCountColour[1], pData->m_afScoreCountColour[2], 1.0f);
     m_pCounter = new AGUIFadingText();
     m_pCounter->SetUpText(m_oCounter.m_pFont, m_oCounter.m_awszText, m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, fTextScale));
     m_pCounter->SetAttachment(3, 5);
     m_pCounter->Show();
     m_pCounter->m_oText.m_iColour = uiCounterColour;
-    m_pCounter->m_oText.SetUnk58(0);
+    m_pCounter->m_oText.SetAlignment(0);
 
     pSection = T2GUITextureSectionManager::GetTextureSection("NickTokenBit");
     m_pToken = new AGUIFadingPicture();

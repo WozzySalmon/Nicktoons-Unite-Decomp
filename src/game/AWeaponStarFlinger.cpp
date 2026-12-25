@@ -58,14 +58,14 @@ void AWeaponStarFlinger::CreateModels()
     AddNamedAnimation(m_pWanda, &s_strWandaIdle.m_oString, 1);
     AddNamedAnimation(m_pWanda, &s_strWandaCharging.m_oString, 0);
     AddNamedAnimation(m_pWanda, &s_strWandaCharged.m_oString, 1);
-    m_pWanda->GetModelRef()->Unk7F05D0AC();
+    m_pWanda->GetModelRef()->DisableMultiTexture();
 
     m_pCosmo = CreateModel(&s_strTimmySFC.m_oString);
     AddNamedAnimation(m_pCosmo, &s_strCosmoIdle.m_oString, 1);
     AddNamedAnimation(m_pCosmo, &s_strCosmoFire.m_oString, 0);
     AddNamedAnimation(m_pCosmo, &s_strCosmoCharging.m_oString, 0);
     AddNamedAnimation(m_pCosmo, &s_strCosmoCharged.m_oString, 1);
-    m_pCosmo->GetModelRef()->Unk7F05D0AC();
+    m_pCosmo->GetModelRef()->DisableMultiTexture();
 
     m_iHandBone = m_pHolder->GetModelRef()->GetBone(TString8("ch_r_locator", 0));
     m_iFlingerBone = m_pHolder->GetModelRef()->GetBone(TString8("ch_flinger", 0));

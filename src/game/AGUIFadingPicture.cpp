@@ -84,13 +84,13 @@ void AGUIFadingPicture::SetPicture(T2GUITextureSection *a_pMaterial)
 
 void AGUIFadingPicture::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
-    m_oPicture.Unk7F2AC9C4(a_rfWidth, a_rfHeight);
+    m_oPicture.GetOwnDimensions(a_rfWidth, a_rfHeight);
 }
 
 void AGUIFadingPicture::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
-    m_oPicture.Unk7F2AC9D8(a_fWidth, a_fHeight);
-    Unk7F2AC9D8(a_fWidth, a_fHeight);
+    m_oPicture.SetOwnDimensions(a_fWidth, a_fHeight);
+    SetOwnDimensions(a_fWidth, a_fHeight);
 }
 
 void AGUIFadingPicture::Render()

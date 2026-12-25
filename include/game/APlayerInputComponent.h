@@ -58,10 +58,10 @@ public:
     TUINT8 m_aUnk9C[4];              // 0x9C..0x9F
 
     // Inlined (APlayerManager::AssignDevice clears it through it).
-    TSTRIPPED void SetUnk64(TINT a_iValue);
+    TSTRIPPED void SetGrabbed(TINT a_iValue);
 };
 
-inline void APlayerInputComponent::SetUnk64(TINT a_iValue)
+inline void APlayerInputComponent::SetGrabbed(TINT a_iValue)
 {
     m_iGrabbed = a_iValue;
 }

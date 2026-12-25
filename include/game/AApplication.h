@@ -78,7 +78,7 @@ public:
     // 0x0: the empty TSingleton base still takes 4 bytes
     T2DList<AAnimatableObject> m_oObjects; // 0x4: the object's node is at +4
     T2DList<AAnimatableObjectType> m_oTypes;      // 0xC
-    TINT m_iPaused;            // 0x14, set from AApplication::SetUnk78
+    TINT m_iPaused;            // 0x14, set from AApplication::SetPaused
     TTRB *m_pDataTRB;           // 0x18
     Data *m_pData; // 0x1C, the TRB symbol "Main"
 };
@@ -266,21 +266,21 @@ public:
 
     void InitApp();
     void ParseCommandLine(TINT argc, TCHAR **argv);
-    TBOOL CreateUnk59C4();
-    TBOOL CreateUnk5A60();
+    TBOOL CreateStringPools();
+    TBOOL CreateFreeLists();
 
     void Shutdown(TBOOL a_bUnk);
-    void SetUnk74(TINT a_iInGame);
-    void SetUnk78(TINT a_iPaused);
-    void SetUnk7C(TINT a_iInitialised);
-    TBOOL IsUnkReady();
-    void SetUnkD0Flag(TINT a_iEnable);
-    TBOOL GetUnkD0Flag();
+    void SetInGame(TINT a_iInGame);
+    void SetPaused(TINT a_iPaused);
+    void SetRunning(TINT a_iRunning);
+    TBOOL ResetManagers();
+    void ShowDebugDisplay(TINT a_iEnable);
+    TBOOL IsDebugDisplayShown();
 
     TBOOL CallbackAB4();
-    TBOOL CallbackABC();
+    TBOOL CreateLocale();
     void CallbackAF8();
-    static TBOOL OnUnk7CEvent(AApplication *a_pApp, void *a_pUnk, bool *a_pData);
+    static TBOOL OnSystemPause(AApplication *a_pApp, void *a_pUnk, bool *a_pData);
     static TBOOL InitialiseClassCallback(TClass *a_pClass, void *a_pData);
 
     TINT m_iFirstUpdateDone;
@@ -305,7 +305,7 @@ public:
     ASaveFile *m_pSaveFile;
     AGameProgress *m_pProgress;
     TINT m_iSaveSlot;
-    TINT m_iInGame, m_iPaused, m_iInitialised;
+    TINT m_iInGame, m_iPaused, m_iRunning;
     TFLOAT m_fMaxFrameTime;  // the longest frame time OnUpdate passes on
     TFLOAT m_fTotalTime; // not set by the constructor
     TINT m_unk88, m_iWidth, m_iHeight, m_iFullscreen, m_iView, m_iScripted, m_iScript;

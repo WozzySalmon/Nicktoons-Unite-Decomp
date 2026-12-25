@@ -176,7 +176,7 @@ void ALevelPieceManager::Update(void *a_pUnk)
             }
             if (!bFound) {
                 ALoadedPiece *pLoaded = oCur;
-                ((TRenderGCInterface *)TRenderInterface::ms_pSingleton)->Unk7F2BA138();
+                ((TRenderGCInterface *)TRenderInterface::ms_pSingleton)->WaitForDrawDone();
                 ATerrainInterface::ms_pSingleton->RemoveSection(pLoaded->m_pSection);
                 AModelManager::ms_pSingleton->UnloadModel(pLoaded->m_oName);
                 ATextureLibraryManager::ms_pSingleton->UnloadLibrary(pLoaded->m_iMatLib);

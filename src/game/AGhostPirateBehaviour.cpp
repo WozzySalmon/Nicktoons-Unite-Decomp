@@ -55,7 +55,7 @@ void AGhostPirateBehaviour::SelectSchedule()
 
     UpdateEnvironment();
     iSchedule = 1;
-    if (GetSelectedEnemy() != 0 && IsUnkC4AtZero()) {
+    if (GetSelectedEnemy() != 0 && CanSeeSelectedEnemy()) {
         ((ANTCharEntity *)m_pOwner)->SetWeapon(0xF);
         iSchedule = 0x3A;
     }

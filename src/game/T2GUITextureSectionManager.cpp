@@ -52,7 +52,7 @@ T2GUITextureSection *T2GUITextureSectionManager::GetTextureSection(const TCHAR *
 
 void T2GUITextureSectionManager::CreateMaterials()
 {
-    T2GUIRenderer *pRenderer = (T2GUIRenderer *)g_pT2GUI->GetUnk00();
+    T2GUIRenderer *pRenderer = (T2GUIRenderer *)g_pT2GUI->GetRenderer();
     T2GUITextureSection *pSection = g_sections;
     for (TINT i = 0; i < g_defblock->m_iNumSections; i++) {
         if (pSection->m_pMaterial == TNULL) {
@@ -78,7 +78,7 @@ void T2GUITextureSectionManager::CreateMaterials()
 
 void T2GUITextureSectionManager::DestroyMaterials()
 {
-    T2GUIRenderer *pRenderer = (T2GUIRenderer *)g_pT2GUI->GetUnk00();
+    T2GUIRenderer *pRenderer = (T2GUIRenderer *)g_pT2GUI->GetRenderer();
     T2GUITextureSection *pSection = g_sections;
     for (TINT i = 0; i < g_defblock->m_iNumSections; i++) {
         if (pSection->m_pMaterial) {
@@ -92,7 +92,7 @@ void T2GUITextureSectionManager::DestroyMaterials()
 void T2GUITextureSectionManager::UpdateMaterials()
 {
     if (g_sections) {
-        T2GUIRenderer *pRenderer = (T2GUIRenderer *)g_pT2GUI->GetUnk00();
+        T2GUIRenderer *pRenderer = (T2GUIRenderer *)g_pT2GUI->GetRenderer();
         T2GUITextureSection *pSection = g_sections;
         for (TINT i = 0; i < g_defblock->m_iNumSections; i++) {
             void *pTexture = pRenderer->GetTexture(pSection->m_szTextureFile);

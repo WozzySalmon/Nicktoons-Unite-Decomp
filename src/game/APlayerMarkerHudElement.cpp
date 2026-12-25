@@ -55,7 +55,7 @@ TBOOL APlayerMarkerHudElement::OnAttach()
     m_pText->SetAttachment(0, 4);
     m_pText->m_uiVisibilityMask = 1;
     m_pText->SetFlag(1, TFALSE);
-    m_pText->m_oText.m_iColour = Unk7F211480Colour(AGameplayData::ms_pSingleton->GetHud()->m_fMarkerRed,
+    m_pText->m_oText.m_iColour = MakeColourFromFloats(AGameplayData::ms_pSingleton->GetHud()->m_fMarkerRed,
                                                          AGameplayData::ms_pSingleton->GetHud()->m_fMarkerGreen,
                                                          AGameplayData::ms_pSingleton->GetHud()->m_fMarkerBlue, 1.0f);
     SetMarkerText((const TWCHAR *)L"");

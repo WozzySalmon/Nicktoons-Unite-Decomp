@@ -41,13 +41,13 @@ void AInGameTwoEntryScreen::Update(TFLOAT a_fDeltaTime)
     if (m_iUnk08 == 0) {
         m_pState->RequestQuit();
         SwitchTo(TNULL);
-        g_oTheApp.SetUnk78(0);
+        g_oTheApp.SetPaused(0);
     }
 }
 
 void AInGameTwoEntryScreen::OnActivate()
 {
-    g_oTheApp.SetUnk78(1);
+    g_oTheApp.SetPaused(1);
 }
 
 void AInGameTwoEntryScreen::OnDeactivate()

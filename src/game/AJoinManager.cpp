@@ -129,7 +129,7 @@ void AJoinManager::JoinAllDevices(TINT a_iUnk)
                 if (pPlayer != TNULL) {
                     ADeviceCommand oCommandCopy = oCommand;
                     SetJoinedValues(&oCommandCopy, iPlayer, pPlayer->m_iCharacterId,
-                                 pManager->FindUnk2DC(iPlayer));
+                                 pManager->FindJoinPlace(iPlayer));
                 }
             }
             ++it;

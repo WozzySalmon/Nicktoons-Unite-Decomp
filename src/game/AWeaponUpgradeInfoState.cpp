@@ -94,10 +94,10 @@ void AWeaponUpgradeInfoState::OnInsertion()
     m_pTextHolder = new T2GUIRectangle();
     m_pTextHolder->Create(fWidth * 0.85f, fHeight2 + 116.0f);
     m_pTextHolder->SetAttachment(4, 4);
-    m_pTextHolder->SetColour(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 0.0f));
+    m_pTextHolder->SetColour(MakeColourFromFloats(1.0f, 1.0f, 1.0f, 0.0f));
     m_pTextHolder->m_uiFlags |= 1;
 
-    m_pFrame = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f), 1, 1, (const TCHAR **)g_apszFrameStyle);
+    m_pFrame = new AGUIFrame(MakeColourFromFloats(1.0f, 1.0f, 1.0f, 1.0f), MakeColourFromFloats(0.0f, 0.0f, 0.0f, 1.0f), 1, 1, (const TCHAR **)g_apszFrameStyle);
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(m_strPictureName.m_pBuffer);
     m_pPicture = new T2GUIRectangle();
     m_pPicture->Create(48.0f, 48.0f);

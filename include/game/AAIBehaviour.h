@@ -150,7 +150,7 @@ public:
     // result in a register after their own test of slot 21). Defined in
     // game/AAIBehaviourTarget.h, which only its users include: units
     // without it (AAIBehaviour, AEnemyBehaviour) have no 0.0f for it.
-    TBOOL IsUnkC4AtZero() const TSTRIPPED;
+    TBOOL CanSeeSelectedEnemy() const TSTRIPPED;
 
     void MarkAttacked(TFLOAT a_fTime);
     void StartAlert();

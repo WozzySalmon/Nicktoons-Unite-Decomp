@@ -124,7 +124,7 @@ AModel::~AModel()
     if (m_pCollision != TNULL)
         delete m_pCollision;
     TRenderInterface::ms_pSingleton->FlushDyingResources();
-    ((TRenderGCInterface *)TRenderInterface::ms_pSingleton)->Unk7F2BA138();
+    ((TRenderGCInterface *)TRenderInterface::ms_pSingleton)->WaitForDrawDone();
     if (m_pModel)
         delete m_pModel;
 }

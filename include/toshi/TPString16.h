@@ -93,7 +93,7 @@ public:
 };
 
 // The pool of TPooledString16s, a map from their text (0x1C bytes). The game
-// makes one in AApplication::CreateUnk59C4.
+// makes one in AApplication::CreateStringPools.
 class TPString16Pool {
 public:
     typedef T2Map<const TWCHAR *, TPooledString16 *, T2String16Comparator> Map;

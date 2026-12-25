@@ -55,7 +55,7 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
 {
     m_pPlayerData = AGameplayData::ms_pSingleton->m_pGeneral;
     m_pChin = CreateModel(&g_strTimmychin);
-    m_pChin->GetModelRef()->Unk7F05D0AC();
+    m_pChin->GetModelRef()->DisableMultiTexture();
     TRef<AModelInstance> oChin = m_pChin->GetModelRef();
     m_iFingerBone = oChin->GetBone(TString8("c_chin_finger02", 0));
     m_pRayCallback = new APhaseFunctor();

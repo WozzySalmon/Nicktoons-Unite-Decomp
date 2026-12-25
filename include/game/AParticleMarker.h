@@ -19,7 +19,7 @@ public:
     virtual void Reset();
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void UpdateModel();
-    virtual void SetUnk18(TINT a_iUnk);
+    virtual void SetShown(TINT a_iShown);
 
     // AParticleMarker::CreateIconModel: creates the model.
     void CreateIconModel(TPString8 a_oName);

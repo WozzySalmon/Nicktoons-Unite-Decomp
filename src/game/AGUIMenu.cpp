@@ -91,7 +91,7 @@ AGUIMenu::AGUIMenu(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iAnchor, TI
     m_pHighlightBar->SetDimensions(a_fWidth, a_fHeight);
     // White and opaque black as float colours: their 0.0f stays in f31 for
     // the fonts' widths below.
-    m_pTitle = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f),
+    m_pTitle = new AGUIFrame(MakeColourFromFloats(1.0f, 1.0f, 1.0f, 1.0f), MakeColourFromFloats(0.0f, 0.0f, 0.0f, 1.0f),
                                 1, 0, (const TCHAR **)g_apszFrameStyle);
     m_pTitle->HideText();
     m_pTitle->m_fBorderScale = 0.2f;

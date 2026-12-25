@@ -27,7 +27,7 @@
 extern const TCHAR *g_apszFrameStyle[];
 
 AGUIMessagePrompt::AGUIMessagePrompt()
-    : AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.75f), 1, 0, g_apszFrameStyle),
+    : AGUIFrame(MakeColourFromFloats(1.0f, 1.0f, 1.0f, 1.0f), MakeColourFromFloats(0.0f, 0.0f, 0.0f, 0.75f), 1, 0, g_apszFrameStyle),
       m_iBlinks(0), m_iEnabled(0), m_fTime(0.0f), m_iBlinkOn(0)
 {
     m_pFont = g_pMenuFont;

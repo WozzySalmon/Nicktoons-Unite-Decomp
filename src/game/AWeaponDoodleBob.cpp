@@ -32,7 +32,7 @@ AWeaponDoodleBob::AWeaponDoodleBob()
         m_pWeaponModel = pManager->CreateInstance(oName);
     }
     m_pWeaponModel->SetVisible(0);
-    m_pWeaponModel->Unk7F05D0AC();
+    m_pWeaponModel->DisableMultiTexture();
     new ADoodleBobPool();
 }
 

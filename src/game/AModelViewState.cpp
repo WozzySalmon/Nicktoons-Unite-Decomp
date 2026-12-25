@@ -94,7 +94,7 @@ void AModelViewState::OnInsertion()
         TFile::Destroy(pFile);
     }
 
-    g_oTheApp.SetUnk74(1);
+    g_oTheApp.SetInGame(1);
     new AMultiViewportManager;
     AGUISystem::GetSingleton()->m_pScreen->SetPointerVisible(TTRUE);
     AGameState::OnInsertion();

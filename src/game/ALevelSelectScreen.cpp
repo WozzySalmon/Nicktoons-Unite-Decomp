@@ -247,7 +247,7 @@ void ALevelSelectScreen::CreateArrows()
     TVector2 oUV0, oUV1, oUV2, oUV3;
 
     AHudMenuData *pColours = AHudData::ms_pSingleton->m_pMenu;
-    TUINT32 uiColour = Unk7F211480Colour(pColours->m_afArrowColour[0], pColours->m_afArrowColour[1], pColours->m_afArrowColour[2], 1.0f);
+    TUINT32 uiColour = MakeColourFromFloats(pColours->m_afArrowColour[0], pColours->m_afArrowColour[1], pColours->m_afArrowColour[2], 1.0f);
 
     T2GUITextureSection *pMaterial = T2GUITextureSectionManager::GetTextureSection("LocationIcon");
 

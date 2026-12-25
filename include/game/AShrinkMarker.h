@@ -18,7 +18,7 @@ public:
     virtual void Reset();
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void UpdateModel();
-    virtual void SetUnk18(TINT a_iUnk);
+    virtual void SetShown(TINT a_iShown);
 
     // AShrinkMarker::CreateModels: creates the three models.
     void CreateModels();

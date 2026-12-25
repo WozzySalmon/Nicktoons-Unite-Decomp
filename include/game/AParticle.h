@@ -54,7 +54,7 @@ public:
     // (TVector4::Copy). An inline: the sprite emitter's Unk10 forms the local's
     // address again at each later call, which a direct call doesn't give.
     // Stripped and defined after the class, like SetPosition.
-    void GetUnk6C(TVector4 &a_rOut) const TSTRIPPED;
+    void GetAxis(TVector4 &a_rOut) const TSTRIPPED;
     // The emitters' rotation angles. Read through this, the emitters' copies
     // of it load and store in the original's order (AParticleEmitterQuad and
     // AParticleEmitterSprite Unk10). Stripped and defined after the class.
@@ -117,6 +117,6 @@ inline void AParticle::SetAngularSpeed(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 }
 inline void AParticle::SetMatrix(TMatrix44 &a_rMatrix) { m_pMatrix = &a_rMatrix; }
 inline const TVector4 &AParticle::GetAngles() const { return m_vAngles; }
-inline void AParticle::GetUnk6C(TVector4 &a_rOut) const { a_rOut.Copy(*(const TVector4 *)&m_fUnk6C); }
+inline void AParticle::GetAxis(TVector4 &a_rOut) const { a_rOut.Copy(*(const TVector4 *)&m_fUnk6C); }
 
 #endif

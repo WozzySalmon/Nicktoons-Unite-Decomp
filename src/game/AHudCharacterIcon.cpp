@@ -69,7 +69,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pArrowBar = TNULL;
     m_pArrowBarHolder = TNULL;
     m_pCircle = TNULL;
-    m_uiBackColour = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
+    m_uiBackColour = MakeColourFromFloats(0.0f, 0.0f, 0.0f, 1.0f);
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(a_szName);
     T2GUITextureSection *pBack = T2GUITextureSectionManager::GetTextureSection("SelectArrowBack");
@@ -98,7 +98,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pBack->SetAttachment(4, 4);
     m_pBack->SetPicture(pBack);
     m_pBack->Show();
-    m_uiBackColour = Unk7F211480Colour(pBlock->m_fIconBackRed, pBlock->m_fIconBackGreen, pBlock->m_fIconBackBlue, 1.0f);
+    m_uiBackColour = MakeColourFromFloats(pBlock->m_fIconBackRed, pBlock->m_fIconBackGreen, pBlock->m_fIconBackBlue, 1.0f);
     m_pBack->m_oPicture.m_iColour = m_uiBackColour;
     m_pBack->m_uiTargetColour = m_uiBackColour;
     m_pBack->m_fColourSpeed = pBlock->m_fIconBackColourSpeed;
@@ -115,7 +115,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pArrowBar->SetAttachment(4, 4);
     m_pArrowBar->SetPicture(pBar);
     m_pArrowBar->Show();
-    m_pArrowBar->SetBaseColour(Unk7F211480Colour(pBlock->m_fArrowBarRed, pBlock->m_fArrowBarGreen, pBlock->m_fArrowBarBlue, 1.0f));
+    m_pArrowBar->SetBaseColour(MakeColourFromFloats(pBlock->m_fArrowBarRed, pBlock->m_fArrowBarGreen, pBlock->m_fArrowBarBlue, 1.0f));
     m_pArrowBar->m_fAlphaDelay = pBlock->m_fIconFadeDelay;
     m_pArrowBar->m_fAlphaSpeed = pBlock->m_fIconFadeSpeed;
 
@@ -135,7 +135,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pCircle->SetPicture(pCircle);
     m_pCircle->Show();
     m_pCircle->SetDimensions(fW * pBlock->m_fCircleScale, fH * pBlock->m_fCircleScale);
-    m_pCircle->SetBaseColour(Unk7F211480Colour(pBlock->m_fCircleRed, pBlock->m_fCircleGreen, pBlock->m_fCircleBlue, 1.0f));
+    m_pCircle->SetBaseColour(MakeColourFromFloats(pBlock->m_fCircleRed, pBlock->m_fCircleGreen, pBlock->m_fCircleBlue, 1.0f));
     m_pCircle->m_oTransform.Scale(pBlock->m_fArrowCircleScale, pBlock->m_fArrowCircleScale);
     m_pCircle->m_fAlphaDelay = pBlock->m_fIconFadeDelay;
     m_pCircle->m_fAlphaSpeed = pBlock->m_fIconFadeSpeed;
@@ -143,7 +143,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     AddChildTail(m_pBack);
     AddChildTail(m_pPortraitHolder);
     AddChildTail(m_pArrowBarHolder);
-    Unk7F2AC9D8(fBackW, fBackH);
+    SetOwnDimensions(fBackW, fBackH);
     m_uiFlags |= 1;
 }
 

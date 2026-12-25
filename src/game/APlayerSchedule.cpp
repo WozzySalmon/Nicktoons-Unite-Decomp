@@ -285,7 +285,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_iTask)
     case 0x16:
         if (m_pNavigator->BuildPath(pBehaviour->m_vScriptedTarget, TNULL, 0.5f, TNULL))
             break;
-        if (m_pNavigator->GetStateUnk18() == 2)
+        if (m_pNavigator->GetState() == 2)
             OnTaskFinished(0x16, 1);
         return TTRUE;
     case 1:

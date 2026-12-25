@@ -123,7 +123,7 @@ void AApplicationExit();
 T2Allocator *GetDefaultAllocator();
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
-// Used by AApplication::CreateUnk5A60: three free lists grown to 0x40 items
+// Used by AApplication::CreateFreeLists: three free lists grown to 0x40 items
 // (the third is TPooledString8's).
 void CreateHitBlocks();
 
@@ -133,7 +133,7 @@ AApplication::AApplication()
     : m_iFirstUpdateDone(0), m_pLoadingIcon(0), m_pRenderer(0), m_pVibrators(0), m_pVibration(0), m_pParticles(0), m_pCameras(0),
       m_pRandom(0), m_pInputMaps(0), m_pModels(0), m_pEntityHash(0), m_pSoundManager(0), m_pSoundBankLoader(0), m_pAnimatables(0),
       m_pHudElements(0), m_pGameStates(0), m_pGUISystem(0), m_pInputDevices(0), m_pMoviePlayer(0), m_pSaveFile(0), m_pProgress(0),
-      m_iSaveSlot(-1), m_iInGame(0), m_iPaused(0), m_iInitialised(0), m_fMaxFrameTime(0.25f),
+      m_iSaveSlot(-1), m_iInGame(0), m_iPaused(0), m_iRunning(0), m_fMaxFrameTime(0.25f),
       m_unk88(0), m_iWidth(-1), m_iHeight(-1), m_iFullscreen(0), m_iView(0), m_iScripted(0), m_iScript(0),
       m_strScriptPath(), m_strScriptName(), m_iPR(0), m_iStartLevel(-1), m_pDebugDisplay(0)
 {
@@ -163,10 +163,10 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     g_pfnGetAllocator = GetDefaultAllocator;
 
     PrintMemInfo("1", TNULL);
-    if (!CreateUnk59C4())
+    if (!CreateStringPools())
         return TFALSE;
     PrintMemInfo("2", TNULL);
-    if (!CreateUnk5A60())
+    if (!CreateFreeLists())
         return TFALSE;
     PrintMemInfo("3", TNULL);
     if (!CallbackAB4())
@@ -189,7 +189,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     if (!m_pGUISystem->Init())
         return TFALSE;
     PrintMemInfo("8", TNULL);
-    g_pT2GUI->SetUnk00(new A2GUIRenderer(m_pGUISystem->m_pDisplayContext));
+    g_pT2GUI->SetRenderer(new A2GUIRenderer(m_pGUISystem->m_pDisplayContext));
     new ATextureLibraryManager;
     ATextureLibraryManager::ms_pSingleton->Init();
     PrintMemInfo("9", TNULL);
@@ -241,7 +241,7 @@ void AApplication::InitApp()
     new AWeaponManager;
     PrintMemInfo("10", TNULL);
     m_pLoadingIcon->Update(0.0f);
-    if (!CallbackABC())
+    if (!CreateLocale())
         return;
 
     PrintMemInfo("11", TNULL);
@@ -333,8 +333,8 @@ void AApplication::InitApp()
 
     TKernelInterface::ms_pSingleton->m_pScheduler->Unk7F295DE0();
     new AMusicManager;
-    m_oKernelListener.Connect(&TKernelInterface::ms_pSingleton->m_oEmitter, this, (TGenericListener::t_Callback)OnUnk7CEvent, 0);
-    m_iInitialised = 1;
+    m_oKernelListener.Connect(&TKernelInterface::ms_pSingleton->m_oEmitter, this, (TGenericListener::t_Callback)OnSystemPause, 0);
+    m_iRunning = 1;
     m_pInputDevices->Update(0.1f);
     TThread::Sleep(200);
     m_pInputDevices->Update(0.1f);
@@ -405,7 +405,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
             if (AJoinManager::IsSingletonCreated())
                 AJoinManager::GetSingleton()->Update(a_fDeltaTime);
 
-            if (!m_iPaused && m_iInitialised) {
+            if (!m_iPaused && m_iRunning) {
                 if (m_pGameStates)
                     m_pGameStates->Update(a_fDeltaTime);
                 if (m_pHudElements)
@@ -449,7 +449,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
 
 TBOOL AApplication::OnDestroy()
 {
-    m_iInitialised = 0;
+    m_iRunning = 0;
     if (TApplication::OnDestroy()) {
         if (m_iScripted) {
             m_strScriptPath.Remove(0, m_strScriptPath.Length());
@@ -476,7 +476,7 @@ TBOOL AApplication::OnDestroy()
             delete m_pGameStates;
             m_pGameStates = TNULL;
         }
-        delete g_pT2GUI->GetUnk00();
+        delete g_pT2GUI->GetRenderer();
         delete AInGameHud::ms_pSingleton;
         if (m_pGUISystem) {
             m_pGUISystem->Shutdown();
@@ -569,7 +569,7 @@ TBOOL AApplication::OnDestroy()
     return TFALSE;
 }
 
-TBOOL AApplication::IsUnkReady()
+TBOOL AApplication::ResetManagers()
 {
     m_pGameStates->Unk7F012120();
     bool bResult = true;
@@ -578,7 +578,7 @@ TBOOL AApplication::IsUnkReady()
     return bResult;
 }
 
-void AApplication::SetUnk74(TINT a_iInGame)
+void AApplication::SetInGame(TINT a_iInGame)
 {
     if (a_iInGame == 0) {
         TINT iUnk = a_iInGame;
@@ -589,7 +589,7 @@ void AApplication::SetUnk74(TINT a_iInGame)
     m_iInGame = a_iInGame;
 }
 
-void AApplication::SetUnk78(TINT a_iPaused)
+void AApplication::SetPaused(TINT a_iPaused)
 {
     m_iPaused = a_iPaused;
     if (AAnimatableObjectManager::IsSingletonCreated())
@@ -597,7 +597,7 @@ void AApplication::SetUnk78(TINT a_iPaused)
 }
 
 // Loads data\strpool.dat
-TBOOL AApplication::CreateUnk59C4()
+TBOOL AApplication::CreateStringPools()
 {
     TPString8Pool *pPool8 = new TPString8Pool("data\\strpool.dat", 0x400, 0, &g_aPoolAllocators[0], 0);
     TStringPools::ms_pInstance->SetTPString8Pool(pPool8);
@@ -607,7 +607,7 @@ TBOOL AApplication::CreateUnk59C4()
     return TTRUE;
 }
 
-TBOOL AApplication::CreateUnk5A60()
+TBOOL AApplication::CreateFreeLists()
 {
     TGUIWidgetAction::ms_oFreeList.SetCapacity(0x40);
     TPooledString16::ms_oFreeList.SetCapacity(0x40);
@@ -621,7 +621,7 @@ TBOOL AApplication::CallbackAB4()
     return TTRUE;
 }
 
-TBOOL AApplication::CallbackABC()
+TBOOL AApplication::CreateLocale()
 {
     if (ALocaleManager::Create()) {
         T2Locale::ms_pSingleton->SetLanguage(0);
@@ -635,14 +635,14 @@ void AApplication::CallbackAF8()
     DestroyPool(1);
 }
 
-void AApplication::SetUnk7C(TINT a_iInitialised)
+void AApplication::SetRunning(TINT a_iRunning)
 {
-    m_iInitialised = a_iInitialised;
+    m_iRunning = a_iRunning;
 }
 
-TBOOL AApplication::OnUnk7CEvent(AApplication *a_pApp, void *a_pUnk, bool *a_pData)
+TBOOL AApplication::OnSystemPause(AApplication *a_pApp, void *a_pUnk, bool *a_pData)
 {
-    a_pApp->SetUnk7C(!*a_pData);
+    a_pApp->SetRunning(!*a_pData);
     return TTRUE;
 }
 
@@ -724,7 +724,7 @@ TBOOL AApplication::InitialiseClassCallback(TClass *a_pClass, void *a_pData)
     return TTRUE;
 }
 
-void AApplication::SetUnkD0Flag(TINT a_iEnable)
+void AApplication::ShowDebugDisplay(TINT a_iEnable)
 {
     ADebugDisplay *pUnk = m_pDebugDisplay;
     if (pUnk) {
@@ -735,7 +735,7 @@ void AApplication::SetUnkD0Flag(TINT a_iEnable)
     }
 }
 
-TBOOL AApplication::GetUnkD0Flag()
+TBOOL AApplication::IsDebugDisplayShown()
 {
     ADebugDisplay *pUnk = m_pDebugDisplay;
     return (pUnk && (!T2GUIElement::ms_pfnIsVisible || T2GUIElement::ms_pfnIsVisible(pUnk))) ? (pUnk->m_uiFlags & 1) : TFALSE;

@@ -18,7 +18,7 @@ struct AGUIPictureEntryRecord {
         m_fWidth = 0.0f;
         m_fHeight = 0.0f;
         m_fMargin = 0.0f;
-        m_uiColour = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
+        m_uiColour = MakeColourFromFloats(0.0f, 0.0f, 0.0f, 1.0f);
     }
 
     class T2GUITextureSection *m_pMaterial;   // 0x0

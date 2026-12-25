@@ -167,7 +167,7 @@ TINT AParticleEmitterSprite::GetParticleCorners(AParticle *a_pParticle, void *a_
 
         // The four floats at 0x6C are the particle's facing axis.
         TVector4 vAxis;
-        a_pParticle->GetUnk6C(vAxis);
+        a_pParticle->GetAxis(vAxis);
         TVector4 vCameraDir =
             ACameraManager::ms_pSingleton->GetCurrentCamera()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         vCameraDir.x = -vCameraDir.x;

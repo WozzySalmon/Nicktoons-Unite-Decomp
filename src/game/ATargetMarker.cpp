@@ -24,7 +24,7 @@ ATargetMarker::ATargetMarker(TINT a_iKind)
     m_vPos.Set(0.0f, 0.0f, 0.0f, 1.0f);
     m_fOpacity = 1.0f;
     m_iScalesWithDistance = 0;
-    m_iUnk18 = 0;
+    m_iShown = 0;
     m_iKind = a_iKind;
 }
 
@@ -35,7 +35,7 @@ void ATargetMarker::Reset()
     m_vPos = TVector4::VEC_ZERO;
     m_fOpacity = 1.0f;
     m_iScalesWithDistance = 0;
-    m_iUnk18 = 0;
+    m_iShown = 0;
     m_iTarget = 0;
 }
 

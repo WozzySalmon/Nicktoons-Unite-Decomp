@@ -62,7 +62,7 @@ void AProjectileFlareFalling::Update(TFLOAT a_fDeltaTime)
     }
 
     if (m_pFlame) {
-        m_pFlame->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, GetShadowScale());
+        m_pFlame->m_uiColour = MakeColourFromFloats(1.0f, 1.0f, 1.0f, GetShadowScale());
     }
 
     if (m_iToggle != 0 && m_pFlame) {

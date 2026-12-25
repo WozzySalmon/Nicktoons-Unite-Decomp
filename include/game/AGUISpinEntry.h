@@ -82,7 +82,7 @@ struct AGUISpinEntryRecord {
     AGUISpinEntryRecord()
     {
         m_pSection = TNULL;
-        m_uiColour = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
+        m_uiColour = MakeColourFromFloats(0.0f, 0.0f, 0.0f, 1.0f);
         m_fScale = 0.9f;
         m_fScaleSelected = 1.0f;
         m_fMargin = 0.0f;

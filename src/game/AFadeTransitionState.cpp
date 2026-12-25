@@ -36,13 +36,13 @@ TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
             OnFadeOutDone();
             m_iStep = 2;
             m_fStepTime = 0.0f;
-            g_oTheApp.SetUnk78(0);
+            g_oTheApp.SetPaused(0);
         }
         break;
     case 2:
         m_iUnk60 = 0;
         m_fStepTime = 0.0f;
-        g_oTheApp.SetUnk78(1);
+        g_oTheApp.SetPaused(1);
         ALevelWorld::ms_pSingleton->Update(a_fDeltaTime);
         ACameraController::ms_pSingleton->Tick(a_fDeltaTime);
         m_iStep = 3;
@@ -71,7 +71,7 @@ void AFadeTransitionState::OnInsertion()
 {
     m_iStep = 1;
     m_fStepTime = 0.0f;
-    g_oTheApp.SetUnk78(1);
+    g_oTheApp.SetPaused(1);
     AGameState::OnInsertion();
     AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
 }
@@ -79,7 +79,7 @@ void AFadeTransitionState::OnInsertion()
 void AFadeTransitionState::OnRemoval()
 {
     AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
-    g_oTheApp.SetUnk78(0);
+    g_oTheApp.SetPaused(0);
     AGameState::OnRemoval();
 }
 

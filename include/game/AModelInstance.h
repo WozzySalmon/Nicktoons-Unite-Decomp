@@ -77,8 +77,8 @@ public:
     // Sets the model's transform from a matrix (AProjectileGhostRageVortex).
     // Finds a bone by name (its index, or -1).
     TINT FindBone(const TString8 &a_rName);
-    // Marks its skin materials (AModelInstance::Unk7F05D180 reads no arguments but this).
-    void Unk7F05D180();
+    // Marks its skin materials (AModelInstance::EnableMultiTexture reads no arguments but this).
+    void EnableMultiTexture();
     void SetUpOpacity(TFLOAT a_fOpacity);
     void SetObjectOpacity(TFLOAT a_fUnk);
     void SetPhase1();
@@ -100,15 +100,15 @@ public:
     // Sets the vector at 0x20 (APhaseGlow's glow scale goes through an
     // inline like this: the copy reads the source from the frame).
     void SetScale(const TVector4 &a_rVec) TSTRIPPED;
-    void SetUnk50(const TVector4 &a_rVec) TSTRIPPED;
+    void SetHitColour(const TVector4 &a_rVec) TSTRIPPED;
     // The three lighting vectors (AModelLighting::LightInstance).
     void SetAmbientColour(const TVector4 &a_rVec) TSTRIPPED;
-    void SetUnk70(const TVector4 &a_rVec) TSTRIPPED;
-    void SetUnk80(const TVector4 &a_rVec) TSTRIPPED;
+    void SetSunDirection(const TVector4 &a_rVec) TSTRIPPED;
+    void SetSunColour(const TVector4 &a_rVec) TSTRIPPED;
     void SetVisible(TINT a_iVisible);
     // Applies a vector to the model's FX state (AProjectileDebris).
     void SetDirection(const TVector4 &a_rVec);
-    void Unk7F05D0AC();
+    void DisableMultiTexture();
     // Sets the owner's transform from a matrix built with a_rMatrix.
     // AModelInstance::GetSkeleton reads the named-animation chain through this object's
     // +4, +8 and +C pointers.
@@ -170,7 +170,7 @@ inline void AModelInstance::SetScale(const TVector4 &a_rVec)
     m_vScale = a_rVec;
 }
 
-inline void AModelInstance::SetUnk50(const TVector4 &a_rVec)
+inline void AModelInstance::SetHitColour(const TVector4 &a_rVec)
 {
     m_vHitColour = a_rVec;
 }
@@ -180,12 +180,12 @@ inline void AModelInstance::SetAmbientColour(const TVector4 &a_rVec)
     m_vAmbientColour = a_rVec;
 }
 
-inline void AModelInstance::SetUnk70(const TVector4 &a_rVec)
+inline void AModelInstance::SetSunDirection(const TVector4 &a_rVec)
 {
     m_vSunDirection = a_rVec;
 }
 
-inline void AModelInstance::SetUnk80(const TVector4 &a_rVec)
+inline void AModelInstance::SetSunColour(const TVector4 &a_rVec)
 {
     m_vSunColour = a_rVec;
 }
@@ -195,7 +195,7 @@ inline void AModelInstance::SetUnk80(const TVector4 &a_rVec)
 // not a member: as a member of this class with a vtable it would get an
 // out-of-line copy in AModelInstance's unit, whose original has no copy
 // and no trailing 1.0f.
-inline void SetModelUnk20(AModelInstance *a_pModel, TFLOAT a_fValue)
+inline void SetModelScale(AModelInstance *a_pModel, TFLOAT a_fValue)
 {
     a_pModel->m_vScale.Set(a_fValue, a_fValue, a_fValue, 1.0f);
 }

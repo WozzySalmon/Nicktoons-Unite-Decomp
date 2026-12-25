@@ -40,10 +40,10 @@ AWeaponFoamGloves::AWeaponFoamGloves()
     m_pMatrixBuffer = pBuffer;
     m_pRightGlove = AModelManager::ms_pSingleton->CreateInstance(TString8("bob_glove_R", 0));
     m_pRightGlove->SetVisible(0);
-    m_pRightGlove->Unk7F05D0AC();
+    m_pRightGlove->DisableMultiTexture();
     m_pLeftGlove = AModelManager::ms_pSingleton->CreateInstance(TString8("bob_glove_L", 0));
     m_pLeftGlove->SetVisible(0);
-    m_pLeftGlove->Unk7F05D0AC();
+    m_pLeftGlove->DisableMultiTexture();
     TFLOAT *pTimers = m_afTrailTimes;
     m_iRightBone = m_pRightGlove->GetBone(TString8("trail", 0));
     m_iLeftBone = m_pLeftGlove->GetBone(TString8("trail", 0));

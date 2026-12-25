@@ -26,7 +26,7 @@ void AUpgradeQuestionPanel::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_
 {
     // White and opaque black, written as float colours: their 0.0f stays in
     // f31 for the offsets at the end.
-    m_pFrame = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f),
+    m_pFrame = new AGUIFrame(MakeColourFromFloats(1.0f, 1.0f, 1.0f, 1.0f), MakeColourFromFloats(0.0f, 0.0f, 0.0f, 1.0f),
                                 0, 1, (const TCHAR **)g_apszFrameStyle);
     AddChildTail(m_pFrame);
 

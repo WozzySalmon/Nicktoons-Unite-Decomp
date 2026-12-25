@@ -209,7 +209,7 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
     UpdateRadius();
     m_pCollision->SetHalfSize(TVector4(1.7f, 1.7f, 1.7f, 1.0f));
 
-    m_pAnimatable->GetModelRef()->Unk7F05D0AC();
+    m_pAnimatable->GetModelRef()->DisableMultiTexture();
 }
 
 void APropShieldGenerator::SetPosition(const TVector4 &a_rcPosition)
@@ -248,11 +248,11 @@ void APropShieldGenerator::Tick(TFLOAT a_fDeltaTime)
                 m_pGlowModel->SetOpacity(fPulse * 0.125f + 0.875f);
             TFLOAT fGlow = sinf(m_fShieldTime * 1.5f * g_fTwoPi) * 0.10000000149011612f + 1.100000023841858f;
             if (m_pPulseModel)
-                SetModelUnk20(m_pPulseModel, fGlow);
+                SetModelScale(m_pPulseModel, fGlow);
             for (TINT i = 0; i < 2; i++) {
                 AModelInstance *pPart = m_apShieldModels[i].Get();
                 if (pPart)
-                    SetModelUnk20(pPart, fGlow);
+                    SetModelScale(pPart, fGlow);
             }
 
             m_oFxScroll.Update(a_fDeltaTime);

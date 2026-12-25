@@ -4,9 +4,9 @@
 #include "game/AAIBehaviour.h"
 #include "game/AAIEnemyNode.h"
 
-// AAIBehaviour::IsUnkC4AtZero, kept out of AAIBehaviour.h: as a stripped
+// AAIBehaviour::CanSeeSelectedEnemy, kept out of AAIBehaviour.h: as a stripped
 // inline it leaves a 0.0f in the .rodata of every unit that defines it.
-inline TBOOL AAIBehaviour::IsUnkC4AtZero() const
+inline TBOOL AAIBehaviour::CanSeeSelectedEnemy() const
 {
     TBOOL bResult = TFALSE;
     if (m_pSelectedEnemy != TNULL)

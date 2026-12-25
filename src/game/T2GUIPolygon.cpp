@@ -70,7 +70,7 @@ void T2GUIPolygon::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 
 void T2GUIPolygon::Render()
 {
-    T2GUIRenderer *pRenderer = (T2GUIRenderer *)g_pT2GUI->GetUnk00();
+    T2GUIRenderer *pRenderer = (T2GUIRenderer *)g_pT2GUI->GetRenderer();
     pRenderer->SetMaterial(m_pMaterial);
     pRenderer->SetColour(m_iColour);
     pRenderer->RenderTriStrip((TVector2 *)m_pVertices, (TVector2 *)m_pUVs, m_iMaxPoints);

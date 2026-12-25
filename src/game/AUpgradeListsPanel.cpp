@@ -154,7 +154,7 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     m_pHint->SetAttachment(3, 0);
     m_pHint->SetText(T2Locale::ms_pSingleton->GetString(0x407));
     m_pHint->SetScale(fScale);
-    m_pHint->SetUnk58(0);
+    m_pHint->SetAlignment(0);
     m_pHint->SetTransform(0.0f, 15.0f, 0.0f);
     m_pPromptRow->AddChildTail(m_pHint);
 

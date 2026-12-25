@@ -62,7 +62,7 @@ extern TPString8 g_strGhostBlastFlash;
 extern TQuaternion g_oIdentityQuat;
 extern const TINT g_uiSolidCollisionFlags;
 
-static void Unk7F5A44(void *a_pArg);
+static void UpdateWalkerAttachments(void *a_pArg);
 
 TDEFINE_CLASS(AWalker, AEnemyBoss, 0x10000, 16);
 
@@ -132,7 +132,7 @@ AWalker::AWalker()
     }
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
-        oModel->SetCallback(Unk7F5A44, this);
+        oModel->SetCallback(UpdateWalkerAttachments, this);
     }
     pChar->m_pCollision->m_iFlags = 3;
     pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 2;
@@ -747,7 +747,7 @@ void AWalker::UpdateAttachments()
     m_oShield890.SetMatrix(mTransform);
 }
 
-static void Unk7F5A44(void *a_pArg)
+static void UpdateWalkerAttachments(void *a_pArg)
 {
     AWalker *pWalker = static_cast<AWalker *>(a_pArg);
     AEnemyBoss *pBoss = static_cast<AEnemyBoss *>(pWalker);

@@ -180,14 +180,14 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
         } else if (m_fMineTime <= 0.2f) {
             TFLOAT fT = (m_fMineTime - 0.1f) / 0.1f;
             fScale = fT * -0.25f + 1.25f;
-            SetModelUnk20(m_pBody, fScale);
+            SetModelScale(m_pBody, fScale);
         } else {
             if (m_pGlow) {
                 m_pGlow->SetOpacity(0.0f);
                 m_pGlow->SetVisible(1);
             }
             if (m_pPulse) {
-                SetModelUnk20(m_pPulse, 0.01f);
+                SetModelScale(m_pPulse, 0.01f);
                 m_pPulse->SetOpacity(1.0f);
                 m_pPulse->SetVisible(1);
             }
@@ -196,7 +196,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
             m_fPulseTime = 0.0f;
         }
         if (m_pBody)
-            SetModelUnk20(m_pBody, fScale);
+            SetModelScale(m_pBody, fScale);
         break;
     }
     case 3: {
@@ -206,12 +206,12 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
         if (m_pPulse) {
             if (m_fPulseTime > 1.0f) {
                 m_fPulseTime = 0.0f;
-                SetModelUnk20(m_pPulse, 0.01f);
+                SetModelScale(m_pPulse, 0.01f);
                 m_pPulse->SetOpacity(1.0f);
                 m_pPulse->SetVisible(1);
             } else {
                 TFLOAT fSize = m_fPulseTime * 3.0f;
-                SetModelUnk20(m_pPulse, fSize);
+                SetModelScale(m_pPulse, fSize);
                 TFLOAT fAlpha = 1.0f - m_fPulseTime;
                 if (fAlpha <= 0.0f)
                     m_pPulse->SetVisible(0);
@@ -235,7 +235,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
                 if (m_pGlow) {
                     m_pGlow->SetOpacity(fSin * (fMax - fMin) + fMin);
                     TFLOAT fGlow = fSin * 0.5f + 1.0f;
-                    SetModelUnk20(m_pGlow, fGlow);
+                    SetModelScale(m_pGlow, fGlow);
                 }
                 m_fGlowSize = fSin * 0.5f + 1.0f;
             }
@@ -383,7 +383,7 @@ void AProjectilePopperMine::FireFrom(const TVector4 &a_rcPosition, const TVector
 {
     if (!m_pBody) {
         m_pBody = AModelManager::ms_pSingleton->CreateInstance(TString8("planktonpoppermine"));
-        SetModelUnk20(m_pBody, 0.5f);
+        SetModelScale(m_pBody, 0.5f);
         m_pBody->SetVisible(1);
     }
     if (!m_pPulse) {

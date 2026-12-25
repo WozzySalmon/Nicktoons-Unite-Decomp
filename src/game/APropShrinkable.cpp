@@ -41,7 +41,7 @@ APropShrinkable::~APropShrinkable()
 {
     m_pCollision = m_pFullSizeCollision;
 
-    if (m_oPropMesh.Unk2C())
+    if (m_oPropMesh.HasModelInstance())
         AStaticMeshManager::ms_pSingleton->RemoveMesh(&m_oPropMesh);
 
     if (m_pFilter->m_pList != TNULL)

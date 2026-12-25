@@ -73,12 +73,12 @@ void ADropOutScreen::Update(TFLOAT a_fDeltaTime)
             AMusicManager::ms_pSingleton->CheckPlaying();
             m_pState->RequestClose();
             SwitchTo(TNULL);
-            g_oTheApp.SetUnk78(0);
+            g_oTheApp.SetPaused(0);
         } else {
             m_pState->RequestQuit();
             SwitchTo(TNULL);
-            g_oTheApp.SetUnk78(0);
-            g_oTheApp.SetUnk74(0);
+            g_oTheApp.SetPaused(0);
+            g_oTheApp.SetInGame(0);
         }
         break;
     case 1: {

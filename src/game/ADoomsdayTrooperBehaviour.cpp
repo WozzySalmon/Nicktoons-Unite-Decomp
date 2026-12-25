@@ -32,7 +32,7 @@ void ADoomsdayTrooperBehaviour::SelectSchedule()
         return;
     UpdateEnvironment();
     TINT iSchedule;
-    if (GetSelectedEnemy() != TNULL && IsUnkC4AtZero()) {
+    if (GetSelectedEnemy() != TNULL && CanSeeSelectedEnemy()) {
         iSchedule = 0x1C;
         switch (ChooseAttack(GetSelectedEnemyDistanceSq())) {
         case 8:

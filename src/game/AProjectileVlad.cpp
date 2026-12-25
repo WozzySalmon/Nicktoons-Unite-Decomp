@@ -93,7 +93,7 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
 
         if (m_pChargeAnimatable) {
             m_pChargeAnimatable->GetModelRef()->SetPosition(m_vPosition);
-            SetModelUnk20(m_pChargeAnimatable->GetModelRef(), fScale);
+            SetModelScale(m_pChargeAnimatable->GetModelRef(), fScale);
         }
 
         TFLOAT fTwoPi = g_fTwoPi;
@@ -104,13 +104,13 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
             m_apModels1[0]->SetPosition(m_vPosition);
             m_apModels1[0]->SetOpacity(fSin * 0.5f + 0.5f);
             m_apModels1[0]->m_fTurn = fSpread;
-            SetModelUnk20(m_apModels1[0], fScale);
+            SetModelScale(m_apModels1[0], fScale);
         }
         if (m_apModels1[1]) {
             m_apModels1[1]->SetPosition(m_vPosition);
             m_apModels1[1]->SetOpacity(fCos * 0.5f + 0.5f);
             m_apModels1[1]->m_fTurn = -fSpread;
-            SetModelUnk20(m_apModels1[1], fScale);
+            SetModelScale(m_apModels1[1], fScale);
         }
         if (m_pSpawnEffect) {
             m_pSpawnEffect->SetPosition(vStart);
@@ -336,7 +336,7 @@ void AProjectileVlad::UpdateImpactRing(TFLOAT a_fDeltaTime, TINT a_iIndex)
 {
     m_afRingScales[a_iIndex] = a_fDeltaTime * 1.5f + m_afRingScales[a_iIndex];
     TFLOAT fValue = m_afRingScales[a_iIndex];
-    SetModelUnk20(m_apModels2[a_iIndex], fValue);
+    SetModelScale(m_apModels2[a_iIndex], fValue);
     m_afSpreadTimes[a_iIndex] -= a_fDeltaTime;
     if (m_afSpreadTimes[a_iIndex] < 0.0f)
         m_afSpreadTimes[a_iIndex] = 0.0f;

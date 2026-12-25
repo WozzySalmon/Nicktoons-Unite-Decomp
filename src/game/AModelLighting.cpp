@@ -146,8 +146,8 @@ void AModelLighting::LightInstance(AModelInstance *a_pObject)
         TUINT8 uiRed, uiGreen, uiBlue;
         m_pLights[iSun].BlendWithGlobal(vPos, sqrtf(fBestSun), uiRed, uiGreen, uiBlue, vDir);
         TVector4 vColour(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f);
-        a_pObject->SetUnk70(vDir);
-        a_pObject->SetUnk80(vColour);
+        a_pObject->SetSunDirection(vDir);
+        a_pObject->SetSunColour(vColour);
     } else {
         a_pObject->m_vSunDirection = TVector4::VEC_ZERO;
         a_pObject->m_vSunColour = TVector4::VEC_ZERO;

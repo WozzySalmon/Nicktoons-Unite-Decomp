@@ -26,7 +26,7 @@ AWeaponShrinkGun::AWeaponShrinkGun()
 
     m_pWeaponModel = AModelManager::ms_pSingleton->CreateInstance(TString8("jimmy_shrinker", 0));
     m_pWeaponModel->SetVisible(0);
-    m_pWeaponModel->Unk7F05D0AC();
+    m_pWeaponModel->DisableMultiTexture();
     m_iNozzleBone = m_pWeaponModel->GetBone(TString8("nozzle", 0));
     for (TINT k = 0; k < 5; k++)
         m_aTargets[k] = TNULL;

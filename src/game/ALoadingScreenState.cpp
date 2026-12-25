@@ -63,8 +63,8 @@ void ALoadingScreenState::OnInsertion()
     TINT iGroup;
     TINT iSeven;
     TINT iColour;
-    m_iSavedFlag = g_oTheApp.GetUnkD0Flag();
-    g_oTheApp.SetUnkD0Flag(iZero);
+    m_iSavedFlag = g_oTheApp.IsDebugDisplayShown();
+    g_oTheApp.ShowDebugDisplay(iZero);
 
     m_pLevelWorld = new ALevelWorld(&m_oLoadParams, m_iCreatesPlayers);
     AAssetStreaming::ms_pSingleton->m_iCancelled = iZero;
@@ -73,7 +73,7 @@ void ALoadingScreenState::OnInsertion()
 
     AGUIBackdrop *pPicture = m_pBackdrop;
     if (pPicture) {
-        pPicture->Unk7F2AC218();
+        pPicture->Detach();
         pPicture->m_pParent = (T2GUIElement *)iZero;
         delete m_pBackdrop;
     }
@@ -159,7 +159,7 @@ void ALoadingScreenState::OnInsertion()
     m_pNameText = pText;
     pText->SetFont(pFontCC, ((T2GUIFont *)pFontCC)->GetTextWidth((const TWCHAR *)pName, fOne));
     m_pNameText->SetText((const TWCHAR *)pName);
-    m_pNameText->SetUnk58(1);
+    m_pNameText->SetAlignment(1);
     pParent->AddChildTail(m_pNameText);
     m_pNameText->GetDimensions(fWidth, fHeight);
     m_pNameText->m_iColour = iColour;
@@ -172,7 +172,7 @@ void ALoadingScreenState::OnInsertion()
     pText2->SetFont(pFontC0, ((T2GUIFont *)pFontC0)->GetTextWidth((const TWCHAR *)pString, fOne));
     m_pSecondText->SetText((const TWCHAR *)pString);
     m_pSecondText->SetTransform(0.0f, fScale * 0.75f, 0.0f);
-    m_pSecondText->SetUnk58(1);
+    m_pSecondText->SetAlignment(1);
     pParent->AddChildTail(m_pSecondText);
     m_pSecondText->m_iColour = iColour;
 
@@ -182,7 +182,7 @@ void ALoadingScreenState::OnInsertion()
 
 void ALoadingScreenState::OnRemoval()
 {
-    g_oTheApp.SetUnkD0Flag(m_iSavedFlag);
+    g_oTheApp.ShowDebugDisplay(m_iSavedFlag);
     AGameState::OnRemoval();
 
     if (m_pNameText) {

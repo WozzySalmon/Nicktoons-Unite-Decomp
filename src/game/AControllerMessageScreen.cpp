@@ -100,7 +100,7 @@ void AControllerMessageScreen::Update(TFLOAT a_fDeltaTime)
 
 void AControllerMessageScreen::OnActivate()
 {
-    g_oTheApp.SetUnk78(1);
+    g_oTheApp.SetPaused(1);
     m_pGlow->RemoveFromParent();
     m_pBox->RemoveFromParent();
     m_pText->RemoveFromParent();
@@ -130,7 +130,7 @@ void AControllerMessageScreen::ClosePauseCallback(AControllerMessageScreen **a_p
     AJoinManager::ms_pSingleton->JoinAllDevices(0);
     pScreen->m_pState->RequestClose();
     pScreen->SwitchTo(TNULL);
-    g_oTheApp.SetUnk78(0);
+    g_oTheApp.SetPaused(0);
 }
 
 TBOOL AControllerMessageScreen::OnDeviceInserted(void *a_pInputEvent)

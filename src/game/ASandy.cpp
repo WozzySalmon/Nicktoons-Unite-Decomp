@@ -343,7 +343,7 @@ TBOOL ASandy::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
 
 void ASandy::OnIntroOver()
 {
-    m_pHudElement->Unk7F017438(1);
+    m_pHudElement->ShowBossBar(1);
 }
 
 template <>

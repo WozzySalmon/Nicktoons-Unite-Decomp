@@ -61,8 +61,8 @@ TBOOL ALetterBoxHudElement::Draw(void *a_pOwner, TINT *a_pData)
         TGUIColour oColour(0, 0, 0, 0xFF);
         TGUIDisplayContext *pContext = ((TGUIScreen *)a_pOwner)->m_pDisplayContext;
 
-        Unk0(pContext, m_oTopBar, oColour);
-        Unk0(pContext, m_oBottomBar, oColour);
+        DrawBar(pContext, m_oTopBar, oColour);
+        DrawBar(pContext, m_oBottomBar, oColour);
     }
     return TTRUE;
 }

@@ -59,7 +59,7 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
 
     TVector2 vSize(30.0f, 50.0f);
     m_fIconSize = vSize.y;
-    Unk7F2AC9D8(vSize.y, vSize.y);
+    SetOwnDimensions(vSize.y, vSize.y);
     m_iAnchor = iZero;
     m_iPivot = 4;
     SetArrowAngle(0.0f);

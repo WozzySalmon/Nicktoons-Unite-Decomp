@@ -44,7 +44,7 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rcPosition, const TV
     m_pImpactModel3->SetMatrix(TMatrix44::IDENTITY);
     m_fRadius = 0.01f;
     m_fGlowTime = 0.75f;
-    SetModelUnk20(m_pImpactModel3, m_fRadius);
+    SetModelScale(m_pImpactModel3, m_fRadius);
     m_pImpactModel3->SetOpacity(0.0f);
 
     {
@@ -131,8 +131,8 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
 
             m_pImpactModel1->SetPosition(oPosition);
             m_pImpactModel2->SetPosition(oPosition);
-            SetModelUnk20(m_pImpactModel1, m_fRadius * 0.55f);
-            SetModelUnk20(m_pImpactModel2, m_fRadius * 0.55f);
+            SetModelScale(m_pImpactModel1, m_fRadius * 0.55f);
+            SetModelScale(m_pImpactModel2, m_fRadius * 0.55f);
             m_pImpactModel1->SetVisible(1);
             m_pImpactModel2->SetVisible(1);
             m_pImpactModel3->SetPosition(oPosition);
@@ -148,8 +148,8 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
     case 2:
         UpdateBlast(a_fDeltaTime);
         HitCharactersInBlast();
-        SetModelUnk20(m_pImpactModel1, m_fRadius * 0.55f);
-        SetModelUnk20(m_pImpactModel2, m_fRadius * 0.55f);
+        SetModelScale(m_pImpactModel1, m_fRadius * 0.55f);
+        SetModelScale(m_pImpactModel2, m_fRadius * 0.55f);
         m_pImpactModel1->SetOpacity(m_pImpactModel3->GetOpacity());
         m_pImpactModel2->SetOpacity(m_pImpactModel3->GetOpacity());
         if (m_fGlowTime == 0.0f)
@@ -212,7 +212,7 @@ void AProjectileCrockerToyBlast::LaunchAt(const TVector4 &a_rTarget)
 void AProjectileCrockerToyBlast::UpdateBlast(TFLOAT a_fDeltaTime)
 {
     m_fRadius += a_fDeltaTime * 8.0f;
-    SetModelUnk20(m_pImpactModel3, m_fRadius);
+    SetModelScale(m_pImpactModel3, m_fRadius);
     m_fGlowTime -= a_fDeltaTime;
     if (m_fGlowTime < 0.0f)
         m_fGlowTime = 0.0f;

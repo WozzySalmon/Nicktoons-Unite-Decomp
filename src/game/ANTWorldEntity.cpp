@@ -397,16 +397,16 @@ TINT ANTWorldEntity::AddMarker(ATargetMarker *a_pMarker)
 {
     if (m_pMarker == TNULL) {
         m_pMarker = a_pMarker;
-        m_pMarker->SetUnk18(1);
-        m_pMarker->SetUnk1C((TINT)this);
+        m_pMarker->SetShown(1);
+        m_pMarker->SetTarget((TINT)this);
         return 1;
     }
     if (m_pMarker2 == TNULL && m_pMarker->m_iKind != a_pMarker->m_iKind) {
         m_pMarker2 = a_pMarker;
-        m_pMarker->SetUnk14(1);
-        m_pMarker2->SetUnk14(1);
-        m_pMarker2->SetUnk18(1);
-        m_pMarker2->SetUnk1C((TINT)this);
+        m_pMarker->SetScalesWithDistance(1);
+        m_pMarker2->SetScalesWithDistance(1);
+        m_pMarker2->SetShown(1);
+        m_pMarker2->SetTarget((TINT)this);
         return 1;
     }
     return 0;
@@ -426,7 +426,7 @@ ATargetMarker *ANTWorldEntity::RemoveMarker(TINT a_iKind)
     if (pMarker && pMarker->m_iKind == a_iKind) {
         if (m_pMarker2) {
             m_pMarker = m_pMarker2;
-            m_pMarker->SetUnk14(0);
+            m_pMarker->SetScalesWithDistance(0);
             m_pMarker2 = TNULL;
         } else {
             m_pMarker = m_pMarker2;
@@ -436,7 +436,7 @@ ATargetMarker *ANTWorldEntity::RemoveMarker(TINT a_iKind)
     pMarker = m_pMarker2;
     if (pMarker && pMarker->m_iKind == a_iKind) {
         m_pMarker2 = TNULL;
-        m_pMarker->SetUnk14(0);
+        m_pMarker->SetScalesWithDistance(0);
         return pMarker;
     }
     return TNULL;

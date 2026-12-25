@@ -45,7 +45,7 @@ void APickupSolid::Activate()
     m_fBlinkTimeLeft = 0.0f;
     m_fBlinkDelay = 0.0f;
     m_iBlinksLeft = 5;
-    if (m_oStaticMesh.Unk2C())
+    if (m_oStaticMesh.HasModelInstance())
         m_oStaticMesh.m_fOpacity = 1.0f;
     APickup2::Activate();
 }
@@ -112,14 +112,14 @@ void APickupSolid::UpdateBlink(TFLOAT a_fDeltaTime)
     if (m_iBlinksLeft > 0) {
         m_fBlinkDelay -= a_fDeltaTime;
         if (m_iBlinkVisible != 0) {
-            if (m_oStaticMesh.Unk2C())
+            if (m_oStaticMesh.HasModelInstance())
                 m_oStaticMesh.m_fOpacity = 1.0f;
             if (m_fBlinkDelay <= 0.0f) {
                 m_iBlinkVisible = 0;
                 m_fBlinkDelay = 0.1f;
             }
         } else {
-            if (m_oStaticMesh.Unk2C())
+            if (m_oStaticMesh.HasModelInstance())
                 m_oStaticMesh.m_fOpacity = 0.1f;
             if (m_fBlinkDelay <= 0.0f) {
                 m_iBlinkVisible = 1;

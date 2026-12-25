@@ -46,7 +46,7 @@ void AModelMarker::CreateModel(TPString8 a_oName)
     m_pAnimatable->SetVisible(0);
     m_pAnimatable->GetModelRef()->SetFXBlendMode2();
     m_pAnimatable->GetModelRef()->m_iFlags |= 0x10;
-    m_pAnimatable->GetModelRef()->SetUnk50(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
+    m_pAnimatable->GetModelRef()->SetHitColour(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
     CreateAnimation();
 }
 
@@ -62,7 +62,7 @@ void AModelMarker::CreateAnimation()
 
 void AModelMarker::Reset()
 {
-    SetUnk18(0);
+    SetShown(0);
     ATargetMarker::Reset();
 }
 
@@ -79,12 +79,12 @@ void AModelMarker::UpdateModel()
     oModel->UpdateBillboard();
 }
 
-void AModelMarker::SetUnk18(TINT a_iUnk)
+void AModelMarker::SetShown(TINT a_iShown)
 {
-    m_pAnimatable->SetVisible(a_iUnk);
-    if (a_iUnk == 1)
+    m_pAnimatable->SetVisible(a_iShown);
+    if (a_iShown == 1)
         m_pAnimatable->PlayAnimation(g_strAnimDefault);
     else
         m_pAnimatable->KillAllAnimations();
-    m_iUnk18 = a_iUnk;
+    m_iShown = a_iShown;
 }

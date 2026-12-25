@@ -22,7 +22,7 @@ ALoadingIcon::ALoadingIcon()
     m_iFrame = 0;
     T2GUIElement *pRoot = g_pT2GUI->m_pRootElement;
     m_iLibrary = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/common/LoadIcon.ttl");
-    m_pMaterial = ((T2GUIRenderer *)g_pT2GUI->GetUnk00())->CreateMaterialFromName("LoadIcon.tga");
+    m_pMaterial = ((T2GUIRenderer *)g_pT2GUI->GetRenderer())->CreateMaterialFromName("LoadIcon.tga");
 
     m_pBackground = new T2GUIRectangle();
     TFLOAT fWidth, fHeight;
@@ -50,7 +50,7 @@ ALoadingIcon::~ALoadingIcon()
     m_pBackground->RemoveFromParent();
     if (m_pBackground)
         delete m_pBackground;
-    ((T2GUIRenderer *)g_pT2GUI->GetUnk00())->DestroyMaterial(m_pMaterial);
+    ((T2GUIRenderer *)g_pT2GUI->GetRenderer())->DestroyMaterial(m_pMaterial);
     ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iLibrary);
 }
 

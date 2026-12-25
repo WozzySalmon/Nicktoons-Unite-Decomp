@@ -56,13 +56,13 @@ void AFriendEntity::SetHudElement(ASandyHudBar *a_pHudElement)
 {
     m_pHudElement = a_pHudElement;
     AHudElementManager::ms_pSingleton->AddMessageBox(a_pHudElement);
-    m_pHudElement->Unk7F017438(0);
+    m_pHudElement->ShowBossBar(0);
 }
 
 void AFriendEntity::ShowHudElement(TINT a_iShow)
 {
     if (m_pHudElement != TNULL)
-        m_pHudElement->Unk7F017438(a_iShow);
+        m_pHudElement->ShowBossBar(a_iShow);
 }
 
 void AFriendEntity::HideHudElement()

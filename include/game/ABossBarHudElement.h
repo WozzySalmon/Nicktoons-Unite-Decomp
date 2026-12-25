@@ -58,7 +58,7 @@ public:
     virtual void SetBarRect(const ABossBarRect &a_rRect);
 
     // The old name of slot 12 (AFriendEntity calls it).
-    void Unk7F017438(TINT a_iShow) TSTRIPPED;
+    void ShowBossBar(TINT a_iShow) TSTRIPPED;
 
     // Scales the bar to a_fFraction of its length.
     void SetBarFraction(TFLOAT a_fFraction);
@@ -76,7 +76,7 @@ public:
     ABossBarRect m_oMargins;     // 0xA8
 };
 
-inline void ABossBarHudElement::Unk7F017438(TINT a_iShow) { ShowElement(a_iShow); }
+inline void ABossBarHudElement::ShowBossBar(TINT a_iShow) { ShowElement(a_iShow); }
 
 // The child walk-bars' constructors pass the record and the rectangle through
 // by-value copies, as if through inline setters (game/AFloatHudElement.cpp,

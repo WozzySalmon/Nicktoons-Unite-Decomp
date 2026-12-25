@@ -196,7 +196,7 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     m_pHintText->SetTransform(0.0f, -10.0f, 0.0f);
     // Yellow from floats: the inlined 0.0f argument stays in a register
     // (f31) that m_pUnkA0's position below reuses.
-    m_pHintText->m_iColour = Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f);
+    m_pHintText->m_iColour = MakeColourFromFloats(1.0f, 1.0f, 0.0f, 1.0f);
     m_pHeader->AddChildTail(m_pHintText);
     m_oStack.Push((T2GUIElement *const *)&m_pHintText);
 
@@ -207,7 +207,7 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     m_pTokensText->SetScale(0.6f);
     m_pTokensText->m_iPivot = m_pTokensText->m_iAnchor = 8;
     m_pTokensText->SetTransform(0.0f, -10.0f, 0.0f);
-    m_pTokensText->m_iColour = Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f);
+    m_pTokensText->m_iColour = MakeColourFromFloats(1.0f, 1.0f, 0.0f, 1.0f);
     m_pHeader->AddChildTail(m_pTokensText);
     m_oStack.Push((T2GUIElement *const *)&m_pTokensText);
 

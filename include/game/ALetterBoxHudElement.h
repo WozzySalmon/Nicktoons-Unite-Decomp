@@ -33,7 +33,7 @@ public:
     static TBOOL DrawCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
     TBOOL Draw(void *a_pOwner, TINT *a_pData);
 
-    void Unk0(TGUIDisplayContext *a_pContext, const TGUIRectangle &a_roRect, const TGUIColour &a_roColour) TSTRIPPED;
+    void DrawBar(TGUIDisplayContext *a_pContext, const TGUIRectangle &a_roRect, const TGUIColour &a_roColour) TSTRIPPED;
 
     TGenericListener m_oListener; // 0x18
     TINT m_iUnk2C;             // 0x2C
@@ -43,7 +43,7 @@ public:
     TFLOAT m_fBottomRatio;           // 0x54
 };
 
-inline void ALetterBoxHudElement::Unk0(TGUIDisplayContext *a_pContext, const TGUIRectangle &a_roRect, const TGUIColour &a_roColour)
+inline void ALetterBoxHudElement::DrawBar(TGUIDisplayContext *a_pContext, const TGUIRectangle &a_roRect, const TGUIColour &a_roColour)
 {
     a_pContext->Imp_DrawFilledRectangle(a_roRect.m_iX, a_roRect.m_iY, a_roRect.GetRight(), a_roRect.GetBottom(), a_roColour);
 }

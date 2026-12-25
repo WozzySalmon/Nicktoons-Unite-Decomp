@@ -32,7 +32,7 @@ AWeaponQuarterBackGear::AWeaponQuarterBackGear()
         m_pHelmet = pManager->CreateInstance(oName);
     }
     m_pHelmet->SetVisible(0);
-    m_pHelmet->Unk7F05D0AC();
+    m_pHelmet->DisableMultiTexture();
 
     pManager = AModelManager::ms_pSingleton;
     {
@@ -40,7 +40,7 @@ AWeaponQuarterBackGear::AWeaponQuarterBackGear()
         m_pWeaponModel = pManager->CreateInstance(oName);
     }
     m_pWeaponModel->SetVisible(0);
-    m_pWeaponModel->Unk7F05D0AC();
+    m_pWeaponModel->DisableMultiTexture();
 }
 
 AWeaponQuarterBackGear::~AWeaponQuarterBackGear()

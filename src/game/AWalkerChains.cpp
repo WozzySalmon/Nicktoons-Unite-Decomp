@@ -104,7 +104,7 @@ void AWalkerChains::Update(TFLOAT a_fDeltaTime)
                     m_apChains[j] = g_pWalkerChainsEmitter->EmitOne();
                     if (m_apChains[j]) {
                         m_apChains[j]->m_pMatrix = &m_aRings[j];
-                        m_apChains[j]->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 0.0f);
+                        m_apChains[j]->m_uiColour = MakeColourFromFloats(1.0f, 1.0f, 1.0f, 0.0f);
                     }
                 }
             }
@@ -118,14 +118,14 @@ void AWalkerChains::Update(TFLOAT a_fDeltaTime)
                 m_fTimer = 10.0f;
                 for (TINT i = 0; i < 3; i++) {
                     if (m_apChains[i])
-                        m_apChains[i]->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
+                        m_apChains[i]->m_uiColour = MakeColourFromFloats(1.0f, 1.0f, 1.0f, 1.0f);
                 }
             } else {
                 m_pOwner->SetChains(this);
                 for (TINT i = 0; i < 3; i++) {
                     TFLOAT fFade = m_fTimer * 2.0f;
                     if (m_apChains[i])
-                        m_apChains[i]->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f - fFade);
+                        m_apChains[i]->m_uiColour = MakeColourFromFloats(1.0f, 1.0f, 1.0f, 1.0f - fFade);
                 }
             }
             break;

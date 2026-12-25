@@ -140,7 +140,7 @@ void AGhostBehaviour::SelectCombatSchedule()
     if (IsBehaviourFlagSet(4) && (GetSelectedEnemy() == TNULL || fDistance > 25.0f) && GetPathNode() != TNULL) {
         iSchedule = 0xF;
     } else {
-        if (GetSelectedEnemy() != TNULL && IsUnkC4AtZero()) {
+        if (GetSelectedEnemy() != TNULL && CanSeeSelectedEnemy()) {
             switch (ChooseWeapon(fDistance)) {
             case 0xD: {
                 iSchedule = 0x30;

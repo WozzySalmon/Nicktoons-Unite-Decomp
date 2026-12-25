@@ -75,7 +75,7 @@ void APropAnemone::UpdateNetworkEdit(TFLOAT a_fDeltaTime)
 
 void APropAnemone::AddNetworkNodes()
 {
-    APropAnemone::Unk03();
+    APropAnemone::FindNodeBelow();
     SetLinksOpen(m_iAlive);
 }
 
@@ -108,7 +108,7 @@ void APropAnemone::ProcessParams(AEntityParams *a_pProperties)
 {
     a_pProperties->GetIntAsBool(m_iAlive, "Alive");
     APropTramp::ProcessParams(a_pProperties);
-    APropAnemone::Unk03();
+    APropAnemone::FindNodeBelow();
 
     if (m_iAlive != 0)
         m_pAnimatable->GetModelRef()->BlendToState(0, 0.0f);
@@ -117,7 +117,7 @@ void APropAnemone::ProcessParams(AEntityParams *a_pProperties)
     m_pAnimatable->GetModelRef()->SetUVMode1();
 }
 
-void APropAnemone::Unk03()
+void APropAnemone::FindNodeBelow()
 {
     m_pFound = AAINetwork::GetSingleton()->GetClosestNode(GetTranslation() + *(const TVector4 *)ms_afDown, 0.2f, TNULL, 0);
     SetLinksOpen(m_iAlive);

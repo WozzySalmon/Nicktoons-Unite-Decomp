@@ -77,7 +77,7 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fAngle)
     m_iWeaponHeld = 0;
     m_iCharacterMode = 0;
     m_pIconOwner = a_pOwner;
-    m_uiUnkD0 = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
+    m_uiUnkD0 = MakeColourFromFloats(0.0f, 0.0f, 0.0f, 1.0f);
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
 
     m_pPicture1 = new AGUIFadingPicture();
@@ -86,7 +86,7 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fAngle)
     m_pPicture1->SetAttachment(4, 4);
     m_pPicture1->SetPicture(pEntry);
     m_pPicture1->Show();
-    TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fWeaponFlashRed, pBlock->m_fWeaponFlashGreen, pBlock->m_fWeaponFlashBlue, 1.0f);
+    TUINT32 uiColour = MakeColourFromFloats(pBlock->m_fWeaponFlashRed, pBlock->m_fWeaponFlashGreen, pBlock->m_fWeaponFlashBlue, 1.0f);
     m_uiUnkD0 = uiColour;
     m_pPicture1->m_uiBaseColour = uiColour;
     m_pPicture1->m_uiColourNow = m_uiUnkD0;
@@ -109,7 +109,7 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fAngle)
     m_uiFlags |= 1;
     TFLOAT fW, fH;
     m_pPicture2->GetDimensions(fW, fH);
-    Unk7F2AC9D8(fW, fH);
+    SetOwnDimensions(fW, fH);
     m_oTransform.Rotate(a_fAngle);
     m_pPicture1->m_pOwner = this;
 }

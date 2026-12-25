@@ -135,11 +135,11 @@ struct AGUIMenuSliderRecord {
         m_pLeftEndPicture = TNULL;
         m_pRightEndPicture = TNULL;
         m_fMargin = 0.0f;
-        m_uiSelectedColour = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
-        m_uiKnobColour = Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f);
-        m_uiDisabledColour = Unk7F211480Colour(0.0f, 1.0f, 1.0f, 1.0f);
-        m_uiKnobSelectedColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
-        m_uiBarColour = Unk7F211480Colour(0.0f, 0.5f, 0.0f, 1.0f);
+        m_uiSelectedColour = MakeColourFromFloats(0.0f, 1.0f, 0.0f, 1.0f);
+        m_uiKnobColour = MakeColourFromFloats(1.0f, 1.0f, 0.0f, 1.0f);
+        m_uiDisabledColour = MakeColourFromFloats(0.0f, 1.0f, 1.0f, 1.0f);
+        m_uiKnobSelectedColour = MakeColourFromFloats(1.0f, 1.0f, 1.0f, 1.0f);
+        m_uiBarColour = MakeColourFromFloats(0.0f, 0.5f, 0.0f, 1.0f);
         m_fTrackLength = 0.0f;
         m_fBarWidth = 0.0f;
         m_fTextWidth = 0.0f;
@@ -249,9 +249,9 @@ public:
 struct AGUISaveSlotRecord {
     AGUISaveSlotRecord()
     {
-        TUINT32 uiRed = Unk7F211480Colour(1.0f, 0.0f, 0.0f, 1.0f);
-        TUINT32 uiWhite = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
-        TUINT32 uiGreen = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
+        TUINT32 uiRed = MakeColourFromFloats(1.0f, 0.0f, 0.0f, 1.0f);
+        TUINT32 uiWhite = MakeColourFromFloats(1.0f, 1.0f, 1.0f, 1.0f);
+        TUINT32 uiGreen = MakeColourFromFloats(0.0f, 1.0f, 0.0f, 1.0f);
         m_pLargeFont = g_pMediumFont;
         m_pTitleFont = g_pMediumFont;
         m_pNameFont = g_pMediumFont;

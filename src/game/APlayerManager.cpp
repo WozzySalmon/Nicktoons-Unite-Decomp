@@ -40,13 +40,13 @@ APlayerManager::APlayerManager()
 {
     AHudBarData *pHud = AHudData::ms_pSingleton->m_pBars;
     m_aColours.SetNumElements(4);
-    m_aColours[0] = Unk7F211480Colour(pHud->m_aafPlayerColours[0][0], pHud->m_aafPlayerColours[0][1],
+    m_aColours[0] = MakeColourFromFloats(pHud->m_aafPlayerColours[0][0], pHud->m_aafPlayerColours[0][1],
                                       pHud->m_aafPlayerColours[0][2], 1.0f);
-    m_aColours[1] = Unk7F211480Colour(pHud->m_aafPlayerColours[1][0], pHud->m_aafPlayerColours[1][1],
+    m_aColours[1] = MakeColourFromFloats(pHud->m_aafPlayerColours[1][0], pHud->m_aafPlayerColours[1][1],
                                       pHud->m_aafPlayerColours[1][2], 1.0f);
-    m_aColours[2] = Unk7F211480Colour(pHud->m_aafPlayerColours[2][0], pHud->m_aafPlayerColours[2][1],
+    m_aColours[2] = MakeColourFromFloats(pHud->m_aafPlayerColours[2][0], pHud->m_aafPlayerColours[2][1],
                                       pHud->m_aafPlayerColours[2][2], 1.0f);
-    m_aColours[3] = Unk7F211480Colour(pHud->m_aafPlayerColours[3][0], pHud->m_aafPlayerColours[3][1],
+    m_aColours[3] = MakeColourFromFloats(pHud->m_aafPlayerColours[3][0], pHud->m_aafPlayerColours[3][1],
                                       pHud->m_aafPlayerColours[3][2], 1.0f);
     TUtil::MemSet(&m_apPlayers[0], 0, sizeof(m_apPlayers));
     TUtil::MemSet(&m_apDevices[0], 0, sizeof(m_apDevices));
@@ -66,7 +66,7 @@ APlayerManager::~APlayerManager()
     for (TINT i = 0; i <= 3; i++) {
         if (m_apPlayers[i]->IsPlayerControlled() == TTRUE) {
             TINT iCharacter = GetPlayer(i)->m_iCharacterId;
-            TUINT8 uiSlot = FindUnk2DC(i);
+            TUINT8 uiSlot = FindJoinPlace(i);
             ADeviceCommand oCommand = AInputDeviceManager::ms_pSingleton->GetCommandFor(m_apDevices[i]);
             AJoinManager::GetSingleton()->SetJoinedValues(&oCommand, i, iCharacter, uiSlot);
         }
@@ -98,11 +98,11 @@ TBOOL APlayerManager::AssignDevice(TInputDevice *a_pDevice)
         TVector4 vPosition;
         if (m_apPlayers[i]->FindRegroupPosition(vPosition) == 2)
             continue;
-        TUINT8 uiSlot = ClaimUnk2DC(i);
+        TUINT8 uiSlot = ClaimJoinPlace(i);
         m_apPlayers[i]->SetCharacterId(ms_pSingleton->TakeColourSlot());
         m_apPlayers[i]->SetPosition(vPosition);
         m_apPlayers[i]->SetHumanControlled(1);
-        m_apPlayers[i]->FindComponent<APlayerInputComponent>()->SetUnk64(0);
+        m_apPlayers[i]->FindComponent<APlayerInputComponent>()->SetGrabbed(0);
         m_aDevices[i].m_iSubPort = AInputDeviceManager::ms_pSingleton->GetSubPortOf(a_pDevice);
         m_aDevices[i].m_iPort = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
         m_apDevices[i] = a_pDevice;
@@ -154,7 +154,7 @@ void APlayerManager::ReleasePlayer(TINT a_iIndex)
     m_aDevices[a_iIndex].m_iSubPort = -1;
     m_apDevices[a_iIndex] = TNULL;
     m_oColourMarkers.ClearSlot(a_iIndex);
-    ReplaceUnk2DC(a_iIndex, 4);
+    ReplaceInJoinOrder(a_iIndex, 4);
 }
 
 void APlayerManager::SetController(TINT a_iIndex, TInputDevice *a_pDevice)
@@ -202,7 +202,7 @@ void APlayerManager::SwapPlayer(TINT a_iFrom, TINT a_iTo)
     m_apPlayers[a_iFrom]->SetHumanControlled(0);
     TINT iCharacter = GetPlayer(a_iFrom)->m_iCharacterId;
     m_apPlayers[a_iFrom]->SetCharacterId(GetPlayer(a_iTo)->m_iCharacterId);
-    TUINT8 uiSlot = FindUnk2DC(a_iFrom);
+    TUINT8 uiSlot = FindJoinPlace(a_iFrom);
     m_apPlayers[a_iTo]->SetCharacterId(iCharacter);
     m_apPlayers[a_iTo]->SetHumanControlled(1);
     m_apDevices[a_iTo] = m_apDevices[a_iFrom];
@@ -212,7 +212,7 @@ void APlayerManager::SwapPlayer(TINT a_iFrom, TINT a_iTo)
     m_aDevices[a_iFrom].m_iPort = -1;
     m_aDevices[a_iFrom].m_iSubPort = -1;
     m_oColourMarkers.ClearSlot(a_iFrom);
-    ReplaceUnk2DC(a_iFrom, a_iTo);
+    ReplaceInJoinOrder(a_iFrom, a_iTo);
     m_oColourMarkers.SetFollowed(a_iTo, m_apPlayers[a_iTo], uiSlot);
 }
 

@@ -221,7 +221,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     }
     {
         TRef<AModelInstance> oModel4(m_pAnimatable->GetModelRef());
-        oModel4->Unk7F05D0AC();
+        oModel4->DisableMultiTexture();
     }
 }
 
@@ -729,7 +729,7 @@ void ANTCharEntity::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a_
     } else if (IsShielding() == 1 && (IsEnemyAttack(a_iMessage) == 1 || IsPropAttack(a_iMessage) == 1) &&
                IsA(&APlayerEntity::ms_oClass)) {
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(this);
-        if (!pPlayer->HasUnk2F4()) {
+        if (!pPlayer->HasPendingEnergy()) {
             TINT iDamage = a_iMessage == 0x69 ? -SenderEntity(a_pSender)->m_iTouchDamage : -GetAttackDamage(a_iMessage);
             pPlayer->AddEnergy((TINT)(AGameplayData::ms_pSingleton->m_pGeneral->m_fEnergyPerDamage * (TFLOAT)iDamage));
         }

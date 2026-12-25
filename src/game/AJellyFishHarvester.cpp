@@ -303,7 +303,7 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
             if (pEntity->IsHostile() && pEntity->m_iPossessed) {
                 reinterpret_cast<ANTWorldEntity *>(pEntity->m_pPossessor)->FindComponent<APlayerInputComponent>()->m_iGrabbed = 1;
             } else if (pEntity->IsPlayer()) {
-                pEntity->FindComponent<APlayerInputComponent>()->SetUnk64(1);
+                pEntity->FindComponent<APlayerInputComponent>()->SetGrabbed(1);
             }
         } else {
             pEntity->FindComponent<AAISchedule>()->SetEnabled(0);
@@ -387,11 +387,11 @@ void AJellyFishHarvester::UpdateBubble(TFLOAT a_fDeltaTime)
             }
         }
         m_fNetScale = fScale * 0.19f + 0.01f;
-        SetModelUnk20(m_pModel558, m_fNetScale);
+        SetModelScale(m_pModel558, m_fNetScale);
     } else {
         m_fNetScale = 0.001f;
         m_fBubbleTime = 0.0f;
-        SetModelUnk20(m_pModel558, 0.001f);
+        SetModelScale(m_pModel558, 0.001f);
     }
 }
 
@@ -866,7 +866,7 @@ void AJellyFishHarvester::Reset(TINT a_iOpaque)
     // (the original keeps a second copy of this + 0x10 for the first one).
     if (a_iOpaque == 1) {
         SetSuckSound(1);
-        SetModelUnk20(m_pBottom->m_pAnimatable->GetModelRef(), 1.0f);
+        SetModelScale(m_pBottom->m_pAnimatable->GetModelRef(), 1.0f);
         ANTCharEntity *pChar = this;
         m_pCollision->m_iFlags = 5;
         pChar->m_iCollisionFlags = 0x40;

@@ -54,7 +54,7 @@ public:
             m_pIcon = TNULL;
             m_iX = 2;
             m_iY = 2;
-            m_uiColour = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
+            m_uiColour = MakeColourFromFloats(0.0f, 1.0f, 0.0f, 1.0f);
         }
 
         TINT m_iUnk00;            // 0x0 (0x30)

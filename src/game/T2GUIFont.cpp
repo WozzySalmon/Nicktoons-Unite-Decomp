@@ -22,7 +22,7 @@
 
 static inline T2GUIRenderer *GetRenderer()
 {
-    return (T2GUIRenderer *)g_pT2GUI->GetUnk00();
+    return (T2GUIRenderer *)g_pT2GUI->GetRenderer();
 }
 
 T2GUIFont::T2GUIFont()

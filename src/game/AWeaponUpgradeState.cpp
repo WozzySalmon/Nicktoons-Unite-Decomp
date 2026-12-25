@@ -44,7 +44,7 @@ TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
         if (m_iPage == 1)
             AGameLoader::EndLevel(0x12, 0);
         else {
-            g_oTheApp.SetUnk74(1);
+            g_oTheApp.SetInGame(1);
             RemoveSelf();
         }
         return TTRUE;
@@ -57,7 +57,7 @@ TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
         TFLOAT fValue = (cosf(m_fUpgradeMeter) + 1.0f) * 0.5f;
         TFLOAT fFloor = 0.2f;
         fValue = TMath::Max(fFloor, fValue);
-        m_pBackground->m_iColour = Unk7F211480Colour(fValue, 1.0f, fValue, 1.0f);
+        m_pBackground->m_iColour = MakeColourFromFloats(fValue, 1.0f, fValue, 1.0f);
     }
 
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -138,7 +138,7 @@ void AWeaponUpgradeState::OnActivate()
 {
     AGUISystem::ms_pSingleton->m_uiVisibleMask = 2;
     AGameState::OnActivate();
-    g_oTheApp.SetUnk74(0);
+    g_oTheApp.SetInGame(0);
 }
 
 void AWeaponUpgradeState::OnDeactivate()
@@ -270,16 +270,16 @@ void AWeaponUpgradeState::OnAnswer(TINT a_iUnk)
         break;
     case 5:
         m_pMetalBackground->m_iColour = -1;
-        g_oTheApp.SetUnk78(0);
+        g_oTheApp.SetPaused(0);
         m_iLastPage = iPage;
-        g_oTheApp.SetUnk74(1);
+        g_oTheApp.SetInGame(1);
         RemoveSelf();
         break;
     case 6:
         m_pMetalBackground->m_iColour = 0xFF;
         m_iPage = 1;
-        g_oTheApp.SetUnk78(0);
-        g_oTheApp.SetUnk74(0);
+        g_oTheApp.SetPaused(0);
+        g_oTheApp.SetInGame(0);
         m_iLastPage = 2;
         break;
     }
@@ -333,7 +333,7 @@ void T2GUIPolygon::CreateMetalOverlay(TFLOAT *a_pfValue)
     *a_pfValue = 0.0f;
     // A grey from the helper (alpha 1.0f): its 1.0f is pooled before 255.0f.
     TFLOAT fShade = cosf(0.0f);
-    this->m_iColour = Unk7F211480Colour(fShade, fShade, fShade, 1.0f);
+    this->m_iColour = MakeColourFromFloats(fShade, fShade, fShade, 1.0f);
 
     TFLOAT fX = fWidth * 0.5f;
     TFLOAT fY = fHeight * 0.5f;

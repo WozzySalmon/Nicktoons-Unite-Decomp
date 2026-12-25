@@ -552,7 +552,7 @@ void AModelInstance::SetFXMeshValues(TFLOAT a_fUnk1, TINT a_iUnk1, TFLOAT a_fUnk
 
 // Sets (D0AC) or clears (D180) the flag at 0x60 of every skin material's
 // HAL copy, and bit 6 of the model's flags.
-void AModelInstance::Unk7F05D0AC()
+void AModelInstance::DisableMultiTexture()
 {
     m_iFlags |= 0x40;
     TModel *pModel = ModelOf(this);
@@ -566,7 +566,7 @@ void AModelInstance::Unk7F05D0AC()
     }
 }
 
-void AModelInstance::Unk7F05D180()
+void AModelInstance::EnableMultiTexture()
 {
     m_iFlags &= 0xBF;
     TModel *pModel = ModelOf(this);

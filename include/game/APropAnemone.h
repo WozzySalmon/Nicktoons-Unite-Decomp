@@ -28,7 +28,7 @@ public:
     virtual void CreateAnimations(); // slot 84
     // Not virtual: neither of the original's tables (lbl_80085CD0, and
     // lbl_80085CB0 for ATriggerUtil) has a slot for it, and slot 85 is IsAlive.
-    void Unk03();
+    void FindNodeBelow();
 
     // Inline in the class's source: the original emits them after the
     // static initialiser, in this declaration order.
@@ -38,7 +38,7 @@ public:
 
     void SetLinksOpen(TINT a_iState);
 
-    // (0, -1, 0, 1), added to the position to find the node below (Unk03).
+    // (0, -1, 0, 1), added to the position to find the node below (FindNodeBelow).
     static const TFLOAT ms_afDown[4];
 
     // Stand-in for the empty string the linker left in this file's .rodata

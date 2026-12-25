@@ -27,7 +27,7 @@ AFlyingDutchman::AFlyingDutchman()
 {
     m_iEffectState = 0;
     m_iSpineBone = m_pAnimatable->GetModelRef()->FindBone(TString8("c_spine"));
-    m_pAnimatable->GetModelRef()->Unk7F05D180();
+    m_pAnimatable->GetModelRef()->EnableMultiTexture();
 }
 
 void AFlyingDutchman::PostCreate()

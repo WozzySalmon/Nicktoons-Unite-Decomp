@@ -29,7 +29,7 @@ ACalamitousTurret::ACalamitousTurret(const TPString8 &a_rName)
     m_fHitTime = 0.0f;
     CreateAnimations();
     TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
-    oModel->Unk7F05D0AC();
+    oModel->DisableMultiTexture();
 }
 
 ACalamitousTurret::~ACalamitousTurret()

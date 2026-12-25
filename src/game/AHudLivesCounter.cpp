@@ -70,7 +70,7 @@ AHudLivesCounter::AHudLivesCounter()
     m_pPicture = TNULL;
     m_pNumberHolder = TNULL;
     m_fFlashToggleTime = 0.0f;
-    m_uiNumberColour = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
+    m_uiNumberColour = MakeColourFromFloats(0.0f, 0.0f, 0.0f, 1.0f);
     m_iFlashing = 0;
     m_fFlashTime = 0.0f;
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
@@ -86,7 +86,7 @@ AHudLivesCounter::AHudLivesCounter()
     m_pNumber->m_oTransform.Scale(pBlock->m_fLivesScale, pBlock->m_fLivesScale);
     m_pNumber->m_fAlphaDelay = pBlock->m_fLivesFadeDelay;
     m_pNumber->m_fAlphaSpeed = pBlock->m_fLivesFadeSpeed;
-    TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fLivesFlashRed, pBlock->m_fLivesFlashGreen, pBlock->m_fLivesFlashBlue, 1.0f);
+    TUINT32 uiColour = MakeColourFromFloats(pBlock->m_fLivesFlashRed, pBlock->m_fLivesFlashGreen, pBlock->m_fLivesFlashBlue, 1.0f);
     m_pNumber->m_uiBaseColour = uiColour;
     m_pNumber->m_uiColourNow = uiColour;
     m_pNumber->m_fColourSpeed = pBlock->m_fLivesFlashSpeed;
@@ -107,7 +107,7 @@ AHudLivesCounter::AHudLivesCounter()
     m_pPicture->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pBars->m_fLivesFadeSpeed;
     TFLOAT fW, fH;
     m_pPicture->GetDimensions(fW, fH);
-    Unk7F2AC9D8(fW, fH);
+    SetOwnDimensions(fW, fH);
 
     m_pNumberHolder = new T2GUIRectangle();
     m_pNumberHolder->Create(fW * pBlock->m_fLivesHolderWidth, fH);

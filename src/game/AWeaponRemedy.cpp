@@ -74,7 +74,7 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
     {
         TRef<AModelInstance> pModel;
         pModel = m_pAnimatable->GetModelInstance();
-        pModel->Unk7F05D0AC();
+        pModel->DisableMultiTexture();
     }
 
     AModelManager *pModelManager = AModelManager::ms_pSingleton;
