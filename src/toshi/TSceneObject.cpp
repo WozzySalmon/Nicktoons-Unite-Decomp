@@ -50,7 +50,7 @@ TBOOL TSceneObject::Render(TScene &a_rScene)
     return TTRUE;
 }
 
-TBOOL TSceneObject::CountResources(TResourceCounterView *a_pCounter)
+TBOOL TSceneObject::CountResources(TResourceCounter *a_pCounter)
 {
     TResource *pFirst = Child();
     TResource *pNext = TNULL;

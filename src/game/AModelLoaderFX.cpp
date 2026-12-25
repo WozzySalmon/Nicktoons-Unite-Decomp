@@ -33,17 +33,13 @@
 #include "game/ASkinMaterial.h"
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TTextureResourceHAL.h"
+#include "game/AFXMeshData.h"
 
 extern ASkinMaterial *g_pSkinMaterial;
 
 extern TTextureResourceHAL *g_pFXTexture1;
 
 extern TTextureResourceHAL *g_pFXTexture2;
-
-struct AFXMeshFileView {
-    TUINT8 m_aUnk00[0x18];
-    const TCHAR *m_szMaterial; // 0x18
-};
 
 void AModelLoader::LoadFXMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, AModelFileHeader *a_pInfo)
 {
@@ -59,7 +55,7 @@ void AModelLoader::LoadFXMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMo
         // the original. See docs/prodg/loops_branches_sched.md.
         TMaterial *pMaterial = TNULL;
         TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);
-        AFXMeshFileView *pData = static_cast<AFXMeshFileView *>(a_pTRB->GetSymbolAddress(szName));
+        AFXMeshData *pData = static_cast<AFXMeshData *>(a_pTRB->GetSymbolAddress(szName));
         AFXMesh *pMesh = pShader->CreateMesh(0);
         static_cast<AFXMeshHAL *>(pMesh)->Create(pData);
         pMaterial = GetMaterialWithVariants(pShader, pData->m_szMaterial, apVariants);

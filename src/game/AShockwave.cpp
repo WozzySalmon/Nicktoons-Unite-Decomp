@@ -143,7 +143,7 @@ TBOOL AShockwave::Update(TFLOAT a_fDeltaTime)
         if ((fHeight < 0.0f && fHeight > -1.0f) || (fHeight > 0.0f && fHeight < 1.0f)) {
             if (aResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
                 ANTCharEntity *pChar = (ANTCharEntity *)aResults[i].m_pEntity;
-                if ((TINT)pChar->GetPhasedOut() == m_iPhase) {
+                if (pChar->GetPhasedOut() == m_iPhase) {
                     AMotorComponent *pMotor = pChar->m_oComponents.m_pMotor;
                     if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround())
                         pChar->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iAttackType,

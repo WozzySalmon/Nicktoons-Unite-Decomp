@@ -1,57 +1,30 @@
-// Unit 0x7F069724-0x7F069938: the search callback base and the team filter.
+// Unit 0x7F069724-0x7F069938: the search callback base and the phase filter.
 #include <new>
 #include "game/ANTCharEntity.h"
 #include "game/APropPlatform.h"
 #include "game/ACollisionObject.h"
-#include "game/ACollisionFunctor.h"
+#include "game/APhaseFunctor.h"
 
-// Accepts the collision objects of the characters of one team (ATeamFunctor::ATeamFunctor
-// builds it, ATeamFunctor::~ATeamFunctor deletes it). The base's slots it doesn't override
-// (the trivial ones the ground search below shares, _vt.24AGroundSearchFunctorBase) are
-// emitted here with the filter's vtable (_vt.12ATeamFunctor), as inline members of
-// the class that emits it; the base class's own vtable isn't in the game.
-class ATeamFunctor : public ACollisionFunctor {
-public:
-    ATeamFunctor();
-    virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal);
-    virtual TBOOL PreFilterSweptSpherePoly(const TVector4 &a_rcNormal);
-    virtual TBOOL PreFilterSpherePoly(const TVector4 &a_rcNormal);
-    virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal);
-    virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit);
-    virtual void HitGroup(const TPString8 &a_rName);
-    virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
-    virtual ~ATeamFunctor();
+inline TBOOL APhaseFunctor::PreFilterSweptAABBPoly(const TVector4 &) { return TFALSE; }
+inline TBOOL APhaseFunctor::PreFilterSweptSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
+inline TBOOL APhaseFunctor::PreFilterSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
+inline TBOOL APhaseFunctor::PreFilterAABBPoly(const TVector4 &) { return TFALSE; }
+inline void APhaseFunctor::HitGroup(const TPString8 &) {}
+inline APhaseFunctor::~APhaseFunctor() {}
 
-    // Stand-ins for inline members the original linker removed: an empty
-    // string, the error text of a name that is too long and a -1.0f stay in
-    // this unit's .rodata, before the vtable.
-    static const TCHAR *UnkStripped() TSTRIPPED;
-    static const TCHAR *UnkStrippedError() TSTRIPPED;
-    static TFLOAT UnkStrippedMinusOne() TSTRIPPED;
-
-    void *m_pTeam; // 0x4
-};
-
-inline TBOOL ATeamFunctor::PreFilterSweptAABBPoly(const TVector4 &) { return TFALSE; }
-inline TBOOL ATeamFunctor::PreFilterSweptSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
-inline TBOOL ATeamFunctor::PreFilterSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
-inline TBOOL ATeamFunctor::PreFilterAABBPoly(const TVector4 &) { return TFALSE; }
-inline void ATeamFunctor::HitGroup(const TPString8 &) {}
-inline ATeamFunctor::~ATeamFunctor() {}
-
-ATeamFunctor::ATeamFunctor()
+APhaseFunctor::APhaseFunctor()
 {
-    m_pTeam = TNULL;
+    m_iPhasedOut = 0;
 }
 
 
-static inline void *GetCharTeam(TObject &a_rObject)
+static inline TINT GetCharPhase(TObject &a_rObject)
 {
     ANTCharEntity &rChar = static_cast<ANTCharEntity &>(a_rObject);
     return rChar.GetPhasedOut();
 }
 
-TBOOL ATeamFunctor::HitIgnorableObject(ACollisionObject *a_pObject)
+TBOOL APhaseFunctor::HitIgnorableObject(ACollisionObject *a_pObject)
 {
     TObject &rObject = *a_pObject->m_pOwner;
     if (rObject.IsA(&ANTWorldEntity::ms_oClass)) {
@@ -64,18 +37,18 @@ TBOOL ATeamFunctor::HitIgnorableObject(ACollisionObject *a_pObject)
     return TFALSE;
 }
 
-TBOOL ATeamFunctor::HitNonSolidObject(ACollisionObject *a_pHit)
+TBOOL APhaseFunctor::HitNonSolidObject(ACollisionObject *a_pHit)
 {
     TObject *pObject;
     if (a_pHit != TNULL && (pObject = a_pHit->m_pOwner, pObject->IsA(&ANTCharEntity::ms_oClass)) &&
-        GetCharTeam(*pObject) == m_pTeam)
+        GetCharPhase(*pObject) == m_iPhasedOut)
         return TTRUE;
     return TFALSE;
 }
 
-const TCHAR *ATeamFunctor::UnkStripped() { return ""; }
-const TCHAR *ATeamFunctor::UnkStrippedError()
+const TCHAR *APhaseFunctor::UnkStripped() { return ""; }
+const TCHAR *APhaseFunctor::UnkStrippedError()
 {
     return "[ERROR] %s is to long, needs to be less then %d characters\n";
 }
-TFLOAT ATeamFunctor::UnkStrippedMinusOne() { return -1.0f; }
+TFLOAT APhaseFunctor::UnkStrippedMinusOne() { return -1.0f; }

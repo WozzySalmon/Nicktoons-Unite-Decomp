@@ -203,7 +203,7 @@ void AProjectileFleabotBossBomb::Update(TFLOAT a_fDeltaTime)
             if (pResult->m_pOwner->IsA(&ANTCharEntity::ms_oClass)) {
                 TObject &rObject = *pResult->m_pOwner;
                 ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
-                if (rEntity.GetPhasedOut() == TNULL)
+                if (rEntity.GetPhasedOut() == 0)
                     rEntity.HandleMessage(m_pHolder ? static_cast<TObject *>(m_pHolder) : TNULL, 0x56, &vSound);
             } else if (pResult->m_pOwner->IsA(&AShield::ms_oClass)) {
                 TObject &rObject = *pResult->m_pOwner;

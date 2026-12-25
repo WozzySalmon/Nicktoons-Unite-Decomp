@@ -6,7 +6,7 @@
 
 // The TScene passed to Update/Render is only used as an opaque argument here.
 class TScene;
-class TResourceCounterView {
+class TResourceCounter {
 public:
     TUINT8 m_aUnk[0x2c];
     TUINT32 m_uiCount; // 0x2c
@@ -24,7 +24,7 @@ public:
 
     virtual TBOOL Update(TScene &a_rScene);
     virtual TBOOL Render(TScene &a_rScene);
-    virtual TBOOL CountResources(TResourceCounterView *a_pCounter);
+    virtual TBOOL CountResources(TResourceCounter *a_pCounter);
     virtual void Unk7F2B1D90(TMatrix44 *a_pMatrix);
 
     TUINT32 m_uiFlags; // 0x2c, FLAGS_UNK2 in OpenJPOG

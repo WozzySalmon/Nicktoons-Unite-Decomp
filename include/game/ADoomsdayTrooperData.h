@@ -5,8 +5,8 @@
 
 // The object g_pDoomsdayTrooperData points to. Only the
 // members the Doomsday trooper's code reads are described here.
-struct ADoomsdayTrooperRangesView {
-    TFLOAT m_afAttackWaits[4]; // 0x00..0x0F: three axis values read by slot 19
+struct ADoomsdayTrooperWaitTimes {
+    TFLOAT m_afAttackWaits[4]; // 0x00: ADoomsdayTrooperSchedule::GetAttackWaitTime reads them
 };
 
 struct ADoomsdayTrooperRanges {
@@ -27,7 +27,7 @@ struct ADoomsdayTrooperRanges {
 struct ADoomsdayTrooperData {
     TINT *m_pStartHealth; // 0x00
     TINT m_iUnk4;               // 0x04
-    ADoomsdayTrooperRangesView *m_pWaitTimes; // 0x08
+    ADoomsdayTrooperWaitTimes *m_pWaitTimes; // 0x08
     ADoomsdayTrooperRanges *m_pRanges; // 0x0C
 };
 

@@ -425,7 +425,7 @@ void AWalker::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBrea
         vFoot = mFoot.GetTranslation();
         for (TINT i = 0; i < 2; i++) {
             if (IsFree(m_aShockwaves[i])) {
-                m_aShockwaves[i].StartWave(this, vFoot, (TINT)GetPhasedOut());
+                m_aShockwaves[i].StartWave(this, vFoot, GetPhasedOut());
                 return;
             }
         }

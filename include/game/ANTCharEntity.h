@@ -69,7 +69,7 @@ public:
     virtual TINT IsInvulnerable(); // slot 82
     virtual TBOOL SetInvulnerable(TINT a_iUnk); // slot 83
     virtual TBOOL IsGuarded(); // slot 84
-    virtual void *GetPhasedOut(); // slot 85: AWeapon reads the result; AProjectileWaterBomb only hits a character whose result is null
+    virtual TINT GetPhasedOut(); // slot 85: AWeapon reads the result; AProjectileWaterBomb only hits a character whose result is null
     virtual TFLOAT GetAcceleration(); // slot 86: the original returns f1 (60.0f here)
     virtual TFLOAT GetDeceleration(); // slot 87: the original returns f1
     virtual TBOOL IsNearPathEnd(); // slot 88
@@ -223,7 +223,7 @@ public:
     TINT m_iChasers;          // 0x1AC: decremented by AGhostRat's helper
     TUINT8 m_aUnk1B0[0x60];  // 0x1B0..0x20F
     TGenericListener m_oListener210; // 0x210..0x223: the model's event listener
-    void *m_pPhasedOut;          // 0x224
+    TINT m_iPhasedOut;          // 0x224
     TFLOAT m_fHoverTime;        // 0x228
     TINT m_iInDeathZone;          // 0x22C: set to 1 on a character in a death zone
     TFLOAT m_fShrunkTime;        // 0x230: counted down by slot 132

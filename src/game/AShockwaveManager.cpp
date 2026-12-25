@@ -41,7 +41,7 @@ void AShockwaveManager::StartShockwave(ANTCharEntity *a_pEntity, TINT a_iUnk, TV
     if (pShot) {
         AParticle *pParticle = m_apEmitters[a_iKind]->EmitOne();
         if (pParticle)
-            pShot->Start(a_pEntity, pParticle, a_iUnk, *a_pPos, (TINT)a_pEntity->GetPhasedOut(), a_f1, a_f2, a_f3,
+            pShot->Start(a_pEntity, pParticle, a_iUnk, *a_pPos, a_pEntity->GetPhasedOut(), a_f1, a_f2, a_f3,
                                a_f4);
     }
 }

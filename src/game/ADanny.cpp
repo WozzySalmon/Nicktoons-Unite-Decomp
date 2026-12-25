@@ -1051,7 +1051,7 @@ void ADanny::OnJumpPressed()
 {
     // Slot 85 is declared as returning a pointer (other units test it for
     // null); here the original compares it with 1.
-    if ((TINT)GetPhasedOut() == 1 && m_oComponents.m_pMotor->CanJump() == 1)
+    if (GetPhasedOut() == 1 && m_oComponents.m_pMotor->CanJump() == 1)
         m_pPhaseShift->ResetHoverTime();
     APlayerEntity::OnJumpPressed();
 }
@@ -1059,7 +1059,7 @@ void ADanny::OnJumpPressed()
 void ADanny::OnJumpButton(TINT a_iUnk)
 {
     if (a_iUnk == 0) {
-        if ((TINT)GetPhasedOut() == 1) {
+        if (GetPhasedOut() == 1) {
             TVector4 vVelocity;
             m_oComponents.m_pMotor->GetVelocity(vVelocity);
             if (vVelocity.y >= 0.001f) {

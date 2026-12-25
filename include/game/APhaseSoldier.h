@@ -24,7 +24,7 @@ public:
     virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
     virtual TINT CanBeFrozen(); // slot 56
-    virtual void *GetPhasedOut(); // slot 85
+    virtual TINT GetPhasedOut(); // slot 85
     virtual TINT GetEnemyType(); // slot 145
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133

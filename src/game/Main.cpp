@@ -22,19 +22,7 @@
 #include "game/TGUIHorizontalTripletComponent.h"
 #include "toshi/TGUIStretch1x5Component.h"
 #include "toshi/TGUIStretch5x1Component.h"
-
-class TGUISineFunction {
-public:
-    static TClass ms_oClass;
-};
-class TGUISawtoothFunction {
-public:
-    static TClass ms_oClass;
-};
-class TGUIConstantFunction {
-public:
-    static TClass ms_oClass;
-};
+#include "toshi/TGUIFunctions.h"
 
 // Start-up and shut-down functions in other units.
 // The GameCube start-up (toshi/GCInit.cpp).

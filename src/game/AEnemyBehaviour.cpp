@@ -104,15 +104,15 @@ AAIEnemyNode *AEnemyBehaviour::ChooseEnemy()
     TFLOAT fPlayerDist = -1.0f;
     TFLOAT fFriendDist = fPlayerDist;
     TVector4 vPos = GetOwner()->m_vTranslation;
-    void *pOwnerUnk = GetOwner()->GetPhasedOut();
+    TINT iOwnerPhase = GetOwner()->GetPhasedOut();
     AAIEnemyList::Iterator it = m_oEnemies.Begin();
     for (; it != m_oEnemies.End(); it++) {
         ANTCharEntity *pChar = it->m_pEnemy;
         TObject &rObject = *pChar;
-        void *pUnk = pChar->GetPhasedOut();
+        TINT iPhase = pChar->GetPhasedOut();
         if (pChar->IsDead() != 0)
             continue;
-        if (pUnk != TNULL && pOwnerUnk == TNULL)
+        if (iPhase != 0 && iOwnerPhase == 0)
             continue;
         if (it->m_fTimeSinceSeen != 0.0f)
             continue;

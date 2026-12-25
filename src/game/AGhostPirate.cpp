@@ -280,7 +280,7 @@ void AGhostPirate::SetGhostly(TINT a_iUnk)
         return;
     }
 
-    if (GetPhasedOut() != TNULL) {
+    if (GetPhasedOut() != 0) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
 
         pChar->m_iMoveProbeFlags = 7;
@@ -402,7 +402,7 @@ void AGhostPirate::EndStun()
 {
     AEnemy::EndStun();
 
-    TINT iState = (TINT)GetPhasedOut();
+    TINT iState = GetPhasedOut();
     TINT iUnk = 3;
 
     if (iState != 0)

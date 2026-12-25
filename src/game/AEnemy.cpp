@@ -968,7 +968,7 @@ TBOOL AEnemy::MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, a_fUnk1, &uiCount,
                                                                           &oCallback, 0, 0x1F4, 0);
     TINT iMask;
-    if (GetPhasedOut() != TNULL)
+    if (GetPhasedOut() != 0)
         iMask = 0x10;
     else if (GetPossessed() != 0)
         iMask = 0xC1;

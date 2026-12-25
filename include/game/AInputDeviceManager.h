@@ -106,9 +106,8 @@ public:
     TINT GetPort(const ADeviceCommand &a_rCommand);
     TVibrator *GetVibrator(TInputDevice *a_pDevice);
     void RunScript(void *a_pUnk1, void *a_pUnk2);
-    static TINT Unk7F027DA0();
     // The same function called as a member with the device (APlayerManager::SetController does).
-    TINT Unk7F027DA0Dev(TInputDevice *a_pDevice) __asm__("Unk7F027DA0__19AInputDeviceManager");
+    TINT GetSubPortOf(TInputDevice *a_pDevice);
     TINT GetPortOf(TInputDevice *a_pDevice);
     // The first argument isn't used (the menu passes a command's second word).
     TInputDevice *FindDevice(TINT a_iUnk, TINT a_iPort);

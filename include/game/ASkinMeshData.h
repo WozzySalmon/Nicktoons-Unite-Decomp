@@ -29,7 +29,7 @@ public:
     const void *m_iUVs;  // 0x8: stream 2
     ASkinSubMesh *m_pSubMeshes; // 0xC
     TINT m_iNumSubMeshes;         // 0x10
-    TUINT8 m_aUnk14[0x4];  // 0x14..0x17
+    const TCHAR *m_szMaterial;  // 0x14: its material's name
     ABoneWeightTable *m_pTable; // 0x18
     TUINT8 m_bPositionFraction;       // 0x1C
     TUINT8 m_bPositionStride;       // 0x1D

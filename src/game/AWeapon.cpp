@@ -11,6 +11,7 @@
 #include "game/AWeaponManager.h"
 #include "game/AEntityHash.h"
 #include "game/AVibrationManager.h"
+#include "game/ACollisionObject.h"
 
 TDEFINE_CLASS(AWeapon, TObject, 0x10000, 4);
 
@@ -100,17 +101,17 @@ TINT AWeapon::HitEntitiesInFront(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT
     for (TUINT32 i = 0; i < uiCount; i++) {
         AEntityHashResult &rResult = AEntityHashResultAt(pResults, i);
         ANTWorldEntity *pTarget = rResult.m_pEntity;
-        if (*(void **)((TUINT8 *)pTarget + 0x20)) {
-            void *pSelfFlags = ((APlayerEntity *)m_pEntity)->GetPhasedOut();
-            TUINT8 *pFlags = *(TUINT8 **)((TUINT8 *)pTarget + 0x20);
+        if (pTarget->m_pCollision) {
+            TINT iOwnPhase = ((APlayerEntity *)m_pEntity)->GetPhasedOut();
+            ACollisionObject *pCollision = pTarget->m_pCollision;
             TINT iMask = 0xC1;
-            if (pSelfFlags)
+            if (iOwnPhase)
                 iMask = 0x10;
-            TBOOL bUsable = (*(TINT *)(pFlags + 0x38) & iMask) != 0;
+            TBOOL bUsable = (pCollision->m_iFlags & iMask) != 0;
             if (bUsable) {
                 TFLOAT fDist = TVector4::Distance(((ANTWorldEntity *)m_pEntity)->m_vTranslation,
                                                   pTarget->m_vTranslation);
-                if (fDist - *(TFLOAT *)((TUINT8 *)pTarget + 0x80) >= a_fMaxDist)
+                if (fDist - pTarget->m_fEntityRadius >= a_fMaxDist)
                     continue;
                 TVector4 oDir = pTarget->m_vTranslation -
                                 ((ANTWorldEntity *)m_pEntity)->m_vTranslation;
@@ -118,7 +119,7 @@ TINT AWeapon::HitEntitiesInFront(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT
                 TFLOAT fDot = a_rVec.DotProduct3(oDir);
                 if (fDot <= a_fDotLimit)
                     continue;
-                TVector4 oDelta = pTarget->GetCentre() - oDir * *(TFLOAT *)((TUINT8 *)pTarget + 0x80);
+                TVector4 oDelta = pTarget->GetCentre() - oDir * pTarget->m_fEntityRadius;
                 pTarget->HandleMessage(
                     m_pEntity ? (void *)((TUINT8 *)m_pEntity + 0x18) : TNULL, a_iUnk, &oDelta);
                 ++iHandled;

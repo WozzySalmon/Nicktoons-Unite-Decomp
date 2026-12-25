@@ -114,7 +114,7 @@ void AProjectileFlareFalling::IgniteNearby(TFLOAT a_fUnk)
             // returns something.
             if ((rEnemy.IsKnockedDown() == 0 && rEnemy.IsResized() == 0 &&
                  rEnemy.IsResizing() == 0) ||
-                rEnemy.GetPhasedOut() != TNULL) {
+                rEnemy.GetPhasedOut() != 0) {
                 rEnemy.HandleMessage(static_cast<TObject *>(this), 7, &oBox);
             }
         }

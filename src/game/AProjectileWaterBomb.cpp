@@ -160,7 +160,7 @@ void AProjectileWaterBomb::Update(TFLOAT a_fDeltaTime)
         if (pResult->m_pOwner->IsA(&ANTCharEntity::ms_oClass)) {
             TObject &rObject = *pResult->m_pOwner;
             ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
-            if (rEntity.GetPhasedOut() == TNULL) {
+            if (rEntity.GetPhasedOut() == 0) {
                 rEntity.HandleMessage(m_pThrower ? static_cast<TObject *>(m_pThrower) : TNULL, 0x63, &vSound);
             }
         }

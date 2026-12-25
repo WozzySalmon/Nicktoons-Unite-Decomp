@@ -172,7 +172,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     , m_iHealth(0x64)
     , m_pMessageBox(TNULL)
     , m_iHasHealthBar(0)
-    , m_pPhasedOut(TNULL)
+    , m_iPhasedOut(0)
     , m_fHoverTime(0.0f)
     , m_iInDeathZone(0)
     , m_fShrunkTime(0.0f)
@@ -1554,11 +1554,11 @@ void ANTCharEntity::LaunchKnockback(TINT a_iType)
 
 void ANTCharEntity::SetPhasedOut(TINT a_iUnk)
 {
-    if (m_pPhasedOut != (void *)a_iUnk) {
+    if (m_iPhasedOut != a_iUnk) {
         if (IsVisible() != 0)
             AGlowManager::ms_pSingleton->StartGlow(this);
     }
-    m_pPhasedOut = (void *)a_iUnk;
+    m_iPhasedOut = a_iUnk;
 }
 
 void ANTCharEntity::ConnectAnimationEvents()
@@ -1687,7 +1687,7 @@ inline TINT ANTCharEntity::IsDead() { return m_iHealth + m_iPendingLife <= 0; }
 
 inline TINT ANTCharEntity::IsInvulnerable() { return m_iInDeathZone; }
 
-inline void *ANTCharEntity::GetPhasedOut() { return m_pPhasedOut; }
+inline TINT ANTCharEntity::GetPhasedOut() { return m_iPhasedOut; }
 
 inline TFLOAT ANTCharEntity::GetSteerTime() { return 1.5f; }
 

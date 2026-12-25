@@ -349,11 +349,11 @@ void APhaseSoldier::SetIdleMode(TINT a_iState)
     }
 }
 
-void *APhaseSoldier::GetPhasedOut()
+TINT APhaseSoldier::GetPhasedOut()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     if (static_cast<AEnemy *>(this)->GetState() != 0x42)
-        return pChar->m_pPhasedOut;
+        return pChar->m_iPhasedOut;
     return TNULL;
 }
 
@@ -372,7 +372,7 @@ TINT APhaseSoldier::CanBeFrozen()
 void APhaseSoldier::PutInPoofer()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    if (static_cast<AEnemy *>(this)->GetPhasedOut() == TNULL)
+    if (static_cast<AEnemy *>(this)->GetPhasedOut() == 0)
         AEnemy::PutInPoofer();
 }
 

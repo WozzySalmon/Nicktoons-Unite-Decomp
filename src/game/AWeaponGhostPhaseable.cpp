@@ -8,6 +8,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AWeaponGhostPhaseable.h"
+#include "game/APhaseFunctor.h"
 
 // A -1.0f follows those strings, before the vtable, and no code uses it: a
 // constant of a function that was emitted, then removed by the linker
@@ -32,7 +33,7 @@ AWeaponGhostPhaseable::AWeaponGhostPhaseable(const TPString8 &a_rModelName)
     m_pWeaponModel->m_iFlags &= ~8;
     m_pWeaponModel->SetBlendModeAlpha();
     m_pWeaponModel->SetVisible(1);
-    m_pRayCallback = new ATeamFunctorView();
+    m_pRayCallback = new APhaseFunctor();
 }
 
 AWeaponGhostPhaseable::~AWeaponGhostPhaseable()
@@ -41,7 +42,7 @@ AWeaponGhostPhaseable::~AWeaponGhostPhaseable()
     m_pWeaponModel = TNULL;
     g_pModelManager->DestroyInstance(pModel);
     if (m_pRayCallback)
-        delete (ATeamFunctorView *)m_pRayCallback;
+        delete m_pRayCallback;
 }
 
 void AWeaponGhostPhaseable::Update(TFLOAT a_fDeltaTime)
@@ -55,7 +56,7 @@ void AWeaponGhostPhaseable::SetGhostly(TBOOL a_bUnk)
         TINT iUnk14 = 0x41;
         AModelInstance *pModel = m_pWeaponModel;
         pModel->m_iFlags &= ~8;
-        ((ATeamFunctorView *)m_pRayCallback)->m_iGhostly = a_bUnk;
+        m_pRayCallback->m_iPhasedOut = a_bUnk;
         m_iCollisionMask = iUnk14;
     }
     else {
@@ -63,7 +64,7 @@ void AWeaponGhostPhaseable::SetGhostly(TBOOL a_bUnk)
         TINT iUnk14 = 0x10;
         AModelInstance *pModel = m_pWeaponModel;
         pModel->m_iFlags |= 8;
-        ((ATeamFunctorView *)m_pRayCallback)->m_iGhostly = iValue;
+        m_pRayCallback->m_iPhasedOut = iValue;
         m_iCollisionMask = iUnk14;
     }
 }

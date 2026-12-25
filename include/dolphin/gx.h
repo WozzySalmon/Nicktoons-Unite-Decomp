@@ -138,4 +138,14 @@ void Unk8003C788(void *a_pTexture, TUINT a_iUnk) __asm__("fn_8003C788");
 void Unk8003D93C(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2) __asm__("fn_8003D93C");
 void Unk8003D984(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4) __asm__("fn_8003D984");
 void Unk8003E340(void *a_pOut, TUINT a_uiFlag) __asm__("fn_8003E340");
+// Nintendo's video mode description (GXRenderModeObj), with only the
+// sizes the game reads.
+struct GXRenderModeObj {
+    TUINT32 viTVmode;    // 0x0
+    TUINT16 fbWidth;     // 0x4
+    TUINT16 efbHeight;   // 0x6
+    TUINT16 xfbHeight;   // 0x8
+    TUINT8 m_aUnkA[0x36]; // 0xA
+};
+
 #endif

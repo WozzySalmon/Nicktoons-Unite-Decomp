@@ -6,7 +6,7 @@
 class AAnimatableObject;
 class AGeneralTuning;
 class AMissileEffect;
-class ATeamFunctorView;
+class APhaseFunctor;
 
 // Timmy's Cleft the Boy Chin Wonder weapon (0x48 bytes, constructor
 // AWeaponCleftBoyWonder::AWeaponCleftBoyWonder made by ATimmy): the "timmychin" model, a shot
@@ -47,7 +47,7 @@ public:
     AMissileEffect *m_pShot;               // 0x20
     TRef<AModelInstance> m_aTrails[4];   // 0x24: "fx_ttchintrail"
     TFLOAT m_afTrailTimes[4];            // 0x34
-    ATeamFunctorView *m_pRayCallback;              // 0x44
+    APhaseFunctor *m_pRayCallback;              // 0x44
 };
 
 #endif

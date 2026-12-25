@@ -329,9 +329,9 @@ TINT AGhostBehaviour::ChooseWeapon(TFLOAT a_fDistance)
         return -1;
     ANTCharEntity &rOwner = *GetOwner();
     if (static_cast<AGhost &>(rOwner).m_iGhostState == 0 &&
-        ((ANTCharEntity *)GetSelectedEnemy())->GetPhasedOut() == TNULL)
+        ((ANTCharEntity *)GetSelectedEnemy())->GetPhasedOut() == 0)
         return 0xC;
-    if (((ANTCharEntity *)GetSelectedEnemy())->GetPhasedOut() != TNULL)
+    if (((ANTCharEntity *)GetSelectedEnemy())->GetPhasedOut() != 0)
         return 0xD;
     // 0xC beyond the first range, 0xD inside the second (and 75% of the
     // time between them). When slot 48 gives more than 1 for id 0x31, 0xC

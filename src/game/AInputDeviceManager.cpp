@@ -207,7 +207,7 @@ TVibrator *AInputDeviceManager::GetVibrator(TInputDevice *a_pDevice)
     return TNULL;
 }
 
-TINT AInputDeviceManager::Unk7F027DA0() { return -1; }
+TINT AInputDeviceManager::GetSubPortOf(TInputDevice *a_pDevice) { return -1; }
 
 TINT AInputDeviceManager::GetPortOf(TInputDevice *a_pDevice)
 {

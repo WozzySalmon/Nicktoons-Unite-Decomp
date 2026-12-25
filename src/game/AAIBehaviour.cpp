@@ -469,7 +469,7 @@ void AAIBehaviour::UpdateMemory(TFLOAT a_fDeltaTime)
 TINT AAIBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
 {
     ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
-    if (a_pEntity->GetPhasedOut() == (void *)1 && pOwner->GetPhasedOut() == 0) {
+    if (a_pEntity->GetPhasedOut() == 1 && pOwner->GetPhasedOut() == 0) {
         if (!m_oFlags1C.IsSet(4))
             return 1;
     }

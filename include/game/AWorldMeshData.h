@@ -12,7 +12,8 @@ public:
     const void *m_apVertexArrays[4]; // 0x10
     void *m_pCacheStart;        // 0x20: flushed with the cache
     TUINT32 m_uiCacheSize;     // 0x24: its size
-    TUINT8 m_aUnk28[8];    // 0x28
+    const TCHAR *m_szMaterial; // 0x28: its material's name
+    TUINT8 m_aUnk2C[4];    // 0x2C
     TUINT8 m_auiArrayStrides[4];  // 0x30
 };
 

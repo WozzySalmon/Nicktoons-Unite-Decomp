@@ -10,7 +10,7 @@ struct AFXMeshData {
     TINT m_iNormals;
     ADisplayListNode *m_pNodes; // 0x10
     TINT m_iCount;          // 0x14
-    TUINT8 m_aPad18[4];     // 0x18
+    const TCHAR *m_szMaterial; // 0x18: its material's name
     TUINT8 m_iPositionFraction;        // 0x1C
     TUINT8 m_iPositionStride;        // 0x1D
     TUINT8 m_iColourStride;        // 0x1E

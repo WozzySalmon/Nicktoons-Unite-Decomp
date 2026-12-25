@@ -746,7 +746,7 @@ TINT APlayerEntity::UseTarget(void *a_pTargetVoid)
         m_oComponents.m_pMotor->SetFacing(vDirection);
         m_vHeldOffset = *GetHalfSize();
         m_pHeldProp = static_cast<APropBomb *>(a_pTarget);
-        if (GetPhasedOut() == (void *)1) {
+        if (GetPhasedOut() == 1) {
             m_pHeldProp->SetHeldLook(1);
         }
         m_pHeldProp->m_pCollision->m_iFlags = 0;
@@ -1612,7 +1612,7 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
             ANickToonsWorldState::ms_pSingleton->StartPlayerHudFades(5);
             ANickToonsWorldState::ms_pSingleton->ShowHUD();
         }
-        if ((TINT)GetPhasedOut() == 1) {
+        if (GetPhasedOut() == 1) {
             m_pCollision->m_iFlags = 0x10;
             m_iCollisionFlags = 0xD0;
         } else {
@@ -1629,7 +1629,7 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
             m_pHudElement->ShowCharacterPicture();
         }
         m_iCollisionFlags = g_uiCharacterCollisionFlags | 0x88;
-        if ((TINT)GetPhasedOut() == 1) {
+        if (GetPhasedOut() == 1) {
             m_pCollision->m_iFlags = 0x10;
             m_iCollisionFlags = 0x1D0;
         } else {
@@ -1902,9 +1902,9 @@ void APlayerEntity::SetState(TINT a_iState, TFLOAT a_fTime)
     if (a_iState == 0x86) {
         m_oComponents.m_pMotor->SetGravityScale(1.0f);
         if (g_iRibbonShotCheat != 0) {
-            m_pRibbonEffect->StartShot(m_vTranslation, (TINT)GetPhasedOut(), 3.0f);
+            m_pRibbonEffect->StartShot(m_vTranslation, GetPhasedOut(), 3.0f);
         } else {
-            m_pRibbonEffect->StartShot(m_vTranslation, (TINT)GetPhasedOut(), 1.0f);
+            m_pRibbonEffect->StartShot(m_vTranslation, GetPhasedOut(), 1.0f);
         }
         AVibrationManager::ms_pSingleton->PlayByStrength(m_iPlayerIndex, 1, 2, 2, 0);
     }
@@ -3279,7 +3279,7 @@ void APlayerEntity::UpdatePodUse()
 // ahead of the player and resting on the ground, hits nothing.
 TINT APlayerEntity::CanPlaceBomb(TVector4 *a_pDirection)
 {
-    if (GetPhasedOut() == (void *)1 && IsInsideObstacle() == 1) {
+    if (GetPhasedOut() == 1 && IsInsideObstacle() == 1) {
         return 0;
     }
     TVector4 vBox = *m_pHeldProp->GetHalfSize() + TVector4(0.15f, 0.3f, 0.15f, 1.0f);

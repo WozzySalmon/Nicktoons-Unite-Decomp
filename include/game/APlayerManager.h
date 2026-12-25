@@ -12,13 +12,13 @@
 class APlayerEntity;
 class ANTWorldEntity;
 
-// The players and their controllers: the object in APlayerManager::ms_pSingleton. Only the
-// members decompiled units use.
-struct AInputDeviceView {
-    TINT m_iPort; // GetPortOf
-    TINT m_iSubPort; // Unk7F027DA0Dev
+// Where a player's controller is plugged in.
+struct AInputDevicePort {
+    TINT m_iPort; // AInputDeviceManager::GetPortOf
+    TINT m_iSubPort; // AInputDeviceManager::GetSubPortOf: -1 on the GameCube
 };
 
+// The players and their controllers: the object in APlayerManager::ms_pSingleton.
 // 0x320 bytes (16-aligned); its vtable pointer, at 0x310, holds only the
 // destructor.
 class APlayerManager : public TStaticSingletonCleared<APlayerManager> {
@@ -118,7 +118,7 @@ public:
     T2Array<TInputDevice *, 4> m_apDevices; // 0x14: each player's controller
     // 0x24: per player, two words from AInputDeviceManager for its input device
     // (-1 for none; set by SetController).
-    T2Array<AInputDeviceView, 4> m_aDevices;
+    T2Array<AInputDevicePort, 4> m_aDevices;
     T2Array<TINT, 4> m_aiUnk44;    // 0x44: cleared by the constructor
     TUINT8 m_aUnk54[0x60 - 0x54];
     // 0x60: per player, the slots around that player that enemies claim

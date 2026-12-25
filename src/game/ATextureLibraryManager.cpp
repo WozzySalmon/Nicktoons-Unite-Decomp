@@ -63,33 +63,24 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
+#include "game/ATexture.h"
 
 // A texture record of ATextureLibraryManager's lists (0x20 bytes).
+class TTextureEntry;
+
 class AT2TextureNode : public T2GenericDList::Node {
 public:
-    AT2TextureNode() : m_pTexture(TNULL), m_iNumUsers(0), m_iUnk1C(0) {}
+    AT2TextureNode() : m_pTexture(TNULL), m_iNumUsers(0), m_pTextureHAL(TNULL) {}
 
     // Sets the record up from a library entry.
-    void SetUp(const void *a_pEntry);
+    void SetUp(TTextureEntry *a_pEntry);
     // Lets the texture go and clears the name.
     void Release();
 
-    void *m_pTexture;      // 0x8: the texture library's entry
+    ATexture *m_pTexture;  // 0x8
     TString8 m_oName;    // 0xC
     TINT m_iNumUsers;       // 0x18: the number of users
-    TINT m_iUnk1C;       // 0x1C
-};
-
-// The wrapper a texture record owns at 0x8 (8 bytes).
-class ATexture {
-public:
-    ATexture();
-    ~ATexture();
-    void Init(const void *a_pEntry) __asm__("Init__8ATexturePv");
-    void Destroy();
-
-    TINT m_iUnk0;
-    TINT m_iUnk4;
+    TTextureResourceHAL *m_pTextureHAL; // 0x1C: m_pTexture's texture object
 };
 
 // One entry of a texture library's "TTL" table (0x34 bytes).
@@ -202,21 +193,21 @@ void ATextureLibraryManager::DeleteFreeRecords()
     m_oFree.DeleteAll();
 }
 
-inline void AT2TextureNode::SetUp(const void *a_pEntry)
+inline void AT2TextureNode::SetUp(TTextureEntry *a_pEntry)
 {
     ATexture *pWrapper = new ATexture;
     m_pTexture = pWrapper;
     pWrapper->Init(a_pEntry);
-    m_oName = ((const TTextureEntry *)a_pEntry)->m_szName;
-    m_iUnk1C = ((ATexture *)m_pTexture)->m_iUnk4;
+    m_oName = a_pEntry->m_szName;
+    m_pTextureHAL = m_pTexture->m_pTexture;
 }
 
 inline void AT2TextureNode::Release()
 {
-    m_iUnk1C = 0;
-    ((ATexture *)m_pTexture)->Destroy();
+    m_pTextureHAL = TNULL;
+    m_pTexture->Destroy();
     if (m_pTexture)
-        delete (ATexture *)m_pTexture;
+        delete m_pTexture;
     m_pTexture = TNULL;
     m_oName.Remove(0, m_oName.Length());
 }

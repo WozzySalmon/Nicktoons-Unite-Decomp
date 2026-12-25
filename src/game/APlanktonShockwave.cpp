@@ -149,7 +149,7 @@ void APlanktonShockwave::Update(TFLOAT a_fDeltaTime)
                 TVector4 vTarget = vShield + vDir * g_fShieldForwardOffset;
                 pShield->HandleMessage(static_cast<TObject *>(m_pOwner), 0x57, &vTarget);
             }
-        } else if (pPlayer->GetPhasedOut() == TNULL) {
+        } else if (pPlayer->GetPhasedOut() == 0) {
             pPlayer->HandleMessage(static_cast<TObject *>(m_pOwner), 0x57, &m_vOrigin);
         }
     }

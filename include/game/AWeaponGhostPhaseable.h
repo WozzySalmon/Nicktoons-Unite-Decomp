@@ -20,7 +20,7 @@ public:
 
     TBOOL m_bGhostly; // 0x10
     TINT m_iCollisionMask;  // 0x14: 0x41 at first
-    void *m_pRayCallback; // 0x18: an 8-byte object
+    class APhaseFunctor *m_pRayCallback; // 0x18: hits what is in the weapon's own phase
 };
 
 #endif

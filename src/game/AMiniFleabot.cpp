@@ -632,14 +632,14 @@ void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);
-            if (pChar->GetPhasedOut() == m_pPhasedOut) {
+            if (pChar->GetPhasedOut() == m_iPhasedOut) {
                 AMotorComponent *pMotor = (AMotorComponent *)pChar->m_oComponents.m_pMotor;
                 if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround())
                     pChar->HandleMessage(static_cast<TObject *>(this), 0x55, &m_vTranslation);
             }
         } else if (apFound[i].m_pEntity->IsA(&AShield::ms_oClass)) {
             AShield *pShield = static_cast<AShield *>(apFound[i].m_pEntity);
-            if ((void *)pShield->GetPhase() == m_pPhasedOut) {
+            if (pShield->GetPhase() == m_iPhasedOut) {
                 TVector4 vDirection = pShield->m_vTranslation;
                 vDirection -= GetTranslation();
                 vDirection.w = 0.0f;

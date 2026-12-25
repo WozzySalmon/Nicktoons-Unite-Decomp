@@ -10,7 +10,7 @@
 
 // The callback passed to the collision query ACollisionManager2::CollideRay. It is the same
 // interface as AProjectileFlare's callback: ACollisionFunctor supplies
-// slots 0-3, 5 (ATeamFunctor::HitGroup), 6 (AGroundSearchFunctorBase::HitIgnorableObject) and the
+// slots 0-3, 5 (APhaseFunctor::HitGroup), 6 (AGroundSearchFunctorBase::HitIgnorableObject) and the
 // destructor's slot; this vtable is at 0x8008C780 and replaces slot 4 with
 // AProjectileCollisionFunctor::HitNonSolidObject. Its own functions are inline and there is no
 // constructor (the original has no out-of-line copy of one), so ProDG writes the vtable, the

@@ -446,7 +446,7 @@ void AGhost::OnPossessed()
 {
     ANTCharEntity *pChar = GHOST_CHAR;
 
-    if (pChar->m_pPhasedOut != TNULL)
+    if (pChar->m_iPhasedOut != 0)
         m_pCollision->m_iFlags = 0x10;
 }
 
@@ -540,9 +540,9 @@ TBOOL AGhost::MatchTargetPhase()
 
     if (rComponents.m_pBehaviour->GetSelectedEnemy() != TNULL) {
         ANTCharEntity *pTarget = static_cast<ANTCharEntity *>(rComponents.m_pBehaviour->GetSelectedEnemy());
-        if (pTarget->GetPhasedOut() == TNULL && m_iGhostState == 0)
+        if (pTarget->GetPhasedOut() == 0 && m_iGhostState == 0)
             SetGhostState(3);
-        else if (pTarget->GetPhasedOut() != TNULL && m_iGhostState != 0)
+        else if (pTarget->GetPhasedOut() != 0 && m_iGhostState != 0)
             SetGhostState(0);
         return TTRUE;
     }
@@ -854,7 +854,7 @@ inline TINT AGhost::CanBeFrozen()
 {
     TINT iResult = 0;
 
-    if (GetPhasedOut() == TNULL && AEnemy::CanBeFrozen() != 0)
+    if (GetPhasedOut() == 0 && AEnemy::CanBeFrozen() != 0)
         iResult = 1;
     return iResult;
 }

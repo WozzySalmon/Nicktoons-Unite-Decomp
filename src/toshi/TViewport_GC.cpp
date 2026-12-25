@@ -8,15 +8,6 @@
 #include "toshi/TViewport.h"
 #include "dolphin/gx.h"
 
-// Nintendo's video mode description (GXRenderModeObj), with only the sizes
-// BeginSKU reads.
-struct GXRenderModeObj {
-    TUINT32 viTVmode;    // 0x0
-    TUINT16 fbWidth;     // 0x4
-    TUINT16 efbHeight;   // 0x6
-    TUINT16 xfbHeight;   // 0x8
-    TUINT8 m_aUnkA[0x36]; // 0xA
-};
 extern GXRenderModeObj g_oRenderMode;
 
 // Set by the GameCube renderer's BeginScene: the next viewport clears the

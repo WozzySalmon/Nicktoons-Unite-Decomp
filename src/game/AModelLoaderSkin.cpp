@@ -34,13 +34,7 @@
 #include "game/ASkinMaterial.h"
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TTextureResourceHAL.h"
-
-// The data a mesh is made from: the name of its material is at one offset in
-// each kind.
-struct ASkinMeshFileView {
-    TUINT8 m_aUnk00[0x14];
-    const TCHAR *m_szMaterial; // 0x14
-};
+#include "game/ASkinMeshData.h"
 
 void AModelLoader::LoadSkinMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, AModelFileHeader *a_pInfo)
 {
@@ -56,9 +50,9 @@ void AModelLoader::LoadSkinMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, T
         // the original. See docs/prodg/loops_branches_sched.md.
         TMaterial *pMaterial = TNULL;
         TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);
-        ASkinMeshFileView *pData = static_cast<ASkinMeshFileView *>(a_pTRB->GetSymbolAddress(szName));
+        ASkinMeshData *pData = static_cast<ASkinMeshData *>(a_pTRB->GetSymbolAddress(szName));
         ASkinMesh *pMesh = pShader->CreateMesh(0);
-        static_cast<ASkinMeshHAL *>(pMesh)->Create(reinterpret_cast<ASkinMeshData *>(pData));
+        static_cast<ASkinMeshHAL *>(pMesh)->Create(pData);
         pMaterial = GetMaterialWithVariants(pShader, pData->m_szMaterial, apVariants);
         if (pMaterial == TNULL) {
             pMaterial = pShader->CreateMaterial(0);

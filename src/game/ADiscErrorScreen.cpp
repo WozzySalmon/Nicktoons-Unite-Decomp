@@ -11,6 +11,7 @@
 #include "game/ABINKMoviePlayer.h"
 #include "game/AVibratorManager.h"
 #include "game/TResetMonitor.h"
+#include "dolphin/gx.h"
 
 // Nintendo's DVD library (main.dol): the drive's status, and whether the
 // drive is ready again.
@@ -26,16 +27,7 @@ extern "C" void fn_80041AAC(TINT a_iX, TINT a_iY, const TCHAR *a_szText);
 extern "C" void fn_80041F0C();
 extern "C" void fn_800420C8();
 
-// The video mode (a GXRenderModeObj, 0x3C bytes, so not in small data): the
-// frame buffer's height at 0x6.
-struct ARenderModeView {
-    TUINT16 m_uiUnk00;
-    TUINT16 m_uiUnk02;
-    TUINT16 m_uiUnk04;
-    TUINT16 m_uiHeight;  // 0x6
-    TUINT8 m_aUnk08[0x34];
-};
-extern "C" ARenderModeView g_oRenderMode;
+extern GXRenderModeObj g_oRenderMode;
 
 // FMOD: FSOUND_Update, FSOUND_IsPlaying, FSOUND_GetPaused and
 // FSOUND_SetPaused.
@@ -104,7 +96,7 @@ void ADiscErrorScreen::Show()
             TResetMonitor::ms_pSingleton->CheckReset(1);
         fn_7F2D77C0();
         fn_80041DFC();
-        fn_80041AAC(45, (g_oRenderMode.m_uiHeight >> 1) - 36, szMessage);
+        fn_80041AAC(45, (g_oRenderMode.efbHeight >> 1) - 36, szMessage);
         fn_80041F0C();
     } while (fn_80022D48() == 0);
 

@@ -542,7 +542,7 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
             AProjectileDoomsdayLaser *pShot =
                 (AProjectileDoomsdayLaser *)AProjectileManager::ms_pSingleton->Fire(4, vStart, vVelocity);
             if (pShot != TNULL) {
-                pShot->SetPhased((TINT)GetPhasedOut());
+                pShot->SetPhased(GetPhasedOut());
                 pShot->m_pShooter = pChar;
             }
             StartMissileEffect();

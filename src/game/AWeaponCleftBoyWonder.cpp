@@ -7,6 +7,7 @@
 // headers) before this unit's strings, as in AWeaponFoamGloves.
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
+#include "game/APhaseFunctor.h"
 // Strings of functions the linker removed (TSTRIPPED): the original's
 // .rodata has the three ribbon effect names here.
 static TSTRIPPED const TCHAR *AWeaponCleftBoyWonder_StrippedRibbon1() { return "ribbon_particles"; }
@@ -57,7 +58,7 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
     m_pChin->GetModelRef()->Unk7F05D0AC();
     TRef<AModelInstance> oChin = m_pChin->GetModelRef();
     m_iFingerBone = oChin->GetBone(TString8("c_chin_finger02", 0));
-    m_pRayCallback = new ATeamFunctorView();
+    m_pRayCallback = new APhaseFunctor();
     m_pShot = new AMissileEffect(TNULL, 0x15, &g_strJumpSlamCleft, &g_strDustRing, -0xB1, 1.0f);
     for (TINT i = 0; i < 4; i++) {
         m_aTrails[i] = g_pModelManager->CreateInstance(TString8("fx_ttchintrail", 0));

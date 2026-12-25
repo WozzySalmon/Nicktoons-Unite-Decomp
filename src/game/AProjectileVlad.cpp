@@ -198,9 +198,9 @@ void AProjectileVlad::StartImpactEffects(const TVector4 &a_rPosition)
             continue;
 
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(aResults[i].m_pEntity);
-        if (pChar->IsA(&AEnemy::ms_oClass) && pChar->m_iPossessed != 0 && pChar->GetPhasedOut() == TNULL)
+        if (pChar->IsA(&AEnemy::ms_oClass) && pChar->m_iPossessed != 0 && pChar->GetPhasedOut() == 0)
             pChar->HandleMessage(static_cast<TObject *>(this), 0x50, &m_vPosition);
-        else if (pChar->IsA(&APlayerEntity::ms_oClass) && pChar->GetPhasedOut() == TNULL &&
+        else if (pChar->IsA(&APlayerEntity::ms_oClass) && pChar->GetPhasedOut() == 0 &&
                  static_cast<APlayerEntity *>(pChar)->m_pPossessedCharacter == TNULL)
             pChar->HandleMessage(static_cast<TObject *>(this), 0x50, &m_vPosition);
     }

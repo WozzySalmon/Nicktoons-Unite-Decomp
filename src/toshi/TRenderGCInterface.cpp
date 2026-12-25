@@ -17,6 +17,14 @@ extern void Unk80041DFC(void) __asm__("fn_80041DFC");
 extern void Unk80041F0C(void) __asm__("fn_80041F0C");
 extern TINT g_iClearScreen;
 
+// The video start-up's state, with the render mode in it: other units use the
+// mode's own label, g_oRenderMode.
+struct AVideoState {
+    TUINT8 m_aUnk00[0x14];
+    GXRenderModeObj m_oRenderMode; // 0x14
+};
+extern AVideoState g_oVideoMode;
+
 TDEFINE_CLASS(TRenderGCInterface, TRenderInterface, 0x10000, 16);
 
 TRenderGCInterface::TRenderGCInterface()
@@ -59,8 +67,8 @@ TUnk7F2B0E04 *TRenderGCInterface::CreateUnknown(const TCHAR *a_szName, TINT a_iU
 
 TINT TRenderGCInterface::CreateDisplay(const DisplayParams *a_pParams)
 {
-    m_oMode6A0.m_uiHeight = g_oVideoMode.m_uFrameBufferHeight;
-    m_oMode6A0.m_uiWidth = g_oVideoMode.m_uFrameBufferWidth;
+    m_oMode6A0.m_uiHeight = g_oVideoMode.m_oRenderMode.xfbHeight;
+    m_oMode6A0.m_uiWidth = g_oVideoMode.m_oRenderMode.fbWidth;
     m_bDisplayCreated = TTRUE;
     return 1;
 }
@@ -113,10 +121,9 @@ void *TRenderGCInterface::CreateCapture() { return new TRenderCaptureGC; }
 
 void TRenderGCInterface::DestroyCapture(void *a_pCapture)
 {
-    TRenderCaptureView *p = (TRenderCaptureView *)a_pCapture;
-    p->Unk02(p);
-    if (p != TNULL)
-        p->Unk00(3);
+    TRenderCaptureGC *pCapture = (TRenderCaptureGC *)a_pCapture;
+    pCapture->Unk02(pCapture);
+    delete pCapture;
 }
 
 TRenderContext *TRenderGCInterface::CreateRenderContext() { return new TRenderContextGC(this); }
@@ -128,34 +135,34 @@ void TRenderGCInterface::ConnectDefaultViewportHandlers(void *a_pViewport)
 
 TModel *TRenderGCInterface::CreateModel(const TCHAR *a_szName, TINT a_iUnk)
 {
-    TModelGCView *p = new TModelGCView();
-    if (p != TNULL && p->Unk00((TINT)a_szName, a_iUnk) == 0) {
-        p->Unk02();
+    TModelHAL *p = new TModelHAL();
+    if (p != TNULL && p->Create(a_szName, a_iUnk) == 0) {
+        p->Delete();
         return TNULL;
     }
-    return (TModel *)p;
+    return p;
 }
 
 TModel *TRenderGCInterface::CreateModel2(void *a_pUnk, TINT a_iUnk)
 {
-    TModelGCView *p = new TModelGCView();
-    TModelGCView *pResult = p;
-    if (p->Unk01((TINT)a_pUnk, a_iUnk) == 0) {
-        p->Unk02();
+    TModelHAL *p = new TModelHAL();
+    TModelHAL *pResult = p;
+    if (p->Create((TTMD *)a_pUnk, a_iUnk) == 0) {
+        p->Delete();
         pResult = TNULL;
     }
-    return (TModel *)pResult;
+    return pResult;
 }
 
 TModel *TRenderGCInterface::CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk)
 {
-    TModelGCView *p = new TModelGCView();
-    TModelGCView *pResult = p;
-    if (p->Unk7F2BCE00((TINT)a_szName, a_iUnk) == 0) {
-        p->Unk02();
+    TModelHAL *p = new TModelHAL();
+    TModelHAL *pResult = p;
+    if (p->CreateTRB(a_szName, a_iUnk) == 0) {
+        p->Delete();
         pResult = TNULL;
     }
-    return (TModel *)pResult;
+    return pResult;
 }
 
 void TRenderGCInterface::CreateDebugText() {}

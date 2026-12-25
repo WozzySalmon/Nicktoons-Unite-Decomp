@@ -150,8 +150,8 @@ public:
     typedef TBOOL (*t_ModelLoaderTRBCallback)(TTRB *a_pTRB, TModel *a_pModel);
 
     TModel();
-    virtual TBOOL Create(TTMD *a_pTMD, TBOOL a_bLoad) = 0;
     virtual TBOOL Create(const TCHAR *a_szFileName, TBOOL a_bLoad) = 0;
+    virtual TBOOL Create(TTMD *a_pTMD, TBOOL a_bLoad) = 0;
     virtual void Delete() = 0;
     virtual TBOOL LoadFromFile(const TCHAR *a_szFileName) = 0;
     virtual void Unload() = 0;

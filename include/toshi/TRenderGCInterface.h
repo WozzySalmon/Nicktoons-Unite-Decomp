@@ -7,20 +7,12 @@
 #include "toshi/TEvent.h"
 #include "toshi/TBeginSceneEvent.h"
 #include "toshi/TEndSceneEvent.h"
+#include "toshi/TModel.h"
 
 // The GameCube renderer: the concrete TRenderInterface. Its constructor calls
 // the abstract renderer's constructor and then fills the last
 // 0x20 bytes of the 0x6C0-byte object. The code is in
 // src/toshi/TRenderGCInterface.cpp.
-
-// The two 16-bit video mode values the renderer reads at TRenderGCInterface::CreateDisplay.
-struct AVideoModeView {
-    TUINT8 m_aUnk00[0x18];
-    TUINT16 m_uFrameBufferWidth;
-    TUINT8 m_aUnk1A[2];
-    TUINT16 m_uFrameBufferHeight;
-};
-extern AVideoModeView g_oVideoMode;
 
 // A 0xC-byte object made by TRenderGCInterface::Create and released by TRenderGCInterface::Destroy.
 class TTextureFactoryHAL {
@@ -37,37 +29,37 @@ public:
     static TTextureFactoryHAL *ms_pSingleton __asm__("g_pTextureFactory");
 };
 
-class TRenderCaptureGC {
+// The renderer's screen capture (0x1C bytes; its code, up to 0x7F2BD260, isn't
+// written yet). OpenJPOG's TRenderCapture has the virtual destructor first too.
+class TRenderCapture {
+public:
+    virtual ~TRenderCapture();
+    virtual void Unk01();
+    // DestroyCapture passes the capture itself.
+    virtual void Unk02(void *a_pCapture);
+};
+
+class TRenderCaptureGC : public TRenderCapture {
 public:
     TRenderCaptureGC() __asm__("fn_7F2BD170");
 
-    TUINT8 m_aUnk00[0x1C];
+    TUINT8 m_aUnk04[0x18];
 };
 
-// The 0xE0-byte object made by the three model factories. Its vtable pointer
-// is at 0xDC, after 0xDC bytes of data from an earlier base class.
-class TStubBaseDC {
+// The GameCube's TModel (0xE0 bytes; its code, from fn_7F2BCCAC, isn't
+// written yet).
+class TModelHAL : public TModel {
 public:
-    TUINT8 m_aUnk00[0xDC];
-};
+    TModelHAL() __asm__("fn_7F2BCCAC");
 
-class TModelGCView : public TStubBaseDC {
-public:
-    TModelGCView() __asm__("fn_7F2BCCAC");
+    virtual TBOOL Create(const TCHAR *a_szFileName, TBOOL a_bLoad);
+    virtual TBOOL Create(TTMD *a_pTMD, TBOOL a_bLoad);
+    virtual void Delete();
+    virtual TBOOL LoadFromFile(const TCHAR *a_szFileName);
+    virtual void Unload();
+    virtual TBOOL GetUnknownFlag();
 
-    virtual TBOOL Unk00(TINT a_i1, TINT a_i2);
-    virtual TBOOL Unk01(TINT a_i1, TINT a_i2);
-    virtual void Unk02();
-
-    TBOOL Unk7F2BCE00(TINT a_i1, TINT a_i2) __asm__("fn_7F2BCE00");
-};
-
-// The object TRenderGCInterface::DestroyCapture releases: its vtable pointer is at 0.
-class TRenderCaptureView {
-public:
-    virtual void Unk00(TINT a_iFlag);
-    virtual void Unk01();
-    virtual void Unk02(void *a_pUnk);
+    TBOOL CreateTRB(const TCHAR *a_szFileName, TBOOL a_bLoad) __asm__("fn_7F2BCE00");
 };
 
 // The 0x20 bytes at the end of the renderer: five words, then a pointer and

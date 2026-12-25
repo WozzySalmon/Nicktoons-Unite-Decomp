@@ -207,7 +207,7 @@ void AProjectileGruntBomb::Update(TFLOAT a_fDeltaTime)
             if (pResult->m_pOwner->IsA(&ANTCharEntity::ms_oClass)) {
                 TObject &rObject = *pResult->m_pOwner;
                 ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
-                if (rEntity.GetPhasedOut() == TNULL)
+                if (rEntity.GetPhasedOut() == 0)
                     rEntity.HandleMessage(m_pShooter ? static_cast<TObject *>(m_pShooter) : TNULL, 0x3B, &vSound);
             } else if (pResult->m_pOwner->IsA(&AShield::ms_oClass)) {
                 TObject &rObject = *pResult->m_pOwner;

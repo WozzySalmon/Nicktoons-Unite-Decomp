@@ -103,7 +103,7 @@ TBOOL APlayerManager::AssignDevice(TInputDevice *a_pDevice)
         m_apPlayers[i]->SetPosition(vPosition);
         m_apPlayers[i]->SetHumanControlled(1);
         m_apPlayers[i]->FindComponent<APlayerInputComponent>()->SetUnk64(0);
-        m_aDevices[i].m_iSubPort = AInputDeviceManager::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
+        m_aDevices[i].m_iSubPort = AInputDeviceManager::ms_pSingleton->GetSubPortOf(a_pDevice);
         m_aDevices[i].m_iPort = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
         m_apDevices[i] = a_pDevice;
         m_oColourMarkers.SetFollowed(i, m_apPlayers[i], uiSlot);
@@ -122,7 +122,7 @@ void APlayerManager::JoinPlayer(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_
     m_aiColourSlots[a_iSlot] = 1;
     m_apPlayers[a_iPlayer]->SetPosition(vPosition);
     m_apPlayers[a_iPlayer]->SetHumanControlled(1);
-    m_aDevices[a_iPlayer].m_iSubPort = AInputDeviceManager::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
+    m_aDevices[a_iPlayer].m_iSubPort = AInputDeviceManager::ms_pSingleton->GetSubPortOf(a_pDevice);
     m_aDevices[a_iPlayer].m_iPort = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
     m_aJoinOrder[a_iUnk18] = a_iPlayer;
     m_apDevices[a_iPlayer] = a_pDevice;
@@ -161,7 +161,7 @@ void APlayerManager::SetController(TINT a_iIndex, TInputDevice *a_pDevice)
 {
     if (a_iIndex != 5) {
         if (a_pDevice != TNULL) {
-            m_aDevices[a_iIndex].m_iSubPort = AInputDeviceManager::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
+            m_aDevices[a_iIndex].m_iSubPort = AInputDeviceManager::ms_pSingleton->GetSubPortOf(a_pDevice);
             m_aDevices[a_iIndex].m_iPort = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
         } else {
             m_aDevices[a_iIndex].m_iSubPort = -1;
@@ -429,8 +429,8 @@ TBOOL APlayerManager::IsOnlyDannyPossessing()
         return TFALSE;
     if (m_apPlayers[3]->IsPlayerControlled()) {
         if (m_apPlayers[3]->m_pPossessedCharacter)
-            return (TBOOL)m_apPlayers[3]->m_pPossessedCharacter->GetPhasedOut();
-        return (TBOOL)m_apPlayers[3]->GetPhasedOut();
+            return m_apPlayers[3]->m_pPossessedCharacter->GetPhasedOut();
+        return m_apPlayers[3]->GetPhasedOut();
     }
     return TTRUE;
 }

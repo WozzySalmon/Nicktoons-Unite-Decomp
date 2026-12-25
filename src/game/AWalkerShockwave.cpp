@@ -202,7 +202,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
                 TVector4 vTarget = vShield + vDir * g_fShieldForwardOffset;
                 pShield->HandleMessage(static_cast<TObject *>(m_pOwner154), 0x49, &vTarget);
             }
-        } else if ((TINT)pPlayer->GetPhasedOut() == m_iPhase) {
+        } else if (pPlayer->GetPhasedOut() == m_iPhase) {
             pPlayer->HandleMessage(static_cast<TObject *>(m_pOwner154), 0x49, &vOwner);
         }
     }
