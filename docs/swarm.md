@@ -10,6 +10,10 @@ Scripts: `tools/swarm/` (this repo). Data: `NU_SWARM_DATA`, default
 `/root/projects/nu-swarm/fn` (job folders, worker worktrees, queues, patches,
 logs; outside git, several GB).
 
+The runs so far (2026-11-28 to 12-14) are packed: every session, job folder, review and
+patch is in `/root/projects/nu-swarm/nu-swarm-logs.tar.xz` (its `README.md` says how to
+read it). A new run makes the `fn` folder again.
+
 ## Running it
 
 1. Refresh the fncmp snapshots: `ninja && tools/fncmp_snapshot.py --stale`.
