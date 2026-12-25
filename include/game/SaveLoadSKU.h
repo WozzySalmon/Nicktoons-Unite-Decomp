@@ -58,6 +58,8 @@ public:
     static void OnCardMounted(TINT a_iChannel, TINT a_iResult);
     static void OnCardDetached();
 
+    static TUINT8 ms_aWorkArea[]; // the memory-card library's
+
 private:
     // Loads a whole file into an aligned buffer.
     void LoadFile(const TCHAR *a_szFileName, void **a_ppData, TUINT *a_puiSize);

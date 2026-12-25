@@ -98,7 +98,7 @@ void RenderModelCallback(TModelInstance *a_pInstance, ASkinRenderData *a_pObject
 
 extern TINT g_iModelMatricesReady;
 
-extern TMatrix44 g_mRotatedTransform;
+TMatrix44 g_mRotatedTransform;
 
 extern TMatrix44 g_mModelToWorld;
 

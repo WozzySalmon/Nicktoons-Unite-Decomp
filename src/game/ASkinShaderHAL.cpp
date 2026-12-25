@@ -22,10 +22,6 @@
 // .sdata (sda21), not a literal: .rodata would give a lis/lfs pair.
 TFLOAT g_fTwoPassAlphaSkin = 0.2f;
 
-extern TGXMatrix s_aSkinMatrices[];
-
-extern TGXMatrix s_aSkinEndMatrices[];
-
 TMatrix44 s_oSkinMatrix = TMatrix44::IDENTITY;
 
 // The skin render's light distance and two light colours: shared writable
@@ -39,6 +35,10 @@ TDEFINE_CLASS(ASkinShaderHAL, ASkinShader, 0x10000, 16);
 TDEFINE_CLASS(ASkinMaterialHAL, ASkinMaterial, 0x10000, 4);
 
 TDEFINE_CLASS(ASkinMeshHAL, ASkinMesh, 0x10000, 4);
+
+// The bones' matrices of the mesh being drawn, and those for its normals.
+TGXMatrix s_aSkinMatrices[0xFF];
+TGXMatrix s_aSkinEndMatrices[0xFF];
 
 ASkinShaderHAL::ASkinShaderHAL()
 {

@@ -7,11 +7,6 @@
 #include "game/AProjectileManager.h"
 #include "toshi/TStringManager.h"
 
-// Tables of projectile names in the game's .data; their strings are the
-// ones the two lookups compare.
-extern const TCHAR *g_apszPickupKinds[10];
-extern const TCHAR *g_apszMaterialKinds[3];
-
 TINT PickRandomPickup(TINT a_iUnk);
 TINT GetPickupKind(const TCHAR *a_szName);
 TINT GetMaterialKind(const TCHAR *a_szName);

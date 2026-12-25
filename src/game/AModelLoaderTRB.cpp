@@ -37,8 +37,6 @@
 // The tables the model's "Materials" symbol is copied to.
 extern TUINT8 g_aMaterialTable[];
 
-extern AMaterialTableHeader g_oMaterialTableHeader;
-
 void AModelLoader::CreateMaterials()
 {
     CreateSkinMaterial();
@@ -55,8 +53,8 @@ TBOOL AModelLoader::LoadFromFile(TFile *a_pFile, TModel *a_pModel, void *a_pUser
 {
     TUINT uiLOD = 0;
     TUINT uiPosition = a_pFile->Tell();
-    a_pFile->Read(&g_oMaterialTableHeader, 0x10);
-    a_pFile->Read(g_aMaterialTable, g_oMaterialTableHeader.m_uiSize);
+    a_pFile->Read(&AModelLoader::ms_oTableHeader, 0x10);
+    a_pFile->Read(g_aMaterialTable, AModelLoader::ms_oTableHeader.m_uiSize);
     struct AModelLODHeader {
         TUINT32 m_uiNumLODs;
         TFLOAT m_fUnk04;
@@ -87,7 +85,7 @@ TBOOL AModelLoader::LoadFromTRB(TTRB *a_pTRB, TModel *a_pModel)
     AModelTRBHeader *pHeader = static_cast<AModelTRBHeader *>(a_pTRB->GetSymbolAddress("Header"));
     AMaterialTableHeader *pMaterials = static_cast<AMaterialTableHeader *>(a_pTRB->GetSymbolAddress("Materials"));
     TUtil::MemCopy(g_aMaterialTable, pMaterials + 1, pMaterials->m_uiSize);
-    g_oMaterialTableHeader = *pMaterials;
+    AModelLoader::ms_oTableHeader = *pMaterials;
     a_pModel->m_iNumLODs = pHeader->m_uiNumLODs;
     a_pModel->m_fUnk0C = pHeader->m_fUnk04;
     AModelFileHeader *pInfo = pHeader->m_pLODs;

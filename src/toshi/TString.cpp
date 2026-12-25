@@ -8,6 +8,7 @@
 #include "toshi/TPString8Static.h"
 #include "toshi/TFifo.h"
 #include "toshi/TString16.h"
+#include "toshi/TDebug.h"
 #include "toshi/TThread.h"
 #include "toshi/TString8.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -77,7 +78,6 @@ void TPString8Static::SetString(const TCHAR *a_szString)
 }
 
 // The buffer TString16::ConvertToStaticBuffer converts into.
-extern TCHAR g_szDebugScratch[0x400];
 
 // SN's C library (main.dol): wcschr, wcslen, wcsncpy.
 
@@ -358,7 +358,7 @@ TString16 &TString16::Concat(const TWCHAR *a_wszString, TINT a_iSize)
 
 TString16 &TString16::ConvertToStaticBuffer()
 {
-    TCHAR *pBuffer = g_szDebugScratch;
+    TCHAR *pBuffer = TDebug::ms_szScratchMem;
     TStringManager::StringUnicodeToChar(pBuffer, GetString(), 0x400);
     return *this;
 }

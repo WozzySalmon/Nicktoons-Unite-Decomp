@@ -41,7 +41,7 @@ public:
     TString16 &Concat(const TString16 &a_rString, TINT a_iSize = -1);
     TString16 &Concat(const TWCHAR *a_wszString, TINT a_iSize = -1);
 
-    // Converts the string into a static 8-bit buffer (g_szDebugScratch, 0x400
+    // Converts the string into a static 8-bit buffer (TDebug::ms_szScratchMem, 0x400
     // bytes) and returns this. The name is unknown.
     TString16 &ConvertToStaticBuffer();
 

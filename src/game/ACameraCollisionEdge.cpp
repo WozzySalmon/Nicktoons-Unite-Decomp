@@ -90,3 +90,5 @@ ACameraCollisionEdge::~ACameraCollisionEdge()
 TClass ACameraCollisionEdge::ms_oClass("ACameraCollisionEdge", &TObject::ms_oClass, ACameraCollisionEdge::CreateTObject, ACameraCollisionEdge::CreateTObjectInPlace,
                        ACameraCollisionEdge::InitialiseClass, ACameraCollisionEdge::DeinitialiseClass, 0x10000,
                        sizeof(ACameraCollisionEdge), 4);
+
+TMatrix44 g_mWorldToCollision;

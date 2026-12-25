@@ -714,7 +714,7 @@ game/ASkinShaderHAL.cpp:
 	.ctors      start:0x7F3149F8 end:0x7F3149FC
 	.dtors      start:0x7F3152E8 end:0x7F3152EC
 	.rodata     start:0x8004C950 end:0x8004CBE0
-	.bss        start:0x800E9190 end:0x800E9260
+	.bss        start:0x800E9190 end:0x800EF200
 	.sdata      start:0x801957BC end:0x801957CC align:4
 
 game/ASpriteShader.cpp:
@@ -883,14 +883,14 @@ game/AModelInstance.cpp:
 	.vmtext     start:0x7F05B9B0 end:0x7F05DBBC
 	.ctors      start:0x7F314A34 end:0x7F314A38
 	.rodata     start:0x8004F3A0 end:0x8004F478
-	.bss        start:0x8010DA80 end:0x8010DB70
+	.bss        start:0x8010DA40 end:0x8010DB70
 
 game/AModelLoader.cpp:
 	.vmtext     start:0x7F05DBBC end:0x7F05EF50
 	.ctors      start:0x7F314A38 end:0x7F314A3C
 	.dtors      start:0x7F315324 end:0x7F315328
 	.rodata     start:0x8004F478 end:0x8004F588
-	.bss        start:0x8010DB70 end:0x80125760
+	.bss        start:0x8010DB70 end:0x80125740
 	.sdata      start:0x80195888 end:0x801958A0 align:4
 	.sbss       start:0x80197338 end:0x80197354
 
@@ -928,6 +928,7 @@ game/AMaterialLibrary.cpp:
 game/ALoadingScreenViewport.cpp:
 	.vmtext     start:0x7F06139C end:0x7F062284
 	.rodata     start:0x8004F840 end:0x8004F920
+	.bss        start:0x80125740 end:0x80125800
 	.sdata      start:0x801958C0 end:0x801958E8 align:4
 	.sbss       start:0x80197354 end:0x80197358
 
@@ -1000,8 +1001,12 @@ game/ANickToonsWorldState.cpp:
 	.bss        start:0x80126978 end:0x801269A8
 	.sdata      start:0x80195958 end:0x8019595C align:4
 
+game/ANickToonsWorldStateInput.cpp:
+	.vmtext     start:0x7F06F144 end:0x7F06F404
+	.rodata     start:0x80052980 end:0x800529D0
+
 game/ANTWorldGameState.cpp:
-	.vmtext     start:0x7F06F144 end:0x7F06F61C
+	.vmtext     start:0x7F06F404 end:0x7F06F61C
 	.ctors      start:0x7F314A4C end:0x7F314A50
 	.dtors      start:0x7F315334 end:0x7F315338
 	.rodata     start:0x800529D0 end:0x80052AE0
@@ -1012,7 +1017,7 @@ game/ACameraCollisionEdge.cpp:
 	.ctors      start:0x7F314A50 end:0x7F314A54
 	.dtors      start:0x7F315338 end:0x7F31533C
 	.rodata     start:0x80052AE0 end:0x80052BA8
-	.bss        start:0x801269E0 end:0x80126A10
+	.bss        start:0x801269E0 end:0x80126A50
 
 game/ACameraController.cpp:
 	.vmtext     start:0x7F06FAC0 end:0x7F07496C
@@ -2502,6 +2507,7 @@ game/APropMiniGameTrigger.cpp:
 	.ctors      start:0x7F314D30 end:0x7F314D34
 	.dtors      start:0x7F315614 end:0x7F315618
 	.rodata     start:0x80081D18 end:0x80082050
+	.data       start:0x800B81B4 end:0x800B81C0 align:4
 	.bss        start:0x8012AD50 end:0x8012AD80
 
 game/APropTravelator.cpp:
@@ -2739,6 +2745,14 @@ game/APropShrinkableWithTrigger.cpp:
 	.dtors      start:0x7F315698 end:0x7F31569C
 	.rodata     start:0x80089AF0 end:0x80089DF8
 	.bss        start:0x8012B430 end:0x8012B460
+
+game/APickupKindNames.cpp:
+	.rodata     start:0x80089DF8 end:0x80089E74 align:4
+	.data       start:0x800B81FC end:0x800B8224 align:4
+
+game/AMaterialKindNames.cpp:
+	.rodata     start:0x80089E74 end:0x80089E98 align:4
+	.data       start:0x800B8224 end:0x800B8230 align:4
 
 game/AProjectile.cpp:
 	.vmtext     start:0x7F16C240 end:0x7F16C7F8
@@ -3136,6 +3150,10 @@ game/AWeaponStarFlinger.cpp:
 	.rodata     start:0x8008E238 end:0x8008E408
 	.bss        start:0x8012BF40 end:0x8012BFE8
 	.sbss       start:0x80197458 end:0x80197460
+
+game/AWeaponNames.cpp:
+	.rodata     start:0x8008E408 end:0x8008E4F0 align:4
+	.data       start:0x800B8230 end:0x800B8270 align:4
 
 game/AWeaponWaterSpray.cpp:
 	.vmtext     start:0x7F19C7C0 end:0x7F19D478

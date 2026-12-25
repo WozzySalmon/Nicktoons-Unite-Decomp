@@ -30,12 +30,11 @@
 #include "dolphin/gx.h"
 
 // Data outside this unit.
-// The used entries of the TRB material table (the second word is unused here).
-extern TINT g_aiNumUsedMaterials[];
-extern TMutex *g_pModelLoaderMutex;
 extern void (*g_pfnMaterialCallback)(void *, void *, void *);
 
 // This unit's statics.
+TMutex *AModelLoader::ms_pMutex;
+AMaterialTableHeader AModelLoader::ms_oTableHeader;
 
 TClass AModelLoader::ms_oClass("AModelLoader", &TObject::ms_oClass, AModelLoader::CreateTObject,
                                AModelLoader::CreateTObjectInPlace, AModelLoader::InitialiseClass,
@@ -44,8 +43,6 @@ TClass AModelLoader::ms_oClass("AModelLoader", &TObject::ms_oClass, AModelLoader
 AMaterialTableEntry g_aMaterialTable[100];
 TUnk7F05EDC4 g_iModelMatricesReady;
 AModelLoader::AMaterialNode s_aNodes[0x200];
-// The 0x20-byte .bss object that follows the material node array (its end).
-GXTexObj s_aFrameTextures[1];
 static T2DList<AModelLoader::AMaterialNode> s_oFreeMaterials;
 static T2DList<AModelLoader::AMaterialNode> s_oMaterialList;
 static T2DList<AModelLoader::AMaterialNodeRef> s_oRefList;
@@ -69,14 +66,14 @@ TObject *AModelLoader::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) 
 
 void AModelLoader::InitialiseClass()
 {
-    g_pModelLoaderMutex = (TMutex *)TMalloc(0x18, TNULL, TNULL, -1);
-    g_pModelLoaderMutex->Create();
+    ms_pMutex = (TMutex *)TMalloc(0x18, TNULL, TNULL, -1);
+    ms_pMutex->Create();
 }
 
 void AModelLoader::DeinitialiseClass()
 {
-    g_pModelLoaderMutex->Destroy();
-    TFree(g_pModelLoaderMutex);
+    ms_pMutex->Destroy();
+    TFree(ms_pMutex);
 }
 
 void AModelLoader::AModelLoaderLoadTRBCallback2(void *a_pFile, void *a_pModel, void *a_pUser)
@@ -105,7 +102,7 @@ AModelLoader::AModelLoader()
         s_oRefList.PushBack(pNode);
     }
 
-    g_aiNumUsedMaterials[0] = 0;
+    ms_oTableHeader.m_iNumEntries = 0;
     TMaterial *pDefault = s_pDefaultMaterial;
 
     if (pDefault == TNULL) {
@@ -146,7 +143,7 @@ TMaterial *AModelLoader::GetMaterialWithVariants(TShader *a_pShader, const TCHAR
 
 TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, const TCHAR *a_szSuffix, TINT a_iType)
 {
-    TMutexLock oLock(g_pModelLoaderMutex);
+    TMutexLock oLock(ms_pMutex);
     TCHAR szPrefix[0x20];
 
     if (a_pShader->IsA(&ASkinShader::ms_oClass))
@@ -197,7 +194,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
     if (pResult == TNULL) {
         // A new material from the table's record.
         AMaterialTableEntry *pEntry = TNULL;
-        for (TINT i = 0; i < g_aiNumUsedMaterials[0]; i++) {
+        for (TINT i = 0; i < ms_oTableHeader.m_iNumEntries; i++) {
             AMaterialTableEntry *pTest = &g_aMaterialTable[i];
             if (TStringManager::String8Compare(pTest->m_szName, a_szName, -1) == 0) {
                 pEntry = pTest;
@@ -351,7 +348,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
 
 void AModelLoader::DestroyMaterial(TMaterial *a_pMaterial)
 {
-    TMutexLock oLock(g_pModelLoaderMutex);
+    TMutexLock oLock(ms_pMutex);
     T2DList<AModelLoader::AMaterialNode>::Iterator it = s_oMaterialList.Begin();
     T2DList<AModelLoader::AMaterialNode>::Iterator itEnd = s_oMaterialList.End();
     while (it != itEnd) {

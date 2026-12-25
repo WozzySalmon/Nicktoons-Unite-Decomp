@@ -78,6 +78,9 @@ public:
     AModelLoader();
     virtual ~AModelLoader();
 
+    static TMutex *ms_pMutex; // held while a model loads
+    static AMaterialTableHeader ms_oTableHeader; // of the material table of the file being loaded
+
     // The two callbacks TModel installs (OpenToshi's names): plain function
     // pointers (g_pfnMaterialCallback, g_pfnTextureCallback), so they are static members.
     static void AModelLoaderLoadTRBCallback2(void *a_pFile, void *a_pModel, void *a_pUser);

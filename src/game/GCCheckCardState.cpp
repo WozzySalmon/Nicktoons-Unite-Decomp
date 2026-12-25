@@ -13,8 +13,7 @@ extern "C" {
 // sector size), mount it, read the result of the last call, and check it.
 }
 
-// The memory-card library's work area.
-extern TUINT8 g_aMemoryCardWorkArea[];
+TUINT8 SaveLoadSKU::ms_aWorkArea[0xA000];
 
 GCCheckCardState::GCCheckCardState()
 {
@@ -54,7 +53,7 @@ GCSaveLoadState *GCCheckCardState::RunStep(TFLOAT a_fDeltaTime)
             m_iStep = 3;
         } else if (!m_pSKU->m_bUnmount) {
             m_pSKU->m_iUnmountResult =
-                CARDMountAsync(0, g_aMemoryCardWorkArea, SaveLoadSKU::OnCardDetached, SaveLoadSKU::OnCardMounted);
+                CARDMountAsync(0, SaveLoadSKU::ms_aWorkArea, SaveLoadSKU::OnCardDetached, SaveLoadSKU::OnCardMounted);
             m_iStep = 1;
         } else {
             m_pSKU->m_iUnmountResult = CARDCheckAsync(0, TNULL);

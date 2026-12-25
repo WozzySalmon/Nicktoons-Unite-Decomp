@@ -49,4 +49,8 @@ inline void AProjectile::FireFrom(const TVector4 &a_rcPosition, const TVector4 &
     ResetLifeTime();
 }
 
+// The names the level files use (game/APickupKindNames.cpp, game/AMaterialKindNames.cpp).
+extern const TCHAR *g_apszPickupKinds[10];
+extern const TCHAR *g_apszMaterialKinds[3];
+
 #endif

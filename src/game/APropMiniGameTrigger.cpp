@@ -12,8 +12,7 @@
 #include "game/ANickToonsWorldState.h"
 #include "game/AEntityParams.h"
 
-// The three mini-game names, followed by one more string in another unit.
-extern const TCHAR *g_apszMiniGameNames[4];
+extern const TCHAR *g_apszMiniGameNames[3];
 
 TDEFINE_CLASS(APropMiniGameTrigger, APropTrigger, 0x10000, 16);
 
@@ -64,10 +63,10 @@ TINT APropMiniGameTrigger::GetMiniGameType(const TCHAR *a_szName)
     return 4;
 }
 
-// The original's .rodata has these three property names after "MiniGame" and
-// before the vtables, and its mini-game name table in .data points at them.
-// They are named so that table can still refer to them after this unit is
-// linked.
-extern const TCHAR g_szRatCatching[] = "rat_catching";
-extern const TCHAR g_szRebelFinding[] = "rebel_finding";
-extern const TCHAR g_szSandyEscort[] = "sandy_escort";
+// Last in the file: the strings come after the others in .rodata.
+// The mini-games' names in the level files.
+const TCHAR *g_apszMiniGameNames[3] = {
+    "rat_catching",
+    "rebel_finding",
+    "sandy_escort",
+};

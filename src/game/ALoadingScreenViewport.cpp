@@ -8,12 +8,6 @@
 
 // --- The copy-out viewport (the loading screen's) and the renderer's resources.
 
-extern TUINT8 g_aTexCacheRegions[];
-
-extern TUINT8 g_aFrameTexRegions[];
-
-extern TUINT8 g_aBackFrameTexRegion[];
-
 // The settings of the screen copy (the loading screen turns it on): the four
 // optional blur passes and their offsets.
 TINT g_iScreenEffectsOn = 1;
@@ -40,9 +34,9 @@ TFLOAT g_fBlurOffset1 = 0.01f;
 void *g_pfnOldTexRegionCallback;
 
 // The two texture objects of the screen's halves and their cache regions.
-extern GXTexObj s_aFrameTextures[2];
-
-extern GXTexObj g_oBackFrameTexture;
+GXTexObj s_aFrameTextures[2];
+TUINT8 g_aTexCacheRegions[6 * 0x10]; // GXTexRegion
+TUINT8 g_aFrameTexRegions[2 * 0x10];
 
 TUINT8 *ALoadingScreenViewport::ResetTextureRegions()
 {
@@ -63,7 +57,7 @@ ALoadingScreenViewport::ALoadingScreenViewport()
     // it computed and its name are guesses (docs/prodg/floats_math.md).
     TFLOAT fAspect = (TFLOAT)m_iWidth / (TFLOAT)m_iHeight;
     GXInitTexPreLoadRegion(g_aFrameTexRegions, 0x4B800, 0x1A400, 0xCB800, 0x1A400);
-    GXInitTexPreLoadRegion(g_aBackFrameTexRegion, 0x65C00, 0x1A400, 0xE5C00, 0x1A400);
+    GXInitTexPreLoadRegion(g_aFrameTexRegions + 0x10, 0x65C00, 0x1A400, 0xE5C00, 0x1A400);
     m_aiX[0] = 0;
     m_aiY[0] = 0;
     m_aiWidth[0] = m_iWidth;
@@ -159,7 +153,7 @@ void ALoadingScreenViewport::EndSKU()
         GXSetBlendMode(1, 1, 0, 0xF);
         GXLoadTexObjPreLoaded(s_aFrameTextures, g_aFrameTexRegions, 0);
         DrawQuad(0, 0, 0xF0, m_iHeight * 0.5f, 0.0f, 0.0f, 0xFF);
-        GXLoadTexObjPreLoaded(&g_oBackFrameTexture, g_aBackFrameTexRegion, 0);
+        GXLoadTexObjPreLoaded(&s_aFrameTextures[1], g_aFrameTexRegions + 0x10, 0);
         DrawQuad(0xF0, 0, 0xF0, m_iHeight * 0.5f, 0.0f, 0.0f, 0xFF);
         GXLoadTexObj(&m_aObjects[1], 0);
         GXSetBlendMode(1, 1, 1, 0xF);

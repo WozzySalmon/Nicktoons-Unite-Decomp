@@ -14,6 +14,8 @@ extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize);
 
 TDEFINE_CLASS_NORUNTIME(TRenderInterface, TObject, 0x10000, 1);
 
+TRenderInterface *TRenderInterface::ms_pSingleton;
+
 TRenderInterface::TRenderInterface()
     : m_bCreateSystemResources(TTRUE),
       m_bInScene(TFALSE),
