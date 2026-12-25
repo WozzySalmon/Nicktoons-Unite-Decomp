@@ -532,3 +532,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (AEntityHash::FindNearEntity).
 - A pointer `this + N` spilled in a slot above variables declared after it is
   GCSE's temporary, not a variable of the source.
+
+- **A gap below the frame's first aggregate that no unused local gives (the
+  aggregate's address stays in a register only at offset 0):** declare the
+  aggregate and assign it on the next line (`TVector4 vPos; vPos = e->m_vPos;`)
+  instead of initialising it. The copy then goes through an address held in a
+  register (`addi r11,r1,0x18; mr r22,r11`) at any offset, and a plain unused
+  local before it gives the gap (AEntityHash::FindNearEntity; it looked like the
+  argument space of a call with 11 words).

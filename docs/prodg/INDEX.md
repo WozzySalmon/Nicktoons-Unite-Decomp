@@ -13,7 +13,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`class_vtables_templates.md`](class_vtables_templates.md) | 32 | 372 | 23.9 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 758 | 45.6 KB | Constructors, destructors, and by-value ABI |
 | [`rodata_linker.md`](rodata_linker.md) | 90 | 769 | 47.4 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
-| [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 534 | 36.4 KB | Stack frames, frame gaps, temporaries, and struct copies |
+| [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 542 | 36.9 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1640 | 102.8 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 430 | 27.4 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
 | [`inlines_calls_args.md`](inlines_calls_args.md) | 120 | 1475 | 92.7 KB | Inline helpers/getters/setters, call arguments, references, and return values |
@@ -343,6 +343,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `stack_frames_temps.md:490` — A stack address used once after a loop hoisted to the entry by GCSE PRE (no `REG_EQUAL` on the inserted copy, so never rematerialized at the call); unsolved
 - `stack_frames_temps.md:526` — unused space at the bottom of the frame can be argument space: then the first variable's address isn't folded away
 - `stack_frames_temps.md:533` — a `this`-adjusted pointer spilled after later variables is a GCSE temporary
+- `stack_frames_temps.md:536` — a gap below the first aggregate whose address is kept in a register: declare it, assign on the next line, then an unused local before it works
 
 ### [`loops_branches_sched.md`](loops_branches_sched.md) — Loops, branches, switches, and instruction scheduling
 

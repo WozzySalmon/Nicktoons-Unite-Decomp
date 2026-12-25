@@ -180,16 +180,14 @@ void AEntityHash::SearchAll(const TVector4 *a_pPosition, TFLOAT a_fRadius, TUINT
 AEntityHashResult *AEntityHash::FindNearEntity(ANTWorldEntity *a_pEntity, TUINT32 *a_pCount,
                                               AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax)
 {
-    // FRAMEGAP: everything matches but the frame, which has 16 more bytes at 0x8
-    // in the original, below vPos. They are argument space, not a local: vPos is
-    // the frame's first variable (its address is kept in a register), and an
-    // unused local before it changes that. So some call with 11 or 12 words of
-    // arguments was compiled out (inside an inline function, perhaps); nothing
-    // shows which, so it isn't written.
+    // DEADLOCAL: 16 bytes at 0x8, before vPos. No instruction touches them; the
+    // type and the name are guesses. (FindInRadius has the same gap.)
+    TVector4 vUnused;
     TUINT32 uiStamp = NextTimeStamp();
     *a_pCount = 0;
 
-    TVector4 vPos = a_pEntity->m_vTranslation;
+    TVector4 vPos;
+    vPos = a_pEntity->m_vTranslation;
     TFLOAT fRadius = a_pEntity->m_fEntityRadius;
     a_pEntity->m_uiQueryStamp = uiStamp;
     AEntityHashRef *pFirst = a_pEntity->m_pHashRefs;
@@ -226,8 +224,7 @@ AEntityHashResult *AEntityHash::FindInRadius(const void *a_pKey, TFLOAT a_fRadiu
                                             AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax, TINT a_iUnk2)
 {
     // DEADLOCAL: 16 bytes at 0x8, before the iterator. No instruction touches
-    // them; the type and the name are guesses. (In FindNearEntity the same 16
-    // bytes are argument space, so they may be that here too.)
+    // them; the type and the name are guesses.
     TVector4 vUnused1;
     NextTimeStamp();
     *a_pCount = 0;
