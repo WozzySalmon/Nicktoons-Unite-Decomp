@@ -108,8 +108,6 @@ void AGhost::CreateComponents()
     pChar->ResetComponents();
 }
 
-// Near miss by registers only: the original gives the second character
-// pointer r30 (and its copy r29) where this uses r29 and r28.
 void AGhost::ResetGhost()
 {
     ANTCharEntity *pChar = GHOST_CHAR;
@@ -221,9 +219,6 @@ void AGhost::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-// Near miss: the original computes the other character's address
-// (`subi r3, r28, 0x18`) before its vtable load, keeps the flag word's
-// address from a `lwzu`, and loads slot 85's vtable through `this`.
 void AGhost::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 {
     TObject &rObject = *static_cast<TObject *>(a_pUnk);
@@ -284,8 +279,6 @@ TINT AGhost::CanBePossessed()
     return iResult;
 }
 
-// Near miss: the original computes all three differences of each vector
-// subtraction before storing any of them.
 void AGhost::OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
     if (GHOST_CHAR->GetState() == 3 && m_iGhostState != 1) {
@@ -366,8 +359,6 @@ void AGhost::Die()
     GHOST_CHAR->FindComponent<AGhostSchedule>()->StartSchedule(0x38);
 }
 
-// Near miss: the original loads the motor pointer through `this` (0xAC)
-// rather than through pOwner (0x9C), one instruction.
 void AGhost::SetFloating(TINT a_iUnk)
 {
     if (a_iUnk) {
@@ -404,8 +395,6 @@ void AGhost::UpdateDashVelocity(TFLOAT a_fDeltaTime)
     GHOST_CHAR->m_oComponents.m_pMotor->SetVelocity(vVelocity);
 }
 
-// Near miss (34 of 93): the original gives the target vector the stack slot
-// below the offset; the code is otherwise the same.
 TFLOAT AGhost::GetFreeDistanceAhead()
 {
     TFLOAT fDistance = 0.0f;
@@ -460,8 +449,6 @@ void AGhost::OnPossessed()
         m_pCollision->m_iFlags = 0x10;
 }
 
-// Near miss in case 6 only: the original keeps the character pointer in one
-// register (r31) where this keeps a second copy (r27) for the virtual calls.
 void AGhost::SetGhostState(TINT a_iUnk)
 {
     if (a_iUnk == m_iGhostState)
@@ -674,9 +661,6 @@ void AGhost::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
 }
 
-// Near miss in the ImpactStart branch only: the original's subtraction
-// takes the ghost's position into r9 and the target's into r11, and loads
-// the ghost's y and z first.
 void AGhost::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);

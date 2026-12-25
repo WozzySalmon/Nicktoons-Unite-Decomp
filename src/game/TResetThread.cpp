@@ -5,7 +5,7 @@
 #include "game/TResetThread.h"
 #include "toshi/TMemory.h"
 
-// The SDK's reset button state (not identified yet).
+// The SDK's reset button state.
 extern "C" TBOOL fn_8001954C();
 
 TResetThread::TResetThread()

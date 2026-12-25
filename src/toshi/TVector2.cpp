@@ -4,7 +4,7 @@
 #include <new>
 #include "toshi/TVector2.h"
 
-// sqrtf and TMath::SinCos (not identified yet).
+// sqrtf and TMath::SinCos, by the names of newlib\'s internal functions.
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
 void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
 

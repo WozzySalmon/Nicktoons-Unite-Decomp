@@ -9,8 +9,6 @@
 #include "toshi/TFile.h"
 #include "toshi/TStringManager.h"
 
-// External helpers that have no declaration in a Toshi decompilation.
-extern void TViewport_GetX() __asm__("GetX__9TViewport");
 
 TClass *TFileLexerUTF8::GetClass() const { return &ms_oClass; }
 TObject *TFileLexerUTF8::CreateTObject() { return new TFileLexerUTF8(); }

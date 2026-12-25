@@ -553,9 +553,6 @@ void APlankton::Unk7F1080C8() {}
 
 // Per-frame effects by state: bubbles from both mouth corners (0x77), the
 // stuck bomb (0x1D) and the beam (0x78).
-// Near miss (99 vs 101 instructions): the original copies the entity
-// pointer into a second register in every case and indexes both arrays
-// with one offset register.
 void APlankton::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     switch (GetState()) {

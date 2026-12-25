@@ -292,6 +292,5 @@ void FormatTags(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText);
 // A level's name text and icon material name (game/ASaveSlotScreen.cpp).
 TINT GetLevelText(TINT a_iLevel);
 const TCHAR *GetLevelIcon(TINT a_iLevel);
-T2GUITextureSection *T2GUITextureSectionManager_GetTextureSection(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
 
 #endif

@@ -31,7 +31,6 @@ extern TPString8 g_strFlashPickupMisc;
 extern TPString8 g_strFlashPickupPower;
 extern TPString8 g_strFlashPickupToken;
 extern AGameplayData *g_pGameplayData;
-void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {

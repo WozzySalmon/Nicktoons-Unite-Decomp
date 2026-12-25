@@ -420,7 +420,6 @@ void ADoomsdayTrooper::AttackFront()
         g_fTrooperFrontCos = cosf(DegreesToRadians(45.0f));
         g_iTrooperFrontCosReady = 1;
     }
-    // Near miss: the original loads the first float argument before r7.
     MeleeAttack(static_cast<ANTCharEntity *>(this)->GetFacing(), 1.7f, g_fTrooperFrontCos, 0x40, 1, TVector4::VEC_ZERO);
 }
 

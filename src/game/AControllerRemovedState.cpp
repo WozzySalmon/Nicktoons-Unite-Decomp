@@ -15,12 +15,8 @@
 // Other units' objects and functions, with only what this unit uses.
 
 
-void SetTransform(void *, TFLOAT, TFLOAT, TFLOAT) __asm__("SetTransform__12T2GUIElementfff");
 void FormatTags(void *, TINT, TINT) __asm__("FormatTags__FPUsii");
 void FormatTagsValue(void *, TINT, TINT, const PPropertyValue &) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
-
-// Data of the earlier source file of this unit (at addresses before this
-// file's "bad_alloc"); those bytes are still the original's.
 
 TDEFINE_CLASS(AControllerRemovedState, AGameState, 0x0, 4);
 

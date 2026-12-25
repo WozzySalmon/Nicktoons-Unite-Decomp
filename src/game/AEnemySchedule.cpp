@@ -42,8 +42,6 @@ extern const AAITask s_aAEnemyScheduleGetEntityTasks[3] = {{0x24, 0.0f}, {4, 0.0
 extern const AAITask s_aAEnemyScheduleFreezeTasks[2] = {{7, 0.0f}, {0x23, 0.0f}};
 extern const AAITask s_aAEnemyScheduleStunnedTasks[4] = {{7, 0.0f}, {0x27, 0.0f}, {0x26, 0.0f}, {0x29, 0.0f}};
 
-// Functions of other units.
-void AAnimatableObject_KillAllAnimations(void *) __asm__("KillAllAnimations__17AAnimatableObject");
 
 TClass *AEnemySchedule::GetClass() const { return &ms_oClass; }
 TObject *AEnemySchedule::CreateTObject() { return new AEnemySchedule(); }

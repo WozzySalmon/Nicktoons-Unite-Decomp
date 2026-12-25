@@ -6,7 +6,7 @@
 #include <new>
 #include "toshi/TVector4.h"
 
-// sqrtf, acosf, cosf, sinf and TMath::SinCos (not identified yet).
+// sqrtf, acosf, cosf, sinf and TMath::SinCos, by the names of newlib\'s internal functions.
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
 extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue);
 extern "C" TFLOAT cosf(TFLOAT a_fValue);

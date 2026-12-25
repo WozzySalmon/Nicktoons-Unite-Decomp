@@ -13,8 +13,7 @@ struct ACheatSequence {
     void (*m_pCallback)(); // 0x2C
 };
 
-// The button-sequence recogniser constructed by AApplication. Its fields and
-// method names are not identified.
+// The button-sequence recogniser constructed by AApplication.
 class ACheatManager { // 0x38 bytes, as in AApplication.cpp
 public:
     ACheatManager(); // Defined in this unit

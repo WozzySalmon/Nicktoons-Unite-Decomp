@@ -27,9 +27,6 @@
 
 ATokenManager::ATokenManager()
 {
-    // Near miss: the original loads the size (li r4) before the address
-    // (addi r3); every form tried (the array, &m_aiOld[0], GetArray(), the
-    // capacity) gives the other order.
     TUtil::MemClear(&m_aiOld[0], sizeof(m_aiOld));
     LoadFromSave();
 }

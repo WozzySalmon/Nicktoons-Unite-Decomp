@@ -191,12 +191,6 @@ void TUnk7F066A50HitVector::InsertGap(TINT a_iGapAt, TINT a_iGapSize, TBOOL a_bU
 template <>
 TUnk7F066A50HitVector::Iterator TUnk7F066A50HitVector::InsertBefore(Iterator a_itInsertBefore, const ASweptSphereHit &a_rItem,
                                                                     TBOOL a_bUseMemMove);
-TBOOL TMath_AABBVsAABB(const TVector4 &a_rStart, TVector4 *a_pBox, TVector4 *a_pMin, TVector4 *a_pMax,
-                  TINT a_iUnk) __asm__("AABBVsAABB__5TMathRC8TVector4N31Pi");
-TBOOL CollideRay(ACollisionObject *a_pObject, const TVector4 &a_rStart, const TVector4 &a_rDirection,
-                  TFLOAT *a_pfDistance, TINT a_iUnk) __asm__("CollideRay__16ACollisionObjectRC8TVector4T1Rfi");
-TBOOL CollideRay(ACollisionObject *a_pObject, const TVector4 &a_rStart, const TVector4 &a_rDirection,
-                  TFLOAT *a_pfDistance, void *a_pHits, TINT a_iType) __asm__("CollideRay__16ACollisionObjectRC8TVector4T1RfP17ACollisionHitListi");
 
 void Unk7F2546E8(void *a_pQuery, TFLOAT *a_pRay, OpcodeModel *a_pMesh, TMatrix44 *a_pMatrix, TINT *a_pOut) __asm__("fn_7F2546E8");
 
@@ -211,8 +205,6 @@ ACollisionHitBlock *&TStack<ACollisionHitBlock *, 0x80>::AtUnsafe(TINT a_iIndex)
 extern const TVector4 *const s_apAxes[3];
 extern const TFLOAT g_fEpsilon;
 
-TBOOL TMath_RayVsTriangle(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT **a_ppVertices,
-                  TFLOAT *a_pfOut) __asm__("RayVsTriangle__5TMathRC8TVector4T1PCPC8TVector3Rf");
 
 // The ray against a set of triangles: the nearest hit distance is stored.
 TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,

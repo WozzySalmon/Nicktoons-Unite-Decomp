@@ -5,7 +5,7 @@
 
 // A small class that holds one callback and keeps its one instance in
 // TLoadingCallback::ms_pInstance. game/ADiscErrorScreen.cpp creates it (8 bytes) with
-// ADiscErrorScreen::CheckCallback; AApplication calls it. Not identified yet. The code is in
+// ADiscErrorScreen::CheckCallback; AApplication calls it. The code is in
 // src/game/TLoadingCallback.cpp.
 class TLoadingCallback {
 public:

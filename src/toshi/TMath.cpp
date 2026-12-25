@@ -9,7 +9,7 @@
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
 
-// sqrtf, fmodf, sinf, cosf and atan2f (not identified yet).
+// sqrtf, fmodf, sinf, cosf and atan2f, by the names of newlib\'s internal functions.
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
 extern "C" TFLOAT __ieee754_fmodf(TFLOAT a_fX, TFLOAT a_fY);
 extern "C" TFLOAT sinf(TFLOAT a_fValue);

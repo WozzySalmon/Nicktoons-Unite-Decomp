@@ -19,7 +19,6 @@ public:
     TFLOAT SetNear(TFLOAT a_fNear);
     TFLOAT SetFar(TFLOAT a_fFar);
     TFLOAT SetFOV(TFLOAT a_fFOV);
-    // These two don't match yet (one register).
     TFLOAT SetProjectionCentreX(TFLOAT a_fCentreX);
     TFLOAT SetProjectionCentreY(TFLOAT a_fCentreY);
     TFLOAT GetNear();

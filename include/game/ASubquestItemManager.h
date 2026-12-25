@@ -51,7 +51,6 @@ public:
 };
 
 class T2GUITextureSection;
-T2GUITextureSection *T2GUITextureSectionManager_GetTextureSection(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
 
 // The object in ASubquestItemManager::ms_pSingleton (0x1C bytes): the table of the ten items
 // (the names "GhostRat", "zombie", ... that ASubquestItemManager::InitItems adds) and the

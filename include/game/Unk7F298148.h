@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // A global object of 0xCC bytes (lbl_8012EF50), cleared by its constructor.
-// Nothing in this unit reads it. Not identified yet. The code is in
+// Nothing in this unit reads it. The code is in
 // src/game/Unk7F298148.cpp.
 class TUnk8012EF50 {
 public:

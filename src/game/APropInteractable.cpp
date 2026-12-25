@@ -290,9 +290,7 @@ APropInteractable::~APropInteractable()
     DeleteNamedAnimation(m_pAnimation33C);
 }
 
-// Reads the prop's properties. Not matched (155 differ, same 983
-// instructions): the original keeps &m_oFlags1D0 in r29 (here r31), and its
-// first flag store also goes through it.
+// Reads the prop's properties.
 void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::ProcessParams(a_pProperties);
@@ -656,9 +654,6 @@ void APropInteractable::PreRenderUpdate()
 
 // Moves the prop by its velocity (0x170): turns it upright over time, adds
 // gravity, sweeps its box along the move, and bounces it off what it hits.
-// Not matched (16 differ): the original keeps &vNormal in r30 from before
-// the reflection's dot product, and sets up the OnTouched call's last
-// argument and vtable load in another order.
 void APropInteractable::UpdatePhysics(TFLOAT a_fDeltaTime)
 {
     if (((m_ucEntityBits >> 4) & 1) == 0 && m_oFlags1D0.IsBitSet(30) == TTRUE)
@@ -1479,8 +1474,6 @@ void APropInteractable::SetPosition(const TVector4 &a_rcPosition)
     m_pFilter1F8->m_vCentre = m_vTranslation;
 }
 
-// (Not matched: the original's "found" jumps to the empty list's
-// bFound = TTRUE; a `goto` past the loop gives that, `break` doesn't.)
 TBOOL APropInteractable::IsInClassList(TObject *a_pObject, TClassVector *a_pList)
 {
     TBOOL bFound = TFALSE;

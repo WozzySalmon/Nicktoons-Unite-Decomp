@@ -48,7 +48,6 @@ public:
     TVector4 &AsVector4() { return *(TVector4 *)this; }
     const TVector4 &AsVector4() const { return *(const TVector4 *)this; }
 
-    // Doesn't match yet: the same operations, scheduled in another order.
     TQuaternion &operator*=(const TQuaternion &a_rcQuat);
     TQuaternion &operator*=(TFLOAT a_fScalar);
     TQuaternion &operator/=(TFLOAT a_fScalar);

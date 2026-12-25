@@ -44,7 +44,6 @@ extern TMatrix44 g_mSkinLightMatrix;
 
 extern TMaterial *g_pSkinMaterial;
 
-void ForEachModel(void *, void (*)(AModel *)) __asm__("ForEachModel__13AModelManagerPFP6AModel_v");
 
 // Mixes two packed colours' channel (shifted right by a_iShift) 255/256 of
 // the way from a_uiFrom to a_uiTo.

@@ -11,7 +11,7 @@
 // of them: 0.95f, the degrees to radians, 0.001f). The TQuaternion_Stripped
 // functions only give those constants, in the original's order.
 
-// acosf, sinf and TMath::SinCos (not identified yet).
+// acosf, sinf and TMath::SinCos, by the names of newlib\'s internal functions.
 extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue);
 extern "C" TFLOAT sinf(TFLOAT a_fValue);
 void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");

@@ -9,16 +9,12 @@
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 #include <string.h>
+#include "toshi/TKernelInterface.h"
 
 extern "C" {
 void *memmove(void *a_pDst, const void *a_pSrc, unsigned int a_uiSize);
 void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize);
 }
-
-// Not identified yet: what ToshiCreate and ToshiDestroy start and stop
-// after the memory (in OpenBarnyard the kernel interface).
-void fn_7F299B18() __asm__("Create__16TKernelInterface");
-void fn_7F299B78() __asm__("Destroy__16TKernelInterface");
 
 TUINT32 TUtil::s_aiCRC32LUT[256];
 
@@ -49,7 +45,7 @@ TUtil::~TUtil()
 TBOOL TUtil::ToshiCreate(const TCHAR *a_szCommandLine, TUINT a_uiHeapSize, TUINT a_uiReservedSize)
 {
     TMemory::Initialise(a_uiHeapSize, a_uiReservedSize);
-    fn_7F299B18();
+    TKernelInterface::Create();
     TFileManager::Create();
     TStringPools::Create();
     Create();
@@ -62,7 +58,7 @@ void TUtil::ToshiDestroy()
     Destroy();
     TStringPools::Destroy();
     TFileManager::Destroy();
-    fn_7F299B78();
+    TKernelInterface::Destroy();
     TMemory::Deinitialise();
 }
 

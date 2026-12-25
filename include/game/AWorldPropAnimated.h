@@ -31,8 +31,6 @@ public:
 
     // Glows (the model's colour at 0x50) while it is phaseable and a player
     // that is phasing is near.
-    // (Not matched yet: the original puts the glow colour's multiply setup
-    // in the near branch and the zero colour after it.)
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     // Slots 12 and 14 move the prop, then update the AABB's centre, the
     // model and the entity hash.

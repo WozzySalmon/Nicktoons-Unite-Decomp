@@ -21,11 +21,9 @@ extern void TGUIWidget_RemoveAllWidgets(TGUIWidget *a_pWidget) __asm__("RemoveAl
 extern TGUIWidget *FindFocusNeighbour__10TGUIWindowP10TGUIWidgetQ210TGUIWidget18NeighbourDirection(
     TGUIWidget *a_pWidget, TGUIWidget *a_pFrom, TGUIWidget::NeighbourDirection a_eDirection);
 
-extern TINT TGUIWidget_Paint(TGUIScreen *a_pScreen, TGUIInputContext *a_pContext, TINT a_iUnk) __asm__("Paint__10TGUIWidgetP18TGUIDisplayContextP10TGUIWidget");
 
 extern void TGUIWidget_WalkUpDownTree(void *a_pWidget, void *a_pManager, void *a_pPre, void *a_pPost) __asm__("WalkUpDownTree__10TGUIWidgetP10TGUIWidgetT1PFP10TGUIWidget_vT3");
 
-extern void TGUIWidget_TransformDeviceToWidget(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY, TINT *a_pX, TINT *a_pY) __asm__("TransformDeviceToWidget__C10TGUIWidgetiiRiT3");
 
 extern void TGUIWidget_PackChildren(void) __asm__("PackChildren__10TGUIWidget");
 

@@ -27,9 +27,6 @@
 #include "game/ACollisionHitView.h"
 
 
-void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
-
-
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;

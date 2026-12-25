@@ -38,7 +38,6 @@ extern AParticleManager *g_pParticleManager;
 
 static const AAmbientColour s_oAMultiViewportManagerColour = { 0.4f, 0.4f, 0.4f, 0.0f };
 
-void ForEachModel(void *, void (*)(AModel *)) __asm__("ForEachModel__13AModelManagerPFP6AModel_v");
 
 AMultiViewportManager::AMultiViewportManager()
     : m_iNumViewports(0), m_iCurrentViewport(0)

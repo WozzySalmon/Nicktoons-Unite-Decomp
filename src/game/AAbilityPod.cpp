@@ -37,7 +37,6 @@
 #include "game/AInGameMessageScreen.h"
 
 extern TINT GetWeaponByName(const char *a_szName);
-extern void SetMenuInputEvent(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
 extern TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 
 extern TPString8 s_strWidth __asm__("g_strAbilityPodChargeDp");

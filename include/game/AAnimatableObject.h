@@ -39,7 +39,6 @@ public:
     void UpdateAnimControllers(TFLOAT a_fDeltaTime);
     // Creates the object from a model name (its animation set is a new,
     // empty one called "default"). Returns whether it was created.
-    // (Not matched yet: two loads in another order.)
     TBOOL CreateFromModel(const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk);
     // Creates the object from a type (the model and its animation sets).
     TBOOL CreateFromType(AAnimatableObjectType *a_pType, TINT a_iUnk10, TINT a_iUnk);

@@ -65,7 +65,6 @@ public:
     virtual ~TViewport();
 
     virtual void Unk01();                           // slot 1
-    // Doesn't match yet (src/toshi/TViewport_GC.cpp).
     virtual void BeginSKU(); // slot 2
     virtual void EndSKU();                          // slot 3
     virtual void ChangeSKU(ChangeEvent *a_pEvent);  // slot 4

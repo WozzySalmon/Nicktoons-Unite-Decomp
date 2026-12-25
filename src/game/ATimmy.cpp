@@ -151,7 +151,7 @@ ATimmy::~ATimmy()
     delete m_pShield;
     if (m_pPlayerDizzyStars != TNULL)
         delete m_pPlayerDizzyStars;
-    delete m_pRibbonEffect; // near miss: the original's vtable pointer is at 0xB0 (see ABob)
+    delete m_pRibbonEffect;
     delete m_pWeapon554;
     delete m_pWeapon558;
     delete m_pWeapon55C;

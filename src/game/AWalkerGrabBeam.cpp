@@ -27,7 +27,6 @@
 #include "game/ACollisionHitView.h"
 
 extern AModelManager *g_pModelManager;
-void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 extern const TFLOAT g_fPi;
 extern const TFLOAT g_fHalfPi;
 

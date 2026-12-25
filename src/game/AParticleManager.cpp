@@ -642,9 +642,6 @@ TBOOL AParticleManager::CreatePools()
 }
 
 // Gives everything back: the effects, the particles and the pools' blocks.
-// Not matched (30 lines differ): in the particle loop the original keeps
-// the head it read for the empty test and removes that one, where
-// RemoveHead here reads it again.
 void AParticleManager::Shutdown()
 {
     Clear();

@@ -537,8 +537,6 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
 }
 
 // Slot 144: while the boss is busy, it turns to face the arena's centre.
-// Near miss (14 of 43 differ): the original negates m_vTranslation.x
-// (fneg) where this subtracts it from 0, and orders the stores differently.
 void ACrocker::UpdateFacing(TFLOAT a_fDeltaTime)
 {
     if (m_bFacingLocked) {
@@ -755,8 +753,6 @@ void ACrocker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntr
 }
 
 // Slot 25: entering a state.
-// Near miss (6 of 357 differ): in state 1 the original copies the matrix's
-// right vector with r10, r11 and r9 instead of r11, r9 and r10.
 void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
 {
     m_bFacingLocked = TTRUE;
@@ -1147,9 +1143,6 @@ void ACrocker::GetRechargePoint(TVector4 &a_rOut) const
 // line, the distance of every player from the line's plane plus a twentieth
 // of its distance from the line's first point. Returns that point and the
 // line's direction.
-// Near miss (74 of 210 differ, register allocation): the original keeps
-// avPlayers' address relative to avPoints inside the outer loop instead of in
-// a register of its own, and only the high half of the table's address.
 void ACrocker::PickStrafeLine(TVector4 &a_rOut1, TVector4 &a_rOut2)
 {
     TVector4 avPoints[3];
@@ -1381,7 +1374,6 @@ void ACrocker::UpdateRechargeEffect(TFLOAT a_fDeltaTime)
 }
 
 // Keeps the two shield effects on the feet, blowing down along each foot.
-// Near miss (4 of 190 differ): the original loads the 1.0f into f11, not f12.
 void ACrocker::UpdateShieldEffects()
 {
     if (m_pShieldEffectA) {
@@ -1452,8 +1444,6 @@ void ACrocker::SetHoverSound(TBOOL a_bOn)
 // The end of a stage's cut scene: clears the players' teleports, resets the
 // three spawners, moves the four players to the next stage's spawn points
 // and moves the boss on to that stage.
-// Near miss (register allocation): the original works out iStage + 2 once for
-// the first spawn point and again, kept, for the other three.
 static void StartNextStage(ACrocker *a_pBoss)
 {
     TString8 sName;

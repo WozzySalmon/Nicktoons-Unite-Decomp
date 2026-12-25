@@ -1437,8 +1437,6 @@ TINT ASoundManager::FreeChannel()
     return iChannel;
 }
 
-// Not matching yet: the original's loop enters at the wrap-around test and
-// walks a pointer to the voices' start times.
 // Finds the next voice after the last one found (wrapping at 128) whose
 // start time (0x14) is not positive and for which IsCueActive isn't 1; -1
 // if none. The found case jumps past the -1: only then is the `i == iLast`
@@ -1462,9 +1460,6 @@ found:
     return i;
 }
 
-// Not matching yet (303 of 304 instructions): the original passes the
-// clamped priority through `clrlwi` (a byte conversion this lacks) and keeps
-// the part in r31 and the sample handle in r30 (here the other way round).
 void ASoundManager::EventHandler_PlayAudio(ASoundCommand *a_pCommand)
 {
     ASoundVoice *pVoice = a_pCommand->m_pVoice;

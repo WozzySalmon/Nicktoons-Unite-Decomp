@@ -76,7 +76,6 @@ public:
     TINT CheckGroundMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags);
     // ABob's karate lunge passes the target, a distance, 2 and 1.0f.
     TBOOL IsStandablePosition(const TVector4 &a_rvPosition, TFLOAT a_fProbeDist, TINT a_iUnk, TFLOAT a_fUnk);
-    // CheckJumpMove and CheckFlyMove don't match yet (src/game/AAIMoveProbe.cpp).
     TINT CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags);
     TINT CheckFlyMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags);
 
@@ -92,7 +91,6 @@ public:
                       ACollisionHitPool *a_pCache, TBOOL a_bUnk);
 
 private:
-    // Doesn't match yet (src/game/AAIMoveProbe.cpp).
     TINT SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TFLOAT a_fUnk, TFLOAT a_fStepHeight,
                            TFLOAT a_fUnk2, TUINT a_uiFlags);
     void ResetObstruction();
