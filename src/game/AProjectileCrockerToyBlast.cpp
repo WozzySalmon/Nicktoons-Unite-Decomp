@@ -105,8 +105,8 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
 
         // The fifth argument is the object the ray ignores. Other projectiles
         // pass the shooter's m_pCollision (0x20); the original reads 0x30 here
-        // and in AProjectileCrockerSpawnGrunt, which holds no pointer (it is 0
-        // outside a sequence, so the ray ignores nothing).
+        // and in AProjectileCrockerSpawnGrunt, which holds no pointer (0 after a
+        // sequence, so the ray ignores nothing; the constructor doesn't set it).
         ACollisionHitList oHits;
         ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->CollideRay(
             m_vPosition, oDirection, fDistance, &oHits.m_iCount, (void *)m_pShooter->m_iSeqAction, TNULL, 0,
