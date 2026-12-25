@@ -16,7 +16,7 @@ AWeaponUpgradeInfoState::AWeaponUpgradeInfoState()
     : m_iCloseRequested(0), m_pText(TNULL), m_pTextHolder(TNULL), m_pFrame(TNULL)
 {
     // Stored after the string is released: a local.
-    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "GoddardInterfaceMap"));
+    AInputMap *pInputMap = AInputMapManager::ms_pSingleton->FindMap(TPString8::Create(TStringPools::GetTPString8Pool(), "GoddardInterfaceMap"));
     m_pInputMap = pInputMap;
 }
 

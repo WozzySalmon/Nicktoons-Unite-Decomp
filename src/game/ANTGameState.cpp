@@ -8,6 +8,7 @@
 
 #include "game/AJoinManager.h"
 #include "game/AApplication.h"
+#include "game/AGameStateController.h"
 
 // The first function of game/AInputHelpers.cpp: a command 7 for any event.
 ADeviceCommand MakeNoDeviceCommand(void *a_pInputEvent);
@@ -39,7 +40,7 @@ TBOOL ANTGameState::OnDeviceInserted(void *a_pInputEvent)
     if (oCommand.m_pDevice == TNULL && oCommand.m_iCommand == 6) {
         if (AJoinManager::IsSingletonCreated() && !AJoinManager::ms_pSingleton->m_iJoinMode) {
             AInGameMainMenuState *pState = new AInGameMainMenuState(5, oCommand);
-            pState->SetInputEvent(a_pInputEvent);
+            pState->SetDevice((TInputDevice *)a_pInputEvent);
             AGameStateController::ms_pSingleton->PushState(pState);
         }
     }

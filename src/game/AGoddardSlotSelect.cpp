@@ -11,6 +11,7 @@
 #include "game/AGoddardSlotSelect.h"
 #include "game/T2GUIElement.h"
 #include "game/AGUISpinEntry.h"
+#include "game/AGameStateController.h"
 
 
 TDEFINE_CLASS(AGoddardSlotSelect, ANTGameState, 0, 4);
@@ -27,7 +28,7 @@ AGoddardSlotSelect::AGoddardSlotSelect()
     m_iSavedSlotState = 0;
     m_iAnswer = 2;
 
-    void *pMap = AInputMapManagerView::ms_pSingleton->GetInputMap(
+    AInputMap *pMap = AInputMapManager::ms_pSingleton->FindMap(
         TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pMap;
 

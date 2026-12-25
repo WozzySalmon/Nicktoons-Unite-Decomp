@@ -180,13 +180,13 @@ void AInGameMenuScreen::SetMenuPaused(TINT a_iOn)
 void AInGameMenuScreen::UpdateScrollText()
 {
     if (m_pMenu != TNULL) {
-        AInputMapManagerView::ms_pSingleton->PushInputMap(m_pState->m_pInputMap);
+        AInputMapManager::ms_pSingleton->PushInputMap(m_pState->m_pInputMap);
         AButtonHintTexts oData;
         AButtonHintTexts *pData = &oData;
         GetMenuText(m_iHintText, pData);
         AButtonHintTexts oCopy = *pData;
         m_pMenu->SetScrollText(&oCopy);
-        AInputMapManagerView::ms_pSingleton->PopInputMap();
+        AInputMapManager::ms_pSingleton->PopInputMap();
     }
 }
 

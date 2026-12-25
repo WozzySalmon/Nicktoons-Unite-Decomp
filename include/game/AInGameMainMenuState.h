@@ -54,7 +54,7 @@ public:
     void RequestQuit();
     // Quits to the front end (OnUpdate, when 0x6C alone is set).
     void QuitToFrontEnd();
-    void SetInputEvent(void *a_pInputEvent);
+    void SetDevice(TInputDevice *a_pDevice);
     // Starts the background's fade: a_iFadeIn 1 waits for the time in the
     // menu colours (0x7C) and fades in, 0 shows it at once.
     void StartBackgroundFade(TINT a_iFadeIn);

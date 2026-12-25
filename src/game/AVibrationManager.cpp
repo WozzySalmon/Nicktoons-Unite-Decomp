@@ -159,8 +159,8 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
             TINT iIndex = ai00[i];
             APlayerEntity *pPlayer = pManager->GetPlayer(i);
             if (pPlayer != TNULL && iIndex != -1) {
-                if (pPlayer->IsPlayerControlled() == TTRUE && pManager->m_aiControllers[i] != 0) {
-                    TInputDevice *pDevice = (TInputDevice *)pManager->m_aiControllers[i];
+                if (pPlayer->IsPlayerControlled() == TTRUE && pManager->m_apDevices[i] != TNULL) {
+                    TInputDevice *pDevice = pManager->m_apDevices[i];
                     TVibrator *pMap = pInput->GetVibrator(pDevice);
                     if (pMap != TNULL && m_iDisabled == 0) {
                         AVibrationEffect *p = &pEntries[iIndex];

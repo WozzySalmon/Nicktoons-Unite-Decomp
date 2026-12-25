@@ -1,5 +1,6 @@
 // Unit 0x7F062284-0x7F062634.
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TRenderInterface.h"
 #include "game/AModelManager.h"

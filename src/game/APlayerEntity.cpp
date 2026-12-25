@@ -2556,11 +2556,11 @@ void APlayerEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
         if (APlayerManager::ms_pSingleton->AreAllDead()) {
             ANickToonsWorldState *pWorld = ANickToonsWorldState::ms_pSingleton;
             pWorld->m_iUnk124 = m_iPlayerIndex;
-            pWorld->OnAllPlayersDead((TInputDevice *)APlayerManager::ms_pSingleton->m_aiControllers[m_iPlayerIndex]);
+            pWorld->OnAllPlayersDead(APlayerManager::ms_pSingleton->m_apDevices[m_iPlayerIndex]);
         } else if (ALivesManager::ms_pSingleton->IsOut() == 1) {
             ANickToonsWorldState *pWorld = ANickToonsWorldState::ms_pSingleton;
             pWorld->m_iUnk124 = m_iPlayerIndex;
-            pWorld->OnOutOfLives((TInputDevice *)APlayerManager::ms_pSingleton->m_aiControllers[m_iPlayerIndex]);
+            pWorld->OnOutOfLives(APlayerManager::ms_pSingleton->m_apDevices[m_iPlayerIndex]);
         }
         bHandled = TTRUE;
     } else if (pEntry->m_strName == s_strAPlayerEntityPlayerJumpAttackEnd.m_oString) {

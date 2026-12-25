@@ -8,6 +8,8 @@
 #include "game/AGUISystem.h"
 #include "game/ALevelWorld.h"
 #include "game/AMenuFont.h"
+#include "game/AGameStateController.h"
+#include "game/ANTWorldGameState.h"
 
 TDEFINE_CLASS(ALoadingScreenState, ANTGameState, 0x10000, 4);
 
@@ -256,8 +258,8 @@ TBOOL ALoadingScreenState::OnUpdate(TFLOAT a_fDeltaTime)
 
     if (m_pLevelWorld->UpdateLoading(a_fDeltaTime)) {
         PrintLoadingTimes(m_pLevelWorld);
-        ANextWorldStateView *pNew = (ANextWorldStateView *)m_pNextClass->CreateObject();
-        pNew->m_pOldWorld = m_pLevelWorld;
+        ANTWorldGameState *pNew = (ANTWorldGameState *)m_pNextClass->CreateObject();
+        pNew->m_pLevelWorld = m_pLevelWorld;
         m_pLevelWorld = TNULL;
         AGameStateController::ms_pSingleton->Shutdown();
         AGameStateController::ms_pSingleton->PushState(pNew);

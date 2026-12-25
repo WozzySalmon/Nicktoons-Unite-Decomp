@@ -11,6 +11,7 @@
 #include "game/AApplication.h"
 #include "game/AVoiceData.h"
 #include "toshi/TMemory.h"
+#include "game/AGameStateController.h"
 
 // The original's .rodata has a 0.0f before the constants of the constructor
 // and no code that reads it: a function the linker removed.

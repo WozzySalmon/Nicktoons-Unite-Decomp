@@ -10,6 +10,7 @@
 #include "game/AActorCosmo.h"
 #include "game/AApplication.h"
 #include "game/ASSeqState.h"
+#include "game/AGameStateController.h"
 
 // The pooled name is this unit's own TPString8Static at 0x8012C0FC.
 static TPString8Static s_strActorCosmo = "actor_cosmo";

@@ -17,7 +17,6 @@
 
 // DMA and the GX calls this unit makes; address names, as no Toshi
 // decompilation gives them one.
-extern TTextureFactoryHAL *g_pTextureFactory;
 
 void TTextureResourceHAL::Destruct(TINT a_iFlag)
 {
@@ -475,7 +474,7 @@ void TTextureResourceHAL::Unlock()
 
 TTextureFactoryHAL::TTextureFactoryHAL()
 {
-    g_pTextureFactory = this;
+    TTextureFactoryHAL::ms_pSingleton = this;
     m_pUnk04 = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
     m_pDefaultTexture = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
     TUINT16 *p0 = (TUINT16 *)m_pUnk04->LockData();
@@ -502,7 +501,7 @@ TTextureFactoryHAL::TTextureFactoryHAL()
 
 void TTextureFactoryHAL::Destruct(TINT a_iFlag)
 {
-    g_pTextureFactory = TNULL;
+    TTextureFactoryHAL::ms_pSingleton = TNULL;
     if (a_iFlag & 1)
         TFree(this);
 }

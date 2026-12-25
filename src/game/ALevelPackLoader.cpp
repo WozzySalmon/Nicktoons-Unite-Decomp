@@ -106,7 +106,7 @@ void ALevelPackLoader::LoadModel()
         m_pFile->Seek(oEntry.m_uiPadding, TSEEK_CUR);
     }
     if (oEntry.m_uiType == 0 || oEntry.m_uiType == 2 || (oEntry.m_uiType == 1 && m_iLoadAll == 1)) {
-        TBOOL bOk = AModelManager::ms_pModelManager->LoadModel(m_pFile, TString8(oEntry.m_szName));
+        TBOOL bOk = AModelManager::ms_pSingleton->LoadModel(m_pFile, TString8(oEntry.m_szName));
         if (bOk == TFALSE) {
             ALevelPackListsView *pLists = m_pLists;
             if (pLists) {

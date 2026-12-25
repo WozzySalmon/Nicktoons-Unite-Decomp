@@ -7,6 +7,7 @@
 #include "game/AGoddardSlotSelect.h"
 #include "toshi/TUtil.h"
 #include "toshi/TStringManager.h"
+#include "game/AGameStateController.h"
 
 TDEFINE_CLASS(AGoddardSaveState, ANTGameState, 0, 4);
 
@@ -18,7 +19,7 @@ AGoddardSaveState::AGoddardSaveState()
     m_iPanel = 0;
     m_iQuestionAnswer = 2;
 
-    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(
+    AInputMap *pInputMap = AInputMapManager::ms_pSingleton->FindMap(
         TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 }

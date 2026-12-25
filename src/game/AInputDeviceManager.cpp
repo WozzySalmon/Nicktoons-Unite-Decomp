@@ -15,6 +15,7 @@
 #include "toshi/PPropertyReader.h"
 #include "toshi/TKernelInterface.h"
 #include "toshi/TUtil.h"
+#include "game/AGameStateController.h"
 
 template <> AInputDeviceManager *TSingleton<AInputDeviceManager>::ms_pSingleton = TNULL;
 TINT AInputDeviceManager::ms_iUnk00 = 0;

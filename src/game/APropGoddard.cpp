@@ -18,6 +18,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
+#include "game/AGameStateController.h"
 
 
 // The pooled name passed to the parent's constructor.

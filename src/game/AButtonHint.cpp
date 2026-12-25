@@ -7,6 +7,7 @@
 #include "toshi/TString16.h"
 #include "game/AInputMapManager.h"
 #include "game/AApplication.h"
+#include "game/AGameStateController.h"
 
 // ---- AButtonHint: a menu line with a key or a text ----
 
@@ -48,7 +49,7 @@ void AButtonHint::UpdateIcon()
     TINT iPushed = 0;
     if (pManager->m_pActiveInputMap == TNULL) {
         iPushed = 1;
-        pManager->PushInputMap((AInputMap *)AGameStateController::ms_pSingleton->GetCurrentState()->m_pInputMap);
+        pManager->PushInputMap(AGameStateController::ms_pSingleton->GetCurrentState()->m_pInputMap);
     }
     TINT iDoodad = AInputMapManager::ms_pSingleton->GetCommandDoodad(m_iCommand);
     if (iPushed != 0)

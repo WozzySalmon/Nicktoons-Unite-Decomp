@@ -41,6 +41,20 @@ template <> void T2DataVector<ASoundSample>::Clear();
 #include "game/ASoundManager.h"
 #include "game/ADiscErrorScreen.h"
 #include "game/AAnimationBreakpointParticles.h"
+#include "game/ASoundBank.h"
+#include "game/ASoundBankLoader.h"
+#include "game/AInputMapManager.h"
+#include "game/AGameStateController.h"
+#include "game/ABINKMoviePlayer.h"
+#include "game/AMusicManager.h"
+#include "game/ALivesManager.h"
+#include "game/ALocaleManager.h"
+#include "game/AMaterialLibraryManagerList.h"
+#include "game/ALoadingScreenState.h"
+#include "toshi/TKernelInterface.h"
+#include "toshi/TPString8Pool.h"
+#include "toshi/TPString8Static.h"
+#include "toshi/TPString16.h"
 
 // Functions from other files, not identified yet. C names, so they link to the
 // original code's symbols.
@@ -55,128 +69,44 @@ void fn_80019220(TINT, TINT, TINT);
 void fn_8003B4C8(TINT *, TINT);
 void fn_8003A67C(void);
 void fn_80041F0C(void);
-TINT fn_7F245788(void) __asm__("Create__14ALocaleManager");
 }
-extern TBOOL (*g_pfnIsVisible)(ADebugDisplay *) __asm__("_12T2GUIElement.ms_pfnIsVisible");
 
-// Globals from other files, not identified yet.
-// In .bss, not .sbss: bigger than 8 bytes, so it is not reached through r13.
-// Declared incomplete so the compiler doesn't use small-data addressing.
-class TUnk800E86DC;
-extern TUnk800E86DC g_oPoolAllocators __asm__("g_aPoolAllocators"); // the first of the three
 
 // Used by AApplication::OnCreate.
 // The game's memory pools (game/AMemoryPools.cpp).
 void CreatePool(TINT a_iPool);
 void DestroyPool(TINT a_iPool);
 extern "C" {
-void CreateTGUIManager(void) __asm__("CreateTGUIManager__Fv");
 void fn_7F2BA7A4(TINT);
 TBOOL fn_7F2ADC30(void);
 }
-extern TINT g_iTextureNameCheck __asm__("_27AMaterialLibraryManagerList.ms_iTextureNameCheck");
-extern TUnk800E86DC *(*g_pfnGetAllocator)();
-extern TUnk800E86DC *(*g_pfnStringAllocator)();
-
-class ATextureLibraryManager { // 0x1C bytes
-public:
-    ATextureLibraryManager() __asm__("__22ATextureLibraryManager");
-    ~ATextureLibraryManager();
-    TINT LoadLibrary(const TCHAR *a_szName);
-    void UnloadLibrary(TINT a_iUnk);
-    void Init();
-    static ATextureLibraryManager *ms_pSingleton __asm__("_t10TSingleton1Z22ATextureLibraryManager.ms_pSingleton");
-    TINT m_unk00[0x1C / 4];
-};
+extern T2Allocator *(*g_pfnGetAllocator)();
+extern T2Allocator *(*g_pfnStringAllocator)();
 
 
-class T2GUIRootView {
-public:
-    void AddChildTail(ADebugDisplay *a_pUnk) __asm__("AddChildTail__12T2GUIElementP12T2GUIElement");
-};
-// T2GUI (made by fn_7F2BA7A4, kept in g_pT2GUI) is declared in
-// game/T2GUIElement.h: a second definition here made ProDG write an empty
-// object.
 
-// The kernel (TKernelInterface, include/toshi/TKernelInterface.h), with
-// only what AApplication uses.
-class TKernelInterfaceView {
-public:
-    TINT m_unk00;
-    TGenericEmitter m_oEmitter; // 0x4
-    TScheduler *m_pScheduler;
-};
-extern TKernelInterfaceView *g_pKernelInterface __asm__("_t10TSingleton1Z16TKernelInterface.ms_pSingleton");
 
-#define UNK_SINGLETON_STATICS(NAME, LABEL)                                \
-    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; } \
-    static NAME *GetSingleton() { return ms_pSingleton; }                 \
-    static NAME *ms_pSingleton __asm__(LABEL)
 
-class AAssetStreaming {
-public:
-    AAssetStreaming(); // 0x418 bytes
-    ~AAssetStreaming();
-    void Update() __asm__("RunJobs__15AAssetStreaming"); // AAssetStreaming::RunJobs
-    UNK_SINGLETON_STATICS(AAssetStreaming, "_t10TSingleton1Z15AAssetStreaming.ms_pSingleton");
-    TINT m_unk00[0x418 / 4];
-};
-class AModelManagerView {
-public:
-    void UnloadAll() __asm__("UnloadAll__13AModelManager");
-    void Update() __asm__("UpdateLoading__13AModelManager");      // AModelManager::UpdateLoading
-    UNK_SINGLETON_STATICS(AModelManagerView, "g_pModelManager");
-};
-class AMusicManager {
-public:
-    AMusicManager(); // 0x48 bytes
-    ~AMusicManager();
-    void Update(TFLOAT a_fDeltaTime);
-    UNK_SINGLETON_STATICS(AMusicManager, "_13AMusicManager.ms_pSingleton");
-    TINT m_unk00[0x48 / 4];
-};
-class ALivesManager { // vtable at 0x8
-public:
-    ALivesManager(); // 0xC bytes
-    UNK_SINGLETON_STATICS(ALivesManager, "_13ALivesManager.ms_pSingleton");
-    TINT m_unk00[2];
-    virtual ~ALivesManager();
-};
 extern "C" {
-void FreeFonts() __asm__("FreeFonts__Fv");
 void fn_7F2ADC38(void);
 void fn_7F2BA7F0(void);
-void DestroyTGUIManager(void) __asm__("DestroyTGUIManager__Fv");
-void UnloadTRB(TINT *, TINT *) __asm__("UnloadTRB__FPP4TTRBPPv");
+void LoadHudData(void);
 void FreeHudData(void);
 }
 void DestroyHitBlocks();
-extern TINT g_pBossDataTRB;
-extern TINT g_pBossData;
+void CreateTGUIManager();
+void DestroyTGUIManager();
+void LoadFonts();
+void FreeFonts();
+void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName);
+void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol);
+extern TTRB *g_pBossDataTRB;
+extern void *g_pvBossData __asm__("g_pBossData");
 
-// Used by AApplication::InitApp.
-class ASoundBankView { // vtable at 0x30
-public:
-    static ASoundBankView *Find(const TPString8 &a_rName) __asm__("Find__10ASoundBankRC9TPString8");
-    TINT m_unk00[0x30 / 4];
-    virtual TBOOL Unk1();
-};
-// ASoundManagerView (the sound manager's singleton) is declared in
-// game/ANickToonsWorldState.h, for the same reason.
-class AInputMapManagerView {
-public:
-    void ReadControlsData() __asm__("ReadControlsData__16AInputMapManager");
-    UNK_SINGLETON_STATICS(AInputMapManagerView, "_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
-};
 // game/AEntityAnimUnitTest.cpp's two free functions.
 void LoadEntityData();
 void UnloadEntityData();
-extern TINT g_szEnemyBossDataFile;
-extern "C" {
-void LoadTRB(TINT *, TINT *, TINT) __asm__("LoadTRB__FPP4TTRBPPvPCc");
-void LoadHudData(void);
-void LoadFonts() __asm__("LoadFonts__Fv");
-}
+extern const TCHAR *g_szEnemyBossDataFile;
 
 // The object InitApp makes last: a SaveLoadSKU (game/SaveLoadSKU.cpp) whose
 // OnRemoval also calls AGameLoader::StartFrontEnd. Its vtable (0x80042AF0) and
@@ -194,30 +124,8 @@ public:
 };
 
 void AApplicationExit();
-TUnk800E86DC *GetUnk800E86DC();
+T2Allocator *GetDefaultAllocator();
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
-
-// Used by AApplication::CreateUnk59C4, which loads data\strpool.dat.
-class TPString8Pool { // 0x30 bytes; loaded from data\\strpool.dat
-public:
-    TPString8Pool(const TCHAR *a_szFile, TINT a_iUnk, TINT a_iUnk2, TUnk800E86DC *a_pUnk, TINT a_iUnk3) __asm__("__13TPString8PoolPCciiP11T2AllocatorPv");
-    // TPString8Static::InitialiseStatic(this) (toshi/TPString8Static.h).
-    void InitialiseStatic() __asm__("InitialiseStatic__15TPString8StaticP13TPString8Pool");
-    TINT m_unk00[0x30 / 4];
-};
-// Only the free list (toshi/TPString16.h would bring in <new>, whose
-// "bad_alloc" string would move this unit's .rodata).
-class TPooledString16 {
-public:
-    static TFreeList ms_oFreeList;
-};
-
-class TPString16PoolView { // 0x1C bytes
-public:
-    // TPString16Pool (toshi/TPString16.h).
-    TPString16PoolView(TUnk800E86DC *a_pUnk) __asm__("__14TPString16PoolP11T2Allocator");
-    TINT m_unk00[0x1C / 4];
-};
 
 // Used by AApplication::CreateUnk5A60: three free lists grown to 0x40 items
 // (the third is TPooledString8's).
@@ -237,9 +145,9 @@ AApplication::AApplication()
     m_iFullscreen = 1;
 }
 
-TUnk800E86DC *GetUnk800E86DC()
+T2Allocator *GetDefaultAllocator()
 {
-    return &g_oPoolAllocators;
+    return &g_aPoolAllocators[0];
 }
 
 AApplication::~AApplication()
@@ -253,11 +161,11 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     new TResetMonitor(AApplicationExit);
     ParseCommandLine(argc, argv);
     TDebug_FinalPrintf("Starting Nicktoons...\n");
-    g_iTextureNameCheck = 1;
+    AMaterialLibraryManagerList::ms_iTextureNameCheck = 1;
     CreatePool(2);
     CreatePool(0);
-    g_pfnStringAllocator = GetUnk800E86DC;
-    g_pfnGetAllocator = GetUnk800E86DC;
+    g_pfnStringAllocator = GetDefaultAllocator;
+    g_pfnGetAllocator = GetDefaultAllocator;
 
     PrintMemInfo("1", TNULL);
     if (!CreateUnk59C4())
@@ -298,16 +206,16 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
 void AApplication::InitApp()
 {
     CreatePool(1);
-    m_pSoundManager = new ASoundManagerStartView;
-    if (!m_pSoundManager->Init())
+    m_pSoundManager = new ASoundManager;
+    if (!m_pSoundManager->Create())
         return;
 
     PrintMemInfo("sound_pre_load", TNULL);
     m_pLoadingIcon->Update(0.0f);
-    ASoundManagerView::GetSingleton()->Load("Data/Sound/Sound.trb");
+    ASoundManager::GetSingleton()->Load("Data/Sound/Sound.trb");
     PrintMemInfo("sound_post_load", TNULL);
     m_pLoadingIcon->Update(0.0f);
-    m_pSoundBankLoader = new ASoundBankLoaderView;
+    m_pSoundBankLoader = new ASoundBankLoader;
     PrintMemInfo("sound_block", g_apPoolBlocks[1]);
     LoadEntityData();
     m_pProgress = new AGameProgress;
@@ -315,25 +223,25 @@ void AApplication::InitApp()
     m_pSoundManager->SetSpeakerMode(g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings.GetSpeakerMode());
     m_pSoundManager->SetMasterVolume(0xFF);
     {
-        ASoundManagerStartView *pUnk = m_pSoundManager;
+        ASoundManager *pSoundManager = m_pSoundManager;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "Music");
-        pUnk->SetCategoryVolume(oName, m_pSaveFile->m_pSaveData->m_oSettings.m_fMusicVolume, 0.0f);
+        pSoundManager->SetCategoryVolume(oName, m_pSaveFile->m_pSaveData->m_oSettings.m_fMusicVolume, 0.0f);
     }
     TFLOAT fUnk = m_pSaveFile->m_pSaveData->m_oSettings.m_fSoundVolume;
     {
-        ASoundManagerStartView *pUnk = m_pSoundManager;
+        ASoundManager *pSoundManager = m_pSoundManager;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "GUI");
-        pUnk->SetCategoryVolume(oName, fUnk, 0.0f);
+        pSoundManager->SetCategoryVolume(oName, fUnk, 0.0f);
     }
     {
-        ASoundManagerStartView *pUnk = m_pSoundManager;
+        ASoundManager *pSoundManager = m_pSoundManager;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "VO");
-        pUnk->SetCategoryVolume(oName, fUnk, 0.0f);
+        pSoundManager->SetCategoryVolume(oName, fUnk, 0.0f);
     }
     {
-        ASoundManagerStartView *pUnk = m_pSoundManager;
+        ASoundManager *pSoundManager = m_pSoundManager;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "InGame");
-        pUnk->SetCategoryVolume(oName, fUnk, 0.0f);
+        pSoundManager->SetCategoryVolume(oName, fUnk, 0.0f);
     }
     new AWeaponManager;
     PrintMemInfo("10", TNULL);
@@ -343,7 +251,7 @@ void AApplication::InitApp()
 
     PrintMemInfo("11", TNULL);
     m_pLoadingIcon->Update(0.0f);
-    LoadTRB(&g_pBossDataTRB, &g_pBossData, g_szEnemyBossDataFile);
+    LoadTRB(&g_pBossDataTRB, &g_pvBossData, g_szEnemyBossDataFile);
     LoadHudData();
     new ALivesManager;
     new ATokenManager;
@@ -369,10 +277,10 @@ void AApplication::InitApp()
     PrintMemInfo("16", TNULL);
     m_pLoadingIcon->Update(0.0f);
     m_pDebugDisplay = new ADebugDisplay;
-    ((T2GUIRootView *)g_pT2GUI->m_pRootElement)->AddChildTail(m_pDebugDisplay);
+    g_pT2GUI->m_pRootElement->AddChildTail(m_pDebugDisplay);
     m_pDebugDisplay->SetAttachment(8, 8);
     m_pDebugDisplay->m_uiFlags &= ~1;
-    m_pInputMaps = new AInputMapManagerStartView;
+    m_pInputMaps = new AInputMapManager;
     m_pHudElements = new AHudElementManager;
     if (!m_pHudElements->Init())
         return;
@@ -402,35 +310,35 @@ void AApplication::InitApp()
     m_pRandom = new ARandom;
     m_pModels = new AModelManager;
     m_pEntityHash = new AEntityHash;
-    AInputMapManagerView::GetSingleton()->ReadControlsData();
+    AInputMapManager::GetSingleton()->ReadControlsData();
     PrintMemInfo("23", TNULL);
     m_pAnimatables = new AAnimatableObjectManager;
     if (!m_pAnimatables->Init("data/animBPs.trb"))
         return;
 
     PrintMemInfo("24", TNULL);
-    m_pMoviePlayer = ABINKMoviePlayerView::Create();
-    if (!m_pMoviePlayer || !m_pMoviePlayer->Init())
+    m_pMoviePlayer = ABINKMoviePlayer::Create();
+    if (!m_pMoviePlayer || !m_pMoviePlayer->OnCreate())
         return;
 
-    ASoundBankView *pGui;
+    ASoundBank *pGui;
     {
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "gui");
-        pGui = ASoundBankView::Find(oName);
+        pGui = ASoundBank::Find(oName);
     }
-    bool bGui = !pGui->Unk1();
-    ASoundBankView *pMusic;
+    bool bGui = !pGui->LoadSounds();
+    ASoundBank *pMusic;
     {
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "music");
-        pMusic = ASoundBankView::Find(oName);
+        pMusic = ASoundBank::Find(oName);
     }
-    bool bMusic = !pMusic->Unk1();
+    bool bMusic = !pMusic->LoadSounds();
     if (bGui == TTRUE && bMusic == TTRUE)
-        ASoundManagerView::GetSingleton()->UpdateSampleFrequencies(pGui);
+        ASoundManager::GetSingleton()->UpdateSampleFrequencies(pGui);
 
-    g_pKernelInterface->m_pScheduler->Unk7F295DE0();
+    g_pKernel->m_pScheduler->Unk7F295DE0();
     new AMusicManager;
-    m_oKernelListener.Connect(&g_pKernelInterface->m_oEmitter, this, (TGenericListener::t_Callback)OnUnk7CEvent, 0);
+    m_oKernelListener.Connect(&g_pKernel->m_oEmitter, this, (TGenericListener::t_Callback)OnUnk7CEvent, 0);
     m_iInitialised = 1;
     m_pInputDevices->Update(0.1f);
     TThread::Sleep(200);
@@ -473,12 +381,12 @@ void AApplication::Shutdown(TBOOL a_bUnk)
 
 TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    // Limits the frame time to m_unk80 (0.25 seconds).
+    // Limits the frame time (to 0.25 seconds).
     if (a_fDeltaTime > m_fMaxFrameTime)
         a_fDeltaTime = m_fMaxFrameTime;
     TLoadingCallback::ms_pInstance->RunCallback();
     TResetMonitor::ms_pSingleton->CheckReset(1);
-    m_fTotalTime = g_pKernelInterface->m_pScheduler->m_TotalTime;
+    m_fTotalTime = g_pKernel->m_pScheduler->m_TotalTime;
 
     if (TApplication::OnUpdate(a_fDeltaTime)) {
         if (!m_iFirstUpdateDone) {
@@ -490,9 +398,9 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
             }
         } else {
             if (AAssetStreaming::IsSingletonCreated())
-                AAssetStreaming::GetSingleton()->Update();
-            if (AModelManagerView::IsSingletonCreated())
-                AModelManagerView::GetSingleton()->Update();
+                AAssetStreaming::GetSingleton()->RunJobs();
+            if (AModelManager::IsSingletonCreated())
+                AModelManager::ms_pSingleton->UpdateLoading();
             if (m_pInputDevices)
                 m_pInputDevices->Update(a_fDeltaTime);
             if (m_pGUISystem)
@@ -510,9 +418,9 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                 if (m_pAnimatables)
                     m_pAnimatables->Update(a_fDeltaTime);
                 if (AMusicManager::IsSingletonCreated())
-                    AMusicManager::GetSingleton()->Update(a_fDeltaTime);
+                    AMusicManager::ms_pSingleton->Update(a_fDeltaTime);
                 if (m_pSoundManager)
-                    m_pSoundManager->Update(a_fDeltaTime);
+                    m_pSoundManager->OnUpdate(a_fDeltaTime);
                 if (m_pCameras)
                     m_pCameras->Update(a_fDeltaTime);
                 if (m_pVibrators)
@@ -524,12 +432,12 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                 if (m_pParticles)
                     m_pParticles->AddTime(a_fDeltaTime);
                 if (m_pMoviePlayer)
-                    m_pMoviePlayer->Update(a_fDeltaTime);
+                    m_pMoviePlayer->OnUpdate(a_fDeltaTime);
             } else {
                 AGameState *pUnk = m_pGameStates->GetCurrentState();
                 if (pUnk && pUnk->UpdatesWhilePaused()) {
-                    AMusicManager::GetSingleton()->Update(a_fDeltaTime);
-                    m_pSoundManager->Update(a_fDeltaTime);
+                    AMusicManager::ms_pSingleton->Update(a_fDeltaTime);
+                    m_pSoundManager->OnUpdate(a_fDeltaTime);
                     m_pGameStates->Update(a_fDeltaTime);
                     if (m_pVibrators)
                         m_pVibrators->UpdateVibrators(a_fDeltaTime);
@@ -554,8 +462,8 @@ TBOOL AApplication::OnDestroy()
         }
         m_oKernelListener.Disconnect();
         delete AMusicManager::ms_pSingleton;
-        if (AModelManagerView::ms_pSingleton)
-            AModelManagerView::ms_pSingleton->UnloadAll();
+        if (AModelManager::ms_pSingleton)
+            AModelManager::ms_pSingleton->UnloadAll();
         if (TRenderInterface::GetSingleton())
             TRenderInterface::GetSingleton()->FlushDyingResources();
         delete m_pDebugDisplay;
@@ -582,7 +490,7 @@ TBOOL AApplication::OnDestroy()
             m_pGUISystem = TNULL;
         }
         if (m_pSoundManager) {
-            m_pSoundManager->Shutdown();
+            m_pSoundManager->OnDestroy();
             delete m_pSoundManager;
             m_pSoundManager = TNULL;
         }
@@ -635,11 +543,11 @@ TBOOL AApplication::OnDestroy()
         }
         delete AJoinManager::ms_pSingleton;
         if (m_pMoviePlayer) {
-            m_pMoviePlayer->Shutdown();
+            m_pMoviePlayer->OnDestroy();
             delete m_pMoviePlayer;
             m_pMoviePlayer = TNULL;
         }
-        g_pKernelInterface->m_pScheduler->DestroyAllTasks();
+        g_pKernel->m_pScheduler->DestroyAllTasks();
         fn_7F2BA7F0();
         DestroyTGUIManager();
         if (m_pRenderer) {
@@ -657,7 +565,7 @@ TBOOL AApplication::OnDestroy()
         delete m_pProgress;
         m_pProgress = TNULL;
         UnloadEntityData();
-        UnloadTRB(&g_pBossDataTRB, &g_pBossData);
+        UnloadTRB(&g_pBossDataTRB, &g_pvBossData);
         FreeHudData();
         DestroyHitBlocks();
         CallbackAF8();
@@ -670,7 +578,7 @@ TBOOL AApplication::IsUnkReady()
 {
     m_pGameStates->Unk7F012120();
     bool bResult = true;
-    bResult &= m_pSoundManager->IsReady();
+    bResult &= m_pSoundManager->Reset();
     bResult &= m_pHudElements->IsReady();
     return bResult;
 }
@@ -696,11 +604,11 @@ void AApplication::SetUnk78(TINT a_iUnk)
 // Loads data\strpool.dat
 TBOOL AApplication::CreateUnk59C4()
 {
-    TPString8Pool *pUnk = new TPString8Pool("data\\strpool.dat", 0x400, 0, &g_oPoolAllocators, 0);
-    TStringPools::ms_pInstance->SetTPString8Pool(pUnk);
-    TPString16PoolView *pUnk2 = new TPString16PoolView(&g_oPoolAllocators);
-    TStringPools::ms_pInstance->SetTPString16Pool((TPString16Pool *)pUnk2);
-    pUnk->InitialiseStatic();
+    TPString8Pool *pPool8 = new TPString8Pool("data\\strpool.dat", 0x400, 0, &g_aPoolAllocators[0], 0);
+    TStringPools::ms_pInstance->SetTPString8Pool(pPool8);
+    TPString16Pool *pPool16 = new TPString16Pool(&g_aPoolAllocators[0]);
+    TStringPools::ms_pInstance->SetTPString16Pool(pPool16);
+    TPString8Static::InitialiseStatic(pPool8);
     return TTRUE;
 }
 
@@ -720,7 +628,7 @@ TBOOL AApplication::CallbackAB4()
 
 TBOOL AApplication::CallbackABC()
 {
-    if (fn_7F245788()) {
+    if (ALocaleManager::Create()) {
         T2Locale::ms_pSingleton->SetLanguage(0);
         return TTRUE;
     }
@@ -835,7 +743,7 @@ void AApplication::SetUnkD0Flag(TINT a_iEnable)
 TBOOL AApplication::GetUnkD0Flag()
 {
     ADebugDisplay *pUnk = m_pDebugDisplay;
-    return (pUnk && (!g_pfnIsVisible || g_pfnIsVisible(pUnk))) ? (pUnk->m_uiFlags & 1) : TFALSE;
+    return (pUnk && (!T2GUIElement::ms_pfnIsVisible || T2GUIElement::ms_pfnIsVisible(pUnk))) ? (pUnk->m_uiFlags & 1) : TFALSE;
 }
 
 // Prints the memory statistics of a memory block (the global block if TNULL).

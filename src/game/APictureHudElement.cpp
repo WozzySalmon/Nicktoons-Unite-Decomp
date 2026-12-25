@@ -24,6 +24,7 @@
 #include "game/T2GUIFont.h"
 #include "game/ACalamitous.h"
 #include "game/AFreeCamera.h"
+#include "game/AGameStateController.h"
 
 // The 1.0f the score-text width function reads by address.
 static const TFLOAT s_f_800466DC = 1.0f;

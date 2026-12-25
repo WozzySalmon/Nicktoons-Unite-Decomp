@@ -128,7 +128,7 @@ void ASSeqState::OnInsertion()
         m_pSequence->m_bEndsLevel = m_iClearsEnemies;
 
     m_fSavedFOV = ACameraController::ms_pSingleton->m_pCamera->m_oMatrix.m_fFOV;
-    m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(g_strDialogInputMap);
+    m_pInputMap = AInputMapManager::ms_pSingleton->FindMap(g_strDialogInputMap);
     m_fPlayTime = 0.0f;
     AEnemyManager::ms_pSingleton->SetAllFrozen(1);
     m_iJustInserted = 1;

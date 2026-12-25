@@ -56,6 +56,7 @@
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
 #include "game/A2GUIRenderer.h"
+#include "game/AGameStateController.h"
 
 // ---- AGUIFader: the base of the animated front-end elements ----
 
@@ -408,8 +409,8 @@ void AInGameHud::Update(TFLOAT a_fDeltaTime)
 TBOOL AInGameHud::IsFlyThroughPlaying()
 {
     AGameStateController *pStates = AGameStateController::ms_pSingleton;
-    if (pStates->m_pCurrentState) {
-        if (pStates->m_pCurrentState->IsA(&g_oFlyThroughStateClass) == TTRUE)
+    if (pStates->m_pPushedState) {
+        if (pStates->m_pPushedState->IsA(&g_oFlyThroughStateClass) == TTRUE)
             return TTRUE;
     } else if (pStates->GetCurrentState()->IsA(&g_oFlyThroughStateClass) == TTRUE) {
         return TTRUE;

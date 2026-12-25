@@ -56,13 +56,13 @@ void TTask::Activate(TBOOL a_bActivate)
     }
 }
 
-TBOOL TTask::Reset()
+bool TTask::Reset()
 {
     TTask *pNode = Child();
     TTask *pFirst = pNode;
-    TBOOL bResult = TTRUE;
+    bool bResult = true;
     while (pNode != TNULL) {
-        bResult = (bResult != TFALSE) & (pNode->Reset() != TFALSE);
+        bResult &= pNode->Reset();
         pNode = pNode->Next();
         if (pNode == pFirst)
             break;

@@ -53,13 +53,13 @@ public:
     // command entries: 0x10, 0x14 and 0x18).
     void JoinPlayer(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_iSlot, TINT a_iUnk18);
     // The character (APlayerEntity's 0x314) of the player on a controller, or 4.
-    TINT GetCharacterOfController(TINT a_iController);
+    TINT GetCharacterOfController(TInputDevice *a_pController);
     // The colour of a character (the table at 0x30C).
     TINT GetColour(TINT a_iCharacter);
     // Searches the four players for a position.
     TFLOAT GetClosestPlayerDistanceSq(const TVector4 &a_rcPos, TBOOL a_bActive);
-    // Returns the index of the controller in m_aiControllers (5 if absent).
-    TINT GetPlayerIndex(void *a_pController);
+    // Returns the index of the controller in m_apDevices (5 if absent).
+    TINT GetPlayerIndex(TInputDevice *a_pController);
     // Sets the controller of slot a_iIndex (and its two input words from the device).
     void SetController(TINT a_iIndex, TInputDevice *a_pDevice);
     // Moves player a_iFrom's device to player a_iTo (a sound when a_iTo
@@ -115,7 +115,7 @@ public:
     // A T2Array: indexing it with a variable computes the array's address
     // before the index (lwzx base, index), unlike a plain array.
     T2Array<APlayerEntity *, 4> m_apPlayers; // 0x4
-    T2Array<TINT, 4> m_aiControllers; // 0x14
+    T2Array<TInputDevice *, 4> m_apDevices; // 0x14: each player's controller
     // 0x24: per player, two words from AInputDeviceManager for its input device
     // (-1 for none; set by SetController).
     T2Array<AInputDeviceView, 4> m_aDevices;

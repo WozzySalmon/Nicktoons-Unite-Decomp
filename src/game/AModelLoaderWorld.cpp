@@ -20,6 +20,7 @@
 #include "game/AFXShader.h"
 #include "game/AFXMesh.h"
 #include "game/AFXShaderHAL.h"
+#include "toshi/TTextureResource.h"
 #include "game/AGUITextureFactory.h"
 #include "game/AMaterialLibraryManagerList.h"
 #include "game/ACollisionHitPool.h"
@@ -43,7 +44,7 @@ void AModelLoader::LoadWorldMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, 
     TINT iMesh = 0;
     AWorldShader *pShader = AWorldShader::ms_pSingleton;
     TINT iNumMeshes = a_pInfo->m_uiNumMeshes + a_pInfo->m_uiNumMeshes2;
-    TTextureFactoryHALView *pDefault = TTextureFactoryHALView::ms_pSingleton;
+    TTextureFactoryHAL *pDefault = TTextureFactoryHAL::ms_pSingleton;
     for (; iMesh < iNumMeshes; iMesh++) {
         TCHAR szName[0x80];
         TStringManager::String8Format(szName, 0x80, "W%dC%dM%d", 0, 0, iMesh);
@@ -55,7 +56,7 @@ void AModelLoader::LoadWorldMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, 
             pMaterial = pShader->CreateMaterial(0);
             static_cast<AWorldMaterial *>(pMaterial)->Create(0);
             pMaterial->SetFlags(1, 0);
-            pMaterial->m_pTextures[0] = reinterpret_cast<TTexture *>(pDefault->m_iDefaultTexture);
+            pMaterial->m_pTextures[0] = reinterpret_cast<TTexture *>(pDefault->m_pDefaultTexture);
             pMaterial->m_iNumTex = 1;
         }
         pMesh->m_pMaterial = pMaterial;

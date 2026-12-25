@@ -13,6 +13,7 @@
 #include "game/ASSeqState.h"
 #include "game/AVlad.h"
 #include "game/AVladSchedule.h"
+#include "game/AGameStateController.h"
 
 // The task lists, in the order they appear in .rodata. A pair is 8 bytes
 // (AAITask), as in ABikiniBottomRebelSchedule.

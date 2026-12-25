@@ -12,6 +12,7 @@
 #include "game/APlayerManager.h"
 #include "game/ASSeqController.h"
 #include "toshi/TPString8.h"
+#include "game/AGameStateController.h"
 
 extern TINT g_iDeathZonesOff;
 extern const TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");

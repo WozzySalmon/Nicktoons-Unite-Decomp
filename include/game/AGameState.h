@@ -96,7 +96,7 @@ public:
     AMessageBoxHudElement *m_pMessageBox;          // 0x38
     TFLOAT m_fMessageTime;                // 0x3C
     TINT m_iColourIndex;                  // 0x40
-    void *m_pInputMap;                    // 0x44
+    class AInputMap *m_pInputMap;                  // 0x44
     AGameState *m_pOwnerState;            // 0x48
     TINT m_iMessagePriority;              // 0x4C: -2000 when none
     TUINT8 m_bStateFlags;                      // 0x50

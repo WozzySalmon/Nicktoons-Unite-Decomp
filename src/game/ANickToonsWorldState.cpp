@@ -43,6 +43,7 @@
 #include "game/TLevelEntry.h"
 #include "game/ACameraController.h"
 #include "game/ACounterHudElement.h"
+#include "game/AGameStateController.h"
 
 
 // Other units' data and functions.
@@ -68,7 +69,7 @@ ANickToonsWorldState::ANickToonsWorldState()
       m_iActiveGoddards(0), m_fEndDelay(0.0f), m_iUpgradesShown(0), m_iScoresShown(0), m_iSavedHudFlags(0xC2), m_pLivesHud(TNULL), m_pScrew(TNULL)
 {
     m_iUnk124 = 5;
-    m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(g_strANickToonsIngameState);
+    m_pInputMap = AInputMapManager::ms_pSingleton->FindMap(g_strANickToonsIngameState);
     if (g_oTheApp.m_iSaveSlot == -1)
         g_oTheApp.m_iSaveSlot = 0;
 }
@@ -104,7 +105,7 @@ void ANickToonsWorldState::OnDeactivate()
 
     AGUISystem::ms_pSingleton->m_uiVisibleMask = 2;
     AVibrationManager::ms_pSingleton->Reset();
-    AGameState *pState = AGameStateController::ms_pSingleton->m_pCurrentState;
+    AGameState *pState = AGameStateController::ms_pSingleton->m_pPushedState;
     if (pState != TNULL) {
         // Leaving for anything but a fly-through (or the in-game menu in
         // kinds 7 and 8) clears the music value and pauses the "Music"
@@ -232,7 +233,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
         if (m_iScoresShown == 0) {
             AGameStateController::ms_pSingleton->GetCurrentState()->HideMessage();
             AInGameMainMenuState *pMenu = new AInGameMainMenuState(6);
-            pMenu->SetInputEvent(AInputDeviceManager::ms_pSingleton->GetFirstDevice());
+            pMenu->SetDevice(AInputDeviceManager::ms_pSingleton->GetFirstDevice());
             AGameStateController::ms_pSingleton->PushState(pMenu);
             m_iScoresShown = 1;
             return TTRUE;
@@ -336,7 +337,7 @@ TBOOL ANickToonsWorldState::ProcessInput(const TInputInterface::InputEvent *a_pI
 TBOOL ANickToonsWorldState::OpenPauseMenu(TInputDevice *a_pDevice)
 {
     AInGameMainMenuState *pMenu = new AInGameMainMenuState(1);
-    pMenu->SetInputEvent(a_pDevice);
+    pMenu->SetDevice(a_pDevice);
     AGameStateController::ms_pSingleton->PushState(pMenu);
     return TTRUE;
 }
@@ -351,7 +352,7 @@ TBOOL ANickToonsWorldState::OnAllPlayersDead(TInputDevice *a_pDevice)
             APlayerManager::ms_pSingleton->ReleaseAllButtons();
         AGameStateController::ms_pSingleton->GetCurrentState()->HideMessage();
         AInGameMainMenuState *pMenu = new AInGameMainMenuState(2);
-        pMenu->SetInputEvent(a_pDevice);
+        pMenu->SetDevice(a_pDevice);
         AGameStateController::ms_pSingleton->PushState(pMenu);
     }
     return TTRUE;
@@ -367,7 +368,7 @@ TBOOL ANickToonsWorldState::OnEscortFailed(TInputDevice *a_pDevice)
             APlayerManager::ms_pSingleton->ReleaseAllButtons();
         AGameStateController::ms_pSingleton->GetCurrentState()->HideMessage();
         AInGameMainMenuState *pMenu = new AInGameMainMenuState(4);
-        pMenu->SetInputEvent(a_pDevice);
+        pMenu->SetDevice(a_pDevice);
         AGameStateController::ms_pSingleton->PushState(pMenu);
     }
     return TTRUE;
@@ -383,7 +384,7 @@ TBOOL ANickToonsWorldState::OnOutOfLives(TInputDevice *a_pDevice)
             APlayerManager::ms_pSingleton->ReleaseAllButtons();
         AGameStateController::ms_pSingleton->GetCurrentState()->HideMessage();
         AInGameMainMenuState *pMenu = new AInGameMainMenuState(3);
-        pMenu->SetInputEvent(a_pDevice);
+        pMenu->SetDevice(a_pDevice);
         AGameStateController::ms_pSingleton->PushState(pMenu);
     }
     return TTRUE;

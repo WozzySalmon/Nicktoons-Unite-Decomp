@@ -8,8 +8,9 @@
 #include "game/AGoddardSaveState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/ASoundManager.h"
-#include "game/AInGameMainMenuStateView.h"
+#include "game/AInGameMainMenuState.h"
 #include "toshi/T2Locale.h"
+#include "game/AGameStateController.h"
 
 // The save/load menu object the third step opens (0xB0 bytes, vtable
 // 0x80044700). Its code is inline: only its destructor and Unk17 are out
@@ -46,7 +47,7 @@ public:
         }
 
         m_pScreen->SetStep(6);
-        AInGameMainMenuStateView *pState = new AInGameMainMenuStateView(0);
+        AInGameMainMenuState *pState = new AInGameMainMenuState(0);
         AGameStateController::ms_pSingleton->PushState(pState);
     }
 

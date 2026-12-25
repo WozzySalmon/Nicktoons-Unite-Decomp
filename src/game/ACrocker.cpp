@@ -50,6 +50,7 @@
 #include "game/AProjectileCrockerSpawnGrunt.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "toshi/TMath.h"
+#include "game/AGameStateController.h"
 
 // Functions of other units that the code calls but whose class is not known.
 class AHarvesterWalkBar;

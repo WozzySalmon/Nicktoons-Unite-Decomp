@@ -12,6 +12,7 @@
 #include "game/ALivesManager.h"
 #include "game/ATokenManager.h"
 #include "toshi/T2Locale.h"
+#include "game/AGameStateController.h"
 
 ASaveGameScreen::ASaveGameScreen(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory)
     : ASaveSlotScreen(a_pState, a_pMemory, TFALSE)

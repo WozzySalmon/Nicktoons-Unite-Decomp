@@ -15,6 +15,7 @@
 #include "game/ASkinMeshData.h"
 #include "game/AGUITextureFactory.h"
 #include "toshi/TSkeleton.h"
+#include "toshi/TRenderGCInterface.h"
 
 // The 0.2f the skin mesh's Render tests is a shared writable global in
 // .sdata (sda21), not a literal: .rodata would give a lis/lfs pair.
@@ -246,7 +247,7 @@ void ASkinMaterialHAL::PreRender()
         }
     }
     else {
-        pTexture = (TTexture *)TTextureFactoryHALView::ms_pSingleton->m_iDefaultTexture;
+        pTexture = (TTexture *)TTextureFactoryHAL::ms_pSingleton->m_pDefaultTexture;
     }
 
     if (bLit) {

@@ -81,7 +81,7 @@ public:
     void ScrollTo(TINT a_iSelected);
     void SelectItem(TINT a_iIndex);
     void ClearPlayer();
-    void SetPlayer(TINT a_iController);
+    void SetPlayer(TInputDevice *a_pController);
     void SetPanelColours(TINT a_iColourA, TINT a_iColourB);
     TINT GetCharacter();
     const TWCHAR *GetCharacterTitle();
@@ -109,7 +109,7 @@ public:
     TINT m_iHasPlayer;                 // 0x9C
     T2GUITextBox *m_pTokensText;        // 0xA0
     TString16 m_strTokensString;          // 0xA4
-    TINT m_iController;                 // 0xB0
+    TInputDevice *m_pController;                // 0xB0
     TINT m_iActive;                 // 0xB4
     TINT m_iFadeState;                 // 0xB8
     TFLOAT m_fFadeTime;               // 0xBC

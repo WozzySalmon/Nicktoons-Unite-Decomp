@@ -1,5 +1,6 @@
 // Unit 0x7F068444-0x7F069444: the collision object (ACollisionObject).
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "game/AAINetwork.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AApplication.h"

@@ -10,6 +10,7 @@
 #include "game/AControllerRemovedState.h"
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"
+#include "game/AGameStateController.h"
 
 // Other units' objects and functions, with only what this unit uses.
 
@@ -17,7 +18,6 @@
 void SetTransform(void *, TFLOAT, TFLOAT, TFLOAT) __asm__("SetTransform__12T2GUIElementfff");
 void FormatTags(void *, TINT, TINT) __asm__("FormatTags__FPUsii");
 void FormatTagsValue(void *, TINT, TINT, const PPropertyValue &) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
-void SetMenuInputEvent(void *, TINT) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
 
 // Data of the earlier source file of this unit (at addresses before this
 // file's "bad_alloc"); those bytes are still the original's.
@@ -92,9 +92,9 @@ void AControllerRemovedState::OnControllersBack()
 {
     if (m_iResumesOnReturn != 0) {
         AGameState::RemoveSelf();
-        AInGameMainMenuStateView *pUnk = new AInGameMainMenuStateView(1);
-        SetMenuInputEvent(pUnk, (TINT)AInputDeviceManager::ms_pSingleton->GetLastDevice());
-        g_oTheApp.m_pGameStates->PushState(pUnk);
+        AInGameMainMenuState *pMenu = new AInGameMainMenuState(1);
+        pMenu->SetDevice(AInputDeviceManager::ms_pSingleton->GetLastDevice());
+        g_oTheApp.m_pGameStates->PushState(pMenu);
     } else {
         AGameState::RemoveSelf();
     }

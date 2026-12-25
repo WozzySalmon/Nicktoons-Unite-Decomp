@@ -287,9 +287,9 @@ TBOOL AUpgradeListsPanel::MoveSelection(TINT a_iDirection, TINT a_iList)
                 return TFALSE;
             if (m_apLists[iTarget]->m_iHasPlayer == 1)
                 return TFALSE;
-            TINT iColour = m_apLists[a_iList]->m_iController;
+            TInputDevice *pController = m_apLists[a_iList]->m_pController;
             m_apLists[a_iList]->ClearPlayer();
-            m_apLists[iTarget]->SetPlayer(iColour);
+            m_apLists[iTarget]->SetPlayer(pController);
             return TTRUE;
         }
     }

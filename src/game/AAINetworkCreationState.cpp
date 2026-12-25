@@ -61,7 +61,7 @@ AAINetworkCreationState::AAINetworkCreationState()
       m_bBuildAll(TFALSE), m_bQuit(TFALSE)
 {
     ms_iNumInstances++;
-    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "ANetworkEditState"));
+    AInputMap *pInputMap = AInputMapManager::ms_pSingleton->FindMap(TPString8::Create(TStringPools::GetTPString8Pool(), "ANetworkEditState"));
     m_pInputMap = pInputMap;
     TUtil::MemClear(m_apButtons, sizeof(m_apButtons));
     m_pSelf = this;

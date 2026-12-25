@@ -14,6 +14,7 @@
 #include "game/AHudData.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TColor.h"
+#include "game/AGameStateController.h"
 
 ALevelSelectScreen::ALevelSelectScreen(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory)
     : AMainMenuScreen(a_pState, 4)

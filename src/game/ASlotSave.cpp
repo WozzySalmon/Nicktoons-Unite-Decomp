@@ -7,6 +7,7 @@
 #include "game/AGoddardSlotSelect.h"
 #include "toshi/TUtil.h"
 #include "toshi/TStringManager.h"
+#include "game/AGameStateController.h"
 
 ASlotSave::ASlotSave(AGoddardSaveState *a_pState, ASaveFile *a_pMemory)
     : SaveLoadSKU(a_pMemory, 1)

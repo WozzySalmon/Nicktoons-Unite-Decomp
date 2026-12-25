@@ -11,6 +11,7 @@
 #include "game/ASSeqState.h"
 #include "game/AFleabotBoss.h"
 #include "game/AFleabotBossSchedule.h"
+#include "game/AGameStateController.h"
 
 // The task lists, in the order they appear in the original's .rodata.
 extern const AAITask s_aMissileTasks[2] = {

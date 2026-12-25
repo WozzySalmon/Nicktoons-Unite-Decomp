@@ -25,6 +25,7 @@
 #include "game/ANTWorldMaterial.h"
 #include "game/AFXMaterial.h"
 #include "game/ALoadingScreenState.h"
+#include "toshi/TRenderGCInterface.h"
 
 // Data outside this unit.
 // The used entries of the TRB material table (the second word is unused here).
@@ -110,7 +111,7 @@ AModelLoader::AModelLoader()
         ASkinMaterial *pMaterial = ASkinShader::ms_pSingleton->CreateMaterial(0);
         pMaterial->Create(9);
         pMaterial->SetFlags(1, 0);
-        pMaterial->m_pTextures[0] = (TTexture *)(TUINT)TTextureFactoryHALView::ms_pSingleton->m_iDefaultTexture;
+        pMaterial->m_pTextures[0] = (TTexture *)TTextureFactoryHAL::ms_pSingleton->m_pDefaultTexture;
         pMaterial->m_iNumTex = 1;
         s_pDefaultMaterial = pMaterial;
     }
@@ -234,7 +235,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
                 pTex3 = pRef3->m_pTexture;
             }
             if (pTex == TNULL)
-                pTex = (TTexture *)TTextureFactoryHALView::ms_pSingleton->m_iDefaultTexture;
+                pTex = (TTexture *)TTextureFactoryHAL::ms_pSingleton->m_pDefaultTexture;
 
             TBOOL bAlpha = TFALSE;
             if (pTex->GetGXFormat() == 5 || pTex->GetGXFormat() == 6 ||

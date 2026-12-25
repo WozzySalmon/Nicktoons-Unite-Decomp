@@ -5,7 +5,6 @@
 #include "game/T2GUIElement.h"
 #include "game/APlayerManager.h"
 #include "game/AVibratorManager.h"
-#include "game/AInGameMainMenuStateView.h"
 #include "game/AGUIMessagePrompt.h"
 #include "game/AInGameMainMenuState.h"
 #include "game/APlayerEntity.h"

@@ -7,22 +7,9 @@
 #include "toshi/TString16.h"
 #include "game/AQuestionDialogState.h"
 #include "game/SaveLoadSKU.h"
+#include "game/AInputMapManager.h"
 
 class AGoddardSaveState;
-
-// The input-map manager (AApplication.cpp's AInputMapManagerView); GetInputMap takes
-// the pooled string by value (a pointer to the caller's TPString8).
-class AInputMapManagerView {
-public:
-    static AInputMapManagerView *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
-    void *GetInputMap(const TPString8 &a_rName) __asm__("FindMap__16AInputMapManagerRC9TPString8");
-    // Pushes and pops the input map around a game state.
-    void PushInputMap(void *a_pUnk) __asm__("PushInputMap__16AInputMapManagerP9AInputMap");
-    void PopInputMap() __asm__("PopInputMap__16AInputMapManager");
-    // AInputMapManager's string-to-ID lookups (OpenBarnyard).
-    TINT GetCommandCode(const TPString8 &a_rName) __asm__("GetCommandCode__16AInputMapManagerRC9TPString8");
-    TINT GetDoodadFromKey(const TPString8 &a_rName) __asm__("GetDoodadFromKey__16AInputMapManagerRC9TPString8");
-};
 
 // The slot list the save state pushes while it is saving (0xB4 bytes).
 class ASlotSave : public SaveLoadSKU {

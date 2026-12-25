@@ -33,6 +33,8 @@ public:
     TUINT8 *m_pUnk00; // 0x0
     class TTextureResourceHAL *m_pUnk04; // 0x4
     class TTextureResourceHAL *m_pDefaultTexture; // 0x8
+
+    static TTextureFactoryHAL *ms_pSingleton __asm__("g_pTextureFactory");
 };
 
 class TRenderCaptureGC {

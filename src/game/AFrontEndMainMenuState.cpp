@@ -19,6 +19,7 @@
 #include "game/AMusicManager.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/TLevelEntry.h"
+#include "game/AGameStateController.h"
 
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
@@ -46,7 +47,7 @@ AFrontEndMainMenuState::AFrontEndMainMenuState(TBOOL a_bUnk)
     m_fIdleTime = 0.0f;
     m_iStopsSounds = 1;
     AGameLoader::Unk7F00FCF4();
-    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
+    AInputMap *pInputMap = AInputMapManager::ms_pSingleton->FindMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 }
 

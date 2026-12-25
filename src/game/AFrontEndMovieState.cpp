@@ -14,6 +14,7 @@
 #include "game/AMoviePlayer.h"
 #include "game/ASoundManager.h"
 #include "game/AGameStateController.h"
+#include "game/AInputMapManager.h"
 
 // The classes AFrontEndMovieState uses, with only what it uses.
 
@@ -24,14 +25,6 @@ public:
     TBOOL m_bUnk50; // 0x50: TFALSE while a movie plays
 
     static ARenderer *ms_pSingleton __asm__("g_pRenderer");
-};
-
-// The input map manager (AApplication.cpp's AInputMapManagerView).
-class AInputMapManagerView {
-public:
-    void *GetInputMap(const TPString8 &a_rName) __asm__("FindMap__16AInputMapManagerRC9TPString8");
-
-    static AInputMapManagerView *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 };
 
 // The pictures and movies, in the order they are shown. One array: six
@@ -54,7 +47,7 @@ AFrontEndMovieState::AFrontEndMovieState()
     m_bSkip = TFALSE;
     m_fTimer = 5.0f;
     // Stored after the string is released: a local.
-    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "SplashStateMap"));
+    AInputMap *pInputMap = AInputMapManager::ms_pSingleton->FindMap(TPString8::Create(TStringPools::GetTPString8Pool(), "SplashStateMap"));
     m_pInputMap = pInputMap;
 }
 

@@ -49,7 +49,7 @@ APlayerManager::APlayerManager()
     m_aColours[3] = Unk7F211480Colour(pHud->m_aafPlayerColours[3][0], pHud->m_aafPlayerColours[3][1],
                                       pHud->m_aafPlayerColours[3][2], 1.0f);
     TUtil::MemSet(&m_apPlayers[0], 0, sizeof(m_apPlayers));
-    TUtil::MemSet(&m_aiControllers[0], 0, sizeof(m_aiControllers));
+    TUtil::MemSet(&m_apDevices[0], 0, sizeof(m_apDevices));
     TUtil::MemSet(&m_aDevices[0], 0, sizeof(m_aDevices));
     TUtil::MemSet(&m_aiUnk44[0], 0, sizeof(m_aiUnk44));
     TUtil::MemSet(&m_aiColourSlots[0], 0, sizeof(m_aiColourSlots));
@@ -67,7 +67,7 @@ APlayerManager::~APlayerManager()
         if (m_apPlayers[i]->IsPlayerControlled() == TTRUE) {
             TINT iCharacter = GetPlayer(i)->m_iCharacterId;
             TUINT8 uiSlot = FindUnk2DC(i);
-            ADeviceCommand oCommand = AInputDeviceManager::ms_pSingleton->GetCommandFor((TInputDevice *)m_aiControllers[i]);
+            ADeviceCommand oCommand = AInputDeviceManager::ms_pSingleton->GetCommandFor(m_apDevices[i]);
             AJoinManager::GetSingleton()->SetJoinedValues(&oCommand, i, iCharacter, uiSlot);
         }
     }
@@ -89,7 +89,7 @@ void APlayerManager::SetPlayers(APlayerEntity *a_pUnk0, APlayerEntity *a_pUnk1, 
 TBOOL APlayerManager::AssignDevice(TInputDevice *a_pDevice)
 {
     for (TINT i = 0; i < 4; i++) {
-        if (m_aiControllers[i] == (TINT)a_pDevice)
+        if (m_apDevices[i] == a_pDevice)
             return TFALSE;
     }
     for (TINT i = 0; i <= 3; i++) {
@@ -105,7 +105,7 @@ TBOOL APlayerManager::AssignDevice(TInputDevice *a_pDevice)
         m_apPlayers[i]->FindComponent<APlayerInputComponent>()->SetUnk64(0);
         m_aDevices[i].m_iSubPort = AInputDeviceManager::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
         m_aDevices[i].m_iPort = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
-        m_aiControllers[i] = (TINT)a_pDevice;
+        m_apDevices[i] = a_pDevice;
         m_oColourMarkers.SetFollowed(i, m_apPlayers[i], uiSlot);
         m_oColourMarkers.ShowFor(m_apPlayers[i], 1);
         return TTRUE;
@@ -125,7 +125,7 @@ void APlayerManager::JoinPlayer(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_
     m_aDevices[a_iPlayer].m_iSubPort = AInputDeviceManager::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
     m_aDevices[a_iPlayer].m_iPort = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
     m_aJoinOrder[a_iUnk18] = a_iPlayer;
-    m_aiControllers[a_iPlayer] = (TINT)a_pDevice;
+    m_apDevices[a_iPlayer] = a_pDevice;
     m_oColourMarkers.SetFollowed(a_iPlayer, m_apPlayers[a_iPlayer], a_iUnk18);
 }
 
@@ -133,7 +133,7 @@ void APlayerManager::OnDeviceRemoved(TInputDeviceController *a_pController)
 {
     TINT i = 0;
     do {
-        if (m_aiControllers[i] == (TINT)a_pController) {
+        if (m_apDevices[i] == a_pController) {
             ReleasePlayer(i);
             break;
         }
@@ -152,7 +152,7 @@ void APlayerManager::ReleasePlayer(TINT a_iIndex)
     m_apPlayers[a_iIndex]->SetCharacterId(4);
     m_aDevices[a_iIndex].m_iPort = -1;
     m_aDevices[a_iIndex].m_iSubPort = -1;
-    m_aiControllers[a_iIndex] = 0;
+    m_apDevices[a_iIndex] = TNULL;
     m_oColourMarkers.ClearSlot(a_iIndex);
     ReplaceUnk2DC(a_iIndex, 4);
 }
@@ -167,14 +167,14 @@ void APlayerManager::SetController(TINT a_iIndex, TInputDevice *a_pDevice)
             m_aDevices[a_iIndex].m_iSubPort = -1;
             m_aDevices[a_iIndex].m_iPort = -1;
         }
-        m_aiControllers[a_iIndex] = (TINT)a_pDevice;
+        m_apDevices[a_iIndex] = a_pDevice;
     }
 }
 
 void APlayerManager::ClearController(TINT a_iValue)
 {
     if (a_iValue != 5) {
-        m_aiControllers[a_iValue] = 0;
+        m_apDevices[a_iValue] = TNULL;
     }
 }
 
@@ -206,8 +206,8 @@ void APlayerManager::SwapPlayer(TINT a_iFrom, TINT a_iTo)
     TUINT8 uiSlot = FindUnk2DC(a_iFrom);
     m_apPlayers[a_iTo]->SetCharacterId(iCharacter);
     m_apPlayers[a_iTo]->SetHumanControlled(1);
-    m_aiControllers[a_iTo] = m_aiControllers[a_iFrom];
-    m_aiControllers[a_iFrom] = 0;
+    m_apDevices[a_iTo] = m_apDevices[a_iFrom];
+    m_apDevices[a_iFrom] = TNULL;
     m_aDevices[a_iTo].m_iPort = m_aDevices[a_iFrom].m_iPort;
     m_aDevices[a_iTo].m_iSubPort = m_aDevices[a_iFrom].m_iSubPort;
     m_aDevices[a_iFrom].m_iPort = -1;
@@ -249,7 +249,7 @@ TBOOL APlayerManager::ProcessInput(TINT a_iCommand, const TInputInterface::Input
 {
     TInputDevice *pSource = a_pEvent->m_pSource;
     for (TINT i = 0; i <= 3; i++) {
-        if (pSource == (TInputDevice *)m_aiControllers[i])
+        if (pSource == m_apDevices[i])
             return m_apPlayers[i]->FindComponent<APlayerInputComponent>()->HandleDoodad(
                 a_iCommand, const_cast<TInputInterface::InputEvent *>(a_pEvent));
     }
@@ -338,20 +338,20 @@ APlayerEntity *APlayerManager::GetLeastFollowedPlayer(TBOOL a_bActive, TINT *a_p
     return pFewest;
 }
 
-TINT APlayerManager::GetCharacterOfController(TINT a_iController)
+TINT APlayerManager::GetCharacterOfController(TInputDevice *a_pController)
 {
     for (TINT i = 0; i < 4; i++) {
-        if (m_aiControllers[i] == a_iController)
+        if (m_apDevices[i] == a_pController)
             return m_apPlayers[i]->m_iCharacterId;
     }
     return 4;
 }
 
-TINT APlayerManager::GetPlayerIndex(void *a_pController)
+TINT APlayerManager::GetPlayerIndex(TInputDevice *a_pController)
 {
     if (a_pController != TNULL) {
         for (TINT i = 0; i < 4; i++) {
-            if (m_aiControllers[i] == (TINT)a_pController)
+            if (m_apDevices[i] == a_pController)
                 return m_apPlayers[i]->m_iPlayerIndex;
         }
     }

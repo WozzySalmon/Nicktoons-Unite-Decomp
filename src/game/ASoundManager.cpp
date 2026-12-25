@@ -207,7 +207,7 @@ ASoundManager::~ASoundManager()
 
 // Stops every voice, drops all commands and streams, empties the music
 // sounds' samples and starts the clock again (OpenBarnyard's Reset).
-TBOOL ASoundManager::Reset()
+bool ASoundManager::Reset()
 {
     StopAllCues();
     for (T2DList<ASoundVoiceBuffer>::Iterator it = m_oCommandVoices.Begin(); it != m_oCommandVoices.End(); ++it)

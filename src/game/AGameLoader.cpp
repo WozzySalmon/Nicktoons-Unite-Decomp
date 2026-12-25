@@ -20,6 +20,7 @@
 #include "game/AWeaponManager.h"
 #include "game/ALevelPieceManager.h"
 #include "game/TLevelEntry.h"
+#include "game/AGameStateController.h"
 
 TDEFINE_CLASS_NORUNTIME(AGameLoader, TObject, 0x10000, 1);
 
@@ -95,7 +96,7 @@ void AGameLoader::EndLevel(TINT a_iLevel, TBOOL a_bUnk)
     while (pJobs->HasJobs())
         pJobs->RunJobs();
 
-    AModelManager *pModels = AModelManager::ms_pModelManager;
+    AModelManager *pModels = AModelManager::ms_pSingleton;
     while (pModels->UpdateLoading())
         ;
 

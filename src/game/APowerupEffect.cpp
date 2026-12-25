@@ -237,7 +237,7 @@ void APowerupEffect::Stop()
         if (m_aoModels[i]) {
             AModelInstance *pModel = m_aoModels[i].Get();
             m_aoModels[i] = (AModelInstance *)TNULL;
-            AModelManager::ms_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
     AGroundParticle *pEffect = &m_aoEffects[0];
@@ -273,7 +273,7 @@ void APowerupEffect::CreateOrbitModels(const TPString8 *a_pName, const TString8 
         m_apSystems[0] = TNULL;
     if (!a_rModel.IsEmpty()) {
         for (TINT i = 0; i < 3; i++) {
-            m_aoModels[i] = AModelManager::ms_pModelManager->CreateInstance(a_rModel);
+            m_aoModels[i] = AModelManager::ms_pSingleton->CreateInstance(a_rModel);
             m_aoModels[i]->SetVisible(1);
             m_aoModels[i]->SetBlendModeAlpha();
         }
@@ -324,7 +324,7 @@ void APowerupEffect::CreateEffects(const TPString8 *a_pName1, const TPString8 *a
         }
     }
     if (a_szModel != TNULL) {
-        m_aoModels[0] = AModelManager::ms_pModelManager->CreateInstance(TString8(a_szModel, 0));
+        m_aoModels[0] = AModelManager::ms_pSingleton->CreateInstance(TString8(a_szModel, 0));
         m_aoModels[0]->SetVisible(1);
         m_aoModels[0]->SetBlendModeAlpha();
     }

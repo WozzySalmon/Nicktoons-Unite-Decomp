@@ -20,6 +20,7 @@
 #include "game/ASoundManager.h"
 #include "game/AGameStateController.h"
 #include "game/AFrontEndMainMenuState.h"
+#include "game/AInputMapManager.h"
 
 // The classes AFrontEndPreLevelMovieState uses, with only what it uses.
 
@@ -30,14 +31,6 @@ public:
     TBOOL m_bUnk50; // 0x50: TFALSE while a movie plays
 
     static ARenderer *ms_pSingleton __asm__("g_pRenderer");
-};
-
-// The input map manager (AApplication.cpp's AInputMapManagerView).
-class AInputMapManagerView {
-public:
-    void *GetInputMap(const TPString8 &a_rName) __asm__("FindMap__16AInputMapManagerRC9TPString8");
-
-    static AInputMapManagerView *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 };
 
 // g_oTheApp (AApplication, include/game/AApplication.h), with only its
@@ -90,7 +83,7 @@ AFrontEndPreLevelMovieState::AFrontEndPreLevelMovieState(TBOOL a_bAskFirst)
         m_bAskFirst = TFALSE;
     m_pBackground = TNULL;
     // Stored after the string is released: a local.
-    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "SplashStateMap"));
+    AInputMap *pInputMap = AInputMapManager::ms_pSingleton->FindMap(TPString8::Create(TStringPools::GetTPString8Pool(), "SplashStateMap"));
     m_pInputMap = pInputMap;
 }
 

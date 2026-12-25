@@ -9,6 +9,7 @@
 #include "game/APlayerEntity.h"
 #include "game/AEntityParams.h"
 #include "toshi/TMemory.h"
+#include "game/AGameStateController.h"
 
 TDEFINE_CLASS(APropFlyThroughTrigger, APropTrigger, 0x10000, 16);
 

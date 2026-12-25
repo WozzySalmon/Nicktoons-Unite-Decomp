@@ -37,10 +37,10 @@ TBOOL AInputMap::LoadFromProperties(PProperties &a_rProperties)
         PProperty &rProperty = *it;
         PPropertyValueArray *pArray = rProperty.GetValue().GetArray();
         TPString8 name = rProperty.GetName().GetName();
-        TUINT uiCommand = AInputMapManagerView::ms_pSingleton->GetCommandCode(name);
+        TUINT uiCommand = AInputMapManager::ms_pSingleton->GetCommandCode(name);
         for (TINT i = 0; i < pArray->Size(); i++) {
             TPString8 key = pArray->GetValue(i)->GetTPString8();
-            TINT iDoodad = AInputMapManagerView::ms_pSingleton->GetDoodadFromKey(key);
+            TINT iDoodad = AInputMapManager::ms_pSingleton->GetDoodadFromKey(key);
             m_DoodadToCommandMap.Insert(iDoodad, uiCommand);
         }
     }

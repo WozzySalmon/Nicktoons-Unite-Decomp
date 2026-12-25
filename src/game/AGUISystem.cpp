@@ -21,45 +21,13 @@
 #include "game/AGUIRenderObject.h"
 #include "game/AGUIGameHudChange.h"
 #include "game/T2GUIElement.h"
+#include "game/AGameStateController.h"
+#include "game/AGUITextureFactory.h"
 
-// game/AGUITextureFactory.h, as far as it is used here: the header would add
-// TTextureFactory.h's two strings, which this unit's .rodata doesn't have.
-class AGUITextureFactory : public TGUITextureFactory {
-public:
-    AGUITextureFactory();
-    virtual ~AGUITextureFactory();
-
-    virtual TINT16 GetTextureID(const TPString8 &a_rcName);
-    virtual TINT16 FindTextureID(const TPString8 &a_rcName);
-    virtual const TPString8 &GetTextureName(TINT16 a_iID) const;
-    virtual TINT16 GetTextureWidth(TINT16 a_iID) const;
-    virtual TINT16 GetTextureHeight(TINT16 a_iID) const;
-    virtual TBOOL GetTextureFlag(TINT16 a_iID, TextureFlag a_eFlag) const;
-    virtual void SetTextureFlag(TINT16 a_iID, TextureFlag a_eFlag, TBOOL a_bValue);
-    virtual TINT16 GetFirstTextureID() const;
-    virtual TINT16 GetNextTextureID(TINT16 a_iID) const;
-    virtual TINT16 ReserveTextureID(const TPString8 &a_rcName);
-    virtual TBOOL IsTextureIDValid(TINT16 a_iID) const;
-    virtual TINT LoadTTexture(const TPString8 &a_rcName, TINT &a_rWidth, TINT &a_rHeight);
-
-    void SetPath(const TString8 &a_rPath) { m_oUnk14 = a_rPath; }
-
-    TUINT8 m_aUnk04[0x10]; // 0x4
-    TString8 m_oUnk14;     // 0x14
-    void *m_pUnk20;        // 0x20
-};
-
-// The game state manager (AApplication.h's AGameStateController): only what the
-// paint callback calls.
-class AGameStateController {
-public:
-    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
-
-    TINT m_unk00[0x60 / 4];
-    virtual ~AGameStateController();
-    virtual void Unk7F011778() __asm__("Unk21__20AGameStateController");
-};
+inline void AGUITextureFactory::SetPath(const TString8 &a_rPath)
+{
+    m_oBasePath = a_rPath;
+}
 
 // The top of a TStack's items (an instance in game/AApplication.cpp).
 void *TStack_Top(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
@@ -263,10 +231,10 @@ TBOOL AGUISystem::OnScreenPaint(void *a_pCaller, void *a_pOwner, void *a_pData)
         TINT iEvent = *(TINT *)a_pData;
         if (iEvent == 0) {
             if (AGameStateController::IsSingletonCreated())
-                AGameStateController::ms_pSingleton->Unk7F011778();
+                AGameStateController::ms_pSingleton->Unk21();
         } else if (iEvent == 1) {
             if (AGameStateController::IsSingletonCreated())
-                AGameStateController::ms_pSingleton->Unk7F011778();
+                AGameStateController::ms_pSingleton->Unk21();
         }
     }
     return TTRUE;

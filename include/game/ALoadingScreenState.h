@@ -22,14 +22,6 @@ class ALevelWorld;
 
 // The 0x568-byte world (ALevelWorld) is in game/ALevelWorld.h.
 
-// The state created from the class at ALoadingScreenState+0xB0: its
-// constructor leaves +0x58 clear, and OnUpdate puts the old world there.
-class ANextWorldStateView : public TObject {
-public:
-    TUINT8 m_aUnk04[0x54];
-    ALevelWorld *m_pOldWorld; // 0x58
-};
-
 
 // The texture record manager (AApplication.cpp's ATextureLibraryManager, 0x1C bytes).
 // TSingleton is its base (the empty base takes the first 4 bytes): the

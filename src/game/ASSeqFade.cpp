@@ -10,6 +10,7 @@
 #include "game/ASSeqFade.h"
 #include "game/AApplication.h"
 #include "game/AGameState.h"
+#include "game/AGameStateController.h"
 
 TDEFINE_CLASS(ASSeqFade, TObject, 0x10000, 4);
 

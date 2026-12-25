@@ -66,7 +66,7 @@ template <> AInputMap *&InputMapStack::Top();
 TDEFINE_CLASS(AInputMapManager, TObject, 0x10000, 4);
 
 // The singleton pointer is AInputMapManager::ms_pSingleton, which other units read under that
-// name (as AInputMapManagerView).
+// name (as AInputMapManager).
 template <> AInputMapManager *TSingleton<AInputMapManager>::ms_pSingleton = TNULL;
 
 // The controls file, read by ReadControlsData.

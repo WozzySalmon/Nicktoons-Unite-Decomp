@@ -1,6 +1,7 @@
 // Unit 0x7F03014C-0x7F0346FC: AGUIDisplayContext
 // (include/game/AGUIDisplayContext.h).
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "game/AGUIDisplayContext.h"
 #include "game/AGUITextureFactory.h"
 #include "game/ASpriteShader.h"

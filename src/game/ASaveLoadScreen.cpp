@@ -13,6 +13,7 @@
 #include "game/ALivesManager.h"
 #include "game/ATokenManager.h"
 #include "toshi/T2Locale.h"
+#include "game/AGameStateController.h"
 
 // The object the load entry opens (0xB4 bytes). When the base is done:
 // with result 1, the load screen if a slot holds a game (else the screen

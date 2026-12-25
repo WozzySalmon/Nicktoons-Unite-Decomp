@@ -15,6 +15,7 @@
 #include "game/AWalkerBehaviour.h"
 #include "game/AAINavigator.h"
 #include "game/ABossData.h"
+#include "game/AGameStateController.h"
 
 extern TPString8Static s_strAWalkerScheduleL1CS2;
 

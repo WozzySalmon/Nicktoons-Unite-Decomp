@@ -50,7 +50,7 @@ TBOOL AAnimatableObjectType::Load(TFile *a_pFile, const TCHAR *a_szName)
     if (pSymbol == TNULL)
         return TFALSE;
     PProperties oProps;
-    AModelManager *pModels = AModelManager::ms_pModelManager;
+    AModelManager *pModels = AModelManager::ms_pSingleton;
     if (((const TString8 *)m_strName)->Length() <= 0)
         m_strName = TPString8::Create(TStringPools::GetTPString8Pool(), a_szName, 0);
     if (PProperties::LoadFromSymbol(pSymbol, oProps)) {

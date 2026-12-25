@@ -18,7 +18,7 @@ AMainMenuDialogState::AMainMenuDialogState(TINT a_iText, TINT *a_pAnswer, TINT a
       m_pAnswer(a_pAnswer), m_iText(a_iText), m_pPanel(TNULL), m_bNoFirst(a_bNoFirst)
 {
 
-    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(
+    AInputMap *pInputMap = AInputMapManager::ms_pSingleton->FindMap(
         TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 
@@ -109,13 +109,13 @@ void AMainMenuDialogState::OnInsertion()
 
     m_pMenu->LayOut(-1, fOffset, fOffset, -1.0f, 50.0f);
 
-    AInputMapManagerView::ms_pSingleton->PushInputMap(m_pInputMap);
+    AInputMapManager::ms_pSingleton->PushInputMap(m_pInputMap);
     AButtonHintTexts oStyle;
     AButtonHintTexts *pStyle = &oStyle;
     GetMenuText(m_iStyle, pStyle);
     AButtonHintTexts oCopy = *pStyle;
     m_pMenu->SetScrollText(&oCopy);
-    AInputMapManagerView::ms_pSingleton->PopInputMap();
+    AInputMapManager::ms_pSingleton->PopInputMap();
 }
 
 void AMainMenuDialogState::OnRemoval()

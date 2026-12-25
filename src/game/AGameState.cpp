@@ -17,16 +17,9 @@
 #include "game/ALetterBoxHudElement.h"
 #include "game/AMessageBoxHudElement.h"
 #include "game/AGameStateController.h"
+#include "game/AInputMapManager.h"
 
 // The classes AGameState uses, with only what it uses.
-
-// The input map manager (AApplication.cpp's AInputMapManagerView).
-class AInputMapManagerView {
-public:
-    void PushInputMap(void *a_pInputMap) __asm__("PushInputMap__16AInputMapManagerP9AInputMap");
-    void PopInputMap() __asm__("PopInputMap__16AInputMapManager");
-    static AInputMapManagerView *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
-};
 
 TDEFINE_CLASS(AGameState, TObject, 0x10000, 4);
 
@@ -85,9 +78,9 @@ TBOOL AGameState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEv
     T2DList<AGameState>::Iterator it;
 
     for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it) {
-        AInputMapManagerView::ms_pSingleton->PushInputMap(it->m_pInputMap);
+        AInputMapManager::ms_pSingleton->PushInputMap(it->m_pInputMap);
         TBOOL bResult = it->ProcessCommand(a_iCommand, a_pInputEvent);
-        AInputMapManagerView::ms_pSingleton->PopInputMap();
+        AInputMapManager::ms_pSingleton->PopInputMap();
 
         if (bResult == TTRUE)
             return TTRUE;
@@ -145,7 +138,7 @@ TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
 
         for (TINT i = 0; i < 4; i++) {
             if (pPlayers->m_apPlayers[i]->IsPlayerControlled())
-                pState->AddController((TInputDeviceController *)pPlayers->m_aiControllers[i]);
+                pState->AddController((TInputDeviceController *)pPlayers->m_apDevices[i]);
         }
 
         AGameStateController::ms_pSingleton->PushState(pState);

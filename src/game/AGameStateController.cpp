@@ -181,7 +181,7 @@ TBOOL AGameStateController::ProcessInput(const TInputInterface::InputEvent *a_pE
     AGameState *pState = GetCurrentState();
     pState->OnInputEvent(a_pEvent);
 
-    g_pInputMapManager->PushInputMap((AInputMap *)pState->m_pInputMap);
+    g_pInputMapManager->PushInputMap(pState->m_pInputMap);
     g_pInputMapManager->GetEventCommands(a_pEvent, m_oCommands);
 
     for (TINT i = 0; i < m_oCommands.m_oCommands.Size(); i++) {

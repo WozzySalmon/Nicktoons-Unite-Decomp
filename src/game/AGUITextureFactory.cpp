@@ -8,6 +8,9 @@
 #include "game/AGUITextureFactory.h"
 #include "game/ALoadingScreenState.h"
 #include "toshi/TFile.h"
+#include "toshi/TRenderGCInterface.h"
+#include "game/ASpriteMaterial.h"
+#include "game/ASpriteShader.h"
 
 extern const TUINT8 g_acCharTypes[];
 
@@ -40,7 +43,7 @@ void AGUITextureFactory::Texture::Validate()
         m_pMaterial = TNULL;
     }
 
-    m_pMaterial = ASpriteShaderView::ms_pSingleton->Unk12(0);
+    m_pMaterial = (ASpriteMaterial *)ASpriteShader::ms_pSingleton->CreateMaterial(0);
     m_pMaterial->Create();
     m_pMaterial->SetBlendMode(1);
 
@@ -276,7 +279,7 @@ TINT AGUITextureFactory::LoadTTexture(const TPString8 &a_rcName, TINT &a_rWidth,
             delete[] pData;
         return result;
     }
-    return TTextureFactoryHALView::ms_pSingleton->m_iDefaultTexture;
+    return (TINT)TTextureFactoryHAL::ms_pSingleton->m_pDefaultTexture;
 }
 
 const TCHAR *ReadNumber(const TCHAR *a_szString, TINT *a_pOut)

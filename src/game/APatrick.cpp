@@ -12,6 +12,7 @@
 #include "game/AHudElementManager.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TPString8.h"
+#include "game/AGameStateController.h"
 
 TDEFINE_CLASS(APatrick, ASandy, 0x10000, 16);
 

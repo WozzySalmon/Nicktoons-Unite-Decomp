@@ -24,11 +24,11 @@ AWeaponUpgradeState::AWeaponUpgradeState()
     if (bCreated == TTRUE)
         APlayerManager::ms_pSingleton->ReleaseAllButtons();
 
-    AInputMapManagerView *pInput = AInputMapManagerView::ms_pSingleton;
-    void *pMap;
+    AInputMapManager *pInput = AInputMapManager::ms_pSingleton;
+    AInputMap *pMap;
     {
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "GoddardInterfaceMap");
-        pMap = pInput->GetInputMap(oName);
+        pMap = pInput->FindMap(oName);
     }
     m_pInputMap = pMap;
 }
@@ -65,7 +65,7 @@ TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
 void AWeaponUpgradeState::OnInsertion()
 {
     AGameState::OnInsertion();
-    AInputMapManagerView::ms_pSingleton->PushInputMap(m_pInputMap);
+    AInputMapManager::ms_pSingleton->PushInputMap(m_pInputMap);
 
     TFLOAT fWidth, fHeight;
     g_pT2GUI->m_pRootElement->GetDimensions(fWidth, fHeight);
@@ -95,7 +95,7 @@ void AWeaponUpgradeState::OnInsertion()
     if (AAnimatableObjectManager::IsSingletonCreated())
         AAnimatableObjectManager::ms_pSingleton->m_iPaused = 1;
 
-    AInputMapManagerView::ms_pSingleton->PopInputMap();
+    AInputMapManager::ms_pSingleton->PopInputMap();
     AWeaponManager::ms_pSingleton->SaveState();
 
     ATokenManager::ms_pSingleton->m_aiNew = ATokenManager::ms_pSingleton->m_aiOld;

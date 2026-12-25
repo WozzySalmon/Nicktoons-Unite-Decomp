@@ -10,6 +10,7 @@
 #include "game/AApplication.h"
 #include "game/ASSeqState.h"
 #include "toshi/TPString8Static.h"
+#include "game/AGameStateController.h"
 
 // The pooled name is this unit's own TPString8Static at 0x8012C318.
 // symbols.txt calls it s_strActorSandy after link_unit.py renames the label.

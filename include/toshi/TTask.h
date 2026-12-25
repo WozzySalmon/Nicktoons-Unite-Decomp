@@ -22,7 +22,7 @@ public:
     virtual ~TTask() = 0;
     virtual TBOOL Create();
     virtual TBOOL CreateFailed();
-    virtual TBOOL Reset();
+    virtual bool Reset();
     virtual TBOOL OnCreate();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnPreDestroy();

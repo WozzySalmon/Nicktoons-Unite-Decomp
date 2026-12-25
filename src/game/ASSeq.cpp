@@ -20,6 +20,7 @@
 #include "game/ALocaleEnumMap.h"
 #include "toshi/T2Locale.h"
 #include "game/ACamera.h"
+#include "game/AGameStateController.h"
 
 TDEFINE_CLASS(ASSeq, TObject, 0x10000, 4);
 

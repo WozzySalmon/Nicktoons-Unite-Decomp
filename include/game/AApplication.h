@@ -17,59 +17,16 @@
 class AApplication;
 class AGameState;
 
-// The classes called ...View declare only what this unit uses. A comment
-// "vtable at 0xNN" means GCC 2.95 puts the vtable pointer there, after the data.
+// A comment "vtable at 0xNN" means GCC 2.95 puts the vtable pointer there,
+// after the data.
 
 
 #include "game/ADebugDisplay.h" // at AApplication+0xD0
 #include "game/AGUISystem.h"   // at AApplication+0x5C
 
 class TPString8;
-class ASoundManagerViewBase { // vtable at 0, so the data is in the derived class
-public:
-    virtual void Unk1();
-    virtual void Unk2();
-    virtual ~ASoundManagerViewBase();
-    virtual TBOOL Init();
-    virtual void Unk5();
-    virtual bool IsReady();
-    virtual void Unk7();
-    virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void Unk9();
-    virtual void Shutdown();
-};
-class ASoundManagerStartView : public ASoundManagerViewBase { // 0xAAF60 bytes, at AApplication+0x48
-public:
-    ASoundManagerStartView() __asm__("__13ASoundManager");
-    void SetCategoryVolume(const TPString8 &a_rName, TFLOAT a_fUnk, TFLOAT a_fUnk2) __asm__("SetCategoryVolume__13ASoundManagerRC9TPString8ff");
-    void SetSpeakerMode(TINT a_iUnk) __asm__("SetSpeakerMode__13ASoundManageri");
-    void SetMasterVolume(TINT a_iUnk) __asm__("SetMasterVolume__13ASoundManageri");
-    TINT m_unk04[(0xAAF60 - 4) / 4];
-};
 
 class AGameState;
-class AGameStateController { // 0x64 bytes, at AApplication+0x58; vtable at 0x60
-public:
-    AGameStateController() __asm__("__20AGameStateController");
-    // The object at +4 is the current game state: callers of
-    // AGameStateController::GetCurrentState use it with AGameState's SetColourIndex
-    // (ASSeqFade).
-    AGameState *GetCurrentState();
-    TBOOL Init();
-    void Update(TFLOAT a_fDeltaTime);
-    void PushState(void *a_pUnk) __asm__("PushState__20AGameStateControllerP10AGameState");
-    void Unk7F012120();
-    void DestroyCurrentState();
-    void ProcessInput(const TInputInterface::InputEvent *a_pEvent);
-    TBOOL ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pEvent);
-    void Shutdown();
-    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
-
-    TINT m_unk00[0x5C / 4];
-    AGameState *m_pCurrentState; // 0x5C
-    virtual ~AGameStateController();
-};
 
 #include "game/AHudElementManager.h"
 #include "game/AVibratorManager.h"  // at AApplication+0x28
@@ -77,28 +34,13 @@ public:
 // The particle effect manager (0x160 bytes, at AApplication+0x30), in
 // AAnimationBreakpointParticles.h.
 class AParticleManager;
+class AInputMapManager;     // 0xFC bytes, at AApplication+0x3C
+class ASoundManager;         // 0xAAF60 bytes, at AApplication+0x48
+class ASoundBankLoader;      // 0x38 bytes, at AApplication+0x4C
+class AGameStateController;  // 0x64 bytes, at AApplication+0x58
+class AMoviePlayer;          // at AApplication+0x64 (an ABINKMoviePlayer)
 #include "game/ACameraManager.h"
-class AInputMapManagerStartViewBase { // vtable at 0, so the data is in the derived class
-public:
-    virtual void Unk1();
-    virtual void Unk2();
-    virtual ~AInputMapManagerStartViewBase();
-};
-class AInputMapManagerStartView : public AInputMapManagerStartViewBase { // 0xFC bytes, at AApplication+0x3C
-public:
-    AInputMapManagerStartView() __asm__("__16AInputMapManager");
-    TINT m_unk04[(0xFC - 4) / 4];
-};
 class AEntityHash; // 0x16030 bytes, at AApplication+0x44 (game/AEntityHash.h)
-class ASoundBankLoaderView { // 0x38 bytes, at AApplication+0x4C; vtable at 0x34
-public:
-    ASoundBankLoaderView() __asm__("__16ASoundBankLoader");
-    // AWeaponGhostFist reads the first eight words as floats.
-    TFLOAT m_fUnk00, m_fUnk04, m_fUnk08, m_fUnk0C;
-    TFLOAT m_fUnk10, m_fUnk14, m_fUnk18, m_fUnk1C;
-    TINT m_unk20[(0x34 - 0x20) / 4];
-    virtual ~ASoundBankLoaderView();
-};
 class AAnimatableObject;
 class AAnimatableObjectType;
 
@@ -139,29 +81,6 @@ public:
     TINT m_iPaused;            // 0x14, set from AApplication::SetUnk78
     TTRB *m_pDataTRB;           // 0x18
     Data *m_pData; // 0x1C, the TRB symbol "Main"
-};
-class AMoviePlayerView { // base of ABINKMoviePlayerView (constructor AMoviePlayer::AMoviePlayer); vtable at 0x20
-public:
-    TINT m_unk00[8];
-    virtual ~AMoviePlayerView();
-    virtual void Unk2();
-    virtual void Unk3();
-    virtual void Unk4();
-    virtual void Unk5();
-    virtual void Unk6();
-    virtual void Unk7();
-    virtual void Unk8();
-    virtual void Unk9();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Update(TFLOAT a_fDeltaTime);
-    virtual TBOOL Init();
-    virtual void Shutdown();
-};
-class ABINKMoviePlayerView : public AMoviePlayerView { // 0x180 bytes, at AApplication+0x64
-public:
-    static ABINKMoviePlayerView *Create() __asm__("Create__16ABINKMoviePlayer"); // New ABINKMoviePlayer (include/game/ABINKMoviePlayer.h)
-    TINT m_unk24[(0x180 - 0x24) / 4];
 };
 struct AGameSettings {
     TFLOAT m_fSoundVolume;  // 0x00
@@ -370,17 +289,17 @@ public:
     AParticleManager *m_pParticles;
     ACameraManager *m_pCameras;
     ARandom *m_pRandom;
-    AInputMapManagerStartView *m_pInputMaps;
+    AInputMapManager *m_pInputMaps;
     AModelManager *m_pModels;
     AEntityHash *m_pEntityHash;
-    ASoundManagerStartView *m_pSoundManager;
-    ASoundBankLoaderView *m_pSoundBankLoader;
+    ASoundManager *m_pSoundManager;
+    ASoundBankLoader *m_pSoundBankLoader;
     AAnimatableObjectManager *m_pAnimatables;
     AHudElementManager *m_pHudElements;
     AGameStateController *m_pGameStates;
     AGUISystem *m_pGUISystem;
     AInputDeviceManager *m_pInputDevices;
-    ABINKMoviePlayerView *m_pMoviePlayer;
+    AMoviePlayer *m_pMoviePlayer;
     ASaveFile *m_pSaveFile;
     AGameProgress *m_pProgress;
     TINT m_iSaveSlot;

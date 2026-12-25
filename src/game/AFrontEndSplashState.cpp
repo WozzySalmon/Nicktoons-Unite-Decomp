@@ -17,16 +17,10 @@
 #include "game/AApplication.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGUISystem.h"
+#include "game/AGameStateController.h"
+#include "game/AInputMapManager.h"
 
 // The classes AFrontEndSplashState uses, with only what it uses.
-
-// The input map manager (AApplication.cpp's AInputMapManagerView).
-class AInputMapManagerView {
-public:
-    void *GetInputMap(const TPString8 &a_rName) __asm__("FindMap__16AInputMapManagerRC9TPString8");
-
-    static AInputMapManagerView *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
-};
 
 TDEFINE_CLASS(AFrontEndSplashState, AFrontEndState, 0x10000, 4);
 
@@ -34,7 +28,7 @@ AFrontEndSplashState::AFrontEndSplashState()
     : m_pText(TNULL), m_iStep(0), m_fTimer(0.0f)
 {
     // Stored after the string is released: a local.
-    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "SplashStateMap"));
+    AInputMap *pInputMap = AInputMapManager::ms_pSingleton->FindMap(TPString8::Create(TStringPools::GetTPString8Pool(), "SplashStateMap"));
     m_pInputMap = pInputMap;
 }
 

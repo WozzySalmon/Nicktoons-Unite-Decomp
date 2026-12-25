@@ -9,6 +9,7 @@
 #include "game/AWeaponGhostFist.h"
 #include "game/ASoundManager.h"
 #include "toshi/TMath.h"
+#include "game/AGameStateController.h"
 
 // --- AUpgradeSavePanel ---
 

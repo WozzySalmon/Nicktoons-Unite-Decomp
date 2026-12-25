@@ -39,7 +39,6 @@ public:
     AModelManager();
     ~AModelManager();
 
-    static AModelManager *ms_pModelManager __asm__("g_pModelManager");
     // Finds a model by its name; the caller passes the result's slot in r3.
     // The loaded model with this name (TNULL: none).
     AModel *FindModel(const TString8 &a_rName);
@@ -65,6 +64,7 @@ public:
     TBOOL LoadModel(TFile *a_pFile, const TString8 &a_rName);
     static void DestroyMaterials();
 
+    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static AModelManager *ms_pSingleton __asm__("g_pModelManager");
 
     // A node of the two job lists: a list link, a model loader job and the

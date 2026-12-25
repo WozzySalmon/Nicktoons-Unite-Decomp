@@ -29,7 +29,7 @@ void ADropOutScreen::Open()
 {
     TINT iPlayer = 4;
     if (m_pDevice != TNULL && m_pDevice->IsA(&TInputDeviceController::ms_oClass))
-        iPlayer = APlayerManager::ms_pSingleton->GetCharacterOfController((TINT)m_pDevice);
+        iPlayer = APlayerManager::ms_pSingleton->GetCharacterOfController(m_pDevice);
     TINT iColour = -1;
     if (iPlayer == 4) {
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x154), TNULL, &m_pSelf, TNULL, -1.0f, -1.0f);

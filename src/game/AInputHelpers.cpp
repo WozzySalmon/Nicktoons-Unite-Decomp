@@ -90,7 +90,7 @@ void RumbleAllDevices()
 void RumblePlayer(TINT a_iController)
 {
     if (APlayerManager::IsSingletonCreated() == 1 && a_iController != 5) {
-        RumbleDevice(reinterpret_cast<TObject *>(APlayerManager::ms_pSingleton->m_aiControllers[a_iController]));
+        RumbleDevice(APlayerManager::ms_pSingleton->m_apDevices[a_iController]);
     }
 }
 

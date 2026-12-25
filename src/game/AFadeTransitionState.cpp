@@ -9,6 +9,7 @@
 #include "game/ALevelWorld.h"
 #include "game/ACameraController.h"
 #include "game/AApplication.h"
+#include "game/AGameStateController.h"
 
 TDEFINE_CLASS_NORUNTIME(AFadeTransitionState, ANTGameState, 0x10000, 1);
 

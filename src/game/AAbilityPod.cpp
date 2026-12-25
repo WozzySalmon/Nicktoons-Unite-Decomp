@@ -17,7 +17,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/AEntityParams.h"
-#include "game/AInGameMainMenuStateView.h"
+#include "game/AInGameMainMenuState.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AParticleBurst.h"
 #include "game/ALinearPair.h"
@@ -33,6 +33,8 @@
 #include "toshi/TRef.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
+#include "game/AGameStateController.h"
+#include "game/AInGameMessageScreen.h"
 
 extern TINT GetWeaponByName(const char *a_szName);
 extern void SetMenuInputEvent(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
@@ -308,15 +310,15 @@ void AAbilityPod::ShowPodMessage()
     if (m_pPlayer194 == TNULL || m_iHintID < 0)
         return;
 
-    AInGameMainMenuStateView *pState = new AInGameMainMenuStateView(7);
-    pState->SetMenuInputEvent(APlayerManager::ms_pSingleton->m_aiControllers[m_pPlayer194->m_iPlayerIndex]);
+    AInGameMainMenuState *pState = new AInGameMainMenuState(7);
+    pState->SetDevice(APlayerManager::ms_pSingleton->m_apDevices[m_pPlayer194->m_iPlayerIndex]);
     AGameStateController::ms_pSingleton->PushState(pState);
 
-    AInGameMessageScreenView *pUnk5C = pState->m_pMessageScreen;
+    AInGameHintScreen *pScreen = (AInGameHintScreen *)pState->m_pMenu;
     const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(m_iHintID);
 
     AAbilityPodHints::Iterator it = m_oHints.FindKey(m_iAbility);
-    pUnk5C->ShowMessageWithHint(pText, it->m_Value);
+    pScreen->ShowMessageWithHint(pText, it->m_Value);
 }
 
 void AAbilityPod::ProcessParams(AEntityParams *a_pProperties)

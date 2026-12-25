@@ -8,6 +8,7 @@
 #include "toshi/TRenderName.h"
 #include "game/AFlyThroughState.h"
 #include "game/APropFlyThroughTrigger.h"
+#include "game/AGameStateController.h"
 
 
 // The input map's name: a pooled string in another unit's .sbss.
@@ -43,7 +44,7 @@ void AFlyThroughState::OnInsertion()
     m_oFlyThrough.m_fInputDelay = 0.5f;
     m_HUDParams.SetFlags(0x20);
     AHudElementManager::ms_pSingleton->AddMessageBox(&m_Hud);
-    m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(g_strANickToonsIngameState);
+    m_pInputMap = AInputMapManager::ms_pSingleton->FindMap(g_strANickToonsIngameState);
     AEnemyManager::ms_pSingleton->SetAllFrozen(1);
 
     for (TINT i = 0; i < 4; i++)

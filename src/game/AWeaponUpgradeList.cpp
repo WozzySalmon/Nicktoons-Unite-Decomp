@@ -13,6 +13,7 @@
 #include "game/AWeaponGhostFist.h"
 #include "game/ASoundManager.h"
 #include "toshi/TMath.h"
+#include "game/AGameStateController.h"
 
 extern TCHAR g_apszFrameStyle[];
 
@@ -63,7 +64,7 @@ AWeaponUpgradeList::AWeaponUpgradeList(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk
     : m_ppItems(TNULL), m_iCount(0), m_iColourA(a_iUnk5C), m_iColourB(a_iUnk60), m_fWidth(a_fWidth),
       m_fHeight(a_fHeight), m_iAnchor(a_iUnk6C), m_iPivot(a_iUnk70), m_pFrame(TNULL), m_pHolder(TNULL),
       m_pHeader(TNULL), m_pItemHolder(TNULL), m_pCharacterPicture(TNULL), m_pTitleText(TNULL), m_pHintText(TNULL),
-      m_pCursorText(TNULL), m_iHasPlayer(0), m_pTokensText(TNULL), m_iController(0), m_iActive(0), m_iFadeState(0),
+      m_pCursorText(TNULL), m_iHasPlayer(0), m_pTokensText(TNULL), m_pController(TNULL), m_iActive(0), m_iFadeState(0),
       m_fFadeTime(0.0f), m_fAlpha(0.0f), m_iSelected(0)
 {
     for (TINT i = 1; i >= 0; i--)
@@ -133,12 +134,12 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
         iColourA = g_uiPanelIdleColour;
         iColourB = g_uiPanelIdleBackColour;
         m_iHasPlayer = 0;
-        m_iController = 0;
+        m_pController = TNULL;
     } else {
         // A second pointer to the manager (reusing pPlayers gives the
         // array address its own register).
         APlayerManager *pManager = APlayerManager::ms_pSingleton;
-        m_iController = pManager->m_aiControllers[GetPlayerIndex()];
+        m_pController = pManager->m_apDevices[GetPlayerIndex()];
         iColourB = APlayerManager::ms_pSingleton->GetColour(iCharacter);
         m_iActive = 1;
         m_iHasPlayer = 1;
@@ -503,8 +504,8 @@ void AWeaponUpgradeList::SelectItem(TINT a_iIndex)
 
 TBOOL AWeaponUpgradeList::IsOwner(const TInputInterface::InputEvent *a_pEvent)
 {
-    TINT iSource = (TINT)a_pEvent->m_pSource;
-    return m_iController == iSource;
+    TInputDevice *pSource = a_pEvent->m_pSource;
+    return m_pController == pSource;
 }
 
 TBOOL AWeaponUpgradeList::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
@@ -600,7 +601,7 @@ void AWeaponUpgradeList::ClearPlayer()
     m_pFrame->SetColourA(g_uiPanelIdleColour);
     m_pFrame->SetColourB(g_uiPanelIdleBackColour);
     m_ppItems[m_iSelected]->SetSelected(TFALSE, 0);
-    m_iController = 0;
+    m_pController = TNULL;
     m_iActive = 0;
     m_iHasPlayer = 2;
     for (TINT i = 0; i < m_iCount; i++) {
@@ -609,13 +610,13 @@ void AWeaponUpgradeList::ClearPlayer()
     }
 }
 
-void AWeaponUpgradeList::SetPlayer(TINT a_iController)
+void AWeaponUpgradeList::SetPlayer(TInputDevice *a_pController)
 {
     APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
-    m_iController = a_iController;
+    m_pController = a_pController;
     m_iActive = 1;
     m_iHasPlayer = 1;
-    TINT iCharacter = pPlayers->GetCharacterOfController(a_iController);
+    TINT iCharacter = pPlayers->GetCharacterOfController(a_pController);
     m_pFrame->SetColourA(m_iColourA);
     m_pFrame->SetColourB(pPlayers->GetColour(iCharacter));
     m_iSelected = 0;
@@ -639,8 +640,8 @@ void AWeaponUpgradeList::SetPanelColours(TINT a_iColourA, TINT a_iColourB)
 
 TINT AWeaponUpgradeList::GetCharacter()
 {
-    if (m_iController != 0)
-        return APlayerManager::ms_pSingleton->GetCharacterOfController(m_iController);
+    if (m_pController != TNULL)
+        return APlayerManager::ms_pSingleton->GetCharacterOfController(m_pController);
     return 4;
 }
 
@@ -851,7 +852,7 @@ TBOOL AWeaponUpgradeItem::AddUpgradeTokens(TINT a_iAmount)
                 pManager5->SetLevel(m_pList->GetPlayerIndex(), m_iWeapon, m_iLevel);
                 m_iLevel = m_iLevel + 1;
                 ASoundManager::ms_pSingleton->PlayCue(0xAA);
-                TInputDevice *pDevice = (TInputDevice *)m_pList->m_iController;
+                TInputDevice *pDevice = m_pList->m_pController;
                 if (pDevice)
                     pDevice->StopAllRepeats();
             }

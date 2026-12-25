@@ -378,7 +378,7 @@ public:
 
     ASoundManager();
     virtual ~ASoundManager();
-    virtual TBOOL Reset();
+    virtual bool Reset();
     virtual TBOOL OnCreate();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnDestroy();

@@ -70,7 +70,7 @@ void APlayerInputComponent::OnVisibilityChanged(TBOOL a_bVisible)
 void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
 {
     if (!((TInputDevice *)APlayerManager::ms_pSingleton
-              ->m_aiControllers[(TINT)((APlayerEntity *)m_pOwner)->m_iPlayerIndex])
+              ->m_apDevices[(TINT)((APlayerEntity *)m_pOwner)->m_iPlayerIndex])
              ->IsEnabled())
         ReleaseAllButtons();
 

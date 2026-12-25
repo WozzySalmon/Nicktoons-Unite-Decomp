@@ -37,6 +37,7 @@
 #include "game/AVibratorManager.h"
 #include "game/AControllerRemovedState.h"
 #include "toshi/TColor.h"
+#include "game/AGameStateController.h"
 
 // --- AOptionsSave and the options screen AInGameOptionsScreen ---
 

@@ -45,7 +45,7 @@ AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind)
     m_pPulse = TNULL;
     m_fFadeDelay = 0.0f;
     m_fPulseAngle = 0.0f;
-    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
+    AInputMap *pInputMap = AInputMapManager::ms_pSingleton->FindMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -54,7 +54,7 @@ AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind, TUnk7F1CA0A4Command a_o
       m_iKind(a_iKind), m_oCommand(a_oCommand), m_iBackgroundMade(0), m_iFadingIn(0), m_fFadeDelay(0.0f),
       m_pMetalBackground(TNULL), m_pPulse(TNULL), m_fPulseAngle(0.0f)
 {
-    void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
+    AInputMap *pInputMap = AInputMapManager::ms_pSingleton->FindMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -266,9 +266,9 @@ void AInGameMainMenuState::QuitToFrontEnd()
     AGameLoader::EndLevel(0x12, 0);
 }
 
-void AInGameMainMenuState::SetInputEvent(void *a_pInputEvent)
+void AInGameMainMenuState::SetDevice(TInputDevice *a_pDevice)
 {
-    m_pDevice = static_cast<TInputDevice *>(a_pInputEvent);
+    m_pDevice = a_pDevice;
 }
 
 void AInGameMainMenuState::StartBackgroundFade(TINT a_iFadeIn)

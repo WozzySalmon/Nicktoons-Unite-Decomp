@@ -9,6 +9,7 @@
 #include "game/AAlarmLight.h"
 #include "game/AApplication.h"
 #include "game/AGameState.h"
+#include "game/AGameStateController.h"
 
 TDEFINE_CLASS(AAlarmLight, ANTWorldEntity, 0x10000, 16);
 

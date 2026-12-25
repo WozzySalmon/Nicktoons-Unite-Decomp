@@ -7,6 +7,7 @@
 #include "game/AApplication.h"
 #include "game/AGameState.h"
 #include "game/AHudElementManager.h"
+#include "game/AGameStateController.h"
 
 AHudElementManager::AHudElementManager() {}
 

@@ -1,5 +1,6 @@
 // Unit 0x7F0603E0-0x7F060754: AModelLoader's model file reading.
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TRenderInterface.h"
 #include "game/AModelManager.h"

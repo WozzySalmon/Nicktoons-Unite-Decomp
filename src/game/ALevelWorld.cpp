@@ -1,5 +1,6 @@
 // Unit 0x7F06A114-0x7F06D3C0: the world that loads a level (ALevelWorld, g_pLevelWorld).
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "game/AAINetwork.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AApplication.h"

@@ -3,6 +3,7 @@
 #pragma implementation "AParticleSettingsNode.h"
 #include "game/ASysShader.h"
 #include "game/ASysMaterial.h"
+#include "toshi/TTextureResource.h"
 #include "game/AGUITextureFactory.h"
 #include "game/ALoadingScreenState.h"
 #include "toshi/TTRB.h"
@@ -28,6 +29,7 @@
 #include "game/AApplication.h"
 #include "game/AParticleSystemTypes.h"
 #include "game/AGenericParticles.h"
+#include "toshi/TRenderGCInterface.h"
 
 // ---- The particle effect manager (AParticleManager) ----
 
@@ -344,11 +346,11 @@ ATextureLibrary *AParticleManager::CreateTextureMaterial(ASysMaterial **a_ppMate
     TString8 oName;
     oName.Format("%s.tga", a_szName);
     ATextureLibrary *pTexture = ATextureLibraryManager::ms_pSingleton->FindTexture((const TCHAR *)oName);
-    TINT iTexture = (TINT)pTexture->m_pTexture;
-    if (iTexture == 0)
-        iTexture = TTextureFactoryHALView::ms_pSingleton->m_iDefaultTexture;
+    TTexture *pUsed = (TTexture *)pTexture->m_pTexture;
+    if (pUsed == TNULL)
+        pUsed = (TTexture *)TTextureFactoryHAL::ms_pSingleton->m_pDefaultTexture;
     (*a_ppMaterial)->m_iNumTex = 1;
-    (*a_ppMaterial)->m_pTextures[0] = (TTexture *)iTexture;
+    (*a_ppMaterial)->m_pTextures[0] = pUsed;
     if (pTexture)
         pTexture->m_iUseCount++;
     return pTexture;

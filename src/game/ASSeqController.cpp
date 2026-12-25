@@ -23,6 +23,7 @@
 #include "game/APropPortal.h"
 #include "game/AActorFlyingDutchmanShip.h"
 #include "game/AActorHarvesterSuck.h"
+#include "game/AGameStateController.h"
 
 // Strings owned by this unit.
 const TCHAR s_strASSeqControllerIni[] = "Data/Common/Actors.ini";

@@ -13,7 +13,7 @@
 #include "game/APlayerEntity.h"
 #include "game/ATriggerCounter.h"
 #include "game/AEntityParams.h"
-#include "game/AInGameMainMenuStateView.h"
+#include "game/AInGameMainMenuState.h"
 #include "game/AHudData.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/ANTEntityManager.h"
@@ -22,6 +22,8 @@
 #include "game/ALocaleEnumMap.h"
 #include "toshi/T2Locale.h"
 #include "game/AApplication.h"
+#include "game/AGameStateController.h"
+#include "game/AInGameMessageScreen.h"
 
 // The two pooled animation names are this unit's own TPString8Statics at
 // 0x8012C354 and 0x8012C360.
@@ -267,12 +269,12 @@ void AActorTokenMiniGame::ShowDialog(TINT a_iString, TINT a_iUnk)
         return;
 
     m_iDialogActive = 0;
-    AInGameMainMenuStateView *pState = new AInGameMainMenuStateView(8);
+    AInGameMainMenuState *pState = new AInGameMainMenuState(8);
     AGameStateController::ms_pSingleton->PushState(pState);
-    AInGameMessageScreenView *pUnk5C = pState->m_pMessageScreen;
+    AInGameCharacterScreen *pScreen = (AInGameCharacterScreen *)pState->m_pMenu;
     TWCHAR *pText = T2Locale::ms_pSingleton->GetString(a_iString);
-    TINT iUnk = a_iUnk == 1 ? GetPortrait() : 0;
-    pUnk5C->ShowCharacterMessage(pText, iUnk);
+    TINT iPortrait = a_iUnk == 1 ? GetPortrait() : 0;
+    pScreen->ShowCharacterMessage(pText, iPortrait);
 }
 
 void AActorTokenMiniGame::SetTalkingPlayer(TObject *a_pObject)

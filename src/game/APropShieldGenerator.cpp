@@ -47,32 +47,32 @@ APropShieldGenerator::~APropShieldGenerator()
     if (m_pFxModel) {
         AModelInstance *pModel = m_pFxModel.Get();
         m_pFxModel = TNULL;
-        AModelManager::ms_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 
     if (m_pAddModel) {
         AModelInstance *pModel = m_pAddModel.Get();
         m_pAddModel = TNULL;
-        AModelManager::ms_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 
     if (m_pGlowModel) {
         AModelInstance *pModel = m_pGlowModel.Get();
         m_pGlowModel = TNULL;
-        AModelManager::ms_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 
     if (m_pPulseModel) {
         AModelInstance *pModel = m_pPulseModel.Get();
         m_pPulseModel = TNULL;
-        AModelManager::ms_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 
     for (TINT i = 0; i < 2; i++) {
         if (m_apShieldModels[i]) {
             AModelInstance *pModel = m_apShieldModels[i].Get();
             m_apShieldModels[i] = TNULL;
-            AModelManager::ms_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
 
@@ -119,21 +119,21 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
     SetVisible(1);
 
     if (!m_pFxModel) {
-        m_pFxModel = AModelManager::ms_pModelManager->CreateInstance(strFx);
+        m_pFxModel = AModelManager::ms_pSingleton->CreateInstance(strFx);
         m_pFxModel->SetBlendModeAlpha();
         m_pFxModel->SetVisible(1);
         m_pFxModel->SetMatrix(TMatrix44::IDENTITY);
         m_pFxModel->SetUVWrap(0, 0);
     }
     if (!m_pAddModel) {
-        m_pAddModel = AModelManager::ms_pModelManager->CreateInstance(strAdd);
+        m_pAddModel = AModelManager::ms_pSingleton->CreateInstance(strAdd);
         m_pAddModel->SetBlendModeAlpha();
         m_pAddModel->SetVisible(1);
         m_pAddModel->SetMatrix(TMatrix44::IDENTITY);
         m_pAddModel->SetUVWrap(0, 0);
     }
     if (!m_pGlowModel) {
-        m_pGlowModel = AModelManager::ms_pModelManager->CreateInstance(strGlow);
+        m_pGlowModel = AModelManager::ms_pSingleton->CreateInstance(strGlow);
         m_pGlowModel->SetBlendModeAlpha();
         m_pGlowModel->SetVisible(1);
         m_pGlowModel->SetMatrix(TMatrix44::IDENTITY);
@@ -141,14 +141,14 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
         m_pGlowModel->SetBillboardUp(TVector4::VEC_NEGY);
     }
     if (!m_pPulseModel) {
-        m_pPulseModel = AModelManager::ms_pModelManager->CreateInstance(strPulse);
+        m_pPulseModel = AModelManager::ms_pSingleton->CreateInstance(strPulse);
         m_pPulseModel->SetBlendModeAlpha();
         m_pPulseModel->SetVisible(1);
         m_pPulseModel->SetMatrix(TMatrix44::IDENTITY);
     }
     for (TINT i = 0; i < 2; i++) {
         if (!m_apShieldModels[i]) {
-            m_apShieldModels[i] = AModelManager::ms_pModelManager->CreateInstance(strPulseAdd);
+            m_apShieldModels[i] = AModelManager::ms_pSingleton->CreateInstance(strPulseAdd);
             m_apShieldModels[i]->SetBlendModeAlpha();
             m_apShieldModels[i]->SetVisible(1);
             m_apShieldModels[i]->SetMatrix(TMatrix44::IDENTITY);

@@ -2,14 +2,13 @@
 #define GAME_AGUITEXTUREFACTORY_H
 
 #include "toshi/TGUITextureFactory.h"
-#include "game/ASpriteMaterial.h"
 #include "toshi/TPString8.h"
-#include "toshi/TTextureResource.h"
 #include "toshi/TArray.h"
 #include "toshi/TRefCounted.h"
 
-class ATextureLibrary;
-class TTexture;
+class ASpriteMaterial;
+class ASpriteTexture;
+class AGUIDisplayContext;
 
 class ATextureLibrary : public TRefCounted {
 public:
@@ -20,32 +19,6 @@ public:
     // TRef calls Delete when the count reaches zero; AT2TextureNode::Release is the
     // original's release of this object.
     void Delete() __asm__("Release__14AT2TextureNode");
-};
-
-class TTextureFactoryHALView {
-public:
-    TUINT8 m_aUnk00[8]; // 0x0
-    TINT m_iDefaultTexture; // 0x8: default texture
-
-    static TTextureFactoryHALView *ms_pSingleton __asm__("g_pTextureFactory");
-};
-
-class ASpriteShaderView {
-public:
-    virtual void Unk00(); // slot 1
-    virtual void Unk01(); // slot 2
-    virtual void Unk02(); // slot 3
-    virtual void Unk03(); // slot 4
-    virtual void Unk04(); // slot 5
-    virtual void Unk05(); // slot 6
-    virtual void Unk06(); // slot 7
-    virtual void Unk07(); // slot 8
-    virtual void Unk08(); // slot 9
-    virtual void Unk09(); // slot 10
-    virtual void Unk10(); // slot 11
-    virtual ASpriteMaterial *Unk12(TINT); // slot 13
-
-    static ASpriteShaderView *ms_pSingleton __asm__("_t10TSingleton1Z13ASpriteShader.ms_pSingleton");
 };
 
 // The GUI's texture factory (0x24 bytes), in src/game/AGUITextureFactory.cpp.
@@ -100,6 +73,9 @@ public:
     Texture *GetTexture(TINT16 a_iID) const;
     TINT16 AllocatedTextureID();
     TBOOL IsAlphaBinary(const TUINT8 *a_pData, TINT a_iUnk, TINT a_iRows, TINT a_iColumns, TINT a_iStride);
+
+    // Inline, defined in game/AGUISystem.cpp, the only caller.
+    void SetPath(const TString8 &a_rPath);
 
     TArray<Texture *> m_oTextures; // 0x4
     TString8 m_oBasePath;             // 0x14
