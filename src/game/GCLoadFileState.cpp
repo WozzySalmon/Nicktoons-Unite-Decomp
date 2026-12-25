@@ -8,15 +8,11 @@
 #include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TStringManager.h"
+#include "dolphin/card.h"
 
 extern "C" {
 // The memory-card library (Nintendo's SDK): read the result of the last
 // call, a file's status, open a file by number, read it, and close it.
-TINT fn_80031DF8(TINT a_iChannel);
-TINT fn_80035C40(TINT a_iChannel, TINT a_iFileNo, CARDStat *a_pStat);
-TINT fn_80034B4C(TINT a_iChannel, TINT a_iFileNo, CARDFileInfo *a_pFile);
-TINT fn_80035400(CARDFileInfo *a_pFile, void *a_pBuffer, TINT a_iLength, TINT a_iOffset, void *a_pCallback);
-TINT fn_80034D6C(CARDFileInfo *a_pFile);
 }
 
 // game/SaveLoad.cpp.
@@ -48,7 +44,7 @@ GCSaveLoadState *GCLoadFileState::RunStep(TFLOAT a_fDeltaTime)
     switch (m_iStep) {
     case 0: {
         CARDStat oStat;
-        m_pSKU->m_iUnmountResult = fn_80035C40(0, m_pSKU->m_iFileNumber, &oStat);
+        m_pSKU->m_iUnmountResult = CARDGetStatus(0, m_pSKU->m_iFileNumber, &oStat);
         if (m_pSKU->m_iUnmountResult != 0) {
             m_iStep = 2;
             break;
@@ -59,30 +55,30 @@ GCSaveLoadState *GCLoadFileState::RunStep(TFLOAT a_fDeltaTime)
             m_bWrongGame = TTRUE;
             break;
         }
-        m_pSKU->m_iUnmountResult = fn_80034B4C(0, m_pSKU->m_iFileNumber, &m_oFile);
+        m_pSKU->m_iUnmountResult = CARDFastOpen(0, m_pSKU->m_iFileNumber, &m_oFile);
         if (m_pSKU->m_iUnmountResult != 0) {
             m_iStep = 2;
             break;
         }
-        m_pSKU->m_iUnmountResult = fn_80035400(&m_oFile, m_pSKU->m_pSaveData->m_pData,
+        m_pSKU->m_iUnmountResult = CARDReadAsync(&m_oFile, m_pSKU->m_pSaveData->m_pData,
                                                m_pSKU->m_pSaveData->m_uiAllocSize, 0, TNULL);
         m_iStep = 1;
         break;
     }
     case 1:
-        m_pSKU->m_iUnmountResult = fn_80031DF8(0);
+        m_pSKU->m_iUnmountResult = CARDGetResultCode(0);
         if (m_pSKU->m_iUnmountResult == -1)
             break;
         if (IsResetPressed()) {
-            fn_80034D6C(&m_oFile);
+            CARDClose(&m_oFile);
             m_iStep = 3;
             break;
         }
         if (m_pSKU->m_iUnmountResult == 0) {
-            m_pSKU->m_iUnmountResult = fn_80034D6C(&m_oFile);
+            m_pSKU->m_iUnmountResult = CARDClose(&m_oFile);
             m_iStep = 2;
         } else {
-            fn_80034D6C(&m_oFile);
+            CARDClose(&m_oFile);
             m_iStep = 2;
         }
         break;

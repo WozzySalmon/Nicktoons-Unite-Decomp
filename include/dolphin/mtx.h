@@ -3,9 +3,13 @@
 
 #include "dolphin/gx.h"
 
-// Matrix helpers from main.dol used by the effects shader. Declared with
-// their addresses until named.
-void Unk8001FA6C(TGXMatrix *a_pOut, const TMatrix44 *a_pMatrix) __asm__("fn_8001FA6C");
-void Unk8001FB64(TFLOAT *a_pOut, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_8001FB64");
+// The part of Nintendo's matrix library the game uses (main.dol's own code).
+extern "C" {
+void PSMTXIdentity(TGXMatrix *a_pMatrix);
+TUINT32 PSMTXInverse(const void *a_pMatrix, TGXMatrix *a_pOut);
+void PSMTXTrans(void *a_pMatrix, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ);
+void C_MTXOrtho(void *a_pMatrix, TFLOAT a_fTop, TFLOAT a_fBottom, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fNear,
+                TFLOAT a_fFar);
+}
 
 #endif

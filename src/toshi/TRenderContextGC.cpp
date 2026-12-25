@@ -128,7 +128,7 @@ void TRenderContextGC::ComputeOrthographicFrustum()
 void TRenderContextGC::LoadProjection()
 {
     if (m_eCameraMode == 0)
-        Unk8003E340(&m_oTransposedProjection, 0);
+        GXSetProjection(&m_oTransposedProjection, 0);
     else
-        Unk8003E340(&m_oTransposedProjection, 1);
+        GXSetProjection(&m_oTransposedProjection, 1);
 }

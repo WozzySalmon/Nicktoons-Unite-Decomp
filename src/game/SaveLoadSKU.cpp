@@ -21,6 +21,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
+#include "dolphin/card.h"
 
 // TSingleton<AInputMapManager>::ms_pSingleton, which the other units read
 // (game/AInputMapManager.cpp).
@@ -28,8 +29,6 @@
 extern "C" {
 // The memory-card library (Nintendo's SDK): its set-up and the unmount of a
 // slot (CARDInit and CARDUnmount?).
-void fn_80031BF0();
-TINT fn_80033F98(TINT a_iChannel);
 }
 
 TDEFINE_CLASS(SaveLoadSKU, SaveLoad, 0x10000, 4);
@@ -55,7 +54,7 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bBackground) : SaveLoad
     m_iFreeFiles = 0;
     m_iUnmountResult = -3;
     m_iFileNumber = -1;
-    fn_80031BF0();
+    CARDInit();
     LoadFile("Data/Icons/icon.tpl", &m_pIcon, &m_uiIconSize);
     LoadFile("Data/Icons/banner.tpl", &m_pBanner, &m_uiBannerSize);
 
@@ -273,7 +272,7 @@ void SaveLoadSKU::OnDeactivate()
 void SaveLoadSKU::UnmountIfNeeded()
 {
     if (m_bUnmount) {
-        m_iUnmountResult = fn_80033F98(0);
+        m_iUnmountResult = CARDUnmount(0);
         m_bUnmount = TFALSE;
     }
 }

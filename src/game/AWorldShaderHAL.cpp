@@ -103,25 +103,25 @@ void AWorldShaderHAL::Flush()
 {
     TMutexLock oLock(g_pWorldShaderMutex);
     TRenderInterface::GetSingleton()->GetCurrentContext();
-    Unk8003E07C(1, 3, 1);
-    Unk8003DFD0(1, 4, 5, 0xF);
+    GXSetZMode(1, 3, 1);
+    GXSetBlendMode(1, 4, 5, 0xF);
     m_oOpaqueOrderTable.Render();
     m_oAlphaOrderTable.Render();
-    Unk8003E0B0(1);
+    GXSetZCompLoc(1);
 }
 
 void AWorldShaderHAL::StartFlush()
 {
     g_iWorldRenderState = 1;
-    Unk8003E1E4(1, 0);
-    Unk8003E07C(1, 3, 1);
-    Unk8003DFD0(1, 4, 5, 0xF);
-    Unk8003BE80(1);
-    Unk8003BEBC(0, 0, 0, 1, 1, 0, 2);
-    Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
-    Unk8003AD0C(1);
-    Unk8003E07C(1, 3, 1);
-    Unk8003E558(0);
+    GXSetDstAlpha(1, 0);
+    GXSetZMode(1, 3, 1);
+    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetNumChans(1);
+    GXSetChanCtrl(0, 0, 0, 1, 1, 0, 2);
+    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
+    GXSetCullMode(1);
+    GXSetZMode(1, 3, 1);
+    GXSetCurrentMtx(0);
 
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
     TVector4 oFog = pContext->m_FogColor;
@@ -131,21 +131,21 @@ void AWorldShaderHAL::StartFlush()
     TFLOAT fFar = ARenderer::ms_pSingleton->m_fFogEnd;
     GXColor oColour = { (TUINT8)(oFog.x * 255.0f), (TUINT8)(oFog.y * 255.0f), (TUINT8)(oFog.z * 255.0f), 0xFF };
 
-    Unk8003DC98(2, fStart, fEnd, fNear, fFar, oColour);
-    Unk8003DEAC(0, 0, 0);
+    GXSetFog(2, fStart, fEnd, fNear, fFar, oColour);
+    GXSetFogRangeAdj(0, 0, 0);
 }
 
 void AWorldShaderHAL::EndFlush()
 {
-    Unk8003E870(0);
+    GXSetClipMode(0);
     GXColor oColour = { 0, 0, 0, 0 };
-    Unk8003DC98(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
+    GXSetFog(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
     GXColor oColour2 = { 0xFF, 0xFF, 0xFF, 0xFF };
-    Unk8003D824(1, oColour2);
-    Unk8003E024(1);
-    Unk8003E07C(1, 3, 1);
-    Unk8003DFD0(1, 4, 5, 0xF);
-    Unk8003E0B0(1);
+    GXSetTevColor(1, oColour2);
+    GXSetColorUpdate(1);
+    GXSetZMode(1, 3, 1);
+    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetZCompLoc(1);
 }
 
 AWorldMaterialHAL::AWorldMaterialHAL()
@@ -212,12 +212,12 @@ void AWorldMaterialHAL::PreRender()
     TTextureResourceHAL *pTexture = m_pTextures[0];
 
     g_iWorldTextureChanged = 0;
-    Unk8003DC70(1);
-    Unk8003D640(0, 0);
-    Unk8003DAD4(0, 0, 0, 4);
+    GXSetNumTevStages(1);
+    GXSetTevOp(0, 0);
+    GXSetTevOrder(0, 0, 0, 4);
     pTexture->Bind(0, 0);
-    Unk8003A21C(1);
-    Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
     if (g_iWorldForceStateReset != 0)
         g_iWorldRenderState = 1;
 
@@ -228,87 +228,87 @@ void AWorldMaterialHAL::PreRender()
                 ((pTexture->GetGXFormat() == 8 || pTexture->GetGXFormat() == 9) &&
                  (pTexture->GetGXTlutFormat() == 2 || pTexture->GetGXTlutFormat() == 0))) {
                 if (g_iWorldRenderState != 2) {
-                    Unk8003E0B0(0);
-                    Unk8003DA04(4, 0x7F, 1, 0, 0);
+                    GXSetZCompLoc(0);
+                    GXSetAlphaCompare(4, 0x7F, 1, 0, 0);
                     g_iWorldRenderState = 2;
                 }
             } else if (g_iWorldRenderState != 8) {
-                Unk8003E0B0(1);
+                GXSetZCompLoc(1);
                 g_iWorldRenderState = 8;
             }
         } else if (g_iWorldRenderState != 4) {
-            Unk8003E0B0(1);
+            GXSetZCompLoc(1);
             g_iWorldRenderState = 4;
         }
         if (g_iUntexturedBlend0 != 0)
-            Unk8003DAD4(0, 0xFF, 0xFF, 4);
+            GXSetTevOrder(0, 0xFF, 0xFF, 4);
         return;
     }
     case 4:
         if (g_iWorldRenderState != 0x10) {
-            Unk8003E0B0(0);
-            Unk8003DA04(6, 1, 1, 0, 0);
-            Unk8003E07C(1, 3, 0);
-            Unk8003DFD0(1, 4, 5, 0xF);
+            GXSetZCompLoc(0);
+            GXSetAlphaCompare(6, 1, 1, 0, 0);
+            GXSetZMode(1, 3, 0);
+            GXSetBlendMode(1, 4, 5, 0xF);
             g_iWorldRenderState = 0x10;
         }
         return;
     case 1: {
         if (g_iWorldRenderState != 0x20) {
-            Unk8003E0B0(0);
-            Unk8003DA04(6, 1, 1, 0, 0);
-            Unk8003E07C(1, 3, 0);
-            Unk8003AD0C(0);
-            Unk8003DFD0(1, 4, 5, 0xF);
+            GXSetZCompLoc(0);
+            GXSetAlphaCompare(6, 1, 1, 0, 0);
+            GXSetZMode(1, 3, 0);
+            GXSetCullMode(0);
+            GXSetBlendMode(1, 4, 5, 0xF);
             TINT iFlag = g_iUntexturedBlend1;
             g_iWorldRenderState = 0x20;
             if (iFlag != 0)
-                Unk8003DAD4(0, 0xFF, 0xFF, 4);
+                GXSetTevOrder(0, 0xFF, 0xFF, 4);
         }
         return;
     }
     case 2: {
         if (g_iWorldRenderState != 0x40) {
-            Unk8003E0B0(0);
-            Unk8003DA04(6, 1, 1, 0, 0);
-            Unk8003E07C(1, 3, 1);
-            Unk8003AD0C(0);
-            Unk8003DFD0(1, 4, 5, 0xF);
-            Unk8003D710(0, 7, 4, 1, 7);
-            Unk8003D7BC(0, 0, 0, 0, 1, 0);
+            GXSetZCompLoc(0);
+            GXSetAlphaCompare(6, 1, 1, 0, 0);
+            GXSetZMode(1, 3, 1);
+            GXSetCullMode(0);
+            GXSetBlendMode(1, 4, 5, 0xF);
+            GXSetTevAlphaIn(0, 7, 4, 1, 7);
+            GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
             TINT iFlag = g_iUntexturedBlend2;
             g_iWorldRenderState = 0x40;
             if (iFlag != 0)
-                Unk8003DAD4(0, 0xFF, 0xFF, 4);
+                GXSetTevOrder(0, 0xFF, 0xFF, 4);
         }
         return;
     }
     case 6: {
         if (g_iWorldRenderState != 0x80) {
-            Unk8003E0B0(0);
-            Unk8003DA04(6, 1, 1, 0, 0);
-            Unk8003E07C(1, 3, 1);
-            Unk8003DFD0(1, 4, 5, 0xF);
+            GXSetZCompLoc(0);
+            GXSetAlphaCompare(6, 1, 1, 0, 0);
+            GXSetZMode(1, 3, 1);
+            GXSetBlendMode(1, 4, 5, 0xF);
             TINT iFlag = g_iUntexturedBlend3;
             g_iWorldRenderState = 0x80;
             if (iFlag != 0)
-                Unk8003DAD4(0, 0xFF, 0xFF, 4);
+                GXSetTevOrder(0, 0xFF, 0xFF, 4);
         }
         return;
     }
     case 3:
         if (g_iWorldRenderState != 0x100) {
-            Unk8003E0B0(0);
-            Unk8003DA04(6, 1, 1, 0, 0);
-            Unk8003E07C(1, 3, 0);
+            GXSetZCompLoc(0);
+            GXSetAlphaCompare(6, 1, 1, 0, 0);
+            GXSetZMode(1, 3, 0);
             g_iWorldRenderState = 0x100;
         }
         return;
     case 5:
         if (g_iWorldRenderState != 0x200) {
-            Unk8003E0B0(0);
-            Unk8003DA04(6, 1, 1, 0, 0);
-            Unk8003E07C(1, 3, 0);
+            GXSetZCompLoc(0);
+            GXSetAlphaCompare(6, 1, 1, 0, 0);
+            GXSetZMode(1, 3, 0);
             g_iWorldRenderState = 0x200;
         }
         return;
@@ -371,7 +371,7 @@ TBOOL AWorldMeshHAL::Render()
 
 void AWorldShaderHAL::ApplyLight()
 {
-    Unk8003E2D0((TINT)m_oOpaqueOrderTable.m_pNext, (TINT)m_oOpaqueOrderTable.m_pPrev);
+    GXCallDisplayList(m_oOpaqueOrderTable.m_pNext, (TUINT)m_oOpaqueOrderTable.m_pPrev);
 }
 
 void AWorldShaderHAL::Render(void *a_pRenderPacket)
@@ -381,9 +381,9 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
 
     if (lbl_80195808 != 0) {
         if (pPacket->m_oLightDirection.x != 0.0f)
-            Unk8003E870(1);
+            GXSetClipMode(1);
         else
-            Unk8003E870(0);
+            GXSetClipMode(0);
     }
 
     AWorldMeshData *pUnk = ((AWorldMeshHAL *)pPacket->m_pMesh)->m_pMeshData;
@@ -391,28 +391,28 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     if ((pPacket->m_pMaterial->m_Flags & 8) == 0)
         bFlag = TFALSE;
     if (bFlag)
-        Unk8003E1E4(1, 0xFF);
+        GXSetDstAlpha(1, 0xFF);
     else
-        Unk8003E1E4(1, 0);
+        GXSetDstAlpha(1, 0);
 
     TMatrix44 *pMatrix = &pPacket->m_oModelViewMatrix;
     GXColor oColour = { 0xFF, 0xFF, 0xFF, pPacket->m_ucAlpha };
-    Unk8003D824(1, oColour);
-    Unk8003972C();
-    Unk80038EA4(9, pUnk->m_auiArrayStrides[1]);
-    Unk80038EA4(0xB, pUnk->m_auiArrayStrides[2]);
-    Unk80038EA4(0xD, pUnk->m_auiArrayStrides[3]);
-    Unk80039764(0, 9, 1, 3, pUnk->m_auiArrayStrides[0]);
-    Unk80039764(0, 0xB, 0, 0, 0);
-    Unk80039764(0, 0xD, 1, 3, 8);
-    Unk80039F48(9, pUnk->m_apVertexArrays[0], 6);
-    Unk80039F48(0xB, pUnk->m_apVertexArrays[2], 2);
-    Unk80039F48(0xD, pUnk->m_apVertexArrays[1], 4);
-    Unk80039F8C();
+    GXSetTevColor(1, oColour);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, pUnk->m_auiArrayStrides[1]);
+    GXSetVtxDesc(0xB, pUnk->m_auiArrayStrides[2]);
+    GXSetVtxDesc(0xD, pUnk->m_auiArrayStrides[3]);
+    GXSetVtxAttrFmt(0, 9, 1, 3, pUnk->m_auiArrayStrides[0]);
+    GXSetVtxAttrFmt(0, 0xB, 0, 0, 0);
+    GXSetVtxAttrFmt(0, 0xD, 1, 3, 8);
+    GXSetArray(9, pUnk->m_apVertexArrays[0], 6);
+    GXSetArray(0xB, pUnk->m_apVertexArrays[2], 2);
+    GXSetArray(0xD, pUnk->m_apVertexArrays[1], 4);
+    GXInvalidateVtxCache();
 
     TGXMatrix oModelView;
     MakeGXMatrix(&oModelView, pMatrix);
-    Unk8003E4B8(&oModelView, 0);
+    GXLoadPosMtxImm(&oModelView, 0);
     ((AWorldShaderHAL *)pUnk)->ApplyLight();
 }
 
@@ -421,7 +421,7 @@ TBOOL AWorldMeshHAL::Create(AWorldMeshData *a_pUnk)
     m_bNoCulling = 0;
     Validate();
     m_pMeshData = a_pUnk;
-    Unk80015714(a_pUnk->m_pCacheStart, a_pUnk->m_uiCacheSize);
+    DCFlushRange(a_pUnk->m_pCacheStart, a_pUnk->m_uiCacheSize);
     m_State |= State_Created;
     return TTRUE;
 }

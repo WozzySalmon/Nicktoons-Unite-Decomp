@@ -21,6 +21,7 @@
 #include "game/TLoadingCallback.h"
 #include "game/TResetMonitor.h"
 #include <string.h>
+#include "dolphin/ar.h"
 
 // RAD's Bink library (in .vmtext after the game code).
 extern "C" {
@@ -47,8 +48,6 @@ void BinkSetSoundOnOff(HBINK a_hBink, TINT a_iOnOff) __asm__("fn_7F2C15A0");
 // The memory functions of Bink's AX sound system call these two of the
 // SDK (in main's .text; they look like ARAlloc and ARFree, which frees the
 // last block and takes an optional pointer for its length).
-void *Unk80028688(TUINT a_uiSize) __asm__("fn_80028688");
-void Unk800286F0(TUINT *a_puiLength) __asm__("fn_800286F0");
 
 void *BinkAlloc(TUINT a_uiSize);
 void BinkFree(void *a_pMem);
@@ -403,10 +402,10 @@ void BinkFree(void *a_pMem)
 
 void *BinkSoundAlloc(TUINT a_uiSize)
 {
-    return Unk80028688(a_uiSize);
+    return (void *)ARAlloc(a_uiSize);
 }
 
 void BinkSoundFree(void *a_pMem)
 {
-    Unk800286F0(TNULL);
+    ARFree(TNULL);
 }

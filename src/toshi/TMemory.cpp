@@ -10,11 +10,9 @@
 #include "toshi/TMutex.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
+#include "dolphin/os.h"
 
 // The OS heap functions (Nintendo SDK): OSAllocFromHeap, OSFreeToHeap, OSCheckHeap.
-extern "C" void *fn_80014E30(TINT a_iHeap, TUINT a_uiSize);
-extern "C" void fn_80014F2C(TINT a_iHeap, void *a_pMem);
-extern "C" TINT fn_80015094(TINT a_iHeap);
 // Debug printf (in another unit).
 
 static inline void *TAlignPointerUp(void *a_pPtr, TUINT a_uiAlignment)
@@ -83,20 +81,20 @@ void TMemory::Deinitialise()
 
 TUINT TMemory::GetFreePhysicalMemory()
 {
-    return fn_80015094(0);
+    return OSCheckHeap(0);
 }
 
 void TMemory::SysFree(void *a_pMem)
 {
     if (a_pMem)
-        fn_80014F2C(0, a_pMem);
+        OSFreeToHeap(0, a_pMem);
 }
 
 void *TMemory::SysAlloc(TUINT a_uiSize)
 {
     if (a_uiSize == 0)
         a_uiSize = 1;
-    return fn_80014E30(0, a_uiSize);
+    return OSAllocFromHeap(0, a_uiSize);
 }
 
 void *TMemory::SysAllocClear(TUINT a_uiSize)

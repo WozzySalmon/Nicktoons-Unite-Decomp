@@ -7,9 +7,6 @@
 
 // FMOD and the OS, which this unit calls (their names are unknown).
 extern "C" {
-TINT fn_80028688(TINT);
-void fn_800286F0(TINT);
-void fn_8001A088(TINT);
 void fn_7F2D7938(TINT);
 void fn_7F2D75BC(void);
 void fn_7F2DA7A0(TINT, TINT);

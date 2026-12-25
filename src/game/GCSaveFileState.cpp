@@ -7,18 +7,11 @@
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
 #include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
+#include "dolphin/card.h"
 
 extern "C" {
 // The memory-card library (Nintendo's SDK): read the result of the last
 // call; open, create, write and close a file; read and set its status.
-TINT fn_80031DF8(TINT a_iChannel);
-TINT fn_80034B4C(TINT a_iChannel, TINT a_iFileNo, CARDFileInfo *a_pFile);
-TINT fn_80034EF8(TINT a_iChannel, const TCHAR *a_szFileName, TUINT a_uiSize, CARDFileInfo *a_pFile,
-                 void *a_pCallback);
-TINT fn_80035764(CARDFileInfo *a_pFile, void *a_pBuffer, TINT a_iLength, TINT a_iOffset, void *a_pCallback);
-TINT fn_80034D6C(CARDFileInfo *a_pFile);
-TINT fn_80035C40(TINT a_iChannel, TINT a_iFileNo, CARDStat *a_pStat);
-TINT fn_80035D54(TINT a_iChannel, TINT a_iFileNo, CARDStat *a_pStat, void *a_pCallback);
 }
 
 // The memory-card library's status setters (macros in Nintendo's card.h).
@@ -73,7 +66,7 @@ GCSaveLoadState *GCSaveFileState::RunStep(TFLOAT a_fDeltaTime)
             SetStep(2);
         break;
     case 2:
-        m_pSKU->m_iUnmountResult = fn_80031DF8(0);
+        m_pSKU->m_iUnmountResult = CARDGetResultCode(0);
         if (m_pSKU->m_iUnmountResult == -1)
             break;
         if (m_pSKU->m_iUnmountResult == 0)
@@ -82,18 +75,18 @@ GCSaveLoadState *GCSaveFileState::RunStep(TFLOAT a_fDeltaTime)
             SetStep(6);
         break;
     case 3:
-        m_pSKU->m_iUnmountResult = fn_80031DF8(0);
+        m_pSKU->m_iUnmountResult = CARDGetResultCode(0);
         if (m_pSKU->m_iUnmountResult == -1)
             break;
         if (m_pSKU->m_iUnmountResult == 0) {
             SetStep(4);
         } else {
-            fn_80034D6C(&m_oFile);
+            CARDClose(&m_oFile);
             SetStep(6);
         }
         break;
     case 5:
-        m_pSKU->m_iUnmountResult = fn_80031DF8(0);
+        m_pSKU->m_iUnmountResult = CARDGetResultCode(0);
         if (m_pSKU->m_iUnmountResult == -1)
             break;
         if (IsResetPressed())
@@ -125,7 +118,7 @@ void GCSaveFileState::SetStep(TINT a_iStep)
     m_iStep = a_iStep;
     switch (a_iStep) {
     case 1:
-        m_pSKU->m_iUnmountResult = fn_80034B4C(0, m_pSKU->m_iFileNumber, &m_oFile);
+        m_pSKU->m_iUnmountResult = CARDFastOpen(0, m_pSKU->m_iFileNumber, &m_oFile);
         if (m_pSKU->m_iUnmountResult == 0)
             SetStep(3);
         else
@@ -133,22 +126,22 @@ void GCSaveFileState::SetStep(TINT a_iStep)
         break;
     case 2:
         m_pSKU->m_iUnmountResult =
-            fn_80034EF8(0, g_szSaveFileName, m_pSKU->m_pSaveData->m_uiAllocSize, &m_oFile, TNULL);
+            CARDCreateAsync(0, g_szSaveFileName, m_pSKU->m_pSaveData->m_uiAllocSize, &m_oFile, TNULL);
         break;
     case 3:
         m_iFileNo = m_oFile.m_iFileNo;
-        m_pSKU->m_iUnmountResult = fn_80035764(&m_oFile, m_pSKU->m_pSaveData->m_pData,
+        m_pSKU->m_iUnmountResult = CARDWriteAsync(&m_oFile, m_pSKU->m_pSaveData->m_pData,
                                                m_pSKU->m_pSaveData->m_uiAllocSize, 0, TNULL);
         break;
     case 4:
-        m_pSKU->m_iUnmountResult = fn_80034D6C(&m_oFile);
+        m_pSKU->m_iUnmountResult = CARDClose(&m_oFile);
         if (m_pSKU->m_iUnmountResult == 0)
             SetStep(5);
         else
             SetStep(6);
         break;
     case 5:
-        m_pSKU->m_iUnmountResult = fn_80035C40(0, m_iFileNo, &m_oStat);
+        m_pSKU->m_iUnmountResult = CARDGetStatus(0, m_iFileNo, &m_oStat);
         if (m_pSKU->m_iUnmountResult == 0) {
             // No comment, the icon at 0x40, an RGB5A3 banner and a looping
             // animation of one RGB5A3 icon frame shown slowly.
@@ -159,7 +152,7 @@ void GCSaveFileState::SetStep(TINT a_iStep)
             CARD_SET_ICON_FORMAT(&m_oStat, 0, 2);
             CARD_SET_ICON_SPEED(&m_oStat, 0, 3);
             CARD_SET_ICON_SPEED(&m_oStat, 1, 0);
-            m_pSKU->m_iUnmountResult = fn_80035D54(0, m_iFileNo, &m_oStat, TNULL);
+            m_pSKU->m_iUnmountResult = CARDSetStatusAsync(0, m_iFileNo, &m_oStat, TNULL);
         } else {
             SetStep(6);
         }

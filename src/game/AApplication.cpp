@@ -56,19 +56,15 @@ template <> void T2DataVector<ASoundSample>::Clear();
 #include "toshi/TPString8Static.h"
 #include "toshi/TPString16.h"
 #include "game/ABossData.h"
+#include "dolphin/gx.h"
+#include "dolphin/os.h"
+#include "dolphin/vi.h"
 
-// Functions from other files, not identified yet. C names, so they link to the
-// original code's symbols.
+// Library functions whose names their code doesn't show: two of FMOD's, which
+// stop the sound before a reset, and one of the text display's.
 extern "C" {
-void fn_8003A4B4(void);
-void fn_80025D44(TINT);
-void fn_80025BA8(void);
-void fn_80024ED8(void);
 void fn_7F2DA810(void);
 void fn_7F2D75BC(void);
-void fn_80019220(TINT, TINT, TINT);
-void fn_8003B4C8(TINT *, TINT);
-void fn_8003A67C(void);
 void fn_80041F0C(void);
 }
 
@@ -366,16 +362,16 @@ void AApplication::Shutdown(TBOOL a_bUnk)
         if (AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&SaveLoad::ms_oClass) == TTRUE)
             ((SaveLoadSKU *)AGameStateController::ms_pSingleton->GetCurrentState())->CancelJob();
     }
-    fn_8003A4B4();
-    fn_80025D44(1);
-    fn_80025BA8();
-    fn_80024ED8();
+    GXAbortFrame();
+    VISetBlack(1);
+    VIFlush();
+    VIWaitForRetrace();
     fn_7F2DA810();
     fn_7F2D75BC();
     if (a_bUnk)
-        fn_80019220(1, 0, 1);
+        OSResetSystem(1, 0, 1);
     else
-        fn_80019220(0, 0, 0);
+        OSResetSystem(0, 0, 0);
 }
 
 TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
@@ -586,8 +582,8 @@ void AApplication::SetUnk74(TINT a_iUnk)
 {
     if (a_iUnk == 0) {
         TINT iUnk = a_iUnk;
-        fn_8003B4C8(&iUnk, 0xFFFFFF);
-        fn_8003A67C();
+        GXSetCopyClear(*(GXColor *)&iUnk, 0xFFFFFF);
+        GXDrawDone();
         fn_80041F0C();
     }
     m_iInGame = a_iUnk;

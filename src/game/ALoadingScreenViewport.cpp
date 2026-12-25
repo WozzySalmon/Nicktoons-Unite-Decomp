@@ -3,43 +3,10 @@
 #include "toshi/TRenderName.h"
 #include "game/AWorldShaderHAL.h"
 #include "game/ALoadingScreenViewport.h"
+#include "dolphin/gx.h"
+#include "dolphin/mtx.h"
 
 // --- The copy-out viewport (the loading screen's) and the renderer's resources.
-
-// More of Nintendo's GX library; no names are known.
-void Unk8003C9A0(TUINT8 *a_pRegion, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_8003C9A0");
-
-void Unk8003E728(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5, TFLOAT a_f6) __asm__("fn_8003E728");
-
-void Unk8001FBC0(void *a_pMatrix, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5, TFLOAT a_f6) __asm__("fn_8001FBC0");
-
-void Unk8003E340(void *a_pMatrix, TINT a_iType) __asm__("fn_8003E340");
-
-void Unk8001FA40(void *a_pMatrix) __asm__("fn_8001FA40");
-
-void Unk8003E508(void *a_pMatrix, TINT a_iUnk) __asm__("fn_8003E508");
-
-void Unk8003D93C(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_8003D93C");
-
-void Unk8003A6FC() __asm__("fn_8003A6FC");
-
-void Unk8003A720() __asm__("fn_8003A720");
-
-void Unk8003AF68(TUINT16 a_uiLeft, TUINT16 a_uiTop, TUINT16 a_uiWidth, TUINT16 a_uiHeight) __asm__("fn_8003AF68");
-
-void Unk8003B018(TUINT16 a_i0, TUINT16 a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003B018");
-
-void Unk8003B8C4(TINT a_i0, TINT a_i1) __asm__("fn_8003B8C4");
-
-void Unk8003C1F4(void *a_p0, TINT a_i1, TUINT16 a_i2, TUINT16 a_i3, TINT a_i4, TINT a_i5, TINT a_i6, TINT a_i7) __asm__("fn_8003C1F4");
-
-void Unk8003C488(void *a_p0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3) __asm__("fn_8003C488");
-
-void Unk8003C788(void *a_p0, TINT a_i1) __asm__("fn_8003C788");
-
-void Unk8003DFD0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3);
-
-extern "C" void GXInitTexCacheRegion(TUINT8 *a_pRegion, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5);
 
 extern TUINT8 g_aTexCacheRegions[];
 
@@ -73,24 +40,14 @@ extern TFLOAT g_fBlurOffset1;
 void *g_pfnOldTexRegionCallback;
 
 // The two texture objects of the screen's halves and their cache regions.
-extern TUINT8 s_aFrameTextures[2][0x20];
+extern GXTexObj s_aFrameTextures[2];
 
-extern TUINT8 g_aBackFrameTexture[];
-
-void *Unk8003CBD0(void *a_pCallback) __asm__("fn_8003CBD0");
-
-void Unk8003E050(TINT a_iUnk) __asm__("fn_8003E050");
-
-void Unk8003CBF8(void *a_pTexture, void *a_pRegion) __asm__("fn_8003CBF8");
-
-void Unk8003C60C(void *a_pTexture, void *a_pRegion, TINT a_iUnk) __asm__("fn_8003C60C");
-
-void Unk8003CA5C(TUINT8 *a_pRegion) __asm__("fn_8003CA5C");
+extern GXTexObj g_oBackFrameTexture;
 
 TUINT8 *ALoadingScreenViewport::ResetTextureRegions()
 {
     TUINT8 *pRegion = g_aTexCacheRegions;
-    Unk8003CA5C(pRegion);
+    GXInvalidateTexRegion(pRegion);
     return pRegion;
 }
 
@@ -105,8 +62,8 @@ ALoadingScreenViewport::ALoadingScreenViewport()
     // constants here, before the calls, so an unused conversion was here; what
     // it computed and its name are guesses (docs/prodg/floats_math.md).
     TFLOAT fAspect = (TFLOAT)m_iWidth / (TFLOAT)m_iHeight;
-    Unk8003C9A0(g_aFrameTexRegions, 0x4B800, 0x1A400, 0xCB800, 0x1A400);
-    Unk8003C9A0(g_aBackFrameTexRegion, 0x65C00, 0x1A400, 0xE5C00, 0x1A400);
+    GXInitTexPreLoadRegion(g_aFrameTexRegions, 0x4B800, 0x1A400, 0xCB800, 0x1A400);
+    GXInitTexPreLoadRegion(g_aBackFrameTexRegion, 0x65C00, 0x1A400, 0xE5C00, 0x1A400);
     m_aiX[0] = 0;
     m_aiY[0] = 0;
     m_aiWidth[0] = m_iWidth;
@@ -148,32 +105,32 @@ void ALoadingScreenViewport::BeginSKU()
 void ALoadingScreenViewport::EndSKU()
 {
     if (g_iScreenEffectsOn != 0) {
-        m_iFrameBuffer = ((TINT)TOrderTable::TakePacketMemory(0x3C020) + 0x1F) & ~0x1F;
-        g_pfnOldTexRegionCallback = Unk8003CBD0((void *)ResetTextureRegions);
-        Unk8003A720();
-        Unk8003E050(1);
+        m_pFrameBuffer = (void *)(((TINT)TOrderTable::TakePacketMemory(0x3C020) + 0x1F) & ~0x1F);
+        g_pfnOldTexRegionCallback = GXSetTexRegionCallback((void *)ResetTextureRegions);
+        GXTexModeSync();
+        GXSetAlphaUpdate(1);
         for (TINT i = 0; i < 2; i++) {
-            Unk8003AF68((TUINT16)i * 0xF0, 0, 0xF0, m_iHeight * 0.5f);
-            Unk8003B018(0xF0, m_iHeight * 0.5f, 6, 0);
-            Unk8003B8C4(m_iFrameBuffer, 0);
-            Unk8003A6FC();
-            Unk8003C1F4(s_aFrameTextures[i], m_iFrameBuffer, 0xF0, m_iHeight * 0.5f, 6, 0, 0, 0);
-            Unk8003C488(s_aFrameTextures[i], 1, 1, 0, 0, 0, 0.0f, 0.0f, 0.0f);
-            Unk8003CBF8(s_aFrameTextures[i], g_aFrameTexRegions + i * 0x10);
+            GXSetTexCopySrc((TUINT16)i * 0xF0, 0, 0xF0, m_iHeight * 0.5f);
+            GXSetTexCopyDst(0xF0, m_iHeight * 0.5f, 6, 0);
+            GXCopyTex(m_pFrameBuffer, 0);
+            GXPixModeSync();
+            GXInitTexObj(&s_aFrameTextures[i], m_pFrameBuffer, 0xF0, m_iHeight * 0.5f, 6, 0, 0, 0);
+            GXInitTexObjLOD(&s_aFrameTextures[i], 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+            GXPreLoadEntireTexture(&s_aFrameTextures[i], g_aFrameTexRegions + i * 0x10);
         }
         SetUpPieceDrawing();
         CopyPiece(0, 0, 1);
-        Unk8003DFD0(1, 4, 0, 0xF);
+        GXSetBlendMode(1, 4, 0, 0xF);
         if (g_iScreenEffectsAlt != 0) {
             DrawPiece(1, 0.0f, 0.0f, 0xFF);
-            Unk8003CBD0(g_pfnOldTexRegionCallback);
-            Unk8003A67C();
+            GXSetTexRegionCallback(g_pfnOldTexRegionCallback);
+            GXDrawDone();
             TOrderTable::ReturnPacketMemory();
             return;
         }
         for (TINT j = 0; j < 4; j++)
             DrawPiece(j + 1, 0.0f, 0.0f, 0xFF);
-        Unk8003DFD0(1, 4, 1, 0xF);
+        GXSetBlendMode(1, 4, 1, 0xF);
         if (g_iBlurOn != 0) {
             CopyPiece(4, 1, 0);
             DrawPiece(4, g_fBlurOffset4, 0.0f, 0x7F);
@@ -199,15 +156,15 @@ void ALoadingScreenViewport::EndSKU()
             DrawPiece(1, -g_fBlurOffset1, g_fBlurOffset1, 0x3F);
         }
         CopyPiece(1, 1, 0);
-        Unk8003DFD0(1, 1, 0, 0xF);
-        Unk8003C60C(s_aFrameTextures, g_aFrameTexRegions, 0);
+        GXSetBlendMode(1, 1, 0, 0xF);
+        GXLoadTexObjPreLoaded(s_aFrameTextures, g_aFrameTexRegions, 0);
         DrawQuad(0, 0, 0xF0, m_iHeight * 0.5f, 0.0f, 0.0f, 0xFF);
-        Unk8003C60C(g_aBackFrameTexture, g_aBackFrameTexRegion, 0);
+        GXLoadTexObjPreLoaded(&g_oBackFrameTexture, g_aBackFrameTexRegion, 0);
         DrawQuad(0xF0, 0, 0xF0, m_iHeight * 0.5f, 0.0f, 0.0f, 0xFF);
-        Unk8003C788(m_aObjects[1], 0);
-        Unk8003DFD0(1, 1, 1, 0xF);
+        GXLoadTexObj(&m_aObjects[1], 0);
+        GXSetBlendMode(1, 1, 1, 0xF);
         DrawQuad(0, 0, 0x280, m_iHeight, 0.0f, 0.0f, 0xFF);
-        Unk8003CBD0(g_pfnOldTexRegionCallback);
+        GXSetTexRegionCallback(g_pfnOldTexRegionCallback);
         TOrderTable::ReturnPacketMemory();
     }
 }
@@ -219,37 +176,37 @@ void ALoadingScreenViewport::ChangeSKU(ChangeEvent *a_pEvent)
 void ALoadingScreenViewport::SetUpPieceDrawing()
 {
     TINT iWidth = 640;
-    Unk8003AD0C(0);
-    Unk8003DA04(7, 0x80, 1, 0, 0);
-    Unk8003D93C(0, 0, 0);
-    Unk8003D93C(1, 0, 0);
+    GXSetCullMode(0);
+    GXSetAlphaCompare(7, 0x80, 1, 0, 0);
+    GXSetTevSwapMode(0, 0, 0);
+    GXSetTevSwapMode(1, 0, 0);
     TINT iHeight = m_iHeight;
-    Unk8003BEBC(0, 0, 0, 1, 1, 0, 2);
-    Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
+    GXSetChanCtrl(0, 0, 0, 1, 1, 0, 2);
+    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
     TFLOAT fWidth = static_cast<TFLOAT>(iWidth);
     TFLOAT fHeight = static_cast<TFLOAT>(iHeight);
-    Unk8003E728(1.0f, 1.0f, fWidth, fHeight, 0.0f, 1.0f);
+    GXSetViewport(1.0f, 1.0f, fWidth, fHeight, 0.0f, 1.0f);
     TUINT8 aProjection[0x40];
-    TUINT8 aIdentity[0x30];
-    Unk8001FBC0(aProjection, 0.0f, fHeight, 0.0f, fWidth, 0.0f, -16777215.0f);
-    Unk8003E340(aProjection, 1);
-    Unk8001FA40(aIdentity);
-    Unk8003E508(aIdentity, 0);
-    Unk8003E4B8(reinterpret_cast<TGXMatrix *>(aIdentity), 0);
-    Unk80039764(1, 9, 1, 3, 0);
-    Unk80039764(1, 0xD, 1, 4, 0);
-    Unk80039764(1, 0xB, 1, 5, 0);
-    Unk8003A21C(1);
-    Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
-    Unk8003BE80(1);
-    Unk8003DC70(1);
-    Unk8003D640(0, 0);
-    Unk8003DAD4(0, 0, 0, 4);
-    Unk8003DFD0(1, 4, 5, 0xF);
-    Unk8003972C();
-    Unk80038EA4(9, 1);
-    Unk80038EA4(0xB, 1);
-    Unk80038EA4(0xD, 1);
+    TGXMatrix mIdentity;
+    C_MTXOrtho(aProjection, 0.0f, fHeight, 0.0f, fWidth, 0.0f, -16777215.0f);
+    GXSetProjection(aProjection, 1);
+    PSMTXIdentity(&mIdentity);
+    GXLoadNrmMtxImm(&mIdentity, 0);
+    GXLoadPosMtxImm(&mIdentity, 0);
+    GXSetVtxAttrFmt(1, 9, 1, 3, 0);
+    GXSetVtxAttrFmt(1, 0xD, 1, 4, 0);
+    GXSetVtxAttrFmt(1, 0xB, 1, 5, 0);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+    GXSetNumChans(1);
+    GXSetNumTevStages(1);
+    GXSetTevOp(0, 0);
+    GXSetTevOrder(0, 0, 0, 4);
+    GXSetBlendMode(1, 4, 5, 0xF);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(0xB, 1);
+    GXSetVtxDesc(0xD, 1);
 }
 
 void ALoadingScreenViewport::DrawPiece(TINT a_iIndex, TFLOAT a_fU, TFLOAT a_fV, TUINT8 a_ucAlpha)
@@ -266,9 +223,9 @@ void ALoadingScreenViewport::DrawQuad(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT 
     TFLOAT fV2 = a_fV + 1.0f;
     TFLOAT fU2 = a_fU + 1.0f;
 
-    Unk8003A6FC();
-    Unk8003A720();
-    Unk8003AAEC(0x80, 1, 4);
+    GXPixModeSync();
+    GXTexModeSync();
+    GXBegin(0x80, 1, 4);
     TUINT8 uiAlpha = a_iAlpha;
 #define GX_VERTEX(X, Y, U, V) \
     *reinterpret_cast<volatile TINT16 *>(&GXWGFifo[0]) = X; \
@@ -304,12 +261,12 @@ void ALoadingScreenViewport::CopyPiece(TINT a_iIndex, TINT a_iObject, TINT a_iMo
         iHeight = m_aiHeight[a_iIndex];
         iFlag = 0;
     }
-    Unk8003AF68(m_aiX[a_iIndex], m_aiY[a_iIndex], m_aiWidth[a_iIndex], m_aiHeight[a_iIndex]);
-    Unk8003B018(iWidth, iHeight, iFormat, iFlag);
-    Unk8003B8C4(m_iFrameBuffer, 0);
-    Unk8003A6FC();
-    TUINT8 *pObject = &m_aObjects[a_iObject][0];
-    Unk8003C1F4(pObject, m_iFrameBuffer, iWidth, iHeight, iFormat, 0, 0, 0);
-    Unk8003C488(pObject, 1, 1, 0, 0, 0, 0.0f, 0.0f, 0.0f);
-    Unk8003C788(pObject, 0);
+    GXSetTexCopySrc(m_aiX[a_iIndex], m_aiY[a_iIndex], m_aiWidth[a_iIndex], m_aiHeight[a_iIndex]);
+    GXSetTexCopyDst(iWidth, iHeight, iFormat, iFlag);
+    GXCopyTex(m_pFrameBuffer, 0);
+    GXPixModeSync();
+    GXTexObj *pObject = &m_aObjects[a_iObject];
+    GXInitTexObj(pObject, m_pFrameBuffer, iWidth, iHeight, iFormat, 0, 0, 0);
+    GXInitTexObjLOD(pObject, 1, 1, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    GXLoadTexObj(pObject, 0);
 }

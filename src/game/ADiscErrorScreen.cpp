@@ -15,8 +15,8 @@
 
 // Nintendo's DVD library (main.dol): the drive's status, and whether the
 // drive is ready again.
-extern "C" TINT fn_800228E8();
-extern "C" TINT fn_80022D48();
+extern "C" TINT DVDGetDriveStatus();
+extern "C" TINT DVDCheckDisk();
 
 // The C screen functions in main.dol (game/TGFX): set up, start a frame,
 // print a text at a position, end the frame, and finish.
@@ -69,7 +69,7 @@ void ADiscErrorScreen::Check()
 
 TBOOL ADiscErrorScreen::IsError()
 {
-    switch (fn_800228E8()) {
+    switch (DVDGetDriveStatus()) {
         case -1:
         case 4:
         case 5:
@@ -88,7 +88,7 @@ void ADiscErrorScreen::Show()
     PauseEverything();
 
     do {
-        TINT iStatus = fn_800228E8();
+        TINT iStatus = DVDGetDriveStatus();
         const TCHAR *szStatus = GetMessage(iStatus);
         if (szStatus)
             szMessage = szStatus;
@@ -98,7 +98,7 @@ void ADiscErrorScreen::Show()
         fn_80041DFC();
         fn_80041AAC(45, (g_oRenderMode.efbHeight >> 1) - 36, szMessage);
         fn_80041F0C();
-    } while (fn_80022D48() == 0);
+    } while (DVDCheckDisk() == 0);
 
     ResumeEverything();
 }

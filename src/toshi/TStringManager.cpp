@@ -5,6 +5,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TMemory.h"
 #include <string.h>
+#include "toshi/TWideChar.h"
 
 // The C library functions used here (in main.dol's .text).
 extern "C" {
@@ -12,11 +13,6 @@ TINT fn_800091F8(TCHAR *a_szString, const TCHAR *a_szFormat, va_list a_vArgs);  
 TINT fn_80009254(TWCHAR *a_wszString, const TWCHAR *a_wszFormat, va_list a_vArgs); // vswprintf
 double fn_80009350(const TCHAR *a_szString);                                       // atof
 TINT fn_8000939C(const TCHAR *a_szString);                                         // atoi
-TINT fn_8000B0E4(const TWCHAR *a_wszA, const TWCHAR *a_wszB);                      // wcscmp
-TWCHAR *fn_8000B13C(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc);                     // wcscpy
-TINT fn_8000B194(const TWCHAR *a_wszString);                                       // wcslen
-TINT fn_8000B1CC(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength);      // wcsncmp
-TWCHAR *fn_8000B234(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength);     // wcsncpy
 }
 
 // newlib's ctype table (_ctype_ + 1).
@@ -160,7 +156,7 @@ TFLOAT TStringManager::String8ToFloat(const TCHAR *a_szString)
 
 TINT TStringManager::String16Compare(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength)
 {
-    return a_iLength != -1 ? fn_8000B1CC(a_wszA, a_wszB, a_iLength) : fn_8000B0E4(a_wszA, a_wszB);
+    return a_iLength != -1 ? wcsncmp(a_wszA, a_wszB, a_iLength) : wcscmp(a_wszA, a_wszB);
 }
 
 TINT TStringManager::String16CompareNoCase(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength)
@@ -170,7 +166,7 @@ TINT TStringManager::String16CompareNoCase(const TWCHAR *a_wszA, const TWCHAR *a
 
 TWCHAR *TStringManager::String16Copy(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength)
 {
-    return a_iLength != -1 ? fn_8000B234(a_wszDst, a_wszSrc, a_iLength) : fn_8000B13C(a_wszDst, a_wszSrc);
+    return a_iLength != -1 ? wcsncpy(a_wszDst, a_wszSrc, a_iLength) : wcscpy(a_wszDst, a_wszSrc);
 }
 
 static inline const TINT &MinRef(const TINT &a_rA, const TINT &a_rB)
@@ -183,7 +179,7 @@ TWCHAR *TStringManager::String16CopySafe(TWCHAR *a_wszDst, const TWCHAR *a_wszSr
     TINT iLength = String16Length(a_wszSrc);
     TINT iMax = a_iSize - 1;
     TINT iCount = MinRef(iLength, iMax);
-    fn_8000B234(a_wszDst, a_wszSrc, iCount);
+    wcsncpy(a_wszDst, a_wszSrc, iCount);
     a_wszDst[iCount] = 0;
     return a_wszDst;
 }
@@ -192,7 +188,7 @@ TINT TStringManager::String16Length(const TWCHAR *a_wszString)
 {
     TINT iLength;
     if (a_wszString != TNULL)
-        iLength = fn_8000B194(a_wszString);
+        iLength = wcslen(a_wszString);
     else
         iLength = 0;
     return iLength;
@@ -213,9 +209,9 @@ TINT TStringManager::String16FormatV(TWCHAR *a_wszString, TINT a_iSize, const TW
         TWCHAR wszFormat[0x401];
         TWCHAR wszBuffer[0x401];
         wszFormat[0] = ' ';
-        fn_8000B13C(wszFormat + 1, a_wszFormat);
+        wcscpy(wszFormat + 1, a_wszFormat);
         TINT iResult = fn_80009254(wszBuffer, wszFormat, a_vArgs);
-        fn_8000B13C(a_wszString, wszBuffer + 1);
+        wcscpy(a_wszString, wszBuffer + 1);
         return iResult;
     }
     return fn_80009254(a_wszString, a_wszFormat, a_vArgs);

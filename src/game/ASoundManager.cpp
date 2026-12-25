@@ -33,12 +33,11 @@
 #include "game/AVoiceData.h"
 #include "game/TLoadingCallback.h"
 #include "game/T2GUIRectangle.h"
+#include "dolphin/ar.h"
+#include "dolphin/os.h"
 
 // FMOD and the OS, which this unit calls (their names are unknown).
 extern "C" {
-TINT fn_80028688(TINT);
-void fn_800286F0(TINT);
-void fn_8001A088(TINT);
 void fn_7F2D7938(TINT);
 void fn_7F2D75BC(void);
 void fn_7F2DA7A0(TINT, TINT);
@@ -1619,7 +1618,7 @@ void ASoundManager::EventHandler_Position(ASoundCommand *a_pCommand)
 TBOOL ASoundManager::InitialiseFMOD()
 {
     m_iAuxMemorySize = 0x300000;
-    m_iAuxMemory = fn_80028688(m_iAuxMemorySize);
+    m_iAuxMemory = ARAlloc(m_iAuxMemorySize);
     fn_7F2DA7A0(m_iAuxMemory, m_iAuxMemorySize);
     m_iSoundBufferSize = 0xBE000;
     m_pSoundBuffer = TMalloc(m_iSoundBufferSize, TNULL, TNULL, -1);
@@ -1644,16 +1643,16 @@ void ASoundManager::SetSpeakerMode(TINT a_iMode)
     fn_7F2D7938(a_iMode);
     g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings.SetSpeakerMode(a_iMode);
     if (a_iMode == 2)
-        fn_8001A088(0);
+        OSSetSoundMode(0);
     else
-        fn_8001A088(1);
+        OSSetSoundMode(1);
 }
 
 void ASoundManager::ShutdownFMOD()
 {
     fn_7F2D75BC();
     TFree(m_pSoundBuffer);
-    fn_800286F0(0);
+    ARFree(0);
 }
 
 ASoundCommand::ASoundCommand()

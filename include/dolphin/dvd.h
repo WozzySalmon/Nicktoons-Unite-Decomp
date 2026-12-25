@@ -35,10 +35,10 @@ struct DVDFileInfo {
     DVDCallback callback; // 0x38
 };
 
-int DVDOpen(const char *fileName, DVDFileInfo *fileInfo) __asm__("fn_8001FFF8");
-int DVDClose(DVDFileInfo *fileInfo) __asm__("fn_800200C0");
+int DVDOpen(const char *fileName, DVDFileInfo *fileInfo) __asm__("DVDOpen");
+int DVDClose(DVDFileInfo *fileInfo) __asm__("DVDClose");
 int DVDReadAsyncPrio(DVDFileInfo *fileInfo, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio)
-    __asm__("fn_80020308");
-s32 DVDGetCommandBlockStatus(const DVDCommandBlock *block) __asm__("fn_8002289C");
+    __asm__("DVDReadAsyncPrio");
+s32 DVDGetCommandBlockStatus(const DVDCommandBlock *block) __asm__("DVDGetCommandBlockStatus");
 
 #endif

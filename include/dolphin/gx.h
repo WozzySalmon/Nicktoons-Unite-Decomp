@@ -5,16 +5,31 @@
 
 class TTextureResourceHAL;
 
-// The 4-byte register block the GX texture helpers receive in r3. Callers
-// pass the texture object and its sub-blocks at 0x20, 0x48 and 0x54.
-struct GXTexObj {
-    TUINT32 m_uiReg; // 0x0
+// The part of Nintendo's GX library the game uses. The library stays the
+// original's code in main.dol; its functions are named from the graphics
+// registers each one writes. The enumerated arguments are plain integers here.
+
+struct GXColor {
+    TUINT8 r, g, b, a;
 };
 
-// The part of Nintendo's GX library this unit needs. The library stays the
-// original's code in main.dol; no descriptive names for its functions are
-// known, so they are declared with their addresses.
-//
+// A texture's registers (0x20 bytes) and a palette's (0xC).
+struct GXTexObj {
+    TUINT32 m_auiRegs[8];
+};
+struct GXTlutObj {
+    TUINT32 m_auiRegs[3];
+};
+
+struct GXLightObj {
+    TUINT32 m_auiRegs[0x10];
+};
+
+// A 3x4 matrix (GX's Mtx).
+struct TGXMatrix {
+    TFLOAT m_af[3][4];
+};
+
 // The GX FIFO is a memory-mapped register at 0xCC008000: every store sends
 // one word to the graphics processor, so its data has to be volatile. The game
 // reaches it through a symbol, not a constant address: only then does GCC know
@@ -49,95 +64,9 @@ static inline void GXTexCoord2f32(const TFLOAT a_fS, const TFLOAT a_fT)
     GXWGFifo[0].m_fValue = a_fT;
 }
 
-// The copy MakeGXMatrix makes is a 3x4 matrix (0x30 bytes, GX's Mtx), not a
-// TMatrix44. The skin shader's transposed copy indexes it by row and column.
-struct TGXMatrix {
-    TFLOAT m_af[3][4];
-};
-
+// The renderer's copy of a TMatrix44 as a 3x4 matrix (toshi/TRenderGCInterface.cpp).
 void MakeGXMatrix(TGXMatrix *a_pOut, const TMatrix44 *a_pMatrix);
-void Unk8003E4B8(const TGXMatrix *a_pMatrix, TINT a_iType) __asm__("fn_8003E4B8");
-void Unk8003972C() __asm__("fn_8003972C");
-void Unk80038EA4(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_80038EA4");
-void Unk80039764(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_80039764");
-void Unk8003BE80(TINT a_iUnk) __asm__("fn_8003BE80");
-void Unk8003A21C(TINT a_iUnk) __asm__("fn_8003A21C");
-void Unk8003DAD4(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_8003DAD4");
-void Unk8003D640(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_8003D640");
-void Unk8003BEBC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5, TINT a_iUnk6)
-    __asm__("fn_8003BEBC");
-void Unk8003AD0C(TINT a_iUnk) __asm__("fn_8003AD0C");
-void Unk8003AAEC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_8003AAEC");
-
 void Bind(void *a_pTexture, TINT a_iUnk1, TINT a_iUnk2);
-void Unk80039F9C(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5)
-    __asm__("fn_80039F9C");
-void Unk8003BCB0(TINT a_iUnk, const void *a_pValue) __asm__("fn_8003BCB0");
-void Unk8003BD98(TINT a_iUnk, const void *a_pValue) __asm__("fn_8003BD98");
-void Unk8003DA04(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_8003DA04");
-void Unk8003DC70(TINT a_iUnk) __asm__("fn_8003DC70");
-void Unk8003DFD0(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_8003DFD0");
-void Unk8003E024(TINT a_iUnk) __asm__("fn_8003E024");
-void Unk8003E07C(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_8003E07C");
-void Unk8003E0B0(TINT a_iUnk) __asm__("fn_8003E0B0");
-void Unk8003E558(TINT a_iUnk) __asm__("fn_8003E558");
-
-void Unk80039F48(TINT a_iUnk0, const void *a_pUnk1, TINT a_iUnk2) __asm__("fn_80039F48");
-void Unk8003DEAC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_8003DEAC");
-void Unk8003E1E4(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_8003E1E4");
-
-// The fog call (both of the original's callers pass r3, f1-f4 and the
-// address of a 4-byte copy in r4): GX's GXSetFog(type, startz, endz, nearz,
-// farz, colour), with the colour struct passed by value.
-struct GXColor {
-    TUINT8 r, g, b, a;
-};
-void Unk8003DC98(TINT a_iType, TFLOAT a_fStartZ, TFLOAT a_fEndZ, TFLOAT a_fNearZ, TFLOAT a_fFarZ, GXColor a_oColour)
-    __asm__("fn_8003DC98");
-
-void Unk80039F8C() __asm__("fn_80039F8C");
-void Unk8003D6CC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_8003D6CC");
-void Unk8003D754(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5)
-    __asm__("fn_8003D754");
-void Unk8003D710(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4)
-    __asm__("fn_8003D710");
-void Unk8003D7BC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5)
-    __asm__("fn_8003D7BC");
-void Unk8003D824(TINT a_iUnk, const void *a_pColour) __asm__("fn_8003D824");
-void Unk8003E2D0(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_8003E2D0");
-void Unk8003E870(TINT a_iUnk) __asm__("fn_8003E870");
-void Unk80015714(void *a_pData, TUINT a_uiSize) __asm__("fn_80015714");
-void Unk8003C440(GXTexObj *a_pTexture, TUINT8 *a_pData, TUINT16 a_uiW, TUINT16 a_uiH, TUINT a_uiType, TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3) __asm__("fn_8003C440");
-void Unk8003C814(GXTexObj *a_pTexture, TINT a_iFlag) __asm__("fn_8003C814");
-void Unk8003D754(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_8003D754");
-void Unk8003A2EC() __asm__("fn_8003A2EC");
-void Unk8003A67C() __asm__("fn_8003A67C");
-void Unk8003E58C(const TFLOAT *a_pUnk, TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_8003E58C");
-void Unk8003BC28(void *a_pOut, const void *a_pValue) __asm__("fn_8003BC28");
-// The same three GX colour calls declared with the colour passed by value,
-// as the SDK has them (the effects shader's render copies the colour to the
-// stack before each call; the other callers' code passes a pointer).
-struct GXLightObj {
-    TUINT32 m_auiUnk[0x10];
-};
-void Unk8003BC28(GXLightObj *a_pLight, GXColor a_oColour) __asm__("fn_8003BC28");
-void Unk8003BCB0(TINT a_iChannel, GXColor a_oColour) __asm__("fn_8003BCB0");
-void Unk8003BD98(TINT a_iChannel, GXColor a_oColour) __asm__("fn_8003BD98");
-void Unk8003D824(TINT a_iRegister, GXColor a_oColour) __asm__("fn_8003D824");
-void Unk8003BC18(void *a_pOut, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_8003BC18");
-void Unk8003BC34(void *a_pOut, TINT a_iUnk) __asm__("fn_8003BC34");
-void Unk8001FA6C(void *a_pOut, const void *a_pData) __asm__("fn_8001FA6C");
-void Unk80015744(void *a_pData, TUINT a_uiSize) __asm__("fn_80015744");
-void Unk8003E508(const TGXMatrix *a_pData, TINT a_iUnk) __asm__("fn_8003E508");
-
-void Unk800156E8(void *a_pData, TUINT a_uiSize) __asm__("fn_800156E8");
-void Unk8003C1F4(void *a_pTexture, void *a_pData, TUINT16 a_uiW, TUINT16 a_uiH, TUINT a_uiType, TUINT a_ui0, TUINT a_ui1, TUINT a_ui2) __asm__("fn_8003C1F4");
-void Unk8003C488(void *a_pTexture, TUINT a_ui0, TUINT a_ui1, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4) __asm__("fn_8003C488");
-void Unk8003C7DC(void *a_pOut, void *a_pData, TUINT a_ui0, TUINT16 a_ui1) __asm__("fn_8003C7DC");
-void Unk8003C788(void *a_pTexture, TUINT a_iUnk) __asm__("fn_8003C788");
-void Unk8003D93C(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2) __asm__("fn_8003D93C");
-void Unk8003D984(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4) __asm__("fn_8003D984");
-void Unk8003E340(void *a_pOut, TUINT a_uiFlag) __asm__("fn_8003E340");
 // Nintendo's video mode description (GXRenderModeObj), with only the
 // sizes the game reads.
 struct GXRenderModeObj {
@@ -147,5 +76,109 @@ struct GXRenderModeObj {
     TUINT16 xfbHeight;   // 0x8
     TUINT8 m_aUnkA[0x36]; // 0xA
 };
+
+extern "C" {
+// Vertices.
+void GXSetVtxDesc(TINT a_iAttribute, TINT a_iType);
+void GXClearVtxDesc();
+void GXSetVtxAttrFmt(TINT a_iFormat, TINT a_iAttribute, TINT a_iCount, TINT a_iType, TINT a_iFraction);
+void GXSetArray(TINT a_iAttribute, const void *a_pBase, TINT a_iStride);
+void GXInvalidateVtxCache();
+void GXSetTexCoordGen2(TINT a_iTexCoord, TINT a_iFunction, TINT a_iSource, TINT a_iMatrix, TINT a_iNormalise,
+                       TINT a_iPostMatrix);
+void GXSetNumTexGens(TINT a_iCount);
+void GXBegin(TINT a_iPrimitive, TINT a_iFormat, TINT a_iNumVertices);
+void GXCallDisplayList(void *a_pList, TUINT a_uiSize);
+void GXSetCullMode(TINT a_iMode);
+
+// The command stream.
+void GXFlush();
+void GXAbortFrame();
+void GXDrawDone();
+void GXPixModeSync();
+void GXTexModeSync();
+
+// Copies out of the frame buffer.
+void GXSetTexCopySrc(TUINT16 a_uiLeft, TUINT16 a_uiTop, TUINT16 a_uiWidth, TUINT16 a_uiHeight);
+void GXSetTexCopyDst(TUINT16 a_uiWidth, TUINT16 a_uiHeight, TINT a_iFormat, TINT a_iMipMap);
+void GXSetCopyClear(GXColor a_oColour, TUINT32 a_uiZ);
+void GXCopyTex(void *a_pDest, TINT a_iClear);
+
+// Lighting and colour channels.
+void GXInitLightPos(GXLightObj *a_pLight, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ);
+void GXInitLightColor(GXLightObj *a_pLight, GXColor a_oColour);
+void GXLoadLightObjImm(GXLightObj *a_pLight, TINT a_iLight);
+void GXSetNumChans(TINT a_iCount);
+void GXSetChanCtrl(TINT a_iChannel, TINT a_iEnable, TINT a_iAmbientSource, TINT a_iMaterialSource, TINT a_iLightMask,
+                   TINT a_iDiffuse, TINT a_iAttenuation);
+void GXSetChanAmbColor(TINT a_iChannel, GXColor a_oColour);
+void GXSetChanMatColor(TINT a_iChannel, GXColor a_oColour);
+
+// Textures and palettes.
+void GXInitTexObj(GXTexObj *a_pTexture, void *a_pImage, TUINT16 a_uiWidth, TUINT16 a_uiHeight, TUINT a_uiFormat,
+                  TUINT a_uiWrapS, TUINT a_uiWrapT, TUINT a_uiMipMap);
+void GXInitTexObjCI(GXTexObj *a_pTexture, void *a_pImage, TUINT16 a_uiWidth, TUINT16 a_uiHeight, TUINT a_uiFormat,
+                    TUINT a_uiWrapS, TUINT a_uiWrapT, TUINT a_uiMipMap, TUINT a_uiTlut);
+void GXInitTexObjLOD(GXTexObj *a_pTexture, TUINT a_uiMinFilter, TUINT a_uiMagFilter, TFLOAT a_fMinLOD, TFLOAT a_fMaxLOD,
+                     TFLOAT a_fLODBias, TUINT a_uiBiasClamp, TUINT a_uiEdgeLOD, TUINT a_uiMaxAnisotropy);
+void GXLoadTexObj(GXTexObj *a_pTexture, TUINT a_uiMap);
+void GXLoadTexObjPreLoaded(GXTexObj *a_pTexture, void *a_pRegion, TUINT a_uiMap);
+void GXPreLoadEntireTexture(GXTexObj *a_pTexture, void *a_pRegion);
+void GXInitTlutObj(GXTlutObj *a_pPalette, void *a_pData, TUINT a_uiFormat, TUINT16 a_uiNumEntries);
+void GXLoadTlut(GXTlutObj *a_pPalette, TUINT a_uiTlut);
+void GXInitTexCacheRegion(void *a_pRegion, TINT a_iIs32BitMipMap, TINT a_iEvenAddress, TINT a_iEvenSize,
+                          TINT a_iOddAddress, TINT a_iOddSize);
+void GXInitTexPreLoadRegion(void *a_pRegion, TINT a_iEvenAddress, TINT a_iEvenSize, TINT a_iOddAddress,
+                            TINT a_iOddSize);
+void GXInvalidateTexRegion(void *a_pRegion);
+void *GXSetTexRegionCallback(void *a_pCallback);
+
+// The texture environment (how each stage mixes colours).
+void GXSetNumTevStages(TINT a_iCount);
+void GXSetTevOrder(TINT a_iStage, TINT a_iTexCoord, TINT a_iMap, TINT a_iColour);
+void GXSetTevOp(TINT a_iStage, TINT a_iMode);
+void GXSetTevColorIn(TINT a_iStage, TINT a_iA, TINT a_iB, TINT a_iC, TINT a_iD);
+void GXSetTevAlphaIn(TINT a_iStage, TINT a_iA, TINT a_iB, TINT a_iC, TINT a_iD);
+void GXSetTevColorOp(TINT a_iStage, TINT a_iOp, TINT a_iBias, TINT a_iScale, TINT a_iClamp, TINT a_iOutput);
+void GXSetTevAlphaOp(TINT a_iStage, TINT a_iOp, TINT a_iBias, TINT a_iScale, TINT a_iClamp, TINT a_iOutput);
+void GXSetTevColor(TINT a_iRegister, GXColor a_oColour);
+void GXSetTevSwapMode(TUINT a_uiStage, TUINT a_uiRasterTable, TUINT a_uiTextureTable);
+void GXSetTevSwapModeTable(TUINT a_uiTable, TUINT a_uiRed, TUINT a_uiGreen, TUINT a_uiBlue, TUINT a_uiAlpha);
+
+// Pixels.
+void GXSetAlphaCompare(TINT a_iCompare0, TINT a_iReference0, TINT a_iOp, TINT a_iCompare1, TINT a_iReference1);
+void GXSetBlendMode(TINT a_iType, TINT a_iSource, TINT a_iDest, TINT a_iLogicOp);
+void GXSetColorUpdate(TINT a_iEnable);
+void GXSetAlphaUpdate(TINT a_iEnable);
+void GXSetDstAlpha(TINT a_iEnable, TINT a_iAlpha);
+void GXSetZMode(TINT a_iCompare, TINT a_iFunction, TINT a_iUpdate);
+void GXSetZCompLoc(TINT a_iBeforeTexture);
+void GXSetFog(TINT a_iType, TFLOAT a_fStartZ, TFLOAT a_fEndZ, TFLOAT a_fNearZ, TFLOAT a_fFarZ, GXColor a_oColour);
+void GXSetFogRangeAdj(TINT a_iEnable, TINT a_iCentre, const void *a_pTable);
+
+// Matrices and the viewport.
+void GXSetProjection(const void *a_pMatrix, TUINT a_uiType);
+void GXSetProjectionv(const TFLOAT *a_pProjection);
+void GXGetProjectionv(TFLOAT *a_pProjection);
+void GXLoadPosMtxImm(const TGXMatrix *a_pMatrix, TINT a_iIndex);
+void GXLoadNrmMtxImm(const TGXMatrix *a_pMatrix, TINT a_iIndex);
+void GXLoadTexMtxImm(const TFLOAT *a_pMatrix, TINT a_iIndex, TINT a_iType);
+void GXSetCurrentMtx(TINT a_iIndex);
+void GXSetViewport(TFLOAT a_fLeft, TFLOAT a_fTop, TFLOAT a_fWidth, TFLOAT a_fHeight, TFLOAT a_fNearZ, TFLOAT a_fFarZ);
+void GXSetScissor(TINT a_iLeft, TINT a_iTop, TINT a_iWidth, TINT a_iHeight);
+void GXSetClipMode(TINT a_iMode);
+
+// The data cache (Nintendo's OS library).
+void DCInvalidateRange(void *a_pData, TUINT a_uiSize);
+void DCFlushRange(void *a_pData, TUINT a_uiSize);
+void DCStoreRange(void *a_pData, TUINT a_uiSize);
+}
+
+// The colour calls again, for the callers whose code passes the address of
+// a colour (by value, the compiler copies it to the stack first).
+void GXInitLightColor(GXLightObj *a_pLight, const void *a_pColour) __asm__("GXInitLightColor");
+void GXSetChanAmbColor(TINT a_iChannel, const void *a_pColour) __asm__("GXSetChanAmbColor");
+void GXSetChanMatColor(TINT a_iChannel, const void *a_pColour) __asm__("GXSetChanMatColor");
+void GXSetTevColor(TINT a_iRegister, const void *a_pColour) __asm__("GXSetTevColor");
 
 #endif

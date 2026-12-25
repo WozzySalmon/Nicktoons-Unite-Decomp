@@ -76,7 +76,7 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
     TGXMatrix oModelView;
 
     MakeGXMatrix(&oModelView, &pPacket->m_oModelViewMatrix);
-    Unk8003E4B8(&oModelView, 0);
+    GXLoadPosMtxImm(&oModelView, 0);
 
     TVertexPoolResourceInterface *pVertexPool = pMesh->GetVertexPool();
     TIndexPoolResourceInterface *pIndexPool = pMesh->GetIndexPool();
@@ -85,10 +85,10 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
     TUINT8 *pStream0 = pVertex->GetStreamData(0);
     TUINT8 *pStream1 = pVertex->GetStreamData(1);
     TUINT8 *pStream2 = pVertex->GetStreamData(2);
-    Unk80039F48(9, pStream0, 0xC);
-    Unk80039F48(0xB, pStream1, 4);
-    Unk80039F48(0xD, pStream2, 8);
-    Unk8003AAEC(0x98, 0, pIndexPool->m_uiNumIndices);
+    GXSetArray(9, pStream0, 0xC);
+    GXSetArray(0xB, pStream1, 4);
+    GXSetArray(0xD, pStream2, 8);
+    GXBegin(0x98, 0, pIndexPool->m_uiNumIndices);
 
     // The index buffer is sent three halfwords at a time.
     TUINT16 (*pIndices)[3] = (TUINT16 (*)[3])((TIndexPoolResource *)pIndexPool)->GetIndexData();
@@ -108,27 +108,27 @@ void ASysShaderHAL::Flush()
     m_oOrderTable2.Render();
     m_oOrderTable0.Render();
     m_oOrderTable1.Render();
-    Unk8003E0B0(1);
+    GXSetZCompLoc(1);
 }
 
 void ASysShaderHAL::StartFlush()
 {
     ms_uiState = 1;
-    Unk8003E024(1);
-    Unk8003E1E4(1, 0);
-    Unk8003AD0C(0);
-    Unk8003972C();
-    Unk80038EA4(9, 3);
-    Unk80038EA4(0xB, 3);
-    Unk80038EA4(0xD, 3);
-    Unk80039764(0, 9, 1, 4, 0);
-    Unk80039764(0, 0xB, 1, 5, 0);
-    Unk80039764(0, 0xD, 1, 4, 0);
+    GXSetColorUpdate(1);
+    GXSetDstAlpha(1, 0);
+    GXSetCullMode(0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 3);
+    GXSetVtxDesc(0xB, 3);
+    GXSetVtxDesc(0xD, 3);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
+    GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
 
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
-    Unk8003DFD0(1, 4, 5, 0xF);
-    Unk8003BEBC(0, 0, 1, 1, 0, 0, 2);
-    Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
+    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
+    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
 
     TFLOAT fOne = 1.0f;
     TVector4 oFogColour = pContext->m_FogColor;
@@ -138,19 +138,19 @@ void ASysShaderHAL::StartFlush()
     GXColor oColour = { (TUINT8)(oFogColour.x * 255.0f), (TUINT8)(oFogColour.y * 255.0f),
                         (TUINT8)(oFogColour.z * 255.0f), 0xFF };
 
-    Unk8003DC98(4, fStart, fEnd, fOne, fFar, oColour);
-    Unk8003DEAC(0, 0, 0);
+    GXSetFog(4, fStart, fEnd, fOne, fFar, oColour);
+    GXSetFogRangeAdj(0, 0, 0);
 }
 
 void ASysShaderHAL::EndFlush()
 {
     GXColor oColour = { 0, 0, 0, 0 };
 
-    Unk8003DC98(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
-    Unk8003E024(1);
-    Unk8003E0B0(1);
-    Unk8003E07C(1, 3, 1);
-    Unk8003DFD0(1, 4, 5, 0xF);
+    GXSetFog(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
+    GXSetColorUpdate(1);
+    GXSetZCompLoc(1);
+    GXSetZMode(1, 3, 1);
+    GXSetBlendMode(1, 4, 5, 0xF);
 }
 
 ASysMaterialHAL::ASysMaterialHAL()
@@ -206,26 +206,26 @@ void ASysMaterialHAL::PreRender()
     TTextureResourceHAL *pTexture = m_pTextures[0];
 
     if (pTexture) {
-        Unk8003D640(0, 0);
-        Unk8003DAD4(0, 0, 0, 4);
+        GXSetTevOp(0, 0);
+        GXSetTevOrder(0, 0, 0, 4);
         pTexture->Bind(0, 0);
-        Unk8003BE80(1);
-        Unk8003A21C(1);
-        Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
+        GXSetNumChans(1);
+        GXSetNumTexGens(1);
+        GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
     } else {
-        Unk8003BE80(1);
-        Unk8003A21C(0);
-        Unk8003DC70(1);
-        Unk8003DAD4(0, 0xFF, 0xFF, 4);
-        Unk8003D640(0, 4);
+        GXSetNumChans(1);
+        GXSetNumTexGens(0);
+        GXSetNumTevStages(1);
+        GXSetTevOrder(0, 0xFF, 0xFF, 4);
+        GXSetTevOp(0, 4);
     }
 
     switch (m_eBlendMode) {
     case 6:
         if (ASysShaderHAL::ms_uiState != 2) {
-            Unk8003E0B0(0);
-            Unk8003E07C(1, 3, 0);
-            Unk8003DFD0(1, 4, 5, 0xF);
+            GXSetZCompLoc(0);
+            GXSetZMode(1, 3, 0);
+            GXSetBlendMode(1, 4, 5, 0xF);
             ASysShaderHAL::ms_uiState = 2;
         }
         break;
@@ -235,59 +235,59 @@ void ASysMaterialHAL::PreRender()
                 (pTexture->GetGXTlutFormat() == 2 &&
                  (pTexture->GetGXFormat() == 8 || pTexture->GetGXFormat() == 9 || pTexture->GetGXFormat() == 10))) {
                 if (ASysShaderHAL::ms_uiState != 4) {
-                    Unk8003E07C(1, 3, 0);
-                    Unk8003E0B0(0);
-                    Unk8003DA04(6, 0x80, 1, 0, 0);
+                    GXSetZMode(1, 3, 0);
+                    GXSetZCompLoc(0);
+                    GXSetAlphaCompare(6, 0x80, 1, 0, 0);
                     ASysShaderHAL::ms_uiState = 4;
                 }
             } else if (ASysShaderHAL::ms_uiState != 0x10) {
-                Unk8003E0B0(1);
+                GXSetZCompLoc(1);
                 ASysShaderHAL::ms_uiState = 0x10;
             }
         } else if (ASysShaderHAL::ms_uiState != 8) {
-            Unk8003E0B0(1);
+            GXSetZCompLoc(1);
             ASysShaderHAL::ms_uiState = 8;
         }
         break;
     case 3:
         if (ASysShaderHAL::ms_uiState != 0x20) {
-            Unk8003E0B0(0);
-            Unk8003DA04(6, 1, 1, 0, 0);
-            Unk8003E07C(1, 3, 0);
-            Unk8003DFD0(1, 4, 1, 1);
+            GXSetZCompLoc(0);
+            GXSetAlphaCompare(6, 1, 1, 0, 0);
+            GXSetZMode(1, 3, 0);
+            GXSetBlendMode(1, 4, 1, 1);
             ASysShaderHAL::ms_uiState = 0x20;
         }
         break;
     case 1:
         if (ASysShaderHAL::ms_uiState != 0x40) {
-            Unk8003E0B0(0);
-            Unk8003DA04(6, 1, 1, 0, 0);
-            Unk8003E07C(1, 3, 0);
-            Unk8003DFD0(1, 4, 5, 0xF);
+            GXSetZCompLoc(0);
+            GXSetAlphaCompare(6, 1, 1, 0, 0);
+            GXSetZMode(1, 3, 0);
+            GXSetBlendMode(1, 4, 5, 0xF);
             ASysShaderHAL::ms_uiState = 0x40;
         }
         break;
     case 2:
         if (ASysShaderHAL::ms_uiState != 0x80) {
-            Unk8003E0B0(0);
-            Unk8003DA04(6, 1, 1, 0, 0);
-            Unk8003E07C(1, 3, 0);
+            GXSetZCompLoc(0);
+            GXSetAlphaCompare(6, 1, 1, 0, 0);
+            GXSetZMode(1, 3, 0);
             ASysShaderHAL::ms_uiState = 0x80;
         }
         break;
     case 4:
         if (ASysShaderHAL::ms_uiState != 0x100) {
-            Unk8003E0B0(0);
-            Unk8003DA04(6, 1, 1, 0, 0);
-            Unk8003E07C(1, 3, 0);
+            GXSetZCompLoc(0);
+            GXSetAlphaCompare(6, 1, 1, 0, 0);
+            GXSetZMode(1, 3, 0);
             ASysShaderHAL::ms_uiState = 0x100;
         }
         break;
     case 5:
         if (ASysShaderHAL::ms_uiState != 0x200) {
-            Unk8003E0B0(0);
-            Unk8003DA04(6, 0x80, 1, 0, 0);
-            Unk8003E07C(1, 3, 0);
+            GXSetZCompLoc(0);
+            GXSetAlphaCompare(6, 0x80, 1, 0, 0);
+            GXSetZMode(1, 3, 0);
             ASysShaderHAL::ms_uiState = 0x200;
         }
         break;

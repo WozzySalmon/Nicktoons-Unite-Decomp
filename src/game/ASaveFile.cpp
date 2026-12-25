@@ -6,6 +6,7 @@
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"
 #include "game/ALoadingScreenState.h"
+#include "dolphin/os.h"
 
 // --- ASaveFile / AGameProgress ---
 
@@ -86,13 +87,12 @@ void ASaveFile::CopyFrom(ASaveFile *a_pOther)
     TUtil::MemCopy(m_pData, a_pOther->m_pData, m_uiSize);
 }
 
-TINT Unk8001A008() __asm__("fn_8001A008");
 
 void AGameSettings::SetDefaults()
 {
     m_fSoundVolume = 1.0f;
     m_fMusicVolume = 0.5f;
-    if (Unk8001A008() == 0)
+    if (OSGetSoundMode() == 0)
         m_iSpeakerMode = 2;
     else
         m_iSpeakerMode = 4;
@@ -106,7 +106,7 @@ void ApplyVolumes(AGameSettings *a_pThis)
         ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "GUI", TNULL), a_pThis->m_fSoundVolume, 0.0f);
         ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "VO", TNULL), a_pThis->m_fSoundVolume, 0.0f);
         ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "Music", TNULL), a_pThis->m_fMusicVolume, 0.0f);
-        if (Unk8001A008() == 0)
+        if (OSGetSoundMode() == 0)
             a_pThis->m_iSpeakerMode = 2;
         else
             a_pThis->m_iSpeakerMode = 4;

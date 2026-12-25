@@ -4,9 +4,9 @@
 #include <new>
 #include "game/TResetThread.h"
 #include "toshi/TMemory.h"
+#include "dolphin/os.h"
 
 // The SDK's reset button state.
-extern "C" TBOOL fn_8001954C();
 
 TResetThread::TResetThread()
 {
@@ -32,11 +32,11 @@ void TResetThread::Main()
 {
     while (!m_bReset) {
         if (m_bPressed) {
-            if (!fn_8001954C()) {
+            if (!OSGetResetButtonState()) {
                 m_bReset = TTRUE;
                 break;
             }
-        } else if (fn_8001954C()) {
+        } else if (OSGetResetButtonState()) {
             m_bPressed = TTRUE;
         }
         TThread::Sleep(20);

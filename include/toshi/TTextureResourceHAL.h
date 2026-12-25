@@ -10,8 +10,8 @@
 // the other methods configure, fill and release the data.
 class TTextureResourceHAL {
 public:
-    GXTexObj m_aObj00[8]; // 0x0
-    GXTexObj m_aObj20[8]; // 0x20
+    GXTexObj m_oTexObj;  // 0x0
+    GXTexObj m_oTexObj2; // 0x20: the second half of a two-palette texture
 
     TTextureResourceHAL(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4, TUINT a_ui5,
                  void *a_pData, void *a_pUnk0, void *a_pUnk1);
@@ -46,8 +46,8 @@ public:
 
     TUINT8 *m_pData;       // 0x40
     TUINT32 m_uiFlags;     // 0x44
-    GXTexObj m_aObj48[3];  // 0x48
-    GXTexObj m_aObj54[3];  // 0x54
+    GXTlutObj m_oTlutObj;  // 0x48
+    GXTlutObj m_oTlutObj2; // 0x54
     TUINT32 m_uiTlutName;     // 0x60
     void *m_pPalette;        // 0x64
     void *m_pPalette2;        // 0x68

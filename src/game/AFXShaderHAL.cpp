@@ -80,25 +80,25 @@ AFXMaterial *AFXShaderHAL::CreateMaterial(const TCHAR *a_szName)
 void AFXShaderHAL::Flush()
 {
     TRenderInterface::ms_pSingleton->GetCurrentContext();
-    Unk8003E07C(1, 3, 1);
-    Unk8003DFD0(1, 4, 5, 0xF);
-    Unk8003A67C();
-    Unk80039F8C();
+    GXSetZMode(1, 3, 1);
+    GXSetBlendMode(1, 4, 5, 0xF);
+    GXDrawDone();
+    GXInvalidateVtxCache();
     m_oOpaqueOrderTable.Render();
     m_oAlphaOrderTable.Render();
-    Unk8003E0B0(1);
+    GXSetZCompLoc(1);
 }
 
 void AFXShaderHAL::StartFlush()
 {
-    Unk8003E024(1);
-    Unk8003E1E4(1, 0);
-    Unk8003DA04(6, 0x80, 1, 0, 0);
-    Unk8003E07C(1, 3, 1);
-    Unk8003DFD0(1, 4, 5, 0xF);
-    Unk8003DAD4(0, 0, 0, 4);
-    Unk8003DAD4(1, 1, 1, 4);
-    Unk8003DAD4(2, 2, 2, 4);
+    GXSetColorUpdate(1);
+    GXSetDstAlpha(1, 0);
+    GXSetAlphaCompare(6, 0x80, 1, 0, 0);
+    GXSetZMode(1, 3, 1);
+    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetTevOrder(0, 0, 0, 4);
+    GXSetTevOrder(1, 1, 1, 4);
+    GXSetTevOrder(2, 2, 2, 4);
     if (g_iFXFogEnabled) {
         TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
         TFLOAT fOne = 1.0f;
@@ -108,18 +108,18 @@ void AFXShaderHAL::StartFlush()
         TFLOAT fFar = ARenderer::ms_pSingleton->m_fFogEnd;
         GXColor oColour = { (TUINT8)(oFogColour.x * 255.0f), (TUINT8)(oFogColour.y * 255.0f),
                             (TUINT8)(oFogColour.z * 255.0f), 0xFF };
-        Unk8003DC98(2, fStart, fEnd, fOne, fFar, oColour);
-        Unk8003DEAC(0, 0, 0);
+        GXSetFog(2, fStart, fEnd, fOne, fFar, oColour);
+        GXSetFogRangeAdj(0, 0, 0);
     }
 }
 
 void AFXShaderHAL::EndFlush()
 {
     GXColor oColour = { 0, 0, 0, 0 };
-    Unk8003DC98(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
-    Unk8003E024(1);
-    Unk8003E07C(1, 3, 1);
-    Unk8003E0B0(1);
+    GXSetFog(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
+    GXSetColorUpdate(1);
+    GXSetZMode(1, 3, 1);
+    GXSetZCompLoc(1);
 }
 
 AFXMaterialHAL::AFXMaterialHAL()
@@ -207,41 +207,41 @@ void AFXMaterialHAL::PreRender()
     TTextureResourceHAL *pTexture = m_pTextures[0];
 
     if (pTexture1 == TNULL && m_fFade <= 0.0f) {
-        Unk8003D640(0, 0);
+        GXSetTevOp(0, 0);
         pTexture->Bind(0, 0);
     } else {
         TINT iFade = (TINT)(m_fFade * 255.0f);
         GXColor oFade = { (TUINT8)iFade, (TUINT8)iFade, (TUINT8)iFade, (TUINT8)iFade };
-        Unk8003D824(1, oFade);
+        GXSetTevColor(1, oFade);
         pTexture->Bind(0, 0);
         pTexture1->Bind(1, 0);
-        Unk8003D640(0, 0);
-        Unk8003D640(1, 0);
-        Unk8003D640(2, 0);
-        Unk8003DC70(3);
-        Unk8003D6CC(0, 0xF, 0xF, 0xF, 8);
-        Unk8003D754(0, 0, 0, 0, 1, 0);
-        Unk8003D6CC(1, 0, 8, 2, 0xF);
-        Unk8003D754(1, 0, 0, 0, 1, 0);
-        Unk8003D6CC(2, 0xF, 0, 0xA, 0xF);
-        Unk8003D754(2, 0, 0, 0, 1, 0);
-        Unk8003D710(0, 7, 7, 7, 4);
-        Unk8003D7BC(0, 0, 0, 0, 1, 0);
-        Unk8003D710(1, 0, 4, 1, 7);
-        Unk8003D7BC(1, 0, 0, 0, 1, 0);
-        Unk8003D710(2, 7, 0, 5, 7);
-        Unk8003D7BC(2, 0, 0, 0, 1, 0);
+        GXSetTevOp(0, 0);
+        GXSetTevOp(1, 0);
+        GXSetTevOp(2, 0);
+        GXSetNumTevStages(3);
+        GXSetTevColorIn(0, 0xF, 0xF, 0xF, 8);
+        GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+        GXSetTevColorIn(1, 0, 8, 2, 0xF);
+        GXSetTevColorOp(1, 0, 0, 0, 1, 0);
+        GXSetTevColorIn(2, 0xF, 0, 0xA, 0xF);
+        GXSetTevColorOp(2, 0, 0, 0, 1, 0);
+        GXSetTevAlphaIn(0, 7, 7, 7, 4);
+        GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+        GXSetTevAlphaIn(1, 0, 4, 1, 7);
+        GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
+        GXSetTevAlphaIn(2, 7, 0, 5, 7);
+        GXSetTevAlphaOp(2, 0, 0, 0, 1, 0);
     }
 
-    Unk8003BE80(1);
+    GXSetNumChans(1);
     switch (m_iUVMode) {
     case 0:
-        Unk8003BEBC(0, 0, 0, 1, 1, 0, 2);
-        Unk8003BEBC(2, 1, 0, 1, 1, 2, 2);
+        GXSetChanCtrl(0, 0, 0, 1, 1, 0, 2);
+        GXSetChanCtrl(2, 1, 0, 1, 1, 2, 2);
         break;
     case 1:
-        Unk8003BEBC(0, 1, 0, 0, 1, 2, 2);
-        Unk8003BEBC(2, 1, 0, 0, 1, 2, 2);
+        GXSetChanCtrl(0, 1, 0, 0, 1, 2, 2);
+        GXSetChanCtrl(2, 1, 0, 0, 1, 2, 2);
         break;
     case 2:
         break;
@@ -251,13 +251,13 @@ void AFXMaterialHAL::PreRender()
     if (!(m_Flags & 8))
         bAlpha = TFALSE;
     if (bAlpha) {
-        Unk8003BEBC(0, 0, 1, 1, 1, 0, 2);
-        Unk8003BEBC(2, 0, 1, 1, 1, 0, 2);
+        GXSetChanCtrl(0, 0, 1, 1, 1, 0, 2);
+        GXSetChanCtrl(2, 0, 1, 1, 1, 0, 2);
     }
 
     if (m_aUVWrap[0] == 0) {
-        Unk8003A21C(1);
-        Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
+        GXSetNumTexGens(1);
+        GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
     } else {
         TFLOAT afMatrix[3][4];
         // DEADLOCAL: 48 bytes of the original's frame that no instruction
@@ -266,63 +266,63 @@ void AFXMaterialHAL::PreRender()
         TVector4 vUnused1;
         TVector4 vUnused2;
         TVector4 vUnused3;
-        Unk8001FB64(&afMatrix[0][0], m_aUVOffsets[0].x, m_aUVOffsets[0].y, 0.0f);
-        Unk8003E58C(&afMatrix[0][0], 0x1E, 1);
-        Unk8003A21C(1);
-        Unk80039F9C(0, 1, 4, 0x1E, 0, 0x7D);
+        PSMTXTrans(&afMatrix[0][0], m_aUVOffsets[0].x, m_aUVOffsets[0].y, 0.0f);
+        GXLoadTexMtxImm(&afMatrix[0][0], 0x1E, 1);
+        GXSetNumTexGens(1);
+        GXSetTexCoordGen2(0, 1, 4, 0x1E, 0, 0x7D);
     }
 
     if (m_iFXFlag != 0)
-        Unk8003AD0C(1);
+        GXSetCullMode(1);
     else
-        Unk8003AD0C(0);
-    Unk8003DAD4(0, 0, 0, 4);
+        GXSetCullMode(0);
+    GXSetTevOrder(0, 0, 0, 4);
 
     switch (m_eBlendMode) {
     case 0:
         if (pTexture != TNULL) {
             if (pTexture->GetGXFormat() == 5 || pTexture->GetGXFormat() == 6 || pTexture->GetGXFormat() == 14 ||
                 ((pTexture->GetGXFormat() == 8 || pTexture->GetGXFormat() == 9) && (pTexture->GetGXTlutFormat() == 2 || pTexture->GetGXTlutFormat() == 0))) {
-                Unk8003E0B0(0);
-                Unk8003AD0C(0);
-                Unk8003DA04(6, 0x80, 1, 0, 0);
-                Unk8003E07C(1, 3, 1);
+                GXSetZCompLoc(0);
+                GXSetCullMode(0);
+                GXSetAlphaCompare(6, 0x80, 1, 0, 0);
+                GXSetZMode(1, 3, 1);
                 return;
             }
         }
-        Unk8003E0B0(1);
+        GXSetZCompLoc(1);
         return;
     case 4:
-        Unk8003E0B0(0);
-        Unk8003DA04(6, 1, 1, 0, 0);
-        Unk8003E07C(1, 3, 0);
-        Unk8003DFD0(1, 4, 1, 0xF);
+        GXSetZCompLoc(0);
+        GXSetAlphaCompare(6, 1, 1, 0, 0);
+        GXSetZMode(1, 3, 0);
+        GXSetBlendMode(1, 4, 1, 0xF);
         return;
     case 1:
-        Unk8003E0B0(0);
-        Unk8003DA04(6, 1, 1, 0, 0);
-        Unk8003E07C(1, 3, 0);
-        Unk8003DFD0(1, 4, 5, 0xF);
+        GXSetZCompLoc(0);
+        GXSetAlphaCompare(6, 1, 1, 0, 0);
+        GXSetZMode(1, 3, 0);
+        GXSetBlendMode(1, 4, 5, 0xF);
         return;
     case 2:
-        Unk8003E0B0(0);
-        Unk8003DA04(6, 1, 1, 0, 0);
-        Unk8003E07C(1, 3, 0);
-        Unk8003DFD0(1, 4, 5, 0xF);
+        GXSetZCompLoc(0);
+        GXSetAlphaCompare(6, 1, 1, 0, 0);
+        GXSetZMode(1, 3, 0);
+        GXSetBlendMode(1, 4, 5, 0xF);
         return;
     case 3:
-        Unk8003E0B0(0);
-        Unk8003DA04(6, 0x80, 1, 0, 0);
-        Unk8003E07C(1, 3, 0);
+        GXSetZCompLoc(0);
+        GXSetAlphaCompare(6, 0x80, 1, 0, 0);
+        GXSetZMode(1, 3, 0);
         return;
     case 5:
-        Unk8003E0B0(0);
-        Unk8003DA04(6, 0x80, 1, 0, 0);
-        Unk8003E07C(1, 3, 0);
+        GXSetZCompLoc(0);
+        GXSetAlphaCompare(6, 0x80, 1, 0, 0);
+        GXSetZMode(1, 3, 0);
         return;
     default:
-        Unk8003E0B0(0);
-        Unk8003DA04(6, 0x80, 1, 0, 0);
+        GXSetZCompLoc(0);
+        GXSetAlphaCompare(6, 0x80, 1, 0, 0);
         return;
     }
 }
@@ -335,10 +335,10 @@ void LoadMatrices(ADisplayListNode *p)
 {
     for (TINT i = 0; i <= 9 && p->m_aUnkC[i] != 0xFF; i++) {
         TUINT8 b = p->m_aUnkC[i];
-        Unk8003E4B8(&s_aFXMatrices[b], i * 3);
-        Unk8003E508(&s_aFXNormalMatrices[b], i * 3);
+        GXLoadPosMtxImm(&s_aFXMatrices[b], i * 3);
+        GXLoadNrmMtxImm(&s_aFXNormalMatrices[b], i * 3);
     }
-    Unk8003E2D0(p->m_iDisplayList, p->m_iDisplayListSize);
+    GXCallDisplayList(p->m_pDisplayList, p->m_uiDisplayListSize);
 }
 
 AFXMeshHAL::AFXMeshHAL()
@@ -368,23 +368,23 @@ TBOOL AFXMeshHAL::Render()
 void AFXShaderHAL::Render(void *a_pRenderPacket)
 {
     TRenderPacket *pPacket = (TRenderPacket *)a_pRenderPacket;
-    Unk8003A2EC();
-    Unk80039F8C();
+    GXFlush();
+    GXInvalidateVtxCache();
 
     TBOOL bAlpha = TTRUE;
     AFXMeshHAL *pMesh = (AFXMeshHAL *)pPacket->m_pMesh;
     if (!(pPacket->m_pMaterial->m_Flags & 8))
         bAlpha = TFALSE;
     if (bAlpha)
-        Unk8003E1E4(1, pPacket->m_ucAlpha);
+        GXSetDstAlpha(1, pPacket->m_ucAlpha);
     else
-        Unk8003E1E4(1, 0);
+        GXSetDstAlpha(1, 0);
 
     // A local static, not a literal: its .rodata word comes before the
     // 255.0f below, and its address is loaded here, ahead of the first call.
     static const TFLOAT s_fDistance = 1000000.0f;
     GXColor oWhite = { 0xFF, 0xFF, 0xFF, pPacket->m_ucAlpha };
-    Unk8003BD98(4, oWhite);
+    GXSetChanMatColor(4, oWhite);
 
     const TVector3 &rAmbient = pPacket->m_oAmbientColour;
     GXColor oAmbient = { (TUINT8)(rAmbient.x * 255.0f), (TUINT8)(rAmbient.y * 255.0f),
@@ -409,28 +409,28 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
     vViewDir.y = -(vViewDir.y * s_fDistance);
     vViewDir.z = -(vViewDir.z * s_fDistance);
 
-    Unk8003BC18(&oScratch.oLight, vViewDir.x, vViewDir.y, vViewDir.z);
-    Unk8003BC28(&oScratch.oLight, oLight);
-    Unk8003BC34(&oScratch.oLight, 1);
-    Unk8003BCB0(0, oAmbient);
-    Unk8003BCB0(2, oWhite);
-    Unk8003BD98(4, oWhite);
+    GXInitLightPos(&oScratch.oLight, vViewDir.x, vViewDir.y, vViewDir.z);
+    GXInitLightColor(&oScratch.oLight, oLight);
+    GXLoadLightObjImm(&oScratch.oLight, 1);
+    GXSetChanAmbColor(0, oAmbient);
+    GXSetChanAmbColor(2, oWhite);
+    GXSetChanMatColor(4, oWhite);
 
     AFXMeshData *pData = (AFXMeshData *)pMesh->m_pMeshData;
-    Unk8003972C();
-    Unk80038EA4(0, 1);
-    Unk80038EA4(9, pData->m_iPositionStride);
-    Unk80038EA4(0xA, pData->m_iColourStride);
-    Unk80038EA4(0xB, pData->m_iNormalStride);
-    Unk80038EA4(0xD, pData->m_iUVStride);
-    Unk80039764(0, 9, 1, 3, pData->m_iPositionFraction);
-    Unk80039764(0, 0xA, 0, 1, 6);
-    Unk80039764(0, 0xB, 1, 3, 0);
-    Unk80039764(0, 0xD, 1, 3, 8);
-    Unk80039F48(9, (const void *)pData->m_iPositions, 6);
-    Unk80039F48(0xA, (const void *)pData->m_iColours, 3);
-    Unk80039F48(0xB, (const void *)pData->m_iNormals, 2);
-    Unk80039F48(0xD, (const void *)pData->m_iUVs, 4);
+    GXClearVtxDesc();
+    GXSetVtxDesc(0, 1);
+    GXSetVtxDesc(9, pData->m_iPositionStride);
+    GXSetVtxDesc(0xA, pData->m_iColourStride);
+    GXSetVtxDesc(0xB, pData->m_iNormalStride);
+    GXSetVtxDesc(0xD, pData->m_iUVStride);
+    GXSetVtxAttrFmt(0, 9, 1, 3, pData->m_iPositionFraction);
+    GXSetVtxAttrFmt(0, 0xA, 0, 1, 6);
+    GXSetVtxAttrFmt(0, 0xB, 1, 3, 0);
+    GXSetVtxAttrFmt(0, 0xD, 1, 3, 8);
+    GXSetArray(9, (const void *)pData->m_iPositions, 6);
+    GXSetArray(0xA, (const void *)pData->m_iColours, 3);
+    GXSetArray(0xB, (const void *)pData->m_iNormals, 2);
+    GXSetArray(0xD, (const void *)pData->m_iUVs, 4);
 
     const TMatrix44 &rModelView = pPacket->m_oModelViewMatrix;
     TSkeletonInstance *pSkeleton = (TSkeletonInstance *)pPacket->m_uiSkeletonInstance;
@@ -439,14 +439,14 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
         TMatrix44 oMatrix;
         oMatrix.Multiply(rModelView, pSkeleton->m_pBones[i].m_Transform);
         MakeGXMatrix(&s_aFXMatrices[i], &oMatrix);
-        Unk8001FA6C(&s_aFXMatrices[i], &oScratch.oInverse);
+        PSMTXInverse(&s_aFXMatrices[i], &oScratch.oInverse);
         for (TINT j = 0; j < 3; j++)
             for (TINT k = 0; k < 3; k++)
                 s_aFXNormalMatrices[i].m_af[j][k] = oScratch.oInverse.m_af[k][j];
     }
 
-    Unk80015744(s_aFXMatrices, iNumBones * 0x30);
-    Unk80015744(s_aFXNormalMatrices, iNumBones * 0x30);
+    DCStoreRange(s_aFXMatrices, iNumBones * 0x30);
+    DCStoreRange(s_aFXNormalMatrices, iNumBones * 0x30);
     for (TINT i = 0; i < pData->m_iCount; i++)
         LoadMatrices(&pData->m_pNodes[i]);
 }
@@ -461,7 +461,7 @@ TBOOL AFXMeshHAL::Create(void *a_pUnk)
         do {
             AFXMeshData *pData = (AFXMeshData *)m_pMeshData;
             ADisplayListNode *pNode = &pData->m_pNodes[i];
-            Unk80015714((void *)pNode->m_iDisplayList, (unsigned int)pNode->m_iDisplayListSize);
+            DCFlushRange(pNode->m_pDisplayList, pNode->m_uiDisplayListSize);
             i++;
         } while (i < ((AFXMeshData *)m_pMeshData)->m_iCount);
     }

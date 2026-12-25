@@ -6,12 +6,11 @@
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
 #include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
+#include "dolphin/card.h"
 
 extern "C" {
 // The memory-card library (Nintendo's SDK): read the result of the last
 // call, and format a card.
-TINT fn_80031DF8(TINT a_iChannel);
-TINT fn_800347E0(TINT a_iChannel, void *a_pCallback);
 }
 
 GCFormatCardState::GCFormatCardState(TINT a_iUnk)
@@ -76,7 +75,7 @@ GCSaveLoadState *GCFormatCardState::RunStep(TFLOAT a_fDeltaTime)
         }
         break;
     case 3:
-        m_pSKU->m_iUnmountResult = fn_80031DF8(0);
+        m_pSKU->m_iUnmountResult = CARDGetResultCode(0);
         if (m_pSKU->m_iUnmountResult == -1)
             break;
         if (IsResetPressed()) {
@@ -142,7 +141,7 @@ void GCFormatCardState::SetStep(TINT a_iStep)
         Ask2(0x3D5, 10, 11, 11, -1, -1, -1);
         break;
     case 3:
-        m_pSKU->m_iUnmountResult = fn_800347E0(0, TNULL);
+        m_pSKU->m_iUnmountResult = CARDFormatAsync(0, TNULL);
         DeleteMenu();
         m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3D6), 5.0f);
         break;

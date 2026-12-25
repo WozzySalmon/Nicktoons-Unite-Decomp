@@ -115,41 +115,41 @@ void ASpriteShader::RenderTriangle(const TFLOAT a_fX1, const TFLOAT a_fY1, const
     TRenderInterface::GetSingleton()->GetCurrentContext();
     oTransform = m_mTransform;
     MakeGXMatrix(&oModelView, &oTransform);
-    Unk8003E4B8(&oModelView, 0);
-    Unk8003E558(0);
-    Unk8003AD0C(0);
-    Unk8003E07C(0, 3, 0);
-    Unk8003972C();
-    Unk80038EA4(9, 1);
-    Unk80038EA4(0xB, 1);
-    Unk80038EA4(0xD, 1);
-    Unk80039764(0, 9, 1, 4, 0);
-    Unk80039764(0, 0xB, 1, 5, 0);
-    Unk80039764(0, 0xD, 1, 4, 0);
-    Unk8003DFD0(0, 4, 5, 0xF);
-    Unk8003BEBC(0, 0, 1, 1, 0, 0, 2);
-    Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
+    GXLoadPosMtxImm(&oModelView, 0);
+    GXSetCurrentMtx(0);
+    GXSetCullMode(0);
+    GXSetZMode(0, 3, 0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(0xB, 1);
+    GXSetVtxDesc(0xD, 1);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
+    GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
+    GXSetBlendMode(0, 4, 5, 0xF);
+    GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
+    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
 
     TTextureResourceHAL *pTexture = m_pMaterial->m_pTextures[0];
-    Unk8003E024(1);
+    GXSetColorUpdate(1);
     if (pTexture != TNULL) {
         pTexture->Bind(0, 3);
-        Unk8003BE80(1);
-        Unk8003D640(0, 0);
-        Unk8003A21C(1);
-        Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
-        Unk8003DC70(1);
-        Unk8003DAD4(0, 0, 0, 4);
-        Unk8003DFD0(1, 4, 5, 0xF);
+        GXSetNumChans(1);
+        GXSetTevOp(0, 0);
+        GXSetNumTexGens(1);
+        GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+        GXSetNumTevStages(1);
+        GXSetTevOrder(0, 0, 0, 4);
+        GXSetBlendMode(1, 4, 5, 0xF);
     } else {
-        Unk8003BE80(1);
-        Unk8003A21C(1);
-        Unk8003DC70(1);
-        Unk8003DAD4(0, 0xFF, 0xFF, 4);
-        Unk8003D640(0, 4);
+        GXSetNumChans(1);
+        GXSetNumTexGens(1);
+        GXSetNumTevStages(1);
+        GXSetTevOrder(0, 0xFF, 0xFF, 4);
+        GXSetTevOp(0, 4);
     }
 
-    Unk8003AAEC(0x98, 0, 3);
+    GXBegin(0x98, 0, 3);
     GXWGFifo[0].m_fValue = a_fX1;
     GXWGFifo[0].m_fValue = a_fY1;
     GXWGFifo[0].m_fValue = a_fZ;
@@ -168,7 +168,7 @@ void ASpriteShader::RenderTriangle(const TFLOAT a_fX1, const TFLOAT a_fY1, const
     GXWGFifo[0].m_uiValue = uiColour;
     GXWGFifo[0].m_fValue = a_fU3;
     GXWGFifo[0].m_fValue = a_fV3;
-    Unk8003E07C(1, 3, 0);
+    GXSetZMode(1, 3, 0);
 }
 
 void ASpriteShader::RenderRectangle(const TVector2 &a_rPos1, const TVector2 &a_rUV1, const TVector2 &a_rPos2,
@@ -190,54 +190,54 @@ void ASpriteShader::RenderRectangle(const TFLOAT a_fX1, const TFLOAT a_fY1, cons
     TRenderInterface::GetSingleton()->GetCurrentContext();
     oTransform = m_mTransform;
     GXColor oWhite = { 0xFF, 0xFF, 0xFF, 0xFF };
-    Unk8003BCB0(4, oWhite);
-    Unk8003BD98(5, oWhite);
+    GXSetChanAmbColor(4, oWhite);
+    GXSetChanMatColor(5, oWhite);
     MakeGXMatrix(&oModelView, &oTransform);
-    Unk8003E4B8(&oModelView, 0);
-    Unk8003E558(0);
-    Unk8003AD0C(0);
-    Unk8003972C();
-    Unk80038EA4(9, 1);
-    Unk80038EA4(0xB, 1);
-    Unk80038EA4(0xD, 1);
-    Unk80039764(0, 9, 1, 4, 0);
-    Unk80039764(0, 0xB, 1, 5, 0);
-    Unk80039764(0, 0xD, 1, 4, 0);
-    Unk8003E0B0(0);
-    Unk8003DA04(6, 0, 1, 0, 0);
-    Unk8003BEBC(0, 0, 1, 1, 0, 0, 2);
-    Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
-    Unk8003E024(1);
+    GXLoadPosMtxImm(&oModelView, 0);
+    GXSetCurrentMtx(0);
+    GXSetCullMode(0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(0xB, 1);
+    GXSetVtxDesc(0xD, 1);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
+    GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
+    GXSetZCompLoc(0);
+    GXSetAlphaCompare(6, 0, 1, 0, 0);
+    GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
+    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
+    GXSetColorUpdate(1);
 
     switch (m_pMaterial->m_eBlendMode) {
     case 6:
-        Unk8003DFD0(1, 1, 0, 0xF);
+        GXSetBlendMode(1, 1, 0, 0xF);
         break;
     case 3:
-        Unk8003DFD0(1, 4, 1, 0xF);
+        GXSetBlendMode(1, 4, 1, 0xF);
         break;
     default:
-        Unk8003DFD0(1, 4, 5, 0xF);
+        GXSetBlendMode(1, 4, 5, 0xF);
         break;
     }
 
     TTextureResourceHAL *pTexture = m_pMaterial->m_pTextures[0];
     if (pTexture != TNULL) {
         pTexture->Bind(0, 3);
-        Unk8003BE80(1);
-        Unk8003D640(0, 0);
-        Unk8003A21C(1);
-        Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
-        Unk8003DAD4(0, 0, 0, 4);
+        GXSetNumChans(1);
+        GXSetTevOp(0, 0);
+        GXSetNumTexGens(1);
+        GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+        GXSetTevOrder(0, 0, 0, 4);
     } else {
-        Unk8003BE80(1);
-        Unk8003A21C(0);
-        Unk8003DAD4(0, 0xFF, 0xFF, 4);
-        Unk8003D640(0, 4);
+        GXSetNumChans(1);
+        GXSetNumTexGens(0);
+        GXSetTevOrder(0, 0xFF, 0xFF, 4);
+        GXSetTevOp(0, 4);
     }
-    Unk8003E07C(0, 3, 0);
+    GXSetZMode(0, 3, 0);
 
-    Unk8003AAEC(0x98, 0, 4);
+    GXBegin(0x98, 0, 4);
     GXPosition3f32(a_fX1, a_fY1, a_fZ);
     GXColor1u32(uiColour);
     GXTexCoord2f32(a_fU1, a_fV1);
@@ -250,8 +250,8 @@ void ASpriteShader::RenderRectangle(const TFLOAT a_fX1, const TFLOAT a_fY1, cons
     GXPosition3f32(a_fX2, a_fY2, a_fZ);
     GXColor1u32(uiColour);
     GXTexCoord2f32(a_fU2, a_fV2);
-    Unk8003E07C(1, 3, 0);
-    Unk8003E0B0(1);
+    GXSetZMode(1, 3, 0);
+    GXSetZCompLoc(1);
 }
 
 void ASpriteShader::RenderTriStrip(const TVector2 *a_pPositions, const TVector2 *a_pUVs, TINT a_iNumVertices)
@@ -263,50 +263,50 @@ void ASpriteShader::RenderTriStrip(const TVector2 *a_pPositions, const TVector2 
     TRenderInterface::GetSingleton()->GetCurrentContext();
     oTransform = m_mTransform;
     MakeGXMatrix(&oModelView, &oTransform);
-    Unk8003E4B8(&oModelView, 0);
-    Unk8003E558(0);
-    Unk8003AD0C(0);
-    Unk8003972C();
-    Unk80038EA4(9, 1);
-    Unk80038EA4(0xB, 1);
-    Unk80038EA4(0xD, 1);
-    Unk80039764(0, 9, 1, 4, 0);
-    Unk80039764(0, 0xB, 1, 5, 0);
-    Unk80039764(0, 0xD, 1, 4, 0);
-    Unk8003E0B0(0);
-    Unk8003DA04(6, 0, 1, 0, 0);
-    Unk8003BEBC(0, 0, 1, 1, 0, 0, 2);
-    Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
+    GXLoadPosMtxImm(&oModelView, 0);
+    GXSetCurrentMtx(0);
+    GXSetCullMode(0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(0xB, 1);
+    GXSetVtxDesc(0xD, 1);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
+    GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
+    GXSetZCompLoc(0);
+    GXSetAlphaCompare(6, 0, 1, 0, 0);
+    GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
+    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
 
     TINT eBlend = m_pMaterial->m_eBlendMode;
     switch (eBlend) {
     case 6:
-        Unk8003DFD0(1, 1, 0, 0xF);
+        GXSetBlendMode(1, 1, 0, 0xF);
         break;
     case 3:
-        Unk8003DFD0(1, 4, 1, 0xF);
+        GXSetBlendMode(1, 4, 1, 0xF);
         break;
     default:
-        Unk8003DFD0(1, 4, 5, 0xF);
+        GXSetBlendMode(1, 4, 5, 0xF);
         break;
     }
 
     TTextureResourceHAL *pTexture = m_pMaterial->m_pTextures[0];
     if (pTexture != TNULL) {
         pTexture->Bind(0, 3);
-        Unk8003BE80(1);
-        Unk8003D640(0, 0);
-        Unk8003A21C(1);
-        Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
-        Unk8003DAD4(0, 0, 0, 4);
+        GXSetNumChans(1);
+        GXSetTevOp(0, 0);
+        GXSetNumTexGens(1);
+        GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+        GXSetTevOrder(0, 0, 0, 4);
     } else {
-        Unk8003BE80(1);
-        Unk8003A21C(0);
-        Unk8003DAD4(0, 0xFF, 0xFF, 4);
-        Unk8003D640(0, 4);
+        GXSetNumChans(1);
+        GXSetNumTexGens(0);
+        GXSetTevOrder(0, 0xFF, 0xFF, 4);
+        GXSetTevOp(0, 4);
     }
-    Unk8003E07C(0, 3, 0);
-    Unk8003AAEC(0x98, 0, (TUINT16)a_iNumVertices);
+    GXSetZMode(0, 3, 0);
+    GXBegin(0x98, 0, (TUINT16)a_iNumVertices);
 
     TFLOAT fZ = -10.0f;
     const TVector2 *pPos = a_pPositions;
@@ -318,8 +318,8 @@ void ASpriteShader::RenderTriStrip(const TVector2 *a_pPositions, const TVector2 
         pPos++;
         pUV++;
     }
-    Unk8003E07C(1, 3, 0);
-    Unk8003E0B0(1);
+    GXSetZMode(1, 3, 0);
+    GXSetZCompLoc(1);
 }
 
 void ASpriteShader::RenderLine(const TVector2 &a_rFrom, const TVector2 &a_rTo, TFLOAT a_fZ)
@@ -370,24 +370,24 @@ void ASpriteShader::RenderLineImpl(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFL
     TRenderInterface::GetSingleton()->GetCurrentContext();
     oTransform = m_mTransform;
     MakeGXMatrix(&oModelView, &oTransform);
-    Unk8003E4B8(&oModelView, 0);
-    Unk8003E558(0);
-    Unk8003AD0C(0);
-    Unk8003972C();
-    Unk80038EA4(9, 1);
-    Unk80038EA4(0xB, 1);
-    Unk80039764(0, 9, 1, 4, 0);
-    Unk80039764(0, 0xB, 1, 5, 0);
-    Unk8003DFD0(1, 4, 5, 0xF);
-    Unk8003BEBC(0, 0, 1, 1, 0, 0, 2);
-    Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
-    Unk8003BE80(1);
-    Unk8003A21C(0);
-    Unk8003DC70(1);
-    Unk8003DAD4(0, 0xFF, 0xFF, 4);
-    Unk8003D640(0, 4);
-    Unk8003E07C(0, 3, 0);
-    Unk8003AAEC(0xB0, 0, 2);
+    GXLoadPosMtxImm(&oModelView, 0);
+    GXSetCurrentMtx(0);
+    GXSetCullMode(0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(0xB, 1);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
+    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
+    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
+    GXSetNumChans(1);
+    GXSetNumTexGens(0);
+    GXSetNumTevStages(1);
+    GXSetTevOrder(0, 0xFF, 0xFF, 4);
+    GXSetTevOp(0, 4);
+    GXSetZMode(0, 3, 0);
+    GXBegin(0xB0, 0, 2);
 
     GXWGFifo[0].m_fValue = a_fX1;
     GXWGFifo[0].m_fValue = a_fY1;
@@ -397,7 +397,7 @@ void ASpriteShader::RenderLineImpl(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFL
     GXWGFifo[0].m_fValue = a_fY2;
     GXWGFifo[0].m_fValue = a_fZ;
     GXWGFifo[0].m_uiValue = uiColour;
-    Unk8003E07C(1, 3, 1);
+    GXSetZMode(1, 3, 1);
 }
 
 void ASpriteShader::BeginMeshGeneration()

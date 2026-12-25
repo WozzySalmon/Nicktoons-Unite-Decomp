@@ -51,9 +51,9 @@ typedef struct PADStatus {
 } PADStatus;
 
 extern "C" {
-u32 PADRead(PADStatus *status) __asm__("fn_80026E68");
-int PADReset(u32 mask) __asm__("fn_80026AF4");
-void PADControlMotor(s32 chan, u32 command) __asm__("fn_80027168");
+u32 PADRead(PADStatus *status) __asm__("PADRead");
+int PADReset(u32 mask) __asm__("PADReset");
+void PADControlMotor(s32 chan, u32 command) __asm__("PADControlMotor");
 }
 
 #endif

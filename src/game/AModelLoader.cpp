@@ -27,6 +27,7 @@
 #include "game/ALoadingScreenState.h"
 #include "toshi/TRenderGCInterface.h"
 #include "game/AT2TextureNode.h"
+#include "dolphin/gx.h"
 
 // Data outside this unit.
 // The used entries of the TRB material table (the second word is unused here).
@@ -44,7 +45,7 @@ AMaterialTableEntry g_aMaterialTable[100];
 TUnk7F05EDC4 g_iModelMatricesReady;
 AModelLoader::AMaterialNode s_aNodes[0x200];
 // The 0x20-byte .bss object that follows the material node array (its end).
-TUINT8 s_aFrameTextures[0x20];
+GXTexObj s_aFrameTextures[1];
 static T2DList<AModelLoader::AMaterialNode> s_oFreeMaterials;
 static T2DList<AModelLoader::AMaterialNode> s_oMaterialList;
 static T2DList<AModelLoader::AMaterialNodeRef> s_oRefList;

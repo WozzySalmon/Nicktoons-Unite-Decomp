@@ -72,7 +72,7 @@ void *TOrderTable::TakePacketMemory(TUINT a_uiSize)
 {
     TUINT uiNumPackets = (a_uiSize + sizeof(TRenderPacket) - 1) / sizeof(TRenderPacket);
     TUINT uiMax = s_uiMaxRenderPackets - uiNumPackets;
-    Unk800156E8((void *)(uiMax * sizeof(TRenderPacket) + (TUINT)s_pRenderPackets), uiNumPackets * sizeof(TRenderPacket));
+    DCInvalidateRange((void *)(uiMax * sizeof(TRenderPacket) + (TUINT)s_pRenderPackets), uiNumPackets * sizeof(TRenderPacket));
     s_uiMaxRenderPackets = uiMax;
     return &s_pRenderPackets[uiMax];
 }

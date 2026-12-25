@@ -2,6 +2,7 @@
 #define GAME_ALOADINGSCREENVIEWPORT_H
 
 #include "toshi/TViewport.h"
+#include "dolphin/gx.h"
 
 // The copy-out viewport of the loading screen: a TViewport whose vtable is
 // lbl_8004F8D8. Its five pieces of the screen (x, width, y, height, 5 each)
@@ -37,8 +38,8 @@ public:
     TINT m_aiWidth[5];         // 0x454
     TINT m_aiY[5];             // 0x468
     TINT m_aiHeight[5];        // 0x47C
-    TUINT8 m_aObjects[5][0x20]; // 0x490
-    TINT m_iFrameBuffer;            // 0x530
+    GXTexObj m_aObjects[5];    // 0x490
+    void *m_pFrameBuffer;      // 0x530: where the screen is copied to
     TINT m_iWidth;             // 0x534
     TINT m_iHeight;            // 0x538
 };

@@ -7,12 +7,11 @@
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
 #include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
+#include "dolphin/card.h"
 
 extern "C" {
 // The memory-card library (Nintendo's SDK): read the result of the last
 // call, and delete a file by its number.
-TINT fn_80031DF8(TINT a_iChannel);
-TINT fn_8003591C(TINT a_iChannel, TINT a_iFileNo, void *a_pCallback);
 }
 
 GCDeleteFileState::GCDeleteFileState()
@@ -66,7 +65,7 @@ GCSaveLoadState *GCDeleteFileState::RunStep(TFLOAT a_fDeltaTime)
         }
         break;
     case 2:
-        m_pSKU->m_iUnmountResult = fn_80031DF8(0);
+        m_pSKU->m_iUnmountResult = CARDGetResultCode(0);
         if (m_pSKU->m_iUnmountResult == -1)
             break;
         if (IsResetPressed()) {
@@ -112,7 +111,7 @@ void GCDeleteFileState::SetStep(TINT a_iStep)
             Ask3(0x3E0, 1, 1, 1, 1, -1, 0x3BE, 0x3BF, 0x3E1);
         break;
     case 2:
-        m_pSKU->m_iUnmountResult = fn_8003591C(0, m_pSKU->m_iFileNumber, TNULL);
+        m_pSKU->m_iUnmountResult = CARDFastDeleteAsync(0, m_pSKU->m_iFileNumber, TNULL);
         DeleteMenu();
         m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3E2), 5.0f);
         break;

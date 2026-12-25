@@ -6,14 +6,11 @@
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
 #include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
+#include "dolphin/card.h"
 
 extern "C" {
 // The memory-card library (Nintendo's SDK): probe a slot (its size and
 // sector size), mount it, read the result of the last call, and check it.
-TINT fn_80033654(TINT a_iChannel, TINT *a_piMemSize, TINT *a_piSectorSize);
-TINT fn_80033D5C(TINT a_iChannel, void *a_pWorkArea, void (*a_fnDetach)(), void (*a_fnAttach)(TINT, TINT));
-TINT fn_80031DF8(TINT a_iChannel);
-TINT fn_80033560(TINT a_iChannel, void *a_pCallback);
 }
 
 // The memory-card library's work area.
@@ -45,7 +42,7 @@ GCSaveLoadState *GCCheckCardState::RunStep(TFLOAT a_fDeltaTime)
     case 0:
         m_pSKU->m_iCardSize = 0;
         m_pSKU->m_iSectorSize = 0;
-        m_pSKU->m_iUnmountResult = fn_80033654(0, &m_pSKU->m_iCardSize, &m_pSKU->m_iSectorSize);
+        m_pSKU->m_iUnmountResult = CARDProbeEx(0, &m_pSKU->m_iCardSize, &m_pSKU->m_iSectorSize);
         if (m_pSKU->m_iUnmountResult == -1)
             break;
         if (IsResetPressed()) {
@@ -57,15 +54,15 @@ GCSaveLoadState *GCCheckCardState::RunStep(TFLOAT a_fDeltaTime)
             m_iStep = 3;
         } else if (!m_pSKU->m_bUnmount) {
             m_pSKU->m_iUnmountResult =
-                fn_80033D5C(0, g_aMemoryCardWorkArea, SaveLoadSKU::OnCardDetached, SaveLoadSKU::OnCardMounted);
+                CARDMountAsync(0, g_aMemoryCardWorkArea, SaveLoadSKU::OnCardDetached, SaveLoadSKU::OnCardMounted);
             m_iStep = 1;
         } else {
-            m_pSKU->m_iUnmountResult = fn_80033560(0, TNULL);
+            m_pSKU->m_iUnmountResult = CARDCheckAsync(0, TNULL);
             m_iStep = 2;
         }
         break;
     case 1:
-        m_pSKU->m_iUnmountResult = fn_80031DF8(0);
+        m_pSKU->m_iUnmountResult = CARDGetResultCode(0);
         if (m_pSKU->m_iUnmountResult == -1)
             break;
         if (IsResetPressed()) {
@@ -76,7 +73,7 @@ GCSaveLoadState *GCCheckCardState::RunStep(TFLOAT a_fDeltaTime)
         case 0:
         case -6:
         case -13:
-            m_pSKU->m_iUnmountResult = fn_80033560(0, TNULL);
+            m_pSKU->m_iUnmountResult = CARDCheckAsync(0, TNULL);
             m_iStep = 2;
             break;
         default:
@@ -85,7 +82,7 @@ GCSaveLoadState *GCCheckCardState::RunStep(TFLOAT a_fDeltaTime)
         }
         break;
     case 2:
-        m_pSKU->m_iUnmountResult = fn_80031DF8(0);
+        m_pSKU->m_iUnmountResult = CARDGetResultCode(0);
         if (m_pSKU->m_iUnmountResult == -1)
             break;
         if (IsResetPressed())

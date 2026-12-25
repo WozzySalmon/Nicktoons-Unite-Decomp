@@ -10,11 +10,11 @@
 #include "game/TLoadingCallback.h"
 #include "game/TResetMonitor.h"
 #include <string.h>
+#include "dolphin/os.h"
 
 TINT Unk80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...) __asm__("fn_80007FF0");      // sprintf
 TINT Unk800091F8(TCHAR *a_szBuffer, const TCHAR *a_szFormat, va_list a_vArgs) __asm__("fn_800091F8"); // vsprintf
 TINT Unk80009254(TWCHAR *a_wszBuffer, const TWCHAR *a_wszFormat, va_list a_vArgs) __asm__("fn_80009254");
-extern "C" OSThread *fn_8001A75C(); // OSGetCurrentThread
 
 // Reads of one character, and the end of a read that isn't a whole number
 // of 32-byte blocks, go through this buffer (the drive writes 32-byte
@@ -170,7 +170,7 @@ TINT TNativeFile::ReadFile(void *a_pBuffer, TINT a_iSize)
 
 TINT TNativeFile::ReadAligned(void *a_pBuffer, TINT a_iSize)
 {
-    TThread *pThread = TThreadManager::ms_pSingleton->FindThread(fn_8001A75C());
+    TThread *pThread = TThreadManager::ms_pSingleton->FindThread(OSGetCurrentThread());
 
     DVDReadAsyncPrio(&m_oFileInfo.m_oInfo, a_pBuffer, a_iSize, m_iPosition, DVDCallback, 2);
 

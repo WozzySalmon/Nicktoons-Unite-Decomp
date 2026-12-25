@@ -16,6 +16,7 @@
 #include "game/AGUITextureFactory.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TRenderGCInterface.h"
+#include "dolphin/mtx.h"
 
 // The 0.2f the skin mesh's Render tests is a shared writable global in
 // .sdata (sda21), not a literal: .rodata would give a lis/lfs pair.
@@ -85,19 +86,19 @@ ASkinMaterial *ASkinShaderHAL::CreateMaterial(const TCHAR *a_szName)
 void ASkinShaderHAL::Flush()
 {
     TRenderInterface::GetSingleton()->GetCurrentContext();
-    Unk8003E07C(1, 3, 1);
-    Unk8003DFD0(1, 4, 5, 0xF);
+    GXSetZMode(1, 3, 1);
+    GXSetBlendMode(1, 4, 5, 0xF);
     (&m_oTable0)[0].Render();
     (&m_oTable0)[3].Render();
     (&m_oTable0)[1].Render();
-    Unk8003E0B0(1);
+    GXSetZCompLoc(1);
 }
 
 void ASkinShaderHAL::StartFlush()
 {
-    Unk8003E1E4(1, 0);
-    Unk8003E07C(1, 3, 1);
-    Unk8003DFD0(1, 4, 5, 0xF);
+    GXSetDstAlpha(1, 0);
+    GXSetZMode(1, 3, 1);
+    GXSetBlendMode(1, 4, 5, 0xF);
 
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
     TVector4 oFog = pContext->m_FogColor;
@@ -110,20 +111,20 @@ void ASkinShaderHAL::StartFlush()
     colour.g = (TUINT8)(TINT)(oFog.y * 255.0f);
     colour.b = (TUINT8)(TINT)(oFog.z * 255.0f);
     colour.a = 0xFF;
-    Unk8003DC98(2, fStart, fEnd, fNear, fFar, colour);
-    Unk8003DEAC(0, 0, 0);
+    GXSetFog(2, fStart, fEnd, fNear, fFar, colour);
+    GXSetFogRangeAdj(0, 0, 0);
 }
 
 void ASkinShaderHAL::EndFlush()
 {
     GXColor oColour = { 0, 0, 0, 0 };
-    Unk8003DC98(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
-    Unk8003DAD4(0, 0, 0, 4);
-    Unk8003DAD4(1, 1, 1, 4);
-    Unk8003DAD4(2, 2, 2, 4);
-    Unk8003E024(1);
-    Unk8003E07C(1, 3, 1);
-    Unk8003E0B0(1);
+    GXSetFog(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
+    GXSetTevOrder(0, 0, 0, 4);
+    GXSetTevOrder(1, 1, 1, 4);
+    GXSetTevOrder(2, 2, 2, 4);
+    GXSetColorUpdate(1);
+    GXSetZMode(1, 3, 1);
+    GXSetZCompLoc(1);
 }
 
 ASkinMaterialHAL::ASkinMaterialHAL()
@@ -225,25 +226,25 @@ void ASkinMaterialHAL::PreRender()
 
     TTextureResourceHAL *pTexture = m_pTextures[0];
     if (pTexture != TNULL) {
-        Unk8003DC70(1);
-        Unk8003DAD4(0, 0, 0, 4);
-        Unk8003D640(0, 0);
+        GXSetNumTevStages(1);
+        GXSetTevOrder(0, 0, 0, 4);
+        GXSetTevOp(0, 0);
         pTexture->Bind(0, 0);
         if (bLit) {
-            Unk8003A21C(2);
-            Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
-            Unk80039F9C(1, 0xA, 0x13, 0x3C, 0, 0x7D);
-            Unk8003DC70((TUINT8)iNumStages);
-            Unk8003D640(0, 3);
-            Unk8003D640(1, 3);
-            Unk8003D640(2, 3);
-            Unk8003DAD4(0, 0, 0, 0xFF);
-            Unk8003DAD4(1, 1, 1, 0xFF);
-            Unk8003DAD4(2, 1, 2, 0xFF);
+            GXSetNumTexGens(2);
+            GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+            GXSetTexCoordGen2(1, 0xA, 0x13, 0x3C, 0, 0x7D);
+            GXSetNumTevStages((TUINT8)iNumStages);
+            GXSetTevOp(0, 3);
+            GXSetTevOp(1, 3);
+            GXSetTevOp(2, 3);
+            GXSetTevOrder(0, 0, 0, 0xFF);
+            GXSetTevOrder(1, 1, 1, 0xFF);
+            GXSetTevOrder(2, 1, 2, 0xFF);
         }
         else {
-            Unk8003A21C(1);
-            Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
+            GXSetNumTexGens(1);
+            GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
         }
     }
     else {
@@ -251,125 +252,125 @@ void ASkinMaterialHAL::PreRender()
     }
 
     if (bLit) {
-        Unk8003D6CC(0, 0xF, 0xF, 0xF, 8);
-        Unk8003D754(0, 0, 0, 0, 1, 0);
-        Unk8003D710(0, 7, 7, 7, 1);
-        Unk8003D7BC(0, 0, 0, 0, 1, 0);
+        GXSetTevColorIn(0, 0xF, 0xF, 0xF, 8);
+        GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+        GXSetTevAlphaIn(0, 7, 7, 7, 1);
+        GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
         if (bLight0) {
-            Unk8003D6CC(1, 0xF, 8, 0xC, 0);
-            Unk8003D754(1, 1, 0, 0, 1, 0);
-            Unk8003D710(1, 7, 7, 7, 1);
-            Unk8003D6CC(2, 0xF, 8, 0xC, 0);
-            Unk8003D754(2, 0, 0, 0, 1, 0);
-            Unk8003D710(2, 7, 7, 7, 1);
-            Unk8003D7BC(2, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(1, 0xF, 8, 0xC, 0);
+            GXSetTevColorOp(1, 1, 0, 0, 1, 0);
+            GXSetTevAlphaIn(1, 7, 7, 7, 1);
+            GXSetTevColorIn(2, 0xF, 8, 0xC, 0);
+            GXSetTevColorOp(2, 0, 0, 0, 1, 0);
+            GXSetTevAlphaIn(2, 7, 7, 7, 1);
+            GXSetTevAlphaOp(2, 0, 0, 0, 1, 0);
         }
         else {
-            Unk8003D6CC(1, 0xF, 8, 0xC, 0);
-            Unk8003D754(1, 0, 0, 0, 1, 0);
-            Unk8003D710(1, 7, 7, 7, 6);
-            Unk8003D7BC(1, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(1, 0xF, 8, 0xC, 0);
+            GXSetTevColorOp(1, 0, 0, 0, 1, 0);
+            GXSetTevAlphaIn(1, 7, 7, 7, 6);
+            GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
         }
     }
 
     if (bLit) {
-        Unk8003BE80(1);
-        Unk8003BEBC(0, 1, 0, 0, 3, 2, 2);
-        Unk8003BEBC(2, 0, 0, 0, 2, 2, 2);
-        Unk8003BEBC(1, 0, 0, 0, 0, 2, 2);
-        Unk8003BEBC(3, 0, 0, 0, 0, 2, 2);
+        GXSetNumChans(1);
+        GXSetChanCtrl(0, 1, 0, 0, 3, 2, 2);
+        GXSetChanCtrl(2, 0, 0, 0, 2, 2, 2);
+        GXSetChanCtrl(1, 0, 0, 0, 0, 2, 2);
+        GXSetChanCtrl(3, 0, 0, 0, 0, 2, 2);
     }
     else {
-        Unk8003BE80(1);
-        Unk8003BEBC(0, 1, 0, 0, 4, 2, 2);
-        Unk8003BEBC(2, 0, 0, 0, 2, 2, 2);
+        GXSetNumChans(1);
+        GXSetChanCtrl(0, 1, 0, 0, 4, 2, 2);
+        GXSetChanCtrl(2, 0, 0, 0, 2, 2, 2);
     }
-    Unk8003AD0C(1);
-    Unk8003E024(1);
-    Unk8003DA04(6, 0x80, 1, 0, 0);
-    Unk8003DFD0(1, 4, 5, 0xF);
+    GXSetCullMode(1);
+    GXSetColorUpdate(1);
+    GXSetAlphaCompare(6, 0x80, 1, 0, 0);
+    GXSetBlendMode(1, 4, 5, 0xF);
 
     switch (m_eBlendMode) {
     case 0:
-        Unk8003E0B0(1);
+        GXSetZCompLoc(1);
         if (pTexture != TNULL &&
             (pTexture->GetGXFormat() == 5 || pTexture->GetGXFormat() == 6 || pTexture->GetGXFormat() == 14 ||
              ((pTexture->GetGXFormat() == 8 || pTexture->GetGXFormat() == 9) &&
               (pTexture->GetGXTlutFormat() == 2 || pTexture->GetGXTlutFormat() == 0)))) {
-            Unk8003E0B0(0);
-            Unk8003AD0C(0);
-            Unk8003DA04(6, 0x7F, 1, 0, 0);
-            Unk8003E07C(1, 3, 1);
-            Unk8003DFD0(1, 4, 5, 0xF);
+            GXSetZCompLoc(0);
+            GXSetCullMode(0);
+            GXSetAlphaCompare(6, 0x7F, 1, 0, 0);
+            GXSetZMode(1, 3, 1);
+            GXSetBlendMode(1, 4, 5, 0xF);
         }
         else {
-            Unk8003E0B0(1);
+            GXSetZCompLoc(1);
         }
         break;
     case 9:
-        Unk8003E0B0(0);
-        Unk8003AD0C(1);
-        Unk8003DA04(6, 0x80, 1, 0, 0);
-        Unk8003E07C(1, 3, 1);
-        Unk8003DFD0(0, 4, 5, 0xF);
-        Unk8003E024(0);
+        GXSetZCompLoc(0);
+        GXSetCullMode(1);
+        GXSetAlphaCompare(6, 0x80, 1, 0, 0);
+        GXSetZMode(1, 3, 1);
+        GXSetBlendMode(0, 4, 5, 0xF);
+        GXSetColorUpdate(0);
         // fall through
     case 5:
     case 7:
-        Unk8003E0B0(0);
-        Unk8003DA04(6, 1, 1, 0, 0);
-        Unk8003DFD0(1, 4, 1, 0xF);
+        GXSetZCompLoc(0);
+        GXSetAlphaCompare(6, 1, 1, 0, 0);
+        GXSetBlendMode(1, 4, 1, 0xF);
         break;
     case 1:
     case 2:
-        Unk8003E0B0(0);
-        Unk8003AD0C(0);
-        Unk8003DA04(6, 0, 1, 0, 0);
-        Unk8003E07C(1, 3, 0);
-        Unk8003DFD0(1, 4, 5, 0xF);
+        GXSetZCompLoc(0);
+        GXSetCullMode(0);
+        GXSetAlphaCompare(6, 0, 1, 0, 0);
+        GXSetZMode(1, 3, 0);
+        GXSetBlendMode(1, 4, 5, 0xF);
         break;
     case 3:
-        Unk8003E0B0(0);
-        Unk8003DA04(6, 1, 1, 0, 0);
-        Unk8003E07C(1, 3, 1);
-        Unk8003AD0C(0);
-        Unk8003DFD0(1, 4, 5, 0xF);
-        Unk8003D710(0, 7, 4, 1, 7);
-        Unk8003D7BC(0, 0, 0, 0, 1, 0);
+        GXSetZCompLoc(0);
+        GXSetAlphaCompare(6, 1, 1, 0, 0);
+        GXSetZMode(1, 3, 1);
+        GXSetCullMode(0);
+        GXSetBlendMode(1, 4, 5, 0xF);
+        GXSetTevAlphaIn(0, 7, 4, 1, 7);
+        GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
         break;
     case 4:
     case 6:
     case 8:
-        Unk8003E0B0(0);
-        Unk8003DA04(6, 1, 1, 0, 0);
-        Unk8003E07C(1, 3, 0);
+        GXSetZCompLoc(0);
+        GXSetAlphaCompare(6, 1, 1, 0, 0);
+        GXSetZMode(1, 3, 0);
         break;
     default:
-        Unk8003E0B0(0);
-        Unk8003E07C(1, 3, 1);
-        Unk8003DA04(6, 0x80, 1, 0, 0);
+        GXSetZCompLoc(0);
+        GXSetZMode(1, 3, 1);
+        GXSetAlphaCompare(6, 0x80, 1, 0, 0);
         break;
     }
     if (m_iUnk5C == 3)
-        Unk8003AD0C(1);
+        GXSetCullMode(1);
 }
 
 void ASkinMaterialHAL::PostRender()
 {
-    Unk8003E07C(1, 3, 1);
-    Unk8003DFD0(1, 4, 5, 0xF);
-    Unk8003DA04(6, 0xA, 1, 0, 0);
-    Unk8003E024(1);
+    GXSetZMode(1, 3, 1);
+    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetAlphaCompare(6, 0xA, 1, 0, 0);
+    GXSetColorUpdate(1);
 }
 
 void ASkinSubMesh::Render()
 {
     for (TINT i = 0; i <= 9 && m_auiBones[i] != 0xFF; i++) {
         TUINT8 idx = m_auiBones[i];
-        Unk8003E4B8(&s_aSkinMatrices[idx], i * 3);
-        Unk8003E508(&s_aSkinEndMatrices[idx], i * 3);
+        GXLoadPosMtxImm(&s_aSkinMatrices[idx], i * 3);
+        GXLoadNrmMtxImm(&s_aSkinEndMatrices[idx], i * 3);
     }
-    Unk8003E2D0((TINT)(TUINT)m_pDisplayList, (TINT)m_uiDisplayListSize);
+    GXCallDisplayList(m_pDisplayList, m_uiDisplayListSize);
 }
 
 ASkinMeshHAL::ASkinMeshHAL()
@@ -405,8 +406,8 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
 {
     TRenderPacket *pPacket = (TRenderPacket *)a_pRenderPacket;
 
-    Unk8003A2EC();
-    Unk80039F8C();
+    GXFlush();
+    GXInvalidateVtxCache();
 
     ASkinMaterialHAL *pMaterial = static_cast<ASkinMaterialHAL *>(pPacket->m_pMaterial);
     ASkinMeshHAL *pMesh = static_cast<ASkinMeshHAL *>(pPacket->m_pMesh);
@@ -416,9 +417,9 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
         if (!(pMaterial->m_Flags & 8))
             bAlpha = TFALSE;
         if (bAlpha)
-            Unk8003E1E4(1, pPacket->m_ucAlpha);
+            GXSetDstAlpha(1, pPacket->m_ucAlpha);
         else
-            Unk8003E1E4(1, 0);
+            GXSetDstAlpha(1, 0);
     }
 
     {
@@ -427,7 +428,7 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
         GXLightObj oLight2;
 
         GXColor oColour = { 0xFF, 0xFF, 0xFF, pPacket->m_ucAlpha };
-        Unk8003D824(1, oColour);
+        GXSetTevColor(1, oColour);
 
         const TVector3 &rAmbient = pPacket->m_oAmbientColour;
         GXColor oAmbient = { (TUINT8)(rAmbient.x * 255.0f), (TUINT8)(rAmbient.y * 255.0f),
@@ -444,46 +445,46 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
         vDir.z = -(vDir.z * s_fLightDistance);
 
         if (pMaterial->m_iMultiTexture != 0) {
-            Unk8003BC28(&oLight0, s_oLight0Colour);
-            Unk8003BC28(&oLight1, s_oLight1Colour);
-            Unk8003BC18(&oLight1, vDir.x, vDir.y, vDir.z);
-            Unk8003BC18(&oLight0, 0.0f, 0.0f, s_fLightDistance);
-            Unk8003BC34(&oLight0, 1);
-            Unk8003BC34(&oLight1, 2);
+            GXInitLightColor(&oLight0, s_oLight0Colour);
+            GXInitLightColor(&oLight1, s_oLight1Colour);
+            GXInitLightPos(&oLight1, vDir.x, vDir.y, vDir.z);
+            GXInitLightPos(&oLight0, 0.0f, 0.0f, s_fLightDistance);
+            GXLoadLightObjImm(&oLight0, 1);
+            GXLoadLightObjImm(&oLight1, 2);
             GXColor oBlack = { 0, 0, 0, pPacket->m_ucAlpha };
-            Unk8003BCB0(0, oBlack);
-            Unk8003BCB0(2, oColour);
-            Unk8003BCB0(1, oBlack);
-            Unk8003BCB0(3, oColour);
+            GXSetChanAmbColor(0, oBlack);
+            GXSetChanAmbColor(2, oColour);
+            GXSetChanAmbColor(1, oBlack);
+            GXSetChanAmbColor(3, oColour);
         } else {
-            Unk8003BC28(&oLight2, oLightColour);
-            Unk8003BC18(&oLight2, vDir.x, vDir.y, vDir.z);
-            Unk8003BC34(&oLight2, 4);
-            Unk8003BCB0(0, oAmbient);
-            Unk8003BCB0(2, oColour);
-            Unk8003BCB0(1, oAmbient);
-            Unk8003BCB0(3, oColour);
+            GXInitLightColor(&oLight2, oLightColour);
+            GXInitLightPos(&oLight2, vDir.x, vDir.y, vDir.z);
+            GXLoadLightObjImm(&oLight2, 4);
+            GXSetChanAmbColor(0, oAmbient);
+            GXSetChanAmbColor(2, oColour);
+            GXSetChanAmbColor(1, oAmbient);
+            GXSetChanAmbColor(3, oColour);
         }
 
-        Unk8003BD98(4, oColour);
-        Unk8003BD98(5, oColour);
-        Unk8003D824(1, oColour);
+        GXSetChanMatColor(4, oColour);
+        GXSetChanMatColor(5, oColour);
+        GXSetTevColor(1, oColour);
     }
-    Unk8003972C();
+    GXClearVtxDesc();
 
     ASkinMeshData *pTex = pMesh->m_pMeshData;
-    Unk80038EA4(0, 1);
-    Unk80038EA4(9, pTex->m_bPositionStride);
-    Unk80038EA4(0xA, pTex->m_bNormalStride);
-    Unk80038EA4(0xD, pTex->m_bUVStride);
+    GXSetVtxDesc(0, 1);
+    GXSetVtxDesc(9, pTex->m_bPositionStride);
+    GXSetVtxDesc(0xA, pTex->m_bNormalStride);
+    GXSetVtxDesc(0xD, pTex->m_bUVStride);
 
     ASkinMeshData *pData = pMesh->m_pMeshData;
-    Unk80039764(0, 9, 1, 3, pData->m_bPositionFraction);
-    Unk80039764(0, 0xA, 0, 1, 6);
-    Unk80039764(0, 0xD, 1, 3, 8);
-    Unk80039F48(9, pData->m_iPositions, 6);
-    Unk80039F48(0xA, pData->m_iNormals, 3);
-    Unk80039F48(0xD, pData->m_iUVs, 4);
+    GXSetVtxAttrFmt(0, 9, 1, 3, pData->m_bPositionFraction);
+    GXSetVtxAttrFmt(0, 0xA, 0, 1, 6);
+    GXSetVtxAttrFmt(0, 0xD, 1, 3, 8);
+    GXSetArray(9, pData->m_iPositions, 6);
+    GXSetArray(0xA, pData->m_iNormals, 3);
+    GXSetArray(0xD, pData->m_iUVs, 4);
 
     const TMatrix44 &rModelView = pPacket->m_oModelViewMatrix;
     TSkeletonInstance *pSkeleton = (TSkeletonInstance *)pPacket->m_uiSkeletonInstance;
@@ -511,14 +512,14 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
         }
 
         MakeGXMatrix(&s_aSkinMatrices[i], &oMatrix);
-        Unk8001FA6C(&s_aSkinMatrices[i], &oInverse);
+        PSMTXInverse(&s_aSkinMatrices[i], &oInverse);
         for (TINT k = 0; k < 3; k++)
             for (TINT m = 0; m < 3; m++)
                 s_aSkinEndMatrices[i].m_af[k][m] = oInverse.m_af[m][k];
     }
 
-    Unk80015744(s_aSkinMatrices, iNum * 0x30);
-    Unk80015744(s_aSkinEndMatrices, iNum * 0x30);
+    DCStoreRange(s_aSkinMatrices, iNum * 0x30);
+    DCStoreRange(s_aSkinEndMatrices, iNum * 0x30);
     for (TINT i = 0; i < pData->m_iNumSubMeshes; i++)
         pData->m_pSubMeshes[i].Render();
 }
@@ -532,7 +533,7 @@ TBOOL ASkinMeshHAL::Create(ASkinMeshData *a_pData)
     // iteration: the loop's base and count come from the member.
     for (TINT i = 0; i < m_pMeshData->m_iNumSubMeshes; i++) {
         ASkinSubMesh *pEntry = &m_pMeshData->m_pSubMeshes[i];
-        Unk80015714(pEntry->m_pDisplayList, pEntry->m_uiDisplayListSize);
+        DCFlushRange(pEntry->m_pDisplayList, pEntry->m_uiDisplayListSize);
     }
     return TMesh::Create();
 }

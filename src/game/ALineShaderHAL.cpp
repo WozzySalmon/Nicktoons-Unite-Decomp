@@ -50,20 +50,20 @@ void ALineShaderHAL::AddLineDirect(const TVector3 &a_rcStart, const TVector3 &a_
     TGXMatrix oModelView;
 
     MakeGXMatrix(&oModelView, &TRenderInterface::GetSingleton()->GetCurrentContext()->m_oModelViewMatrix);
-    Unk8003E4B8(&oModelView, 0);
-    Unk8003972C();
-    Unk80038EA4(9, 1);
-    Unk80038EA4(0xB, 1);
-    Unk80039764(0, 9, 1, 4, 0);
-    Unk80039764(0, 0xB, 1, 5, 0);
-    Unk8003BE80(1);
-    Unk8003A21C(0);
-    Unk8003DAD4(0, 0xFF, 0xFF, 4);
-    Unk8003D640(0, 4);
-    Unk8003BEBC(0, 0, 1, 1, 0, 0, 2);
-    Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
-    Unk8003AD0C(0);
-    Unk8003AAEC(0xB0, 0, 2);
+    GXLoadPosMtxImm(&oModelView, 0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(0xB, 1);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
+    GXSetNumChans(1);
+    GXSetNumTexGens(0);
+    GXSetTevOrder(0, 0xFF, 0xFF, 4);
+    GXSetTevOp(0, 4);
+    GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
+    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
+    GXSetCullMode(0);
+    GXBegin(0xB0, 0, 2);
 
     TFLOAT fX = a_rcStart.x, fY = a_rcStart.y, fZ = a_rcStart.z;
     GXWGFifo[0].m_fValue = fX;

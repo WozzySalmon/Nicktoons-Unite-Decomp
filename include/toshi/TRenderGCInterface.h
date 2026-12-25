@@ -101,7 +101,7 @@ public:
     virtual void CreateDebugText();
     virtual void DestroyDebugText();
 
-    void Unk8003A67C() __asm__("fn_8003A67C");
+    void GXDrawDone() __asm__("GXDrawDone");
     void Unk7F2BA138();
     // Flushes every order table (OpenBarnyard's FlushOrderTables).
     void FlushOrderTables();

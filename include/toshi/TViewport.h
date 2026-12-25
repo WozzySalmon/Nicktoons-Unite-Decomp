@@ -20,7 +20,7 @@ public:
 
     TUINT8 m_aUnk[0x8];    // 0x3C8
     // The projection matrix (transposed from the one the two projection
-    // functions build; passed to fn_8003E340 with 0 or 1). It is 16-byte
+    // functions build; passed to GXSetProjection with 0 or 1). It is 16-byte
     // aligned: that makes TViewport 0x440 bytes, as the original's new asks
     // (vptr at 0x430, then padding), and its subclass's data starts at 0x440.
     TMatrix44 m_oTransposedProjection __attribute__((aligned(16))); // 0x3D0

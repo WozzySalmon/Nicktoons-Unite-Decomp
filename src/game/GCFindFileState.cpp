@@ -5,13 +5,11 @@
 #include "game/SaveLoadSKU.h"
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
 #include "game/AGUIMenu.h"
+#include "dolphin/card.h"
 
 extern "C" {
 // The memory-card library (Nintendo's SDK): open and close a file, and read
 // the free bytes and file entries.
-TINT fn_80034C50(TINT a_iChannel, const TCHAR *a_szFileName, CARDFileInfo *a_pFile);
-TINT fn_80034D6C(CARDFileInfo *a_pFile);
-TINT fn_80031E28(TINT a_iChannel, TINT *a_piBytesFree, TINT *a_piFilesFree);
 }
 
 // The memory card file's name (game/SaveLoadSKU.cpp).
@@ -31,10 +29,10 @@ GCSaveLoadState *GCFindFileState::RunStep(TFLOAT a_fDeltaTime)
     GCSaveLoadState::RunStep(a_fDeltaTime);
 
     m_pSKU->m_iFileNumber = -1;
-    m_pSKU->m_iUnmountResult = fn_80034C50(0, g_szSaveFileName, &oFile);
+    m_pSKU->m_iUnmountResult = CARDOpen(0, g_szSaveFileName, &oFile);
     if (m_pSKU->m_iUnmountResult == 0) {
         m_pSKU->m_iFileNumber = oFile.m_iFileNo;
-        m_pSKU->m_iUnmountResult = fn_80034D6C(&oFile);
+        m_pSKU->m_iUnmountResult = CARDClose(&oFile);
     }
     if (m_pSKU->m_iUnmountResult != 0 && m_pSKU->m_iUnmountResult != -4) {
         switch (m_pSKU->m_iMode) {
@@ -59,7 +57,7 @@ GCSaveLoadState *GCFindFileState::RunStep(TFLOAT a_fDeltaTime)
 
     m_pSKU->m_iFreeBytes = 0;
     m_pSKU->m_iFreeFiles = 0;
-    m_pSKU->m_iUnmountResult = fn_80031E28(0, &m_pSKU->m_iFreeBytes, &m_pSKU->m_iFreeFiles);
+    m_pSKU->m_iUnmountResult = CARDFreeBlocks(0, &m_pSKU->m_iFreeBytes, &m_pSKU->m_iFreeFiles);
 
     switch (m_pSKU->m_iMode) {
     case 0:

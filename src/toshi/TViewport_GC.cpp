@@ -7,6 +7,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TViewport.h"
 #include "dolphin/gx.h"
+#include "dolphin/mtx.h"
 
 extern GXRenderModeObj g_oRenderMode;
 
@@ -15,17 +16,6 @@ extern GXRenderModeObj g_oRenderMode;
 extern TINT g_iClearScreen;
 // The depth of the clear quad.
 extern TFLOAT g_fClearDepth;
-
-// More of Nintendo's GX and matrix libraries; no names are known.
-void Unk8003E728(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight, TFLOAT a_fMinZ, TFLOAT a_fMaxZ)
-    __asm__("fn_8003E728");
-void Unk8003E770(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight) __asm__("fn_8003E770");
-void Unk8003B4C8(GXColor a_oColour, TUINT32 a_uiZ) __asm__("fn_8003B4C8");
-void Unk8001FBC0(void *a_pMatrix, TFLOAT a_fTop, TFLOAT a_fBottom, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fNear,
-                 TFLOAT a_fFar) __asm__("fn_8001FBC0");
-void Unk8003E470(TFLOAT *a_pProjection) __asm__("fn_8003E470");
-void Unk8003E3E4(const TFLOAT *a_pProjection) __asm__("fn_8003E3E4");
-void Unk8001FA40(TGXMatrix *a_pMatrix) __asm__("fn_8001FA40");
 
 void TViewport::InitialiseSKU()
 {
@@ -78,8 +68,8 @@ void TViewport::BeginSKU()
     TFLOAT fY = (TFLOAT)iY;
     TFLOAT fWidth = (TFLOAT)iWidth;
     TFLOAT fHeight = (TFLOAT)iHeight;
-    Unk8003E728(fX, fY, fWidth, fHeight, GetMinZ(), GetMaxZ());
-    Unk8003E770(iX, iY, iWidth, iHeight);
+    GXSetViewport(fX, fY, fWidth, fHeight, GetMinZ(), GetMaxZ());
+    GXSetScissor(iX, iY, iWidth, iHeight);
 
     TINT iClear = (m_bAllowBackgroundClear == TTRUE);
     if (m_aUnk10 == TTRUE)
@@ -91,7 +81,7 @@ void TViewport::BeginSKU()
         TUINT8 r, g, b, a;
         GetBackgroundColor(r, g, b, a);
         GXColor oColour = { r, g, b };
-        Unk8003B4C8(oColour, 0xFFFFFF);
+        GXSetCopyClear(oColour, 0xFFFFFF);
         g_iClearScreen = 0;
         return;
     }
@@ -102,32 +92,32 @@ void TViewport::BeginSKU()
     TFLOAT afSavedProjection[8];
     TGXMatrix oIdentity;
 
-    Unk8003AD0C(0);
-    Unk8003E024((TUINT8)m_bAllowBackgroundClear);
-    Unk8003E07C(1, 7, (TUINT8)m_aUnk10);
-    Unk8003DA04(7, 0x80, 1, 0, 0);
-    Unk8003BEBC(0, 0, 0, 1, 1, 0, 2);
-    Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
-    Unk8003E728(fX, fY, fWidth, fHeight, 0.0f, 1.0f);
-    Unk8001FBC0(&oProjection, 0.0f, fHeight, 0.0f, fWidth, 0.0f, -16777215.0f);
-    Unk8003E470(afSavedProjection);
-    Unk8003E340(&oProjection, 1);
-    Unk8001FA40(&oIdentity);
-    Unk8003E508(&oIdentity, 0);
-    Unk8003E4B8(&oIdentity, 0);
-    Unk80039764(1, 9, 1, 4, 0);
-    Unk80039764(1, 0xB, 1, 5, 0);
-    Unk8003A21C(1);
-    Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
-    Unk8003BE80(1);
-    Unk8003DC70(1);
-    Unk8003D640(0, 4);
-    Unk8003DAD4(0, 0, 0, 4);
-    Unk8003DFD0(1, 4, 5, 0xF);
-    Unk8003972C();
-    Unk80038EA4(9, 1);
-    Unk80038EA4(0xB, 1);
-    Unk8003AAEC(0x80, 1, 4);
+    GXSetCullMode(0);
+    GXSetColorUpdate((TUINT8)m_bAllowBackgroundClear);
+    GXSetZMode(1, 7, (TUINT8)m_aUnk10);
+    GXSetAlphaCompare(7, 0x80, 1, 0, 0);
+    GXSetChanCtrl(0, 0, 0, 1, 1, 0, 2);
+    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
+    GXSetViewport(fX, fY, fWidth, fHeight, 0.0f, 1.0f);
+    C_MTXOrtho(&oProjection, 0.0f, fHeight, 0.0f, fWidth, 0.0f, -16777215.0f);
+    GXGetProjectionv(afSavedProjection);
+    GXSetProjection(&oProjection, 1);
+    PSMTXIdentity(&oIdentity);
+    GXLoadNrmMtxImm(&oIdentity, 0);
+    GXLoadPosMtxImm(&oIdentity, 0);
+    GXSetVtxAttrFmt(1, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(1, 0xB, 1, 5, 0);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+    GXSetNumChans(1);
+    GXSetNumTevStages(1);
+    GXSetTevOp(0, 4);
+    GXSetTevOrder(0, 0, 0, 4);
+    GXSetBlendMode(1, 4, 5, 0xF);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(0xB, 1);
+    GXBegin(0x80, 1, 4);
 
     TUINT32 uiColour = (r << 24) | (g << 16) | (b << 8);
     GXPosition3f32(0.0f, 0.0f, g_fClearDepth);
@@ -139,10 +129,10 @@ void TViewport::BeginSKU()
     GXPosition3f32(0.0f, fHeight, g_fClearDepth);
     GXColor1u32(uiColour);
 
-    Unk8003E3E4(afSavedProjection);
-    Unk8003E07C(1, 3, 1);
-    Unk8003E024(1);
-    Unk8003E728(fX, fY, fWidth, fHeight, GetMinZ(), GetMaxZ());
+    GXSetProjectionv(afSavedProjection);
+    GXSetZMode(1, 3, 1);
+    GXSetColorUpdate(1);
+    GXSetViewport(fX, fY, fWidth, fHeight, GetMinZ(), GetMaxZ());
     m_pRenderCtx->Update();
 }
 
