@@ -31,7 +31,6 @@ extern TPString8 g_strAirPuffFreezeHit;
 extern const TFLOAT g_fDebrisLifeTime;
 extern TINT g_uiProjectileHitMask;
 extern const TFLOAT g_fTwoPi;
-extern AModelManager *g_pModelManager;
 
 TDEFINE_CLASS(AProjectileFreezeRayCharged, AProjectile, 0x10000, 16);
 
@@ -44,7 +43,7 @@ AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
       m_pChargeEffect(TNULL)
 {
     for (TINT i = 0; i < 2; i++) {
-        m_aSnowflakes[i] = g_pModelManager->CreateInstance(TString8("fx_snowflake", 0));
+        m_aSnowflakes[i] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_snowflake", 0));
         m_aSnowflakes[i]->SetMatrix(TMatrix44::IDENTITY);
         m_aSnowflakes[i]->SetVisible(0);
         m_aSnowflakes[i]->SetBlendModeAlpha();
@@ -66,7 +65,7 @@ AProjectileFreezeRayCharged::~AProjectileFreezeRayCharged()
         if (m_aSnowflakes[i]) {
             AModelInstance *pModel = m_aSnowflakes[i].Get();
             m_aSnowflakes[i] = TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
 }

@@ -13,7 +13,6 @@
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 
-extern AModelManager *g_pModelManager;
 
 TDEFINE_CLASS(APropWater, AWorldPropStatic, 0x10000, 16);
 
@@ -53,7 +52,7 @@ APropWater::~APropWater()
         if (m_aRef178[i]) {
             AModelInstance *pModel = m_aRef178[i].Get();
             m_aRef178[i] = TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
 }
@@ -189,7 +188,7 @@ void APropWater::ProcessParams(AEntityParams *a_pProperties)
     for (TINT i = 0; i < 3; i++) {
         sName.Format("Model%d", i + 2);
         if (a_pProperties->GetString(sModel, sName) && sModel.GetString8().Length() > 0 && !m_aRef178[i]) {
-            m_aRef178[i] = g_pModelManager->CreateInstance(sModel.GetString8());
+            m_aRef178[i] = AModelManager::ms_pSingleton->CreateInstance(sModel.GetString8());
             m_aRef178[i]->SetMatrix(TMatrix44::IDENTITY);
             m_aRef178[i]->SetBlendModeAlpha();
             m_aRef178[i]->SetFXMaterialFlag(1);

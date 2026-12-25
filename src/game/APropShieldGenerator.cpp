@@ -18,8 +18,8 @@
 #include "game/ABossData.h"
 #include "toshi/TEvent.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TMathFunctions.h"
 
-TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 
 TBOOL ModelEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
 TDEFINE_CLASS(APropShieldGenerator, AWorldPropAnimated, 0x10000, 16);

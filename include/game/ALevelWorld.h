@@ -135,7 +135,7 @@ struct ALoadStepStats {
     TUINT m_uiMem;  // 0x4
 };
 
-// The world a level is loaded into (0x568 bytes, the object in g_pLevelWorld).
+// The world a level is loaded into (0x568 bytes, the object in ALevelWorld::ms_pSingleton).
 // Its loader runs one step per call (UpdateLoading) and times each step.
 class ALevelWorld : public TStaticSingletonCleared<ALevelWorld> {
 public:
@@ -200,7 +200,7 @@ public:
     TUINT8 m_aUnk550[0x10];            // 0x550
     // 0x560: the vptr.
 
-    static ALevelWorld *ms_pSingleton __asm__("g_pLevelWorld");
+    static ALevelWorld *ms_pSingleton;
 };
 
 #endif

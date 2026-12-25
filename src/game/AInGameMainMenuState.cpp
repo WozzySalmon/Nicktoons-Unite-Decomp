@@ -23,8 +23,8 @@
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TMath.h"
+#include "toshi/TMathFunctions.h"
 
-TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 TDEFINE_CLASS_NORUNTIME(AInGameMainMenuState, ANTGameState, 0x10000, 1);
 

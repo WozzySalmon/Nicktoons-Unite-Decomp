@@ -18,10 +18,10 @@
 #include "game/ANTCharEntity.h"
 #include "game/APlayerEntity.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TMathFunctions.h"
 
 extern const TFLOAT g_fTwoPi; // 2 pi
 
-TFLOAT cosf(TFLOAT a_fAngle) __asm__("cosf"); // cos
 
 TDEFINE_CLASS(AWorldPropAnimated, ANTWorldEntityAnimated, 0x10000, 16);
 

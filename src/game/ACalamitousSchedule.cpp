@@ -144,7 +144,7 @@ void ACalamitousSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         OnTaskFinished(a_iUnk, 0);
         return;
     case 0xAF:
-        if (m_pManager->m_fTaskTime > g_pBossData->m_pTuning->m_fCalamitousTimeLimit)
+        if (m_pManager->m_fTaskTime > ABossData::ms_pSingleton->m_pTuning->m_fCalamitousTimeLimit)
             OnTaskFinished(0xAF, 0);
         return;
     case 0xF:

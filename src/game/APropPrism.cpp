@@ -36,13 +36,13 @@ APropPrism::~APropPrism()
         if (m_apBeams[i]) {
             AModelInstance *pModel = m_apBeams[i];
             m_apBeams[i] = TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
     if (m_pOnModel) {
         AModelInstance *pModel = m_pOnModel;
         m_pOnModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 
@@ -67,7 +67,7 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
     TINT i;
     for (i = 0; i < 11; i++) {
         if (m_apBeams[i] == TNULL) {
-            m_apBeams[i] = g_pModelManager->CreateInstance(strBeamName);
+            m_apBeams[i] = AModelManager::ms_pSingleton->CreateInstance(strBeamName);
             m_apBeams[i]->SetVisible(0);
             m_apBeams[i]->SetBlendModeAlpha();
             m_apBeams[i]->SetMatrix(TMatrix44::IDENTITY);
@@ -89,7 +89,7 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
         }
     }
     if (m_pOnModel == TNULL) {
-        m_pOnModel = g_pModelManager->CreateInstance(strOnName);
+        m_pOnModel = AModelManager::ms_pSingleton->CreateInstance(strOnName);
         m_pOnModel->SetVisible(1);
         m_pOnModel->SetMatrix(TMatrix44::IDENTITY);
         m_pOnModel->SetUVWrap(0, 0);

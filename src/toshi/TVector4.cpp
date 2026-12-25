@@ -6,12 +6,11 @@
 #include <new>
 #include "toshi/TVector4.h"
 #include "toshi/TMath.h"
+#include "toshi/TMathFunctions.h"
 
 // sqrtf, acosf, cosf, sinf and TMath::SinCos, by the names of newlib\'s internal functions.
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
 extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue);
-extern "C" TFLOAT cosf(TFLOAT a_fValue);
-extern "C" TFLOAT sinf(TFLOAT a_fValue);
 
 // TMath::PI, with the other math constants in .sdata2.
 extern const TFLOAT g_fPi;

@@ -25,10 +25,10 @@
 #include "game/AShield.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
+#include "toshi/TMathFunctions.h"
 
 extern TPString8 g_strSelection;
 extern const TFLOAT g_fPi;
-TFLOAT asinf(TFLOAT a_fValue) __asm__("__ieee754_asinf");
 extern const TFLOAT g_fHalfPi;
 
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)

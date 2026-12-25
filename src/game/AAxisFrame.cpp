@@ -1,12 +1,12 @@
 #include <new>
 #include "game/AAxisFrame.h"
 #include "toshi/TMath.h"
+#include "toshi/TMathFunctions.h"
 
 
 extern const TFLOAT g_fPi; // PI
 extern const TFLOAT g_fTwoPi; // 2 PI
 
-TFLOAT atan2f(TFLOAT a_fY, TFLOAT a_fX) __asm__("__ieee754_atan2f");
 
 // The frames round x (pitch) and y (yaw).
 static AAxisFrame s_aFrames[2] = {

@@ -7,7 +7,7 @@ class AIceCube;
 class ANTWorldEntity;
 class AIceCubeManager;
 
-// The empty first base that stores the object in g_pIceCubeManager before the
+// The empty first base that stores the object in AIceCubeManager::ms_pSingleton before the
 // vtable pointer is set.
 class AIceCubeManagerSingleton {
 public:
@@ -31,7 +31,7 @@ public:
     // The cube a_pEntity is frozen in (TNULL if none).
     AIceCube *FindCube(ANTWorldEntity *a_pEntity);
 
-    static AIceCubeManager *ms_pSingleton __asm__("g_pIceCubeManager");
+    static AIceCubeManager *ms_pSingleton;
 
     AIceCube *m_apCubes[4]; // 0x4
 };

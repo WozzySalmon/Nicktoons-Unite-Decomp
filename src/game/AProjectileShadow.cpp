@@ -15,10 +15,10 @@
 #include "game/AParticleManager.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
+#include "toshi/TMathFunctions.h"
 
 extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fPi;
-TFLOAT asinf(TFLOAT a_fValue) __asm__("__ieee754_asinf");
 
 // The pooled name of the shadows' particle system and emitter
 // (game/APooledStrings.cpp).

@@ -11,7 +11,6 @@
 
 extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
 
-extern AParticleManager *g_pParticleManager;
 
 extern const TFLOAT g_fShieldForwardOffset;
 
@@ -37,7 +36,7 @@ void APopperShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, 
     m_vBurstDirection.Normalise();
     m_vBurstDirection.w = 1.0f;
     m_fStarTime = 0.0f;
-    void *pEffect = g_pParticleManager->StartEffect(s_strStarsShieldImpact.m_oString, TVector4::VEC_ZERO,
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(s_strStarsShieldImpact.m_oString, TVector4::VEC_ZERO,
                                               TVector4::VEC_NEGY, TTRUE);
     if (pEffect)
         m_pStarEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(s_strStarsShieldImpact.m_oString);

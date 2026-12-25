@@ -21,7 +21,6 @@
 
 extern TPString8 g_strFireTorch;
 extern TPString8 g_strSmokeTorch;
-extern AModelManager *g_pModelManager;
 
 TDEFINE_CLASS(APropIgnitableBreakable, APropBreakable, 0x10000, 16);
 
@@ -42,7 +41,7 @@ APropIgnitableBreakable::~APropIgnitableBreakable()
     AModelInstance *pModel = m_pGlowModel.Get();
     if (pModel) {
         m_pGlowModel = (AModelInstance *)TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     SetFireSound(0);
 }
@@ -128,7 +127,7 @@ void APropIgnitableBreakable::ProcessParams(AEntityParams *a_pProperties)
 
     TPString8 oModelName;
     if (a_pProperties->GetString(oModelName, "GlowModel") == 1 && ((const TString8 *)oModelName)->Length() > 0) {
-        m_pGlowModel = g_pModelManager->CreateInstance(*(const TString8 *)oModelName);
+        m_pGlowModel = AModelManager::ms_pSingleton->CreateInstance(*(const TString8 *)oModelName);
         m_pGlowModel->SetMatrix(TMatrix44::IDENTITY);
         m_pGlowModel->SetVisible(0);
         m_pGlowModel->SetBlendModeAlpha();

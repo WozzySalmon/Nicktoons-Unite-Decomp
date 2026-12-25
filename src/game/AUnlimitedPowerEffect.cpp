@@ -14,11 +14,10 @@
 // argument; the code here passes 0 and the address of a model reference.
 TBOOL RefDiffers(TINT a_iUnk, TRef<class AModelInstance> *a_pRef);
 
-extern AModelManager *g_pModelManager;
 
 AUnlimitedPowerEffect::AUnlimitedPowerEffect()
 {
-    AModelManager *pManager = g_pModelManager;
+    AModelManager *pManager = AModelManager::ms_pSingleton;
     {
         TString8 oName("powerupsmall", TNULL);
         m_pGlowModel = pManager->CreateInstance(oName);
@@ -37,13 +36,13 @@ AUnlimitedPowerEffect::~AUnlimitedPowerEffect()
         if (m_apModels[i]) {
             AModelInstance *pModel = m_apModels[i].Get();
             m_apModels[i] = TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
     if (m_pGlowModel) {
         AModelInstance *pModel = m_pGlowModel.Get();
         m_pGlowModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 
@@ -51,11 +50,11 @@ void AUnlimitedPowerEffect::Create(const TString8 &a_rName1, const TString8 &a_r
 {
     m_fTurnSpeed1 = a_fUnkC;
     m_fTurnSpeed2 = a_fUnk10;
-    m_apModels[0] = g_pModelManager->CreateInstance(a_rName1);
+    m_apModels[0] = AModelManager::ms_pSingleton->CreateInstance(a_rName1);
     if (a_rName2.Length() == 0)
         m_apModels[1] = (AModelInstance *)TNULL;
     else
-        m_apModels[1] = g_pModelManager->CreateInstance(a_rName2);
+        m_apModels[1] = AModelManager::ms_pSingleton->CreateInstance(a_rName2);
 
     for (TINT i = 0; i < 2; i++) {
         if (RefDiffers(0, &m_apModels[i])) {

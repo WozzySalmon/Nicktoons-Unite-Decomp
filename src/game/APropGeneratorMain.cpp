@@ -27,9 +27,9 @@
 #include "toshi/TRandom.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
+#include "toshi/TMathFunctions.h"
 
 // Free function in AWeaponGhostFist's unit (game/AWeaponGhostFist.h).
-TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 extern const TFLOAT g_fTwoPi;
 

@@ -24,6 +24,7 @@
 #include "toshi/TRenderContext.h"
 #include "toshi/TMesh.h"
 #include "toshi/TModel.h"
+#include "toshi/TMathFunctions.h"
 
 // Other units' functions and data, kept under the original's names.
 extern const TFLOAT g_fMaxFloat;
@@ -31,10 +32,8 @@ extern const TFLOAT g_fMaxFloat;
 
 extern ALightingData *g_pLightingData;
 
-extern AModelManager *g_pModelManager;
 
 
-TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 
 
 template <> AModelLighting *TSingleton<AModelLighting>::ms_pSingleton = TNULL;
@@ -84,7 +83,7 @@ void AModelLighting::ClearLights()
 
 void AModelLighting::UpdateModels()
 {
-    g_pModelManager->ForEachModel(LightModelCallback);
+    AModelManager::ms_pSingleton->ForEachModel(LightModelCallback);
 }
 
 // Stand-ins for the constants of two functions stripped from the retail build.

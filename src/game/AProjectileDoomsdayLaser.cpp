@@ -64,7 +64,7 @@ void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4
     m_vLastPosition = a_rUnk10;
 
     {
-        AModelManager *pMgr = g_pModelManager;
+        AModelManager *pMgr = AModelManager::ms_pSingleton;
         TString8 sName("fx_ddaytroopermissileadd");
         m_pModel = pMgr->CreateInstance(sName);
     }
@@ -287,7 +287,7 @@ void AProjectileDoomsdayLaser::Finish()
     if (m_pModel) {
         AModelInstance *pOld = m_pModel.Get();
         m_pModel = TNULL;
-        g_pModelManager->DestroyInstance(pOld);
+        AModelManager::ms_pSingleton->DestroyInstance(pOld);
     }
     if (m_pMissile) {
         if (m_pMissileAnimation) {

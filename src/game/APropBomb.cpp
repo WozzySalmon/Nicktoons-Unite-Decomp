@@ -33,14 +33,13 @@
 #include "game/AEnemy.h"
 #include "game/AIceCube.h"
 #include "game/APropInteractable.h"
+#include "toshi/TMathFunctions.h"
 
 extern TPString8 g_strBubbleBomb;
 
-extern AModelManager *g_pModelManager;
 
 extern const TFLOAT g_fTwoPi;
 
-extern TFLOAT sinf(TFLOAT a_fUnk) __asm__("sinf");
 
 extern TPString8 g_strBubbleBombCharged;
 
@@ -67,21 +66,21 @@ APropBomb::APropBomb()
     CreateModel(g_strBubbleBomb);
     CreateCollision();
 
-    m_oRef260 = g_pModelManager->CreateInstance(TString8("bubblebombglow", 0));
+    m_oRef260 = AModelManager::ms_pSingleton->CreateInstance(TString8("bubblebombglow", 0));
     m_oRef260->SetMatrix(TMatrix44::IDENTITY);
     m_oRef260->SetVisible(0);
     m_oRef260->SetBlendModeAlpha();
     m_oRef260->m_iFlags |= 0x10;
-    m_oRef264 = g_pModelManager->CreateInstance(TString8("bubblebomboff", 0));
+    m_oRef264 = AModelManager::ms_pSingleton->CreateInstance(TString8("bubblebomboff", 0));
     m_oRef264->SetMatrix(TMatrix44::IDENTITY);
     m_oRef264->SetVisible(0);
     m_oRef264->SetBlendModeAlpha();
     m_oRef264->m_iFlags |= 0x10;
-    m_aRefs268[0] = g_pModelManager->CreateInstance(TString8("fx_bubblebombwave", 0));
+    m_aRefs268[0] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_bubblebombwave", 0));
     m_aRefs268[0]->SetMatrix(TMatrix44::IDENTITY);
     m_aRefs268[0]->SetVisible(0);
     m_aRefs268[0]->SetBlendModeAlpha();
-    m_aRefs268[1] = g_pModelManager->CreateInstance(TString8("fx_bubblebombwave", 0));
+    m_aRefs268[1] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_bubblebombwave", 0));
     m_aRefs268[1]->SetMatrix(TMatrix44::IDENTITY);
     m_aRefs268[1]->SetVisible(0);
     m_aRefs268[1]->SetBlendModeAlpha();
@@ -97,22 +96,22 @@ APropBomb::~APropBomb()
     if (m_oRef260) {
         AModelInstance *pModel = m_oRef260.Get();
         m_oRef260 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_oRef264) {
         AModelInstance *pModel = m_oRef264.Get();
         m_oRef264 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_aRefs268[0]) {
         AModelInstance *pModel = m_aRefs268[0].Get();
         m_aRefs268[0] = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_aRefs268[1]) {
         AModelInstance *pModel = m_aRefs268[1].Get();
         m_aRefs268[1] = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 

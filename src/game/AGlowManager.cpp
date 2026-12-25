@@ -30,7 +30,6 @@ extern TPString8 g_strFlashPickupHealth;
 extern TPString8 g_strFlashPickupMisc;
 extern TPString8 g_strFlashPickupPower;
 extern TPString8 g_strFlashPickupToken;
-extern AGameplayData *g_pGameplayData;
 
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {
@@ -96,7 +95,7 @@ void AGlowManager::StartRing(ANTCharEntity *a_pEntity, TINT a_iRow, TINT a_bUnk)
                         pUnk3->Reset();
                 } else {
                     pRing->Start(a_pEntity, pUnk1, pUnk2, pUnk3,
-                                       a_bUnk != 0 ? g_pGameplayData->m_pEffects->m_fGlowRingScale : 1.0f);
+                                       a_bUnk != 0 ? AGameplayData::ms_pSingleton->m_pEffects->m_fGlowRingScale : 1.0f);
                 }
             }
         }

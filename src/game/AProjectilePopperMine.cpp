@@ -52,17 +52,17 @@ AProjectilePopperMine::~AProjectilePopperMine()
     if (m_pBody) {
         AModelInstance *pModel = m_pBody.Get();
         m_pBody = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pPulse) {
         AModelInstance *pModel = m_pPulse.Get();
         m_pPulse = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pGlow) {
         AModelInstance *pModel = m_pGlow.Get();
         m_pGlow = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 
@@ -285,17 +285,17 @@ void AProjectilePopperMine::Finish()
     if (m_pBody) {
         AModelInstance *pModel = m_pBody.Get();
         m_pBody = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pPulse) {
         AModelInstance *pModel = m_pPulse.Get();
         m_pPulse = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pGlow) {
         AModelInstance *pModel = m_pGlow.Get();
         m_pGlow = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 
     m_iMineState = 0;
@@ -382,17 +382,17 @@ void AProjectilePopperMine::StartFalling()
 void AProjectilePopperMine::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     if (!m_pBody) {
-        m_pBody = g_pModelManager->CreateInstance(TString8("planktonpoppermine"));
+        m_pBody = AModelManager::ms_pSingleton->CreateInstance(TString8("planktonpoppermine"));
         SetModelUnk20(m_pBody, 0.5f);
         m_pBody->SetVisible(1);
     }
     if (!m_pPulse) {
-        m_pPulse = g_pModelManager->CreateInstance(TString8("planktonpopperminepulse"));
+        m_pPulse = AModelManager::ms_pSingleton->CreateInstance(TString8("planktonpopperminepulse"));
         m_pPulse->SetBlendModeAlpha();
         m_pPulse->SetVisible(0);
     }
     if (!m_pGlow) {
-        m_pGlow = g_pModelManager->CreateInstance(TString8("planktonpoppermineglow"));
+        m_pGlow = AModelManager::ms_pSingleton->CreateInstance(TString8("planktonpoppermineglow"));
         m_pGlow->SetBlendModeAlpha();
         m_pGlow->m_iFlags |= 0x10;
         m_pGlow->SetVisible(0);

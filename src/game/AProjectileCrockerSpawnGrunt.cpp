@@ -37,7 +37,7 @@ void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rUnk10, const TVec
     ResetLifeTime();
 
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 sName("fx_crockerspawngrenade");
         m_pModel1 = pManager->CreateInstance(sName);
     }
@@ -47,7 +47,7 @@ void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rUnk10, const TVec
     m_pModel1->SetMatrix(TMatrix44::IDENTITY);
 
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 sName("fx_crockerspawngrenadeglow");
         m_pModel2 = pManager->CreateInstance(sName);
     }
@@ -115,12 +115,12 @@ void AProjectileCrockerSpawnGrunt::Finish()
     if (m_pModel1) {
         AModelInstance *pOld = m_pModel1.Get();
         m_pModel1 = TNULL;
-        g_pModelManager->DestroyInstance(pOld);
+        AModelManager::ms_pSingleton->DestroyInstance(pOld);
     }
     if (m_pModel2) {
         AModelInstance *pOld = m_pModel2.Get();
         m_pModel2 = TNULL;
-        g_pModelManager->DestroyInstance(pOld);
+        AModelManager::ms_pSingleton->DestroyInstance(pOld);
     }
     AProjectile::Finish();
 }

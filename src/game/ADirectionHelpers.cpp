@@ -6,9 +6,8 @@
 #include "game/ANTWorldEntity.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
+#include "toshi/TMathFunctions.h"
 
-TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
-TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 TFLOAT GetAngleDegrees(TVector4 &a_rvDirection);
 TVector4 &GetDirectionFromAngle(TVector4 &a_rvOut, TFLOAT a_fAngle);

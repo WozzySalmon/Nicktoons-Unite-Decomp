@@ -24,6 +24,7 @@
 #include "game/AParticleQuadBatch.h"
 #include "game/AParticleSystemBase.h"
 #include "toshi/TRenderInterface.h"
+#include "toshi/TMathFunctions.h"
 
 // Pooled strings (a TPString8Initialiser table fills them in).
 extern TPString8 g_strClassName;
@@ -554,7 +555,6 @@ void AParticleEmitter::Update(TFLOAT a_fDeltaTime)
     m_pData->m_vMeanPosition.Divide(TFLOAT(m_pData->m_iNumUpdated));
 }
 
-TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 void SplitAngle(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle);
 void CutCorners(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD);
 

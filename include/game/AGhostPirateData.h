@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// The object whose pointer is at g_pGhostPirateData. Only the three floats read by
+// The object whose pointer is at AGhostPirateData::ms_pSingleton. Only the three floats read by
 // AGhostPirateBehaviour::GetPreferredRange are declared.
 class AGhostPirateData {
 public:
@@ -19,7 +19,7 @@ public:
     TFLOAT m_fMinRange;       // 0x24
     TFLOAT m_fMaxRange;       // 0x28
 
-    static AGhostPirateData *ms_pSingleton __asm__("g_pGhostPirateData");
+    static AGhostPirateData *ms_pSingleton;
 };
 
 #endif

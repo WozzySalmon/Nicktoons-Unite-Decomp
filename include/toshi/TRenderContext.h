@@ -7,12 +7,11 @@
 #include "toshi/TVector2.h"
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
+#include "toshi/TMathFunctions.h"
 
 class TCameraObject;
 class TRenderInterface;
 
-// tanf, in the C library at the end of vmtext.bin.
-extern "C" TFLOAT tanf(TFLOAT a_fValue);
 
 // The renderer's state for one view (0x3D0 bytes), as in OpenBarnyard's
 // TRenderContext without the light IDs and the lighting bounds. The code is

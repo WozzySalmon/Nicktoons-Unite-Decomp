@@ -50,7 +50,6 @@
 extern TPString8 g_strBreakpoint;
 extern const TFLOAT g_fPi;
 extern TPString8 g_strFleabotboss;
-extern AModelManager *g_pModelManager;
 extern TPString8 g_strFleabotbossDustJumpdown;
 extern TPString8 g_strFleabotbossDustJumpup;
 extern TPString8 g_strFleabotbossRecharge;
@@ -102,7 +101,7 @@ AFleabotBoss::AFleabotBoss()
         ANTCharEntity *pChar = this;
         pChar->m_fSpeed = 2.0f;
         pChar->m_fMoveSpeed = 2.0f;
-        pChar->m_iMaxHealth = g_pBossData->m_piHealth[3];
+        pChar->m_iMaxHealth = ABossData::ms_pSingleton->m_piHealth[3];
         m_iHealth = pChar->m_iMaxHealth;
     }
     FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
@@ -116,14 +115,14 @@ AFleabotBoss::AFleabotBoss()
         TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         m_iMainBone = oModel->GetBone(TString8("ch_main_locator", TNULL));
     }
-    m_oGroundParticle.Init(g_pBossData->m_pTuning->m_fFleabotParticleColour, 0.0f, TVector4::VEC_ZERO);
+    m_oGroundParticle.Init(ABossData::ms_pSingleton->m_pTuning->m_fFleabotParticleColour, 0.0f, TVector4::VEC_ZERO);
     m_oGroundParticle.SetAlpha(1.0f);
     m_pDizzyStars = new ADizzyStars(pChar, -0.4f);
     m_pBomb = TNULL;
     SetPhase(0);
     m_iShakeStep = 0;
 
-    m_oChargeUpEffect = g_pModelManager->CreateInstance(TString8("fx_fleabossbodychargeup", TNULL));
+    m_oChargeUpEffect = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_fleabossbodychargeup", TNULL));
     m_oChargeUpEffect->SetBlendModeAlpha();
     m_oChargeUpEffect->SetVisible(0);
     m_oChargeUpEffect->SetUVWrap(0, 0);
@@ -132,7 +131,7 @@ AFleabotBoss::AFleabotBoss()
         TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         m_iOriginBone = oModel->GetBone(TString8("ch_origin", TNULL));
     }
-    m_pImpactModel = g_pModelManager->CreateInstance(TString8("fx_fleabossgenimpact", TNULL));
+    m_pImpactModel = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_fleabossgenimpact", TNULL));
     m_pImpactModel->SetBlendModeAlpha();
     m_pImpactModel->SetVisible(0);
 
@@ -149,12 +148,12 @@ AFleabotBoss::~AFleabotBoss()
     if (m_oChargeUpEffect) {
         AModelInstance *pModel = m_oChargeUpEffect.Get();
         m_oChargeUpEffect = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pImpactModel) {
         AModelInstance *pModel = m_pImpactModel.Get();
         m_pImpactModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 
@@ -281,14 +280,14 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
 
     if (GetState() == 0x61) {
         // Jumping up: once above the tuning height, come down.
-        if (m_vTranslation.y < -g_pBossData->m_pTuning->m_fFleabotParticleColour) {
+        if (m_vTranslation.y < -ABossData::ms_pSingleton->m_pTuning->m_fFleabotParticleColour) {
             SetState(0x62, -1.0f);
-            m_fJumpTime = g_pBossData->m_pTuning->m_fFleabotJumpTime;
+            m_fJumpTime = ABossData::ms_pSingleton->m_pTuning->m_fFleabotJumpTime;
         }
     } else if (GetState() == 0x62) {
         if (m_fJumpTime < 0.0f) {
             TVector4 vPosition = m_vTranslation;
-            vPosition.y = -g_pBossData->m_pTuning->m_fFleabotParticleColour;
+            vPosition.y = -ABossData::ms_pSingleton->m_pTuning->m_fFleabotParticleColour;
             SetPosition(vPosition);
         } else if (m_oComponents.GetMotor()->IsOnGround() || static_cast<AGndMotorComponent *>(m_oComponents.GetMotor())->m_iGroundState == 2) {
             // Landed: stomp.
@@ -314,7 +313,7 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
     if (m_fJumpTime > 0.0f)
         m_fJumpTime -= a_fDeltaTime;
 
-    if (m_iHitsSinceLanding >= g_pBossData->m_pTuning->m_iFleabotHitLimit &&
+    if (m_iHitsSinceLanding >= ABossData::ms_pSingleton->m_pTuning->m_iFleabotHitLimit &&
         FindComponent<AFleabotBossSchedule>()->CanScheduleInterrupt(0x68)) {
         FindComponent<AFleabotBossSchedule>()->StartSchedule(0x68);
         return;
@@ -327,19 +326,19 @@ void AFleabotBoss::CheckPhase(TFLOAT a_fDeltaTime)
 {
     if (m_iPhase == 2 && ((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth) {
         if (m_fPhaseTime < 0.0f ||
-            (TFLOAT)m_iDamageLeft > ((ANTCharEntity *)this)->m_iMaxHealth * g_pBossData->m_pTuning->m_fFleabotStaggerDamage) {
+            (TFLOAT)m_iDamageLeft > ((ANTCharEntity *)this)->m_iMaxHealth * ABossData::ms_pSingleton->m_pTuning->m_fFleabotStaggerDamage) {
             SetPhase(3);
         }
     } else if (m_iPhase == 4) {
         if (m_fPhaseTime < 0.0f || ((ANTCharEntity *)this)->m_iHealth >= ((ANTCharEntity *)this)->m_iMaxHealth) {
-            if ((TFLOAT)((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth * g_pBossData->m_pTuning->m_fFleabotLowHealth) {
+            if ((TFLOAT)((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth * ABossData::ms_pSingleton->m_pTuning->m_fFleabotLowHealth) {
                 SetPhase(6);
             } else {
                 SetPhase(1);
             }
         } else if (m_fHealTimer < 0.0f && m_iRecharging != 0) {
             ((ANTCharEntity *)this)->AddLife(1);
-            ABossTuning *pTuning = g_pBossData->m_pTuning;
+            ABossTuning *pTuning = ABossData::ms_pSingleton->m_pTuning;
             m_fHealTimer = pTuning->m_fFleabotRechargeTime / (pTuning->m_fFleabotRechargeFraction * (TFLOAT)((ANTCharEntity *)this)->m_iMaxHealth);
         }
     } else if (m_iPhase == 6 && m_iWaypoint > 4) {
@@ -354,7 +353,7 @@ void AFleabotBoss::SetPhase(TINT a_iState)
     m_iPhase = a_iState;
     switch (a_iState) {
     case 2: {
-        ABossTuning *pTuning = g_pBossData->m_pTuning;
+        ABossTuning *pTuning = ABossData::ms_pSingleton->m_pTuning;
         if ((TFLOAT)((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth * pTuning->m_fFleabotLowHealth)
             m_fPhaseTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(pTuning->m_fFleabotMinDelay2, pTuning->m_fFleabotMaxDelay2);
         else
@@ -363,7 +362,7 @@ void AFleabotBoss::SetPhase(TINT a_iState)
         break;
     }
     case 4:
-        m_fPhaseTime = g_pBossData->m_pTuning->m_fFleabotRechargeTime;
+        m_fPhaseTime = ABossData::ms_pSingleton->m_pTuning->m_fFleabotRechargeTime;
         m_iRecharging = 0;
         break;
     case 6:
@@ -378,7 +377,7 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
     // positive. Each phase waits for the tuning's start time (0x8C), then
     // swings the angle over the tuning's duration (0x88) and moves on.
     if (m_fShakeTime > 0.0f) {
-        ABossTuning *pTuning = g_pBossData->m_pTuning;
+        ABossTuning *pTuning = ABossData::ms_pSingleton->m_pTuning;
         TFLOAT fTime = (m_fShakeStepTime - pTuning->m_fFleabotShakeStart) / pTuning->m_fFleabotShakePeriod;
         TFLOAT fAngle;
         switch (m_iShakeStep) {
@@ -474,8 +473,8 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
             break;
         }
         TMatrix44 oShake = TMatrix44::IDENTITY;
-        oShake.RotateX2(-TMath::Abs(fAngle) * g_pBossData->m_pTuning->m_fFleabotShakePitch);
-        oShake.RotateY2(fAngle * g_pBossData->m_pTuning->m_fFleabotShakeYaw);
+        oShake.RotateX2(-TMath::Abs(fAngle) * ABossData::ms_pSingleton->m_pTuning->m_fFleabotShakePitch);
+        oShake.RotateY2(fAngle * ABossData::ms_pSingleton->m_pTuning->m_fFleabotShakeYaw);
         oShake.RotateZ2(fAngle);
         ACameraController::ms_pSingleton->m_pCamera->SetShakeMatrix(oShake);
         m_fShakeStepTime += a_fDeltaTime;
@@ -531,7 +530,7 @@ void AFleabotBoss::SpawnMinions()
     // are as many as the tuning allows.
     TINT iBest = 0;
     for (TINT iCount = ((AFleabotBossBehaviour *)m_oComponents.m_pBehaviour)->CountMiniFleabots();
-         iCount < g_pBossData->m_pTuning->m_iMaxMiniFleabots; iCount++) {
+         iCount < ABossData::ms_pSingleton->m_pTuning->m_iMaxMiniFleabots; iCount++) {
         TFLOAT fBest = 0.0f;
         for (TINT i = 0; i <= 4; i++) {
             TVector4 v = m_apWaypoints[i]->m_vTranslation;
@@ -592,10 +591,10 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimatio
         oTransform.GetTranslation(vGun);
         vVelocity = (pTarget->GetTranslation() + pTarget->GetEyePosition()) / 2.0f - vGun;
         TFLOAT fSpeed;
-        if (vVelocity.Magnitude() > g_pBossData->m_pAttackRanges->m_fFleabotSpeed)
+        if (vVelocity.Magnitude() > ABossData::ms_pSingleton->m_pAttackRanges->m_fFleabotSpeed)
             fSpeed = vVelocity.Magnitude();
         else
-            fSpeed = g_pBossData->m_pAttackRanges->m_fFleabotSpeed;
+            fSpeed = ABossData::ms_pSingleton->m_pAttackRanges->m_fFleabotSpeed;
         vVelocity.Normalise();
         vVelocity *= fSpeed * 1.2f;
         vVelocity.y = -5.0f;
@@ -614,7 +613,7 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimatio
         }
         for (TINT i = 0; i <= 1; i++) {
             TVector4 vSide = vVelocity;
-            TFLOAT fAngle = g_pBossData->m_pTuning->m_fFleabotShakeDegrees * 0.017453294f;
+            TFLOAT fAngle = ABossData::ms_pSingleton->m_pTuning->m_fFleabotShakeDegrees * 0.017453294f;
             if (i == 1)
                 fAngle = -fAngle;
             vSide.RotateY(fAngle);
@@ -708,7 +707,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         } else if (m_iPhase == 3) {
             SetPhase(4);
         } else if (m_iPhase == 5) {
-            if ((TFLOAT)m_iHealth < (TFLOAT)m_iMaxHealth * g_pBossData->m_pTuning->m_fFleabotLowHealth)
+            if ((TFLOAT)m_iHealth < (TFLOAT)m_iMaxHealth * ABossData::ms_pSingleton->m_pTuning->m_fFleabotLowHealth)
                 SetPhase(6);
             else
                 SetPhase(2);
@@ -717,7 +716,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         AEntityComponentList &rComponents = pChar->m_oComponents;
         TVector4 vPosition = GetWantedPosition();
         rComponents.GetMotor()->SetVelocity(TVector4::VEC_ZERO);
-        vPosition.y = -g_pBossData->m_pTuning->m_fFleabotParticleColour;
+        vPosition.y = -ABossData::ms_pSingleton->m_pTuning->m_fFleabotParticleColour;
         TVector4 vVelocity = TVector4::VEC_ZERO;
         vVelocity.w = 1.0f;
         vVelocity.y = 50.0f;

@@ -14,7 +14,6 @@
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"
 
-extern AModelManager *g_pModelManager;
 extern const TFLOAT g_fTwoPi;
 
 TDEFINE_CLASS(APropPortal, AWorldPropAnimated, 0x10000, 16);
@@ -28,7 +27,7 @@ APropPortal::APropPortal()
     m_fPortalStateTime = 0.0f;
     m_iPortalState = 2;
 
-    AModelManager *pManager = g_pModelManager;
+    AModelManager *pManager = AModelManager::ms_pSingleton;
     {
         TString8 strModel("fx_portal_02");
         m_pPortalModel = pManager->CreateInstance(strModel);
@@ -46,7 +45,7 @@ APropPortal::~APropPortal()
     if (m_pPortalModel) {
         AModelInstance *pModel = m_pPortalModel.Get();
         m_pPortalModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 

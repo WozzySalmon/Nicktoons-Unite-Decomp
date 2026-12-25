@@ -44,9 +44,9 @@
 #include "game/AProjectileDebris.h"
 #include "game/AIceCube.h"
 #include "game/AGhost.h"
+#include "toshi/TMathFunctions.h"
 
 
-extern AModelManager *g_pModelManager;
 
 extern const TQuaternion g_oIdentityQuat;
 
@@ -57,7 +57,6 @@ extern const TFLOAT g_fEpsilon;
 
 extern const TVector4 g_vPropPulseColour; // the glow colour
 
-TFLOAT cosf(TFLOAT a_fAngle) __asm__("cosf"); // cos
 
 extern TPString8 g_strAnimShake;
 
@@ -94,7 +93,6 @@ TBOOL IsPropAttack(TINT a_iUnk);
 
 TINT GetAttackDamage(TINT a_iUnk); // an attack's damage
 
-TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf"); // sqrt
 
 TDEFINE_CLASS(APropInteractable, AWorldPropAnimated, 0x10000, 16);
 
@@ -274,7 +272,7 @@ APropInteractable::~APropInteractable()
     AModelInstance *pModel = m_pFilter1F4;
     if (pModel) {
         m_pFilter1F4 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pFilter1F8->m_pList)
         m_pFilter1F8->m_pList->Destruct(3);
@@ -446,7 +444,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
     if (rFlags.IsBitSet(0)) {
         TPString8 strModel;
         a_pProperties->GetValue(strModel, "ShrukenModel");
-        m_pFilter1F4 = g_pModelManager->CreateInstance(TString8(strModel.GetString()));
+        m_pFilter1F4 = AModelManager::ms_pSingleton->CreateInstance(TString8(strModel.GetString()));
         m_pFilter1F4->SetVisible(0);
         ACollisionModelSet *pSet = m_pFilter1F4->m_pModel->m_pCollision;
         ACollisionModelInstance *pList = new ACollisionModelInstance();

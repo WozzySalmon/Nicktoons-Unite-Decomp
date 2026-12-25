@@ -21,13 +21,13 @@
 #include "game/AEntityParams.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TString8.h"
+#include "toshi/TMathFunctions.h"
 
 extern TPString8 g_strExplosionFairy;
 extern TPString8 g_strPooferStarExplosion;
 extern TPString8 g_strStarsShield;
 extern const TFLOAT g_fTwoPi;
 
-TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 
 TDEFINE_CLASS(AFairy, AWorldPropAnimated, 0x10000, 16);
 
@@ -51,7 +51,7 @@ AFairy::~AFairy()
     if (m_pGlowModel) {
         AModelInstance *pModel = m_pGlowModel;
         m_pGlowModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 
     if (m_pGlowEffect) {
@@ -67,7 +67,7 @@ void AFairy::ProcessParams(AEntityParams *a_pProperties)
     m_iSpineBone = m_pAnimatable->GetModelRef()->GetBone(TString8("c_spine"));
 
     if (!m_pGlowModel) {
-        m_pGlowModel = g_pModelManager->CreateInstance(TString8("fx_fairyglow"));
+        m_pGlowModel = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_fairyglow"));
         m_pGlowModel->SetVisible(0);
         m_pGlowModel->SetMatrix(TMatrix44::IDENTITY);
         m_pGlowModel->SetBlendModeByClass();

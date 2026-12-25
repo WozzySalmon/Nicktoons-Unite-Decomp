@@ -30,30 +30,28 @@ extern const TFLOAT g_fDebrisLifeTime;
 
 extern const TFLOAT g_fTwoPi;
 
-extern AModelManager *g_pModelManager;
 
 // The vortex's model matrix, returned by value (the other unit declares the
 // same function with no result, but the caller here supplies r4).
 void GetVortexPosition(AProjectileAirBlastVortex *a_pObject, TVector4 &a_rOut);
 
-extern AGameplayData *g_pGameplayData;
 
 TDEFINE_CLASS(AProjectileAirBlastGrenade, AProjectile, 0x10000, 16);
 
 AProjectileAirBlastGrenade::AProjectileAirBlastGrenade()
     : AProjectile(9), m_fCountdown(-1.0f), m_pThrower(TNULL), m_iStage(0),
-      m_oEffect(g_strAirRing, *(TINT *)&g_pGameplayData->m_pEffects->m_iDustRingCount, 0.0f)
+      m_oEffect(g_strAirRing, *(TINT *)&AGameplayData::ms_pSingleton->m_pEffects->m_iDustRingCount, 0.0f)
 {
     m_pVortex = TNULL;
     m_pEffect = TNULL;
-    m_fBlastRadius = g_pGameplayData->m_pEffects->m_fGrenadeBlastRadius;
+    m_fBlastRadius = AGameplayData::ms_pSingleton->m_pEffects->m_fGrenadeBlastRadius;
 
-    m_refSphere = g_pModelManager->CreateInstance(TString8("jimmy_wpnsphere", 0));
+    m_refSphere = AModelManager::ms_pSingleton->CreateInstance(TString8("jimmy_wpnsphere", 0));
     m_refSphere->SetVisible(0);
     m_refSphere->SetMatrix(TMatrix44::IDENTITY);
     m_refSphere->SetBlendModeAlpha();
 
-    m_refGlow = g_pModelManager->CreateInstance(TString8("jimmy_weaponglow", 0));
+    m_refGlow = AModelManager::ms_pSingleton->CreateInstance(TString8("jimmy_weaponglow", 0));
     m_refGlow->SetVisible(0);
     m_refGlow->SetBlendModeAlpha();
     m_refGlow->m_iFlags |= 0x10;
@@ -64,12 +62,12 @@ AProjectileAirBlastGrenade::~AProjectileAirBlastGrenade()
     AModelInstance *pGlow = m_refGlow.Get();
     if (pGlow) {
         m_refGlow = TNULL;
-        g_pModelManager->DestroyInstance(pGlow);
+        AModelManager::ms_pSingleton->DestroyInstance(pGlow);
     }
     AModelInstance *pSphere = m_refSphere.Get();
     if (pSphere) {
         m_refSphere = TNULL;
-        g_pModelManager->DestroyInstance(pSphere);
+        AModelManager::ms_pSingleton->DestroyInstance(pSphere);
     }
 }
 
@@ -102,7 +100,7 @@ void AProjectileAirBlastGrenade::Start(ANTWorldEntity *a_pUnk48, TINT a_iUnkC8, 
     vGlow.y = 1.0f;
     vGlow.z = 1.0f;
     vGlow.w = 1.0f;
-    m_fBlastRadius = g_pGameplayData->m_pEffects->m_fGrenadeBlastRadius;
+    m_fBlastRadius = AGameplayData::ms_pSingleton->m_pEffects->m_fGrenadeBlastRadius;
     if (m_iAttackType == 100)
         m_fBlastRadius = 2.0f;
 }
@@ -122,7 +120,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
         m_refSphere->SetVisible(1);
         m_refGlow->SetVisible(1);
     }
-    m_vVelocity.y += g_pGameplayData->m_pEffects->m_fGrenadeAcceleration * a_fDeltaTime;
+    m_vVelocity.y += AGameplayData::ms_pSingleton->m_pEffects->m_fGrenadeAcceleration * a_fDeltaTime;
     TVector4 vPrev(m_vPosition);
     TMatrix44 oDirection;
     AProjectile::Update(a_fDeltaTime);
@@ -134,7 +132,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
 
     oDirection.LookAtDirection(vDelta, TVector4::VEC_NEGY);
     oDirection.SetTranslation(m_vPosition);
-    m_fModelScale += g_pGameplayData->m_pEffects->m_fAirBlastSpin * a_fDeltaTime;
+    m_fModelScale += AGameplayData::ms_pSingleton->m_pEffects->m_fAirBlastSpin * a_fDeltaTime;
     if (g_fTwoPi <= m_fModelScale)
         m_fModelScale -= g_fTwoPi;
     oDirection.RotateZ2(m_fModelScale);
@@ -146,7 +144,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
 
     TFLOAT fScale = m_refSphere->GetOpacity();
     if (fScale > 0.0f) {
-        fScale -= a_fDeltaTime * (1.0f / g_pGameplayData->m_pEffects->m_fGrenadeScaleTime);
+        fScale -= a_fDeltaTime * (1.0f / AGameplayData::ms_pSingleton->m_pEffects->m_fGrenadeScaleTime);
         m_refSphere->SetOpacity(fScale);
         m_refGlow->SetOpacity(fScale);
     }
@@ -183,9 +181,9 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
                 m_refSphere->SetMatrix(oDirection);
                 m_refGlow->SetPosition(vHit);
                 m_iStage = 2;
-                m_fCountdown = g_pGameplayData->m_pEffects->m_fGrenadeHitTime;
+                m_fCountdown = AGameplayData::ms_pSingleton->m_pEffects->m_fGrenadeHitTime;
                 TVector4 vBurst(vHit);
-                vBurst.y += g_pGameplayData->m_pEffects->m_fShockwaveHeight;
+                vBurst.y += AGameplayData::ms_pSingleton->m_pEffects->m_fShockwaveHeight;
                 oDirection.SetTranslation(vBurst);
                 m_oEffect.StartDelayed(oDirection);
                 m_pVortex = (AProjectileAirBlastVortex *)AProjectileManager::ms_pSingleton->Fire(10, vHit, TVector4::VEC_ZERO);
@@ -215,18 +213,18 @@ void AProjectileAirBlastGrenade::UpdateExplosion(TFLOAT a_fDeltaTime)
 
     TFLOAT fScale = m_refSphere->GetOpacity();
     if (fScale > 0.0f) {
-        fScale -= a_fDeltaTime * (1.0f / g_pGameplayData->m_pEffects->m_fGrenadeScaleTime);
+        fScale -= a_fDeltaTime * (1.0f / AGameplayData::ms_pSingleton->m_pEffects->m_fGrenadeScaleTime);
         m_refSphere->SetOpacity(fScale);
         m_refGlow->SetOpacity(fScale);
     }
 
-    TFLOAT fSize = m_fCountdown / g_pGameplayData->m_pEffects->m_fGrenadeHitTime;
+    TFLOAT fSize = m_fCountdown / AGameplayData::ms_pSingleton->m_pEffects->m_fGrenadeHitTime;
     fSize = (m_fBlastRadius - 1.0f) * (1.0f - fSize) + 1.0f;
     m_refSphere->m_vScale.Set(fSize, fSize, fSize, 1.0f);
     m_refGlow->m_vScale.Set(fSize, fSize, fSize, 1.0f);
     TMatrix44 oMatrix;
     m_refSphere->GetMatrix(oMatrix);
-    oMatrix.RotateZ2(-g_pGameplayData->m_pEffects->m_fAirBlastSpin * a_fDeltaTime);
+    oMatrix.RotateZ2(-AGameplayData::ms_pSingleton->m_pEffects->m_fAirBlastSpin * a_fDeltaTime);
     if (m_pVortex) {
         TVector4 vPosition;
         GetVortexPosition(m_pVortex, vPosition);

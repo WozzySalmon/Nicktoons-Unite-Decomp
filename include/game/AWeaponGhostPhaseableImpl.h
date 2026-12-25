@@ -6,7 +6,6 @@
 #include "game/AModelManager.h"
 
 
-// g_pModelManager is a pointer to the model manager at AApplication+0x40.
-extern AModelManager *g_pModelManager;
+// AModelManager::ms_pSingleton is a pointer to the model manager at AApplication+0x40.
 
 #endif

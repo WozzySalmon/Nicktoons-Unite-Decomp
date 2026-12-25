@@ -55,6 +55,7 @@ template <> void T2DataVector<ASoundSample>::Clear();
 #include "toshi/TPString8Pool.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TPString16.h"
+#include "game/ABossData.h"
 
 // Functions from other files, not identified yet. C names, so they link to the
 // original code's symbols.
@@ -101,7 +102,6 @@ void FreeFonts();
 void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName);
 void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol);
 extern TTRB *g_pBossDataTRB;
-extern void *g_pvBossData __asm__("g_pBossData");
 
 // game/AEntityAnimUnitTest.cpp's two free functions.
 void LoadEntityData();
@@ -251,7 +251,7 @@ void AApplication::InitApp()
 
     PrintMemInfo("11", TNULL);
     m_pLoadingIcon->Update(0.0f);
-    LoadTRB(&g_pBossDataTRB, &g_pvBossData, g_szEnemyBossDataFile);
+    LoadTRB(&g_pBossDataTRB, (void **)&ABossData::ms_pSingleton, g_szEnemyBossDataFile);
     LoadHudData();
     new ALivesManager;
     new ATokenManager;
@@ -565,7 +565,7 @@ TBOOL AApplication::OnDestroy()
         delete m_pProgress;
         m_pProgress = TNULL;
         UnloadEntityData();
-        UnloadTRB(&g_pBossDataTRB, &g_pvBossData);
+        UnloadTRB(&g_pBossDataTRB, (void **)&ABossData::ms_pSingleton);
         FreeHudData();
         DestroyHitBlocks();
         CallbackAF8();

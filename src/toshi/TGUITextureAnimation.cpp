@@ -3,8 +3,8 @@
 
 #include <new>
 #include "toshi/TGUITextureAnimation.h"
+#include "toshi/TMathFunctions.h"
 
-TFLOAT fmodf(TFLOAT a_fA, TFLOAT a_fB) __asm__("__ieee754_fmodf");
 
 TDEFINE_CLASS(TGUITextureAnimation, TGUITextureSection, 0x10000, 4);
 

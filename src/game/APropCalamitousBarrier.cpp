@@ -15,12 +15,11 @@
 #include "game/AEntityParams.h"
 #include "game/APropCalamitousBarrier.h"
 #include "game/ACameraCollisionEdge.h"
+#include "toshi/TMathFunctions.h"
 
-extern TFLOAT sinf(TFLOAT a_fUnk) __asm__("sinf");
 
 extern const TFLOAT g_fTwoPi;
 
-extern AModelManager *g_pModelManager;
 
 TDEFINE_CLASS(APropCalamitousBarrier, AWorldPropAnimated, 0x10000, 16);
 
@@ -37,7 +36,7 @@ APropCalamitousBarrier::~APropCalamitousBarrier()
         if (m_aModels19C[i]) {
             AModelInstance *pModel = m_aModels19C[i].Get();
             m_aModels19C[i] = TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
 }
@@ -71,7 +70,7 @@ void APropCalamitousBarrier::ProcessParams(AEntityParams *a_pProperties)
         oFormat.Format("Model%d", i + 2);
         if (a_pProperties->GetString(oName, oFormat) && oName.GetString8().Length() > 0 &&
             m_aModels19C[i] == TNULL) {
-            m_aModels19C[i] = g_pModelManager->CreateInstance(oName.GetString8());
+            m_aModels19C[i] = AModelManager::ms_pSingleton->CreateInstance(oName.GetString8());
             m_aModels19C[i]->SetMatrix(TMatrix44::IDENTITY);
             m_aModels19C[i]->SetBlendModeAlpha();
             m_aModels19C[i]->SetVisible(1);

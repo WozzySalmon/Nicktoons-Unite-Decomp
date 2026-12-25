@@ -14,7 +14,6 @@
 
 extern TPString8 g_strBubbleBomb;
 extern TINT g_uiCharacterCollisionFlags __asm__("_22ADefaultCollisionFlags.ms_iFlags");
-extern AModelManager *g_pModelManager;
 
 TDEFINE_CLASS(APropBall, APropPickupable, 0x10000, 16);
 
@@ -37,7 +36,7 @@ APropBall::~APropBall()
     if (m_oRef258) {
         AModelInstance *pModel = m_oRef258.Get();
         m_oRef258 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 

@@ -31,8 +31,8 @@
 #include "game/ALevelPieceManager.h"
 #include "game/AGUISystem.h"
 #include "game/AToshiAnimationInterface.h"
+#include "toshi/TMathFunctions.h"
 
-extern "C" TFLOAT tanf(TFLOAT a_fValue);
 
 
 

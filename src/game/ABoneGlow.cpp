@@ -14,7 +14,7 @@ ABoneGlow::~ABoneGlow()
     AModelInstance *pModel = m_refModel;
     if (pModel) {
         m_refModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 
@@ -23,7 +23,7 @@ void ABoneGlow::CreateGlow(const TString8 &a_rName, AStaticMesh *a_pUnk, TINT a_
     m_pModel = a_pUnk;
     m_iBone = a_iBone;
     m_fPhaseOffset = a_fUnk;
-    m_refModel = g_pModelManager->CreateInstance(a_rName);
+    m_refModel = AModelManager::ms_pSingleton->CreateInstance(a_rName);
     m_refModel->SetVisible(1);
     m_refModel->SetBlendModeAlpha();
     m_refModel->SetFXMaterialFlag(1);

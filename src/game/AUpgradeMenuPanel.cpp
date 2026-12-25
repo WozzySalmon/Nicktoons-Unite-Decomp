@@ -35,6 +35,7 @@
 #include "game/AInputDeviceManager.h"
 #include "game/AVibratorManager.h"
 #include "game/AControllerRemovedState.h"
+#include "toshi/TMathFunctions.h"
 
 extern TCHAR g_apszFrameStyle[];
 
@@ -42,8 +43,6 @@ extern TCHAR g_apszFrameStyle[];
 // starts; defined at the end of the unit).
 extern TFLOAT g_fGrowAngleEnd;
 
-// The sine (main.dol's maths library).
-TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 
 // The element's size while it opens or closes: grows with the sine of the
 // angle at 0xE4.

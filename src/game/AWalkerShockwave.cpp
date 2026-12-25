@@ -39,7 +39,7 @@ AWalkerShockwave::AWalkerShockwave()
 
     CreateAnimations();
 
-    m_pModel = g_pModelManager->CreateInstance(TString8("fx_walkershockwaveadd", TNULL));
+    m_pModel = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_walkershockwaveadd", TNULL));
 
     m_pModel->SetBlendModeByClass();
     SetMatrix(TMatrix44::IDENTITY);
@@ -51,7 +51,7 @@ AWalkerShockwave::~AWalkerShockwave()
     AModelInstance *pOldModel = m_pModel.Get();
     if (pOldModel) {
         m_pModel = TNULL;
-        g_pModelManager->DestroyInstance(pOldModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pOldModel);
     }
 
     {
@@ -175,7 +175,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
     if (bWasZero)
         fMin = 0.0f;
     else
-        fMin = TMath::Max(fRadius - g_pBossData->m_pEffects->m_fWalkerShockwaveWidth, 0.0f);
+        fMin = TMath::Max(fRadius - ABossData::ms_pSingleton->m_pEffects->m_fWalkerShockwaveWidth, 0.0f);
 
     for (TINT i = 0; i <= 3; i++) {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);

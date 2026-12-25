@@ -29,13 +29,13 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 #include "game/AProjectileDoomsdayLaser.h"
+#include "toshi/TMathFunctions.h"
 
 
 extern TPString8 g_strPhaseSoldierExplodeDark;
 
 extern TPString8 g_strPhaseSoldierExplodeLight;
 
-TFLOAT acosf(TFLOAT a_fAngle) __asm__("__ieee754_acosf");
 
 static TPString8Static s_strPhaseSoldier = "phasesoldier";
 

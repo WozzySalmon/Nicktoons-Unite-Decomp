@@ -4,6 +4,7 @@
 #include <new>
 #include "toshi/TQuaternion.h"
 #include "toshi/TMath.h"
+#include "toshi/TMathFunctions.h"
 
 // The original linker left out the functions nothing calls (TSTRIPPED in
 // include/toshi/Defines.h), but their float constants are still in the
@@ -14,7 +15,6 @@
 
 // acosf, sinf and TMath::SinCos, by the names of newlib\'s internal functions.
 extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue);
-extern "C" TFLOAT sinf(TFLOAT a_fValue);
 
 // Three globals built in the file's static initialiser. The first is
 // (0, 0, 0, 1), the identity, which the game uses as a quaternion; the

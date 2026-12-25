@@ -8,13 +8,11 @@
 #include "toshi/TMath.h"
 #include "toshi/TUtil.h"
 #include "toshi/T2GlobalAllocator.h"
+#include "toshi/TMathFunctions.h"
 
 // The global allocator (OpenToshi's GetGlobalAllocator()).
 extern T2GlobalAllocator g_oGlobalAllocator;
 
-// sinf and cosf of the game's maths library.
-TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
-TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 // The weight range of each constraint type: { weight 0, weight 1 }.
 static const TFLOAT s_aContraintTypeWeights[3][2] = {

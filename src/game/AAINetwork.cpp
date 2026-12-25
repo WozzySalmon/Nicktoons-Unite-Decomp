@@ -26,6 +26,7 @@
 #include "toshi/TTRB.h"
 #include "toshi/TUtil.h"
 #include "toshi/TVector3.h"
+#include "toshi/TMathFunctions.h"
 
 
 // Tests one of the entity's flags (bit 2: it can jump).
@@ -754,8 +755,6 @@ void AAINetwork::DeleteAllLinks()
 // and network_clear_isolated_nodes (1: the link builder deletes the dead
 // ends, DeleteIsolatedNodes) are in game/AConsoleVars.cpp.
 
-// sqrtf.
-TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 
 // a_rOut = a_rcVector rotated by a_rcMatrix, without the translation. The
 // code reads only these three arguments (TMatrix44.h declares it with the

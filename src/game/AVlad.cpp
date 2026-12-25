@@ -50,7 +50,7 @@ static TPString8Static s_strVladFastMissileStopFiring("FastMissileStopFiring");
 // Helpers from other units.
 
 // The damage of a hit of type a_iType (from the tuning values at
-// g_pGameplayData).
+// AGameplayData::ms_pSingleton).
 TINT GetAttackDamage(TINT a_iType);
 
 // Whether a hit type is one of the attacks (1 to 0x38).
@@ -93,7 +93,7 @@ AVlad::AVlad()
         pChar->SetPlayerControlled(0);
         pChar->ANTCharEntity::SetHalfSize(TVector4(0.5f, 1.2f, 0.5f, 1.0f));
 
-        TINT iHealth = *g_pBossData->m_piHealth;
+        TINT iHealth = *ABossData::ms_pSingleton->m_piHealth;
         pChar->m_iMaxHealth = iHealth;
         m_iHealth = iHealth;
         m_pShield410 = new AShieldVlad((TINT)pChar, 2.0f);
@@ -165,10 +165,10 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
         m_fPhaseDelay -= a_fDeltaTime;
     if (m_fStunRecovery > 0.0f)
         m_fStunRecovery -= a_fDeltaTime;
-    if (!IsKnockedDown() && m_iStunDamage > 0 && m_iStunDamage < g_pBossData->m_pTuning->m_iVladStunDamage &&
+    if (!IsKnockedDown() && m_iStunDamage > 0 && m_iStunDamage < ABossData::ms_pSingleton->m_pTuning->m_iVladStunDamage &&
         m_fStunRecovery < 0.0f) {
         m_iStunDamage--;
-        m_fStunRecovery = g_pBossData->m_pTuning->m_fVladStunRecovery;
+        m_fStunRecovery = ABossData::ms_pSingleton->m_pTuning->m_fVladStunRecovery;
     }
 
     m_pStunStars->Update(a_fDeltaTime);
@@ -259,28 +259,28 @@ void AVlad::SetPhase(TINT a_iState)
 
     switch (a_iState) {
     case 2: {
-        ABossTuning *pValues = g_pBossData->m_pTuning;
+        ABossTuning *pValues = ABossData::ms_pSingleton->m_pTuning;
         m_fPhaseDelay = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(pValues->m_fVladMinDelay1, pValues->m_fVladMaxDelay1);
         if (m_pShield410->IsUp() == 0)
             m_pShield410->Raise();
-        if (m_iStunDamage >= g_pBossData->m_pTuning->m_iVladStunDamage)
+        if (m_iStunDamage >= ABossData::ms_pSingleton->m_pTuning->m_iVladStunDamage)
             m_iStunDamage = 0;
         break;
     }
     case 4: {
-        ABossTuning *pValues = g_pBossData->m_pTuning;
+        ABossTuning *pValues = ABossData::ms_pSingleton->m_pTuning;
         m_fPhaseDelay = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(pValues->m_fVladMinDelay2, pValues->m_fVladMaxDelay2);
         break;
     }
     case 6: {
-        ABossTuning *pValues = g_pBossData->m_pTuning;
+        ABossTuning *pValues = ABossData::ms_pSingleton->m_pTuning;
         m_fPhaseDelay = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(pValues->m_fVladMinDelay3, pValues->m_fVladMaxDelay3);
     }
     case 7:
         m_fInvisibleTime = 1.5f;
         break;
     case 8:
-        m_fPhaseDelay = g_pBossData->m_pTuning->m_fVladDelay4;
+        m_fPhaseDelay = ABossData::ms_pSingleton->m_pTuning->m_fVladDelay4;
         if (m_pShield410->IsUp() != 0)
             m_pShield410->Lower();
         if (m_pStunStars->m_iShown == 0)
@@ -299,7 +299,7 @@ void AVlad::SetPhase(TINT a_iState)
 
 TFLOAT AVlad::GetBossHealthFraction()
 {
-    ABossTuning *p = g_pBossData->m_pTuning;
+    ABossTuning *p = ABossData::ms_pSingleton->m_pTuning;
     if (m_iStunDamage < p->m_iVladStunDamage)
         return (TFLOAT)(p->m_iVladStunDamage - m_iStunDamage) / (TFLOAT)p->m_iVladStunDamage;
     return 0.0f;
@@ -372,7 +372,7 @@ void AVlad::FireAtTarget()
     vDirection = m_vVolleyTarget - vHand;
     vDirection.RotateY(fAngle);
     vDirection.Normalise();
-    vDirection.Multiply(g_pBossData->m_pEffects->m_fVladShotSpeed);
+    vDirection.Multiply(ABossData::ms_pSingleton->m_pEffects->m_fVladShotSpeed);
     AProjectileVlad *pProjectile =
         (AProjectileVlad *)AProjectileManager::ms_pSingleton->Fire(0x13, vHand, vDirection);
     if (pProjectile)
@@ -408,9 +408,9 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
     if (m_iAttackState == 2) {
         m_pShield410->HandleMessage(a_pUnk, a_iUnk, a_pOut);
-        if (a_iUnk >= 0x1D && a_iUnk <= 0x1F && m_iStunDamage < g_pBossData->m_pTuning->m_iVladStunDamage) {
+        if (a_iUnk >= 0x1D && a_iUnk <= 0x1F && m_iStunDamage < ABossData::ms_pSingleton->m_pTuning->m_iVladStunDamage) {
             m_iStunDamage += GetAttackDamage(a_iUnk);
-            if (m_iStunDamage >= g_pBossData->m_pTuning->m_iVladStunDamage) {
+            if (m_iStunDamage >= ABossData::ms_pSingleton->m_pTuning->m_iVladStunDamage) {
                 SetPhase(8);
                 return;
             }
@@ -699,13 +699,13 @@ void AVlad::StopHelperEffect()
 TFLOAT AVlad::GetAttackDelay()
 {
     if (m_iHealth >= m_iMaxHealth)
-        return g_pBossData->m_pTuning->m_fVladBarSpeed;
+        return ABossData::ms_pSingleton->m_pTuning->m_fVladBarSpeed;
     TFLOAT fCurrent = (TFLOAT)m_iHealth;
     TFLOAT fMax = (TFLOAT)m_iMaxHealth;
     if (fCurrent < fMax * 0.1f)
-        return g_pBossData->m_pTuning->m_fVladBarSpeedHigh;
-    TFLOAT fLow = g_pBossData->m_pTuning->m_fVladBarSpeed;
-    TFLOAT fHigh = g_pBossData->m_pTuning->m_fVladBarSpeedHigh;
+        return ABossData::ms_pSingleton->m_pTuning->m_fVladBarSpeedHigh;
+    TFLOAT fLow = ABossData::ms_pSingleton->m_pTuning->m_fVladBarSpeed;
+    TFLOAT fHigh = ABossData::ms_pSingleton->m_pTuning->m_fVladBarSpeedHigh;
     return (fHigh - fLow) * (1.0f - (fCurrent - 0.1f) / fMax + 0.1f) + fLow;
 }
 

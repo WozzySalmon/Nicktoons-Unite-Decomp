@@ -30,7 +30,6 @@ extern void FreePool2(TTRB::AllocType, void *, TINT16, TUINT32, void *);
 extern void *AStaticMeshItem_Construct(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &a_rTransform) __asm__("__15AStaticMeshItemPCcRC9TMatrix44");
 extern void GetEnemyClass(TINT a_iKey);
 
-extern AModelManager *g_pModelManager;
 extern const TFLOAT g_afBoundingRadiusScales[2];
 
 TDEFINE_CLASS(ANTEntityManager, TObject, 0x10000, 4);
@@ -227,12 +226,12 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
     // The models that get a value of their own.
     static const TCHAR *s_aszModels[2] = { "PowerupMega", "healthmega" };
     static TINT s_iNumModels = 2;
-    AModelManager *pModels = g_pModelManager;
+    AModelManager *pModels = AModelManager::ms_pSingleton;
     for (TINT i = 0; i < s_iNumModels; i++) {
         if (pModels->HasModel(TString8(s_aszModels[i]))) {
-            AModelInstance *pInstance = g_pModelManager->CreateInstance(TString8(s_aszModels[i]));
+            AModelInstance *pInstance = AModelManager::ms_pSingleton->CreateInstance(TString8(s_aszModels[i]));
             pInstance->ScaleBoundingRadius(g_afBoundingRadiusScales[i]);
-            g_pModelManager->DestroyInstance(pInstance);
+            AModelManager::ms_pSingleton->DestroyInstance(pInstance);
         }
     }
 }

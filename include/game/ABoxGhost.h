@@ -8,7 +8,7 @@
 // the two words at 0x4c0 (a registered/unregistered flag) and 0x4c4 (the bone
 // index of "c__spine" in its model). The pooled entity name is
 // "actor_boxghost"; its 0xB8 bit 4 adds and removes an effect from the object
-// at g_pFollowerEffectManager. The code is in src/game/ABoxGhost.cpp.
+// at AFollowerEffectManager::ms_pSingleton. The code is in src/game/ABoxGhost.cpp.
 class ABoxGhost : public AActorTokenMiniGame {
     TDECLARE_CLASS();
 

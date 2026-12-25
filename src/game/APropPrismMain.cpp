@@ -26,7 +26,7 @@ APropPrismMain::APropPrismMain()
       m_oGlowScroll(0.13333f, 0.13333f), m_oBeamScroll(0.13333f, 0.0f), m_iSound144(-1)
 {
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("tt_clprisin", 0);
         TString8 *pName = &oName;
         m_pModel110 = pManager->CreateInstance(*pName);
@@ -37,7 +37,7 @@ APropPrismMain::APropPrismMain()
     m_pModel110->SetFXMaterialFlag(1);
 
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("tt_clprisfl", 0);
         TString8 *pName = &oName;
         m_pModel114 = pManager->CreateInstance(*pName);
@@ -55,13 +55,13 @@ APropPrismMain::~APropPrismMain()
     if (m_pModel110) {
         AModelInstance *pModel = m_pModel110.Get();
         m_pModel110 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 
     if (m_pModel114) {
         AModelInstance *pModel = m_pModel114.Get();
         m_pModel114 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 

@@ -26,7 +26,7 @@ AWeaponQuarterBackGear::AWeaponQuarterBackGear()
     : m_fUnk10(0.0f), m_bRunning(TFALSE), m_fRunTime(0.0f), m_bDashing(TFALSE),
       m_fDashTime(0.0f), m_fDashEnergyTime(0.0f), m_pHelmet(TNULL), m_fDustTime(0.0f)
 {
-    AModelManager *pManager = g_pModelManager;
+    AModelManager *pManager = AModelManager::ms_pSingleton;
     {
         TString8 oName("Jimmy_Helm", 0);
         m_pHelmet = pManager->CreateInstance(oName);
@@ -34,7 +34,7 @@ AWeaponQuarterBackGear::AWeaponQuarterBackGear()
     m_pHelmet->SetVisible(0);
     m_pHelmet->Unk7F05D0AC();
 
-    pManager = g_pModelManager;
+    pManager = AModelManager::ms_pSingleton;
     {
         TString8 oName("Jimmy_Pads", 0);
         m_pWeaponModel = pManager->CreateInstance(oName);
@@ -47,10 +47,10 @@ AWeaponQuarterBackGear::~AWeaponQuarterBackGear()
 {
     AModelInstance *pModel = m_pWeaponModel;
     m_pWeaponModel = TNULL;
-    g_pModelManager->DestroyInstance(pModel);
+    AModelManager::ms_pSingleton->DestroyInstance(pModel);
     pModel = m_pHelmet;
     m_pHelmet = TNULL;
-    g_pModelManager->DestroyInstance(pModel);
+    AModelManager::ms_pSingleton->DestroyInstance(pModel);
 }
 
 void AWeaponQuarterBackGear::SetOwner(void *a_pEntity)

@@ -8,6 +8,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "game/APhaseFunctor.h"
+#include "toshi/TMathFunctions.h"
 // Strings of functions the linker removed (TSTRIPPED): the original's
 // .rodata has the three ribbon effect names here.
 static TSTRIPPED const TCHAR *AWeaponCleftBoyWonder_StrippedRibbon1() { return "ribbon_particles"; }
@@ -30,7 +31,6 @@ static TSTRIPPED const TCHAR *AWeaponCleftBoyWonder_StrippedRibbon3() { return "
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 extern const TFLOAT g_fPi;
 
 // Pooled names (AApplication's table in game/APooledStrings.cpp).
@@ -61,7 +61,7 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
     m_pRayCallback = new APhaseFunctor();
     m_pShot = new AMissileEffect(TNULL, 0x15, &g_strJumpSlamCleft, &g_strDustRing, -0xB1, 1.0f);
     for (TINT i = 0; i < 4; i++) {
-        m_aTrails[i] = g_pModelManager->CreateInstance(TString8("fx_ttchintrail", 0));
+        m_aTrails[i] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_ttchintrail", 0));
         if (m_aTrails[i]) {
             m_aTrails[i]->SetBlendModeAlpha();
             m_aTrails[i]->SetFXMaterialFlag(0);
@@ -90,7 +90,7 @@ AWeaponCleftBoyWonder::~AWeaponCleftBoyWonder()
         if (m_aTrails[i]) {
             AModelInstance *pTrail = m_aTrails[i];
             m_aTrails[i] = TNULL;
-            g_pModelManager->DestroyInstance(pTrail);
+            AModelManager::ms_pSingleton->DestroyInstance(pTrail);
         }
     }
 }

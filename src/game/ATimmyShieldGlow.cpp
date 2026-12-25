@@ -9,7 +9,6 @@
 
 extern TPString8 g_strStarsShieldImpact;
 extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut);
-extern AParticleManager *g_pParticleManager;
 
 // The entries the sparks use (g_oShieldTimmySparkPool): all sixteen made at the level's start.
 T2DList<ATimmyShieldSpark> g_oShieldTimmySparkPool;
@@ -33,7 +32,7 @@ void ATimmyShieldGlow::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, voi
     m_vSparkDirection.Normalise();
     m_vSparkDirection.w = 1.0f;
     m_fSparkTime = 0.0f;
-    void *pEffect = g_pParticleManager->StartEffect(g_strStarsShieldImpact, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(g_strStarsShieldImpact, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (pEffect)
         m_pSparkEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(g_strStarsShieldImpact);
 }

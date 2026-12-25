@@ -32,7 +32,7 @@ AProjectileWaterCannon::~AProjectileWaterCannon()
         if (m_pModel) {
             AModelInstance *pModel = m_pModel.Get();
             m_pModel = TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
 }
@@ -84,7 +84,7 @@ void AProjectileWaterCannon::Update(TFLOAT a_fDeltaTime)
 void AProjectileWaterCannon::HitPlayersNearby(const TVector4 &a_rPosition)
 {
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, g_pBossData->m_pTuning->m_fWaterCannonRadius,
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, ABossData::ms_pSingleton->m_pTuning->m_fWaterCannonRadius,
             &uiCount, TNULL, 0, 0x1F4, 0);
 
     for (TUINT32 i = 0; i < uiCount; ++i) {
@@ -143,7 +143,7 @@ void AProjectileWaterCannon::FireFrom(const TVector4 &a_rUnk10, const TVector4 &
         AParticleManager::ms_pSingleton->StartEffect(g_strHarvesterWaterCannon, m_vPosition, vDirection, TTRUE));
 
     AModelInstance *pModel;
-    AModelManager *pManager = g_pModelManager;
+    AModelManager *pManager = AModelManager::ms_pSingleton;
     {
         TString8 oName("fx_bubblebombwave", 0);
         pModel = pManager->CreateInstance(oName);
@@ -171,7 +171,7 @@ void AProjectileWaterCannon::Finish()
     if (m_pModel) {
         AModelInstance *pModel = m_pModel.Get();
         m_pModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     AProjectile::Finish();
     m_iStage = 0;

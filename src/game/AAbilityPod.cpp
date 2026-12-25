@@ -35,9 +35,9 @@
 #include "toshi/TVector4.h"
 #include "game/AGameStateController.h"
 #include "game/AInGameMessageScreen.h"
+#include "toshi/TMathFunctions.h"
 
 extern TINT GetWeaponByName(const char *a_szName);
-extern TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 
 extern TPString8 s_strWidth __asm__("g_strAbilityPodChargeDp");
 extern TPString8 s_strAbilityPodChargeDP __asm__("g_strAbilityPodChargeJn");

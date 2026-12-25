@@ -110,7 +110,7 @@ void AProjectileCrockerSeekerMissile::Update(TFLOAT a_fDeltaTime)
     }
 
     m_fFlyTime += a_fDeltaTime;
-    if (m_fFlyTime > g_pBossData->m_pTuning->m_fSeekerMissileTime)
+    if (m_fFlyTime > ABossData::ms_pSingleton->m_pTuning->m_fSeekerMissileTime)
         Finish();
 }
 

@@ -98,6 +98,7 @@
 #include "game/ACharacterHud.h"
 #include "game/ACollisionModel.h"
 #include "game/AActorComponent.h"
+#include "toshi/TMathFunctions.h"
 
 TDEFINE_CLASS_NORUNTIME(APlayerEntity, ANTCharEntity, 0x10000, 1);
 
@@ -232,7 +233,6 @@ extern TFLOAT *g_pfPowerupData;
 
 TINT ToggleInfiniteEnergy();
 
-TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 
 
 // The entity-state tests (the original's small functions in ANTCharEntity's
@@ -3590,7 +3590,7 @@ void APlayerEntity::UpdatePossession(TFLOAT a_fDeltaTime)
     }
     m_fPossessionTime += a_fDeltaTime;
     if (m_iPossessionLocked != 0) {
-        if (m_fPossessionTime >= g_pBossData->m_pTuning->m_fPossessionTime) {
+        if (m_fPossessionTime >= ABossData::ms_pSingleton->m_pTuning->m_fPossessionTime) {
             EndPossession();
             return;
         }

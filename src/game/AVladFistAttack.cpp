@@ -26,7 +26,6 @@
 #include "game/ASoundManager.h"
 
 // The model manager (AApplication+0x40).
-extern AModelManager *g_pModelManager;
 
 AVladFistAttack::AVladFistAttack(ANTCharEntity *a_pOwner)
     : m_pOwner(a_pOwner)
@@ -34,12 +33,12 @@ AVladFistAttack::AVladFistAttack(ANTCharEntity *a_pOwner)
     , m_fStopDelay(-1.0f)
 {
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_vladfattack", 0);
         m_aFists[0] = pManager->CreateInstance(oName);
     }
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_vladfattackadd", 0);
         m_aFists[1] = pManager->CreateInstance(oName);
     }
@@ -51,7 +50,7 @@ AVladFistAttack::AVladFistAttack(ANTCharEntity *a_pOwner)
         m_aScales[i].Set(ABossData::ms_pSingleton->m_pEffects->m_afFistScaleSpeeds[i], 0.0f);
     }
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_vladfattackglow", 0);
         m_oGlow = pManager->CreateInstance(oName);
     }
@@ -60,7 +59,7 @@ AVladFistAttack::AVladFistAttack(ANTCharEntity *a_pOwner)
     m_oGlow->SetFXMaterialFlag(1);
     m_oGlow->m_iFlags |= 0x10;
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_vladfattackglowadd", 0);
         m_oGlowAdd = pManager->CreateInstance(oName);
     }
@@ -84,21 +83,21 @@ AVladFistAttack::~AVladFistAttack()
         AModelInstance *pModel = m_oGlowAdd;
         if (pModel) {
             m_oGlowAdd = (AModelInstance *)TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
     {
         AModelInstance *pModel = m_oGlow;
         if (pModel) {
             m_oGlow = (AModelInstance *)TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
     for (TINT i = 0; i < 2; i++) {
         AModelInstance *pModel = m_aFists[i];
         if (pModel) {
             m_aFists[i] = (AModelInstance *)TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
 }

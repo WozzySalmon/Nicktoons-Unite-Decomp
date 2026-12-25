@@ -16,7 +16,7 @@
 #include "toshi/TVector2.h"
 #include "toshi/TPlane.h"
 #include "toshi/TMath.h"
-#include "game/ArcCosine.h"
+#include "toshi/TMathFunctions.h"
 #include "game/T2GUITransformFunctions.h"
 #include "game/T2GUIElementAlpha.h"
 #include "game/T2GUITextBoxFixedSize.h"

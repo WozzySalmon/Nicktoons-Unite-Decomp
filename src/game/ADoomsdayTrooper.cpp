@@ -37,6 +37,7 @@
 #include "game/AGndMotorComponent.h"
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
+#include "toshi/TMathFunctions.h"
 
 // The three ribbon effect names follow the HAL names in the original's
 // .rodata: strings of inline functions the linker removed (as in AGhost.cpp).
@@ -117,17 +118,13 @@ static TPString8Static s_strIdle __asm__("s_strIdle_ADoomsdayTrooper") = "idle_l
 
 void *CreateInstance(void *a_pUnk, const TString8 &a_rName);
 
-TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 
-TFLOAT asinf(TFLOAT a_fValue) __asm__("__ieee754_asinf");
 
-TFLOAT sqrtf(TFLOAT a_fUnk) __asm__("__ieee754_sqrtf");
 
 ANTWorldEntity *FindPlayerEntity(void *a_pUnk, TINT a_iUnk); // AEnemyBehaviour::FindPlayerEntity
 
-extern void *g_pModelManager;
 
 extern TPString8 g_strDdtrooperExplodeDark;
 
@@ -780,7 +777,7 @@ void ADoomsdayTrooper::StopMissileEffect()
     if (m_pModel428 != TNULL) {
         AModelInstance *pOld = m_pModel428;
         m_pModel428 = TNULL;
-        ((AModelManager *)g_pModelManager)->DestroyInstance(pOld);
+        ((AModelManager *)AModelManager::ms_pSingleton)->DestroyInstance(pOld);
     }
 }
 

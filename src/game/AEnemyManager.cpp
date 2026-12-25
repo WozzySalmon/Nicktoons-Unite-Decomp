@@ -41,60 +41,57 @@
 #include "toshi/TUtil.h"
 #include "toshi/TString8.h"
 #include "game/APlayerBehaviour.h"
+#include "game/APhaseSoldierData.h"
+#include "game/AGoddardISDData.h"
+#include "game/AGhostRatData.h"
+#include "game/ADoomsdayTrooperData.h"
+#include "game/AMiniFleabotData.h"
+#include "game/APopperData.h"
 
 // The nine TRB files of the enemies (a TRB, its "Main" symbol and the file's
 // name for each), in the original's .sdata.
 extern TTRB *g_pGruntDataTRB;
 
-extern void *g_pvGruntData __asm__("g_pGruntData");
 
 extern const TCHAR *g_szGruntDataFile;
 
 extern TTRB *g_pGhostPirateDataTRB;
 
-extern void *g_pvGhostPirateData __asm__("g_pGhostPirateData");
 
 extern const TCHAR *g_szGhostPirateDataFile;
 
 extern TTRB *g_pGhostDataTRB;
 
-extern void *g_pvGhostData __asm__("g_pGhostData");
 
 extern const TCHAR *g_szGhostDataFile;
 
 extern TTRB *g_pPhaseSoldierDataTRB;
 
-extern void *g_pvPhaseSoldierData __asm__("g_pPhaseSoldierData");
 
 extern const TCHAR *g_szPhaseSoldierDataFile;
 
 extern TTRB *g_pGoddardISDDataTRB;
 
-extern void *g_pvGoddardISDData __asm__("g_pGoddardISDData");
 
 extern const TCHAR *g_szGoddardISDDataFile;
 
 extern TTRB *g_pGhostRatDataTRB;
 
-extern void *g_pvGhostRatData __asm__("g_pGhostRatData");
 
 extern const TCHAR *g_szGhostRatDataFile;
 
 extern TTRB *g_pDoomsdayTrooperDataTRB;
 
-extern void *g_pvDoomsdayTrooperData __asm__("g_pDoomsdayTrooperData");
 
 extern const TCHAR *g_szDoomsdayTrooperDataFile;
 
 extern TTRB *g_pMiniFleabotDataTRB;
 
-extern void *g_pvMiniFleabotData __asm__("g_pMiniFleabotData");
 
 extern const TCHAR *g_szMiniFleabotDataFile;
 
 extern TTRB *g_pPopperDataTRB;
 
-extern void *g_pvPopperData __asm__("g_pPopperData");
 
 extern const TCHAR *g_szPopperDataFile;
 
@@ -357,28 +354,28 @@ void AEnemyManager::RemoveAllOfType(TINT a_iIndex)
 
 void AEnemyManager::LoadEnemyData(TINT a_iUnk)
 {
-    LoadTRB(&g_pGruntDataTRB, &g_pvGruntData, g_szGruntDataFile);
-    LoadTRB(&g_pGhostPirateDataTRB, &g_pvGhostPirateData, g_szGhostPirateDataFile);
-    LoadTRB(&g_pGhostDataTRB, &g_pvGhostData, g_szGhostDataFile);
-    LoadTRB(&g_pPhaseSoldierDataTRB, &g_pvPhaseSoldierData, g_szPhaseSoldierDataFile);
-    LoadTRB(&g_pGoddardISDDataTRB, &g_pvGoddardISDData, g_szGoddardISDDataFile);
-    LoadTRB(&g_pGhostRatDataTRB, &g_pvGhostRatData, g_szGhostRatDataFile);
-    LoadTRB(&g_pDoomsdayTrooperDataTRB, &g_pvDoomsdayTrooperData, g_szDoomsdayTrooperDataFile);
-    LoadTRB(&g_pMiniFleabotDataTRB, &g_pvMiniFleabotData, g_szMiniFleabotDataFile);
-    LoadTRB(&g_pPopperDataTRB, &g_pvPopperData, g_szPopperDataFile);
+    LoadTRB(&g_pGruntDataTRB, (void **)&g_pGruntData, g_szGruntDataFile);
+    LoadTRB(&g_pGhostPirateDataTRB, (void **)&AGhostPirateData::ms_pSingleton, g_szGhostPirateDataFile);
+    LoadTRB(&g_pGhostDataTRB, (void **)&AGhostData::ms_pSingleton, g_szGhostDataFile);
+    LoadTRB(&g_pPhaseSoldierDataTRB, (void **)&g_pPhaseSoldierData, g_szPhaseSoldierDataFile);
+    LoadTRB(&g_pGoddardISDDataTRB, (void **)&g_pGoddardISDData, g_szGoddardISDDataFile);
+    LoadTRB(&g_pGhostRatDataTRB, (void **)&g_pGhostRatData, g_szGhostRatDataFile);
+    LoadTRB(&g_pDoomsdayTrooperDataTRB, (void **)&g_pDoomsdayTrooperData, g_szDoomsdayTrooperDataFile);
+    LoadTRB(&g_pMiniFleabotDataTRB, (void **)&g_pMiniFleabotData, g_szMiniFleabotDataFile);
+    LoadTRB(&g_pPopperDataTRB, (void **)&APopperData::ms_pSingleton, g_szPopperDataFile);
 }
 
 void AEnemyManager::UnloadEnemyData(TINT a_iUnk)
 {
-    UnloadTRB(&g_pGruntDataTRB, &g_pvGruntData);
-    UnloadTRB(&g_pGhostPirateDataTRB, &g_pvGhostPirateData);
-    UnloadTRB(&g_pGhostDataTRB, &g_pvGhostData);
-    UnloadTRB(&g_pPhaseSoldierDataTRB, &g_pvPhaseSoldierData);
-    UnloadTRB(&g_pGoddardISDDataTRB, &g_pvGoddardISDData);
-    UnloadTRB(&g_pGhostRatDataTRB, &g_pvGhostRatData);
-    UnloadTRB(&g_pDoomsdayTrooperDataTRB, &g_pvDoomsdayTrooperData);
-    UnloadTRB(&g_pMiniFleabotDataTRB, &g_pvMiniFleabotData);
-    UnloadTRB(&g_pPopperDataTRB, &g_pvPopperData);
+    UnloadTRB(&g_pGruntDataTRB, (void **)&g_pGruntData);
+    UnloadTRB(&g_pGhostPirateDataTRB, (void **)&AGhostPirateData::ms_pSingleton);
+    UnloadTRB(&g_pGhostDataTRB, (void **)&AGhostData::ms_pSingleton);
+    UnloadTRB(&g_pPhaseSoldierDataTRB, (void **)&g_pPhaseSoldierData);
+    UnloadTRB(&g_pGoddardISDDataTRB, (void **)&g_pGoddardISDData);
+    UnloadTRB(&g_pGhostRatDataTRB, (void **)&g_pGhostRatData);
+    UnloadTRB(&g_pDoomsdayTrooperDataTRB, (void **)&g_pDoomsdayTrooperData);
+    UnloadTRB(&g_pMiniFleabotDataTRB, (void **)&g_pMiniFleabotData);
+    UnloadTRB(&g_pPopperDataTRB, (void **)&APopperData::ms_pSingleton);
 }
 
 ANTWorldEntity *AEnemyManager::FindWaitingEnemy(TINT a_iId)

@@ -66,16 +66,16 @@ void AWalkerBehaviour::SelectSchedule()
             TFLOAT fDX = oTarget.x - ((ANTWorldEntity *)m_pOwner)->m_vTranslation.x;
             TFLOAT fDZ = oTarget.z - ((ANTWorldEntity *)m_pOwner)->m_vTranslation.z;
             TFLOAT fDistSq = fDX * fDX + fDZ * fDZ;
-            TFLOAT fRadius = g_pBossData->m_pAttackRanges->m_fWalkerGrabRange;
+            TFLOAT fRadius = ABossData::ms_pSingleton->m_pAttackRanges->m_fWalkerGrabRange;
             if (fDistSq > fRadius * fRadius) {
                 iTask = 0xD;
             } else {
-                TFLOAT fFar = g_pBossData->m_pAttackRanges->m_fWalkerNear;
+                TFLOAT fFar = ABossData::ms_pSingleton->m_pAttackRanges->m_fWalkerNear;
                 if (fDistSq < fFar * fFar || ((AWalker *)((TUINT8 *)m_pOwner - 0x10))->m_oChains.IsActive() || !IsFacingEnemy()) {
                     iTask = 0x56;
                 } else {
                     iTask = 0x58;
-                    if (((AWalker *)((TUINT8 *)m_pOwner - 0x10))->m_iHitCount >= g_pBossData->m_pTuning->m_iWalkerMaxHits)
+                    if (((AWalker *)((TUINT8 *)m_pOwner - 0x10))->m_iHitCount >= ABossData::ms_pSingleton->m_pTuning->m_iWalkerMaxHits)
                         iTask = 0x56;
                 }
             }
@@ -197,8 +197,8 @@ TINT AWalkerBehaviour::CountGhostGuards()
 
 TBOOL AWalkerBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
 {
-    *a_pf1 = g_pBossData->m_pAttackRanges->m_fWalkerNear;
-    *a_pf2 = g_pBossData->m_pAttackRanges->m_fWalkerFar;
+    *a_pf1 = ABossData::ms_pSingleton->m_pAttackRanges->m_fWalkerNear;
+    *a_pf2 = ABossData::ms_pSingleton->m_pAttackRanges->m_fWalkerFar;
     return TTRUE;
 }
 
@@ -208,5 +208,5 @@ static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 
 inline TFLOAT AWalkerBehaviour::GetSightRange()
 {
-    return g_pBossData->m_pSightRanges->m_fWalker;
+    return ABossData::ms_pSingleton->m_pSightRanges->m_fWalker;
 }

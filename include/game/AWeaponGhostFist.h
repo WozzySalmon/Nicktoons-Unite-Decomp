@@ -9,6 +9,7 @@
 #include "game/AWeaponManager.h"
 #include "game/ATwinParticleEffect.h"
 #include "toshi/TVector4.h"
+#include "toshi/TMathFunctions.h"
 
 class TVector4;
 
@@ -49,10 +50,6 @@ public:
 };
 
 // Free function in other units.
-TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
-// cosf also reads a second float (r4): ADeathZone's UpdateVictim
-// passes the doubled time step there.
-TFLOAT cosf(TFLOAT a_fValue, TFLOAT a_fUnk) __asm__("cosf");
 extern const TFLOAT g_fPi;
 extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fTwoPi;

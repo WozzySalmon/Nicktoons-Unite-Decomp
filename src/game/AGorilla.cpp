@@ -21,10 +21,10 @@
 #include "game/AEntityHash.h"
 #include "game/AGorillaBehaviour.h"
 #include "game/AGorillaSchedule.h"
+#include "toshi/TMathFunctions.h"
 
 // Free helpers in other units.
 TBOOL IsPickupMessage(TINT a_iType);
-TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 // Set by AWeaponGhostFist's cached-angle code in .sbss.
 extern TFLOAT g_fGorillaGroundRadius;

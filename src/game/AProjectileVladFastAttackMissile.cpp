@@ -21,10 +21,10 @@ TDEFINE_CLASS(AProjectileVladFastAttackMissile, AProjectile, 0x10000, 16);
 AProjectileVladFastAttackMissile::AProjectileVladFastAttackMissile()
     : AProjectile(0x14), m_iHasHit(0), m_iOwner(0), m_pParticle(TNULL), m_pEffect(TNULL),
       m_oShadow(this, 0xFFD3FCFF, 5.0f),
-      m_oPulse(g_pBossData->m_pEffects->m_fFistMissilePulse, g_pBossData->m_pEffects->m_fFistMissilePulsePull, 30.0f),
+      m_oPulse(ABossData::ms_pSingleton->m_pEffects->m_fFistMissilePulse, ABossData::ms_pSingleton->m_pEffects->m_fFistMissilePulsePull, 30.0f),
       m_pTrail(TNULL),
       m_oShockwave(0, 0x51, &g_strShockwaveVlad, &g_strDustRingVlad, -0x93,
-                  g_pBossData->m_pEffects->m_fUnk50),
+                  ABossData::ms_pSingleton->m_pEffects->m_fUnk50),
       m_iHitSound(-1)
 {
 }
@@ -54,7 +54,7 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const 
 
     const TVector4 *pZero = &TVector4::VEC_ZERO;
     m_pParticle->m_vPosition = a_rUnk10;
-    m_pParticle->m_fSize = g_pBossData->m_pEffects->m_fFistMissileSize + m_oPulse.m_fValue;
+    m_pParticle->m_fSize = ABossData::ms_pSingleton->m_pEffects->m_fFistMissileSize + m_oPulse.m_fValue;
     if (m_pParticle->m_uiFlags & 5)
         m_pParticle->m_vAngularSpeed.z = pZero->z;
     else if (!(m_pParticle->m_uiFlags & 4))
@@ -134,7 +134,7 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
         return;
     }
 
-    TFLOAT fOffset = g_pBossData->m_pEffects->m_fFistMissileSize * 0.1f;
+    TFLOAT fOffset = ABossData::ms_pSingleton->m_pEffects->m_fFistMissileSize * 0.1f;
     TVector4 vOld = m_vPosition;
     vOld.y -= fOffset;
     AProjectile::Update(a_fDeltaTime);
@@ -158,8 +158,8 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
 
     m_pParticle->m_vPosition = m_vPosition;
     m_oPulse.Update(a_fDeltaTime);
-    m_pParticle->m_fSize = g_pBossData->m_pEffects->m_fFistMissileSize * 1.5f + m_oPulse.GetValue();
-    m_oShadow.UpdateAt(TVector4::VEC_ZERO, -g_pBossData->m_pEffects->m_fMissileHeight);
+    m_pParticle->m_fSize = ABossData::ms_pSingleton->m_pEffects->m_fFistMissileSize * 1.5f + m_oPulse.GetValue();
+    m_oShadow.UpdateAt(TVector4::VEC_ZERO, -ABossData::ms_pSingleton->m_pEffects->m_fMissileHeight);
 
     if (m_pTrail)
         m_pTrail->m_vPosition = m_vPosition;

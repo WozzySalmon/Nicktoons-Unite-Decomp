@@ -24,7 +24,7 @@ struct AModelNameComparator {
 };
 
 // The 4 bytes at 0 are a singleton base like TSingleton, but its pointer is
-// the main program's g_pModelManager, not a template static.
+// the main program's AModelManager::ms_pSingleton, not a template static.
 class AModelManager;
 class AModelManagerBase {
 public:
@@ -65,7 +65,7 @@ public:
     static void DestroyMaterials();
 
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static AModelManager *ms_pSingleton __asm__("g_pModelManager");
+    static AModelManager *ms_pSingleton;
 
     // A node of the two job lists: a list link, a model loader job and the
     // entry the job loads (0x80 bytes).

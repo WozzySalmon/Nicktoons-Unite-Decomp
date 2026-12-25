@@ -15,7 +15,6 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-extern AModelManager *g_pModelManager;
 extern const TFLOAT g_fShieldForwardOffset;
 
 static ALinearPair s_oScrollCurve(0.0f, -0.5f);
@@ -41,22 +40,22 @@ void AFleabotShockwave::Start(const TVector4 &a_rPosition, ACollisionObject *a_p
     m_pOwner = a_pOwner;
 
     if (!m_aModels[0]) {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_flearobotshockwave", 0);
         m_aModels[0] = pManager->CreateInstance(oName);
     }
     if (!m_aModels[1]) {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_fleabossvolumelight", 0);
         m_aModels[1] = pManager->CreateInstance(oName);
     }
     if (!m_aModels[2]) {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_fleabossshockwave", 0);
         m_aModels[2] = pManager->CreateInstance(oName);
     }
     if (!m_aModels[3]) {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_fleabossshockwaveadd", 0);
         m_aModels[3] = pManager->CreateInstance(oName);
     }
@@ -138,7 +137,7 @@ void AFleabotShockwave::Start(const TVector4 &a_rPosition, ACollisionObject *a_p
     m_fAge = 0.0f;
     switch (m_iKind) {
     case 0:
-        m_fGrowth = g_pBossData->m_pEffects->m_fFleabotShockwaveSpeed;
+        m_fGrowth = ABossData::ms_pSingleton->m_pEffects->m_fFleabotShockwaveSpeed;
         break;
     case 1:
         m_fGrowth = 3.0f;
@@ -157,7 +156,7 @@ void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
     m_fAge += a_fDeltaTime;
     switch (m_iKind) {
     case 0:
-        m_fGrowth += a_fDeltaTime * g_pBossData->m_pEffects->m_fFleabotShockwaveSpeedUp;
+        m_fGrowth += a_fDeltaTime * ABossData::ms_pSingleton->m_pEffects->m_fFleabotShockwaveSpeedUp;
         break;
     case 1:
         m_fGrowth += a_fDeltaTime * -1.5f;
@@ -201,13 +200,13 @@ void AFleabotShockwave::Update(TFLOAT a_fDeltaTime)
     }
     m_aModels[2]->SetFXMeshValues(s_oScrollCurve.m_fValue1, 0, s_oScrollCurve.m_fValue2, 0);
 
-    TFLOAT fRadius = g_pBossData->m_pEffects->m_fFleabotShockwaveSize * 1.65f;
+    TFLOAT fRadius = ABossData::ms_pSingleton->m_pEffects->m_fFleabotShockwaveSize * 1.65f;
         TFLOAT fMax = m_fRadius * fRadius;
     TFLOAT fMin;
     if (bStart)
         fMin = 0.0f;
     else
-        fMin = TMath::Max(fMax - g_pBossData->m_pEffects->m_fShockwaveWidth, 0.0f);
+        fMin = TMath::Max(fMax - ABossData::ms_pSingleton->m_pEffects->m_fShockwaveWidth, 0.0f);
 
     for (TINT i = 0; i <= 3; i++) {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
@@ -241,7 +240,7 @@ void AFleabotShockwave::DestroyModels()
         AModelInstance *pModel = m_aModels[i];
         if (pModel) {
             m_aModels[i] = TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
 }

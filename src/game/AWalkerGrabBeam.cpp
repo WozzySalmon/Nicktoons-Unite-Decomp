@@ -26,7 +26,6 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 
-extern AModelManager *g_pModelManager;
 extern const TFLOAT g_fPi;
 extern const TFLOAT g_fHalfPi;
 
@@ -52,17 +51,17 @@ AWalkerGrabBeam::AWalkerGrabBeam(const TString8 &a_rName1, const TString8 &a_rNa
     , m_iHasGrabbed(0)
     , m_fFadeDuration(a_f3)
 {
-    m_aoModels[0] = g_pModelManager->CreateInstance(a_rName1);
-    m_aoModels[1] = g_pModelManager->CreateInstance(a_rName2);
+    m_aoModels[0] = AModelManager::ms_pSingleton->CreateInstance(a_rName1);
+    m_aoModels[1] = AModelManager::ms_pSingleton->CreateInstance(a_rName2);
     for (TINT i = 0; i < 2; i++) {
         m_aoModels[i]->SetVisible(0);
         m_aoModels[i]->m_iFlags |= 0x10;
         m_aoModels[i]->SetBlendModeAlpha();
         m_aoModels[i]->SetUVWrap(0, 0);
-        m_aoModels[i]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, g_pBossData->m_pAttackRanges->m_fWalkerGrabRange));
+        m_aoModels[i]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, ABossData::ms_pSingleton->m_pAttackRanges->m_fWalkerGrabRange));
     }
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_glowgreen", 0);
         m_oEnd = pManager->CreateInstance(oName);
     }
@@ -78,13 +77,13 @@ AWalkerGrabBeam::~AWalkerGrabBeam()
     if (m_oEnd != TNULL) {
         AModelInstance *pModel = m_oEnd;
         m_oEnd = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     for (TINT i = 0; i < 2; i++) {
         AModelInstance *pModel = m_aoModels[i];
         if (pModel != TNULL) {
             m_aoModels[i] = TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
 }

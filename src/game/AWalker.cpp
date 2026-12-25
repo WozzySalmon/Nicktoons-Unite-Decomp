@@ -84,7 +84,7 @@ AWalker::AWalker()
     : AEnemyBoss(g_strWalker)
     , m_oGrabBeam(TString8("fx_walkerfastattack"), TString8("fx_walkerfastattackadd"), g_strGhostBlastFlash, 1.5f, 2.5f, 0.57f)
     , m_iPlayerCaught(0), m_iAttacking(0), m_iHitCount(0), m_iDamageLeft(0), m_iCurrentPoint(0), m_fPhaseTime(-1.0f), m_fUnkA7C(-1.0f)
-    , m_oTrail(g_strWalkerDustTrail, g_pBossData->m_pEffects->m_fWalkerTrailStep)
+    , m_oTrail(g_strWalkerDustTrail, ABossData::ms_pSingleton->m_pEffects->m_fWalkerTrailStep)
 {
     ANTWorldEntityAnimated::SetVisible(1);
     CreateBaseComponents();
@@ -97,7 +97,7 @@ AWalker::AWalker()
         ANTCharEntity *pChar = this;
         pChar->m_fSpeed = 3.0f;
         pChar->m_fMoveSpeed = 6.0f;
-        pChar->m_iMaxHealth = g_pBossData->m_piHealth[1];
+        pChar->m_iMaxHealth = ABossData::ms_pSingleton->m_piHealth[1];
         m_iHealth = pChar->m_iMaxHealth;
         pChar->m_iMoveProbeFlags = 5;
     }
@@ -224,7 +224,7 @@ void AWalker::UpdatePhase(TFLOAT a_fDeltaTime)
 
     switch (m_iPhase) {
     case 1:
-        if (m_fPhaseTime >= 0.0f && m_iDamageLeft <= g_pBossData->m_pTuning->m_iWalkerPhaseDamageLeft)
+        if (m_fPhaseTime >= 0.0f && m_iDamageLeft <= ABossData::ms_pSingleton->m_pTuning->m_iWalkerPhaseDamageLeft)
             break;
         SetPhase(2);
         break;
@@ -247,8 +247,8 @@ void AWalker::SetPhase(TINT a_iState)
     switch (a_iState) {
     case 1:
     {
-        TFLOAT fTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(g_pBossData->m_pTuning->m_fWalkerMinDelay,
-                                                                        g_pBossData->m_pTuning->m_fWalkerMaxDelay);
+        TFLOAT fTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(ABossData::ms_pSingleton->m_pTuning->m_fWalkerMinDelay,
+                                                                        ABossData::ms_pSingleton->m_pTuning->m_fWalkerMaxDelay);
         m_iDamageLeft = 0;
         m_fPhaseTime = fTime;
     }
@@ -257,8 +257,8 @@ void AWalker::SetPhase(TINT a_iState)
         TurnTowardsSelectedEnemy();
         break;
     case 3: {
-        TFLOAT fTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(g_pBossData->m_pTuning->m_fState3TimeLow,
-                                                                        g_pBossData->m_pTuning->m_fState3TimeHigh);
+        TFLOAT fTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(ABossData::ms_pSingleton->m_pTuning->m_fState3TimeLow,
+                                                                        ABossData::ms_pSingleton->m_pTuning->m_fState3TimeHigh);
         m_fUnkA7C = -1.0f;
         m_fPhaseTime = fTime;
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
@@ -366,7 +366,7 @@ void AWalker::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     case 5:
         return;
     case 1:
-        if (m_iAttacking == 1 || m_iHitCount >= g_pBossData->m_pTuning->m_iWalkerMaxHits)
+        if (m_iAttacking == 1 || m_iHitCount >= ABossData::ms_pSingleton->m_pTuning->m_iWalkerMaxHits)
             return;
     default:
         if (IsPlayerAttack(a_iState) != 0 && a_iState != 4 && a_iState != 5) {
@@ -528,7 +528,7 @@ void AWalker::PlayStateAnimation(TINT a_iState)
         break;
     }
     case 0x55:
-        if (m_iHitCount < g_pBossData->m_pTuning->m_iWalkerMaxHits) {
+        if (m_iHitCount < ABossData::ms_pSingleton->m_pTuning->m_iWalkerMaxHits) {
             if (m_pAnimatable->IsPlayingAnimation(g_strWalkerJumpslam) == 0)
                 m_pAnimatable->PlayAnimation(g_strWalkerJumpslam);
         } else {

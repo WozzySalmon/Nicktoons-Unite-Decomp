@@ -5,10 +5,9 @@
 #include "game/APagedParticles.h"
 #include "toshi/TMath.h"
 #include "game/AParticleManager.h"
+#include "toshi/TMathFunctions.h"
 
 
-extern "C" TFLOAT sinf(TFLOAT a_fValue);
-extern "C" TFLOAT cosf(TFLOAT a_fValue);
 
 
 // Makes the three arrays hold pages for m_uiCount particles; the count is cut

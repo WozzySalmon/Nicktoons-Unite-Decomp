@@ -27,7 +27,7 @@ void AShrinkRayEffect::Start(const TVector4 &a_rTarget)
     if (m_iState != 1) {
         m_iCount = 0;
         m_fSearchTime = 0.0f;
-        m_fTimeLeft = g_pBossData->m_pTuning->m_fShrinkRayStart;
+        m_fTimeLeft = ABossData::ms_pSingleton->m_pTuning->m_fShrinkRayStart;
         m_vTarget = a_rTarget;
         m_iState = 1;
     }
@@ -65,8 +65,8 @@ void AShrinkRayEffect::UpdateSpread(TFLOAT a_fDeltaTime)
     if (m_fSearchTime <= 0.0f) {
         m_fSearchTime = 0.0f;
         if (SpreadBeams(m_iCount == 0 ? 1 : 2) == TTRUE) {
-            m_fSearchTime = g_pBossData->m_pTuning->m_fShrinkRaySearchTime;
-            m_fTimeLeft = g_pBossData->m_pTuning->m_fShrinkRayStart;
+            m_fSearchTime = ABossData::ms_pSingleton->m_pTuning->m_fShrinkRaySearchTime;
+            m_fTimeLeft = ABossData::ms_pSingleton->m_pTuning->m_fShrinkRayStart;
         }
     }
 }
@@ -119,7 +119,7 @@ TBOOL AShrinkRayEffect::SpreadBeams(TINT a_iMax)
                 APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(k);
                 TVector4 vDelta = pPlayer->m_vTranslation - aoCandidates[e].m_vPos;
                 TFLOAT fDistanceSq = vDelta.MagnitudeSq();
-                TFLOAT fRadius = g_pBossData->m_pAttackRanges->m_fShrinkRayRadius;
+                TFLOAT fRadius = ABossData::ms_pSingleton->m_pAttackRanges->m_fShrinkRayRadius;
                 if (fDistanceSq <= fRadius * fRadius) {
                     iPlayers &= ~(1 << k);
                     AShrinkRayBeam *pBeam = &m_aoBeams[m_iCount];

@@ -30,7 +30,6 @@
 #include "game/AParticleQuadBatch.h"
 #include "game/ALoadingScreenState.h"
 #include "game/ASysMaterial.h"
-#include "game/ArcCosine.h"
 #include "toshi/TMath.h"
 #include "toshi/TResource.h"
 #include "toshi/TShader.h"
@@ -65,10 +64,9 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
+#include "toshi/TMathFunctions.h"
 
-TFLOAT cosf(TFLOAT a_fAngle) __asm__("cosf");
 
-TFLOAT sinf(TFLOAT a_fAngle) __asm__("sinf");
 
 extern const TFLOAT g_fTwoPi;
 

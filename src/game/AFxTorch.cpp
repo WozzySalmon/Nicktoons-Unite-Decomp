@@ -31,7 +31,7 @@ AFxTorch::~AFxTorch()
     AModelInstance *pModel = m_pModel.Get();
     if (pModel) {
         m_pModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 
 }
@@ -55,7 +55,7 @@ void AFxTorch::ProcessParams(AEntityParams *a_pProperties)
 
     TPString8 strGlowModel;
     a_pProperties->GetValue(strGlowModel, "GlowModel");
-    AModelManager *pManager = g_pModelManager;
+    AModelManager *pManager = AModelManager::ms_pSingleton;
     const TString8 *pName = strGlowModel;
     AModelInstance *pModel = pManager->CreateInstance(*pName);
     if (m_pModel.Get() != pModel)

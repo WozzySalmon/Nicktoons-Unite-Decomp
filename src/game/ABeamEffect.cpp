@@ -30,7 +30,6 @@ extern TPString8 g_strPlanktonLaserBubbles;
 extern TPString8 g_strPlanktonLaserExplosion;
 extern TPString8 g_strPlanktonLaserFlash;
 extern TPString8 g_strPlanktonLaserGround;
-extern AModelManager *g_pModelManager;
 
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {
@@ -55,12 +54,12 @@ void ABeamEffect::Create(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
     m_fFadeDuration = a_f3;
     for (TINT i = 0; i < 3; i++) {
         {
-            AModelManager *pManager = g_pModelManager;
+            AModelManager *pManager = AModelManager::ms_pSingleton;
             TString8 oName("fx_laserbeam", 0);
             m_aoModels[i][0] = pManager->CreateInstance(oName);
         }
         {
-            AModelManager *pManager = g_pModelManager;
+            AModelManager *pManager = AModelManager::ms_pSingleton;
             TString8 oName("fx_laserbeamadd", 0);
             m_aoModels[i][1] = pManager->CreateInstance(oName);
         }
@@ -83,7 +82,7 @@ ABeamEffect::~ABeamEffect()
             if (m_aoModels[i][j]) {
                 AModelInstance *pModel = m_aoModels[i][j].Get();
                 m_aoModels[i][j] = TNULL;
-                g_pModelManager->DestroyInstance(pModel);
+                AModelManager::ms_pSingleton->DestroyInstance(pModel);
             }
         }
     }

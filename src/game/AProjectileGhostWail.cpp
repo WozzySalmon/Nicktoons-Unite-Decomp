@@ -19,7 +19,7 @@ AProjectileGhostWail::AProjectileGhostWail()
     : AProjectile(0xE), m_pShooter(TNULL), m_oOpacity(0.0f)
 {
     m_iKind = 0;
-    AModelManager *pManager = g_pModelManager;
+    AModelManager *pManager = AModelManager::ms_pSingleton;
     {
         TString8 oName("fx_ghostwail", 0);
         m_pModel = pManager->CreateInstance(oName);
@@ -35,7 +35,7 @@ AProjectileGhostWail::~AProjectileGhostWail()
     if (m_pModel) {
         AModelInstance *pModel = m_pModel.Get();
         m_pModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 

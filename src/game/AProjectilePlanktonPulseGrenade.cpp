@@ -18,6 +18,7 @@
 #include "game/AShield.h"
 #include "game/ACollisionObject.h"
 #include "game/AProjectilePlanktonPulseGrenade.h"
+#include "toshi/TMathFunctions.h"
 
 extern TPString8 g_strAnimLoop;
 extern TPString8 g_strFxLaserpulseeye;
@@ -26,7 +27,6 @@ extern TPString8 g_strPlanktonBallTrail;
 extern TPString8 g_strPlanktonExplosionSparks;
 extern TINT g_uiProjectileHitMask;
 extern const TFLOAT g_fTwoPi;
-TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 TDEFINE_CLASS(AProjectilePlanktonPulseGrenade, AProjectile, 0x10000, 16);
 
@@ -219,9 +219,9 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
                 ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iEntity;
                 if (pEntity == TNULL || pEntity->IsA(&APropPlatform::ms_oClass)) {
                     AShockwaveManager::ms_pSingleton->StartShockwave((ANTCharEntity *)m_pShooter, 0x56, &vSound, 2, 2.0f,
-                                              g_pBossData->m_pEffects->m_fGrenadeShockwave1,
-                                              g_pBossData->m_pEffects->m_fGrenadeShockwave2,
-                                              g_pBossData->m_pEffects->m_fGrenadeShockwave3);
+                                              ABossData::ms_pSingleton->m_pEffects->m_fGrenadeShockwave1,
+                                              ABossData::ms_pSingleton->m_pEffects->m_fGrenadeShockwave2,
+                                              ABossData::ms_pSingleton->m_pEffects->m_fGrenadeShockwave3);
                     AParticleManager::ms_pSingleton->StartEffect(g_strPlanktonBallImpact, vSound, TVector4::VEC_NEGY, TTRUE);
                     break;
                 }

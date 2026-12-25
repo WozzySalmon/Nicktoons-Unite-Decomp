@@ -1,7 +1,7 @@
 #ifndef GAME_AFOLLOWEREFFECTMANAGER_H
 #define GAME_AFOLLOWEREFFECTMANAGER_H
 
-// The object g_pFollowerEffectManager points to.
+// The object AFollowerEffectManager::ms_pSingleton points to.
 // ABoxGhost registers itself with it when bit 4 of its 0xB8 byte is set and
 // takes it out again when that bit is cleared. Only the two functions it calls
 // are declared.
@@ -46,7 +46,7 @@ public:
     AParticleEmitter *m_pEmitter;      // 0x04: the effect's emitter, 0 when stopped
     AEntityFollowParticle m_aoFollowers[8];     // 0x08
 
-    static AFollowerEffectManager *ms_pSingleton __asm__("g_pFollowerEffectManager");
+    static AFollowerEffectManager *ms_pSingleton;
 };
 
 inline AFollowerEffectManagerSingleton::AFollowerEffectManagerSingleton(AFollowerEffectManager *a_pManager)

@@ -53,11 +53,11 @@
 #include "game/AGameStateController.h"
 #include "game/AProjectileCrockerPowerDrain.h"
 #include "game/AProjectileCrockerSeekerMissile.h"
+#include "toshi/TMathFunctions.h"
 
 // Functions of other units that the code calls but whose class is not known.
 class AHarvesterWalkBar;
 
-TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 
 TClass ACrocker::ms_oClass("ACrocker", &AEnemyBoss::ms_oClass, ACrocker::CreateTObject,
                            ACrocker::CreateTObjectInPlace, ACrocker::InitialiseClass,
@@ -256,11 +256,11 @@ ACrocker::ACrocker()
     m_iRightWandBone = GetModelRef(this)->GetBone(TString8("ch_locator_wandr"));
     m_iPelvisBone = GetModelRef(this)->GetBone(TString8("c_pelvis"));
 
-    m_oWand55C = (AModelInstance *)g_pModelManager->CreateInstance(TString8("crocker_wand"));
-    m_oWand560 = (AModelInstance *)g_pModelManager->CreateInstance(TString8("crocker_wand"));
+    m_oWand55C = (AModelInstance *)AModelManager::ms_pSingleton->CreateInstance(TString8("crocker_wand"));
+    m_oWand560 = (AModelInstance *)AModelManager::ms_pSingleton->CreateInstance(TString8("crocker_wand"));
     m_oWand55C->SetVisible(1);
     m_oWand560->SetVisible(1);
-    m_oRecharge564 = (AModelInstance *)g_pModelManager->CreateInstance(TString8("fx_crockerrecharge"));
+    m_oRecharge564 = (AModelInstance *)AModelManager::ms_pSingleton->CreateInstance(TString8("fx_crockerrecharge"));
     m_oRecharge564->SetVisible(0);
     m_oRecharge564->SetBlendModeAlpha();
     m_oRecharge564->m_iFlags |= 0x10;
@@ -269,7 +269,7 @@ ACrocker::ACrocker()
     m_oRecharge564->SetUVWrap(0, 0);
     m_iMissileBone = m_oWand55C->GetBone(TString8("ch_locator_missile"));
 
-    TINT iHealth = g_pBossData->m_piHealth[5];
+    TINT iHealth = ABossData::ms_pSingleton->m_piHealth[5];
     pChar->m_iMaxHealth = iHealth;
     m_iHealth = iHealth;
     m_strActorName = "crocker";
@@ -297,17 +297,17 @@ ACrocker::~ACrocker()
     {
         AModelInstance *pModel = m_oWand560;
         m_oWand560 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     {
         AModelInstance *pModel = m_oWand55C;
         m_oWand55C = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_oRecharge564 != TNULL) {
         AModelInstance *pModel = m_oRecharge564;
         m_oRecharge564 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pShieldEffectA) {
         m_pShieldEffectA->Kill();

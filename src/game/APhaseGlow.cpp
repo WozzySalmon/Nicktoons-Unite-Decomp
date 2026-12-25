@@ -27,7 +27,6 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 
-extern AModelManager *g_pModelManager;
 
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {
@@ -43,12 +42,12 @@ APhaseGlow::APhaseGlow()
     , m_oKeys4(0.0f)
 {
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_phaseglow", 0);
         m_apModels[0] = pManager->CreateInstance(oName);
     }
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_phaseglowadd", 0);
         m_apModels[1] = pManager->CreateInstance(oName);
     }
@@ -76,7 +75,7 @@ APhaseGlow::APhaseGlow()
 APhaseGlow::~APhaseGlow()
 {
     for (TINT i = 0; i < 2; i++) {
-        g_pModelManager->DestroyInstance(m_apModels[i]);
+        AModelManager::ms_pSingleton->DestroyInstance(m_apModels[i]);
         m_apModels[i] = TNULL;
     }
 }

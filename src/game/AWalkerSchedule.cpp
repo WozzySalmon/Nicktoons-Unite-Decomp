@@ -102,11 +102,11 @@ void AWalkerSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         return;
     }
     case 0x7E:
-        pThis->m_fWalkerTaskTime = g_pBossData->m_pTuning->m_fWalkerTaskTime1;
+        pThis->m_fWalkerTaskTime = ABossData::ms_pSingleton->m_pTuning->m_fWalkerTaskTime1;
         AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
         return;
     case 0x82:
-        pThis->m_fWalkerTaskTime = g_pBossData->m_pTuning->m_fWalkerTaskTime2;
+        pThis->m_fWalkerTaskTime = ABossData::ms_pSingleton->m_pTuning->m_fWalkerTaskTime2;
         AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
         return;
     }

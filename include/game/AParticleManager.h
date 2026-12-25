@@ -127,7 +127,7 @@ public:
     TFLOAT m_fPendingTime;    // 0x150
     TUINT8 m_aUnk154[0xC];
 
-    static AParticleManager *ms_pSingleton __asm__("g_pParticleManager");
+    static AParticleManager *ms_pSingleton;
 };
 
 inline AParticleManagerSingleton::AParticleManagerSingleton(AParticleManager *a_pManager)

@@ -4,6 +4,7 @@
 
 #include <new>
 #include "game/AGndMotorComponent.h"
+#include "toshi/TMathFunctions.h"
 void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 
 // The original's .rodata has TTextureFactory.h's strings after "bad_alloc".
@@ -40,7 +41,6 @@ static TPString8Static s_strStunnedLp = "stunned_lp";
 static TPString8Static s_strStunnedAwaken = "stunned_awaken";
 
 
-TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 extern const TFLOAT g_fMaxFloat;

@@ -19,13 +19,13 @@
 #include "game/ACollisionObject.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
+#include "toshi/TMathFunctions.h"
 
 // The marker's shared particle emitter (kept by the first marker made).
 extern AParticleEmitter *g_pEntityShadowEmitter;
 extern TPString8 g_strPooledShadow;
 extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fPi;
-TFLOAT asinf(TFLOAT a_fValue) __asm__("__ieee754_asinf");
 
 // 50 degrees in radians: evaluated by the unit's static initialiser.
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }

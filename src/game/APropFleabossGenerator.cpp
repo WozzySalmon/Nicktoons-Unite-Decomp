@@ -40,7 +40,7 @@ APropFleabossGenerator::~APropFleabossGenerator()
         if (m_apModels[i]) {
             AModelInstance *pModel = m_apModels[i].Get();
             m_apModels[i] = TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
         if (m_apEffects[i]) {
             m_apEffects[i]->Kill();
@@ -51,22 +51,22 @@ APropFleabossGenerator::~APropFleabossGenerator()
     if (m_oChargeModel1) {
         AModelInstance *pModel = m_oChargeModel1.Get();
         m_oChargeModel1 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_oChargeModel2) {
         AModelInstance *pModel = m_oChargeModel2.Get();
         m_oChargeModel2 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_oGlowModel1) {
         AModelInstance *pModel = m_oGlowModel1.Get();
         m_oGlowModel1 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_oGlowModel2) {
         AModelInstance *pModel = m_oGlowModel2.Get();
         m_oGlowModel2 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 
@@ -76,7 +76,7 @@ void APropFleabossGenerator::ProcessParams(AEntityParams *a_pProperties)
 
     for (TINT i = 0; i < 3; i++) {
         if (!m_apModels[i]) {
-            m_apModels[i] = g_pModelManager->CreateInstance(TString8("fx_fleabossgenimpact"));
+            m_apModels[i] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_fleabossgenimpact"));
             m_apModels[i]->SetVisible(1);
             m_apModels[i]->SetBlendModeAlpha();
             m_apModels[i]->SetMatrix(TMatrix44::IDENTITY);
@@ -87,7 +87,7 @@ void APropFleabossGenerator::ProcessParams(AEntityParams *a_pProperties)
         m_iCentreBone = m_apModels[0]->GetBone(TString8("dummy05"));
 
     if (!m_oChargeModel1) {
-        m_oChargeModel1 = g_pModelManager->CreateInstance(TString8("fx_fleabossgencharge"));
+        m_oChargeModel1 = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_fleabossgencharge"));
         m_oChargeModel1->SetVisible(1);
         m_oChargeModel1->SetMatrix(TMatrix44::IDENTITY);
         m_oChargeModel1->SetBlendModeAlpha();
@@ -95,7 +95,7 @@ void APropFleabossGenerator::ProcessParams(AEntityParams *a_pProperties)
         m_oChargeModel1->SetFXMaterialFlag(0);
     }
     if (!m_oChargeModel2) {
-        m_oChargeModel2 = g_pModelManager->CreateInstance(TString8("fx_fleabossgenchargeadd"));
+        m_oChargeModel2 = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_fleabossgenchargeadd"));
         m_oChargeModel2->SetVisible(1);
         m_oChargeModel2->SetMatrix(TMatrix44::IDENTITY);
         m_oChargeModel2->SetBlendModeAlpha();
@@ -103,14 +103,14 @@ void APropFleabossGenerator::ProcessParams(AEntityParams *a_pProperties)
         m_oChargeModel2->SetFXMaterialFlag(0);
     }
     if (!m_oGlowModel1) {
-        m_oGlowModel1 = g_pModelManager->CreateInstance(TString8("fx_fleabossgenglow"));
+        m_oGlowModel1 = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_fleabossgenglow"));
         m_oGlowModel1->SetVisible(1);
         m_oGlowModel1->SetBlendModeAlpha();
         m_oGlowModel1->SetMatrix(TMatrix44::IDENTITY);
         m_oGlowModel1->m_iFlags |= 0x10;
     }
     if (!m_oGlowModel2) {
-        m_oGlowModel2 = g_pModelManager->CreateInstance(TString8("fx_fleabossgensphere"));
+        m_oGlowModel2 = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_fleabossgensphere"));
         m_oGlowModel2->SetVisible(1);
         m_oGlowModel2->SetBlendModeAlpha();
         m_oGlowModel2->SetMatrix(TMatrix44::IDENTITY);

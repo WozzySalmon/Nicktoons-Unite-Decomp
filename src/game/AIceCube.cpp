@@ -25,7 +25,6 @@
 
 extern TPString8 g_strFxIcecube;
 extern TPString8 g_strIceShredsFreeze;
-extern AModelManager *g_pModelManager;
 
 TINT IsPlayerAttack(TINT a_iUnk);
 TINT IsPropAttack(TINT a_iUnk);
@@ -63,7 +62,7 @@ AIceCube::AIceCube()
     SetMatrix(TMatrix44::IDENTITY);
     SetVisible(0);
 
-    m_pWaterPool = g_pModelManager->CreateInstance(TString8("fx_waterpool"));
+    m_pWaterPool = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_waterpool"));
     m_pWaterPool->SetVisible(0);
     m_pWaterPool->m_vScale.Set(0.1f, 0.1f, 0.1f, 1.0f);
     m_pWaterPool->SetBlendModeAlpha();
@@ -75,7 +74,7 @@ AIceCube::~AIceCube()
     if (m_pWaterPool) {
         AModelInstance *pModel = m_pWaterPool;
         m_pWaterPool = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 

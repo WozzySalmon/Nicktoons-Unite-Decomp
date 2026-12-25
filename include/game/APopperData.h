@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// The object whose pointer is at g_pPopperData (a table of attack ranges, to
+// The object whose pointer is at APopperData::ms_pSingleton (a table of attack ranges, to
 // judge by APopperBehaviour's slot 14 and AProjectilePopperMine). Only the
 // fields read here are declared.
 class APopperTuning {
@@ -28,7 +28,7 @@ public:
     APopperTuning *m_pTuning; // 0x0
     APopperTuning *m_pRanges; // 0x4
 
-    static APopperData *ms_pSingleton __asm__("g_pPopperData");
+    static APopperData *ms_pSingleton;
 };
 
 #endif

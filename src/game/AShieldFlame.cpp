@@ -11,7 +11,6 @@
 #include "toshi/TRef.h"
 #include "toshi/TString8.h"
 
-extern AModelManager *g_pModelManager;
 // Three colour words the constructor stores each time it runs.
 extern TUINT32 g_auiFlameColours[3];
 
@@ -19,7 +18,7 @@ AShieldFlame::AShieldFlame()
     : m_pModel(TNULL)
 {
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_walkershieldflame", 0);
         m_pModel = pManager->CreateInstance(oName);
     }
@@ -34,7 +33,7 @@ AShieldFlame::~AShieldFlame()
     AModelInstance *pModel = m_pModel;
     if (pModel) {
         m_pModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 

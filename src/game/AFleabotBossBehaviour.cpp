@@ -57,7 +57,7 @@ void AFleabotBossBehaviour::SelectSchedule()
             iSchedule = 0x68;
     } else if (pBoss->m_iPhase == 4) {
         iSchedule = 0x69;
-        if (CountMiniFleabots() < g_pBossData->m_pTuning->m_iMaxMiniFleabots)
+        if (CountMiniFleabots() < ABossData::ms_pSingleton->m_pTuning->m_iMaxMiniFleabots)
             iSchedule = 0x6A;
     } else if (pBoss->m_iPhase == 6) {
         iSchedule = 0x68;
@@ -73,7 +73,7 @@ void AFleabotBossBehaviour::SelectSchedule()
         oFacing.NormaliseXZ();
         TFLOAT fAngle = oFacing.GetAngleBetweenVector(oDirection);
         if (pBoss->m_iPhase == 2) {
-            TFLOAT fRadius = g_pBossData->m_pAttackRanges->m_fFleabotRadius;
+            TFLOAT fRadius = ABossData::ms_pSingleton->m_pAttackRanges->m_fFleabotRadius;
             if (fDistSq >= fRadius * fRadius) {
                 iSchedule = 0x67;
                 if (fAngle > g_fPi * 0.25f)

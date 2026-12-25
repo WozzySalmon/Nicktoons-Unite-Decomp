@@ -23,7 +23,7 @@ AWeaponShrinkGun::AWeaponShrinkGun()
         m_aRays[i].Create(oRay, oAdd, g_strLaserFlash, 1.0f, 2.5f, 0.5f);
     }
 
-    m_pWeaponModel = g_pModelManager->CreateInstance(TString8("jimmy_shrinker", 0));
+    m_pWeaponModel = AModelManager::ms_pSingleton->CreateInstance(TString8("jimmy_shrinker", 0));
     m_pWeaponModel->SetVisible(0);
     m_pWeaponModel->Unk7F05D0AC();
     m_iNozzleBone = m_pWeaponModel->GetBone(TString8("nozzle", 0));
@@ -35,7 +35,7 @@ AWeaponShrinkGun::~AWeaponShrinkGun()
 {
     AModelInstance *pModel = m_pWeaponModel.Get();
     m_pWeaponModel = TNULL;
-    g_pModelManager->DestroyInstance(pModel);
+    AModelManager::ms_pSingleton->DestroyInstance(pModel);
 }
 
 void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)

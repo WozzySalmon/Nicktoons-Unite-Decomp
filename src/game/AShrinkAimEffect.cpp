@@ -26,7 +26,6 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 
-extern AModelManager *g_pModelManager;
 
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {
@@ -46,8 +45,8 @@ void AShrinkAimEffect::Create(const TString8 &a_rName1, const TString8 &a_rName2
     m_oEffect.Set(a_rEffectName, a_f1, a_f2);
     m_fFadeDuration = a_f3;
     for (TINT i = 0; i < 3; i++) {
-        m_aoModels[i][0] = g_pModelManager->CreateInstance(a_rName1);
-        m_aoModels[i][1] = g_pModelManager->CreateInstance(a_rName2);
+        m_aoModels[i][0] = AModelManager::ms_pSingleton->CreateInstance(a_rName1);
+        m_aoModels[i][1] = AModelManager::ms_pSingleton->CreateInstance(a_rName2);
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetVisible(0);
             m_aoModels[i][j]->m_iFlags |= 0x10;
@@ -65,7 +64,7 @@ AShrinkAimEffect::~AShrinkAimEffect()
             AModelInstance *pModel = m_aoModels[i][j];
             if (pModel != TNULL) {
                 m_aoModels[i][j] = TNULL;
-                g_pModelManager->DestroyInstance(pModel);
+                AModelManager::ms_pSingleton->DestroyInstance(pModel);
             }
         }
     }

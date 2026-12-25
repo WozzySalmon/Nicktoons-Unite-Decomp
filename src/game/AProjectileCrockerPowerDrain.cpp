@@ -22,6 +22,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/AGameplayData.h"
 #include "toshi/TString8.h"
+#include "toshi/TMathFunctions.h"
 
 // Pooled effect names (a TPString8Initialiser table fills them in).
 extern TPString8 g_strCrockerbazookatrail;
@@ -34,7 +35,6 @@ extern TPString8 g_strFlare;
 extern TINT g_uiProjectileHitMask;
 extern const TFLOAT g_fPi;
 extern const TFLOAT g_fTwoPi;
-TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 // AModelInstance's GetModelPosition with its output: the translation of the
 // model's world transform (AModelInstance.h declares it with no argument for
 // AProjectileAirBlastVortex, and both can't share the label in the class).

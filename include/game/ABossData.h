@@ -156,7 +156,7 @@ struct ABossTuning {
 };
 
 struct ABossData {
-    static ABossData *ms_pSingleton __asm__("g_pBossData");
+    static ABossData *ms_pSingleton;
 
     TINT *m_piHealth;            // 0x00: AVlad's constructor reads its health from here
     // AFleabotBossBehaviour's slot 29 reads this object's float at +0x8;
@@ -170,6 +170,5 @@ struct ABossData {
     ABossEffectTuning *m_pEffects; // 0x10: the aiming values read by the pulse grenade
 };
 
-extern ABossData *g_pBossData;
 
 #endif

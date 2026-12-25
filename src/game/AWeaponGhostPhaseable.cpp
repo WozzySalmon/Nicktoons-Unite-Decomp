@@ -23,7 +23,7 @@ TDEFINE_CLASS_NORUNTIME(AWeaponGhostPhaseable, AWeapon, 0x10000, 1);
 
 AWeaponGhostPhaseable::AWeaponGhostPhaseable(const TPString8 &a_rModelName)
 {
-    AModelManager *pManager = g_pModelManager;
+    AModelManager *pManager = AModelManager::ms_pSingleton;
     m_iCollisionMask = 0x41;
     {
         TString8 oName(a_rModelName.GetString8().m_pBuffer, 0);
@@ -40,7 +40,7 @@ AWeaponGhostPhaseable::~AWeaponGhostPhaseable()
 {
     AModelInstance *pModel = m_pWeaponModel;
     m_pWeaponModel = TNULL;
-    g_pModelManager->DestroyInstance(pModel);
+    AModelManager::ms_pSingleton->DestroyInstance(pModel);
     if (m_pRayCallback)
         delete m_pRayCallback;
 }

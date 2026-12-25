@@ -30,12 +30,12 @@
 #include "toshi/TMath.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TPString8.h"
+#include "toshi/TMathFunctions.h"
 
 TDEFINE_CLASS(APropPickupable, AWorldPropAnimated, 0x10000, 16);
 
 extern TQuaternion g_oIdentityQuat;
 
-extern TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 extern const TFLOAT g_fEpsilon;
 
 // The static initialiser builds this search volume from (4, -8, 4, 1).

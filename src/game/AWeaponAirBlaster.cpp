@@ -46,7 +46,7 @@ AWeaponAirBlaster::AWeaponAirBlaster()
     : AWeapon(), m_iState(0), m_pEffect(TNULL), m_iSound(-1), m_bSound(TFALSE), m_fSoundValue(0.0f)
 {
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("jimmy_airgun", 0);
         m_pWeaponModel = pManager->CreateInstance(oName);
     }
@@ -54,14 +54,14 @@ AWeaponAirBlaster::AWeaponAirBlaster()
     m_pWeaponModel->Unk7F05D0AC();
     m_iNozzle = m_pWeaponModel->GetBone(TString8("nozzle", 0));
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("jimmy_wpnsphere", 0);
         m_pSphereModel = pManager->CreateInstance(oName);
     }
     m_pSphereModel->SetVisible(0);
     m_pSphereModel->SetBlendModeAlpha();
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("jimmy_weaponglow", 0);
         m_pGlowModel = pManager->CreateInstance(oName);
     }
@@ -80,17 +80,17 @@ AWeaponAirBlaster::~AWeaponAirBlaster()
     if (m_pGlowModel) {
         AModelInstance *pModel = m_pGlowModel.Get();
         m_pGlowModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pSphereModel) {
         AModelInstance *pModel = m_pSphereModel.Get();
         m_pSphereModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pWeaponModel) {
         AModelInstance *pModel = m_pWeaponModel.Get();
         m_pWeaponModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 

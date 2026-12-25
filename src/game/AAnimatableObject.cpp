@@ -16,7 +16,6 @@
 #include "game/AAnimationEvent.h"
 
 // The model manager (AApplication+0x40).
-extern AModelManager *g_pModelManager;
 
 TDEFINE_CLASS_NORUNTIME(AAnimatableObject, TObject, 0x10000, 1);
 
@@ -46,7 +45,7 @@ AAnimatableObject::~AAnimatableObject()
         AModelInstancePtr pInstance;
         pInstance = m_refModelInstance;
         m_refModelInstance = TNULL;
-        g_pModelManager->DestroyInstance(pInstance);
+        AModelManager::ms_pSingleton->DestroyInstance(pInstance);
     }
 }
 
@@ -85,7 +84,7 @@ TBOOL AAnimatableObject::CreateFromModel(const TCHAR *a_szName, TINT a_iUnk10, T
 {
     m_iUnk10 = a_iUnk10;
     m_pType = TNULL;
-    AModelManager *pManager = g_pModelManager;
+    AModelManager *pManager = AModelManager::ms_pSingleton;
     m_refModelInstance = pManager->CreateInstance(TString8(a_szName));
     if (m_refModelInstance) {
         TModelSceneObject *pSceneObject = m_refModelInstance->m_pSceneObject;
@@ -105,7 +104,7 @@ TBOOL AAnimatableObject::CreateFromType(AAnimatableObjectType *a_pType, TINT a_i
 {
     m_iUnk10 = a_iUnk10;
     m_pType = a_pType;
-    m_refModelInstance = g_pModelManager->CreateInstanceOf((AModel *)a_pType->m_pModel);
+    m_refModelInstance = AModelManager::ms_pSingleton->CreateInstanceOf((AModel *)a_pType->m_pModel);
     if (m_refModelInstance) {
         TModelSceneObject *pSceneObject = m_refModelInstance->m_pSceneObject;
         pSceneObject->EnableOpacity();

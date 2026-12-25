@@ -22,14 +22,13 @@
 #include "game/ACollisionObject.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TMathFunctions.h"
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 // The identity quaternion and (0, 0, 1, 1) (src/toshi/TQuaternion.cpp).
 extern const TQuaternion g_oIdentityQuat;
 extern const TVector4 g_vQuatForward;
 extern const TFLOAT g_fMaxFloat;
-// The square root (in the maths code at the end of .vmtext).
-TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 
 // The base's constructor and destructor: inline here, as the original's (the
 // destructor's out-of-line copy is in game/ASSeqController.cpp).

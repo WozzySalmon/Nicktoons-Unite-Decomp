@@ -23,8 +23,8 @@
 #include "game/APropInteractable.h"
 #include "game/APropBreakable.h"
 #include "game/AIceCube.h"
+#include "toshi/TMathFunctions.h"
 
-TFLOAT asinf(TFLOAT a_fValue) __asm__("__ieee754_asinf");
 
 // 50 degrees in radians: evaluated by the unit's static initialiser.
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }

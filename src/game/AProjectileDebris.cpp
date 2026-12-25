@@ -42,7 +42,7 @@ void AProjectileDebris::SetModel(const TString8 &a_rName, const TVector4 &a_rVec
         return;
     }
 
-    AModelInstance *pModel = g_pModelManager->CreateInstance(a_rName);
+    AModelInstance *pModel = AModelManager::ms_pSingleton->CreateInstance(a_rName);
     m_pModel = pModel;
     m_pModel->m_vScale = a_rVec;
     m_vScale = a_rVec;
@@ -83,7 +83,7 @@ void AProjectileDebris::SetMaterial(TINT a_iMaterial, TVector4 a_vScale)
         break;
     }
 
-    AModelInstance *pModel = g_pModelManager->CreateInstance(sName);
+    AModelInstance *pModel = AModelManager::ms_pSingleton->CreateInstance(sName);
     m_pModel = pModel;
     m_pModel->m_vScale = a_vScale;
     m_vScale = a_vScale;
@@ -97,7 +97,7 @@ AProjectileDebris::~AProjectileDebris()
     if (m_pModel != TNULL) {
         AModelInstance *pModel = m_pModel;
         m_pModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 
@@ -181,7 +181,7 @@ void AProjectileDebris::Finish()
     if (m_pModel != TNULL) {
         AModelInstance *pModel = m_pModel;
         m_pModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_iActive != 0)
         AProjectile::Finish();

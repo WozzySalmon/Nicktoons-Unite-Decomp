@@ -26,7 +26,7 @@ public:
     class TTextureResourceHAL *m_pUnk04; // 0x4
     class TTextureResourceHAL *m_pDefaultTexture; // 0x8
 
-    static TTextureFactoryHAL *ms_pSingleton __asm__("g_pTextureFactory");
+    static TTextureFactoryHAL *ms_pSingleton;
 };
 
 // The renderer's screen capture (0x1C bytes; its code, up to 0x7F2BD260, isn't

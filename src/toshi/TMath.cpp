@@ -8,12 +8,11 @@
 #include "toshi/TVector2.h"
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
+#include "toshi/TMathFunctions.h"
 
 // sqrtf, fmodf, sinf, cosf and atan2f, by the names of newlib\'s internal functions.
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
 extern "C" TFLOAT __ieee754_fmodf(TFLOAT a_fX, TFLOAT a_fY);
-extern "C" TFLOAT sinf(TFLOAT a_fValue);
-extern "C" TFLOAT cosf(TFLOAT a_fValue);
 extern "C" TFLOAT __ieee754_atan2f(TFLOAT a_fY, TFLOAT a_fX);
 
 static TSTRIPPED void TMath_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }

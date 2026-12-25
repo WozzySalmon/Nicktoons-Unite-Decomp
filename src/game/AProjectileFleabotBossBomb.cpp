@@ -220,9 +220,9 @@ void AProjectileFleabotBossBomb::Update(TFLOAT a_fDeltaTime)
                 ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iEntity;
                 if (pEntity == TNULL || pEntity->IsA(&APropPlatform::ms_oClass)) {
                     AShockwaveManager::ms_pSingleton->StartShockwave(static_cast<ANTCharEntity *>(m_pHolder), 0x56, &vSound, 2, 2.0f,
-                                              g_pBossData->m_pEffects->m_fGrenadeShockwave1,
-                                              g_pBossData->m_pEffects->m_fGrenadeShockwave2,
-                                              g_pBossData->m_pEffects->m_fGrenadeShockwave3);
+                                              ABossData::ms_pSingleton->m_pEffects->m_fGrenadeShockwave1,
+                                              ABossData::ms_pSingleton->m_pEffects->m_fGrenadeShockwave2,
+                                              ABossData::ms_pSingleton->m_pEffects->m_fGrenadeShockwave3);
                     AParticleManager::ms_pSingleton->StartEffect(g_strFleabotbossBallImpact, vSound, TVector4::VEC_NEGY, TTRUE);
                     break;
                 }

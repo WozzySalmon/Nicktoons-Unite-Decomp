@@ -9,7 +9,6 @@
 #include "game/AModelManager.h"
 #include "game/AElectricBeam.h"
 
-extern AModelManager *g_pModelManager;
 
 
 // The beam state's destructor is inline here (out of line in
@@ -29,7 +28,7 @@ AElectricBeam::~AElectricBeam()
     AModelInstance *pModel = m_oModel;
     if (pModel) {
         m_oModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 
 }
@@ -39,7 +38,7 @@ static const TCHAR *s_apszDoorBeamModels[3] = {"fx_doorbeam", "fx_doorbeam2", "f
 
 void AElectricBeam::CreateBeam(TINT a_iIndex)
 {
-    AModelManager *pManager = g_pModelManager;
+    AModelManager *pManager = AModelManager::ms_pSingleton;
     {
         TString8 oName(s_apszDoorBeamModels[a_iIndex]);
         AModelInstance *pModel = pManager->CreateInstance(oName);

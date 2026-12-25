@@ -29,13 +29,13 @@ AWeaponFreezeRay::AWeaponFreezeRay()
     m_pAnimatable = CreateModel(&g_oAWeaponFreezeRayName.m_oString);
     m_pAnimatable->GetModelRef()->Unk7F05D0AC();
     m_iNozzleBone = m_pAnimatable->GetModelRef()->GetBone(TString8("nozzle", 0));
-    m_pSnowflake = g_pModelManager->CreateInstance(TString8("fx_snowflake", 0));
+    m_pSnowflake = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_snowflake", 0));
     m_pSnowflake->SetMatrix(TMatrix44::IDENTITY);
     m_pSnowflake->SetVisible(0);
     m_pSnowflake->SetBlendModeAlpha();
     m_pSnowflake->m_iFlags = (TUINT8)(m_pSnowflake->m_iFlags | 0x10);
     SetModelUnk20(m_pSnowflake, AGameplayData::ms_pSingleton->m_pEffects->m_fSnowflakeScale);
-    m_pGlowModel = g_pModelManager->CreateInstance(TString8("fx_glowwhite", 0));
+    m_pGlowModel = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_glowwhite", 0));
     m_pGlowModel->SetMatrix(TMatrix44::IDENTITY);
     m_pGlowModel->SetVisible(0);
     m_pGlowModel->SetBlendModeAlpha();
@@ -52,12 +52,12 @@ AWeaponFreezeRay::~AWeaponFreezeRay()
     if (m_pGlowModel) {
         AModelInstance *pModel14 = m_pGlowModel.Get();
         m_pGlowModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel14);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel14);
     }
     if (m_pSnowflake) {
         AModelInstance *pModel10 = m_pSnowflake.Get();
         m_pSnowflake = TNULL;
-        g_pModelManager->DestroyInstance(pModel10);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel10);
     }
     DestroyModel(m_pAnimatable);
     m_pAnimatable = TNULL;

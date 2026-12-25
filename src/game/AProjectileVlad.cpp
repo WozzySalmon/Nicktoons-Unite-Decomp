@@ -38,7 +38,6 @@ extern TPString8 g_strVladMissileImpact;
 extern TPString8 g_strVladMissileTrail;
 
 // The model manager.
-extern AModelManager *g_pModelManager;
 
 TDEFINE_CLASS(AProjectileVlad, AProjectile, 0x10000, 16);
 
@@ -191,7 +190,7 @@ void AProjectileVlad::StartImpactEffects(const TVector4 &a_rPosition)
     }
 
     TUINT32 uiCount;
-    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, g_pBossData->m_pEffects->m_fVladShotRadius,
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, ABossData::ms_pSingleton->m_pEffects->m_fVladShotRadius,
             &uiCount, TNULL, 0, 0x1F4, 0);
     for (TUINT32 i = 0; i < uiCount; ++i) {
         if (!aResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass))
@@ -236,14 +235,14 @@ void AProjectileVlad::Finish()
         if (m_apModels1[i]) {
             AModelInstance *pModel = m_apModels1[i].Get();
             m_apModels1[i] = TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
     for (TINT i = 0; i < 2; ++i) {
         if (m_apModels2[i]) {
             AModelInstance *pModel = m_apModels2[i].Get();
             m_apModels2[i] = TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
     if (m_pSpawnEffect) {
@@ -309,7 +308,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
 
     for (TINT i = 0; i < 2; ++i) {
         if (!m_apModels1[i]) {
-            m_apModels1[i] = g_pModelManager->CreateInstance(TString8("fx_vladchargemissileadd"));
+            m_apModels1[i] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_vladchargemissileadd"));
             m_apModels1[i]->SetBlendModeByClass();
             m_apModels1[i]->m_iFlags |= 0x10;
             m_apModels1[i]->SetVisible(1);
@@ -319,7 +318,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
     }
     for (TINT i = 0; i < 2; ++i) {
         if (!m_apModels2[i]) {
-            m_apModels2[i] = g_pModelManager->CreateInstance(TString8("fx_spawnring"));
+            m_apModels2[i] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_spawnring"));
             m_apModels2[i]->SetVisible(0);
             m_apModels2[i]->SetBlendModeAlpha();
             m_apModels2[i]->SetMatrix(TMatrix44::IDENTITY);

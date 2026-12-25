@@ -36,11 +36,11 @@ APickupSphere::APickupSphere(TINT a_iUnk160, const TString8 &a_rName, const TStr
     , m_fTurnSpeed2(a_fUnk8)
     , m_iEffectRunning(1)
 {
-    m_aModels[0] = g_pModelManager->CreateInstance(a_rName2);
+    m_aModels[0] = AModelManager::ms_pSingleton->CreateInstance(a_rName2);
     if (a_rName3.Length() == 0)
         m_aModels[1] = TNULL;
     else
-        m_aModels[1] = g_pModelManager->CreateInstance(a_rName3);
+        m_aModels[1] = AModelManager::ms_pSingleton->CreateInstance(a_rName3);
 
     for (TINT i = 0; i < 2; i++) {
         if (RefDiffers(0, &m_aModels[i])) {
@@ -63,7 +63,7 @@ APickupSphere::~APickupSphere()
         if (m_aModels[i]) {
             AModelInstance *pModel = m_aModels[i].Get();
             m_aModels[i] = TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
 }

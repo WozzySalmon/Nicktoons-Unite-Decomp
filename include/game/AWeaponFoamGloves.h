@@ -15,11 +15,8 @@
 #include "toshi/TRef.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
+#include "toshi/TMathFunctions.h"
 
-// The one-argument declaration of cosf from AWeaponGhostFist.h;
-// the callee only reads f1. Including that header here would emit its
-// ribbon strings twice in this unit's .rodata.
-TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 // Jimmy's foam gloves (0x74 bytes). No Toshi decomp has this class. It keeps
 // two glove models and two effects, and trails the fists with a ribbon effect.

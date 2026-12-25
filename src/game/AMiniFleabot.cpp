@@ -58,7 +58,6 @@ extern TPString8 g_strFleabotMissile;
 extern TPString8 g_strDustRing;
 extern TPString8 g_strDdtrooperExplodeDark;
 extern TPString8 g_strDdtrooperExplodeLight;
-extern AModelManager *g_pModelManager;
 extern TPooledString8 *g_strShoot;
 extern TPooledString8 *g_strSpawn;
 extern TINT g_iFleabotJumpMaxNodes;
@@ -535,9 +534,9 @@ void AMiniFleabot::Reset(TINT a_iUnk)
 void AMiniFleabot::StartShockwave()
 {
     if (m_oModelRefs[0].Get() == TNULL)
-        m_oModelRefs[0] = g_pModelManager->CreateInstance(TString8("fx_flearobotshockwave"));
+        m_oModelRefs[0] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_flearobotshockwave"));
     if (m_oModelRefs[1].Get() == TNULL)
-        m_oModelRefs[1] = g_pModelManager->CreateInstance(TString8("fx_flearobotvolumelight"));
+        m_oModelRefs[1] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_flearobotvolumelight"));
 
     if (m_oModelRefs[0].Get() != TNULL && m_oModelRefs[1].Get() != TNULL) {
         m_oModelRefs[0]->SetVisible(1);
@@ -660,12 +659,12 @@ void AMiniFleabot::StopShockwave()
     AModelInstance *pShock = m_oModelRefs[0].Get();
     if (pShock) {
         m_oModelRefs[0] = TNULL;
-        g_pModelManager->DestroyInstance(pShock);
+        AModelManager::ms_pSingleton->DestroyInstance(pShock);
     }
     AModelInstance *pLight = m_oModelRefs[1].Get();
     if (pLight) {
         m_oModelRefs[1] = TNULL;
-        g_pModelManager->DestroyInstance(pLight);
+        AModelManager::ms_pSingleton->DestroyInstance(pLight);
     }
 }
 

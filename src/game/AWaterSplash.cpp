@@ -17,7 +17,6 @@
 #include "game/ARandom.h"
 
 // The model manager at AApplication+0x40.
-extern AModelManager *g_pModelManager;
 extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fTwoPi;
 
@@ -32,7 +31,7 @@ AWaterSplash::~AWaterSplash()
     AModelInstance *pModel = m_oModel;
     if (pModel) {
         m_oModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 
@@ -41,13 +40,13 @@ void AWaterSplash::Init(TINT a_iKind)
     m_iKind = a_iKind;
     switch (a_iKind) {
     case KIND_WATER:
-        m_oModel = g_pModelManager->CreateInstance(TString8("fx_watersplash"));
+        m_oModel = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_watersplash"));
         break;
     case KIND_TOXIC:
-        m_oModel = g_pModelManager->CreateInstance(TString8("fx_watersplashtoxic"));
+        m_oModel = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_watersplashtoxic"));
         break;
     default:
-        m_oModel = g_pModelManager->CreateInstance(TString8("fx_watersplash"));
+        m_oModel = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_watersplash"));
         break;
     }
     m_oModel->SetVisible(0);

@@ -35,7 +35,7 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     ResetLifeTime();
 
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_crockerbluegrenadewave", TNULL);
         m_pImpactModel3 = pManager->CreateInstance(oName);
     }
@@ -48,7 +48,7 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     m_pImpactModel3->SetOpacity(0.0f);
 
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_crockerbluegrenade", TNULL);
         m_pFlightModel1 = pManager->CreateInstance(oName);
     }
@@ -58,7 +58,7 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     m_pFlightModel1->SetMatrix(TMatrix44::IDENTITY);
 
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_crockerbluegrenadeglow", TNULL);
         m_pFlightModel2 = pManager->CreateInstance(oName);
     }
@@ -69,7 +69,7 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     m_pFlightModel2->m_iFlags |= 0x10;
 
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_crockerbluegrenadeexplosion", TNULL);
         m_pImpactModel1 = pManager->CreateInstance(oName);
     }
@@ -78,7 +78,7 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     m_pImpactModel1->SetMatrix(TMatrix44::IDENTITY);
 
     {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_crockerbluegrenadeexplosionglow", TNULL);
         m_pImpactModel2 = pManager->CreateInstance(oName);
     }
@@ -171,27 +171,27 @@ void AProjectileCrockerToyBlast::Finish()
     if (m_pImpactModel3) {
         AModelInstance *pModel = m_pImpactModel3.Get();
         m_pImpactModel3 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pFlightModel1) {
         AModelInstance *pModel = m_pFlightModel1.Get();
         m_pFlightModel1 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pFlightModel2) {
         AModelInstance *pModel = m_pFlightModel2.Get();
         m_pFlightModel2 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pImpactModel1) {
         AModelInstance *pModel = m_pImpactModel1.Get();
         m_pImpactModel1 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pImpactModel2) {
         AModelInstance *pModel = m_pImpactModel2.Get();
         m_pImpactModel2 = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     m_iStage = 0;
     AProjectile::Finish();

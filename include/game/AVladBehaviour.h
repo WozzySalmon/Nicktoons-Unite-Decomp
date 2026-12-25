@@ -22,6 +22,6 @@ public:
 };
 
 // The inline override is emitted after this unit's static initialiser.
-inline TFLOAT AVladBehaviour::GetSightRange() { return g_pBossData->m_pSightRanges->m_fVlad; }
+inline TFLOAT AVladBehaviour::GetSightRange() { return ABossData::ms_pSingleton->m_pSightRanges->m_fVlad; }
 
 #endif

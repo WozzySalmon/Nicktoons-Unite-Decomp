@@ -29,7 +29,7 @@
 #include "game/ASysMesh.h"
 #include "game/ALoadingScreenState.h"
 #include "game/ASysMaterial.h"
-#include "game/ArcCosine.h"
+#include "toshi/TMathFunctions.h"
 #include "toshi/TMath.h"
 #include "toshi/TResource.h"
 #include "toshi/TShader.h"
@@ -76,7 +76,6 @@ extern ALightingData *g_pLightingData;
 
 void Unk7F2BA864(T2GUI *a_pGUI) __asm__("fn_7F2BA864");
 
-extern AModelManager *g_pModelManager;
 
 
 template <class T>
@@ -173,7 +172,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
             if (g_oTheApp.m_iPaused == 0) {
                 TINT iData;
                 m_oEmitter.Throw(&iData);
-                g_pModelManager->Update(a_fDeltaTime);
+                AModelManager::ms_pSingleton->Update(a_fDeltaTime);
             }
             AMultiViewportManager::ms_pSingleton->Render(a_fDeltaTime);
         } else {
@@ -316,7 +315,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
     if (g_oTheApp.m_iPaused == 0) {
         TINT iData;
         m_oEmitter.Throw(&iData);
-        g_pModelManager->Update(a_fDeltaTime);
+        AModelManager::ms_pSingleton->Update(a_fDeltaTime);
     }
     TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
     TViewport *pViewport = m_pViewport;
@@ -373,7 +372,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
             bUnk2 = TFALSE;
         if (bUnk2)
             AEffectManagers::ms_pSingleton->UpdateManagerBillboards();
-        g_pModelManager->Render();
+        AModelManager::ms_pSingleton->Render();
         TBOOL bModels = TTRUE;
         if (AStaticMeshManager::ms_pSingleton == TNULL)
             bModels = TFALSE;

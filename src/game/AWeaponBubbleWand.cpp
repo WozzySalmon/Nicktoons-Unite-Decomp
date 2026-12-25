@@ -18,7 +18,7 @@ AWeaponBubbleWand::AWeaponBubbleWand()
     m_iEffectState = 0;
     m_pEffect = TNULL;
     m_pBomb = TNULL;
-    AModelManager *pManager = g_pModelManager;
+    AModelManager *pManager = AModelManager::ms_pSingleton;
     {
         TString8 oName("bob_bubblewand", 0);
         m_pWeaponModel = pManager->CreateInstance(oName);
@@ -38,7 +38,7 @@ AWeaponBubbleWand::~AWeaponBubbleWand()
     AModelInstance *pModel = m_pWeaponModel;
     if (pModel) {
         m_pWeaponModel = TNULL;
-        g_pModelManager->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     ABombManager *pUnk = ABombManager::ms_pSingleton;
     if (pUnk)

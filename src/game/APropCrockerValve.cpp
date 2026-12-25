@@ -15,6 +15,7 @@
 #include "game/APlayerEntity.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TRef.h"
+#include "toshi/TMathFunctions.h"
 
 extern TPString8 g_strDdtrooperExplodeDark;
 extern TPString8 g_strDdtrooperExplodeLight;
@@ -23,7 +24,6 @@ extern const TFLOAT g_fTwoPi;
 extern TVector4 g_vPropPulseColour;
 
 // Free functions in other units.
-TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 TDEFINE_CLASS(APropCrockerValve, ANTWorldEntityAnimated, 0x10000, 16);
 

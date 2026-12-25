@@ -28,7 +28,7 @@
 #include "game/ASysMesh.h"
 #include "game/ALoadingScreenState.h"
 #include "game/ASysMaterial.h"
-#include "game/ArcCosine.h"
+#include "toshi/TMathFunctions.h"
 #include "toshi/TMath.h"
 #include "toshi/TResource.h"
 #include "toshi/TShader.h"
@@ -61,7 +61,6 @@
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
 
-extern AModelManager *g_pModelManager;
 
 
 
@@ -135,7 +134,7 @@ void AStaticMeshManager::ClearItems()
     for (it = pSingleton->m_oList328.Begin(), itEnd = pSingleton->m_oList328.End(); it != itEnd; it++) {
         AStaticMeshEntry *pEntry = pSingleton->FindEntry(it->m_iKey);
         if (--pEntry->m_sUsers == 0) {
-            g_pModelManager->DestroyInstance((AModelInstance *)pEntry->m_iKey);
+            AModelManager::ms_pSingleton->DestroyInstance((AModelInstance *)pEntry->m_iKey);
             pEntry->m_iKey = 0;
         }
         it->m_iKey = 0;

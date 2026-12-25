@@ -13,7 +13,6 @@
 #include "game/AParticleEmitter.h"
 #include "game/AParticle.h"
 
-extern AParticleManager *g_pParticleManager;
 extern const TFLOAT g_fTwoPi;
 
 AParticleBurst::AParticleBurst(const TPString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk)
@@ -35,7 +34,7 @@ void AParticleBurst::StartDelayed(const TMatrix44 &a_rMatrix)
 
 void AParticleBurst::Burst()
 {
-    AParticleSystemGeneric *pSystem = g_pParticleManager->StartEffect(
+    AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
         m_strEffect, *(const TVector4 *)&m_oTransform.m_f41, TVector4::VEC_NEGY, TTRUE);
     if (pSystem) {
         AParticleEmitter *pEmitter = pSystem->GetEmitter(m_strEffect);

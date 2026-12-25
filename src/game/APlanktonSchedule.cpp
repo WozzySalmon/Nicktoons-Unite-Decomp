@@ -153,7 +153,7 @@ TFLOAT APlanktonSchedule::GetAttackWaitTime()
     case 1:
         return 1.0f;
     case 2:
-        return g_pBossData->m_pTuning->m_fPlanktonTaskTime;
+        return ABossData::ms_pSingleton->m_pTuning->m_fPlanktonTaskTime;
     default:
         return 0.0f;
     }

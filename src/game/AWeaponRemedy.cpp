@@ -77,7 +77,7 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
         pModel->Unk7F05D0AC();
     }
 
-    AModelManager *pModelManager = g_pModelManager;
+    AModelManager *pModelManager = AModelManager::ms_pSingleton;
     {
         TString8 oName("fx_glowremedy", 0);
         m_pGlowModel = pModelManager->CreateInstance(oName);
@@ -104,7 +104,7 @@ AWeaponRemedy::~AWeaponRemedy()
     AModelInstance *pOld = m_pGlowModel;
     if (pOld != TNULL) {
         m_pGlowModel = TNULL;
-        g_pModelManager->DestroyInstance(pOld);
+        AModelManager::ms_pSingleton->DestroyInstance(pOld);
     }
 
     if (m_pAnimatable != TNULL) {

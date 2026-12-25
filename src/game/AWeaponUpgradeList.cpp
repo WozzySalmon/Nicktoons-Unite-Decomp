@@ -15,11 +15,10 @@
 #include "toshi/TMath.h"
 #include "game/AGameStateController.h"
 #include "game/T2GUITextureSectionManager.h"
+#include "toshi/TMathFunctions.h"
 
 extern TCHAR g_apszFrameStyle[];
 
-// The easing function the lists slide with (the cosine?).
-TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 
 // A colour from its channels, as 0xRRGGBBAA.
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)

@@ -31,9 +31,7 @@ TDEFINE_CLASS(AMultiViewportManager, TObject, 0x10000, 4);
 inline const TCHAR *AMultiViewportManager::UnkStripped() { return ""; }
 
 
-extern AModelManager *g_pModelManager;
 
-extern AParticleManager *g_pParticleManager;
 
 
 static const AAmbientColour s_oAMultiViewportManagerColour = { 0.4f, 0.4f, 0.4f, 0.0f };
@@ -96,10 +94,10 @@ void AMultiViewportManager::Render(TFLOAT a_fDeltaTime)
         pCamera->Render();
         pRenderer->m_oMatrixStack.Push(pViewport->m_pRenderCtx->m_oWorldViewMatrix);
         pViewport->m_pRenderCtx->m_pCamera = pCamera;
-        g_pModelManager->Render();
+        AModelManager::ms_pSingleton->Render();
         ATerrainInterface::GetSingleton()->UpdateSections();
         pRenderer->GetCurrentContext()->SetModelViewMatrix(pRenderer->GetCurrentContext()->m_oWorldViewMatrix);
-        g_pParticleManager->Update();
+        AParticleManager::ms_pSingleton->Update();
         pRenderer->m_oMatrixStack.Pop();
         pViewport->End();
     }

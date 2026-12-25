@@ -17,14 +17,14 @@ TDEFINE_CLASS(AWeaponFlareGun, AWeapon, 0x10000, 4);
 AWeaponFlareGun::AWeaponFlareGun()
     : m_iCharged(0)
 {
-    AModelManager *pManager = g_pModelManager;
+    AModelManager *pManager = AModelManager::ms_pSingleton;
     {
         TString8 oName("jimmy_flaregun", 0);
         m_pWeaponModel = pManager->CreateInstance(oName);
     }
     m_pWeaponModel->SetVisible(0);
     m_pWeaponModel->Unk7F05D0AC();
-    AModelManager *pManager2 = g_pModelManager;
+    AModelManager *pManager2 = AModelManager::ms_pSingleton;
     {
         TString8 oName("jimmy_flaregoggles", 0);
         m_pGoggles = pManager2->CreateInstance(oName);
@@ -43,10 +43,10 @@ AWeaponFlareGun::~AWeaponFlareGun()
 {
     AModelInstance *pModel = m_pWeaponModel;
     m_pWeaponModel = TNULL;
-    g_pModelManager->DestroyInstance(pModel);
+    AModelManager::ms_pSingleton->DestroyInstance(pModel);
     pModel = m_pGoggles;
     m_pGoggles = TNULL;
-    g_pModelManager->DestroyInstance(pModel);
+    AModelManager::ms_pSingleton->DestroyInstance(pModel);
 }
 
 void AWeaponFlareGun::Update(TFLOAT a_fDeltaTime)

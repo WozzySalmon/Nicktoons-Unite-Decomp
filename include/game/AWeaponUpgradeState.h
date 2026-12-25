@@ -21,6 +21,7 @@
 #include "toshi/TStringManager.h"
 
 #include "game/ATokenManager.h"
+#include "toshi/TMathFunctions.h"
 
 class AWeaponUpgradeState;
 
@@ -124,7 +125,6 @@ public:
 
 // Free helpers in other units.
 void RemoveSelf();
-TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");
 
 // The weapon-upgrade menu state (0x78 bytes), a Goddard game state. Its virtual
 // functions are the overrides in slots 7, 15-17, 20-21 and 24. The code is in

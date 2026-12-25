@@ -40,7 +40,6 @@ extern TMatrix44 g_mSkinPassModelView;
 
 extern TMatrix44 g_mSkinModelView;
 
-extern TMatrix44 g_mSkinLightMatrix;
 
 extern TMaterial *g_pSkinMaterial;
 
@@ -148,7 +147,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
         return;
 
     {
-        TMatrix44 mColour = g_mSkinLightMatrix;
+        TMatrix44 mColour = TMatrix44::ZERO;
         TVector4 vAmbient;
         ALightingData *pDefaults = g_pLightingData;
         TUINT32 uiAmbient = pDefaults->m_uiDest1;
@@ -173,7 +172,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
             iSunR = (TINT)(rSun.x * 255.0f);
             iSunG = (TINT)(rSun.y * 255.0f);
             iSunB = (TINT)(rSun.z * 255.0f);
-            TMatrix44 mDirection = g_mSkinLightMatrix;
+            TMatrix44 mDirection = TMatrix44::ZERO;
             TVector4 vDirection = a_pData->m_pModel->m_vSunDirection;
             vDirection.w = 0.0f;
             vDirection.Normalise();

@@ -17,7 +17,6 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-extern AModelManager *g_pModelManager;
 
 extern const TFLOAT g_fShieldForwardOffset;
 
@@ -40,12 +39,12 @@ void APlanktonShockwave::Start(const TVector4 &a_rPosition, ACollisionObject *a_
     m_vOrigin = a_rPosition;
     m_pOwner = a_pEntity;
     if (!m_aoRefs[0]) {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_planktonbossshockwave", 0);
         m_aoRefs[0] = pManager->CreateInstance(oName);
     }
     if (!m_aoRefs[1]) {
-        AModelManager *pManager = g_pModelManager;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         TString8 oName("fx_planktonbossshockwaveadd", 0);
         m_aoRefs[1] = pManager->CreateInstance(oName);
     }
@@ -129,7 +128,7 @@ void APlanktonShockwave::Update(TFLOAT a_fDeltaTime)
     if (bUnk)
         fMin = 0.0f;
     else
-        fMin = TMath::Max(fRadius - g_pBossData->m_pEffects->m_fShockwaveWidth, 0.0f);
+        fMin = TMath::Max(fRadius - ABossData::ms_pSingleton->m_pEffects->m_fShockwaveWidth, 0.0f);
 
     for (TINT i = 0; i <= 3; i++) {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
@@ -161,7 +160,7 @@ void APlanktonShockwave::Release()
         AModelInstance *pModel = m_aoRefs[i].Get();
         if (pModel) {
             m_aoRefs[i] = TNULL;
-            g_pModelManager->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
 }

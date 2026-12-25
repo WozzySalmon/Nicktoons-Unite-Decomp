@@ -5,7 +5,7 @@
 
 // The zombies' tuning data (the "Main" symbol of
 // data/Enemies/ZombieData.trb, which AZombieBase::InitialiseClass loads; the
-// pointer is g_pZombieData in .sdata). Its class is unknown, so it is named
+// pointer is AZombieData::ms_pSingleton in .sdata). Its class is unknown, so it is named
 // after the pointer.
 class AZombieData {
 public:
@@ -16,7 +16,7 @@ public:
     TFLOAT m_fStunTime; // 0x10: the time after a stun
     TFLOAT m_fRange; // 0x14: AZombieBehaviour's range
 
-    static AZombieData *ms_pSingleton __asm__("g_pZombieData");
+    static AZombieData *ms_pSingleton;
 };
 
 #endif

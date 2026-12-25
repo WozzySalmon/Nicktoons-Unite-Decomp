@@ -6,9 +6,8 @@
 #include "toshi/TCameraObject.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TRenderName.h"
+#include "toshi/TMathFunctions.h"
 
-// tan, in the C library.
-extern "C" TFLOAT tanf(TFLOAT a_fValue);
 
 // TMath::Max and Min: the code takes the values through references.
 template <class T>
