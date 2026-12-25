@@ -16,7 +16,6 @@
 | [`dtk/comment_section.md`](dtk/comment_section.md) | CodeWarrior `.comment` section (from `dtk-template`) | Metrowerks/Nintendo SDK reference only (out of scope for ProDG game code) |
 | [`dtk/common_bss.md`](dtk/common_bss.md) | CodeWarrior common BSS (from `dtk-template`) | Metrowerks/Nintendo SDK reference only |
 
-Cross-game compiler, engine, C library, and GameCube notes are also mirrored in
-the shared git-backed Obsidian vault at `/root/projects/decomp-vault`
-(start from `_Index.md` or search with `rg`). The story of this project, what
-worked and what didn't, is in its folder `Games/Nicktoons-Unite/`.
+Cross-game compiler, engine, C library, and GameCube notes—along with the
+retrospective write-up for this project—are also mirrored in a companion
+Obsidian notes vault (under `Games/Nicktoons-Unite/`).

@@ -16,28 +16,29 @@ No game files are included. You need your own copy of the game.
 
 ## Status
 
-- The build splits the game into objects, relinks them with the original SN
-  linker, and both `main.dol` and `vmtext.bin` come out byte-identical.
-- At the last count (the end of a `ninja` build), the Toshi engine
-  (`src/toshi/`) had 100% of its code matching and all of its 109 files linked
-  from source; the game code (`src/game/`) had 99.90%, with 797 of 798 files
-  linked. In all, 15,645 of 17,953 functions match (79.0% of all code, 79.1%
-  fuzzy; 906 of 1,078 files linked). Most of the rest is middleware that stays
-  the original's bytes. One function of the game still differs
-  (`RenderWithSkin`, by 2 of 608 instructions; its file is linked from the
-  original bytes).
-- Units marked `Matching` in `configure.py` are linked from source, with their
-  data; every other unit is still linked from the original bytes. Functions
-  count as matching only in objdiff's strict mode (every call and data target
+- Both `main.dol` and `vmtext.bin` rebuild byte-identical to the retail disc
+  using the original SN Systems ProDG compiler and linker.
+- **Toshi engine (`src/toshi/`):** 100% matched (1,814 / 1,814 functions), all
+  109 files linked from source.
+- **Game code (`src/game/`):** 99.90% matched (13,831 / 13,832 functions), 797
+  of 798 files linked from source. Only one function remains non-matching
+  (`AModelLighting::RenderWithSkin` in `src/game/ASkinRender.cpp`, differing by
+  2 of 608 instructions; its file still links from the original bytes).
+- **Overall binary:** 15,645 of 17,953 functions match (79.0% of all code,
+  79.1% fuzzy; 906 of 1,078 files linked). The remainder is out-of-scope
+  middleware and libraries (Nintendo SDK, `libsn`, FMOD, Bink, OPCODE/Ice) that
+  stay linked from the original bytes.
+- Units marked `Matching` in `configure.py` link from compiled source along
+  with their data; all other units link from the original bytes. Functions
+  count as matching only in `objdiff`'s strict mode (every call and data target
   checked).
 - `ninja` prints the current numbers at the end of every build, and
   `build/GNOE78/progress.html` shows them per function.
 - The disc has no symbol map. 15,491 of the 15,646 game and engine functions
-  have a name by now, and so do 1,893 of 1,917 classes, about nine in ten
-  class variables and nearly all globals. Names shared with other Toshi decompilations are the
-  engine's own; the others describe what the code does, in our words.
-- Scope: the game and its Toshi engine. Nintendo's SDK and the middleware
-  (FMOD, Bink, SN's libsn) stay as original bytes unless the game code needs them.
+  are named, along with 1,893 of 1,917 classes, about nine in ten class
+  variables, and nearly all globals. Names shared with other Toshi
+  decompilations or recovered from strings are Blue Tongue's own; the rest
+  describe what the code does.
 
 ## The unusual part: vmtext.bin
 
@@ -123,11 +124,12 @@ frames. It needs `dolphin-emu-nogui` on `PATH`.
   compiler, `docs/prodg_notes.md` for ProDG codegen rules, `docs/toshi_engine.md`
   for Toshi conventions, and `docs/unit_notes.md` for per-unit findings).
 
-### Choosing the next function
+### Backlog & tooling
 
-Only `RenderWithSkin` is left here; this is how the work was picked, and how
-it works for another ProDG game. After `ninja`, group near misses by likely compiler issue and inspect the
-latest attempts before starting a search.
+Only `AModelLighting::RenderWithSkin` remains open in this project (see
+[`docs/units/game/ASkinRender.md`](docs/units/game/ASkinRender.md)); the
+backlog and search helpers below are kept for working on it or reusing on other
+ProDG GameCube decompilations:
 
 ```sh
 tools/backlog.py --refresh --group C --by-blocker -n 2
@@ -135,26 +137,19 @@ tools/backlog.py --blocker registers --history --max-failures 1
 tools/permute_batch.py --blocker registers --max-failures 1 --top 5 --dry-run
 ```
 
-The groups use clues in the attempts log. A retry with no diagnosis can
-inherit an earlier clue back to the last recorded improvement. `--history`
-shows that earlier note when used. Groups are ordered by bytes, with
-unclassified and parked work listed separately. `--max-failures` limits
-consecutive `nochange` or `rejected` attempts for C, D and E. The default
-backlog ranking is unchanged.
+`backlog.py` groups open functions by likely compiler blocker using clues from
+`config/GNOE78/attempts.tsv`, and `permute_batch.py` runs short automated
+searches across the selected candidates (remove `--dry-run` to run; pass
+`--patience` or `-s` to adjust timeouts). Always review candidate source and
+confirm `tools/fncmp.py` reports `VERIFIED` before accepting a match.
 
-Remove `--dry-run` to run the selected batch. The batch stops each search
-after 15 seconds without a lower score, up to 45 seconds total. A single
-`tools/permute.py run` uses 45 and 600 seconds respectively. Set
-`--patience` to change the stall timeout or use `--patience 0` to disable
-it. `-s` sets the total search limit. Review the source of any candidate
-and check for `fncmp`'s `VERIFIED` before accepting a match.
+To inspect or refresh cached comparison snapshots, run
+`tools/fncmp_snapshot.py --stale --dry-run` (or omit the flags for a full
+refresh). To run the tooling unit tests:
 
-The first refresh creates dependency records beside the snapshots in
-`build/GNOE78/fncmp/`. Subsequent refreshes check file contents, template
-ownership and the symbol lookups used by each comparison. Run
-`tools/fncmp_snapshot.py --stale --dry-run` to preview a refresh or
-`tools/fncmp_snapshot.py` to force a full one. Run the workflow tests with
-`python3 -m unittest discover -s tools/tests`.
+```sh
+python3 -m unittest discover -s tools/tests
+```
 
 ## Credits & Thanks
 

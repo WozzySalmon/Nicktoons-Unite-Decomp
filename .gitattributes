@@ -11,3 +11,9 @@
 
 # decomp-toolkit writes files with LF
 config/**/*.txt  text eol=lf
+
+# GitHub Linguist: treat project headers as C++ and exclude tooling/docs from the language bar
+include/**/*.h   linguist-language=C++
+tools/**         linguist-detectable=false
+config/**/*.ld   linguist-detectable=false
+docs/**          linguist-documentation=true
