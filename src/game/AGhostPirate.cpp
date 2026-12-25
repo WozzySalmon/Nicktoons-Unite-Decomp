@@ -267,9 +267,9 @@ void AGhostPirate::UpdateAttachmentsCallback(void *a_pArg)
     static_cast<AGhostPirate *>(a_pArg)->UpdateAttachments();
 }
 
-void AGhostPirate::SetGhostly(TINT a_iUnk)
+void AGhostPirate::SetGhostly(TINT a_iGhostly)
 {
-    if (a_iUnk != 0) {
+    if (a_iGhostly != 0) {
         ANTCharEntity *pChar = this;
 
         pChar->m_iMoveProbeFlags = 0xF;
@@ -383,11 +383,11 @@ void AGhostPirate::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     }
 }
 
-void AGhostPirate::SetStunned(TINT a_iUnk)
+void AGhostPirate::SetStunned(TINT a_iStunned)
 {
     ANTCharEntity *pChar = this;
 
-    if (a_iUnk != 0) {
+    if (a_iStunned != 0) {
         m_fAttackTime = AGhostPirateData::ms_pSingleton->m_fStunnedAttackTime;
         SetStunEffect(1);
         return;

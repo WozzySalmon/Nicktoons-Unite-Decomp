@@ -41,7 +41,7 @@ public:
     void Unk7F12CE78(AEntityParams *a_pProperties);
     void Unk7F12D230(TFLOAT a_fDeltaTime);
     void Unk7F12D868(TINT a_iUnk);
-    void SetTargetsShielded(TINT a_iUnk);
+    void SetTargetsShielded(TINT a_iTargetsShielded);
     void SetFastCycle(TINT a_iSaved258);
     void Unk7F12DA24();
     void CreateBeamModels();

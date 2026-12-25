@@ -37,11 +37,11 @@ ABobShieldImpact::~ABobShieldImpact()
     }
 }
 
-void ABobShieldImpact::Start(const TVector4 &a_rPosition, TVector4 *a_pUnk, void *a_pAttacker)
+void ABobShieldImpact::Start(const TVector4 &a_rPosition, TVector4 *a_pHitPosition, void *a_pAttacker)
 {
-    AShieldEffect::Start(a_rPosition, a_pUnk, a_pAttacker);
+    AShieldEffect::Start(a_rPosition, a_pHitPosition, a_pAttacker);
     m_iJustStarted = 1;
-    TVector4 vDir = *a_pUnk;
+    TVector4 vDir = *a_pHitPosition;
     vDir.Substract(a_rPosition);
     vDir.Normalise();
     vDir.w = 1.0f;

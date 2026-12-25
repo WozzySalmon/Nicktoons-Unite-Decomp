@@ -20,9 +20,9 @@ ACrockerShieldEffect::~ACrockerShieldEffect()
 {
 }
 
-void ACrockerShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pAttacker)
+void ACrockerShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pHitPosition, void *a_pAttacker)
 {
-    AShieldEffect::Start(a_rcPosition, a_pUnk, a_pAttacker);
+    AShieldEffect::Start(a_rcPosition, a_pHitPosition, a_pAttacker);
 }
 
 void ACrockerShieldEffect::Update(TFLOAT a_fDeltaTime)

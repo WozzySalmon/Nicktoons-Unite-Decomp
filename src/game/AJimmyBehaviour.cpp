@@ -18,18 +18,18 @@ AJimmyBehaviour::AJimmyBehaviour() {}
 
 AJimmyBehaviour::~AJimmyBehaviour() {}
 
-void AJimmyBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
+void AJimmyBehaviour::OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed)
 {
-    if (a_pFailed != TNULL) {
+    if (a_bFailed != TFALSE) {
         if (a_iSchedule == 2) {
             TFLOAT fMin = 0.1f;
             TFLOAT fMax = 0.25f;
             m_fThinkDelay = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         } else {
-            APlayerBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
+            APlayerBehaviour::OnScheduleFinished(a_iSchedule, a_bFailed);
         }
     }
-    APlayerBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
+    APlayerBehaviour::OnScheduleFinished(a_iSchedule, a_bFailed);
 }
 
 TBOOL AJimmyBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)

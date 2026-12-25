@@ -149,10 +149,10 @@ void APlayerBehaviour::OnScheduleStarted(TINT a_iSchedule)
         ((ANTCharEntity *)m_pOwner)->m_fSpeedBoost = 0.5f;
 }
 
-void APlayerBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
+void APlayerBehaviour::OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed)
 {
     ((ANTCharEntity *)m_pOwner)->m_fSpeedBoost = 0.0f;
-    AAIBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
+    AAIBehaviour::OnScheduleFinished(a_iSchedule, a_bFailed);
 }
 
 TINT APlayerBehaviour::CheckOffScreen()

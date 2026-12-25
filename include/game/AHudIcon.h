@@ -21,7 +21,7 @@ public:
     void SetBackColour(TUINT32 a_uiColour);
     void SetFraction(TINT a_iUnk, TFLOAT a_fUnk);
     void SetIconFadesRunning(TINT a_iRunning);
-    void SetFrontTargetAlpha(TFLOAT a_fUnk);
+    void SetFrontTargetAlpha(TFLOAT a_fFrontTargetAlpha);
     void SetBackTargetAlpha(TFLOAT a_fAlpha);
     void StartIconFades();
 

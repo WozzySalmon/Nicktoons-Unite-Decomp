@@ -166,7 +166,7 @@ void TTextureResourceHAL::RoundToBlocks(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType
     }
 }
 
-void TTextureResourceHAL::Bind(TINT a_iMap, TINT a_ia_ui0)
+void TTextureResourceHAL::Bind(TINT a_iMap, TINT a_ui0)
 {
     GXSetNumTevStages(1);
     GXSetTevSwapMode(0, 0, 0);
@@ -183,7 +183,7 @@ void TTextureResourceHAL::Bind(TINT a_iMap, TINT a_ia_ui0)
     if (m_uiFlags & 0x10) {
         GXLoadTexObj(&m_oTexObj, a_iMap);
         GXLoadTexObj(&m_oTexObj2, 1);
-        SetUpTwoTextureStages(a_ia_ui0);
+        SetUpTwoTextureStages(a_ui0);
         return;
     }
     GXLoadTexObj(&m_oTexObj, a_iMap);

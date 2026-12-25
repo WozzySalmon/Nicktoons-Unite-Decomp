@@ -81,12 +81,12 @@ void APropWaterCrater::ProcessParams(AEntityParams *a_pProperties)
 void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour,
                                    const TCHAR *a_szCreator, const TVector4 &a_rUnk2,
                                    const TCHAR *a_szWaterProp, TINT a_iLevel, TINT a_iInfinite,
-                                   TFLOAT a_fa_f1, TFLOAT a_fa_f2, TFLOAT a_fa_f3)
+                                   TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
 {
     m_fWaterOffset = 0.15f;
     m_pWater = (APropWater *)ANTEntityManager::ms_pSingleton->CreateEntity(&APropWater::ms_oClass);
 
-    m_pWater->Create(TVector4(a_rUnk1), TVector4(a_rUnk2), a_szWaterProp, a_iLevel, a_fa_f1, a_iInfinite, a_fa_f2, a_fa_f3);
+    m_pWater->Create(TVector4(a_rUnk1), TVector4(a_rUnk2), a_szWaterProp, a_iLevel, a_f1, a_iInfinite, a_f2, a_f3);
 
     TString8 strCreator((T2Allocator *)TNULL);
     strCreator = a_szCreator;

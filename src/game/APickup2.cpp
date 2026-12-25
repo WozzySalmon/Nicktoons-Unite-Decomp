@@ -271,9 +271,9 @@ void APickup2::OnTouched(TObject &a_rObject, TVector4 *a_pPosition, TVector4 *a_
     }
 }
 
-void APickup2::SetPickupCue(TINT a_iUnk)
+void APickup2::SetPickupCue(TINT a_iPickupCue)
 {
-    if (a_iUnk == 1)
+    if (a_iPickupCue == 1)
         m_uiCue = 2;
 }
 

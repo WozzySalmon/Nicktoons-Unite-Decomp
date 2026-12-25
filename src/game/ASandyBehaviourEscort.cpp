@@ -131,7 +131,7 @@ void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iMessage, c
     }
 }
 
-void ASandyBehaviourEscort::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed) {}
+void ASandyBehaviourEscort::OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed) {}
 
 TBOOL ASandyBehaviourEscort::GetEscortGoal(TVector4 &a_rOut)
 {

@@ -42,7 +42,7 @@ public:
     void SetSecondText(const TWCHAR *a_wszText);
     // Unless a_iUnk is 1, takes two pictures out and disables the two
     // AGUISpinEntry entries.
-    void SetUsed(TINT a_iUnk);
+    void SetUsed(TINT a_iUsed);
     // Grows and shrinks the entry between the huddata's limits.
     void UpdatePulse(TFLOAT a_fDeltaTime);
     // Stops the pulse at the normal size.

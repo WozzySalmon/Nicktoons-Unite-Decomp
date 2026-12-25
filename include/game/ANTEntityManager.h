@@ -52,7 +52,7 @@ public:
     void RemoveEntity(ANTWorldEntity *a_pEntity);
     TBOOL HasEntityOfClass(TClass *a_pClass);
     void Update(TFLOAT a_fDeltaTime);
-    void SetAllTimeStamps(TUINT a_uiUnk);
+    void SetAllTimeStamps(TUINT a_uiAllTimeStamps);
     void LoadEntities(const TString8 &a_rName);
     void LinkTargets();
     void UpdateVisibility(void *a_pPlanes, TINT a_iCount);

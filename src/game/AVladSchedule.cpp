@@ -96,7 +96,7 @@ void AVladSchedule::OnTaskFailed(TINT a_iTask)
     AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
-void AVladSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void AVladSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
     if (a_iTask == 0x10) {
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
@@ -107,7 +107,7 @@ void AVladSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
                   ? &s_strL4CS2.m_oString.GetPtr()->m_oString : &TPString8::ms_sEmpty),
             1));
     } else {
-        AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
+        AEnemySchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
     }
 }
 

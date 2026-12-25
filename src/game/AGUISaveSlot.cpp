@@ -384,9 +384,9 @@ void AGUISaveSlot::SetSecondText(const TWCHAR *a_wszText)
                             fHeight * AHudData::ms_pSingleton->m_pSaveSlots->m_fSecondTextScale);
 }
 
-void AGUISaveSlot::SetUsed(TINT a_iUnk)
+void AGUISaveSlot::SetUsed(TINT a_iUsed)
 {
-    if (a_iUnk != 1) {
+    if (a_iUsed != 1) {
         m_pIcon->RemoveFromParent();
         m_pRightBottom->RemoveFromParent();
         m_pLeftEntry->SetEnabled(TFALSE);

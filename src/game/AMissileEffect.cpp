@@ -13,12 +13,12 @@
 #include "game/AParticleEmitter.h"
 #include "game/AParticle.h"
 
-AMissileEffect::AMissileEffect(void *a_pEntity, TINT a_iUnk2, void *a_pUnk1, void *a_pUnk2, TINT a_iUnk3,
+AMissileEffect::AMissileEffect(void *a_pEntity, TINT a_iAttack, void *a_pUnk1, void *a_pUnk2, TINT a_iUnk3,
                            TFLOAT a_fUnk)
     : m_oShot(a_iUnk3, *(const TPString8 *)a_pUnk2, a_fUnk)
 {
     m_pOwnerA0 = a_pEntity;
-    m_iAttack = a_iUnk2;
+    m_iAttack = a_iAttack;
     m_strEffect = *(const TPString8 *)a_pUnk1;
     m_pEffectAC = TNULL;
 }
@@ -39,9 +39,9 @@ void AMissileEffect::StartShot(const TVector4 &a_rPos, TINT a_iPhase, TFLOAT a_f
     }
 }
 
-void AMissileEffect::StartRibbon(const TVector4 &a_rVec, TFLOAT a_fScale, TINT a_iUnk1, TINT a_iPhase)
+void AMissileEffect::StartRibbon(const TVector4 &a_rVec, TFLOAT a_fScale, TINT a_iAttack, TINT a_iPhase)
 {
-    m_iAttack = a_iUnk1;
+    m_iAttack = a_iAttack;
     m_pEffectAC = AParticleManager::ms_pSingleton->StartEffect(
         m_strEffect, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffectAC) {

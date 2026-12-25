@@ -144,7 +144,7 @@ void AGhostPirateSchedule::OnTaskFailed(TINT a_iTask)
     }
 }
 
-void AGhostPirateSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void AGhostPirateSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
     switch (a_iTask) {
     case 0x57:
@@ -160,7 +160,7 @@ void AGhostPirateSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
         ((AGhostPirate *)((TUINT8 *)m_pOwner - 0x10))->SetStunned(0);
         break;
     }
-    AGhostSchedule::OnTaskFinished(a_iTask, a_bStartNext);
+    AGhostSchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
 }
 
 TFLOAT AGhostPirateSchedule::GetAttackWaitTime()

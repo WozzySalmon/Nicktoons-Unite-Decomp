@@ -397,9 +397,9 @@ void AGoddardISD::PossessedAttack()
     SetState(0x4B, -1.0f);
 }
 
-void AGoddardISD::PossessedChargeAttack(TINT a_iPressed)
+void AGoddardISD::PossessedChargeAttack(TINT a_iReleased)
 {
-    if (a_iPressed == 1) {
+    if (a_iReleased == 1) {
         ANTCharEntity *pEntity = this;
         if (pEntity->m_pAnimatable->m_oAnimations.FindRef(pEntity->m_pAnimatable->m_oAnimations.m_llAnimRefs, s_strGoddardBeam.m_oString) != 0)
             pEntity->m_pAnimatable->KillAllAnimations();

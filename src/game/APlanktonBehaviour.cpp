@@ -140,11 +140,11 @@ AAIEnemyNode *APlanktonBehaviour::ChooseEnemy()
     return (AAIEnemyNode *)FindBestEnemy();
 }
 
-TBOOL APlanktonBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
+TBOOL APlanktonBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iWeapon)
 {
-    if (a_iUnk == -1)
-        a_iUnk = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
-    if (a_iUnk == 0x1C) {
+    if (a_iWeapon == -1)
+        a_iWeapon = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
+    if (a_iWeapon == 0x1C) {
         *a_pf1 = 0.0f;
         *a_pf2 = 3.5f;
         *a_pf3 = 1.0f;

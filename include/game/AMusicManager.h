@@ -91,7 +91,7 @@ public:
     // TTRUE while a sound is playing.
     TBOOL IsPlaying();
     void SetPaused(TINT a_iPause);
-    void PlayStreamed(TINT a_iTrack, TINT a_ia_i1, TINT a_ia_i2);
+    void PlayStreamed(TINT a_iTrack, TINT a_i1, TINT a_i2);
 
     // TTRUE while the list at 0x24 holds something or 0x1C is set; the
     // front end updates the manager until it is not.

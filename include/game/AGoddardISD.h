@@ -23,7 +23,7 @@ public:
     virtual void OnDeath(); // slot 46
     virtual TINT CanBeFrozen(); // slot 56
     virtual void PossessedAttack(); // slot 113
-    virtual void PossessedChargeAttack(TINT a_iPressed); // slot 114
+    virtual void PossessedChargeAttack(TINT a_iReleased); // slot 114
     virtual TFLOAT GetChargeTime(); // slot 115
     virtual void StartHitCooldown(); // slot 121
     virtual void PlayStateAnimation(TINT a_iState); // slot 133

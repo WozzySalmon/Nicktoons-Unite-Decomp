@@ -316,7 +316,7 @@ void APickupSphere::SetRippleFade(TFLOAT a_fAlpha)
     m_oGroundParticle.SetAlpha(a_fAlpha);
 }
 
-void APickupSphere::SetMeshFade(TFLOAT a_fUnk)
+void APickupSphere::SetMeshFade(TFLOAT a_fMeshFade)
 {
-    m_oStaticMesh.m_fOpacity = a_fUnk;
+    m_oStaticMesh.m_fOpacity = a_fMeshFade;
 }

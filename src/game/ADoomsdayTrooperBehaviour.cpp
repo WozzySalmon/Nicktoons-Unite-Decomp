@@ -208,9 +208,9 @@ ADoomsdayTrooperBehaviour::TUnkAttackId ADoomsdayTrooperBehaviour::ChooseAttack(
     return (TUnkAttackId)iResult;
 }
 
-TBOOL ADoomsdayTrooperBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
+TBOOL ADoomsdayTrooperBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iWeapon)
 {
-    TINT iState = a_iUnk;
+    TINT iState = a_iWeapon;
     if (iState == -1)
         iState = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
     switch (iState) {
@@ -234,10 +234,10 @@ TBOOL ADoomsdayTrooperBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2,
     }
 }
 
-void ADoomsdayTrooperBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
+void ADoomsdayTrooperBehaviour::OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed)
 {
-    if (a_iSchedule == 0x19 && a_pFailed == (void *)1) {
-        m_iLastAttack = (TINT)a_pFailed;
+    if (a_iSchedule == 0x19 && a_bFailed == 1) {
+        m_iLastAttack = a_bFailed;
         m_fThinkDelay = 1.0f;
     }
 }

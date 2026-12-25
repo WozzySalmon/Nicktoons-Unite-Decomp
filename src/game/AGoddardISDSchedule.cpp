@@ -94,7 +94,7 @@ void AGoddardISDSchedule::OnTaskFailed(TINT a_iTask)
     AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
-void AGoddardISDSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void AGoddardISDSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
     switch (a_iTask) {
     case 0x73: {
@@ -110,7 +110,7 @@ void AGoddardISDSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
         break;
     }
     }
-    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
 }
 
 TFLOAT AGoddardISDSchedule::GetAttackWaitTime()

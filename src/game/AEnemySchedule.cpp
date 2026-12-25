@@ -82,10 +82,10 @@ extern const TINT s_aiAEnemyScheduleSpawnInterrupts[1] = {0x10};
 
 void AEnemySchedule::DeinitialiseClass() {}
 
-void AEnemySchedule::SetKnockbackInterrupts(const void *a_pUnk)
+void AEnemySchedule::SetKnockbackInterrupts(const void *a_pInterrupts)
 {
     for (TINT i = 0xD; i <= 0x17; i++)
-        AppendCustomInterruptToSchedule(i, (const TINT *)a_pUnk, 1);
+        AppendCustomInterruptToSchedule(i, (const TINT *)a_pInterrupts, 1);
 }
 
 void AEnemySchedule::ResetComponent()
@@ -406,7 +406,7 @@ void AEnemySchedule::OnTaskFailed(TINT a_iTask)
     static_cast<AEnemy &>(rOwner).StopHitAnimation();
     if (GetEnemy()->m_oEnemyFlags2.IsSet(3)) {
         m_iRunning = 0;
-        m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), (void *)TTRUE);
+        m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), TTRUE);
     } else {
         AAISchedule::OnTaskFailed(a_iTask);
     }
@@ -423,7 +423,7 @@ static inline void ClearAttack(AEnemy *a_pEnemy)
     a_pEnemy->m_iKnockbackKind = 0;
 }
 
-void AEnemySchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void AEnemySchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
     // Four case groups with the same code (the original's switch tree keeps
     // them apart; the compiler merges the copies).
@@ -455,7 +455,7 @@ void AEnemySchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
         m_pNavigator->Stop(1);
         break;
     }
-    AAISchedule::OnTaskFinished(a_iTask, a_bStartNext);
+    AAISchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
 }
 
 TBOOL AEnemySchedule::StartKnockbackTask()

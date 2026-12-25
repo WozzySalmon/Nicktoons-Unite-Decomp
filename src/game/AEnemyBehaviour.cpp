@@ -228,11 +228,11 @@ void AEnemyBehaviour::OnScheduleStarted(TINT a_iSchedule)
     m_aTasks[m_iNumTasks - 1].m_iState = 0;
 }
 
-void AEnemyBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
+void AEnemyBehaviour::OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed)
 {
     if (m_aTasks[m_iNumTasks - 1].m_iId == a_iSchedule)
-        m_aTasks[m_iNumTasks - 1].m_iState = (a_pFailed == TNULL) ? 1 : 2;
-    AAIBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
+        m_aTasks[m_iNumTasks - 1].m_iState = (a_bFailed == TFALSE) ? 1 : 2;
+    AAIBehaviour::OnScheduleFinished(a_iSchedule, a_bFailed);
 }
 
 void AEnemyBehaviour::ResetTaskHistory()
@@ -403,7 +403,7 @@ TBOOL AEnemyBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
     return GetPreferredRange(a_pf1, a_pf2, &fUnk, iKind);
 }
 
-TBOOL AEnemyBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
+TBOOL AEnemyBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iWeapon)
 {
     *a_pf1 = 0.0f;
     *a_pf3 = 0.15f;
@@ -484,10 +484,10 @@ TBOOL AEnemyBehaviour::FindPointAroundTarget(TVector4 *a_pOut, TFLOAT a_fPreferr
     return TFALSE;
 }
 
-TBOOL AEnemyBehaviour::IsPointUsable(ANTWorldEntity *a_pTarget, TVector4 *a_pPoint, const TVector4 *a_pUnk)
+TBOOL AEnemyBehaviour::IsPointUsable(ANTWorldEntity *a_pTarget, TVector4 *a_pPoint, const TVector4 *a_pHalfSize)
 {
-    TFLOAT fDist = a_pUnk->y * 4.0f + (g_fProbeSkin + g_fProbeSkin);
-    TFLOAT fDown = a_pUnk->y + a_pUnk->y;
+    TFLOAT fDist = a_pHalfSize->y * 4.0f + (g_fProbeSkin + g_fProbeSkin);
+    TFLOAT fDown = a_pHalfSize->y + a_pHalfSize->y;
     TVector4 vStart = *a_pPoint;
     vStart.y -= fDown;
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vStart, TVector4::VEC_POSY, fDist,

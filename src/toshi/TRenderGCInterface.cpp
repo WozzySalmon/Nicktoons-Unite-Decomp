@@ -133,21 +133,21 @@ void TRenderGCInterface::ConnectDefaultViewportHandlers(void *a_pViewport)
     TRenderInterface::ConnectDefaultViewportHandlers(a_pViewport);
 }
 
-TModel *TRenderGCInterface::CreateModel(const TCHAR *a_szName, TINT a_iUnk)
+TModel *TRenderGCInterface::CreateModel(const TCHAR *a_szName, TINT a_iLoad)
 {
     TModelHAL *p = new TModelHAL();
-    if (p != TNULL && p->Create(a_szName, a_iUnk) == 0) {
+    if (p != TNULL && p->Create(a_szName, a_iLoad) == 0) {
         p->Delete();
         return TNULL;
     }
     return p;
 }
 
-TModel *TRenderGCInterface::CreateModel2(void *a_pUnk, TINT a_iUnk)
+TModel *TRenderGCInterface::CreateModel2(void *a_pTMD, TINT a_iLoad)
 {
     TModelHAL *p = new TModelHAL();
     TModelHAL *pResult = p;
-    if (p->Create((TTMD *)a_pUnk, a_iUnk) == 0) {
+    if (p->Create((TTMD *)a_pTMD, a_iLoad) == 0) {
         p->Delete();
         pResult = TNULL;
     }

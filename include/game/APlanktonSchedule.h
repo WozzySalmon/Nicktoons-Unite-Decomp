@@ -13,7 +13,7 @@ public:
     APlanktonSchedule();
 
     virtual void *GetScheduleData(TINT a_iSchedule); // slot 11
-    virtual void OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext); // slot 15
+    virtual void OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule); // slot 15
     virtual TBOOL StartTask(TINT a_iTask); // slot 16
     // Slot 17: the original's function reads a float in f1, which the
     // shared AEnemySchedule.h declaration does not have; see notes.md.

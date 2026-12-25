@@ -22,11 +22,11 @@ ATimmyShieldGlow::~ATimmyShieldGlow()
     ClearSparks();
 }
 
-void ATimmyShieldGlow::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pAttacker)
+void ATimmyShieldGlow::Start(const TVector4 &a_rcPosition, TVector4 *a_pHitPosition, void *a_pAttacker)
 {
-    AShieldEffect::Start(a_rcPosition, a_pUnk, a_pAttacker);
+    AShieldEffect::Start(a_rcPosition, a_pHitPosition, a_pAttacker);
     m_fTimeLeft = 3.0f;
-    m_vSparkDirection = *a_pUnk - a_rcPosition;
+    m_vSparkDirection = *a_pHitPosition - a_rcPosition;
     m_vSparkDirection.Normalise();
     m_vSparkDirection.w = 1.0f;
     m_fSparkTime = 0.0f;

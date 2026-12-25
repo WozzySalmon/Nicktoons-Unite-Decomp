@@ -127,8 +127,8 @@ public:
     virtual TUnk7F2B0E04 *CreateUnknown(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) = 0;
     // Three ways to make a model (0xE8, 0xF0, 0xF8): from a name, from
     // loaded data and from a TRB file.
-    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk) = 0;
-    virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk) = 0;
+    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iLoad) = 0;
+    virtual TModel *CreateModel2(void *a_pTMD, TINT a_iLoad) = 0;
     virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iLoad) = 0;
 #ifdef TRENDERINTERFACE_DEFINE_INLINES
     virtual void OnInitializationFailureDevice() {}

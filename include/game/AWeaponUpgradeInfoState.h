@@ -27,7 +27,7 @@ public:
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     virtual TINT GetAnswer();
 
-    void SetAnswer(TINT a_iUnk);
+    void SetAnswer(TINT a_iAnswer);
     void OpenSaveState();
 
     TINT m_iPanelAnswer;           // 0x50: 13

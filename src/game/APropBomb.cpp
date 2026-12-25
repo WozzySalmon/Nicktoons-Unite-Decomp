@@ -498,9 +498,9 @@ void APropBomb::HitEntitiesInBlast()
     }
 }
 
-void APropBomb::SetCollisionEnabled(TINT a_iUnk)
+void APropBomb::SetCollisionEnabled(TINT a_iEnabled)
 {
-    if (a_iUnk == 1) {
+    if (a_iEnabled == 1) {
         m_pCollision->m_iFlags = ADefaultCollisionFlags::ms_iFlags & ~0x10;
     } else {
         m_pCollision->m_iFlags = 0;

@@ -52,13 +52,13 @@ public:
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual void SetHumanControlled(TINT a_iControlled = 0); // slot 145
-    virtual void OnActionButton(TINT a_iPressed); // slot 148
+    virtual void OnActionButton(TINT a_iReleased); // slot 148
     virtual void UpdateAttackButton(TINT); // slot 149
     virtual TINT OnShieldButton(TINT a_iOn, TINT a_iRetry); // slot 150
-    virtual void OnCommandButton(TINT a_iPressed); // slot 151
+    virtual void OnCommandButton(TINT a_iReleased); // slot 151
     virtual TBOOL CanSwitchWeapon(); // slot 155
     virtual void OnJumpPressed(); // slot 156
-    virtual void OnJumpButton(TINT a_iPressed); // slot 157
+    virtual void OnJumpButton(TINT a_iReleased); // slot 157
     virtual TFLOAT GetEffectHeight(); // slot 158
     virtual void OnKilledEnemy(); // slot 159
     virtual void Attack(TINT); // slot 162

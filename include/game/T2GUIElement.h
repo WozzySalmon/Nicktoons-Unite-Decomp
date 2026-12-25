@@ -238,7 +238,7 @@ class T2GUI {
 public:
     A2GUIRenderer *m_pRenderer;   // 0x0
     T2GUIElement *m_pRootElement; // 0x4
-    void SetRenderer(A2GUIRenderer *a_pUnk) __asm__("fn_7F2BA828");
+    void SetRenderer(A2GUIRenderer *a_pRenderer) __asm__("fn_7F2BA828");
     A2GUIRenderer *GetRenderer() __asm__("fn_7F2BA830");
     // Push and pop the element's transform (fn_7F2BA8DC, fn_7F2BAA34): the
     // second and third are where the element sits in its parent and its own

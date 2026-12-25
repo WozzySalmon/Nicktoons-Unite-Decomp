@@ -261,7 +261,7 @@ void AJackFenton::PossessedAttack()
     }
 }
 
-void AJackFenton::PossessedChargeAttack(TINT a_iPressed)
+void AJackFenton::PossessedChargeAttack(TINT a_iReleased)
 {
     PossessedAttack();
 }

@@ -30,8 +30,8 @@ public:
     virtual TINT GetShotCost(TBOOL a_bUnk1, TBOOL a_bUnk2);
 
     AModelInstance *GetModel();
-    TINT HitEntitiesInFront(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk, TFLOAT a_fDotLimit);
-    void Rumble(TINT a_ia_i1, TINT a_ia_i2, TINT a_ia_i3);
+    TINT HitEntitiesInFront(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iMessage, TFLOAT a_fDotLimit);
+    void Rumble(TINT a_i1, TINT a_i2, TINT a_i3);
 
     TRef<AModelInstance> m_pWeaponModel; // 0x4: a counted model
     ANTWorldEntity *m_pEntity; // 0x8: the entity holding the weapon (AWeapon::GetShotCost checks for an APlayerEntity)

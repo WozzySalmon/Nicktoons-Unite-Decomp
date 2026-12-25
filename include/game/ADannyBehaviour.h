@@ -14,7 +14,7 @@ public:
     ADannyBehaviour();
     virtual ~ADannyBehaviour();
 
-    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed); // slot 12
     virtual T2GenericDList::Node *FindBestEnemy(); // slot 22
     virtual TBOOL GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
 };

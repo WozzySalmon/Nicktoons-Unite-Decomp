@@ -207,9 +207,9 @@ TINT APropPrism::IsVisible()
     return 1;
 }
 
-void APropPrism::SetHumSound(TINT a_iUnk)
+void APropPrism::SetHumSound(TINT a_iOn)
 {
-    if (a_iUnk == 1) {
+    if (a_iOn == 1) {
         if (m_iSound == -1)
             m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(0x273, m_vTranslation.AsVector3(), -1.0f);
     } else if (m_iSound != -1) {

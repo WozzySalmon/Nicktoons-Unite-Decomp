@@ -53,14 +53,14 @@ void AMiniFleabotSchedule::OnTaskFailed(TINT a_iTask)
     AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
-void AMiniFleabotSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void AMiniFleabotSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
     if (a_iTask == 0x10) {
         TUINT8 *pBytes = (TUINT8 *)m_pOwner - 0x10;
         ((AEnemy *)pBytes)->NotifyRemoved();
         return;
     }
-    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
 }
 
 TBOOL AMiniFleabotSchedule::StartTask(TINT a_iTask)

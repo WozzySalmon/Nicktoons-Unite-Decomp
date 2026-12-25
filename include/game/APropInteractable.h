@@ -101,11 +101,11 @@ public:
     virtual TINT CanBePickedUp(); // slot 88 (AInteractionMarkers tests the result)
     virtual TBOOL IsPickupHitAttack(TINT a_iAttack); // slot 89
     virtual TBOOL IsShakable(); // slot 90, inline
-    virtual void SetHurtsOnTouch(EOnOff a_eUnk); // slot 91, inline
-    virtual void SetShielded(EOnOff a_eUnk); // slot 92, inline
+    virtual void SetHurtsOnTouch(EOnOff a_eHurtsOnTouch); // slot 91, inline
+    virtual void SetShielded(EOnOff a_eShielded); // slot 92, inline
     virtual AGhost *GetGhost(); // slot 93, inline: m_iGhost
     virtual TBOOL SetGhost(AGhost *a_pGhost); // slot 94: sets m_iGhost if it's 0
-    virtual void SetFreezeable(EOnOff a_eUnk); // slot 95, inline
+    virtual void SetFreezeable(EOnOff a_eFreezeable); // slot 95, inline
     // Tells the entities in the splash radius (m_fSplashDamageRadius) that it hit them.
     virtual void ApplySplashDamage(); // slot 96
     virtual TINT GetSplashDamage(); // slot 97, inline

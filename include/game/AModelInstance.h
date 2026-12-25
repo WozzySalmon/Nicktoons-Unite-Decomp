@@ -80,7 +80,7 @@ public:
     // Marks its skin materials (AModelInstance::EnableMultiTexture reads no arguments but this).
     void EnableMultiTexture();
     void SetUpOpacity(TFLOAT a_fOpacity);
-    void SetObjectOpacity(TFLOAT a_fUnk);
+    void SetObjectOpacity(TFLOAT a_fObjectOpacity);
     void SetPhase1();
     void SetBlendModeOpaque();
     void ScaleBoundingRadius(TFLOAT a_fScale);
@@ -120,7 +120,7 @@ public:
     // Sets the model cache's 0x48 flag.
     void MarkModelUsed();
     // AModelInstance::BlendToState(a_iState, a_fTime) writes four fields at 0xA8..0xB4.
-    void SetCulled(TINT a_iUnk);
+    void SetCulled(TINT a_iCulled);
     void RunCallback();
     void BlendToState(TINT a_iState, TFLOAT a_fTime);
     void SetUVMode1();
@@ -152,7 +152,7 @@ public:
     // APropPrismMain's constructor and slot 34 call these three on its
     // two models; their arguments and return types come from those calls.
     void SetUVWrap(TINT a_iUnk1, TINT a_iUVWrap);
-    void SetFXMaterialFlag(TINT a_iUnk);
+    void SetFXMaterialFlag(TINT a_iFXMaterialFlag);
     // Scales the model's size (called by the two pickup helpers).
     void AddTurn(TFLOAT a_fUnk);
 };

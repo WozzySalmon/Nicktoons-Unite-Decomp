@@ -86,7 +86,7 @@ void AWalkerSchedule::OnTaskFailed(TINT a_iTask)
     AEnemySchedule::OnTaskFailed(iUnk);
 }
 
-void AWalkerSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void AWalkerSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
     AWalkerSchedule *pThis = this;
     pThis->m_fWalkerTaskTime = -1.0f;
@@ -103,14 +103,14 @@ void AWalkerSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
     }
     case 0x7E:
         pThis->m_fWalkerTaskTime = ABossData::ms_pSingleton->m_pTuning->m_fWalkerTaskTime1;
-        AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
+        AEnemySchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
         return;
     case 0x82:
         pThis->m_fWalkerTaskTime = ABossData::ms_pSingleton->m_pTuning->m_fWalkerTaskTime2;
-        AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
+        AEnemySchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
         return;
     }
-    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
 }
 
 TBOOL AWalkerSchedule::StartTask(TINT a_iTask)

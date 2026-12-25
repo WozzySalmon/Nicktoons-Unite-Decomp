@@ -713,9 +713,9 @@ TINT AParticleManager::UpdateEffects()
     return 1;
 }
 
-void AParticleManager::SetLimits(TINT a_iUnk)
+void AParticleManager::SetLimits(TINT a_iLimits)
 {
-    g_iMaxParticleDetail = a_iUnk;
+    g_iMaxParticleDetail = a_iLimits;
     // Summed up from 0 (a plain assignment gives the count another register;
     // the step from 0 leaves no instruction).
     g_iMaxFreeParticleMeshes = 0;

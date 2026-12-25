@@ -44,7 +44,7 @@ public:
     virtual TBOOL CanBeKnockedDown(); // slot 104
     virtual TBOOL CanBeLaunched(); // slot 105
     virtual void PossessedAttack(); // slot 113
-    virtual void PossessedChargeAttack(TINT a_iPressed); // slot 114
+    virtual void PossessedChargeAttack(TINT a_iReleased); // slot 114
     virtual TFLOAT GetChargeTime(); // slot 115
     virtual void PlayStateAnimation(TINT a_iState); // slot 133
     virtual AAIBehaviour *CreateBehaviour(); // slot 134
@@ -84,7 +84,7 @@ public:
     void Unk7F0D0A9C();
     void UpdateCharge(TFLOAT a_fDeltaTime);
     TINT GetStartHealth();
-    void SetShieldUp(TINT a_iUnk);
+    void SetShieldUp(TINT a_iShieldUp);
 
     ADashEffect m_oDashEffect;     // 0x400..0x417: the dash effect
     TINT m_iDashing;             // 0x418

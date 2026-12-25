@@ -53,7 +53,7 @@ public:
     virtual void OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual void SetHumanControlled(TINT a_iControlled = 0); // slot 145
-    virtual void UpdateAttackButton(TINT a_iPressed = 0); // slot 149
+    virtual void UpdateAttackButton(TINT a_iReleased = 0); // slot 149
     virtual TBOOL CanSwitchWeapon(); // slot 155
     virtual TFLOAT GetEffectHeight(); // slot 158
     virtual void OnKilledEnemy(); // slot 159
@@ -67,7 +67,7 @@ public:
     virtual void StopAttack(); // slot 176
     virtual void PlaySpecialSound(); // slot 188
     virtual TBOOL CanUseSpecial(); // slot 192
-    virtual void UseSpecial(TINT a_iPressed); // slot 193
+    virtual void UseSpecial(TINT a_iReleased); // slot 193
     virtual AWeapon * GetCurrentWeapon(); // slot 194
     virtual const TCHAR *GetCharacterName(); // slot 195
     virtual TINT GetNumIdleAnimations(); // slot 196

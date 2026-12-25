@@ -124,12 +124,12 @@ void ANTEntityManager::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void ANTEntityManager::SetAllTimeStamps(TUINT a_uiUnk)
+void ANTEntityManager::SetAllTimeStamps(TUINT a_uiAllTimeStamps)
 {
     T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = m_oEntities.End();
     for (; it != end; it++)
-        it->m_uiQueryStamp = a_uiUnk;
+        it->m_uiQueryStamp = a_uiAllTimeStamps;
 }
 
 // Loads a level's entity file: the detail meshes, section volumes and lights

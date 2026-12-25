@@ -498,11 +498,11 @@ void APopper::PossessedAttack()
     SetState(0x67, -1.0f);
 }
 
-void APopper::PossessedChargeAttack(TINT a_iPressed)
+void APopper::PossessedChargeAttack(TINT a_iReleased)
 {
     // Each branch reads the motor through its own ANTCharEntity pointer, so
     // this + 0x10 is set up before the first motor call in both.
-    if (a_iPressed == 1) {
+    if (a_iReleased == 1) {
         ANTCharEntity *pChar = this;
         pChar->m_oComponents.GetMotor()->SetSteeringEnabled(1);
         SetState(2, -1.0f);

@@ -356,9 +356,9 @@ void AGhost::Die()
     FindComponent<AGhostSchedule>()->StartSchedule(0x38);
 }
 
-void AGhost::SetFloating(TINT a_iUnk)
+void AGhost::SetFloating(TINT a_iFloating)
 {
-    if (a_iUnk) {
+    if (a_iFloating) {
         m_iFloatStep = 0;
         m_oComponents.m_pMotor->StopImmediate();
     } else {
@@ -779,7 +779,7 @@ void AGhost::PossessedAttack()
     TurnTowardsTarget();
 }
 
-void AGhost::PossessedChargeAttack(TINT a_iPressed)
+void AGhost::PossessedChargeAttack(TINT a_iReleased)
 {
     if (m_iGhostState != 3)
         SetGhostState(3);

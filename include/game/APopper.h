@@ -30,7 +30,7 @@ public:
     virtual void LaunchKnockback(TINT a_iType); // slot 103
     virtual TINT CanBeControlled(); // slot 111
     virtual void PossessedAttack(); // slot 113
-    virtual void PossessedChargeAttack(TINT a_iPressed); // slot 114
+    virtual void PossessedChargeAttack(TINT a_iReleased); // slot 114
     virtual TFLOAT GetChargeTime(); // slot 115
     virtual void PlayStateAnimation(TINT a_iState);
     virtual AAIBehaviour *CreateBehaviour(); // slot 134

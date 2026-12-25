@@ -1098,13 +1098,13 @@ void ACrocker::FindStageValves(TINT *a_pCount, ANTWorldEntity **a_pEntities) con
     *a_pCount = 4;
 }
 
-void ACrocker::SetStageValves(TINT a_iUnk)
+void ACrocker::SetStageValves(TINT a_iStageValves)
 {
     ANTWorldEntity *apValves[4];
     TINT iCount;
     FindStageValves(&iCount, apValves);
     for (TINT i = 0; i < iCount; i++)
-        ((APropCrockerValve *)apValves[i])->SetShielded(a_iUnk);
+        ((APropCrockerValve *)apValves[i])->SetShielded(a_iStageValves);
 }
 
 TBOOL ACrocker::HasReachedHeight() const { return m_vAimPoint.y <= m_fTargetHeight; }

@@ -108,7 +108,7 @@ void ACrockerSchedule::OnTaskFailed(TINT a_iTask)
     AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
-void ACrockerSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void ACrockerSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
     if (a_iTask >= 0x9D && a_iTask <= 0x9E)
         m_pOwner->SetState(2, -1.0f);

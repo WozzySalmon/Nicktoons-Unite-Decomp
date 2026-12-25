@@ -81,10 +81,10 @@ void AFriendEntity::SayMaybe(TINT a_iCue, TINT a_iRange)
         m_pHelper->SayMaybe(a_iCue, a_iRange);
 }
 
-void AFriendEntity::SetIdleCue(TINT a_iUnk)
+void AFriendEntity::SetIdleCue(TINT a_iIdleCue)
 {
     if (m_pHelper != TNULL)
-        m_pHelper->m_iIdleCue = a_iUnk;
+        m_pHelper->m_iIdleCue = a_iIdleCue;
 }
 
 void AFriendEntity::SetIdleSound(TINT a_iChance, TFLOAT a_f1, TFLOAT a_f2)

@@ -26,13 +26,13 @@ public:
     virtual ~AGhostBehaviour();
 
     virtual void OnScheduleStarted(TINT a_iSchedule);          // slot 11
-    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed); // slot 12
     virtual void SelectSchedule();                     // slot 14
     virtual TFLOAT GetSightRange();                   // slot 29
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     virtual TBOOL HandleTaskEnd(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed); // slot 34
     virtual void SetSelectedEnemy(AAIEnemyNode *a_pTarget); // slot 40
-    virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
+    virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iWeapon); // slot 60
     virtual TINT GetNumPointsAroundTarget();                     // slot 61
     virtual TFLOAT GetPersonalSpaceFactor();                  // slot 62
     virtual TINT OnHitByAttack(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition); // slot 63

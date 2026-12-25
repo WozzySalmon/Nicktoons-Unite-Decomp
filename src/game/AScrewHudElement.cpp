@@ -138,22 +138,22 @@ void AScrewHudElement::SetTargetAlphas(TFLOAT a_fAlpha)
         m_pWire->m_fTargetAlpha = a_fAlpha;
 }
 
-void AScrewHudElement::SetAlphaSpeeds(TFLOAT a_fUnk)
+void AScrewHudElement::SetAlphaSpeeds(TFLOAT a_fAlphaSpeeds)
 {
     for (TINT i = 0; i < 6; i++) {
         if (m_apScrews[i] != TNULL)
-            m_apScrews[i]->m_fAlphaSpeed = a_fUnk;
+            m_apScrews[i]->m_fAlphaSpeed = a_fAlphaSpeeds;
     }
     if (m_pWire != TNULL)
-        m_pWire->m_fAlphaSpeed = a_fUnk;
+        m_pWire->m_fAlphaSpeed = a_fAlphaSpeeds;
 }
 
-void AScrewHudElement::SetAlphaDelays(TFLOAT a_fUnk)
+void AScrewHudElement::SetAlphaDelays(TFLOAT a_fAlphaDelays)
 {
     for (TINT i = 0; i < 6; i++) {
         if (m_apScrews[i] != TNULL)
-            m_apScrews[i]->m_fAlphaDelay = a_fUnk;
+            m_apScrews[i]->m_fAlphaDelay = a_fAlphaDelays;
     }
     if (m_pWire != TNULL)
-        m_pWire->m_fAlphaDelay = a_fUnk;
+        m_pWire->m_fAlphaDelay = a_fAlphaDelays;
 }

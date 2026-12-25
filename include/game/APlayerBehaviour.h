@@ -26,7 +26,7 @@ public:
     virtual void ResetComponent(); // slot 8
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
     virtual void OnScheduleStarted(TINT a_iSchedule); // slot 11
-    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed); // slot 12
     virtual void SelectSchedule(); // slot 14
     virtual TVector4 GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance); // slot 20
     virtual TINT IsTargetValid(ANTCharEntity *a_pEntity); // slot 27

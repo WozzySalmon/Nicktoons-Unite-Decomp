@@ -139,7 +139,7 @@ void APlayerSchedule::OnTaskFailed(TINT a_iTask)
     AAISchedule::OnTaskFailed(a_iTask);
 }
 
-void APlayerSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void APlayerSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
     switch (a_iTask) {
     case 0x12:
@@ -156,7 +156,7 @@ void APlayerSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
         (static_cast<APlayerEntity *>(m_pOwner))->OnShieldButton(1, 0);
         break;
     }
-    AAISchedule::OnTaskFinished(a_iTask, a_bStartNext);
+    AAISchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
 }
 
 TBOOL APlayerSchedule::IsEnemyInRange()

@@ -15,7 +15,7 @@ public:
     AJimmyBehaviour();
     virtual ~AJimmyBehaviour();
 
-    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed); // slot 12
     virtual TBOOL GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     virtual TBOOL HandleTaskEnd(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed); // slot 34

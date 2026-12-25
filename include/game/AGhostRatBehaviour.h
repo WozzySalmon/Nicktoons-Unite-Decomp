@@ -15,7 +15,7 @@ public:
     AGhostRatBehaviour();
     virtual ~AGhostRatBehaviour();
 
-    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed); // slot 12
     virtual void SelectSchedule(); // slot 14
 
     // Stand-in for a function the original linker removed: its -1.0f is

@@ -22,7 +22,7 @@ public:
     virtual ~ADoomsdayTrooperBehaviour();
 
     virtual void SelectSchedule(); // slot 14
-    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed); // slot 12
     // Stripped from the game; only its -1.0f is left at the end of the
     // unit's float constants.
     static TFLOAT UnkStripped() TSTRIPPED;
@@ -30,7 +30,7 @@ public:
     virtual TBOOL NeedsNewEnemy(); // slot 39
     virtual void SetSelectedEnemy(AAIEnemyNode *a_pTarget); // slot 40
     virtual AAIEnemyNode *ChooseEnemy(); // slot 41
-    virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
+    virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iWeapon); // slot 60
     virtual TINT OnHitByAttack(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition); // slot 63
     virtual TINT OnAttackedByPlayer(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition); // slot 65
     virtual TBOOL OnHitFromPosition(void *a_pSender, TINT a_iAttack, const TVector4 *a_pPosition); // slot 66

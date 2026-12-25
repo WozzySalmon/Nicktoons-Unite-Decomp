@@ -43,7 +43,7 @@ public:
     void SetHudElement(ASandyHudBar *a_pHudElement);
     void ShowHudElement(TINT a_iShow);
     void SayMaybe(TINT a_iCue, TINT a_iRange);
-    void SetIdleCue(TINT a_iUnk);
+    void SetIdleCue(TINT a_iIdleCue);
     void SetIdleSound(TINT a_iChance, TFLOAT a_f1, TFLOAT a_f2);
 
     ASandyHudBar *m_pHudElement;  // 0x2E0

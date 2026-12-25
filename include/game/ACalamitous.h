@@ -96,7 +96,7 @@ public:
     static void TiltDirection(TVector4 &a_rDir, TFLOAT a_fAngle);
     void PlayCharacterSound(TINT a_iUnk, const TVector3 *a_pPosition);
     ACalamitousTurret *GetTurret(TINT a_iUnk);
-    void SetMarkersFlag(TINT a_iUnk);
+    void SetMarkersFlag(TINT a_iMarkersFlag);
 
     TFLOAT m_fGrenadeTime; // 0x410
     TFLOAT m_fNextGrenadeTime; // 0x414

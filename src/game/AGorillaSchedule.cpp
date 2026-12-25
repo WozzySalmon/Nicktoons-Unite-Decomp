@@ -61,9 +61,9 @@ void AGorillaSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
     }
 }
 
-void AGorillaSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void AGorillaSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
-    AAISchedule::OnTaskFinished(a_iTask, a_bStartNext);
+    AAISchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
 }
 
 void AGorillaSchedule::OnTaskFailed(TINT a_iTask)

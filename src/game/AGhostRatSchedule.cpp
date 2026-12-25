@@ -129,13 +129,13 @@ void AGhostRatSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
     }
 }
 
-void AGhostRatSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void AGhostRatSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
     if (a_iTask == 0x0F) {
         TUINT32 uiRat = (TUINT32)GetRat() + 0x10;
         ((ANTCharEntity *)uiRat)->SetPhasedOut(1);
     }
-    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
 }
 
 void *AGhostRatSchedule::GetScheduleData(TINT a_iSchedule)

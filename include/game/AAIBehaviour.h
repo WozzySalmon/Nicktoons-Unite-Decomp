@@ -61,7 +61,7 @@ public:
     // The arguments are shown by ATimmyBehaviour's slot-12 override: its
     // call to the APlayerBehaviour version passes both, and AAIBehaviour::OnScheduleFinished
     // tests the second one.
-    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed); // slot 12
     virtual TBOOL CheckLure(); // slot 13
     virtual void SelectSchedule(); // slot 14
     virtual void SetPathNode(ANTWorldEntity *a_pEntity); // slot 15: stores a_pEntity in m_pNextEscortTarget (stw r4, 0xc8(r3))

@@ -900,17 +900,17 @@ TINT AGndMotorComponent::CanJump()
     return 0;
 }
 
-void AGndMotorComponent::Push(const TVector4 &a_rVec, TFLOAT a_fTime, TFLOAT a_fLift)
+void AGndMotorComponent::Push(const TVector4 &a_rVec, TFLOAT a_fTime, TFLOAT a_fMinSpeedY)
 {
     if (a_fTime > 0.0f) {
         m_vPush = a_rVec;
-        if (m_vVelocity.y + m_vPush.y < a_fLift)
-            m_vPush.y = a_fLift - m_vVelocity.y;
+        if (m_vVelocity.y + m_vPush.y < a_fMinSpeedY)
+            m_vPush.y = a_fMinSpeedY - m_vVelocity.y;
         m_fPushTime = a_fTime;
     } else {
         m_vVelocity.Add(a_rVec);
-        if (m_vVelocity.y < a_fLift)
-            m_vVelocity.y = a_fLift;
+        if (m_vVelocity.y < a_fMinSpeedY)
+            m_vVelocity.y = a_fMinSpeedY;
     }
 }
 

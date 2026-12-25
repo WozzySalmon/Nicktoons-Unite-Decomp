@@ -108,11 +108,11 @@ void APropCrockerValve::PreRenderUpdate()
         m_pValveShield->PreRenderUpdate();
 }
 
-void APropCrockerValve::SetShielded(TBOOL a_bUnk)
+void APropCrockerValve::SetShielded(TBOOL a_bShielded)
 {
     TINT iUnk178 = m_iOpened;
     if (iUnk178 == 0) {
-        if (a_bUnk != 0) {
+        if (a_bShielded != 0) {
             if (m_pValveShield->IsUp() == 0)
                 m_pValveShield->Raise();
             m_iCanFreeze = iUnk178;

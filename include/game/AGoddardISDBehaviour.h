@@ -19,12 +19,12 @@ public:
     AGoddardISDBehaviour();
     virtual ~AGoddardISDBehaviour();
 
-    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed);   // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed);   // slot 12
     virtual void SelectSchedule();                            // slot 14
     virtual TFLOAT GetSightRange();                          // slot 29
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     virtual TBOOL NeedsNewEnemy();                          // slot 39
-    virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
+    virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iWeapon); // slot 60
 
     // Chooses an animation state from a squared distance and the three
     // ranges in g_pGoddardISDData; writes it to the owner's slot 95.

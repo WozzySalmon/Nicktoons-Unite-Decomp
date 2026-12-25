@@ -17,7 +17,7 @@ public:
                  void *a_pData, void *a_pPalette, void *a_pPalette2);
 
     void Destruct(TINT a_iFlag);
-    void Bind(TINT a_iMap, TINT a_ia_ui0);
+    void Bind(TINT a_iMap, TINT a_ui0);
     void DestroySelf();
     void SetWrap(TUINT a_ui0, TUINT a_ui1);
     void SetFilter(TUINT a_ui0, TUINT a_ui1);

@@ -69,11 +69,11 @@ void AGhostBehaviour::OnScheduleStarted(TINT a_iSchedule)
     }
 }
 
-void AGhostBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
+void AGhostBehaviour::OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed)
 {
-    if (a_iSchedule == 0x34 && a_pFailed != TNULL)
+    if (a_iSchedule == 0x34 && a_bFailed != TFALSE)
         static_cast<AGhost *>(GetGhostEnemy())->SetGhostState(3);
-    if (a_iSchedule == 0x33 && a_pFailed != TNULL) {
+    if (a_iSchedule == 0x33 && a_bFailed != TFALSE) {
         if (m_pPossessTarget != TNULL) {
             if (m_pPossessTarget->IsA(&AZombieBase::ms_oClass))
                 ((AZombieBase *)m_pPossessTarget)->Unreserve((ANTCharEntity *)m_pOwner);
@@ -90,11 +90,11 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
         ResetTaskHistory();
         break;
     case 0x30:
-        AEnemyBehaviour::OnScheduleFinished(0x30, a_pFailed);
+        AEnemyBehaviour::OnScheduleFinished(0x30, a_bFailed);
         break;
     case 0x31:
         ((AGndMotorComponent *)GetOwner()->m_oComponents.m_pMotor)->m_iDashing = 0;
-        AEnemyBehaviour::OnScheduleFinished(0x31, a_pFailed);
+        AEnemyBehaviour::OnScheduleFinished(0x31, a_bFailed);
         break;
     case 0x33:
     case 0x34: {
@@ -105,7 +105,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
         break;
     }
     default:
-        AAIBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
+        AAIBehaviour::OnScheduleFinished(a_iSchedule, a_bFailed);
         break;
     }
 }
@@ -247,12 +247,12 @@ void AGhostBehaviour::ReleaseTarget()
     }
 }
 
-TBOOL AGhostBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
+TBOOL AGhostBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iWeapon)
 {
-    if (a_iUnk == -1)
-        a_iUnk = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
+    if (a_iWeapon == -1)
+        a_iWeapon = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
     AGhostTuning *pOffsets = AGhostData::ms_pSingleton->m_pAttackRanges;
-    switch (a_iUnk) {
+    switch (a_iWeapon) {
     case 0xD:
         *a_pf1 = pOffsets->m_fUnk0;
         *a_pf2 = pOffsets->m_fUnk4;

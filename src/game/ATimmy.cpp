@@ -885,16 +885,16 @@ TBOOL ATimmy::SetInSequence(TINT a_iStart, ASSeq *a_pSeq, TINT a_iActor)
     return TFALSE;
 }
 
-void ATimmy::UpdateAttackButton(TINT a_iPressed)
+void ATimmy::UpdateAttackButton(TINT a_iReleased)
 {
-    if ((m_iComboStep == 1 || m_iComboStep == 2) && a_iPressed == 1 && IsJumpState(GetState()) == 0) {
+    if ((m_iComboStep == 1 || m_iComboStep == 2) && a_iReleased == 1 && IsJumpState(GetState()) == 0) {
         m_iCharging = 0;
         if (m_iChargeAnimation == 1)
             StopAttack();
         if (HasEnergy(GetCurrentWeapon()->GetShotCost(0, 0)) == 1)
             Attack(0);
     } else {
-        APlayerEntity::UpdateAttackButton(a_iPressed);
+        APlayerEntity::UpdateAttackButton(a_iReleased);
     }
 }
 
@@ -1066,9 +1066,9 @@ TINT ATimmy::CanUseSpecial()
     return CanUseRemedy();
 }
 
-void ATimmy::UseSpecial(TINT a_iPressed)
+void ATimmy::UseSpecial(TINT a_iReleased)
 {
-    if (a_iPressed != 0) {
+    if (a_iReleased != 0) {
         EndRemedy();
         m_fRemedyTime = -1.0f;
     } else {

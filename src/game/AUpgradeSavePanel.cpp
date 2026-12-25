@@ -24,9 +24,9 @@ AUpgradeSavePanel::~AUpgradeSavePanel()
 {
 }
 
-void AUpgradeSavePanel::SetAnswer(TINT a_iUnk)
+void AUpgradeSavePanel::SetAnswer(TINT a_iAnswer)
 {
-    if (a_iUnk != 0)
+    if (a_iAnswer != 0)
         m_iAnswer = 1;
     else
         m_iAnswer = 2;

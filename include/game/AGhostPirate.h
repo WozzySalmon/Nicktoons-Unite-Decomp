@@ -48,8 +48,8 @@ public:
     // Helpers before the static initialiser.
     void MeleeSwing();
     static void UpdateAttachmentsCallback(void *a_pArg);
-    void SetGhostly(TINT a_iUnk);
-    void SetStunned(TINT a_iUnk);
+    void SetGhostly(TINT a_iGhostly);
+    void SetStunned(TINT a_iStunned);
     void UnkStripped() TSTRIPPED;
     void UnkStripped2() TSTRIPPED;
 

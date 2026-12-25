@@ -69,9 +69,9 @@ void ACalamitousSchedule::OnTaskFailed(TINT a_iTask)
     AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
-void ACalamitousSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void ACalamitousSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
-    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
 }
 
 TBOOL ACalamitousSchedule::StartTask(TINT a_iTask)

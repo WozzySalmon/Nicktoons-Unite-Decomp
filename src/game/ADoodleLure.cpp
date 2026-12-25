@@ -213,10 +213,10 @@ void ADoodleLure::SetDoodlePosition(const TVector4 &a_rVec)
     }
 }
 
-void ADoodleLure::ShowModel(TINT a_iUnk)
+void ADoodleLure::ShowModel(TINT a_iShow)
 {
     if (m_pModel != TNULL)
-        m_pModel->SetVisible(a_iUnk);
+        m_pModel->SetVisible(a_iShow);
 }
 
 void ADoodleLure::LureNearby()

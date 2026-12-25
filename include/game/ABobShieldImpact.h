@@ -23,7 +23,7 @@ public:
     ABobShieldImpact();
     virtual ~ABobShieldImpact(); // slot 0
 
-    virtual void Start(const TVector4 &a_rPosition, TVector4 *a_pUnk,
+    virtual void Start(const TVector4 &a_rPosition, TVector4 *a_pHitPosition,
                              void *a_pAttacker); // slot 1
     virtual void Update(TFLOAT a_fDeltaTime); // slot 3
 

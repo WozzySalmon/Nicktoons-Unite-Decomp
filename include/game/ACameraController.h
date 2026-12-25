@@ -59,7 +59,7 @@ public:
     TINT PlayFlyThrough(const TPString8 &a_rName);
     TFLOAT GetFlyThroughLength(const TPString8 &a_rName);
     TBOOL IsFlyThroughPlaying(const TPString8 &a_rName);
-    void SetMode(TINT a_iUnk);
+    void SetMode(TINT a_iMode);
     void AddShake(TINT a_iValue, TFLOAT a_f1, TFLOAT a_f2);
     void SetPan(const class TVector2 &a_rAxes);
     // The address of m_vLookAt.

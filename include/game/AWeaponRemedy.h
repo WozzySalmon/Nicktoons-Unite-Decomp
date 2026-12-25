@@ -36,7 +36,7 @@ public:
     void UpdateGlowBillboard();
     void SetRemedyActive(TINT a_iActive);
     void StartHealBeam();
-    void SetRemedyVisible(TINT a_iUnk);
+    void SetRemedyVisible(TINT a_iVisible);
     void CreateAnimations();
 
     AGroundParticle m_oGroundParticle;           // 0x10

@@ -683,9 +683,9 @@ void ADoomsdayTrooper::PossessedAttack()
     SetState(0x23, -1.0f);
 }
 
-void ADoomsdayTrooper::PossessedChargeAttack(TINT a_iPressed)
+void ADoomsdayTrooper::PossessedChargeAttack(TINT a_iReleased)
 {
-    if (a_iPressed == 0) {
+    if (a_iReleased == 0) {
         SetWeapon(0xA);
         SetState(0x27, -1.0f);
     } else if (GetState() == 0x28) {
@@ -897,9 +897,9 @@ TINT ADoomsdayTrooper::CanBeFrozen()
     return m_oShield.m_iShieldUp == 0 && AEnemy::CanBeFrozen() != 0;
 }
 
-void ADoomsdayTrooper::SetShieldUp(TINT a_iUnk)
+void ADoomsdayTrooper::SetShieldUp(TINT a_iShieldUp)
 {
-    if (a_iUnk != 0) {
+    if (a_iShieldUp != 0) {
         if (!m_oShield.IsUp())
             m_oShield.Raise();
         if (m_iFrozenInIce != 0 && m_pIceCube != TNULL) {

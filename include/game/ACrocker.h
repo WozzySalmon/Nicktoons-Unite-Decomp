@@ -71,7 +71,7 @@ public:
     void StopWandEffect();
     void RestoreLife();
     void FindStageValves(TINT *a_pCount, ANTWorldEntity **a_pEntities) const;
-    void SetStageValves(TINT a_iUnk);
+    void SetStageValves(TINT a_iStageValves);
     TBOOL HasReachedHeight() const;
     TBOOL IsAtRechargePoint() const;
     void GetRechargePoint(TVector4 &a_rOut) const;

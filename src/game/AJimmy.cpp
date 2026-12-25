@@ -1152,9 +1152,9 @@ TINT AJimmy::GetTouchAttack(TINT a_iState)
     }
 }
 
-void AJimmy::UpdateAttackButton(TINT a_iPressed)
+void AJimmy::UpdateAttackButton(TINT a_iReleased)
 {
-    if (a_iPressed == 1) {
+    if (a_iReleased == 1) {
         if (m_iWeapon == 2) {
             if (m_pQuarterBackGear->m_bRunning == TTRUE)
                 EndGearCharge(1);
@@ -1163,7 +1163,7 @@ void AJimmy::UpdateAttackButton(TINT a_iPressed)
                 m_pAnimatable->StopAnimation(g_strQBackCharging.m_oString);
                 m_iCharging = 0;
                 m_fChargeTime = 0.0f;
-                m_iAttackState = a_iPressed;
+                m_iAttackState = a_iReleased;
                 m_pQuarterBackGear->StopCharge();
                 m_pAnimatable->PlayAnimation(g_strQBackFire01.m_oString);
                 SetState(0x87, -1.0f);
@@ -1174,13 +1174,13 @@ void AJimmy::UpdateAttackButton(TINT a_iPressed)
                 m_pQuarterBackGear->StartDash(vDirection, 0);
                 SetFacingDirection(vDirection);
                 SetCallingForHelp(0);
-                m_iDashStarted = a_iPressed;
+                m_iDashStarted = a_iReleased;
             }
         }
     } else if (m_fOverchargeTime > 0.0f) {
         SetWeapon(m_iNextWeapon);
     }
-    APlayerEntity::UpdateAttackButton(a_iPressed);
+    APlayerEntity::UpdateAttackButton(a_iReleased);
 }
 
 void AJimmy::UpdateScale(TFLOAT a_fDeltaTime)
@@ -1356,15 +1356,15 @@ TBOOL AJimmy::CanUseSpecial()
     return FindTarget(7, 0) != TNULL;
 }
 
-void AJimmy::UseSpecial(TINT a_iPressed)
+void AJimmy::UseSpecial(TINT a_iReleased)
 {
-    if (a_iPressed == 0) {
+    if (a_iReleased == 0) {
         SetWeapon(1);
         UpdateAttackButton(0);
         return;
     }
     if (m_iWeapon == 1) {
-        UpdateAttackButton(a_iPressed);
+        UpdateAttackButton(a_iReleased);
         if (m_pAttackTarget == TNULL)
             SetWeapon(m_iNextWeapon);
     }

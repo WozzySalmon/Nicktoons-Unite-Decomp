@@ -107,7 +107,7 @@ public:
     virtual void KnockDown(); // slot 170
     virtual void EndStun(); // slot 171
     // AEnemy::SetStunEffect tests r4; AGhostPirate's SetStunned passes a flag.
-    virtual void SetStunEffect(TINT a_iUnk); // slot 172
+    virtual void SetStunEffect(TINT a_iOn); // slot 172
     // AEnemy::MeleeAttack reads r4-r7 and f1-f2: every caller passes the facing
     // direction (GetFacing's result) in r4 and a copy of a vector in r7.
     // The parameter order is the one that schedules all five callers'

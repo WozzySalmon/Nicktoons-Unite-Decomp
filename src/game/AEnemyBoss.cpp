@@ -132,10 +132,10 @@ void AEnemyBoss::SayMaybe(TINT a_iCue, TINT a_iRange)
         m_pVoice->SayMaybe(a_iCue, a_iRange);
 }
 
-void AEnemyBoss::SetBossIdleCue(TINT a_iUnk)
+void AEnemyBoss::SetBossIdleCue(TINT a_iBossIdleCue)
 {
     if (m_pVoice != TNULL)
-        m_pVoice->m_iIdleCue = a_iUnk;
+        m_pVoice->m_iIdleCue = a_iBossIdleCue;
 }
 
 void AEnemyBoss::SetIdleSound(TINT a_iChance, TFLOAT a_fMinDelay, TFLOAT a_fMaxDelay)

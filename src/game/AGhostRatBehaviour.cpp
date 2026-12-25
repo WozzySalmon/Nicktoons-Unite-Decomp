@@ -52,9 +52,9 @@ void AGhostRatBehaviour::SelectSchedule()
     }
 }
 
-void AGhostRatBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
+void AGhostRatBehaviour::OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed)
 {
-    if (a_iSchedule == 0x5F && a_pFailed != TNULL)
+    if (a_iSchedule == 0x5F && a_bFailed != TFALSE)
         ((AGhostRat *)((TUINT8 *)m_pOwner - 0x10))->StartChase();
 }
 

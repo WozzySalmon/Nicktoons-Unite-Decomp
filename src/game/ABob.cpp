@@ -1092,11 +1092,11 @@ void ABob::StopAttack()
     APlayerEntity::StopAttack();
 }
 
-void ABob::UpdateAttackButton(TINT a_iPressed)
+void ABob::UpdateAttackButton(TINT a_iReleased)
 {
-    if (m_iSoaked == 0 && a_iPressed != 0 && GetState() != 0x85 && GetState() != 0x92)
+    if (m_iSoaked == 0 && a_iReleased != 0 && GetState() != 0x85 && GetState() != 0x92)
         m_oComponents.m_pMotor->SetMovementLocked(0);
-    APlayerEntity::UpdateAttackButton(a_iPressed);
+    APlayerEntity::UpdateAttackButton(a_iReleased);
 }
 
 TBOOL ABob::CanAirAttack()
@@ -1278,9 +1278,9 @@ TBOOL ABob::CanUseSpecial()
     return TFALSE;
 }
 
-void ABob::UseSpecial(TINT a_iPressed)
+void ABob::UseSpecial(TINT a_iReleased)
 {
-    if (a_iPressed != 1 && m_iSoaked == 0) {
+    if (a_iReleased != 1 && m_iSoaked == 0) {
         m_oComponents.m_pMotor->StopImmediate();
         m_pAnimatable->PlayAnimation(s_strSwappose.m_oString);
         UseWater(0);

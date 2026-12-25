@@ -15,7 +15,7 @@ public:
     virtual ~AJellyFishBehaviour();
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
-    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed); // slot 12
     virtual void SelectSchedule(); // slot 14
     virtual TINT IsTargetValid(ANTCharEntity *a_pEntity); // slot 27
     virtual void HandleMessage(TObject *a_pSender, TINT a_iMessage, const TVector4 &a_rcPosition); // slot 35

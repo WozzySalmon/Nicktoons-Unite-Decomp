@@ -437,10 +437,10 @@ void AEnemy::ApplyDamage(TINT a_iLifeChange, void *a_pAttacker, TINT a_iKind, TV
     ANTCharEntity::AddLife(a_iLifeChange);
 }
 
-void AEnemy::SetStunEffect(TINT a_iUnk)
+void AEnemy::SetStunEffect(TINT a_iOn)
 {
     if (m_pDizzyStars != TNULL) {
-        if (a_iUnk) {
+        if (a_iOn) {
             if (m_pDizzyStars->m_iShown == 0)
                 m_pDizzyStars->Start();
         } else if (m_pDizzyStars->m_iShown == 1) {

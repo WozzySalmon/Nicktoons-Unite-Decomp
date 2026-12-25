@@ -24,9 +24,9 @@ APopperBehaviour::APopperBehaviour()
 
 APopperBehaviour::~APopperBehaviour() {}
 
-void APopperBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
+void APopperBehaviour::OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed)
 {
-    AEnemyBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
+    AEnemyBehaviour::OnScheduleFinished(a_iSchedule, a_bFailed);
 }
 
 void APopperBehaviour::SelectSchedule()
@@ -91,9 +91,9 @@ void APopperBehaviour::Tick(TFLOAT a_fDeltaTime)
     AEnemyBehaviour::Tick(a_fDeltaTime);
 }
 
-TBOOL APopperBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
+TBOOL APopperBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iWeapon)
 {
-    switch (a_iUnk) {
+    switch (a_iWeapon) {
     case 0x1A:
         *a_pf1 = 0.25f;
         *a_pf2 = 2.0f;

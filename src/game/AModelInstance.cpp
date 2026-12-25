@@ -271,12 +271,12 @@ void AModelInstance::SetVisible(TINT a_iVisible)
 }
 
 // Sets bit 1 of the flags and tells the listeners (event 1 or 0).
-void AModelInstance::SetCulled(TINT a_iUnk)
+void AModelInstance::SetCulled(TINT a_iCulled)
 {
-    if (a_iUnk == 1 && ((m_iFlags >> 1) & 1) == 0) {
+    if (a_iCulled == 1 && ((m_iFlags >> 1) & 1) == 0) {
         TINT iEvent = 0;
         m_oEmitter8.Throw(&iEvent);
-    } else if (a_iUnk == 0) {
+    } else if (a_iCulled == 0) {
         // The bit is kept and compared with 1: the original stores the
         // extracted bit as the event (`extrwi.`, then `stw` of it).
         TBOOL bVisible = (m_iFlags >> 1) & 1;
@@ -287,7 +287,7 @@ void AModelInstance::SetCulled(TINT a_iUnk)
     }
     // Each arm reads and writes the byte itself (the original reloads it
     // in both; only the store is shared).
-    if (a_iUnk == 1)
+    if (a_iCulled == 1)
         m_iFlags |= 2;
     else
         m_iFlags = (TUINT8)m_iFlags & 0xFD;
@@ -500,7 +500,7 @@ void AModelInstance::SetBlendModeByClass()
 }
 
 // Stores a value in every FX material (the other classes' checks do nothing).
-void AModelInstance::SetFXMaterialFlag(TINT a_iUnk)
+void AModelInstance::SetFXMaterialFlag(TINT a_iFXMaterialFlag)
 {
     TModel *pModel = ModelOf(this);
     for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
@@ -508,7 +508,7 @@ void AModelInstance::SetFXMaterialFlag(TINT a_iUnk)
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
             if (pMaterial->IsA(&AFXMaterial::ms_oClass)) {
-                ((AFXMaterial *)pMaterial)->m_iFXFlag = a_iUnk;
+                ((AFXMaterial *)pMaterial)->m_iFXFlag = a_iFXMaterialFlag;
             } else if (!pMaterial->IsA(&ASkinMaterial::ms_oClass)) {
                 if (!pMaterial->IsA(&AWorldMaterial::ms_oClass))
                     pMaterial->IsA(&ANTWorldMaterial::ms_oClass);

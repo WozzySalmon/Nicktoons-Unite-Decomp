@@ -141,22 +141,22 @@ void APlayerMarkerHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
     }
 }
 
-void APlayerMarkerHudElement::SetTextX(TINT a_iUnk)
+void APlayerMarkerHudElement::SetTextX(TINT a_iTextX)
 {
     TFLOAT fX, fY;
     m_pText->GetDimensions(fX, fY);
-    ClampToScreenX(&a_iUnk, (TINT)fX);
+    ClampToScreenX(&a_iTextX, (TINT)fX);
     T2GUITransform &rTransform = m_pText->GetTransform();
-    rTransform.SetTranslation((TFLOAT)a_iUnk, rTransform.m_aVectors[2].y);
+    rTransform.SetTranslation((TFLOAT)a_iTextX, rTransform.m_aVectors[2].y);
 }
 
-void APlayerMarkerHudElement::SetTextY(TINT a_iUnk)
+void APlayerMarkerHudElement::SetTextY(TINT a_iTextY)
 {
     TFLOAT fX, fY;
     m_pText->GetDimensions(fX, fY);
-    ClampToScreenY(&a_iUnk, (TINT)fY);
+    ClampToScreenY(&a_iTextY, (TINT)fY);
     T2GUITransform &rTransform = m_pText->GetTransform();
-    rTransform.SetTranslation(rTransform.m_aVectors[2].x, (TFLOAT)a_iUnk);
+    rTransform.SetTranslation(rTransform.m_aVectors[2].x, (TFLOAT)a_iTextY);
 }
 
 TINT APlayerMarkerHudElement::IsMarkerShown()
@@ -291,12 +291,12 @@ void APlayerMarkerHudElement::PlaceArrow(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fDel
     }
 }
 
-void APlayerMarkerHudElement::SetArrowOpacity(TFLOAT a_fUnk)
+void APlayerMarkerHudElement::SetArrowOpacity(TFLOAT a_fArrowOpacity)
 {
     if (m_pPicture1 != TNULL)
-        m_pPicture1->m_oPicture.m_iColour = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fUnk * 255.0f));
+        m_pPicture1->m_oPicture.m_iColour = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fArrowOpacity * 255.0f));
     if (m_pPicture2 != TNULL)
-        m_pPicture2->m_oPicture.m_iColour = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fUnk * 255.0f));
+        m_pPicture2->m_oPicture.m_iColour = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(a_fArrowOpacity * 255.0f));
 }
 
 void APlayerMarkerHudElement::UpdateBob(TINT &a_rValue, TFLOAT a_fUnk)

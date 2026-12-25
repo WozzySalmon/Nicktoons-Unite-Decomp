@@ -84,7 +84,7 @@ public:
     // Slot 14 (OnTaskFailed).
     virtual void OnTaskFailed(TINT a_iTask); // slot 14
     // Slot 15 (OnTaskFinished): AGiantClamSchedule passes (id, 0).
-    virtual void OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext); // slot 15
+    virtual void OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule); // slot 15
     // Slot 16 (StartTask): AJimmySchedule passes 0x12.
     virtual TBOOL StartTask(TINT a_iTask); // slot 16
     // Slot 17 (UpdateTask).

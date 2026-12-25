@@ -106,11 +106,11 @@ void APhaseSoldierBehaviour::SelectSchedule()
     m_pOwner->FindComponent<APhaseSoldierSchedule>()->StartSchedule(iMode);
 }
 
-void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
+void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed)
 {
     switch (a_iSchedule) {
     case 0x45:
-        if ((TINT)a_pFailed == 1) {
+        if (a_bFailed == 1) {
             m_iAttackCount++;
             if (m_iAttackCount >= g_pPhaseSoldierData->m_pBehaviour->m_iMaxAttacks)
                 m_fAttackCountTime = g_pPhaseSoldierData->m_pBehaviour->m_fUnk4;
@@ -120,7 +120,7 @@ void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFaile
         GetSoldier()->CancelSummon();
         break;
     case 0x46:
-        if ((TINT)a_pFailed == 0) {
+        if (a_bFailed == 0) {
             m_iAttackCount++;
             if (m_iAttackCount >= g_pPhaseSoldierData->m_pBehaviour->m_iMaxAttacks)
                 m_fAttackCountTime = g_pPhaseSoldierData->m_pBehaviour->m_fUnk4;
@@ -139,7 +139,7 @@ void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFaile
         m_iAttackCount = 0;
         break;
     }
-    AEnemyBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
+    AEnemyBehaviour::OnScheduleFinished(a_iSchedule, a_bFailed);
 }
 
 TBOOL APhaseSoldierBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
@@ -184,12 +184,12 @@ TBOOL APhaseSoldierBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
     return bResult;
 }
 
-TBOOL APhaseSoldierBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
+TBOOL APhaseSoldierBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iWeapon)
 {
-    if (a_iUnk == -1)
-        a_iUnk = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
+    if (a_iWeapon == -1)
+        a_iWeapon = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
     APhaseSoldierAttackTuning *pData = g_pPhaseSoldierData->m_pAttack;
-    switch (a_iUnk) {
+    switch (a_iWeapon) {
     case 0x13:
         *a_pf1 = pData->m_fPreferredRange;
         *a_pf2 = pData->m_fPreferredRange;

@@ -87,7 +87,7 @@ void AFleabotBossSchedule::OnTaskFailed(TINT a_iTask)
     AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
-void AFleabotBossSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void AFleabotBossSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
     switch (a_iTask) {
     case 0x10: {
@@ -102,11 +102,11 @@ void AFleabotBossSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
             pSingleton->PushState(pState);
             m_iSequencePushed = 1;
         }
-        AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
+        AEnemySchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
         return;
     }
     }
-    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
 }
 
 TBOOL AFleabotBossSchedule::StartTask(TINT a_iTask)

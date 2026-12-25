@@ -22,7 +22,7 @@ public:
     virtual AAIEnemyNode *ChooseEnemy(); // slot 41
     virtual TBOOL FaceTarget(ANTWorldEntity *a_pTarget, TINT a_iUnk); // slot 49
     virtual TBOOL TurnsToAttacker(); // slot 59: inline
-    virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
+    virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iWeapon); // slot 60
 
     // Stand-in for a stripped inline member: its -1.0f is in this unit's
     // .rodata after slot 60's constants.

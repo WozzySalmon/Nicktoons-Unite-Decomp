@@ -59,7 +59,7 @@ public:
     // Stores the vector's two values at 0x40 and 0x48.
     virtual void SetStick(const TVector2 &a_rVec, TFLOAT a_fDeltaTime);
     virtual void Jump(TINT a_iForce);
-    virtual void Push(const TVector4 &a_rVec, TFLOAT a_fTime, TFLOAT a_fLift);
+    virtual void Push(const TVector4 &a_rVec, TFLOAT a_fTime, TFLOAT a_fMinSpeedY);
     virtual TFLOAT GetPushTime();
     virtual TINT CanJump();
     virtual void SetJumpDisabled(TINT a_iDisabled);

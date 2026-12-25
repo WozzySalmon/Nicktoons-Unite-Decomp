@@ -320,7 +320,7 @@ void AGhostSchedule::OnTaskFailed(TINT a_iTask)
     }
 }
 
-void AGhostSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void AGhostSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
     switch (a_iTask) {
     case 0x49:
@@ -362,7 +362,7 @@ void AGhostSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
         }
         break;
     }
-    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
 }
 
 TINT AGhostSchedule::Unk7F0DC1C0()

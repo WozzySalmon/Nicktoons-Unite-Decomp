@@ -44,7 +44,7 @@ public:
     void CreateModel(TPString8 &a_rName);
     void UpdateFuseSpark();
     void HitEntitiesInBlast();
-    void SetCollisionEnabled(TINT a_iUnk);
+    void SetCollisionEnabled(TINT a_iEnabled);
     TBOOL IsExplodedBy(ANTWorldEntity *a_pEntity) const;
     TBOOL IsExploding() const;
     void Hide();

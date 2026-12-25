@@ -26,8 +26,8 @@ public:
     void StartFades();
     void SetFadesRunning(TINT a_iRunning);
     void SetTargetAlphas(TFLOAT a_fAlpha);
-    void SetAlphaSpeeds(TFLOAT a_fUnk);
-    void SetAlphaDelays(TFLOAT a_fUnk);
+    void SetAlphaSpeeds(TFLOAT a_fAlphaSpeeds);
+    void SetAlphaDelays(TFLOAT a_fAlphaDelays);
 
     TGenericListener m_oListener;   // 0x18
     AGUIMaterialPicture *m_apScrews[6]; // 0x2C..0x40

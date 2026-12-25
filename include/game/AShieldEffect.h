@@ -16,7 +16,7 @@ public:
 
     // AShieldDoomsday's slot-33 call passes the effect's position, a second
     // vector and a word stored at 0x14 (read by AShieldEffect::Start).
-    virtual void Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pAttacker); // slot 1
+    virtual void Start(const TVector4 &a_rcPosition, TVector4 *a_pHitPosition, void *a_pAttacker); // slot 1
     virtual void Stop(); // slot 2
     virtual void Update(TFLOAT a_fDeltaTime); // slot 3: AShield's slot 11 passes the frame time (f1)
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 4: AShield's slot 14 passes the position (r4)

@@ -18,7 +18,7 @@ public:
     AJellyFishHarvesterBehaviour();
     virtual ~AJellyFishHarvesterBehaviour();
 
-    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed); // slot 12
     virtual void SelectSchedule(); // slot 14
     virtual TFLOAT Unk7F0E7E58(); // slot 67, inline
     virtual TFLOAT Unk7F0E7E68(); // slot 68, inline

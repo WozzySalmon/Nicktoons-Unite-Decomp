@@ -234,10 +234,10 @@ void AHudIcon::SetIconFadesRunning(TINT a_iRunning)
     m_pPicture2->SetAlphaAnimation(a_iRunning, 0, 1);
 }
 
-void AHudIcon::SetFrontTargetAlpha(TFLOAT a_fUnk)
+void AHudIcon::SetFrontTargetAlpha(TFLOAT a_fFrontTargetAlpha)
 {
     if (m_pPicture1)
-        m_pPicture1->m_fTargetAlpha = a_fUnk;
+        m_pPicture1->m_fTargetAlpha = a_fFrontTargetAlpha;
 }
 
 void AHudIcon::SetBackTargetAlpha(TFLOAT a_fAlpha)

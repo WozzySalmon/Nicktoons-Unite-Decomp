@@ -39,7 +39,7 @@ public:
     virtual TINT CanBeControlled(); // slot 111
     virtual void SetControlled(TINT a_iOn, TObject *a_pOther); // slot 112
     virtual void PossessedAttack(); // slot 113
-    virtual void PossessedChargeAttack(TINT a_iPressed); // slot 114
+    virtual void PossessedChargeAttack(TINT a_iReleased); // slot 114
     virtual TFLOAT GetChargeTime(); // slot 115
     virtual void OnPossessed(); // slot 120
     virtual void StartHitCooldown(); // slot 121
@@ -62,7 +62,7 @@ public:
     // The zombie or prop the ghost hides in was hit: the ghost comes out and is
     // pushed away from a_pPosition.
     virtual void OnPossessedHit(void *a_pAttacker, TINT a_iAttack, const TVector4 *a_pPosition); // slot 179
-    virtual void SetFloating(TINT a_iUnk); // slot 180
+    virtual void SetFloating(TINT a_iFloating); // slot 180
     virtual void Unk7F0D9464(TINT a_iUnk); // slot 181: sets m_iUnk434
     virtual void CreateComponents(); // slot 182
     virtual void ResetGhost(); // slot 183

@@ -385,7 +385,7 @@ public:
     virtual void OnChildDied(TClass *a_pClass, TTask *a_pDeletedTask);
     virtual void OnDeactivate();
     // Slot 15, after TTask's: calls PauseAllCues with the opposite.
-    virtual void SetPlaying(TBOOL a_bUnk);
+    virtual void SetPlaying(TBOOL a_bPlaying);
 
     // The listener's callback (TKernelInterface's event).
     static TBOOL OnSystemPause(void *a_pCaller, void *a_pOwner, void *a_pData);
@@ -403,7 +403,7 @@ public:
     TINT PlayCue3D(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume);
     // Plays sound a_iSound at a_rcPosition, unless the camera is further away
     // than a_fDistanceSq (squared; -1: always). Returns the voice, or -1.
-    TINT PlayCue3DEx(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fVolume, TINT a_ia_i0, TFLOAT a_fPitch, TFLOAT a_fDistanceSq);
+    TINT PlayCue3DEx(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fPitch, TFLOAT a_fDistanceSq);
     void StopCue(TINT a_iSound);
     // The air blaster changes a playing sound's pitch and reads its step.
     // Plays a sound at a position with an explicit volume (AActor's slot 11).
@@ -421,7 +421,7 @@ public:
     // Play music (the three differ in the extra words they pass to ASoundManager::PlayCueEx).
     TINT PlayMusic(TINT a_iSound);
     TINT PlayCueWithOptions(TINT a_iSound, TINT a_i1, TINT a_i2);
-    void SetMasterVolume(TINT a_iUnk);
+    void SetMasterVolume(TINT a_iMasterVolume);
     // Stores a_bOn; when it is 0, sets every one of the 128 sounds' volume
     // (the main menu's first screen calls it with 0).
     void SetMuted(TBOOL a_bOn);

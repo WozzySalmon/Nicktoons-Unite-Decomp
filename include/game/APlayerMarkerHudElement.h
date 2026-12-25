@@ -38,8 +38,8 @@ public:
     void ShowMarker(TINT a_iMarkerShown);
     void StartFadeOut(TINT a_iFadingOut, TFLOAT a_fFadeOutDelay);
     void UpdateFadeOut(TFLOAT a_fDeltaTime);
-    void SetTextX(TINT a_iUnk);
-    void SetTextY(TINT a_iUnk);
+    void SetTextX(TINT a_iTextX);
+    void SetTextY(TINT a_iTextY);
     TINT IsMarkerShown();
     // Shows a_wszText, sized to the font at 0x58.
     void SetMarkerText(const TWCHAR *a_wszText);
@@ -53,7 +53,7 @@ public:
     void ShowText(TINT a_iTextShown);
     void ShowArrow(TINT a_iArrowShown);
     void PlaceArrow(TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2);
-    void SetArrowOpacity(TFLOAT a_fUnk);
+    void SetArrowOpacity(TFLOAT a_fArrowOpacity);
     void UpdateBob(TINT &a_rValue, TFLOAT a_fUnk);
     TBOOL ClampToScreenX(TINT *a_pValue, TINT a_iUnk);
     TBOOL ClampToScreenY(TINT *a_pValue, TINT a_iUnk);

@@ -106,7 +106,7 @@ public:
     virtual void SetControlled(TINT a_iOn, TObject *a_pOther); // slot 112
     virtual void PossessedAttack(); // slot 113
     // APlanktonSchedule::UpdateTask compares this slot's float result with the task's time.
-    virtual void PossessedChargeAttack(TINT a_iPressed); // slot 114: returns nothing (the overrides leave f1 alone)
+    virtual void PossessedChargeAttack(TINT a_iReleased); // slot 114: returns nothing (the overrides leave f1 alone)
     virtual TFLOAT GetChargeTime(); // slot 115
     virtual TBOOL AttackDrawsHelp(); // slot 116: returns 1
     virtual TINT IsCallingForHelp(); // slot 117
@@ -173,7 +173,7 @@ public:
     void CreateBaseComponents();
     void CreateInputComponent();
     void CreateAIComponents();
-    void SetPlayerControlled(TINT a_iUnk);
+    void SetPlayerControlled(TINT a_iPlayerControlled);
     void TurnTowardsTarget();
     TPString8 GetJumpAnimation(TINT a_iMove);
     void ConnectAnimationEvents();

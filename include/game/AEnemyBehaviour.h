@@ -65,7 +65,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 9
     // Slot 11 records a task id in the history (m_aTasks).
     virtual void OnScheduleStarted(TINT a_iSchedule); // slot 11
-    virtual void OnScheduleFinished(TINT a_iSchedule, void *a_pFailed); // slot 12
+    virtual void OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed); // slot 12
     virtual TBOOL CheckLure(); // slot 13
     virtual TBOOL GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
     virtual TINT IsTargetValid(ANTCharEntity *a_pEntity); // slot 27
@@ -107,7 +107,7 @@ public:
     virtual TBOOL TurnsToAttacker(); // slot 59
     // AEnemyBehaviour::GetPreferredRange writes two floats through r4 and r6 and returns 0; the
     // ghost pirate's override reads all four arguments.
-    virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
+    virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iWeapon); // slot 60
     virtual TINT GetNumPointsAroundTarget(); // slot 61: the original returns an int
     virtual TFLOAT GetPersonalSpaceFactor(); // slot 62
     // Slots 63-66 take slot 35's arguments (AEnemyBehaviour::HandleMessage passes them on):
@@ -121,7 +121,7 @@ public:
 
     TBOOL FindRetreatPoint(TVector4 *a_pOut, ANTWorldEntity *a_pTarget, TFLOAT a_fDist);
     TFLOAT GetBestEnemyDistanceSq();
-    TBOOL IsPointUsable(ANTWorldEntity *a_pTarget, TVector4 *a_pPoint, const TVector4 *a_pUnk);
+    TBOOL IsPointUsable(ANTWorldEntity *a_pTarget, TVector4 *a_pPoint, const TVector4 *a_pHalfSize);
     TBOOL IsAtPreferredRange(ANTWorldEntity *a_pTarget, TFLOAT *a_pfOut, TFLOAT a_fPreferredDistance);
     TVector4 GetGroundPosition(ANTWorldEntity *a_pTarget);
     void Unk7F0C2D54(TVector4 *a_pOut, const TVector4 *a_pPoint, TINT a_iUnk1, TINT a_iUnk2);

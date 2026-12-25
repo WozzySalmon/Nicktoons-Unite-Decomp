@@ -219,7 +219,7 @@ void ADoomsdayTrooperSchedule::OnTaskFailed(TINT a_iTask)
     AEnemySchedule::OnTaskFailed(a_iTask);
 }
 
-void ADoomsdayTrooperSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void ADoomsdayTrooperSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
     ADoomsdayTrooperSchedule *pThis = this;
     // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
@@ -236,7 +236,7 @@ void ADoomsdayTrooperSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
         pEnemy->NotifyRemoved();
         break;
     }
-    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
 }
 
 TFLOAT ADoomsdayTrooperSchedule::GetAttackWaitTime()

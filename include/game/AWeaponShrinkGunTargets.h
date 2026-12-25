@@ -67,10 +67,10 @@ public:
     virtual TFLOAT GetBossHealthFraction(); // slot 179
 
     // Non-virtual helpers.
-    void SetSuckSound(TINT a_iUnk);
+    void SetSuckSound(TINT a_iOn);
     void UpdateBubble(TFLOAT a_fDeltaTime);
     TBOOL ShouldReleaseHeld();
-    void SetSuckEffect(TINT a_iUnk);
+    void SetSuckEffect(TINT a_iOn);
     void FireCannon();
     void HoldCharacter(ANTCharEntity *a_pEntity);
     TBOOL IsHolding(ANTWorldEntity *a_pEntity);

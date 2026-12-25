@@ -37,9 +37,9 @@ TClass AJellyFishHarvesterBehaviour::ms_oClass("AJellyFishHarvesterBehaviour", &
                                                AJellyFishHarvesterBehaviour::DeinitialiseClass, 0x10000,
                                                sizeof(AJellyFishHarvesterBehaviour), 16);
 
-void AJellyFishHarvesterBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
+void AJellyFishHarvesterBehaviour::OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed)
 {
-    AEnemyBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
+    AEnemyBehaviour::OnScheduleFinished(a_iSchedule, a_bFailed);
 }
 
 void AJellyFishHarvesterBehaviour::UpdateGoal()

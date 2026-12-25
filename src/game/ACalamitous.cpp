@@ -1509,15 +1509,15 @@ ACalamitousTurret *ACalamitous::GetTurret(TINT a_iUnk)
     return m_apTurret[a_iUnk];
 }
 
-void ACalamitous::SetMarkersFlag(TINT a_iUnk)
+void ACalamitous::SetMarkersFlag(TINT a_iMarkersFlag)
 {
     // The entity's two markers (0x3C, 0x40); kind 5 is this unit's node.
     ATargetMarker *pNode = m_pMarker;
     if (pNode && pNode->m_iKind == 5)
-        pNode->SetShown(a_iUnk);
+        pNode->SetShown(a_iMarkersFlag);
     pNode = m_pMarker2;
     if (pNode && pNode->m_iKind == 5)
-        pNode->SetShown(a_iUnk);
+        pNode->SetShown(a_iMarkersFlag);
 }
 
 inline TINT ACalamitous::GetEnemyType() { return 0x1A; }

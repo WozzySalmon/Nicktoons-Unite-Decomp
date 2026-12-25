@@ -165,24 +165,24 @@ void AAISchedule::Tick(TFLOAT a_fDeltaTime)
 void AAISchedule::OnTaskFailed(TINT a_iTask)
 {
     m_iRunning = TFALSE;
-    m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), (void *)TTRUE);
+    m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), TTRUE);
     if (!m_pBehaviour->HandleTaskEnd(m_pManager->GetSchedule(), a_iTask, TTRUE))
         m_pOwner->SetState(2, -1.0f);
 }
 
-void AAISchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void AAISchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
-    if (m_pManager->IsLastTask() || a_bStartNext == TTRUE) {
+    if (m_pManager->IsLastTask() || a_bEndSchedule == TTRUE) {
         if (!m_pBehaviour->HandleTaskEnd(m_pManager->GetSchedule(), a_iTask, TFALSE))
             m_pOwner->SetState(2, -1.0f);
         m_iRunning = TFALSE;
-        m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), TNULL);
+        m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), TFALSE);
         return;
     }
     m_pManager->AdvanceTask();
     if (!StartTask(m_pManager->GetCurrentTask())) {
         OnTaskFailed(m_pManager->GetCurrentTask());
-        m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), (void *)TTRUE);
+        m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), TTRUE);
         if (!m_pBehaviour->HandleTaskEnd(m_pManager->GetSchedule(), a_iTask, TTRUE))
             m_pOwner->SetState(2, -1.0f);
     }
@@ -280,7 +280,7 @@ TBOOL AAISchedule::StartSchedule(TINT a_iSchedule)
     m_iRunning = TTRUE;
     m_pBehaviour->OnScheduleStarted(a_iSchedule);
     if (!StartTask(m_pManager->GetCurrentTask())) {
-        m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), (void *)TTRUE);
+        m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), TTRUE);
         m_iRunning = TFALSE;
     }
     return m_iRunning;

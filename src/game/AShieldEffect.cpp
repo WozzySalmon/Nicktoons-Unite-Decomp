@@ -47,9 +47,9 @@ void AShieldEffect::SetPosition(const TVector4 &a_rcPosition)
     m_refModel->SetPosition(a_rcPosition + m_vOffset);
 }
 
-void AShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pAttacker)
+void AShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pHitPosition, void *a_pAttacker)
 {
-    TVector4 vDir = *a_pUnk;
+    TVector4 vDir = *a_pHitPosition;
     vDir.Substract(a_rcPosition);
     vDir.Normalise();
     vDir.w = 1.0f;
@@ -71,7 +71,7 @@ void AShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *
     m_iAttacker = (TINT)a_pAttacker;
     m_fEffectTime = 0.75f;
     if (m_iHitSound != -1)
-        ASoundManager::ms_pSingleton->PlayCue3D(m_iHitSound, a_pUnk->AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(m_iHitSound, a_pHitPosition->AsVector3(), -1.0f);
 }
 
 void AShieldEffect::Stop()

@@ -25,7 +25,7 @@ TDEFINE_CLASS(AGhostPirateBehaviour, AGhostBehaviour, 0x10000, 16);
 
 AGhostPirateBehaviour::AGhostPirateBehaviour() {}
 
-void AGhostPirateBehaviour::OnScheduleFinished(TINT a_iUnk, void *)
+void AGhostPirateBehaviour::OnScheduleFinished(TINT a_iUnk, TBOOL)
 {
     if (a_iUnk != 0x3A)
         return;
@@ -96,17 +96,17 @@ TBOOL AGhostPirateBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 // it belongs to a function the linker removed (TSTRIPPED).
 TFLOAT AGhostPirateBehaviour::UnkStripped() { return -1.0f; }
 
-TBOOL AGhostPirateBehaviour::GetPreferredRange(TFLOAT *a_pfa_pf1, TFLOAT *a_pfa_pf2, TFLOAT *a_pfa_pf3, TINT a_iUnk)
+TBOOL AGhostPirateBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iWeapon)
 {
-    if (a_iUnk == -1)
-        a_iUnk = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
-    if (a_iUnk == 0xF) {
-        *a_pfa_pf1 = AGhostPirateData::ms_pSingleton->m_fMinRange;
-        *a_pfa_pf2 = AGhostPirateData::ms_pSingleton->m_fMaxRange;
-        *a_pfa_pf3 = AGhostPirateData::ms_pSingleton->m_fRangeTolerance;
+    if (a_iWeapon == -1)
+        a_iWeapon = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
+    if (a_iWeapon == 0xF) {
+        *a_pf1 = AGhostPirateData::ms_pSingleton->m_fMinRange;
+        *a_pf2 = AGhostPirateData::ms_pSingleton->m_fMaxRange;
+        *a_pf3 = AGhostPirateData::ms_pSingleton->m_fRangeTolerance;
         return 1;
     }
-    return AGhostBehaviour::GetPreferredRange(a_pfa_pf1, a_pfa_pf2, a_pfa_pf3, -1);
+    return AGhostBehaviour::GetPreferredRange(a_pf1, a_pf2, a_pf3, -1);
 }
 
 void AGhostPirateBehaviour::SwitchEnemy()

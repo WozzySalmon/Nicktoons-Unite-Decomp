@@ -211,9 +211,9 @@ void ALocationIcon::Render()
     T2GUIElement::Render();
 }
 
-void ALocationIcon::SetFrameColour(TINT a_iUnk)
+void ALocationIcon::SetFrameColour(TINT a_iFrameColour)
 {
-    m_pFrame->m_iColour = a_iUnk;
+    m_pFrame->m_iColour = a_iFrameColour;
 }
 
 // The original's last function constant, -1.0f, belongs to no function left

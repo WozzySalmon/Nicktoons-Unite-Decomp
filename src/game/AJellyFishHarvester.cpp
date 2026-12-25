@@ -178,9 +178,9 @@ AJellyFishHarvester::~AJellyFishHarvester()
     }
 }
 
-void AJellyFishHarvester::SetSuckSound(TINT a_iUnk)
+void AJellyFishHarvester::SetSuckSound(TINT a_iOn)
 {
-    if (a_iUnk == 1) {
+    if (a_iOn == 1) {
         if (m_iSound == -1)
             m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(0x104, m_vTranslation.AsVector3(), -1.0f);
     } else if (m_iSound != -1) {
@@ -539,9 +539,9 @@ void AJellyFishHarvester::CreateSchedule()
     m_oComponents.AddComponent(pSchedule);
 }
 
-void AJellyFishHarvester::SetSuckEffect(TINT a_iUnk)
+void AJellyFishHarvester::SetSuckEffect(TINT a_iOn)
 {
-    if (a_iUnk == 1) {
+    if (a_iOn == 1) {
         if (m_oVacuum.m_iRunning == 0) {
             TMatrix44 oMatrix;
             TVector4 vPos;

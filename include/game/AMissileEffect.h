@@ -22,7 +22,7 @@ public:
     // r4 is the owner entity in AWeaponFoamGloves and 0 in the missile;
     // a_pUnk1 is the effect's pooled name (a TPString8 *), a_pUnk2 the
     // burst's and a_iUnk3 the mask the base keeps.
-    AMissileEffect(void *a_pEntity, TINT a_iUnk2, void *a_pUnk1, void *a_pUnk2,
+    AMissileEffect(void *a_pEntity, TINT a_iAttack, void *a_pUnk1, void *a_pUnk2,
                  TINT a_iUnk3, TFLOAT a_fUnk);
     virtual ~AMissileEffect() {}
 
@@ -33,7 +33,7 @@ public:
     // The foam gloves start a ribbon effect on this helper.
     // The float comes before the two ints: the gloves' calls set f1 before
     // r5 and r6 (AWeaponFoamGloves::ReleaseGloves).
-    void StartRibbon(const TVector4 &a_rVec, TFLOAT a_fScale, TINT a_iUnk1, TINT a_iPhase);
+    void StartRibbon(const TVector4 &a_rVec, TFLOAT a_fScale, TINT a_iAttack, TINT a_iPhase);
     // The -1.0f in the original's .rodata before the vtable: an inline
     // function the linker removed (name and use unknown).
     TFLOAT UnkStripped() TSTRIPPED;

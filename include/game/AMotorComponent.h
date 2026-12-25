@@ -44,7 +44,7 @@ public:
     // Every caller passes its delta time in f1 (ADanny passes 0.0f, AGhostPirate 0.7f).
     virtual void SetStick(const TVector2 &a_rVec, TFLOAT a_fDeltaTime);
     virtual void Jump(TINT a_iForce);
-    virtual void Push(const TVector4 &a_rVec, TFLOAT a_fTime, TFLOAT a_fLift);
+    virtual void Push(const TVector4 &a_rVec, TFLOAT a_fTime, TFLOAT a_fMinSpeedY);
     virtual TFLOAT GetPushTime() = 0;
     virtual TINT CanJump();
     virtual void SetJumpDisabled(TINT a_iDisabled);
@@ -66,7 +66,7 @@ public:
 // Inline, emitted after AMotorComponent.cpp's static initialiser.
 inline void AMotorComponent::SetStick(const TVector2 &a_rVec, TFLOAT a_fDeltaTime) {}
 inline void AMotorComponent::Jump(TINT a_iForce) {}
-inline void AMotorComponent::Push(const TVector4 &a_rVec, TFLOAT a_fTime, TFLOAT a_fLift) {}
+inline void AMotorComponent::Push(const TVector4 &a_rVec, TFLOAT a_fTime, TFLOAT a_fMinSpeedY) {}
 inline TINT AMotorComponent::CanJump() { return 0; }
 inline void AMotorComponent::SetJumpDisabled(TINT a_iDisabled) {}
 inline void AMotorComponent::SetPushForce(const TVector4 &a_rVec, TFLOAT a_fTime) {}

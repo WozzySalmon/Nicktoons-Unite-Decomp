@@ -177,7 +177,7 @@ void AJellyFishSchedule::OnTaskFailed(TINT a_iTask)
     }
 }
 
-void AJellyFishSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void AJellyFishSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
     if (a_iTask != 0x43) {
         if (a_iTask > 0x43) {
@@ -189,7 +189,7 @@ void AJellyFishSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
     } else {
         GetJellyFish()->EndMove(1);
     }
-    AAISchedule::OnTaskFinished(a_iTask, a_bStartNext);
+    AAISchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
 }
 
 void *AJellyFishSchedule::GetScheduleData(TINT a_iSchedule)

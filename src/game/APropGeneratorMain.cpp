@@ -311,11 +311,11 @@ void APropGeneratorMain::OnFrozen(TINT a_iFrozen)
     }
 }
 
-void APropGeneratorMain::SetTargetsShielded(TINT a_iUnk)
+void APropGeneratorMain::SetTargetsShielded(TINT a_iTargetsShielded)
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_apTargets170[i])
-            m_apTargets170[i]->SetShielded((EOnOff)a_iUnk);
+            m_apTargets170[i]->SetShielded((EOnOff)a_iTargetsShielded);
     }
 }
 

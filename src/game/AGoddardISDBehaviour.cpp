@@ -109,9 +109,9 @@ TBOOL AGoddardISDBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 
 TFLOAT AGoddardISDBehaviour::UnkStripped() { return -1.0f; }
 
-void AGoddardISDBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
+void AGoddardISDBehaviour::OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed)
 {
-    AEnemyBehaviour::OnScheduleFinished(a_iSchedule, a_pFailed);
+    AEnemyBehaviour::OnScheduleFinished(a_iSchedule, a_bFailed);
 }
 
 TBOOL AGoddardISDBehaviour::NeedsNewEnemy()
@@ -157,14 +157,14 @@ TINT AGoddardISDBehaviour::ChooseWeapon(TFLOAT a_fDistSq)
     return iState;
 }
 
-TBOOL AGoddardISDBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
+TBOOL AGoddardISDBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iWeapon)
 {
-    if (a_iUnk == -1) {
+    if (a_iWeapon == -1) {
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
-        a_iUnk = pOwner->m_iWeapon;
+        a_iWeapon = pOwner->m_iWeapon;
     }
     AGoddardISDData *pFloats = g_pGoddardISDData->m_pRanges;
-    switch (a_iUnk) {
+    switch (a_iWeapon) {
     case 0x19:
         *a_pf1 = pFloats->m_afUnk0[0];
         *a_pf2 = pFloats->m_afUnk0[1];

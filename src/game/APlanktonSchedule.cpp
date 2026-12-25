@@ -159,9 +159,9 @@ TFLOAT APlanktonSchedule::GetAttackWaitTime()
     }
 }
 
-void APlanktonSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext)
+void APlanktonSchedule::OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule)
 {
-    AEnemySchedule::OnTaskFinished(a_iTask, a_bStartNext);
+    AEnemySchedule::OnTaskFinished(a_iTask, a_bEndSchedule);
 }
 
 void *APlanktonSchedule::GetScheduleData(TINT a_iSchedule)

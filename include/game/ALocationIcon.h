@@ -22,7 +22,7 @@ public:
     virtual void Render();
 
     // Sets the colour of the frame.
-    void SetFrameColour(TINT a_iUnk);
+    void SetFrameColour(TINT a_iFrameColour);
     void SetArrowAngle(TFLOAT a_fAngle);
     // Shows both pictures and places the icon at the screen's edge (ALocationIcon::PlaceAtScreenEdge).
     void ShowAlways(TFLOAT a_fDeltaTime);

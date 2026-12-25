@@ -163,9 +163,9 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
     GetShotCost(m_iStrike, 1);
 }
 
-void AWeaponGhostFist::SetCollisionMask(TINT a_iUnk)
+void AWeaponGhostFist::SetCollisionMask(TINT a_iCollisionMask)
 {
-    m_iCollisionMask = a_iUnk == 1 ? 0x10 : 0xC1;
+    m_iCollisionMask = a_iCollisionMask == 1 ? 0x10 : 0xC1;
 }
 
 void AWeaponGhostFist::SetStrike(TINT a_iStrikeKind)

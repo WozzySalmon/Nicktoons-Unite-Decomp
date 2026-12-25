@@ -12,7 +12,7 @@ class APopperShieldEffect : public AShieldEffect {
 public:
     APopperShieldEffect();
     virtual ~APopperShieldEffect();
-    virtual void Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pAttacker);
+    virtual void Start(const TVector4 &a_rcPosition, TVector4 *a_pHitPosition, void *a_pAttacker);
     virtual void Stop();
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void SetPosition(const TVector4 &a_rcPosition);

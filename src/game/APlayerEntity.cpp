@@ -559,14 +559,14 @@ void *APlayerEntity::CreateMotor()
     return FindComponent<AMotorComponent>();
 }
 
-// Slot 148: the action button (a_iUnk 1: released, which ends the charge
+// Slot 148: the action button (a_iReleased 1: let go, which ends the charge
 // started at 0x448). Holding a prop, the player throws it towards the
 // nearest target (kind 9) when it is in front, else straight ahead; otherwise
 // the player uses the nearest usable thing (slot 164), or with nothing to use
 // starts a charge (slot 192) when not possessing.
-void APlayerEntity::OnActionButton(TINT a_iPressed)
+void APlayerEntity::OnActionButton(TINT a_iReleased)
 {
-    if (a_iPressed == 1) {
+    if (a_iReleased == 1) {
         if (m_iUsingSpecial != 0) {
             UseSpecial(1);
             m_iUsingSpecial = 0;
@@ -626,7 +626,7 @@ void APlayerEntity::OnActionButton(TINT a_iPressed)
         return;
     }
     TBOOL bCharge = CanUseSpecial();
-    if (bCharge == 1 && a_iPressed == 0 && (m_pPossessedCharacter == TNULL || m_iPossessionLocked == 0)) {
+    if (bCharge == 1 && a_iReleased == 0 && (m_pPossessedCharacter == TNULL || m_iPossessionLocked == 0)) {
         UseSpecial(0);
         m_iUsingSpecial = bCharge;
     }
@@ -819,15 +819,15 @@ void APlayerEntity::StruggleAgainstChains()
 
 // Slot 149: called every frame with 1 while the player is holding the
 // action button and with 0 otherwise.
-void APlayerEntity::UpdateAttackButton(TINT a_iPressed)
+void APlayerEntity::UpdateAttackButton(TINT a_iReleased)
 {
     const TFLOAT fMinCharge = 0.1f;
     if (m_pPossessedCharacter != TNULL) {
-        UpdatePossessedAttackButton(a_iPressed);
+        UpdatePossessedAttackButton(a_iReleased);
         return;
     }
     if (IsResized() != 0) {
-        if (a_iPressed == 0) {
+        if (a_iReleased == 0) {
             TINT iReady = 0;
             if (m_iGrowsBack != 0 && CanGrow() != 0) {
                 iReady = 1;
@@ -838,7 +838,7 @@ void APlayerEntity::UpdateAttackButton(TINT a_iPressed)
             SetScale(1.0f);
         }
     }
-    if (a_iPressed != 0) {
+    if (a_iReleased != 0) {
         if (m_iAttackPressIgnored != 0) {
             if (m_iCharging == 1) {
                 StopAttack();
@@ -858,7 +858,7 @@ void APlayerEntity::UpdateAttackButton(TINT a_iPressed)
         m_fChargeTime = 0.0f;
         return;
     }
-    m_iAttackPressIgnored = a_iPressed;
+    m_iAttackPressIgnored = a_iReleased;
     if (m_fTimeSinceAttackButton < fMinCharge || m_iShielding == 1) {
         m_iAttackPressIgnored = 1;
         return;
@@ -2726,9 +2726,9 @@ void APlayerEntity::OnDeath()
 }
 
 // Slot 151.
-void APlayerEntity::OnCommandButton(TINT a_iPressed)
+void APlayerEntity::OnCommandButton(TINT a_iReleased)
 {
-    if (a_iPressed == 0) {
+    if (a_iReleased == 0) {
         m_iCommandHeld = 1;
         m_fCommandHoldTime = 0.0f;
     } else if (m_iCommandHeld != 0) {
@@ -2979,9 +2979,9 @@ void APlayerEntity::OnJumpPressed()
 }
 
 // Slot 157: a_iUnk 0 sets 0x2B0 when the player falls fast enough with 0x4E4 set; otherwise clears it.
-void APlayerEntity::OnJumpButton(TINT a_iPressed)
+void APlayerEntity::OnJumpButton(TINT a_iReleased)
 {
-    if (a_iPressed == 0) {
+    if (a_iReleased == 0) {
         if (m_iJumpCut == 0 && g_iCutJumpOnRelease == 1) {
             TFLOAT fSpeed = 0.25f;
             TVector4 vVelocity;
@@ -3491,9 +3491,9 @@ void APlayerEntity::StartKnockback(TINT a_iKind, const TVector4 *a_pDirection)
     }
 }
 
-void APlayerEntity::Rumble(TINT a_ia_i1, TINT a_ia_i2, TINT a_ia_i3)
+void APlayerEntity::Rumble(TINT a_i1, TINT a_i2, TINT a_i3)
 {
-    AVibrationManager::ms_pSingleton->PlayByStrength(m_iPlayerIndex, a_ia_i1, a_ia_i2, a_ia_i3, 0);
+    AVibrationManager::ms_pSingleton->PlayByStrength(m_iPlayerIndex, a_i1, a_i2, a_i3, 0);
 }
 
 // Spawns the enemy of kind 0 at the player when it has none (AEnemyManager::SpawnEnemy
@@ -3513,7 +3513,7 @@ void APlayerEntity::SpawnAndPossess()
 // slot 113, or its slot 114 when its slot 115 is below 0. The character must
 // stand on the ground (its ground motor's slot 15) and the player must have
 // the ability (weapon 1).
-void APlayerEntity::UpdatePossessedAttackButton(TINT a_iPressed)
+void APlayerEntity::UpdatePossessedAttackButton(TINT a_iReleased)
 {
     if (m_pPossessedCharacter != TNULL) {
         TBOOL bOnGround = TFALSE;
@@ -3521,7 +3521,7 @@ void APlayerEntity::UpdatePossessedAttackButton(TINT a_iPressed)
             m_pPossessedCharacter->FindComponent<AGndMotorComponent>()->IsOnGround()) {
             bOnGround = TTRUE;
         }
-        if (a_iPressed != 0) {
+        if (a_iReleased != 0) {
             if (m_fHoldTime < 0.2f || m_iActionHeld == 0) {
                 m_pPossessedCharacter->PossessedAttack();
             } else if (m_pPossessedCharacter->GetChargeTime() < 0.0f && bOnGround == TTRUE) {
@@ -3531,7 +3531,7 @@ void APlayerEntity::UpdatePossessedAttackButton(TINT a_iPressed)
             }
             m_fHoldTime = -1.0f;
         } else {
-            m_iActionHeld = a_iPressed;
+            m_iActionHeld = a_iReleased;
             m_fHoldTime = 0.0f;
         }
     }

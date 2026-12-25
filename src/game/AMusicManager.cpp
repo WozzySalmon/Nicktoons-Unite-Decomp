@@ -409,10 +409,10 @@ void AMusicManager::SetPaused(TINT a_iPause)
     }
 }
 
-void AMusicManager::PlayStreamed(TINT a_iTrack, TINT a_ia_i1, TINT a_ia_i2)
+void AMusicManager::PlayStreamed(TINT a_iTrack, TINT a_i1, TINT a_i2)
 {
     m_iTrack = a_iTrack;
-    m_iVoice = ASoundManager::ms_pSingleton->PlayCueWithOptions(a_iTrack, a_ia_i1, a_ia_i2);
+    m_iVoice = ASoundManager::ms_pSingleton->PlayCueWithOptions(a_iTrack, a_i1, a_i2);
     if (m_iVoice != -1)
         m_iState = 1;
     else

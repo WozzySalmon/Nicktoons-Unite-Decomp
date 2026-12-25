@@ -165,9 +165,9 @@ void AGorilla::PossessedAttack()
     SetState(0x6F, -1.0f);
 }
 
-void AGorilla::PossessedChargeAttack(TINT a_iPressed)
+void AGorilla::PossessedChargeAttack(TINT a_iReleased)
 {
-    if (a_iPressed == 0) {
+    if (a_iReleased == 0) {
         SetWeapon(0x16);
         SetState(0x6F, -1.0f);
     }

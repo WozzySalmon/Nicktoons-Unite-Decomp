@@ -95,7 +95,7 @@ public:
     TBOOL SetInfiniteEnergy(TINT a_iOn);
     TBOOL SetDamageBoost(TINT a_iOn);
     void ClearCarried();
-    void Rumble(TINT a_ia_i1, TINT a_ia_i2, TINT a_ia_i3);
+    void Rumble(TINT a_i1, TINT a_i2, TINT a_i3);
     static void VoiceEndedCallback(void *a_pUnk, TINT a_iSound, void *a_pPlayer);
     void CommandFollow();
     void ResetCommandButton();
@@ -131,7 +131,7 @@ public:
     // Room in front for the carried bomb.
     TINT CanPlaceBomb(TVector4 *a_pDirection);
     // Slot 149's action-button handling while Danny possesses a character.
-    void UpdatePossessedAttackButton(TINT a_iPressed);
+    void UpdatePossessedAttackButton(TINT a_iReleased);
     // Slot 11's update while Danny possesses a character.
     void UpdatePossession(TFLOAT a_fDeltaTime);
     // Where an AI-controlled player regroups near the visible leader.
@@ -171,16 +171,17 @@ public:
     virtual void SetHumanControlled(TINT a_iControlled); // slot 145: ABob's constructor passes 0
     virtual TBOOL CanJumpAttack(); // slot 146
     virtual TBOOL CanUseWeapon(); // slot 147
-    virtual void OnActionButton(TINT a_iPressed); // slot 148
-    virtual void UpdateAttackButton(TINT a_iPressed); // slot 149
+    // The button handlers get 0 when the button goes down and 1 when it is let go.
+    virtual void OnActionButton(TINT a_iReleased); // slot 148
+    virtual void UpdateAttackButton(TINT a_iReleased); // slot 149
     virtual TINT OnShieldButton(TINT a_iOn, TINT a_iRetry); // slot 150: a_iOn 1 = on, else off (a_iRetry: remember the request when the player can't do it yet)
-    virtual void OnCommandButton(TINT a_iPressed); // slot 151
+    virtual void OnCommandButton(TINT a_iReleased); // slot 151
     virtual void SwitchToPlayer(TINT a_iPlayer); // slot 152: 5 = none
     virtual TBOOL TryAttack(TINT a_iCharged, ANTWorldEntity *a_pOther); // slot 153
     virtual TINT IsStunEffectOn(); // slot 154
     virtual TBOOL CanSwitchWeapon(); // slot 155
     virtual void OnJumpPressed(); // slot 156
-    virtual void OnJumpButton(TINT a_iPressed); // slot 157
+    virtual void OnJumpButton(TINT a_iReleased); // slot 157
     virtual TFLOAT GetEffectHeight() = 0; // slot 158: pure, returns a float (AJimmy's GetEffectHeight loads f1)
     virtual void OnKilledEnemy(); // slot 159
     virtual TBOOL CanSwapPlayer(); // slot 160

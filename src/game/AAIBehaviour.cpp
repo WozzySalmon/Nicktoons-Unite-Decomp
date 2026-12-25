@@ -127,9 +127,9 @@ void AAIBehaviour::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void AAIBehaviour::OnScheduleFinished(TINT a_iSchedule, void *a_pFailed)
+void AAIBehaviour::OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed)
 {
-    if (a_pFailed != TNULL)
+    if (a_bFailed != TFALSE)
         m_fThinkDelay = 0.1f;
 }
 

@@ -334,9 +334,9 @@ void AWeaponRemedy::StartHealBeam()
     m_pGlowModel->SetVisible(1);
 }
 
-void AWeaponRemedy::SetRemedyVisible(TINT a_iUnk)
+void AWeaponRemedy::SetRemedyVisible(TINT a_iVisible)
 {
-    if (a_iUnk == 1 && m_iActive == 1) {
+    if (a_iVisible == 1 && m_iActive == 1) {
         m_pAnimatable->SetVisible(1);
         return;
     }

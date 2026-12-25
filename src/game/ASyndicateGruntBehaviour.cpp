@@ -111,7 +111,7 @@ void ASyndicateGruntBehaviour::ChooseRetreat()
     }
 }
 
-void ASyndicateGruntBehaviour::OnScheduleFinished(TINT a_iId, void *a_pFailed)
+void ASyndicateGruntBehaviour::OnScheduleFinished(TINT a_iId, TBOOL a_bFailed)
 {
     if (a_iId != 0x24) {
         if (a_iId == 0x25)
@@ -119,7 +119,7 @@ void ASyndicateGruntBehaviour::OnScheduleFinished(TINT a_iId, void *a_pFailed)
     } else {
         SetAttackState((ANTCharEntity *)GetSelectedEnemy(), 0);
     }
-    AEnemyBehaviour::OnScheduleFinished(a_iId, a_pFailed);
+    AEnemyBehaviour::OnScheduleFinished(a_iId, a_bFailed);
 }
 
 TBOOL ASyndicateGruntBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
@@ -238,11 +238,11 @@ void ASyndicateGruntBehaviour::SetAttackState(ANTCharEntity *a_pTarget, TINT a_i
     }
 }
 
-TBOOL ASyndicateGruntBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
+TBOOL ASyndicateGruntBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iWeapon)
 {
-    if (a_iUnk == -1)
-        a_iUnk = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
-    switch (a_iUnk) {
+    if (a_iWeapon == -1)
+        a_iWeapon = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
+    switch (a_iWeapon) {
     case 7:
         *a_pf1 = g_pGruntData->m_pRanges->m_fUnk0;
         *a_pf2 = g_pGruntData->m_pRanges->m_fUnk4;

@@ -36,7 +36,7 @@ public:
     virtual void SetPickupFrozen(TINT a_iFrozen); // slot 79
     virtual void SetFade(TFLOAT a_fOpacity); // slot 80
     virtual void SetRippleFade(TFLOAT a_fAlpha); // slot 81
-    virtual void SetMeshFade(TFLOAT a_fUnk); // slot 82
+    virtual void SetMeshFade(TFLOAT a_fMeshFade); // slot 82
 
     void UpdateSpherePosition(TFLOAT a_fUnk);
 

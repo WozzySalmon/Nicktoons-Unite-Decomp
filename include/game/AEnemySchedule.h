@@ -36,7 +36,7 @@ public:
     virtual void OnTaskFailed(TINT a_iTask); // slot 14
     // Slots 15 and 16 are inherited from AAISchedule; this unit overrides
     // them.
-    virtual void OnTaskFinished(TINT a_iTask, TBOOL a_bStartNext);
+    virtual void OnTaskFinished(TINT a_iTask, TBOOL a_bEndSchedule);
     virtual TBOOL StartTask(TINT a_iTask);
     virtual void UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime); // slot 17
     // AGiantClamSchedule::UpdateTask calls slot 18 and tests its result.
@@ -52,7 +52,7 @@ public:
     virtual TFLOAT GetTask29Time(); // slot 26
 
     // Registers the enemy's task ids 0x0D-0x17 with the given table.
-    void SetKnockbackInterrupts(const void *a_pUnk);
+    void SetKnockbackInterrupts(const void *a_pInterrupts);
 
     TFLOAT m_fTaskTime;   // 0x40: task override / random delay
     TFLOAT m_fAttackTimeLeft;   // 0x44: the current attack's remaining time

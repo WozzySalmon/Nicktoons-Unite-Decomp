@@ -49,7 +49,7 @@ public:
     void Update(TFLOAT a_fDelta);
     void UpdateModel();
     void SetDoodlePosition(const TVector4 &a_rVec);
-    void ShowModel(TINT a_iUnk);
+    void ShowModel(TINT a_iShow);
     void LureNearby();
     void SetBig(TINT a_iFlag);
 

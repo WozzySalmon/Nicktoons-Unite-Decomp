@@ -27,7 +27,7 @@ public:
     virtual void PostCreate();                        // slot 35
     virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
 
-    void SetHumSound(TINT a_iUnk);
+    void SetHumSound(TINT a_iOn);
     void Activate();
 
     TRef<AModelInstance> m_apBeams[11]; // 0x110
