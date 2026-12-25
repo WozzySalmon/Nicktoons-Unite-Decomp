@@ -16,38 +16,37 @@ struct GXTexObj {
 // known, so they are declared with their addresses.
 //
 // The GX FIFO is a memory-mapped register at 0xCC008000: every store sends
-// one word to the graphics processor, so its data has to be volatile (a
-// struct at 0xCC000000 with the register at 0x8000 makes ProDG use the
-// original's "lis 0xcc01 / store -0x8000(r9)" addressing).
+// one word to the graphics processor, so its data has to be volatile. The game
+// reaches it through a symbol, not a constant address: only then does GCC know
+// that a store to it can't change the stack, which decides the instruction
+// order in TViewport::BeginSKU. Nintendo's headers call it GXWGFifo and leave
+// the address to the linker; `.set` gives it to the assembler instead, so our
+// objects hold the plain address (lis 0xcc01, store -0x8000), like the original.
+// Of unknown length, since ProDG reaches objects of up to 8 bytes through r13.
 union GXFIFOData {
     TFLOAT m_fValue;
     TUINT32 m_uiValue;
 };
 
-struct GXFIFO {
-    TUINT8 m_aUnk[0x8000]; // 0x0
-    volatile GXFIFOData m_oData; // 0x8000
-};
+asm(".set GXWGFifo, 0xCC008000");
+extern volatile GXFIFOData GXWGFifo[];
 
 static inline void GXPosition3f32(const TFLOAT a_fX, const TFLOAT a_fY, const TFLOAT a_fZ)
 {
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
-    pFIFO->m_oData.m_fValue = a_fX;
-    pFIFO->m_oData.m_fValue = a_fY;
-    pFIFO->m_oData.m_fValue = a_fZ;
+    GXWGFifo[0].m_fValue = a_fX;
+    GXWGFifo[0].m_fValue = a_fY;
+    GXWGFifo[0].m_fValue = a_fZ;
 }
 
 static inline void GXColor1u32(const TUINT32 a_uiColour)
 {
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
-    pFIFO->m_oData.m_uiValue = a_uiColour;
+    GXWGFifo[0].m_uiValue = a_uiColour;
 }
 
 static inline void GXTexCoord2f32(const TFLOAT a_fS, const TFLOAT a_fT)
 {
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
-    pFIFO->m_oData.m_fValue = a_fS;
-    pFIFO->m_oData.m_fValue = a_fT;
+    GXWGFifo[0].m_fValue = a_fS;
+    GXWGFifo[0].m_fValue = a_fT;
 }
 
 // The copy MakeGXMatrix makes is a 3x4 matrix (0x30 bytes, GX's Mtx), not a

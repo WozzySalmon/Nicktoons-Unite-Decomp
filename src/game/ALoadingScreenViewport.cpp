@@ -270,17 +270,16 @@ void ALoadingScreenViewport::DrawQuad(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT 
     Unk8003A720();
     Unk8003AAEC(0x80, 1, 4);
     TUINT8 uiAlpha = a_iAlpha;
-    GXFIFO *pFIFO = reinterpret_cast<GXFIFO *>(0xCC000000);
 #define GX_VERTEX(X, Y, U, V) \
-    *reinterpret_cast<volatile TINT16 *>(&pFIFO->m_oData) = X; \
-    *reinterpret_cast<volatile TINT16 *>(&pFIFO->m_oData) = Y; \
-    *reinterpret_cast<volatile TINT16 *>(&pFIFO->m_oData) = 0; \
-    *reinterpret_cast<volatile signed char *>(&pFIFO->m_oData) = -1; \
-    *reinterpret_cast<volatile signed char *>(&pFIFO->m_oData) = -1; \
-    *reinterpret_cast<volatile signed char *>(&pFIFO->m_oData) = -1; \
-    *reinterpret_cast<volatile TUINT8 *>(&pFIFO->m_oData) = uiAlpha; \
-    pFIFO->m_oData.m_fValue = U; \
-    pFIFO->m_oData.m_fValue = V;
+    *reinterpret_cast<volatile TINT16 *>(&GXWGFifo[0]) = X; \
+    *reinterpret_cast<volatile TINT16 *>(&GXWGFifo[0]) = Y; \
+    *reinterpret_cast<volatile TINT16 *>(&GXWGFifo[0]) = 0; \
+    *reinterpret_cast<volatile signed char *>(&GXWGFifo[0]) = -1; \
+    *reinterpret_cast<volatile signed char *>(&GXWGFifo[0]) = -1; \
+    *reinterpret_cast<volatile signed char *>(&GXWGFifo[0]) = -1; \
+    *reinterpret_cast<volatile TUINT8 *>(&GXWGFifo[0]) = uiAlpha; \
+    GXWGFifo[0].m_fValue = U; \
+    GXWGFifo[0].m_fValue = V;
     GX_VERTEX(iLeft, iTop, a_fU, a_fV)
     GX_VERTEX(iRight, iTop, fU2, a_fV)
     GX_VERTEX(iRight, iBottom, fU2, fV2)

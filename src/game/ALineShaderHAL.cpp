@@ -65,17 +65,16 @@ void ALineShaderHAL::AddLineDirect(const TVector3 &a_rcStart, const TVector3 &a_
     Unk8003AD0C(0);
     Unk8003AAEC(0xB0, 0, 2);
 
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
     TFLOAT fX = a_rcStart.x, fY = a_rcStart.y, fZ = a_rcStart.z;
-    pFIFO->m_oData.m_fValue = fX;
-    pFIFO->m_oData.m_fValue = fY;
-    pFIFO->m_oData.m_fValue = fZ;
-    pFIFO->m_oData.m_uiValue = a_uiStartColour;
+    GXWGFifo[0].m_fValue = fX;
+    GXWGFifo[0].m_fValue = fY;
+    GXWGFifo[0].m_fValue = fZ;
+    GXWGFifo[0].m_uiValue = a_uiStartColour;
     fX = a_rcEnd.x;
     fY = a_rcEnd.y;
     fZ = a_rcEnd.z;
-    pFIFO->m_oData.m_fValue = fX;
-    pFIFO->m_oData.m_fValue = fY;
-    pFIFO->m_oData.m_fValue = fZ;
-    pFIFO->m_oData.m_uiValue = a_uiEndColour;
+    GXWGFifo[0].m_fValue = fX;
+    GXWGFifo[0].m_fValue = fY;
+    GXWGFifo[0].m_fValue = fZ;
+    GXWGFifo[0].m_uiValue = a_uiEndColour;
 }

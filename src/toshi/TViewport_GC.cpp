@@ -49,13 +49,6 @@ void TViewport::ChangeSKU(ChangeEvent *a_pEvent)
 {
 }
 
-// One corner of the rectangle BeginSKU clears (this helper is a guess).
-static inline void WriteClearVertex(const TFLOAT &a_rfX, const TFLOAT &a_rfY, const TFLOAT &a_rfDepth, TUINT32 a_uiColour)
-{
-    GXPosition3f32(a_rfX, a_rfY, a_rfDepth);
-    GXColor1u32(a_uiColour);
-}
-
 void TViewport::BeginSKU()
 {
     if (m_aUnk14 != TTRUE)
@@ -146,10 +139,14 @@ void TViewport::BeginSKU()
     Unk8003AAEC(0x80, 1, 4);
 
     TUINT32 uiColour = (r << 24) | (g << 16) | (b << 8);
-    WriteClearVertex(0.0f, 0.0f, lbl_8019613C, uiColour);
-    WriteClearVertex(fWidth, 0.0f, lbl_8019613C, uiColour);
-    WriteClearVertex(fWidth, fHeight, lbl_8019613C, uiColour);
-    WriteClearVertex(0.0f, fHeight, lbl_8019613C, uiColour);
+    GXPosition3f32(0.0f, 0.0f, lbl_8019613C);
+    GXColor1u32(uiColour);
+    GXPosition3f32(fWidth, 0.0f, lbl_8019613C);
+    GXColor1u32(uiColour);
+    GXPosition3f32(fWidth, fHeight, lbl_8019613C);
+    GXColor1u32(uiColour);
+    GXPosition3f32(0.0f, fHeight, lbl_8019613C);
+    GXColor1u32(uiColour);
 
     Unk8003E3E4(afSavedProjection);
     Unk8003E07C(1, 3, 1);

@@ -92,13 +92,12 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
 
     // The index buffer is sent three halfwords at a time.
     TUINT16 (*pIndices)[3] = (TUINT16 (*)[3])((TIndexPoolResource *)pIndexPool)->GetIndexData();
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
     TUINT32 i = 0;
     while (i < pIndexPool->m_uiNumIndices) {
-        *(TUINT16 *)&pFIFO->m_oData = (*pIndices)[0];
+        *(TUINT16 *)&GXWGFifo[0] = (*pIndices)[0];
         i++;
-        *(TUINT16 *)&pFIFO->m_oData = (*pIndices)[1];
-        *(TUINT16 *)&pFIFO->m_oData = (*pIndices)[2];
+        *(TUINT16 *)&GXWGFifo[0] = (*pIndices)[1];
+        *(TUINT16 *)&GXWGFifo[0] = (*pIndices)[2];
         pIndices++;
     }
 }

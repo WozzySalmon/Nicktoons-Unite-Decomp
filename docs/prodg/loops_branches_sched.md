@@ -1638,3 +1638,11 @@ match in about 250,000 such spellings. What found it (2026-12-23):
   AModel::RemoveInstance (`TComparator<AModelInstance *>::IsEqual(it.Value(),
   a_pInstance)` instead of `it.Value() == a_pInstance`) and AInputMap's
   `FindLast`, both open for a long time.
+- **Memory-mapped registers are symbols, not constant addresses.** With
+  `*(volatile T *)0xCC008000` the scheduler must assume that a store to the
+  register can change anything, the stack included, so loads from the stack get
+  more dependents and go first. With `extern volatile T GXWGFifo[];` (the
+  address from `.set` or the linker) GCC knows that they are different objects.
+  The instructions are the same (`lis 0xcc01`, store `-0x8000`), only their order
+  changes: TViewport::BeginSKU, open for a long time as "a scheduling tie", matched
+  at once, and all other users of the FIFO still match (include/dolphin/gx.h).

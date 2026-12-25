@@ -1196,7 +1196,7 @@ config.libs = [
             Object(Matching, "toshi/TGUIMemory.cpp"),
             Object(Matching, "toshi/TRenderGCInterface.cpp"),
             Object(Matching, "toshi/TRenderInterface.cpp"),
-            Object(NonMatching, "toshi/TViewport_GC.cpp"),
+            Object(Matching, "toshi/TViewport_GC.cpp"),
             Object(Matching, "toshi/TViewport.cpp"),
             Object(Matching, "toshi/TIndexFactoryResource.cpp"),
             Object(Matching, "toshi/TGUITextureSectionBlock.cpp"),

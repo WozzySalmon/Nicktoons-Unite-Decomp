@@ -150,25 +150,24 @@ void ASpriteShader::RenderTriangle(const TFLOAT a_fX1, const TFLOAT a_fY1, const
     }
 
     Unk8003AAEC(0x98, 0, 3);
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
-    pFIFO->m_oData.m_fValue = a_fX1;
-    pFIFO->m_oData.m_fValue = a_fY1;
-    pFIFO->m_oData.m_fValue = a_fZ;
-    pFIFO->m_oData.m_uiValue = uiColour;
-    pFIFO->m_oData.m_fValue = a_fU1;
-    pFIFO->m_oData.m_fValue = a_fV1;
-    pFIFO->m_oData.m_fValue = a_fX2;
-    pFIFO->m_oData.m_fValue = a_fY2;
-    pFIFO->m_oData.m_fValue = a_fZ;
-    pFIFO->m_oData.m_uiValue = uiColour;
-    pFIFO->m_oData.m_fValue = a_fU2;
-    pFIFO->m_oData.m_fValue = a_fV2;
-    pFIFO->m_oData.m_fValue = a_fX3;
-    pFIFO->m_oData.m_fValue = a_fY3;
-    pFIFO->m_oData.m_fValue = a_fZ;
-    pFIFO->m_oData.m_uiValue = uiColour;
-    pFIFO->m_oData.m_fValue = a_fU3;
-    pFIFO->m_oData.m_fValue = a_fV3;
+    GXWGFifo[0].m_fValue = a_fX1;
+    GXWGFifo[0].m_fValue = a_fY1;
+    GXWGFifo[0].m_fValue = a_fZ;
+    GXWGFifo[0].m_uiValue = uiColour;
+    GXWGFifo[0].m_fValue = a_fU1;
+    GXWGFifo[0].m_fValue = a_fV1;
+    GXWGFifo[0].m_fValue = a_fX2;
+    GXWGFifo[0].m_fValue = a_fY2;
+    GXWGFifo[0].m_fValue = a_fZ;
+    GXWGFifo[0].m_uiValue = uiColour;
+    GXWGFifo[0].m_fValue = a_fU2;
+    GXWGFifo[0].m_fValue = a_fV2;
+    GXWGFifo[0].m_fValue = a_fX3;
+    GXWGFifo[0].m_fValue = a_fY3;
+    GXWGFifo[0].m_fValue = a_fZ;
+    GXWGFifo[0].m_uiValue = uiColour;
+    GXWGFifo[0].m_fValue = a_fU3;
+    GXWGFifo[0].m_fValue = a_fV3;
     Unk8003E07C(1, 3, 0);
 }
 
@@ -390,15 +389,14 @@ void ASpriteShader::RenderLineImpl(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFL
     Unk8003E07C(0, 3, 0);
     Unk8003AAEC(0xB0, 0, 2);
 
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
-    pFIFO->m_oData.m_fValue = a_fX1;
-    pFIFO->m_oData.m_fValue = a_fY1;
-    pFIFO->m_oData.m_fValue = a_fZ;
-    pFIFO->m_oData.m_uiValue = uiColour;
-    pFIFO->m_oData.m_fValue = a_fX2;
-    pFIFO->m_oData.m_fValue = a_fY2;
-    pFIFO->m_oData.m_fValue = a_fZ;
-    pFIFO->m_oData.m_uiValue = uiColour;
+    GXWGFifo[0].m_fValue = a_fX1;
+    GXWGFifo[0].m_fValue = a_fY1;
+    GXWGFifo[0].m_fValue = a_fZ;
+    GXWGFifo[0].m_uiValue = uiColour;
+    GXWGFifo[0].m_fValue = a_fX2;
+    GXWGFifo[0].m_fValue = a_fY2;
+    GXWGFifo[0].m_fValue = a_fZ;
+    GXWGFifo[0].m_uiValue = uiColour;
     Unk8003E07C(1, 3, 1);
 }
 

@@ -91,6 +91,18 @@ def main():
     jobs = [(k, versions[i:i + a.per], prelude, a.unit, a.target, a.flags.split(), outdir)
             for k, i in enumerate(range(0, len(versions), a.per))]
     try:
+        # An error in the shared part would fail every version, one by one.
+        shared = Path(outdir) / "shared.cpp"
+        shared.write_text(prelude + "\nint SharedPart(int a) { return a + 1; }\n")
+        ok, log = fncmp.compile_src(str(shared), "3.9.3", a.flags.split(), f"{outdir}/shared.o",
+                                    unit_override=a.unit, allow_fail=True)
+        if not ok:
+            sys.exit(f"the prelude or the shared helpers don't compile:\n{log[-1500:]}")
+        # The first versions alone, so that a mistake in all of them shows at once.
+        first = [compile_chunk((f"first{k}", [v], prelude, a.unit, a.target, a.flags.split(), outdir))[0]
+                 for k, v in enumerate(versions[:3])]
+        if all(r[0] == 9999 for r in first):
+            sys.exit(f"the first {len(first)} versions don't compile: {first[0][2]}")
         with ProcessPoolExecutor(a.j) as pool:
             results = [r for part in pool.map(compile_chunk, jobs) for r in part]
     finally:
