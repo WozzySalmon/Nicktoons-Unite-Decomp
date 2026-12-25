@@ -342,7 +342,7 @@ game/ACharacterHudElement.cpp:
 	.vmtext     start:0x7F01D234 end:0x7F01D5E0
 	.rodata     start:0x80047048 end:0x800470C0
 
-game/TUnk7F01D5E0.cpp:
+game/ALivesHudElement.cpp:
 	.vmtext     start:0x7F01D5E0 end:0x7F01D9B8
 	.rodata     start:0x800470C0 end:0x80047180
 

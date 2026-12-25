@@ -144,8 +144,8 @@ public:
     void UpdateFadeFromBlack(TFLOAT a_fDeltaTime);
     // Uses only the singleton; AInputMap's combo passes 0 (unused).
     static TBOOL EndLevelCommand(TINT a_iUnused);
-    void CreateTokenHUD();
-    void CreateTimerHUD();
+    void CreateLivesHUD();
+    void CreateScrewHUD();
     void StartOpeningSequence();
     void TriggerEntitiesNamed(const TCHAR *a_szName);
     void TriggerRoomEntities();
@@ -174,7 +174,7 @@ public:
     TINT m_iUpgradesShown;          // 0xA0
     TINT m_iScoresShown;          // 0xA4
     TINT m_iSavedHudFlags;          // 0xA8
-    void *m_pLetterBox;         // 0xAC
+    void *m_pLivesHud;         // 0xAC
     void *m_pScrew;         // 0xB0
 #ifdef ANICKTOONSWORLDSTATE_SOURCE
     T2GUIRectangle m_oUnkB4; // 0xB4

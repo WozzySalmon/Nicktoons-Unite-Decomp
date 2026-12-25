@@ -236,7 +236,7 @@ public:
     TFLOAT m_fBarFlashSpeed;     // 0xD0
     TFLOAT m_fIconFadeDelay;     // 0xD4
     TFLOAT m_fIconFadeSpeed;     // 0xD8
-    TFLOAT m_fFadeSpeed;     // 0xDC: a HUD element's fade speed (ANickToonsWorldState passes it)
+    TFLOAT m_fWeaponAlpha;     // 0xDC: the weapon icon fades to it
     TUINT8 m_aUnkE0[4];  // 0xE0..0xE3
     TFLOAT m_fJimmyScale;     // 0xE4: Jimmy's HUD scale
     TFLOAT m_fTimmyScale;     // 0xE8: Timmy's
@@ -273,19 +273,19 @@ public:
     TFLOAT m_fArrowCircleScale;    // 0x164: the HUD arrow's circle scale
     TFLOAT m_fCircleAlpha;    // 0x168
     TFLOAT m_fLivesFadeSpeed;    // 0x16C
-    TFLOAT m_fShadowFadeSpeed;    // 0x170: the shadow element's fade speed (ANickToonsWorldState passes it)
+    TFLOAT m_fLivesAlpha;    // 0x170: the lives counter fades to it
     TFLOAT m_fLivesFadeDelay;    // 0x174
-    TFLOAT m_fTokenHudWidth;    // 0x178: the shadow element's size (ANickToonsWorldState passes both)
-    TFLOAT m_fTokenHudHeight;    // 0x17C
-    TFLOAT m_fTokenHudX;    // 0x180: its position
-    TFLOAT m_fTokenHudY;    // 0x184
-    TFLOAT m_fTokenHudScale;    // 0x188
+    TFLOAT m_fLivesHudWidth;    // 0x178: the lives counter's size
+    TFLOAT m_fLivesHudHeight;    // 0x17C
+    TFLOAT m_fLivesHudX;    // 0x180: its position
+    TFLOAT m_fLivesHudY;    // 0x184
+    TFLOAT m_fLivesHudScale;    // 0x188
     TFLOAT m_fLivesScale;    // 0x18C
     TFLOAT m_fLivesFlashTime;    // 0x190: the lives counter's flash time
     TFLOAT m_fLivesHolderWidth;    // 0x194
-    TFLOAT m_fTokenTextRed;    // 0x198
-    TFLOAT m_fTokenTextGreen;    // 0x19C
-    TFLOAT m_fTokenTextBlue;    // 0x1A0
+    TFLOAT m_fLivesTextRed;    // 0x198
+    TFLOAT m_fLivesTextGreen;    // 0x19C
+    TFLOAT m_fLivesTextBlue;    // 0x1A0
     TFLOAT m_fLivesFlashRed;    // 0x1A4
     TFLOAT m_fLivesFlashGreen;    // 0x1A8
     TFLOAT m_fLivesFlashBlue;    // 0x1AC
@@ -298,7 +298,7 @@ public:
     TFLOAT m_fWeaponFlashGreen;    // 0x1C8
     TFLOAT m_fWeaponFlashBlue;    // 0x1CC
     TFLOAT m_fWeaponFlashDelay;    // 0x1D0
-    TFLOAT m_fScrewAlpha;    // 0x1D4: the counter element's values (ANickToonsWorldState passes all three)
+    TFLOAT m_fScrewAlpha;    // 0x1D4: the HUD's screws and wire
     TFLOAT m_fScrewFadeSpeed;    // 0x1D8
     TFLOAT m_fScrewFadeDelay;    // 0x1DC
     TFLOAT m_fScrew0X;    // 0x1E0
@@ -313,8 +313,8 @@ public:
     TFLOAT m_fScrew4Y;
     TFLOAT m_fScrew5X;
     TFLOAT m_fScrew5Y;
-    TFLOAT m_fScrewElementX;
-    TFLOAT m_fScrewElementY;
+    TFLOAT m_fWireX;
+    TFLOAT m_fWireY;
     TFLOAT m_fLowEnergy;    // 0x218: below this share of the maximum the energy bar flashes
     TFLOAT m_fHudLayerWidth;    // 0x21C: the size of the HUD's second root
     TFLOAT m_fHudLayerHeight;    // 0x220

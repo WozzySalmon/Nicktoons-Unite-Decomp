@@ -263,7 +263,7 @@ void AHudWeaponIcon::SetCharacterMode(TINT a_iMode)
     }
 }
 
-void AHudWeaponIcon::SetFadeSpeed(TFLOAT a_fUnk)
+void AHudWeaponIcon::SetTargetAlpha(TFLOAT a_fUnk)
 {
     m_pPicture1->m_fTargetAlpha = a_fUnk;
     m_pPicture2->m_fTargetAlpha = a_fUnk;

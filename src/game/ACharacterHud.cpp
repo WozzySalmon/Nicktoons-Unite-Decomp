@@ -238,18 +238,18 @@ void ACharacterHud::SetFadesRunning(TINT a_iRunning)
     m_pWeaponIcon->SetFadesRunning(a_iRunning);
 }
 
-void ACharacterHud::SetFadeSpeeds(TFLOAT a_fUnk)
+void ACharacterHud::SetTargetAlphas(TFLOAT a_fUnk)
 {
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
-    m_pCharacterIcon->SetFaceFadeSpeed(pBlock->m_fFaceAlpha);
-    m_pCharacterIcon->SetTokenFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fTokenAlpha);
-    m_pCharacterIcon->SetCountFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fCountAlpha);
-    m_pCharacterIcon->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fCircleAlpha);
-    m_pHealthIcon->SetFrontFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fBarFrontAlpha);
-    m_pHealthIcon->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fBarBackAlpha);
-    m_pEnergyIcon->SetFrontFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fBarFrontAlpha);
-    m_pEnergyIcon->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fBarBackAlpha);
-    m_pWeaponIcon->SetFadeSpeed(a_fUnk);
+    m_pCharacterIcon->SetFaceTargetAlpha(pBlock->m_fFaceAlpha);
+    m_pCharacterIcon->SetTokenTargetAlpha(AHudData::ms_pSingleton->m_pBars->m_fTokenAlpha);
+    m_pCharacterIcon->SetCountTargetAlpha(AHudData::ms_pSingleton->m_pBars->m_fCountAlpha);
+    m_pCharacterIcon->SetBackTargetAlpha(AHudData::ms_pSingleton->m_pBars->m_fCircleAlpha);
+    m_pHealthIcon->SetFrontTargetAlpha(AHudData::ms_pSingleton->m_pBars->m_fBarFrontAlpha);
+    m_pHealthIcon->SetBackTargetAlpha(AHudData::ms_pSingleton->m_pBars->m_fBarBackAlpha);
+    m_pEnergyIcon->SetFrontTargetAlpha(AHudData::ms_pSingleton->m_pBars->m_fBarFrontAlpha);
+    m_pEnergyIcon->SetBackTargetAlpha(AHudData::ms_pSingleton->m_pBars->m_fBarBackAlpha);
+    m_pWeaponIcon->SetTargetAlpha(a_fUnk);
 }
 
 void ACharacterHud::SetWeaponAttachment(TINT a_iAnchor, TINT a_iPivot)

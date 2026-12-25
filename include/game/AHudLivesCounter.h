@@ -18,7 +18,7 @@ public:
 
     void SetFadesRunning(TINT a_iRunning);
     void StartFades();
-    void SetFadeSpeed(TFLOAT a_fUnk);
+    void SetTargetAlpha(TFLOAT a_fUnk);
     void SetTextColour(TUINT32 a_uiColour);
     // Shows the lives count; it flashes when the count changed.
     void UpdateLives();

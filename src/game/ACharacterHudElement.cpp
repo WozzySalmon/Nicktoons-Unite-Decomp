@@ -95,10 +95,10 @@ void ACharacterHudElement::SetFadesRunning(TINT a_iFlag)
         m_pElement->SetFadesRunning(a_iFlag);
 }
 
-void ACharacterHudElement::SetFadeSpeeds(TFLOAT a_fValue)
+void ACharacterHudElement::SetTargetAlphas(TFLOAT a_fValue)
 {
     if (m_pElement != TNULL)
-        m_pElement->SetFadeSpeeds(a_fValue);
+        m_pElement->SetTargetAlphas(a_fValue);
 }
 
 void ACharacterHudElement::SetWeaponAttachment(TINT a_iAnchor, TINT a_iPivot)
@@ -113,12 +113,12 @@ void ACharacterHudElement::SetWeaponScale(TFLOAT a_fScale)
         m_pElement->SetWeaponScale(a_fScale);
 }
 
-TINT ACharacterHudElement::Unk7F01D5C8()
+TINT ACharacterHudElement::GetWeaponIcon()
 {
-    return m_pElement->m_iUnk64;
+    return m_pElement->m_iWeaponIcon;
 }
 
-TINT ACharacterHudElement::Unk7F01D5D4()
+TINT ACharacterHudElement::GetHealthIcon()
 {
-    return m_pElement->m_iUnk58;
+    return m_pElement->m_iHealthIcon;
 }

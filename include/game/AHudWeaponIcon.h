@@ -33,7 +33,7 @@ public:
     void SetCharacterAttachment(TINT a_iAnchor, TINT a_iPivot);
     // Switches the first picture between the character's two pictures.
     void SetCharacterMode(TINT a_iMode);
-    void SetFadeSpeed(TFLOAT a_fUnk);
+    void SetTargetAlpha(TFLOAT a_fUnk);
 
     AGUIFadingPicture *m_pPicture1; // 0xB4
     AGUIFadingPicture *m_pPicture2; // 0xB8

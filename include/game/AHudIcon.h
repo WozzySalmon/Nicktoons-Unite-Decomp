@@ -21,8 +21,8 @@ public:
     void SetBackColour(TUINT32 a_uiColour);
     void SetFraction(TINT a_iUnk, TFLOAT a_fUnk);
     void SetIconFadesRunning(TINT a_iRunning);
-    void SetFrontFadeSpeed(TFLOAT a_fUnk);
-    void SetBackFadeSpeed(TFLOAT a_fUnk);
+    void SetFrontTargetAlpha(TFLOAT a_fUnk);
+    void SetBackTargetAlpha(TFLOAT a_fUnk);
     void StartIconFades();
 
     TINT m_iPlayerIndex;               // 0xB4

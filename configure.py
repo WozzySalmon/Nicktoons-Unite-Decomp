@@ -1058,7 +1058,7 @@ config.libs = [
             Object(Matching, "game/APlanktonWalkBar.cpp"),
             Object(Matching, "game/AScrewHudElement.cpp"),
             Object(Matching, "game/ACharacterHudElement.cpp"),
-            Object(Matching, "game/TUnk7F01D5E0.cpp"),
+            Object(Matching, "game/ALivesHudElement.cpp"),
             Object(Matching, "game/ASandyHudBar.cpp"),
             Object(Matching, "game/APlayerMarkerHudElement.cpp"),
             Object(Matching, "game/AVladWalkBar.cpp"),

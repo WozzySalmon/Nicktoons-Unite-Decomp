@@ -58,7 +58,7 @@
 
 // The camera HUD element at a player's 0x310 (class in game/ACamera.h, which
 // this unit cannot include): its energy and second bars.
-TINT Unk7F01D5C8(TINT a_pHud) __asm__("Unk7F01D5C8__20ACharacterHudElement");
+TINT GetHudWeaponIcon(TINT a_pHud) __asm__("GetWeaponIcon__20ACharacterHudElement");
 
 // The camera HUD element at the player's 0x310 (class in game/ACamera.h, which
 // this unit cannot include): flashes it.
@@ -66,7 +66,7 @@ void StartFades(TINT a_pHud) __asm__("StartFades__20ACharacterHudElement");
 
 void SetFadesRunning(TINT a_pHud, TINT a_iFlag) __asm__("SetFadesRunning__20ACharacterHudElementi");
 
-TINT Unk7F01D5D4(TINT a_pHud) __asm__("Unk7F01D5D4__20ACharacterHudElement");
+TINT GetHudHealthIcon(TINT a_pHud) __asm__("GetHealthIcon__20ACharacterHudElement");
 
 // ---- AHudHealthIcon: a character's health icon ----
 

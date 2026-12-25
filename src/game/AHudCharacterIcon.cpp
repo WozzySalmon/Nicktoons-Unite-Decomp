@@ -240,22 +240,22 @@ void AHudCharacterIcon::SetFadesRunning(TINT a_iRunning)
     m_pArrowBar->SetAlphaAnimation(a_iRunning, 0, 1);
 }
 
-void AHudCharacterIcon::SetFaceFadeSpeed(TFLOAT a_fUnk)
+void AHudCharacterIcon::SetFaceTargetAlpha(TFLOAT a_fUnk)
 {
     m_pPortrait->m_fTargetAlpha = a_fUnk;
 }
 
-void AHudCharacterIcon::SetTokenFadeSpeed(TFLOAT a_fUnk)
+void AHudCharacterIcon::SetTokenTargetAlpha(TFLOAT a_fUnk)
 {
     m_pBack->m_fTargetAlpha = a_fUnk;
 }
 
-void AHudCharacterIcon::SetCountFadeSpeed(TFLOAT a_fUnk)
+void AHudCharacterIcon::SetCountTargetAlpha(TFLOAT a_fUnk)
 {
     m_pArrowBar->m_fTargetAlpha = a_fUnk;
 }
 
-void AHudCharacterIcon::SetBackFadeSpeed(TFLOAT a_fUnk)
+void AHudCharacterIcon::SetBackTargetAlpha(TFLOAT a_fUnk)
 {
     m_pCircle->m_fTargetAlpha = a_fUnk;
 }

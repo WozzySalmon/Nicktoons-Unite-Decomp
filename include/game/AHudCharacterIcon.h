@@ -19,10 +19,10 @@ public:
     void SetPictureColour(TUINT32 a_uiColour);
     void StartFades();
     void SetFadesRunning(TINT a_iRunning);
-    void SetFaceFadeSpeed(TFLOAT a_fUnk);
-    void SetTokenFadeSpeed(TFLOAT a_fUnk);
-    void SetCountFadeSpeed(TFLOAT a_fUnk);
-    void SetBackFadeSpeed(TFLOAT a_fUnk);
+    void SetFaceTargetAlpha(TFLOAT a_fUnk);
+    void SetTokenTargetAlpha(TFLOAT a_fUnk);
+    void SetCountTargetAlpha(TFLOAT a_fUnk);
+    void SetBackTargetAlpha(TFLOAT a_fUnk);
 
     APlayerEntity *m_pPlayer;     // 0xB4
     TINT m_iShownCharacter;               // 0xB8

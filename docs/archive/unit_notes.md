@@ -16350,7 +16350,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `OnDeactivate` verifies. The first loop calls `ShowCharacterPicture` on each player's 0x310 object without a null check on the player. When the current state is not a fly-through (and not the in-game menu with kind 7 or 8), it clears the music manager's 0x44 and calls `ASoundManager::PauseCategory("Music", 1)`. Otherwise, while `APlayerManager` exists, it hides (slot 9) the HUD element at 0x458 of each player with a 0x310 object. Then it calls `APlayerManager::ReleaseAllButtons` if that singleton exists. The message flag `| 2` is skipped only for menu kind 6. The old code called `Delete` (slot 2) where the original calls `GetClass`, and missed the music and HUD parts.
 - `AGameProgress::ReachLevel` takes a `TINT` (renamed from `...ACs`): it compares the word with 0x11 and 0xE, and `ANickToonsWorldState::OnUpdate` passes `GetLevelOrder`'s int without `extsh`. Values 0xE to 0x11 are a `switch` (the separate `cmpwi 0x11; bgt; cmpwi 0xe; blt` tests); the store keeps the larger short.
 - `OnResume` verifies: the "Music" name is a temporary in the `PauseCategory` call (released straight after it), not a named local.
-- Open: `CreateTokenHUD` builds a two-float position, copies it word by word to a second stack slot and passes that slot's address to `TUnk7F01D5E0`'s constructor (which reads only x and y). That looks like a by-value struct parameter whose copy is a plain member copy. `TVector2`'s user copy constructor would copy with `lfs`/`stfs`, so the type is still unknown.
+- Open: `CreateTokenHUD` builds a two-float position, copies it word by word to a second stack slot and passes that slot's address to `ALivesHudElement`'s constructor (which reads only x and y). That looks like a by-value struct parameter whose copy is a plain member copy. `TVector2`'s user copy constructor would copy with `lfs`/`stfs`, so the type is still unknown.
 
 ### APopper (partial)
 
@@ -18139,7 +18139,7 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - `ASandyHudBar`/`AWalkerBossBar` constructors (verified): the record and the rectangle
   go through the by-value `SetRecord`/`SetRect` inline setters (the double copies),
   now shared in `include/game/ABossBarHudElement.h` (moved from game/AFloatHudElement.cpp).
-  `TUnk7F01D5E0` constructor (verified): `m_oTransform.Scale(...)` (a local
+  `ALivesHudElement` constructor (verified): `m_oTransform.Scale(...)` (a local
   `T2GUITransform` and `PreMultiply`), `MakeColour(r, g, b, 0xFF)` for the colour,
   `SetTranslation(x, y)`; the new element's two words are written through the local
   pointer from `new`, in the order `m_iUnk2C`, `m_iUnk30` (scheduled the other way).
@@ -20299,7 +20299,7 @@ copies differ and are not merged (75-85 instructions).
 
 ## ACamera split in nine (the boss HUD bars and ACamera)
 
-- The old unit 0x7F01CAE0-0x7F01FB44 had nine "bad_alloc" blocks in `.rodata`, one per source file, and each class's functions use only its own block: `APlanktonWalkBar` ("Plankton", rodata 0x80046EF0), `AScrewHudElement` ("ScrewBit"/"WireBit", 0x80046FC0), `ACharacterHudElement` (0x80047048), `TUnk7F01D5E0` (0x800470C0), `ASandyHudBar` ("Sandy", 0x80047180), `APlayerMarkerHudElement` (the overlay shadow, 0x80047270), `AVladWalkBar` ("Vlad", 0x80047418), `AWalkerBossBar` ("Walker", 0x800474E8) and `ACamera` (0x800475D8-0x80047670). All nine are linked. The block at 0x80047670 (a "bad_alloc" and five floats) belongs to no code file.
+- The old unit 0x7F01CAE0-0x7F01FB44 had nine "bad_alloc" blocks in `.rodata`, one per source file, and each class's functions use only its own block: `APlanktonWalkBar` ("Plankton", rodata 0x80046EF0), `AScrewHudElement` ("ScrewBit"/"WireBit", 0x80046FC0), `ACharacterHudElement` (0x80047048), `ALivesHudElement` (0x800470C0), `ASandyHudBar` ("Sandy", 0x80047180), `APlayerMarkerHudElement` (the overlay shadow, 0x80047270), `AVladWalkBar` ("Vlad", 0x80047418), `AWalkerBossBar` ("Walker", 0x800474E8) and `ACamera` (0x800475D8-0x80047670). All nine are linked. The block at 0x80047670 (a "bad_alloc" and five floats) belongs to no code file.
 - The blocks with the "[ERROR]" string after "bad_alloc" include `toshi/TRenderName.h` first; the overlay shadow also includes `toshi/TTextureFactory.h`.
 - `ACamera`'s nine camera functions (LookAtPoint ... IsPointInsideFrustum) are ordinary out-of-line functions in the original's order, before the static initialiser; `GetMatrix` and `SetTranslation` are `TSTRIPPED` and defined inline after the class (the file holding the vtable emitted copies otherwise). Stand-ins supply stripped functions' constants: a 0.0f after the constructor's, and 1.0f; 1.0f; 1.0f, 0.5f; 1.0f, 0.5f between RotateAroundAxis's and IsPointInsideFrustum's.
 - `APlayerMarkerHudElement` has a stand-in for a stripped member with "OverShadowTopBit", "OverShadowBottomBit" and an int-to-float conversion after FlashText's constants; its Update comes after SetMarkerText, and `AScrewHudElement`'s AttachElements/Unk7F01CFA8 come after Show and its Update after Unk7F01D084.

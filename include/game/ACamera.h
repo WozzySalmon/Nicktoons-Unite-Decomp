@@ -135,15 +135,15 @@ public:
     void ShowCharacter() __asm__("ShowCharacter__13ACharacterHud");
     void StartFades() __asm__("StartFades__13ACharacterHud");
     void SetFadesRunning(TINT a_iFlag) __asm__("SetFadesRunning__13ACharacterHudi");
-    void SetFadeSpeeds(TFLOAT a_fValue) __asm__("SetFadeSpeeds__13ACharacterHudf");
+    void SetTargetAlphas(TFLOAT a_fValue) __asm__("SetTargetAlphas__13ACharacterHudf");
     void SetWeaponAttachment(TINT a_iAnchor, TINT a_iPivot) __asm__("SetWeaponAttachment__13ACharacterHudii");
     void SetWeaponScale(TFLOAT a_fScale) __asm__("SetWeaponScale__13ACharacterHudf");
     // Refreshes the element from its player's id (0x4C->0x314).
     void UpdateName() __asm__("UpdateName__13ACharacterHud");
     TUINT8 m_aUnk4C[0xC];  // 0x4C..0x57
-    TINT m_iUnk58;         // 0x58
+    TINT m_iHealthIcon;     // 0x58
     TUINT8 m_aUnk5C[0x8];  // 0x5C..0x63
-    TINT m_iUnk64;         // 0x64
+    TINT m_iWeaponIcon;     // 0x64
     TUINT8 m_aUnk68[0x80 - 0x68]; // 0x68..0x7F
 };
 class AHudLivesCounter : public TUnk7F204B5CData {
@@ -152,7 +152,7 @@ public:
     void StartFades() __asm__("StartFades__16AHudLivesCounter");
     void SetTextColour(TUINT32 a_uiColour) __asm__("SetTextColour__16AHudLivesCounterUl");
     void SetFadesRunning(TINT a_iFlag) __asm__("SetFadesRunning__16AHudLivesCounteri");
-    void SetFadeSpeed(TFLOAT a_fValue) __asm__("SetFadeSpeed__16AHudLivesCounterf");
+    void SetTargetAlpha(TFLOAT a_fValue) __asm__("SetTargetAlpha__16AHudLivesCounterf");
     TUINT8 m_aUnk98[0x118 - 0x98];
 };
 // The text object embedded at the overlay-shadow element's 0xB8 (0x64
@@ -230,19 +230,19 @@ public:
     virtual void Hide();
     virtual void Update(TFLOAT a_fDeltaTime);
 
-    static TBOOL Unk7F01D084();
-    static void Unk7F01D064();
+    static TBOOL Draw();
+    static void DrawCallback();
     void AttachElements();
     void AttachText();
     void StartFades();
     void SetFadesRunning(TINT a_iUnk);
-    void SetFadeSpeeds(TFLOAT a_fUnk);
-    void Unk7F01D1C4(TFLOAT a_fUnk);
-    void Unk7F01D1FC(TFLOAT a_fUnk);
+    void SetTargetAlphas(TFLOAT a_fUnk);
+    void SetAlphaSpeeds(TFLOAT a_fUnk);
+    void SetAlphaDelays(TFLOAT a_fUnk);
 
     TGenericListener m_oListener;   // 0x18
-    AGUIMaterialPicture *m_apElements[6]; // 0x2C..0x40
-    AGUIMaterialPicture *m_pElement;      // 0x44
+    AGUIMaterialPicture *m_apScrews[6]; // 0x2C..0x40
+    AGUIMaterialPicture *m_pWire;      // 0x44
 };
 
 // The single-GUI-element HUD element built by fn_7F01D234.
@@ -266,20 +266,20 @@ public:
     // These wrappers leave r4/f1 for the GUI call (ANickToonsWorldState
     // passes a flag or a float).
     void SetFadesRunning(TINT a_iFlag);
-    void SetFadeSpeeds(TFLOAT a_fValue);
+    void SetTargetAlphas(TFLOAT a_fValue);
     void SetWeaponAttachment(TINT a_iAnchor, TINT a_iPivot);
     void SetWeaponScale(TFLOAT a_fScale);
-    TINT Unk7F01D5C8();
-    TINT Unk7F01D5D4();
+    TINT GetWeaponIcon();
+    TINT GetHealthIcon();
 
     ACharacterHud *m_pElement; // 0x18
 };
 
 // The HUD element built by fn_7F01D5E0, with a listener and one GUI element.
-class TUnk7F01D5E0 : public AHudElement {
+class ALivesHudElement : public AHudElement {
 public:
-    TUnk7F01D5E0(TVector2 a_vPosition, TFLOAT a_fWidth, TFLOAT a_fHeight);
-    virtual ~TUnk7F01D5E0();
+    ALivesHudElement(TVector2 a_vPosition, TFLOAT a_fWidth, TFLOAT a_fHeight);
+    virtual ~ALivesHudElement();
 
     virtual TBOOL OnAttach();
     virtual void OnDetach();
@@ -287,11 +287,11 @@ public:
     virtual void Hide();
     virtual void Update(TFLOAT a_fDeltaTime);
 
-    static TBOOL Unk7F01D928();
-    static void Unk7F01D908();
+    static TBOOL Draw();
+    static void DrawCallback();
     void StartFades();
     void SetFadesRunning(TINT a_iFlag);
-    void SetFadeSpeeds(TFLOAT a_fValue);
+    void SetTargetAlphas(TFLOAT a_fValue);
 
     TGenericListener m_oListener;   // 0x18
     AHudLivesCounter *m_pElement;       // 0x2C

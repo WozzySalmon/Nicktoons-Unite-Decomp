@@ -36,7 +36,7 @@ public:
     TINT m_iActiveGoddards;               // 0x98
     TFLOAT m_fEndDelay;             // 0x9C: ACalamitousBehaviour sets this to 1.0f
     TUINT8 m_aUnkA0[0xC];        // 0xA0..0xAB
-    void *m_pLetterBox;              // 0xAC
+    void *m_pLivesHud;              // 0xAC
     void *m_pScrew;              // 0xB0
     TUINT8 m_aUnkB4[0x124 - 0xB4];
     TINT m_iUnk124;              // 0x124

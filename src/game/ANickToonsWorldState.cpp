@@ -53,7 +53,7 @@ extern TINT g_pMenuInputDevice;
 // ACounterHudElement's constructor (game/AFloatHudElement.cpp).
 void *Unk7F01A1A0(void) __asm__("__18ACounterHudElement");
 // AScrewHudElement's constructor (game/ACamera.cpp).
-void *Unk7F01CC28(void) __asm__("__16AScrewHudElement");
+void *ConstructScrewHud(void) __asm__("__16AScrewHudElement");
 void PauseCategory(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("PauseCategory__13ASoundManagerRC9TPString8i");
 // The message box's AttachToCorner (game/AMessageBoxHudElement.cpp). Its header can't be
 // included here: game/ACamera.h still has a stand-in of AGUIPicture.
@@ -74,7 +74,7 @@ template <> ANickToonsWorldState *TSingleton<ANickToonsWorldState>::ms_pSingleto
 ANickToonsWorldState::ANickToonsWorldState()
     : m_pUnk60(TNULL), m_pViewport(TNULL), m_iUnk68(0), m_fPlayTime(0.0f), m_fUnk70(0.0f), m_iQuitLevel(0),
       m_fFade(0.0f), m_iFadeMode(0), m_fUnk84(5.0f), m_iLevelCompleted(0), m_iRestartLevel(0), m_iShowWeaponUpgrades(1), m_iUnk94(0),
-      m_iUnk98(0), m_fEndDelay(0.0f), m_iUpgradesShown(0), m_iScoresShown(0), m_iSavedHudFlags(0xC2), m_pLetterBox(TNULL), m_pScrew(TNULL)
+      m_iUnk98(0), m_fEndDelay(0.0f), m_iUpgradesShown(0), m_iScoresShown(0), m_iSavedHudFlags(0xC2), m_pLivesHud(TNULL), m_pScrew(TNULL)
 {
     m_iUnk124 = 5;
     m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(s_strUnk80196B8C);
@@ -161,8 +161,8 @@ void ANickToonsWorldState::OnInsertion()
     SetFreeMode(m_pViewport, APlayerManager::ms_pSingleton->GetPlayer(0));
     SetCamera(m_pViewport, g_oTheApp.m_pCameras->GetCurrentCamera());
     AssignFirstDevice();
-    CreateTokenHUD();
-    CreateTimerHUD();
+    CreateLivesHUD();
+    CreateScrewHUD();
     TMalloc(0xF4, TNULL, TNULL, -1);
     m_pUnk60 = (AHudElement *)Unk7F01A1A0();
     AHudElementManager::ms_pSingleton->AddMessageBox(m_pUnk60);
@@ -196,9 +196,9 @@ void ANickToonsWorldState::OnRemoval()
     m_pUnk60 = TNULL;
     delete m_pViewport;
     m_pViewport = TNULL;
-    if (m_pLetterBox != TNULL) {
-        AHudElementManager::ms_pSingleton->RemoveMessageBox((AHudElement *)m_pLetterBox);
-        delete (AHudElement *)m_pLetterBox;
+    if (m_pLivesHud != TNULL) {
+        AHudElementManager::ms_pSingleton->RemoveMessageBox((AHudElement *)m_pLivesHud);
+        delete (AHudElement *)m_pLivesHud;
     }
     if (m_pScrew != TNULL) {
         AHudElementManager::ms_pSingleton->RemoveMessageBox((AHudElement *)m_pScrew);
@@ -422,8 +422,8 @@ void AWorldStateView::StartPlayerHudFades(TINT a_iPlayer)
             }
         }
     }
-    if (m_pLetterBox != TNULL)
-        ((TUnk7F01D5E0 *)m_pLetterBox)->StartFades();
+    if (m_pLivesHud != TNULL)
+        ((ALivesHudElement *)m_pLivesHud)->StartFades();
     if (m_pScrew != TNULL)
         ((AScrewHudElement *)m_pScrew)->StartFades();
 }
@@ -437,8 +437,8 @@ void AWorldStateView::ShowHUD()
         if (pPlayer != TNULL && (void *)pPlayer->m_iHudElement != TNULL)
             ((ACharacterHudElement *)pPlayer->m_iHudElement)->SetFadesRunning(1);
     }
-    if (m_pLetterBox != TNULL)
-        ((TUnk7F01D5E0 *)m_pLetterBox)->SetFadesRunning(1);
+    if (m_pLivesHud != TNULL)
+        ((ALivesHudElement *)m_pLivesHud)->SetFadesRunning(1);
     if (m_pScrew != TNULL)
         ((AScrewHudElement *)m_pScrew)->SetFadesRunning(1);
 }
@@ -448,14 +448,14 @@ void ANickToonsWorldState::FadeOutHUD()
     for (TUINT i = 0; i <= 3; ++i) {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
         if (pPlayer != TNULL && (void *)pPlayer->m_iHudElement != TNULL)
-            ((ACharacterHudElement *)pPlayer->m_iHudElement)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pBars->m_fFadeSpeed);
+            ((ACharacterHudElement *)pPlayer->m_iHudElement)->SetTargetAlphas(AHudData::ms_pSingleton->m_pBars->m_fWeaponAlpha);
     }
-    if (m_pLetterBox != TNULL)
-        ((TUnk7F01D5E0 *)m_pLetterBox)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pBars->m_fShadowFadeSpeed);
+    if (m_pLivesHud != TNULL)
+        ((ALivesHudElement *)m_pLivesHud)->SetTargetAlphas(AHudData::ms_pSingleton->m_pBars->m_fLivesAlpha);
     if (m_pScrew != TNULL) {
-        ((AScrewHudElement *)m_pScrew)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pBars->m_fScrewAlpha);
-        ((AScrewHudElement *)m_pScrew)->Unk7F01D1C4(AHudData::ms_pSingleton->m_pBars->m_fScrewFadeSpeed);
-        ((AScrewHudElement *)m_pScrew)->Unk7F01D1FC(AHudData::ms_pSingleton->m_pBars->m_fScrewFadeDelay);
+        ((AScrewHudElement *)m_pScrew)->SetTargetAlphas(AHudData::ms_pSingleton->m_pBars->m_fScrewAlpha);
+        ((AScrewHudElement *)m_pScrew)->SetAlphaSpeeds(AHudData::ms_pSingleton->m_pBars->m_fScrewFadeSpeed);
+        ((AScrewHudElement *)m_pScrew)->SetAlphaDelays(AHudData::ms_pSingleton->m_pBars->m_fScrewFadeDelay);
     }
 }
 
@@ -495,18 +495,18 @@ TBOOL ANickToonsWorldState::EndLevelCommand(TINT a_iUnused)
     return TTRUE;
 }
 
-void ANickToonsWorldState::CreateTokenHUD()
+void ANickToonsWorldState::CreateLivesHUD()
 {
     AHudBarData *pUnk = AHudData::ms_pSingleton->m_pBars;
-    TVector2 vPosition(pUnk->m_fTokenHudX, pUnk->m_fTokenHudY);
-    m_pLetterBox = new TUnk7F01D5E0(vPosition, pUnk->m_fTokenHudWidth, pUnk->m_fTokenHudHeight);
-    AHudElementManager::ms_pSingleton->AddMessageBox((AHudElement *)m_pLetterBox);
+    TVector2 vPosition(pUnk->m_fLivesHudX, pUnk->m_fLivesHudY);
+    m_pLivesHud = new ALivesHudElement(vPosition, pUnk->m_fLivesHudWidth, pUnk->m_fLivesHudHeight);
+    AHudElementManager::ms_pSingleton->AddMessageBox((AHudElement *)m_pLivesHud);
 }
 
-void ANickToonsWorldState::CreateTimerHUD()
+void ANickToonsWorldState::CreateScrewHUD()
 {
     TMalloc(0x48, TNULL, TNULL, -1);
-    m_pScrew = (AHudElement *)Unk7F01CC28();
+    m_pScrew = (AHudElement *)ConstructScrewHud();
     AHudElementManager::ms_pSingleton->AddMessageBox((AHudElement *)m_pScrew);
 }
 

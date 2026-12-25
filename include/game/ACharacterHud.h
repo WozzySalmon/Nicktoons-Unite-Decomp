@@ -29,7 +29,7 @@ public:
     void ShowCharacter();
     void StartFades();
     void SetFadesRunning(TINT a_iRunning);
-    void SetFadeSpeeds(TFLOAT a_fUnk);
+    void SetTargetAlphas(TFLOAT a_fUnk);
     void SetWeaponAttachment(TINT a_iAnchor, TINT a_iPivot);
     void SetWeaponScale(TFLOAT a_fScale);
     // Shows the player's name (from its id at 0x314) in the player's

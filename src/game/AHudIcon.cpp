@@ -234,13 +234,13 @@ void AHudIcon::SetIconFadesRunning(TINT a_iRunning)
     m_pPicture2->SetAlphaAnimation(a_iRunning, 0, 1);
 }
 
-void AHudIcon::SetFrontFadeSpeed(TFLOAT a_fUnk)
+void AHudIcon::SetFrontTargetAlpha(TFLOAT a_fUnk)
 {
     if (m_pPicture1)
         m_pPicture1->m_fTargetAlpha = a_fUnk;
 }
 
-void AHudIcon::SetBackFadeSpeed(TFLOAT a_fUnk)
+void AHudIcon::SetBackTargetAlpha(TFLOAT a_fUnk)
 {
     if (m_pPicture2)
         m_pPicture2->m_fTargetAlpha = a_fUnk;

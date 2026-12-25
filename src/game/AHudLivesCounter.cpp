@@ -171,7 +171,7 @@ void AHudLivesCounter::StartFades()
     m_pNumber->StartFade();
 }
 
-void AHudLivesCounter::SetFadeSpeed(TFLOAT a_fUnk)
+void AHudLivesCounter::SetTargetAlpha(TFLOAT a_fUnk)
 {
     m_pPicture->m_fTargetAlpha = a_fUnk;
     m_pNumber->m_fTargetAlpha = a_fUnk;

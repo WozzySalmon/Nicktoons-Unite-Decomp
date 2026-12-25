@@ -65,7 +65,7 @@ extern const TFLOAT g_fMaxFloat __asm__("g_fMaxFloat");
 
 // The camera HUD element at a player's 0x310 (class in game/ACamera.h, which
 // this unit cannot include): its energy and second bars.
-TINT Unk7F01D5C8(TINT a_pHud) __asm__("Unk7F01D5C8__20ACharacterHudElement");
+TINT GetHudWeaponIcon(TINT a_pHud) __asm__("GetWeaponIcon__20ACharacterHudElement");
 
 // The camera HUD element at the player's 0x310 (class in game/ACamera.h, which
 // this unit cannot include): flashes it.
@@ -73,7 +73,7 @@ void StartFades(TINT a_pHud) __asm__("StartFades__20ACharacterHudElement");
 
 void SetFadesRunning(TINT a_pHud, TINT a_iFlag) __asm__("SetFadesRunning__20ACharacterHudElementi");
 
-TINT Unk7F01D5D4(TINT a_pHud) __asm__("Unk7F01D5D4__20ACharacterHudElement");
+TINT GetHudHealthIcon(TINT a_pHud) __asm__("GetHealthIcon__20ACharacterHudElement");
 
 // AFlyThroughState's class (its header defines classes this unit has too).
 extern TClass g_oFlyThroughStateClass __asm__("_16AFlyThroughState.ms_oClass");
@@ -364,7 +364,7 @@ void AInGameHud::Update(TFLOAT a_fDeltaTime)
         for (TINT i = 0; i <= 3; i++) {
             pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
             if (pPlayer->m_iHudElement) {
-                AHudWeaponIcon *pBar = (AHudWeaponIcon *)Unk7F01D5C8(pPlayer->m_iHudElement);
+                AHudWeaponIcon *pBar = (AHudWeaponIcon *)GetHudWeaponIcon(pPlayer->m_iHudElement);
                 pPicture = pBar->m_pPicture1;
                 if ((TFLOAT)pPlayer->m_iHealth < (TFLOAT)pPlayer->m_iMaxHealth * AHudData::ms_pSingleton->m_pBars->m_fLowEnergy) {
                     if (pPicture->m_iColourRunning == 0) {
@@ -389,8 +389,8 @@ void AInGameHud::Update(TFLOAT a_fDeltaTime)
             for (TINT i = 0; i <= 3; i++) {
                 pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
                 if (pPlayer->m_iHudElement) {
-                    pPicture = ((AHudWeaponIcon *)Unk7F01D5C8(pPlayer->m_iHudElement))->m_pPicture1;
-                    AGUIFadingPicture *pPicture2 = ((AHudWeaponIcon *)Unk7F01D5D4(pPlayer->m_iHudElement))->m_pPicture2;
+                    pPicture = ((AHudWeaponIcon *)GetHudWeaponIcon(pPlayer->m_iHudElement))->m_pPicture1;
+                    AGUIFadingPicture *pPicture2 = ((AHudWeaponIcon *)GetHudHealthIcon(pPlayer->m_iHudElement))->m_pPicture2;
                     if (m_aiEnergyFlashing[i] == 1) {
                         pPicture->StartColourAnimation(1, iLoop);
                         pPicture2->StartColourAnimation(1, iLoop);
