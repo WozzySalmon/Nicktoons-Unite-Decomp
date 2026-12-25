@@ -20,8 +20,8 @@ AProjectileGhostRageVortex::AProjectileGhostRageVortex()
     m_fStageTime = 0.0f;
     m_iStage = -1;
     m_iSound = -1;
-    m_apBlowers[0] = ((AModelManager *)AModelManagerView::ms_pSingleton)->CreateInstance(TString8("fx_vortexblowerpart01", 0));
-    m_apBlowers[1] = ((AModelManager *)AModelManagerView::ms_pSingleton)->CreateInstance(TString8("fx_vortexblowerpart02", 0));
+    m_apBlowers[0] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_vortexblowerpart01", 0));
+    m_apBlowers[1] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_vortexblowerpart02", 0));
 
     for (TINT i = 0; i < 2; i++) {
         m_apBlowers[i]->SetVisible(0);
@@ -40,7 +40,7 @@ AProjectileGhostRageVortex::~AProjectileGhostRageVortex()
         if (m_apBlowers[i]) {
             AModelInstance *pModel = m_apBlowers[i].Get();
             m_apBlowers[i] = TNULL;
-            ((AModelManager *)AModelManagerView::ms_pSingleton)->DestroyInstance(pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
 }

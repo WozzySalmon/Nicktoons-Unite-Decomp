@@ -31,6 +31,7 @@
 #include "toshi/TGUIScreen.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector2.h"
+#include "toshi/TModelSceneObject.h"
 
 // ANetworkEditState: a debug state that loads the "testpatch" terrain
 // model, gives it a collision object and shows it through the free camera
@@ -105,9 +106,9 @@ void ANetworkEditState::OnInsertion()
         m_pSet = new ACollisionModelSet();
         m_pList = new ACollisionModelInstance();
         m_pCollision = new ACollisionObject(this, -1);
-        AModelInstanceView *pEntity = (AModelInstanceView *)m_pModel->m_pSceneObject;
-        m_pSet->Create(*pEntity->m_ppModel);
-        m_pList->Create(m_pSet, (AModelInstanceView *)m_pModel->m_pSceneObject);
+        TModelSceneObject *pSceneObject = m_pModel->m_pSceneObject;
+        m_pSet->Create(pSceneObject->m_pModelRef->GetModel());
+        m_pList->Create(m_pSet, m_pModel->m_pSceneObject);
         m_pCollision->m_pList = m_pList;
         ACollisionManager2::ms_pSingleton->AddObject(m_pCollision);
     }

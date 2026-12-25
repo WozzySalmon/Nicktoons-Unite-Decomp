@@ -10,7 +10,7 @@
 #include "toshi/TPString8Static.h"
 #include "game/AShrinkMarker.h"
 #include "game/AModelInstance.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/AModelManager.h"
 #include "game/AApplication.h"
 #include "game/AFreeCamera.h"
@@ -20,6 +20,7 @@
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector2.h"
 #include "game/ACamera.h"
+#include "toshi/TModel.h"
 
 // The "prop_shrink" model name (the static at 0x80126D40).
 static TPString8Static s_strPropShrink = "prop_shrink";

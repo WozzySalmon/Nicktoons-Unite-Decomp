@@ -10,7 +10,7 @@
 #include "toshi/TFile.h"
 
 class TManagedModel;
-class AModelInstanceView;
+class TModelSceneObject;
 class ACollisionModelSet;
 
 // A loaded model with its list of AModelInstance references (0x58 bytes,

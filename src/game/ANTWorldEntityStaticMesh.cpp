@@ -10,10 +10,12 @@
 #include "game/ANTWorldEntityStaticMesh.h"
 #include "game/AEntityParams.h"
 #include "game/AModelInstance.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/AApplication.h"
 #include "game/AFreeCamera.h"
 #include "game/AStaticMeshManager.h"
+#include "toshi/TSphere.h"
+#include "toshi/TModel.h"
 
 TDEFINE_CLASS(ANTWorldEntityStaticMesh, ANTWorldEntity, 0x10000, 16);
 

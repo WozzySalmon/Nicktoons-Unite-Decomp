@@ -104,7 +104,7 @@ void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour
     ACollisionModelSet *pSet = m_oStaticMesh.GetModel()->m_pModel->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_oStaticMesh.GetModel()->m_pSceneObject);
+        pList->Create(pSet, m_oStaticMesh.GetModel()->m_pSceneObject);
         m_pCollision->m_pList = pList;
     } else {
         m_pCollision->m_vHalfSize = a_rColour;

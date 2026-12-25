@@ -15,11 +15,16 @@
 #include "toshi/TModel.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TModelSceneObject.h"
+#include "toshi/TManagedModel.h"
+#include "game/AModelInstance.h"
+#include "game/AModelManager.h"
 
 static TBOOL Unk7F29C820() __asm__("fn_7F29C820");
 void CreateStaticCache();
 void DestroyStaticCache();
-static void RenderModelCallback() __asm__("RenderModelCallback__FP14TModelInstanceP15ASkinRenderData");
+class ASkinRenderData;
+void RenderModelCallback(TModelInstance *a_pInstance, ASkinRenderData *a_pData);
 
 extern TMemory::MemBlock *g_apPoolBlocks[3];
 
@@ -28,7 +33,7 @@ inline ATerrainSection::ATerrainSection(TINT a_iMode)
     : m_oUnkC(), m_oList28E4(), m_oFilter2900(static_cast<TObject *>(this), a_iMode)
 {
 }
-inline ATerrainSection::ATerrainSection(AModelInstanceView *a_pEntity, TINT a_iMode)
+inline ATerrainSection::ATerrainSection(TModelSceneObject *a_pEntity, TINT a_iMode)
     : m_pModel(a_pEntity), m_oUnkC(), m_uiFlags28DF(1), m_pCollisionSet28E0(TNULL), m_oList28E4(), m_oFilter2900(static_cast<TObject *>(this), a_iMode), m_pNode2950(TNULL)
 {
     m_sName28D0[0] = '\0';
@@ -75,19 +80,19 @@ ATerrainSection *ATerrainInterface::AddModel(const TCHAR *a_szName)
     ATerrainModelNode *pNode = (ATerrainModelNode *)TMalloc(8, g_apPoolBlocks[0], 0, -1);
     pNode->m_pNext = pNode;
     pNode->InsertAfter(&m_llModels.m_oRoot);
-    AModelManagerView *pManager = AModelManagerView::ms_pSingleton;
+    AModelManager *pManager = AModelManager::ms_pSingleton;
     {
         TString8 sName(a_szName, 0);
         pNode->m_pModel = pManager->CreateInstance(sName);
     }
-    pNode->m_pModel->m_uiFlags |= 4;
-    AModelInstanceView *pEntity = pNode->m_pModel->m_pEntity;
-    TModelInstanceView *pB = pEntity->m_pModelInstance;
-    if (pB->m_pModel->m_iNumLODs > 0 && pB->m_pModel->m_iNumMeshes > 0) {
+    pNode->m_pModel->m_iFlags |= 4;
+    TModelSceneObject *pEntity = pNode->m_pModel->m_pSceneObject;
+    TModelInstance *pB = pEntity->m_pModelInstance;
+    if (pB->m_pModel->m_iNumLODs > 0 && pB->m_pModel->m_LODs[0].iNumMeshes > 0) {
         pB->m_pCustomRenderCbUserData = TNULL;
-        pB->m_fnCustomRenderCb = RenderModelCallback;
+        pB->m_fnCustomRenderCb = (TModelInstance::t_CustomRenderCB)RenderModelCallback;
     } else {
-        TModelInstanceView *pOther = pEntity->m_pModelInstance;
+        TModelInstance *pOther = pEntity->m_pModelInstance;
         pOther->m_fnCustomRenderCb = TNULL;
         pOther->m_pCustomRenderCbUserData = TNULL;
         pEntity->m_pModelInstance->m_fnPreRenderCb = TNULL;
@@ -142,16 +147,16 @@ void ATerrainInterface::LoadSections(AModelNameList *a_pArg)
         pNode->InsertAfter(&m_llModels.m_oRoot);
         {
             TString8 sModelName(szName, 0);
-            pNode->m_pModel = AModelManagerView::ms_pSingleton->CreateInstance(TString8(sModelName.m_pBuffer, 0));
-            pNode->m_pModel->m_uiFlags |= 4;
+            pNode->m_pModel = AModelManager::ms_pSingleton->CreateInstance(TString8(sModelName.m_pBuffer, 0));
+            pNode->m_pModel->m_iFlags |= 4;
         }
-        AModelInstanceView *pEntity = pNode->m_pModel->m_pEntity;
-        TModelInstanceView *pSkeleton = pEntity->m_pModelInstance;
-        if (pSkeleton->m_pModel->m_iNumLODs > 0 && pSkeleton->m_pModel->m_iNumMeshes > 0) {
-            pSkeleton->m_fnCustomRenderCb = RenderModelCallback;
+        TModelSceneObject *pEntity = pNode->m_pModel->m_pSceneObject;
+        TModelInstance *pSkeleton = pEntity->m_pModelInstance;
+        if (pSkeleton->m_pModel->m_iNumLODs > 0 && pSkeleton->m_pModel->m_LODs[0].iNumMeshes > 0) {
+            pSkeleton->m_fnCustomRenderCb = (TModelInstance::t_CustomRenderCB)RenderModelCallback;
             pSkeleton->m_pCustomRenderCbUserData = TNULL;
         } else {
-            TModelInstanceView *pSkeleton2 = pEntity->m_pModelInstance;
+            TModelInstance *pSkeleton2 = pEntity->m_pModelInstance;
             pSkeleton2->m_fnCustomRenderCb = TNULL;
             pSkeleton2->m_pCustomRenderCbUserData = TNULL;
             pEntity->m_pModelInstance->m_fnPreRenderCb = TNULL;
@@ -160,9 +165,9 @@ void ATerrainInterface::LoadSections(AModelNameList *a_pArg)
         pSection->m_pNode2950 = pNode;
         TLoadingCallback::ms_pInstance->RunCallback();
         TResetMonitor::ms_pSingleton->CheckReset(1);
-        if ((*pEntity->m_ppModel)->m_iNumCollisionMeshes > 0) {
+        if (pEntity->m_pModelRef->GetModel()->m_iNumCollisionMeshes > 0) {
             pSection->m_pCollisionSet28E0 = new ACollisionModelSet();
-            pSection->m_pCollisionSet28E0->Create(*pEntity->m_ppModel);
+            pSection->m_pCollisionSet28E0->Create(pEntity->m_pModelRef->GetModel());
             pSection->m_pCollisionSet28E0->Size();
             pSection->m_oList28E4.Create(pSection->m_pCollisionSet28E0, pEntity);
             ACollisionObject *pFilter = &pSection->m_oFilter2900;
@@ -198,7 +203,7 @@ void ATerrainInterface::DestroyResource()
     }
     while (!m_llModels.IsEmpty()) {
         ATerrainModelNode *pNode = static_cast<ATerrainModelNode *>(m_llModels.PopFront());
-        AModelManagerView::ms_pSingleton->DestroyInstance(pNode->m_pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pNode->m_pModel);
         TFree(pNode);
     }
     pRenderer->FlushDyingResources();
@@ -214,7 +219,7 @@ void ATerrainInterface::RemoveModel(T2GenericSList::Node *a_pNode)
         if (pNode == a_pNode) {
             ATerrainModelNode *pFound = it;
             m_llModels.Erase(it);
-            AModelManagerView::ms_pSingleton->DestroyInstance(pFound->m_pModel);
+            AModelManager::ms_pSingleton->DestroyInstance(pFound->m_pModel);
             TFree(pFound);
             return;
         }
@@ -222,20 +227,20 @@ void ATerrainInterface::RemoveModel(T2GenericSList::Node *a_pNode)
     }
 }
 
-ATerrainSection *ATerrainInterface::CreateSection(AModelInstanceView *a_pEntity, const TCHAR *a_szName2)
+ATerrainSection *ATerrainInterface::CreateSection(TModelSceneObject *a_pEntity, const TCHAR *a_szName2)
 {
     ATerrainSection *pSection = new (g_apPoolBlocks[0]) ATerrainSection(a_pEntity, 0x40);
-    TTransformObject *pTransform = &a_pEntity->m_oTransform;
+    TTransformObject *pTransform = &a_pEntity->m_TransformObject;
     TVector3 vEuler(g_fHalfPi, 0.0f, 0.0f);
     pTransform->SetEuler(vEuler);
     pTransform->SetTranslate(TVector3::VEC_ZERO);
-    TModelInstanceView *pSkeleton = a_pEntity->m_pModelInstance;
-    if (pSkeleton->m_pModel->m_iNumLODs > 0 && pSkeleton->m_pModel->m_iNumMeshes > 0) {
-        a_pEntity->GetFadeDistances().y = 1.0f;
-        a_pEntity->m_iFlags |= 5;
+    TModelInstance *pSkeleton = a_pEntity->m_pModelInstance;
+    if (pSkeleton->m_pModel->m_iNumLODs > 0 && pSkeleton->m_pModel->m_LODs[0].iNumMeshes > 0) {
+        a_pEntity->m_fOpacity = 1.0f;
+        a_pEntity->m_eFlags |= 5;
         pSkeleton->m_fnPreRenderCb = PreRenderCallback;
     } else {
-        TModelInstanceView *pSkeleton2 = a_pEntity->m_pModelInstance;
+        TModelInstance *pSkeleton2 = a_pEntity->m_pModelInstance;
         pSkeleton2->m_fnCustomRenderCb = TNULL;
         pSkeleton2->m_pCustomRenderCbUserData = TNULL;
         a_pEntity->m_pModelInstance->m_fnPreRenderCb = TNULL;
@@ -269,14 +274,9 @@ static TSTRIPPED TFLOAT ATerrainInterface_StrippedC(TBOOL a_bFlag) { return a_bF
 
 void ATerrainSection::DisableFade()
 {
-    m_pModel->EnableSkeletonUpdate();
-    AModelInstanceView *pEntity = m_pModel;
-    pEntity->GetFadeDistances().y = 1.0f;
-    pEntity->EnableOpacity();
-    AModelInstanceView *pEntity2 = m_pModel;
-    pEntity2->GetFadeParams().x = 10000000.0f;
-    pEntity2->GetFadeParams().y = 10000001.0f;
-    pEntity2->GetFadeDistances().x = 1.0f;
+    m_pModel->m_eFlags |= TModelSceneObject::FLAGS_SKELETON_UPDATE;
+    m_pModel->SetOpacity(1.0f);
+    m_pModel->SetFadeDistances(10000000.0f, 10000001.0f);
 }
 
 ATerrainSection::~ATerrainSection()

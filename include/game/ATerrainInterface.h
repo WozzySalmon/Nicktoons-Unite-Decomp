@@ -9,12 +9,12 @@
 #include "toshi/TTransformObject.h"
 #include "toshi/Unk7F2A7E70.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TModelInstanceView.h"
+#include "toshi/TModel.h"
 
 // The 8-byte node inserted in ATerrainInterface's second list.
 class ATerrainModelNode : public T2SList<ATerrainModelNode>::Node {
 public:
-    AModelInstanceHolderView *m_pModel; // 0x4
+    AModelInstance *m_pModel; // 0x4
 };
 
 // The default skin colour is a function-local static in PreRenderCallback.
@@ -41,12 +41,12 @@ class ATerrainSection : public T2SList<ATerrainSection>::Node, public TObject {
 public:
     void DisableFade();
 
-    AModelInstanceView *m_pModel; // 0x8
+    TModelSceneObject *m_pModel; // 0x8
     TDECLARE_CLASS();
 
 public:
     TSTRIPPED ATerrainSection(TINT a_iMode = -1);
-    TSTRIPPED ATerrainSection(AModelInstanceView *a_pEntity, TINT a_iMode);
+    TSTRIPPED ATerrainSection(TModelSceneObject *a_pEntity, TINT a_iMode);
     virtual ~ATerrainSection();
 
     TUnk7F2A7E70 m_oUnkC;              // 0xC
@@ -80,7 +80,7 @@ public:
     void RemoveSection(T2GenericSList::Node *a_pNode);
     void LoadSections(AModelNameList *a_pArg);
     void RemoveModel(T2GenericSList::Node *a_pNode);
-    ATerrainSection *CreateSection(AModelInstanceView *a_pEntity, const TCHAR *a_szName);
+    ATerrainSection *CreateSection(TModelSceneObject *a_pEntity, const TCHAR *a_szName);
     void UpdateSections();
 
     TBOOL m_bUnk30;                // 0x30

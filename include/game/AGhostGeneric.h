@@ -2,7 +2,7 @@
 #define GAME_AGHOSTGENERIC_H
 
 #include "game/AGhost.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 
 // The generic ghost enemy (0x470 bytes, the same size as AGhost, which owns
 // all the data at 0x400..0x46F). It is a ghost with a mace, a locator bone

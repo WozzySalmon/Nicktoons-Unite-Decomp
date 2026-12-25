@@ -65,7 +65,7 @@ void APropShrinkable::ProcessParams(AEntityParams *a_pProperties)
     m_oPropMesh.m_iVisible = 0;
     ACollisionModelSet *pSet = m_oPropMesh.GetModel()->m_pModel->m_pCollision;
     ACollisionModelInstance *pList = new ACollisionModelInstance();
-    pList->Create(pSet, (AModelInstanceView *)m_oPropMesh.GetModel()->m_pSceneObject);
+    pList->Create(pSet, m_oPropMesh.GetModel()->m_pSceneObject);
     m_pFilter->m_pList = pList;
 
     a_pProperties->GetValue(m_fShrinkTime, "ShrinkTime");

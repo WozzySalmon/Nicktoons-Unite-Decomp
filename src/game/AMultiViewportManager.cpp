@@ -8,7 +8,7 @@
 #include "game/ASkinRenderData.h"
 #include "game/AModelInstance.h"
 #include "game/AModel.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/AFXShaderHAL.h"
 #include "game/AWorldShaderHAL.h"
 #include "game/ASkinMeshHAL.h"

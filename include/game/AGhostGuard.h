@@ -2,7 +2,7 @@
 #define GAME_AGHOSTGUARD_H
 
 #include "game/AGhost.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 
 // The ghost guard (0x470 bytes, the same size as AGhost, which owns the data
 // at 0x400..0x46F): a ghost with an electric baton, a locator bone and a

@@ -9,7 +9,7 @@
 #include "game/ASoakSlamShockwave.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/AMissileEffect.h"
 #include "game/AWeaponFlareGunImpl.h"
 #include "toshi/TRef.h"

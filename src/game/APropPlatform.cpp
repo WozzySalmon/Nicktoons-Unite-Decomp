@@ -58,7 +58,7 @@ APropPlatform::APropPlatform(const TPString8 &a_rName, TINT a_iUnk)
         ACollisionModelSet *pSet = m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
         if (pSet) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Create(pSet, (AModelInstanceView *)m_pAnimatable->GetModelRef()->m_pSceneObject);
+            pList->Create(pSet, m_pAnimatable->GetModelRef()->m_pSceneObject);
             m_pCollision->m_pList = pList;
         }
         SetVisible(1);

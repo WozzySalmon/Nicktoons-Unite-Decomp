@@ -12,13 +12,6 @@ class PProperties;
 class TSkeleton;
 class TString8;
 
-// The model's skeleton as AModelInstance::GetSkeleton hands it out (a
-// TSkeleton; the named animations only pass it on).
-class TSkeletonView {
-public:
-    TINT m_aUnk[0x40 / 4];
-};
-
 // The play settings of a named animation (0x14 bytes): the blend-in and
 // blend-out times (0.3 each), the weight and the speed (1.0 each) and the
 // loop flag. The game keeps a default one in g_oDefaultAnimationSettings (this unit's
@@ -55,7 +48,7 @@ public:
     ~ANamedAnimation();
     // Fills in the animation of the sequence a_pString names (the exported
     // name) in the skeleton, with the settings a_rVec; returns 1 on success.
-    TBOOL Create(TPString8 *a_pString, TSkeletonView *a_pObj, const ANamedAnimationSettings &a_rVec);
+    TBOOL Create(TPString8 *a_pString, TSkeleton *a_pObj, const ANamedAnimationSettings &a_rVec);
     // AWalkerShockwave passes its animation to this function when it is placed.
     void SetSpeed(TFLOAT a_fUnk) __asm__("SetSpeed__18AToshiAnimationReff");
     // Gives the animation the name "null" and no sequence.

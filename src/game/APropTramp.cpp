@@ -11,7 +11,7 @@
 #include "game/APlayerInputComponent.h"
 #include "game/AMotorComponent.h"
 #include "game/AEntityParams.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/AToshiAnimationRef.h"
 #include "game/ASoundManager.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -42,7 +42,7 @@ APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
     ACollisionModelSet *pSet = m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_pAnimatable->GetModelRef()->m_pSceneObject);
+        pList->Create(pSet, m_pAnimatable->GetModelRef()->m_pSceneObject);
         m_pCollision->m_pList = pList;
     }
     SetVisible(1);

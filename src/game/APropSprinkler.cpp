@@ -4,7 +4,7 @@
 #include "game/APropSprinkler.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/AAnimationEventsView.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntityAnimated.h"
@@ -24,7 +24,7 @@ APropSprinkler::APropSprinkler()
     pList = TNULL;
     if (pSet) {
         pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_pAnimatable->GetModelRef()->m_pSceneObject);
+        pList->Create(pSet, m_pAnimatable->GetModelRef()->m_pSceneObject);
         m_pCollision->m_pList = pList;
     }
 

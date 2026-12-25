@@ -3,11 +3,11 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TModelInstanceView.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 #include "toshi/TModel.h"
 #include "toshi/TSkeleton.h"
+#include "toshi/TModelSceneObject.h"
 
 // The mesh a_i of the list's set, with the offset first in the address
 // as the original has it.
@@ -69,7 +69,7 @@ void ACollisionModelInstance::Destruct(TINT a_iMode)
         TFree(this);
 }
 
-void ACollisionModelInstance::Create(ACollisionModelSet *a_pSet, AModelInstanceView *a_pEntity)
+void ACollisionModelInstance::Create(ACollisionModelSet *a_pSet, TModelSceneObject *a_pEntity)
 {
     m_pSet = a_pSet;
     m_pEntity = a_pEntity;
@@ -134,12 +134,12 @@ TBOOL ACollisionModelInstance::CollideSweptSphere(TINT a_i1, TFLOAT a_f1, TINT a
 void ACollisionModelInstance::GetTransformForBone(TINT a_iBone, TMatrix44 *a_pOut)
 {
     if (a_iBone == -1) {
-        m_pEntity->m_oTransform.GetLocalMatrixImp(*a_pOut);
+        m_pEntity->m_TransformObject.GetLocalMatrixImp(*a_pOut);
         return;
     }
     TMatrix44 oBone;
-    ((TSkeletonInstance *)m_pEntity->m_pModelInstance->m_pSkeletonInstance)->GetBoneTransformCurrent(a_iBone, oBone);
-    m_pEntity->m_oTransform.GetLocalMatrixImp(*a_pOut);
+    m_pEntity->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, oBone);
+    m_pEntity->m_TransformObject.GetLocalMatrixImp(*a_pOut);
     Multiply(*a_pOut, oBone);
 }
 

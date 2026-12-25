@@ -8,7 +8,7 @@
 #include "game/AProjectileManager.h"
 #include "game/APropTransporter.h"
 #include "game/AModelInstance.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/APlayerEntity.h"
 #include "game/ATimmyWeapon.h"
@@ -231,7 +231,7 @@ void APropStamper::UpdateStampBox()
     TMatrix44 oWorld;
     TVector4 vPosition;
     m_pAnimatable->GetModelRef()->GetBoneLocalMatrix(m_iStamperBone, oBone);
-    m_pAnimatable->GetModelRef()->m_pSceneObject->GetLocalMatrixImp(oLocal);
+    m_pAnimatable->GetModelRef()->m_pSceneObject->m_TransformObject.GetLocalMatrixImp(oLocal);
     oWorld = oLocal * oBone;
     // The getter and the setter: the copy into vPosition stores through r1
     // and the setter's copy reuses its four words (a plain assignment goes

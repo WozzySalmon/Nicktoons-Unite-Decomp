@@ -23,7 +23,7 @@
 #include "game/ASSeqState.h"
 #include "game/AApplication.h"
 #include "game/AModelInstance.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/ARandom.h"
 #include "game/AWeaponWaterSprayImpl.h"

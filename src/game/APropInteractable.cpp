@@ -451,7 +451,7 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
         m_pFilter1F4->SetVisible(0);
         ACollisionModelSet *pSet = m_pFilter1F4->m_pModel->m_pCollision;
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_pAnimatable->GetModelRef()->m_pSceneObject);
+        pList->Create(pSet, m_pAnimatable->GetModelRef()->m_pSceneObject);
         m_pFilter1F8->m_pList = pList;
         TFLOAT fScale;
         if (a_pProperties->GetFloat(fScale, "ShrinkScale") == TTRUE && fScale > 0.0f) {

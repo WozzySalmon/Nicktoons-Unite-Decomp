@@ -18,7 +18,7 @@ void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 #include "game/AAnimatableObject.h"
 #include "game/AModelInstance.h"
 #include "game/AMotorComponent.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/AProjectileGhostRageVortex.h"
 #include "game/AShield.h"
 #include "game/ATriggerCounter.h"
@@ -256,7 +256,7 @@ void AGhostPirate::UpdateAttachments()
     TMatrix44 mBone, mLocal, mOut;
 
     static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimatable->GetModelRef()->GetBoneLocalMatrix(m_iWeaponBone, mBone);
-    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimatable->GetModelRef()->m_pSceneObject->GetLocalMatrixImp(mLocal);
+    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimatable->GetModelRef()->m_pSceneObject->m_TransformObject.GetLocalMatrixImp(mLocal);
 
     mOut = Multiply(mLocal, mBone);
 

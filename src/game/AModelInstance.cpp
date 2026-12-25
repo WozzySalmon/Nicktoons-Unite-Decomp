@@ -16,7 +16,6 @@
 #include "toshi/TModel.h"
 #include "toshi/TSkeleton.h"
 #include "game/ASkinRenderData.h"
-#include "game/TModelSceneObjectView.h"
 #include "game/AModel.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
@@ -70,7 +69,7 @@
 // The model an instance draws.
 static inline TModel *ModelOf(AModelInstance *a_pInstance)
 {
-    return ((TModelSceneObject *)a_pInstance->m_pSceneObject)->m_pModelInstance->m_pModel;
+    return a_pInstance->m_pSceneObject->m_pModelInstance->m_pModel;
 }
 
 // The signed distance of a point from a plane (as a vector: normal, then
@@ -150,7 +149,7 @@ static TSTRIPPED void AModelInstance_StrippedUnitA(TFLOAT *a_pValues)
 
 // The model instance's constructor: the defaults of its transform state and
 // the hook it leaves in the transform object.
-AModelInstance::AModelInstance(AModel *a_pModel, TModelSceneObjectView *a_pTransform, TINT a_iUnk)
+AModelInstance::AModelInstance(AModel *a_pModel, TModelSceneObject *a_pTransform, TINT a_iUnk)
     : m_pSceneObject(a_pTransform), m_oEmitter8(this), m_iFlags(0), m_pModel(a_pModel),
       m_vScale(1.0f, 1.0f, 1.0f, 1.0f), m_fTurn(0.0f), m_vFacing(0.0f, 0.0f, 0.0f, 0.0f),
       m_vHitColour(0.0f, 0.0f, 0.0f, 1.0f), m_vAmbientColour(0.0f, 0.0f, 0.0f, 1.0f),
@@ -177,19 +176,19 @@ AModelInstance::AModelInstance(AModel *a_pModel, TModelSceneObjectView *a_pTrans
 // then sets the count to -1, after the emitter's.
 AModelInstance::~AModelInstance()
 {
-    ((TModelSceneObject *)m_pSceneObject)->Delete();
+    m_pSceneObject->Delete();
     m_pSceneObject = TNULL;
 }
 
 // The transform object's skeleton data, two and three pointers deep.
-TSkeletonView *AModelInstance::GetSkeleton()
+TSkeleton *AModelInstance::GetSkeleton()
 {
-    return *(TSkeletonView **)(*(TINT *)(*(TINT *)((TUINT8 *)m_pSceneObject + 4) + 4) + 8);
+    return m_pSceneObject->m_pModelInstance->m_pSkeletonInstance->m_pSkeleton;
 }
 
 TSkeletonInstance *AModelInstance::GetSkeletonInstance()
 {
-    return (TSkeletonInstance *)*(TINT *)(*(TINT *)((TUINT8 *)m_pSceneObject + 4) + 4);
+    return m_pSceneObject->m_pModelInstance->m_pSkeletonInstance;
 }
 
 TString8 *AModelInstance::GetModelName()
@@ -205,7 +204,7 @@ void AModelInstance::SetMatrix(const TMatrix44 &a_rcTransform)
         g_iModelMatricesReady = 1;
     g_mRotatedTransform = a_rcTransform * g_mModelToWorld;
     g_mRotatedTransform.GetTranslation() = a_rcTransform.GetTranslation();
-    ((TTransformObject *)((TUINT8 *)m_pSceneObject + 0x10))->SetMatrix(g_mRotatedTransform);
+    m_pSceneObject->m_TransformObject.SetMatrix(g_mRotatedTransform);
 }
 
 // Places the model at a position looking along a direction.
@@ -221,7 +220,7 @@ void AModelInstance::SetPositionAndDirection(const TVector4 &a_rVec, const TVect
 // matrix, translation kept).
 void AModelInstance::GetMatrix(TMatrix44 &a_rMatrix)
 {
-    ((TTransformObject *)((TUINT8 *)m_pSceneObject + 0x10))->GetLocalMatrixImp(a_rMatrix);
+    m_pSceneObject->m_TransformObject.GetLocalMatrixImp(a_rMatrix);
     TVector4 vTranslation = a_rMatrix.GetTranslation();
     a_rMatrix.Multiply(g_mWorldToModel);
     a_rMatrix.GetTranslation() = vTranslation;
@@ -263,12 +262,12 @@ void AModelInstance::GetUpAxis(TVector4 &a_rOut)
 void AModelInstance::SetVisible(TINT a_iUnk)
 {
     if (a_iUnk == 1 && (m_iFlags & 1) == 0) {
-        TModelSceneObject *pObject = (TModelSceneObject *)m_pSceneObject;
+        TModelSceneObject *pObject = m_pSceneObject;
         pObject->m_eFlags |= 1;
         TINT iEvent = 2;
         m_oEmitter8.Throw(&iEvent);
     } else if (a_iUnk == 0 && (m_iFlags & 1)) {
-        TModelSceneObject *pObject = (TModelSceneObject *)m_pSceneObject;
+        TModelSceneObject *pObject = m_pSceneObject;
         pObject->m_eFlags &= ~1;
         TINT iEvent = 3;
         m_oEmitter8.Throw(&iEvent);
@@ -305,9 +304,7 @@ void AModelInstance::SetCulled(TINT a_iUnk)
 // Looks a bone up by name in the skeleton.
 TINT AModelInstance::FindBone(const TString8 &a_rName)
 {
-    TUINT8 *pTransform = (TUINT8 *)m_pSceneObject;
-    TUINT8 *pSecond = *(TUINT8 **)(pTransform + 4);
-    TSkeleton *pSkeleton = *(TSkeleton **)(*(TUINT8 **)(pSecond + 4) + 8);
+    TSkeleton *pSkeleton = m_pSceneObject->m_pModelInstance->m_pSkeletonInstance->m_pSkeleton;
     return pSkeleton->GetBoneID(a_rName, a_rName.Length());
 }
 
@@ -315,14 +312,14 @@ TINT AModelInstance::GetBone(const TString8 &a_rName)
 {
     TINT iBone = FindBone(a_rName);
     if (iBone == -1)
-        (*(TSkeleton **)(*(TUINT8 **)(*(TUINT8 **)((TUINT8 *)m_pSceneObject + 4) + 4) + 8))->DecompressKeys(0);
+        m_pSceneObject->m_pModelInstance->m_pSkeletonInstance->m_pSkeleton->DecompressKeys(0);
     return iBone;
 }
 
 // A bone's transform with the model's scale applied to its translation.
 void AModelInstance::GetBoneLocalMatrix(TINT a_iBone, TMatrix44 &a_rMatrix)
 {
-    ((TModelSceneObject *)m_pSceneObject)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, a_rMatrix);
+    m_pSceneObject->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, a_rMatrix);
     a_rMatrix.GetTranslation().Multiply(m_vScale);
 }
 
@@ -331,9 +328,9 @@ void AModelInstance::GetBoneLocalMatrix(TINT a_iBone, TMatrix44 &a_rMatrix)
 void AModelInstance::GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rMatrix)
 {
     TMatrix44 mBone;
-    ((TModelSceneObject *)m_pSceneObject)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
+    m_pSceneObject->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
     mBone.GetTranslation().Multiply(m_vScale);
-    ((TTransformObject *)((TUINT8 *)m_pSceneObject + 0x10))->GetLocalMatrixImp(a_rMatrix);
+    m_pSceneObject->m_TransformObject.GetLocalMatrixImp(a_rMatrix);
     a_rMatrix.Multiply(mBone);
 }
 
@@ -375,16 +372,14 @@ void LookAlongWithUp(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a
     a_pOut->AsBasisVector3(BASISVECTOR_FORWARD) = (const TVector3 &)vForward;
 }
 
-void AModelInstance::SetOpacity(TFLOAT a_fUnk)
+void AModelInstance::SetOpacity(TFLOAT a_fOpacity)
 {
-    TUINT8 *pObject = (TUINT8 *)m_pSceneObject;
-    *(TFLOAT *)(pObject + 0x88) = a_fUnk;
-    *(TUINT32 *)(pObject + 0x70) |= 4;
+    m_pSceneObject->SetOpacity(a_fOpacity);
 }
 
 TFLOAT AModelInstance::GetOpacity()
 {
-    return *(TFLOAT *)((TUINT8 *)m_pSceneObject + 0x88);
+    return m_pSceneObject->m_fOpacity;
 }
 
 TINT AModelInstance::HasFXMaterial()
@@ -647,20 +642,16 @@ void AModelInstance::SetMaterialFlag8()
 void SetUpOpacity(AModelInstance *a_pThis, TFLOAT a_fOpacity)
 {
     SetMeshMaterialFlag8(ModelOf(a_pThis));
-    ((TModelSceneObject *)a_pThis->m_pSceneObject)->SetTextureStages(0, -1, -1, -1);
-    ((TModelSceneObject *)a_pThis->m_pSceneObject)->SetTextureAlphas(0x80, 0, 0, 0);
-    TUINT8 *pBytes = (TUINT8 *)a_pThis->m_pSceneObject;
-    *(TFLOAT *)(pBytes + 0x88) = a_fOpacity;
-    *(TUINT32 *)(pBytes + 0x70) |= 4;
+    a_pThis->m_pSceneObject->SetTextureStages(0, -1, -1, -1);
+    a_pThis->m_pSceneObject->SetTextureAlphas(0x80, 0, 0, 0);
+    a_pThis->m_pSceneObject->SetOpacity(a_fOpacity);
 }
 
 // Stores an opacity on the scene object and flags it (the same as
 // AModelInstance::SetOpacity, a second copy).
-void AModelInstance::SetObjectOpacity(TFLOAT a_fUnk)
+void AModelInstance::SetObjectOpacity(TFLOAT a_fOpacity)
 {
-    TUINT8 *pObject = (TUINT8 *)m_pSceneObject;
-    *(TFLOAT *)(pObject + 0x88) = a_fUnk;
-    *(TUINT32 *)(pObject + 0x70) |= 4;
+    m_pSceneObject->SetOpacity(a_fOpacity);
 }
 
 // Keeps the angle at 0x30 in [0, 2 pi] after adding a turn.

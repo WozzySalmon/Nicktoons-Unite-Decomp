@@ -33,7 +33,7 @@
 #include "game/AVoiceData.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/AShadowManager.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 
 extern TINT g_iUseCutsceneModels;
 extern TPString8 g_strBlasterAttach; // "BlasterAttach"
@@ -283,7 +283,7 @@ void AJimmy::UpdateWeaponAttachments()
     }
     {
         TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
-        oModel->m_pSceneObject->GetLocalMatrixImp(oLocal);
+        oModel->m_pSceneObject->m_TransformObject.GetLocalMatrixImp(oLocal);
     }
     oMatrix = Multiply(oLocal, oHand);
     m_pWeaponInUse->GetModel()->SetMatrix(oMatrix);

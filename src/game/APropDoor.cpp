@@ -11,11 +11,12 @@
 #include "game/ATimmyWeapon.h"
 #include "game/AEntityParams.h"
 #include "game/AToshiAnimationRef.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/ACameraCollisionEdge.h"
 #include "toshi/TStringManager.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TRef.h"
+#include "toshi/TModel.h"
 
 // The pooled animation names, filled in by TPString8Initialiser.
 extern TPString8 g_strAnimClose;

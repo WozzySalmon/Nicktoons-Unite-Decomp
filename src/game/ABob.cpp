@@ -35,7 +35,7 @@
 #include "toshi/TEvent.h"
 #include "toshi/TPString8.h"
 #include "game/ASSeqController.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/AAIMoveProbe.h"
 #include "game/ACollisionObject.h"
 #include "game/ACameraController.h"
@@ -1201,7 +1201,7 @@ void ABob::UpdateAttachments()
         }
         {
             TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
-            oModel->m_pSceneObject->GetLocalMatrixImp(oMatrix1);
+            oModel->m_pSceneObject->m_TransformObject.GetLocalMatrixImp(oMatrix1);
         }
         oMatrix2 = Multiply(oMatrix1, oHead);
         ((AWeaponBubbleWand *)m_pBubbleWand)->SetWandMatrix(oMatrix2);

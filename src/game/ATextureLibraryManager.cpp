@@ -16,7 +16,6 @@
 #include "toshi/TModel.h"
 #include "toshi/TSkeleton.h"
 #include "game/ASkinRenderData.h"
-#include "game/TModelSceneObjectView.h"
 #include "game/AModel.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"

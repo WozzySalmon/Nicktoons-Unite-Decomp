@@ -16,48 +16,12 @@ extern const TFLOAT g_fHalfPi;
 // The objects of this unit have no constructors in Toshi decomps, so they
 // are named after the functions that make or use them.
 class ACameraCollisionEdge;
-class TModelInstanceView;
 class TResource;
-class AModelInstanceView;
+class AModelInstance;
+class TModelSceneObject;
 class TModelCollisionData;
 class TMatrix44;
 class TModel;
-
-class AModelInstanceHolderView {
-public:
-    TUINT8 m_aUnk00[0x4];
-    AModelInstanceView *m_pEntity; // 0x4
-    TUINT8 m_aUnk08[0xC];    // 0x8..0x13
-    TUINT8 m_uiFlags;      // 0x14
-};
-
-// The entity behind the "camera_collision" lookup; its transform is at +0x10.
-class AModelInstanceView {
-public:
-    void EnableSkeletonUpdate() { m_iFlags |= 1; }
-    void EnableOpacity() { m_iFlags |= 4; }
-    TVector2 &GetFadeDistances() { return m_vFadeDistances; }
-    TVector2 &GetFadeParams() { return m_vFadeParams; }
-
-    TModel **m_ppModel;               // 0x0: the model (its collision count at 0xD0)
-    TModelInstanceView *m_pModelInstance;      // 0x4
-    TINT m_iMeshIndex14;              // 0x8
-    TResource **m_apMeshes18;         // 0xC
-    TTransformObject m_oTransform;    // 0x10
-    TINT m_iFlags;                  // 0x70
-    TUINT8 m_aUnk74[0x8];             // 0x74
-    TVector2 m_vFadeParams;    // 0x7C
-    TVector2 m_vFadeDistances; // 0x84
-};
-
-// The singleton's lookup and unregister functions.
-class AModelManagerView {
-public:
-    AModelInstanceHolderView *CreateInstance(const TString8 &a_rName) __asm__("CreateInstance__13AModelManagerRC8TString8");
-    void DestroyInstance(AModelInstanceHolderView *a_pObject) __asm__("DestroyInstance__13AModelManagerP14AModelInstance");
-
-    static AModelManagerView *ms_pSingleton __asm__("g_pModelManager");
-};
 
 // An entry of the collision set: one collision mesh of a model.
 class ACollisionModelInstance;
@@ -99,7 +63,7 @@ public:
 class ACollisionModelInstance : public T2GenericDList::Node {
 public:
     ACollisionModelInstance();
-    void Create(ACollisionModelSet *a_pSet, AModelInstanceView *a_pEntity);
+    void Create(ACollisionModelSet *a_pSet, TModelSceneObject *a_pEntity);
     void Destruct(TINT a_iMode);
     // The set's collision mesh a_iIndex.
     TModelCollisionData *GetCollisionData(TINT a_iIndex);
@@ -114,7 +78,7 @@ public:
     TBOOL TestBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4);
     void CollideBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4);
     ACollisionModelSet *m_pSet;       // 0x8: set by Create
-    AModelInstanceView *m_pEntity;    // 0xC: set by Create
+    TModelSceneObject *m_pEntity;    // 0xC: set by Create
 };
 
 
@@ -136,7 +100,7 @@ public:
     ACameraCollisionEdge();
     virtual ~ACameraCollisionEdge();
 
-    AModelInstanceHolderView *m_pObject;     // 0x04
+    AModelInstance *m_pObject;     // 0x04
     TINT m_iUnk08;               // 0x08
     ACameraCollisionObject *m_pFilter;     // 0x0C
     ACollisionModelSet *m_pSet;        // 0x10

@@ -398,7 +398,7 @@ void APropBomb::CreateCollision()
         TUINT32 iSet = (TUINT32)m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
         if (iSet != 0) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)m_pAnimatable->GetModelRef()->m_pSceneObject);
+            pList->Create((ACollisionModelSet *)iSet, m_pAnimatable->GetModelRef()->m_pSceneObject);
             m_pCollision->m_pList = pList;
         } else {
             m_pCollision->m_vHalfSize = *GetHalfSize();

@@ -64,7 +64,7 @@ void AWorldPropStatic::ProcessParams(AEntityParams *a_pProperties)
     ACollisionModelSet *pSet = pMesh->m_pModelInstance->m_pModel->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)pMesh->m_pModelInstance->m_pSceneObject);
+        pList->Create(pSet, pMesh->m_pModelInstance->m_pSceneObject);
         m_pCollision->m_pList = pList;
     } else {
         m_pCollision->m_vHalfSize = oVec;

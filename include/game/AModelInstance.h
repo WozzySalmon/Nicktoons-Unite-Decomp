@@ -10,8 +10,8 @@
 
 class TString8;
 class TVector4;
-class TSkeletonView;
-class TModelSceneObjectView;
+class TSkeleton;
+class TModelSceneObject;
 class AModel; // the model cache that made the instance
 class TSkeletonInstance;
 
@@ -23,7 +23,7 @@ class TSkeletonInstance;
 // there with no offset (the constructor stores it at 0xB8).
 class AModelInstance : public TRefCounted {
 public:
-    AModelInstance(AModel *a_pModel, TModelSceneObjectView *a_pTransform, TINT a_iUnk);
+    AModelInstance(AModel *a_pModel, TModelSceneObject *a_pTransform, TINT a_iUnk);
     virtual ~AModelInstance();
 
     // What TRef<AModelInstance> calls when the count reaches 0.
@@ -32,7 +32,7 @@ public:
     // OpenBarnyard's; inlined everywhere.
     class TModelSceneObject *GetSceneObject() const TSTRIPPED;
 
-    TModelSceneObjectView *m_pSceneObject; // 0x4: the transform object a bone matrix is read from
+    TModelSceneObject *m_pSceneObject; // 0x4
     TGenericEmitter m_oEmitter8; // 0x8..0x13: AActor listens to this
     // 0x14: flag bits. A signed byte: clearing a bit (`&= ~8`) then gives the
     // original's `rlwinm` (an unsigned byte gives `andi.`).
@@ -112,7 +112,7 @@ public:
     // Sets the owner's transform from a matrix built with a_rMatrix.
     // AModelInstance::GetSkeleton reads the named-animation chain through this object's
     // +4, +8 and +C pointers.
-    TSkeletonView *GetSkeleton();
+    TSkeleton *GetSkeleton();
     // The model's name (Toshi's name for the object at model+0x20).
     TString8 *GetModelName();
     // Registers a callback and its argument on the model.
@@ -203,6 +203,6 @@ inline void SetModelUnk20(AModelInstance *a_pModel, TFLOAT a_fValue)
 // Compares the first word of a TRef's pointer with a_iUnk (defined in game/ADoomsdayTrooper.cpp).
 TBOOL RefDiffers(TINT a_iUnk, TRef<AModelInstance> *a_pRef);
 
-inline class TModelSceneObject *AModelInstance::GetSceneObject() const { return (class TModelSceneObject *)m_pSceneObject; }
+inline class TModelSceneObject *AModelInstance::GetSceneObject() const { return m_pSceneObject; }
 
 #endif

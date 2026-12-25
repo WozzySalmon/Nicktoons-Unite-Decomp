@@ -10,8 +10,9 @@
 #include "game/AAnimatableObjectType.h"
 #include "game/ANamedAnimation.h"
 #include "game/AModelManager.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TModel.h"
 
 // The model manager (AApplication+0x40).
 extern AModelManager *g_pModelManager;
@@ -86,9 +87,9 @@ TBOOL AAnimatableObject::CreateFromModel(const TCHAR *a_szName, TINT a_iUnk10, T
     AModelManager *pManager = g_pModelManager;
     m_refModelInstance = pManager->CreateInstance(TString8(a_szName));
     if (m_refModelInstance) {
-        TModelSceneObjectView *pTransform = m_refModelInstance->m_pSceneObject;
-        pTransform->m_uiFlags |= 4;
-        pTransform->m_fOpacity = 1.0f;
+        TModelSceneObject *pSceneObject = m_refModelInstance->m_pSceneObject;
+        pSceneObject->EnableOpacity();
+        pSceneObject->m_fOpacity = 1.0f;
         m_bCreated = TTRUE;
         m_oAnimations.SetSkeletonInstance(m_refModelInstance->m_pSceneObject->m_pModelInstance->m_pSkeletonInstance);
         m_refAnimationSet = new ANamedAnimationSet(&g_oGlobalAllocator);
@@ -105,9 +106,9 @@ TBOOL AAnimatableObject::CreateFromType(AAnimatableObjectType *a_pType, TINT a_i
     m_pType = a_pType;
     m_refModelInstance = g_pModelManager->CreateInstanceOf((AModel *)a_pType->m_pModel);
     if (m_refModelInstance) {
-        TModelSceneObjectView *pTransform = m_refModelInstance->m_pSceneObject;
-        pTransform->m_uiFlags |= 4;
-        pTransform->m_fOpacity = 1.0f;
+        TModelSceneObject *pSceneObject = m_refModelInstance->m_pSceneObject;
+        pSceneObject->EnableOpacity();
+        pSceneObject->m_fOpacity = 1.0f;
         m_bCreated = TTRUE;
         m_oAnimations.SetSkeletonInstance(m_refModelInstance->m_pSceneObject->m_pModelInstance->m_pSkeletonInstance);
         m_oAnimations.m_pNamedAnimationSet = a_pType->GetFirstSet();

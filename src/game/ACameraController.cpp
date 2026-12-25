@@ -14,7 +14,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TTransformObject.h"
 #include "game/AModelInstance.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 #include "toshi/TMemory.h"
 #include "game/ARandom.h"
 #include "game/AVibrationManager.h"
@@ -42,16 +42,6 @@ extern ARendererFogView *g_pRenderer;
 extern TFLOAT g_fSavedFogEnd;
 
 extern const TFLOAT g_fEpsilon;
-
-// What AModelInstance::GetSkeleton returns: a table of names at 0x3C (a length byte, then the
-// characters) and its entry count at 0x8.
-class ASkeletonNamesView {
-public:
-    TUINT8 m_aUnk00[0x8];
-    TINT16 m_iCount; // 0x8
-    TUINT8 m_aUnk0A[0x3C - 0x0A];
-    const TUINT8 *const *m_ppNames; // 0x3C
-};
 
 extern const TFLOAT g_fMaxFloat;
 
@@ -189,7 +179,7 @@ ACameraController::ACameraController(ALevelWorld *a_pWorld)
     }
     {
         TRef<AModelInstance> oModel = m_pAnimatable->GetModelRef();
-        oModel->m_pSceneObject->SetEuler(TVector3(g_fHalfPi, 0.0f, 0.0f));
+        oModel->m_pSceneObject->m_TransformObject.SetEuler(TVector3(g_fHalfPi, 0.0f, 0.0f));
     }
     m_oListener1C0.Connect(&m_pAnimatable->m_oEventEmitter, this, AnimationEventCallback, 0);
     for (TINT i = 0; i < 20; i++) {
@@ -939,17 +929,17 @@ TINT ACameraController::PlayFlyThrough(const TPString8 &a_rName)
         TINT16 iNames;
         {
             TRef<AModelInstance> oModel = m_pCameraAnimatable->GetModelRef();
-            iNames = ((ASkeletonNamesView *)oModel->GetSkeleton())->m_iCount;
+            iNames = oModel->GetSkeleton()->m_iSequenceCount;
         }
         for (TINT i = 0; i < iNames; i++) {
             TBOOL bMatch;
             {
                 TRef<AModelInstance> oModel = m_pCameraAnimatable->GetModelRef();
-                const TUINT8 *pEntry = ((ASkeletonNamesView *)oModel->GetSkeleton())->m_ppNames[i];
+                TSkeletonSequence *pSequence = oModel->GetSkeleton()->m_ppSequences[i];
                 const TString8 *pString = a_rName.GetPtr() ? &a_rName.GetPtr()->m_oString : &TPString8::ms_sEmpty;
                 const TCHAR *szName = pString->m_pBuffer;
-                if (pEntry[0] == (TUINT8)TStringManager::String8Length(szName))
-                    bMatch = TStringManager::String8CompareNoCase((const TCHAR *)pEntry + 1, szName, pEntry[0]) == 0;
+                if (pSequence->m_iNameLength == (TUINT8)TStringManager::String8Length(szName))
+                    bMatch = TStringManager::String8CompareNoCase(pSequence->m_szName, szName, pSequence->m_iNameLength) == 0;
                 else
                     bMatch = 0;
             }

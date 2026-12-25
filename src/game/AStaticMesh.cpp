@@ -15,7 +15,6 @@
 #include "toshi/TModel.h"
 #include "toshi/TSkeleton.h"
 #include "game/ASkinRenderData.h"
-#include "game/TModelSceneObjectView.h"
 #include "game/AModel.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
@@ -71,7 +70,7 @@ void DestroyInstance(AModelManager *a_pManager, TINT a_iKey) __asm__("DestroyIns
 // The model an instance draws.
 static inline TModel *ModelOf(AModelInstance *a_pInstance)
 {
-    return ((TModelSceneObject *)a_pInstance->m_pSceneObject)->m_pModelInstance->m_pModel;
+    return a_pInstance->m_pSceneObject->m_pModelInstance->m_pModel;
 }
 
 // The signed distance of a point from a plane (as a vector: normal, then
@@ -101,7 +100,7 @@ AStaticMesh::AStaticMesh(void *a_pUnk4, void *a_pUnk8)
 void AStaticMesh::GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rOut)
 {
     TMatrix44 mBone;
-    ((TModelSceneObject *)m_pModelInstance->m_pSceneObject)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
+    m_pModelInstance->m_pSceneObject->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
     mBone.GetTranslation().Multiply(m_vScale);
     a_rOut.SetFromQuaternion(*(const TQuaternion *)m_pRotation);
     a_rOut.GetTranslation() = m_pTranslation->m_vPosition;
@@ -164,7 +163,7 @@ void AStaticMeshManager::RemoveMesh(AStaticMesh *a_pNode)
         if ((T2GenericSList::Node *)it == (T2GenericSList::Node *)a_pNode) {
             AStaticMeshEntry *pEntry = FindEntry((TINT)a_pNode->m_pModelInstance);
             if (--pEntry->m_sUsers == 0) {
-                AModelManagerView::ms_pSingleton->DestroyInstance((AModelInstanceHolderView *)pEntry->m_iKey);
+                AModelManager::ms_pSingleton->DestroyInstance((AModelInstance *)pEntry->m_iKey);
                 pEntry->m_iKey = 0;
             }
             a_pNode->m_pModelInstance = TNULL;
@@ -192,7 +191,7 @@ void AStaticMeshManager::UpdateMeshes()
                 pMesh->m_pModelInstance->SetScale(pMesh->m_vScale);
                 pMesh->m_pModelInstance->SetOpacity(pMesh->m_fOpacity);
                 pMesh->m_pModelInstance->UpdateBillboard();
-                ((TModelSceneObject *)pMesh->m_pModelInstance->m_pSceneObject)->RenderIfVisible();
+                pMesh->m_pModelInstance->m_pSceneObject->RenderIfVisible();
                 pMesh->m_pModelInstance->SetVisible(0);
             }
         }
@@ -206,7 +205,7 @@ void AStaticMeshManager::UpdateMeshes()
             ((AModelInstance *)pItem->m_iKey)->SetVisible(1);
             ((AModelInstance *)pItem->m_iKey)->SetOpacity(1.0f);
             ((AModelInstance *)pItem->m_iKey)->UpdateBillboard();
-            ((TModelSceneObject *)((AModelInstance *)pItem->m_iKey)->m_pSceneObject)->RenderIfVisible();
+            ((AModelInstance *)pItem->m_iKey)->m_pSceneObject->RenderIfVisible();
             ((AModelInstance *)pItem->m_iKey)->SetVisible(0);
         }
     }
@@ -233,7 +232,7 @@ AStaticMeshEntry *AStaticMeshManager::FindOrLoadModel(const TString8 &a_rName)
         }
     }
     AStaticMeshEntry *pEntry = &m_aEntries[iFree];
-    pEntry->m_iKey = (TINT)AModelManagerView::ms_pSingleton->CreateInstance(a_rName);
+    pEntry->m_iKey = (TINT)AModelManager::ms_pSingleton->CreateInstance(a_rName);
     return pEntry;
 }
 

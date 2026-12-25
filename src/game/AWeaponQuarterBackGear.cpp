@@ -7,7 +7,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TTransformObject.h"
 #include "game/AAnimatableObject.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AWeaponQuarterBackGear.h"
 #include "game/AJimmy.h"
@@ -262,7 +262,7 @@ void AWeaponQuarterBackGear::UpdateHelmet()
     }
     {
         TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable->GetModelRef();
-        ref->m_pSceneObject->GetLocalMatrixImp(mLocal);
+        ref->m_pSceneObject->m_TransformObject.GetLocalMatrixImp(mLocal);
     }
     mOut = mLocal * mBone;
     m_pHelmet->SetMatrix(mOut);
@@ -273,7 +273,7 @@ void AWeaponQuarterBackGear::UpdateHelmet()
     }
     {
         TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable->GetModelRef();
-        ref->m_pSceneObject->GetLocalMatrixImp(mLocal);
+        ref->m_pSceneObject->m_TransformObject.GetLocalMatrixImp(mLocal);
     }
     mOut = mLocal * mBone;
     m_pWeaponModel->SetMatrix(mOut);

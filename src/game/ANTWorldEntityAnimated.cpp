@@ -19,10 +19,12 @@
 #include "game/ASSeq.h"
 #include "game/ANamedAnimation.h"
 #include "game/AEntityParams.h"
-#include "game/TModelSceneObjectView.h"
+#include "toshi/TModelSceneObject.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TSphere.h"
+#include "toshi/TModel.h"
 
 // The model instance's world position (GetModelPosition; AModelInstance.h
 // declares it without the output vector).
@@ -207,14 +209,14 @@ void ANTWorldEntityAnimated::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     AModelInstance *pModel = m_pAnimatable->GetModelRef();
     GetModelPosition(pModel, vCentre);
     TBOOL bVisible = TTRUE;
-    TModelSceneObjectView *pTransform = pModel->m_pSceneObject;
+    TModelSceneObject *pSceneObject = pModel->m_pSceneObject;
     // The model's bounding sphere, turned from the file's z-up axes.
     TSphere oSphere;
-    oSphere = pTransform->m_pModelInstance->m_pModel->m_LODs[0].m_BoundingSphere;
+    oSphere = pSceneObject->m_pModelInstance->m_pModel->m_LODs[0].m_BoundingSphere;
     TFLOAT fZ = oSphere.m_Origin.z;
     oSphere.m_Origin.z = oSphere.m_Origin.y;
     oSphere.m_Origin.y = -fZ;
-    const TVector4 &rCentre = TranslateCentre(vCentre, oSphere.m_Origin, pTransform->GetTranslation());
+    const TVector4 &rCentre = TranslateCentre(vCentre, oSphere.m_Origin, pSceneObject->m_TransformObject.GetTranslation());
 
     const TVector4 *pPlanes = (const TVector4 *)a_pPlanes;
     for (TINT i = 0; i < a_iCount; i++) {
@@ -236,7 +238,7 @@ void ANTWorldEntityAnimated::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     TUINT32 uiShown = 0;
     if (pModel->m_iFlags & 1)
         uiShown = (pModel->m_iFlags >> 1) & 1;
-    pModel->m_pSceneObject->m_uiFlags = (pModel->m_pSceneObject->m_uiFlags & ~1) | uiShown;
+    pModel->m_pSceneObject->m_eFlags = (pModel->m_pSceneObject->m_eFlags & ~1) | uiShown;
 
     SetEntityBits(0x10, bVisible);
 

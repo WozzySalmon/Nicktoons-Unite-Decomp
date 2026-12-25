@@ -18,7 +18,7 @@ ADamageBarrier::~ADamageBarrier()
     AModelInstance *pModel = m_pModel.Get();
     if (pModel != TNULL) {
         m_pModel = TNULL;
-        AModelManagerView::ms_pSingleton->DestroyInstance((AModelInstanceHolderView *)pModel);
+        AModelManager::ms_pSingleton->DestroyInstance((AModelInstance *)pModel);
     }
 
     if (m_pCollision != TNULL) {
@@ -35,7 +35,7 @@ void ADamageBarrier::ProcessParams(AEntityParams *a_pProperties)
     TPString8 oName;
     if (a_pProperties->GetString(oName, "Model")) {
         if (((const TString8 *)oName)->Length() > 0) {
-            AModelManagerView *pManager = AModelManagerView::ms_pSingleton;
+            AModelManager *pManager = AModelManager::ms_pSingleton;
             const TString8 *pName = oName;
             AModelInstance *pNew = (AModelInstance *)pManager->CreateInstance(*pName);
             m_pModel = pNew;
@@ -53,7 +53,7 @@ void ADamageBarrier::ProcessParams(AEntityParams *a_pProperties)
     ACollisionModelSet *pSet = (ACollisionModelSet *)(TUINT)iUnk44;
     if (pSet != TNULL) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_pModel.Get()->m_pSceneObject);
+        pList->Create(pSet, m_pModel.Get()->m_pSceneObject);
         m_pCollision->m_pList = pList;
     } else {
         m_pCollision->SetHalfSize(oVec);

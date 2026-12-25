@@ -233,7 +233,7 @@ void AWeaponFoamGloves::UpdateGloves()
     oBase.Rotate(-0.0069f, -0.0151f, -3.1378f);
     {
         TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable->GetModelRef());
-        oRef.Get()->m_pSceneObject->GetLocalMatrixImp(oLocal);
+        oRef.Get()->m_pSceneObject->m_TransformObject.GetLocalMatrixImp(oLocal);
     }
     oOut = oLocal * oBone * oBase;
     m_pRightGlove->SetMatrix(oOut);
@@ -243,7 +243,7 @@ void AWeaponFoamGloves::UpdateGloves()
     }
     {
         TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimatable->GetModelRef());
-        oRef.Get()->m_pSceneObject->GetLocalMatrixImp(oLocal);
+        oRef.Get()->m_pSceneObject->m_TransformObject.GetLocalMatrixImp(oLocal);
     }
     oOut = oLocal * oBone;
     m_pLeftGlove->SetMatrix(oOut);

@@ -45,7 +45,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
         ACollisionModelInstance *pList = new ACollisionModelInstance();
         {
             TRef<AModelInstance> oModel2(m_pAnimatable->GetModelRef());
-            pList->Create(pSet, (AModelInstanceView *)oModel2->m_pSceneObject);
+            pList->Create(pSet, oModel2->m_pSceneObject);
         }
         m_pCollision->m_pList = pList;
     }
@@ -59,7 +59,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
 
     CreateAnimations();
 
-    m_pModel168 = (AModelInstance *)AModelManagerView::ms_pSingleton->CreateInstance(a_rGlowName);
+    m_pModel168 = AModelManager::ms_pSingleton->CreateInstance(a_rGlowName);
     m_pModel168->SetMatrix(TMatrix44::IDENTITY);
     m_pModel168->m_iFlags |= 0x10;
     m_pModel168->SetVisible(0);
@@ -75,7 +75,7 @@ AShield::~AShield()
     if (m_pModel168) {
         AModelInstance *pModel = m_pModel168.Get();
         m_pModel168 = TNULL;
-        AModelManagerView::ms_pSingleton->DestroyInstance((AModelInstanceHolderView *)pModel);
+        AModelManager::ms_pSingleton->DestroyInstance((AModelInstance *)pModel);
     }
     {
         TRef<ANamedAnimationSet> oSet(m_pAnimatable->m_oAnimations.m_pNamedAnimationSet);

@@ -216,7 +216,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
         ACollisionModelInstance *pList = new ACollisionModelInstance();
         {
             TRef<AModelInstance> oModel2(m_pAnimatable->GetModelRef());
-            pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)oModel2->m_pSceneObject);
+            pList->Create((ACollisionModelSet *)iSet, oModel2->m_pSceneObject);
         }
         m_pCollision->m_pList = pList;
     }

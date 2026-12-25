@@ -45,6 +45,14 @@ public:
         m_fFadeRangeInv = 1.0f / (a_fEnd - a_fStart);
     }
 
+    void EnableOpacity() { m_eFlags |= FLAGS_OPACITY; }
+    // OpenBarnyard's TSceneObject::SetAlpha.
+    void SetOpacity(TFLOAT a_fOpacity)
+    {
+        m_fOpacity = a_fOpacity;
+        m_eFlags |= FLAGS_OPACITY;
+    }
+
     TBOOL IsSkeletonUpdateEnabled() const
     {
         TBOOL bEnabled = TFALSE;

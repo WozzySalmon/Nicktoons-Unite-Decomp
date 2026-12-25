@@ -68,7 +68,7 @@ void AWorldPropAnimated::ProcessParams(AEntityParams *a_pProperties)
         ACollisionModelSet *pSet = m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
         if (pSet) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Create(pSet, (AModelInstanceView *)m_pAnimatable->GetModelRef()->m_pSceneObject);
+            pList->Create(pSet, m_pAnimatable->GetModelRef()->m_pSceneObject);
             m_pCollision->m_pList = pList;
         } else {
             m_pCollision->m_vHalfSize = oVec;
@@ -118,7 +118,7 @@ void AWorldPropAnimated::Create(const TMatrix44 *a_pTransform, const TVector4 *a
         ACollisionModelSet *pSet = m_pAnimatable->GetModelRef()->m_pModel->m_pCollision;
         if (pSet) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Create(pSet, (AModelInstanceView *)m_pAnimatable->GetModelRef()->m_pSceneObject);
+            pList->Create(pSet, m_pAnimatable->GetModelRef()->m_pSceneObject);
             m_pCollision->m_pList = pList;
         } else {
             m_pCollision->m_vHalfSize = *a_pAABB;

@@ -16,7 +16,6 @@
 #include "toshi/TModel.h"
 #include "toshi/TSkeleton.h"
 #include "game/ASkinRenderData.h"
-#include "game/TModelSceneObjectView.h"
 #include "game/AModel.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
@@ -186,7 +185,7 @@ TRef<AModelInstance> AModel::CreateInstance()
 {
     TManagedModel *pModel = m_pModel;
     TModelSceneObject *pScene = TManagedModel_CreateSceneObject(pModel, MakeInstanceName(m_oName));
-    TRef<AModelInstance> oRef(new AModelInstance(this, (TModelSceneObjectView *)pScene, 0));
+    TRef<AModelInstance> oRef(new AModelInstance(this, pScene, 0));
     m_oRefs.PushBack(oRef);
     TFLOAT fFar = ARenderer::ms_pSingleton->m_fFogEnd;
     pScene->SetFadeDistances(fFar * 0.7f, fFar * 0.8f);
@@ -269,5 +268,5 @@ void AModel::RenderInstances()
 {
     RefVector::Iterator itEnd = m_oRefs.End();
     for (RefVector::Iterator it = m_oRefs.Begin(); it != itEnd; ++it)
-        ((TModelSceneObject *)it.Value()->m_pSceneObject)->RenderIfVisible();
+        it.Value()->m_pSceneObject->RenderIfVisible();
 }

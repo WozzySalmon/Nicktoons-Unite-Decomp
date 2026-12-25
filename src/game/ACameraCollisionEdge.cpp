@@ -4,6 +4,10 @@
 
 #include <new>
 #include "game/ACameraCollisionEdge.h"
+#include "game/AModelInstance.h"
+#include "game/AModelManager.h"
+#include "toshi/TModelSceneObject.h"
+#include "toshi/TManagedModel.h"
 
 // Stand-in for a removed inline function that used an empty name before the
 // lookup string was parsed: it leaves the four zero bytes at 0x80052AEC.
@@ -32,7 +36,7 @@ ACameraCollisionEdge::ACameraCollisionEdge()
 {
     m_iUnk08 = -1;
 
-    AModelManagerView *pManager = AModelManagerView::ms_pSingleton;
+    AModelManager *pManager = AModelManager::ms_pSingleton;
     {
         TString8 oName("camera_collision", TNULL);
         m_pObject = pManager->CreateInstance(oName);
@@ -42,11 +46,11 @@ ACameraCollisionEdge::ACameraCollisionEdge()
     m_pList = new ACollisionModelInstance();
     m_pFilter = new ACameraCollisionObject(this, 8);
 
-    m_pSet->Create(*m_pObject->m_pEntity->m_ppModel);
-    m_pList->Create(m_pSet, m_pObject->m_pEntity);
+    m_pSet->Create(m_pObject->m_pSceneObject->m_pModelRef->GetModel());
+    m_pList->Create(m_pSet, m_pObject->m_pSceneObject);
     m_pFilter->m_pList = m_pList;
-    m_pObject->m_pEntity->m_oTransform.SetMode(2);
-    m_pObject->m_pEntity->m_oTransform.SetMatrix(TMatrix44::IDENTITY);
+    m_pObject->m_pSceneObject->m_TransformObject.SetMode(2);
+    m_pObject->m_pSceneObject->m_TransformObject.SetMatrix(TMatrix44::IDENTITY);
 }
 
 // Stand-ins for functions whose code the original linker removed: only
@@ -80,7 +84,7 @@ ACameraCollisionEdge::~ACameraCollisionEdge()
     if (m_pList)
         m_pList->Destruct(3);
     delete m_pSet;
-    AModelManagerView::ms_pSingleton->DestroyInstance(m_pObject);
+    AModelManager::ms_pSingleton->DestroyInstance(m_pObject);
 }
 
 TClass ACameraCollisionEdge::ms_oClass("ACameraCollisionEdge", &TObject::ms_oClass, ACameraCollisionEdge::CreateTObject, ACameraCollisionEdge::CreateTObjectInPlace,
