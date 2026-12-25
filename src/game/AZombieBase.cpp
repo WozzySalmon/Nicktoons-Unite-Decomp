@@ -20,7 +20,7 @@
 #include "game/ADizzyStars.h"
 #include "game/AEnemyManager.h"
 #include "game/AZombieData.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/AFollowerEffectManager.h"
 #include "game/ACollisionManager2.h"
 #include "game/AGameplayData.h"
@@ -78,7 +78,7 @@ AZombieBase::AZombieBase(const TPString8 &a_rName)
         TRef<AModelInstance> ref(m_pAnimatable->GetModelRef());
         ref->BlendToState(0, 0.0f);
     }
-    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(this, 0.85f);
     for (TINT i = 3; i >= 0; i--)
         m_apGhosts[i] = TNULL;
     m_pDizzyStars = new ADizzyStars(this, -0.7f);

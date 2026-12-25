@@ -42,7 +42,7 @@ AShadowManager::AShadowManager()
     Clear();
 }
 
-void AShadowManager::AddShadow(void *a_pOwner, TFLOAT a_fUnk)
+void AShadowManager::AddShadow(ANTWorldEntity *a_pOwner, TFLOAT a_fUnk)
 {
     T2DynamicVector<AEntityShadow> *pList = &m_oList;
     AEntityShadow oElement(a_pOwner, a_fUnk);

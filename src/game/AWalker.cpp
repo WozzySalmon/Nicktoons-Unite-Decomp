@@ -24,8 +24,7 @@
 #include "game/AMotorComponentView.h"
 #include "game/AExcludeEntityCallback.h"
 #include "game/ABossData.h"
-#include "game/AShadowManagerView.h"
-#include "game/AGlowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/ASSeqController.h"
 #include "game/AEnemyManager.h"
 #include "game/AWalkerBossBar.h"
@@ -127,7 +126,7 @@ AWalker::AWalker()
     }
     FindPoints();
     m_iPhase = 0;
-    AShadowManagerView::ms_pSingleton->AddShadow(pChar, 1.5f);
+    AShadowManager::ms_pSingleton->AddShadow(pChar, 1.5f);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         oModel->SetPhase1();
@@ -437,7 +436,7 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         m_oTrail.Stop();
     } else if (pFrame->m_strName == g_strBreakpoint) {
         if (GetState() == 0x5A) {
-            AGlowManagerView::ms_pSingleton->StartGlow(static_cast<ANTCharEntity *>(this));
+            AGlowManager::ms_pSingleton->StartGlow(static_cast<ANTCharEntity *>(this));
         } else if (GetState() == 0x55) {
             m_iHitCount = 0;
             m_iAttacking = 1;

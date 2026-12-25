@@ -21,7 +21,7 @@
 #include "game/AModelInstance.h"
 #include "game/ASoundManager.h"
 #include "game/AGhostRatData.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 
 // The pooled strings are this unit's TPString8Statics at 0x801292A8,
 // 0x801292B4, 0x801292C0, 0x801292CC, 0x801292D8, 0x801292E4 and
@@ -71,7 +71,7 @@ AGhostRat::AGhostRat()
     GetChar().m_fMoveSpeed = g_pGhostRatData->m_fMoveSpeed;
     GetChar().GetAnimatable()->GetModelRef()->SetPhase1();
     ANTCharEntity *pChar2 = static_cast<ANTCharEntity *>(this);
-    AShadowManagerView::ms_pSingleton->AddShadow(pChar2, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(pChar2, 0.85f);
     m_iHealth = pChar2->m_iMaxHealth = g_pGhostRatData->m_iUnk0;
 }
 

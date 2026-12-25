@@ -7,7 +7,7 @@
 #include "game/AActorBoxGhost.h"
 #include "game/ATimmyWeapon.h"
 #include "game/ADPL1RatCatchingState.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/AHudData.h"
 #include "toshi/T2Locale.h"
@@ -41,7 +41,7 @@ AActorBoxGhost::AActorBoxGhost()
     SetVisible(1);
 
     m_strActorName = "boxGhost";
-    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(this, 0.85f);
 
     m_pTalkAnimation = CreateNamedAnimation(s_strTalkBL6BoxGhost.m_oString, 1.0f, 0);
 }

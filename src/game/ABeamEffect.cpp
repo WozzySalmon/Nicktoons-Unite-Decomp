@@ -132,7 +132,7 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 
     void *pFilter = TNULL;
     if (m_pOwner != TNULL)
-        pFilter = ((ANTWorldEntity *)m_pOwner)->m_pCollision;
+        pFilter = m_pOwner->m_pCollision;
     TVector4 vHitPosition;
     ACollisionHitList oHits;
     ACollisionHitView *pHit = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
@@ -140,7 +140,7 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
     if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U) {
         vHitPosition = a_rStart + vDirection * fLength;
         ANTCharEntity *pEntity = (ANTCharEntity *)((TUINT8 *)pHit->m_pObject - 0x18);
-        pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), 0x60, &vHitPosition);
+        pEntity->HandleMessage(static_cast<TObject *>(m_pOwner), 0x60, &vHitPosition);
     }
 
     m_fPhaseTime -= a_fDeltaTime;

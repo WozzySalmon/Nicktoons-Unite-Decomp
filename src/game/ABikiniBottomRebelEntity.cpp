@@ -14,7 +14,7 @@
 #include "game/APlayerBehaviour.h"
 #include "game/AAINavigator.h"
 #include "toshi/T2Locale.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/ALocaleEnumMap.h"
 #include "game/ANTEntityManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -54,7 +54,7 @@ ABikiniBottomRebelEntity::ABikiniBottomRebelEntity()
     SetHalfSize(oUnk);
 
     SetVisible(1);
-    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(this, 0.85f);
 
     m_fMoveSpeed = 2.0f;
     m_fSpeed = 0.8f;

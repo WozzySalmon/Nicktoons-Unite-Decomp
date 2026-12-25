@@ -23,7 +23,7 @@
 #include "game/AProjectileManager.h"
 #include "game/APlayerManager.h"
 #include "game/APlayerEntity.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/ASpawnedEnemyView.h"
 #include "game/AVoiceData.h"
 #include "game/AEntityParams.h"
@@ -100,7 +100,7 @@ AVlad::AVlad()
         GetModel(pChar)->SetPhase1();
     }
     ANTCharEntity::ShowPhased(0);
-    AShadowManagerView::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 1.5f);
+    AShadowManager::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 1.5f);
     m_iRightHandBone = GetModel(this)->GetBone(TString8("c_r_hand"));
     m_iLeftHandBone = GetModel(this)->GetBone(TString8("c_l_hand"));
     m_pStunStars = new ADizzyStars(this, -1.2f);

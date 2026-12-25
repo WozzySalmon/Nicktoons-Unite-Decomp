@@ -78,7 +78,7 @@
 #include "game/APlayerSchedule.h"
 #include "toshi/TBoundingBox.h"
 #include "game/ATokenManager.h"
-#include "game/AGlowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/AExplosionManager.h"
 #include "game/APowerupEffectManager.h"
 #include "game/AWalkerChains.h"
@@ -2390,7 +2390,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             m_iPowerupEffect = 0;
         }
         m_iPowerupEffect = (TINT)APowerupEffectManager::ms_pSingleton->StartEffect(3, this);
-        AGlowManagerView::ms_pSingleton->StartRing(this, 3, 0);
+        AGlowManager::ms_pSingleton->StartRing(this, 3, 0);
         break;
     case 0x7F:
         SetInfiniteEnergy(1);
@@ -2401,7 +2401,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             m_iPowerupEffect = 0;
         }
         m_iPowerupEffect = (TINT)APowerupEffectManager::ms_pSingleton->StartEffect(2, this);
-        AGlowManagerView::ms_pSingleton->StartRing(this, 3, 0);
+        AGlowManager::ms_pSingleton->StartRing(this, 3, 0);
         break;
     case 0x81:
         SetDamageBoost(1);
@@ -2411,7 +2411,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             m_iPowerupEffect = 0;
         }
         m_iPowerupEffect = (TINT)APowerupEffectManager::ms_pSingleton->StartEffect(1, this);
-        AGlowManagerView::ms_pSingleton->StartRing(this, 3, 0);
+        AGlowManager::ms_pSingleton->StartRing(this, 3, 0);
         break;
     case 0x5D:
         if (m_iHoldingProp == 0 || m_pHeldProp != TNULL) {

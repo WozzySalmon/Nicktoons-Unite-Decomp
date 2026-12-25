@@ -36,7 +36,7 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 }
 
 APhaseGlow::APhaseGlow()
-    : m_iKey(0)
+    : m_pEntity(TNULL)
     , m_fTimer(0.0f)
     , m_oKeys1(0.5f)
     , m_oKeys2(0.0f)
@@ -82,19 +82,19 @@ APhaseGlow::~APhaseGlow()
     }
 }
 
-void APhaseGlow::Start(TINT a_iKey)
+void APhaseGlow::Start(ANTCharEntity *a_pEntity)
 {
     AKeyframedValue *pFirst = &m_oKeys1;
-    m_iKey = a_iKey;
+    m_pEntity = a_pEntity;
     m_fTimer = 0.5f;
     pFirst->Reset();
     AKeyframedValue *pSecond = &m_oKeys2;
     pSecond->Reset();
     m_oKeys3.Reset();
     m_oKeys4.Reset();
-    TVector4 vColour;
-    GetTargetBonePosition(a_iKey, &vColour);
-    m_apModels[0]->SetPosition(vColour);
+    TVector4 vPosition;
+    a_pEntity->GetTargetBonePosition(vPosition);
+    m_apModels[0]->SetPosition(vPosition);
     m_apModels[0]->SetOpacity(1.0f);
     TFLOAT fFirst = pFirst->m_fValue;
     TMath::Clip(fFirst, 0.001f, 3.0f);
@@ -170,10 +170,10 @@ TBOOL APhaseGlow::Update(TFLOAT a_fDeltaTime)
 void APhaseGlow::UpdateBillboards()
 {
     if (m_fTimer > 0.0f) {
-        TVector4 vColour;
-        GetTargetBonePosition(m_iKey, &vColour);
+        TVector4 vPosition;
+        m_pEntity->GetTargetBonePosition(vPosition);
         for (TINT i = 0; i < 2; i++) {
-            m_apModels[i]->SetPosition(vColour);
+            m_apModels[i]->SetPosition(vPosition);
             m_apModels[i]->UpdateBillboard();
         }
     }

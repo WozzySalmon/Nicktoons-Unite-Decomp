@@ -29,7 +29,7 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/ADizzyStars.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/AExplosionManager.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AAISchedule.h"
@@ -190,7 +190,7 @@ ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
         m_iForearmBone = oModel->GetBone(TString8("c_r_forearm"));
     }
     m_oEntityFlags.Set(2, TFALSE);
-    AShadowManagerView::ms_pSingleton->AddShadow(pChar, 1.0f);
+    AShadowManager::ms_pSingleton->AddShadow(pChar, 1.0f);
     m_pDizzyStars = new ADizzyStars(pChar, -0.4f);
 }
 

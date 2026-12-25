@@ -11,7 +11,7 @@
 #include "game/AProjectilePopperMine.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AProjectileManager.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/APopperData.h"
 #include "game/AExplosionManager.h"
 #include "game/ADizzyStars.h"
@@ -106,7 +106,7 @@ APopper::APopper()
     m_oEntityFlags.Set(2, TFALSE);
     ANTCharEntity *pSelf = this;
     m_pDizzyStars = new ADizzyStars(pSelf, -0.5f);
-    AShadowManagerView::ms_pSingleton->AddShadow(pSelf, 2.5f);
+    AShadowManager::ms_pSingleton->AddShadow(pSelf, 2.5f);
     FindGunBones();
 }
 

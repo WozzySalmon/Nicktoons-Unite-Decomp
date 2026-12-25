@@ -20,7 +20,7 @@
 #include "game/AEntityParams.h"
 #include "game/AHudElementManager.h"
 #include "game/APlayerManager.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/AAINetwork.h"
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/AGameplayData.h"
@@ -90,7 +90,7 @@ ASandy::ASandy(const TCHAR *a_szName)
     m_fEntityRadius = 0.4f;
     SetHalfSize(TVector4(0.25f, 0.6f, 0.25f, 1.0f));
     SetVisible(1);
-    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(this, 0.85f);
     m_fMoveSpeed = 2.5f;
     m_fSpeed = 1.2f;
 

@@ -12,7 +12,7 @@
 #include "game/AEscortWaypointView.h"
 #include "game/AGameplayData.h"
 #include "game/APlayerManager.h"
-#include "game/AGlowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "toshi/TMath.h"
 
@@ -124,7 +124,7 @@ void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iId, const 
             TVector4 vec = a_rcUnk - pOwner->m_vTranslation;
             vec.NormaliseXZ();
             AParticleManager::ms_pSingleton->StartEffect(g_strFlashSparks, pOwner->GetCentre(), vec, TTRUE);
-            AGlowManagerView::ms_pSingleton->StartStunRing(pOwner);
+            AGlowManager::ms_pSingleton->StartStunRing(pOwner);
             pOwner->AddLife(-GetAttackDamage(a_iId));
         }
         if (((ANTCharEntity *)m_pOwner)->IsDead() && ((ANTCharEntity *)m_pOwner)->GetState() != 0x83) {

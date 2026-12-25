@@ -19,7 +19,7 @@
 #include "game/ANTEntityManager.h"
 #include "game/AEntityHash.h"
 #include "game/AExcludeEntityCallback.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/ADizzyStars.h"
 #include "game/AWeaponGhostFist.h"
 #include "toshi/TPString8.h"
@@ -84,7 +84,7 @@ AJackFenton::AJackFenton()
         TPString8::Create(TStringPools::GetTPString8Pool(), TString8("Jack01", TNULL), TNULL));
     ((AAIBehaviour *)m_oComponents.GetBehaviour())->SetPathNode(pJack);
 
-    AShadowManagerView::ms_pSingleton->AddShadow(pEntity, 1.5f);
+    AShadowManager::ms_pSingleton->AddShadow(pEntity, 1.5f);
 
     m_aGloves[0] = g_pModelManager->CreateInstance(TString8("fx_jackfentongloveleft", TNULL));
     m_aGloves[0]->SetVisible(0);

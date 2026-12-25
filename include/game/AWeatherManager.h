@@ -17,7 +17,7 @@ struct AWeatherEmitterTimer {
     TFLOAT m_fTimer; // 0x4
 };
 
-// The 0x90-byte owner of fifteen timed targets, a TSingleton.
+// The 0x8C-byte owner of fifteen timed targets, a TSingleton.
 class AWeatherManager : public TSingleton<AWeatherManager> {
 public:
     AWeatherManager();
@@ -34,8 +34,6 @@ public:
     AWeatherEmitterTimer m_aTargets[15]; // 0xC..0x83
     TINT m_iActive;        // 0x84: active
     TINT m_iCurrentType;        // 0x88: current type
-    TUINT8 m_aUnk8C[0x4]; // 0x8C..0x8F
-
 };
 
 #endif

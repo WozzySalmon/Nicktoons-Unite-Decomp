@@ -17,7 +17,7 @@
 #include "game/AHudData.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/ANTEntityManager.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/ASSeqController.h"
 #include "game/ALocaleEnumMap.h"
 #include "toshi/T2Locale.h"
@@ -53,7 +53,7 @@ void AActorTokenMiniGame::ResetTalk()
     m_pTokenCounter = TNULL;
     ClearTalkingPlayer();
     SetVisible(1);
-    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(this, 0.85f);
 }
 AActorTokenMiniGame::~AActorTokenMiniGame()
 {

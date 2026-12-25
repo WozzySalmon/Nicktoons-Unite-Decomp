@@ -28,7 +28,7 @@
 #include "game/AZombieBase.h"
 #include "game/AGhostData.h"
 #include "game/APlayerManager.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/AToshiAnimationInterface.h"
 #include "game/AEntityParams.h"
 #include "game/ARibbonParticlesView.h"
@@ -133,7 +133,7 @@ void AGhost::ResetGhost()
         oModel->SetPhase1();
     }
     GHOST_CHAR->ShowPhased(1);
-    AShadowManagerView::ms_pSingleton->AddShadow(GHOST_CHAR, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(GHOST_CHAR, 0.85f);
     GHOST_CHAR->FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
 }
 

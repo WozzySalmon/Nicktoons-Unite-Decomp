@@ -30,7 +30,7 @@
 #include "game/AMiniFleabotData.h"
 #include "game/AProjectileManager.h"
 #include "game/AAINetwork.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/AExplosionManager.h"
 #include "game/ACollisionManager2.h"
 #include "game/AGameplayData.h"
@@ -101,7 +101,7 @@ AMiniFleabot::AMiniFleabot()
     }
     m_oEnemyFlags.Set(1, TFALSE);
     m_oEnemyFlags.Set(2, TFALSE);
-    AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(pChar, 0.85f);
 }
 
 AMiniFleabot::~AMiniFleabot()

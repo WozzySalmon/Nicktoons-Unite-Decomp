@@ -9,7 +9,7 @@
 
 class TPString8;
 
-// A TSingleton (pointer at g_pExplosionManager) with eight rats. Both
+// A TSingleton (pointer at g_pExplosionManager) with eight effects. Both
 // APropCrockerValve and AProjectilePopperMine call it.
 class AExplosionManager : public TSingleton<AExplosionManager> {
 public:
@@ -26,9 +26,8 @@ public:
     void StopAll();
 
     // 0x0: the empty TSingleton base still takes 4 bytes
-    TUINT8 m_aUnk04[0xC]; // 0x4
-    AExplosionEffect m_aRat[8]; // 0x10..0x60F: the eight rats in this unit
-
+    // 0x10: the eight effects (0x620 bytes in all: they are 16-byte aligned)
+    AExplosionEffect m_aEffects[8] __attribute__((aligned(16)));
 };
 
 #endif

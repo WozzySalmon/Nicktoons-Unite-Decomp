@@ -52,7 +52,7 @@
 #include "game/ACollisionObject.h"
 #include "game/ANTEntityManager.h"
 #include "game/AProjectileManager.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/AToyPool.h"
 #include "game/AProjectile.h"
 #include "game/AWalkerBehaviour.h"
@@ -124,7 +124,7 @@ ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
         TRef<AModelInstance> oModel(pChar->m_pAnimatable->GetModelRef());
         oModel->BlendToState(m_iGruntType, 0.0f);
     }
-    AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(pChar, 0.85f);
     m_pDizzyStars = new ADizzyStars(pChar, -0.4f);
     m_pToy = TNULL;
 }

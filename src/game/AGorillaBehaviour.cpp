@@ -6,7 +6,7 @@
 #include "game/AGorillaBehaviour.h"
 #include "game/AGorillaSchedule.h"
 #include "game/ANTWorldEntity.h"
-#include "game/AGlowManagerView.h"
+#include "game/AShadowManager.h"
 
 // A free helper in game/ANTCharEntity.cpp: true for ids in [0x3b, 0x64].
 TBOOL IsEnemyAttack(TINT a_iType);
@@ -27,7 +27,7 @@ void AGorillaBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVec
 {
     if (IsEnemyAttack(a_iId) && a_iId != 0x37 && a_iId != 0x36) {
         ((ANTWorldEntity *)m_pOwner)->FindComponent<AGorillaSchedule>()->StartSchedule(0x88);
-        AGlowManagerView::ms_pSingleton->StartStunRing(m_pOwner);
+        AGlowManager::ms_pSingleton->StartStunRing((ANTCharEntity *)m_pOwner);
     }
 }
 

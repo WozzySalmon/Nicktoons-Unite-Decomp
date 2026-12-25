@@ -14,7 +14,7 @@
 #include "game/AGoddardISDData.h"
 #include "game/AProjectileManager.h"
 #include "game/AExplosionManager.h"
-#include "game/AGlowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/ACollisionManager2.h"
 #include "game/ASoundManager.h"
 #include "game/AModelInstance.h"
@@ -60,18 +60,13 @@ void AGoddardISD::InitialiseClass() {}
 void AGoddardISD::DeinitialiseClass() {}
 
 AGoddardISD::AGoddardISD()
-    : AEnemy(s_strGoddardisd.m_oString)
+    : AEnemy(s_strGoddardisd.m_oString), m_iClawActive(0), m_iBeamState(-1), m_pModel4F0(TNULL), m_iSound4F4(-1)
 {
-    m_iClawActive = 0;
-    m_iBeamState = -1;
-    m_oLaser.Unk7F1DC898();
-    m_pModel4F0 = TNULL;
-    m_iSound4F4 = -1;
     m_oLaser.Create(
         0, 0.1f,
         g_pGoddardISDData->m_pWaitTimes->m_afUnk0[3] + g_pGoddardISDData->m_pWaitTimes->m_afUnk0[4] - 0.2f,
         0.1f);
-    m_oLaser.m_pOwner = this;
+    m_oLaser.SetOwner(this);
 
     SetVisible(1);
     CreateBaseComponents();
@@ -105,7 +100,7 @@ AGoddardISD::AGoddardISD()
 
     m_pModel4F0 = new ANTWorldEntityAnimated(s_strGoddardImmShield.m_oString);
     SetImmuneShield(0);
-    AShadowManagerView::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 0.85f);
 }
 
 AGoddardISD::~AGoddardISD()
@@ -113,7 +108,6 @@ AGoddardISD::~AGoddardISD()
     SetHoverSound(0);
     if (m_pModel4F0 != TNULL)
         delete m_pModel4F0;
-    m_oLaser.Unk7F1DCBC0(2);
 }
 
 void *AGoddardISD::CreateBehaviour()
@@ -204,10 +198,8 @@ void AGoddardISD::SetHoverSound(TBOOL a_bOn)
 void AGoddardISD::PreRenderUpdate()
 {
     ANTCharEntity::PreRenderUpdate();
-    AShadowManagerView *pUnk = &m_oLaser;
-    TBOOL bActive = pUnk->m_iUnk6C != 0;
-    if (bActive != 0)
-        pUnk->UpdateBillboards();
+    if (m_oLaser.IsRunning())
+        m_oLaser.UpdateBillboards();
 }
 
 void AGoddardISD::UpdateAttack(TFLOAT a_fDeltaTime)
@@ -244,7 +236,7 @@ void AGoddardISD::UpdateAttack(TFLOAT a_fDeltaTime)
         m_oComponents.m_pMotor->SetFacing(vDirection);
         TVector4 vEnd;
         TraceBeam(vStart, m_vLaserSweep, vEnd);
-        SetUnk4D0(vEnd);
+        m_oLaser.SetEnd(vEnd);
         m_oLaser.Update(vStart, a_fDeltaTime);
         break;
     }
@@ -281,7 +273,7 @@ void AGoddardISD::FireAtTarget()
     m_vLaserSweep = vTarget - vStart;
     m_vLaserSweep.RotateY(g_pGoddardISDData->m_pTuning->m_afUnk04[3] * -0.5f);
     TVector4 vEnd = vStart + m_vLaserSweep;
-    m_oLaser.Fire(&vStart, &vEnd);
+    m_oLaser.Fire(vStart, vEnd);
 }
 
 void AGoddardISD::TraceBeam(const TVector4 &a_rFrom, const TVector4 &a_rDirection, TVector4 &a_rOut)
@@ -305,9 +297,7 @@ void AGoddardISD::TraceBeam(const TVector4 &a_rFrom, const TVector4 &a_rDirectio
 
 void AGoddardISD::StopBeam()
 {
-    AShadowManagerView *pUnk = &m_oLaser;
-    TBOOL bActive = pUnk->m_iUnk6C != 0;
-    if (bActive != 0) {
+    if (m_oLaser.IsRunning()) {
         m_iBeamState = -1;
         m_oLaser.Stop();
     }
@@ -387,10 +377,10 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         if ((fAngle >= -g_fHalfPi && fAngle <= g_fHalfPi) || IsResized() != 0) {
             StopBeam();
             AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
-            AGlowManagerView::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(this));
+            AGlowManager::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(this));
         }
     } else {
-        AGlowManagerView::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(this));
+        AGlowManager::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(this));
     }
 }
 

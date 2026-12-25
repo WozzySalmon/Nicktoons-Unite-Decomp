@@ -17,7 +17,7 @@
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/APropValve.h"
 #include "game/APlayerManager.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/AWeaponManager.h"
 #include "game/AGameplayData.h"
 #include "game/AVoiceData.h"
@@ -136,7 +136,7 @@ ATimmy::ATimmy()
     ATimmy::SetVisible(1);
     m_pAnimatable->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strActorName = "timmy";
-    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(this, 0.85f);
     m_aModel598[0] = AModelManager::ms_pSingleton->CreateInstance(TString8("Timmy_Balloon"));
     m_aModel598[0]->SetVisible(0);
     m_aModel598[1] = AModelManager::ms_pSingleton->CreateInstance(TString8("Timmy_Comic"));

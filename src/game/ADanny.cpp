@@ -18,7 +18,7 @@
 #include "game/AWeaponPhaseShift.h"
 #include "game/AGameplayData.h"
 #include "game/AWeaponManager.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TMath.h"
 #include "game/AEntityHash.h"
@@ -184,7 +184,7 @@ ADanny::ADanny()
     m_strActorName = "danny";
     m_pAnimatable->GetModelRef()->SetPhase0();
     m_pAnimatable->GetModelRef()->m_iFlags &= ~8;
-    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(this, 0.85f);
     m_iOutOfEnergyCue = 0x83;
     m_iVoiceCue = 0x8C;
 }

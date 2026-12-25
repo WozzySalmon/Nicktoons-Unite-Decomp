@@ -19,7 +19,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/AGameplayData.h"
 #include "game/APlayerManager.h"
-#include "game/AGlowManagerView.h"
+#include "game/AShadowManager.h"
 
 // The player index an event id belongs to (GetAttackPlayer), and the hit kind
 // the entity's slot 98 takes (GetAttackKnockback).
@@ -318,7 +318,7 @@ void AEnemyBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVecto
             GetOwner()->m_oComponents.m_pNavigator->FaceDirection(vDir);
         }
     }
-    AGlowManagerView::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(pEnemy));
+    AGlowManager::ms_pSingleton->StartStunRing(static_cast<ANTCharEntity *>(pEnemy));
     if (pEnemy->IsDead() == 1) {
         if (pEnemy->GetState() == 0x83)
             return;

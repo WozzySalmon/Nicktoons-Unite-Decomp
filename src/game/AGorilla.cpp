@@ -16,7 +16,7 @@
 #include "game/AModelInstance.h"
 #include "game/ARandom.h"
 #include "game/AWeaponShrinkGunTargets.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/ACameraController.h"
 #include "game/AEntityHash.h"
 #include "game/AGorillaBehaviour.h"
@@ -66,7 +66,7 @@ AGorilla::AGorilla()
         TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
         m_iRightHandBone = oModel->GetBone(TString8("c_r_hand"));
     }
-    AShadowManagerView::ms_pSingleton->AddShadow(this, 1.0f);
+    AShadowManager::ms_pSingleton->AddShadow(this, 1.0f);
 }
 
 AGorilla::~AGorilla() {}

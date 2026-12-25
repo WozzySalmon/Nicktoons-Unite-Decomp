@@ -20,7 +20,7 @@
 #include "game/AEntityParams.h"
 #include "game/AEnemyManager.h"
 #include "game/AExplosionManager.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/AProjectileManager.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "toshi/TPString8Static.h"
@@ -107,7 +107,7 @@ APhaseSoldier::APhaseSoldier()
     oModelRef->SetPhase1();
     m_oEnemyFlags.Set(1, TFALSE);
     m_oEnemyFlags.Set(2, TFALSE);
-    AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(pChar, 0.85f);
     m_iHealth = pChar->m_iMaxHealth = g_pPhaseSoldierData->m_pTuning->m_iMaxAttacks;
     SetIdleMode(0);
     oModelRef->SetCallback(UpdateAttachmentsCallback, this);

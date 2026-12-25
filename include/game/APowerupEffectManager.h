@@ -19,13 +19,13 @@ public:
     void StopAll();
 
     // 0x0: the empty TSingleton base still takes 4 bytes
-    TUINT8 m_aUnk04[0xC];     // 0x04
 
     // An inline helper: this unit has the class's vtable, so GCC writes it
     // out of line too, and the original linker dropped that unused copy.
     APowerupEffect *Slot(TINT a_iIndex) TSTRIPPED;
 
-    APowerupEffect m_aSlot[16]; // 0x10..0x120F
+    // 0x10 (0x1220 bytes in all: the slots are 16-byte aligned)
+    APowerupEffect m_aSlot[16] __attribute__((aligned(16)));
 };
 
 inline APowerupEffect *APowerupEffectManager::Slot(TINT a_iIndex)

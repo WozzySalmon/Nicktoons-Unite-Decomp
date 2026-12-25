@@ -31,7 +31,7 @@ TFLOAT asinf(TFLOAT a_fValue) __asm__("__ieee754_asinf");
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }
 static const TFLOAT s_fMaxTilt = DegreesToRadians(50.0f);
 
-AEntityShadow::AEntityShadow(void *a_pOwner, TFLOAT a_fUnk)
+AEntityShadow::AEntityShadow(ANTWorldEntity *a_pOwner, TFLOAT a_fUnk)
 {
     m_pOwner = a_pOwner;
     m_oLink.m_pUnk4 = this;
@@ -64,8 +64,8 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 void AEntityShadow::Update()
 {
     TBOOL bClear = TTRUE;
-    if (((ANTWorldEntity *)m_pOwner)->IsVisible() == 1 && (((ANTWorldEntity *)m_pOwner)->m_ucEntityBits & 0x10)) {
-        TVector4 vPosition = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+    if (m_pOwner->IsVisible() == 1 && (m_pOwner->m_ucEntityBits & 0x10)) {
+        TVector4 vPosition = m_pOwner->m_vTranslation;
         if (m_pParticle != TNULL && m_vLastPosition.IsEqual(vPosition)) {
             bClear = TFALSE;
         } else {
@@ -77,7 +77,7 @@ void AEntityShadow::Update()
                 TFLOAT fDistance = 3.0f;
                 ACollisionHitList oHits;
                 ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-                    vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pCollision, TNULL, 10, -0xB1, 0x27);
+                    vPosition, TVector4::VEC_POSY, fDistance, &oHits, m_pOwner->m_pCollision, TNULL, 10, -0xB1, 0x27);
                 if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U && fDistance >= 0.0f) {
                     if (GetHitEntity(pHit)->TestEntityBits(0x80)) {
                         bClear = TFALSE;
@@ -101,7 +101,7 @@ void AEntityShadow::Update()
                 TFLOAT fDistance = 3.0f;
                 ACollisionHitList oHits;
                 ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-                    vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pCollision, TNULL, 1, -0xB1, 0x27);
+                    vPosition, TVector4::VEC_POSY, fDistance, &oHits, m_pOwner->m_pCollision, TNULL, 1, -0xB1, 0x27);
                 if (pHit != TNULL) {
                     ACollisionHitListIterator oCur = oHits.Begin();
                     ACollisionHitListIterator oEnd = oHits.End();

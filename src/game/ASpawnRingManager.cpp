@@ -22,7 +22,7 @@ ASpawnRingEffect *ASpawnRingManager::Spawn(void *a_pPlayer)
     TINT iNumType1 = 0;
     ASpawnRingEffect *pFree = TNULL;
     for (TINT i = 0; i < 10; i++) {
-        ASpawnRingEffect *pRat = &m_aRat[i];
+        ASpawnRingEffect *pRat = &m_aEffects[i];
         if (pRat->m_iInUse == 0) {
             if (pFree == TNULL)
                 pFree = pRat;
@@ -56,7 +56,7 @@ ASpawnRingEffect *ASpawnRingManager::Spawn(void *a_pPlayer)
 void ASpawnRingManager::Update(TFLOAT a_fUnk)
 {
     for (TINT i = 0; i < 10; i++) {
-        ASpawnRingEffect *pRat = &m_aRat[i];
+        ASpawnRingEffect *pRat = &m_aEffects[i];
         if (pRat->m_iInUse != 0)
             pRat->Update(a_fUnk);
     }
@@ -65,7 +65,7 @@ void ASpawnRingManager::Update(TFLOAT a_fUnk)
 void ASpawnRingManager::ReleaseAll()
 {
     for (TINT i = 0; i < 10; i++) {
-        ASpawnRingEffect *pRat = &m_aRat[i];
+        ASpawnRingEffect *pRat = &m_aEffects[i];
         if (pRat->m_iInUse != 0)
             pRat->Stop(0);
     }

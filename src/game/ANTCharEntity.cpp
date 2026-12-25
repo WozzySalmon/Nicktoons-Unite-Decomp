@@ -11,7 +11,7 @@
 #include "game/ACollisionFunctor.h"
 #include "game/ACharCollisionHits.h"
 #include "game/AModelInstance.h"
-#include "game/AGlowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/AFollowerEffectManager.h"
 #include "game/AHudElement.h"
 #include "toshi/TKernelInterface.h"
@@ -706,7 +706,7 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
         TVector4 vDir = *a_pOut - GetTranslation();
         vDir.NormaliseXZ();
         AParticleManager::ms_pSingleton->StartEffect(g_strFlashSparks, GetCentre(), vDir, TTRUE);
-        AGlowManagerView::ms_pSingleton->StartStunRing(this);
+        AGlowManager::ms_pSingleton->StartStunRing(this);
         if (a_pOut != TNULL) {
             if (a_iId == 0x69) {
                 if (SenderEntity(a_pUnk)->m_iTouchKnockback != 0)
@@ -1562,7 +1562,7 @@ void ANTCharEntity::SetPhasedOut(TINT a_iUnk)
 {
     if (m_pPhasedOut != (void *)a_iUnk) {
         if (IsVisible() != 0)
-            AGlowManagerView::ms_pSingleton->StartGlow(this);
+            AGlowManager::ms_pSingleton->StartGlow(this);
     }
     m_pPhasedOut = (void *)a_iUnk;
 }

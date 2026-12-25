@@ -15,6 +15,7 @@
 #include "game/AColourMarkers.h"
 
 class ANTWorldEntity;
+class ANTCharEntity;
 class TString8;
 
 // One 0x30-byte element of the list the singleton at g_pShadowManager keeps.
@@ -22,7 +23,7 @@ class TString8;
 // the list head to itself and loads the shared model.
 class AEntityShadow {
 public:
-    AEntityShadow(void *a_pOwner, TFLOAT a_fUnk);
+    AEntityShadow(ANTWorldEntity *a_pOwner, TFLOAT a_fUnk);
     void Update();
     // Clears the shared model pointer (g_pEntityShadowEmitter).
     static void ClearSharedModel();
@@ -32,7 +33,7 @@ public:
         AEntityShadow *m_pUnk4;
         AEntityShadow *m_pUnk8;
     } m_oLink;
-    void *m_pOwner;        // 0xC: the entity the marker follows
+    ANTWorldEntity *m_pOwner; // 0xC: the entity the marker follows
     AParticle *m_pParticle; // 0x10: the marker's particle, while there is one
     TFLOAT m_fSize;       // 0x14: the particle's size
     TVector4 m_vLastPosition __attribute__((aligned(16))); // 0x20
@@ -44,15 +45,12 @@ class AShadowManager : public TSingleton<AShadowManager> {
 public:
     AShadowManager();
     virtual ~AShadowManager();
-    void AddShadow(void *a_pOwner, TFLOAT a_fUnk);
+    void AddShadow(ANTWorldEntity *a_pOwner, TFLOAT a_fUnk);
     void Update();
     void Clear();
 
     T2DynamicVector<AEntityShadow> m_oList;  // 0x4
 };
-
-// Looks up the colour of the effect with the key a_iKey (the name is unknown).
-void GetTargetBonePosition(TINT a_iKey, TVector4 *a_pColour) __asm__("GetTargetBonePosition__13ANTCharEntityR8TVector4");
 
 // One of the six 0x124-byte phase glow effects of AGlowManager (constructor
 // APhaseGlow::APhaseGlow). Only what the manager reads is named. A glow is free when its
@@ -61,12 +59,12 @@ class APhaseGlow {
 public:
     APhaseGlow();
     virtual ~APhaseGlow();
-    void Start(TINT a_iKey);
+    void Start(ANTCharEntity *a_pEntity);
     void Restart();
     TBOOL Update(TFLOAT a_fDeltaTime);
     void UpdateBillboards();
 
-    TINT m_iKey;                // 0x0
+    ANTCharEntity *m_pEntity;               // 0x0
     TFLOAT m_fTimer;            // 0x4
     AKeyframedValue m_oKeys1;      // 0x8
     AKeyframedValue m_oKeys2;      // 0x4C
@@ -82,13 +80,13 @@ class ARingEffect {
 public:
     ARingEffect();
     TINT Update(TFLOAT a_fDeltaTime);
-    void Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk);
+    void Start(ANTCharEntity *a_pEntity, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk);
     void Restart();
     void FollowEntity();
     // The ring is free while its timer is not above 0 (AGlowManager::FindFreeRing).
     TFLOAT GetTimer() const { return m_fTimer; }
 
-    TINT m_iKey;            // 0x0
+    ANTCharEntity *m_pEntity;           // 0x0
     AParticle *m_apParticles[3]; // 0x4
     TFLOAT m_fAngle;        // 0x10
     TFLOAT m_fTimer;        // 0x14
@@ -104,16 +102,16 @@ class AGlowManager : public TSingleton<AGlowManager> {
 public:
     AGlowManager();
     virtual ~AGlowManager();
-    void StartGlow(TINT a_iKey);
+    void StartGlow(ANTCharEntity *a_pEntity);
     // StartRing with row 2 (AGorillaBehaviour passes its owner).
-    void StartStunRing(TINT a_iKey);
-    void StartRing(TINT a_iKey, TINT a_iRow, TINT a_bUnk);
+    void StartStunRing(ANTCharEntity *a_pEntity);
+    void StartRing(ANTCharEntity *a_pEntity, TINT a_iRow, TINT a_bUnk);
     void Update(TFLOAT a_fDeltaTime);
     void UpdateBillboards();
     APhaseGlow *FindFreeGlow();
     ARingEffect *FindFreeRing(TINT a_iRow);
-    APhaseGlow *FindGlow(TINT a_iKey);
-    ARingEffect *FindRing(TINT a_iKey, TINT a_iRow);
+    APhaseGlow *FindGlow(ANTCharEntity *a_pEntity);
+    ARingEffect *FindRing(ANTCharEntity *a_pEntity, TINT a_iRow);
 
     AParticleEmitter *m_apEmitters[4]; // 0x4
     AParticleEmitter *m_pEmitter;   // 0x14
@@ -162,9 +160,7 @@ public:
     TFLOAT m_fPhase;  // 0x28
 };
 
-// The 0xC0-byte beam effect (AGoddardISD embeds one at 0x430 and APlankton two;
-// include/game/AShadowManagerView.h describes the same object under another
-// name). Three rows of two models, two animated values, a
+// The 0xC0-byte beam effect (AGoddardISD embeds one and APlankton two). Three rows of two models, two animated values, a
 // particle effect at 0x44 and two particle systems at 0x74 and 0x78.
 class ABeamEffect {
 public:
@@ -180,10 +176,10 @@ public:
     void Stop();
 
     TBOOL IsRunning() const { return m_iPhase != 0; }
-    void SetOwner(void *a_pOwner) { m_pOwner = a_pOwner; }
+    void SetOwner(ANTCharEntity *a_pOwner) { m_pOwner = a_pOwner; }
     void SetEnd(const TVector4 &a_rcVec) { m_vEnd = a_rcVec; }
 
-    void *m_pOwner;                      // 0x0
+    ANTCharEntity *m_pOwner;              // 0x0
     TRef<AModelInstance> m_aoModels[3][2]; // 0x4
     ALinearPair m_aoValues[2];          // 0x1C
     ATwinEffect m_oEffect;              // 0x44

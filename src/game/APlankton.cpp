@@ -33,7 +33,7 @@
 #include "game/ABossData.h"
 #include "game/ACamera.h"
 #include "game/APlayerManager.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/AVoiceData.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TStringManager.h"
@@ -135,7 +135,7 @@ APlankton::APlankton()
     TINT iHealth = ABossData::ms_pSingleton->m_piHealth[4];
     pChar->m_iMaxHealth = iHealth;
     m_iHealth = iHealth;
-    AShadowManagerView::ms_pSingleton->AddShadow(pChar, 5.0f);
+    AShadowManager::ms_pSingleton->AddShadow(pChar, 5.0f);
     SetHudElement((AHarvesterWalkBar *)new APlanktonWalkBar(pChar));
     m_iLeftHandBone = GetModelRef(this)->GetBone(TString8("ch_l_locator"));
     m_iRightHandBone = GetModelRef(this)->GetBone(TString8("ch_r_locator"));

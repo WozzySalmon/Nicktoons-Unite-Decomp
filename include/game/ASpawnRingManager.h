@@ -17,7 +17,7 @@ public:
     void ReleaseAll();
 
     // 0x0: the empty TSingleton base still takes 4 bytes
-    ASpawnRingEffect m_aRat[10]; // 0x4..0x5F3
+    ASpawnRingEffect m_aEffects[10]; // 0x4..0x5F3
 };
 
 #endif

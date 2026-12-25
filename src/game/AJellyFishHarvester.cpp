@@ -33,7 +33,7 @@
 #include "game/AStaticMotor.h"
 #include "game/AModelManager.h"
 #include "game/APlayerManager.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/AExplosionManager.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AGameplayData.h"
@@ -151,7 +151,7 @@ AJellyFishHarvester::AJellyFishHarvester()
     oMatrix.RotateX(g_fPi);
     m_pModel558->SetMatrix(oMatrix);
     m_vec460 = pChar->GetFacing();
-    AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(pChar, 0.85f);
     m_pCrater = (APropWaterCrater *)ANTEntityManager::ms_pSingleton->CreateEntity(&APropWaterCrater::ms_oClass);
     m_pCrater->Create(TVector4(m_vTranslation), TVector4(1.3f, 0.3f, 1.3f, 1.0f), "sb_creator",
                            TVector4(0.85f, 0.1f, 0.85f, 1.0f), "sb_watersprop", 3, 1, 2.0f, 0.0f, -0.375f);

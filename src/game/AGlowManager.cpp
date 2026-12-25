@@ -45,26 +45,26 @@ AGlowManager::AGlowManager()
         m_apEmitters[i - 1] = TNULL;
 }
 
-void AGlowManager::StartGlow(TINT a_iKey)
+void AGlowManager::StartGlow(ANTCharEntity *a_pEntity)
 {
-    APhaseGlow *pGlow = FindGlow(a_iKey);
+    APhaseGlow *pGlow = FindGlow(a_pEntity);
     if (pGlow == TNULL) {
         pGlow = FindFreeGlow();
         if (pGlow != TNULL)
-            pGlow->Start(a_iKey);
+            pGlow->Start(a_pEntity);
     } else {
         pGlow->Restart();
     }
 }
 
-void AGlowManager::StartStunRing(TINT a_iKey)
+void AGlowManager::StartStunRing(ANTCharEntity *a_pEntity)
 {
-    StartRing(a_iKey, 2, 0);
+    StartRing(a_pEntity, 2, 0);
 }
 
-void AGlowManager::StartRing(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
+void AGlowManager::StartRing(ANTCharEntity *a_pEntity, TINT a_iRow, TINT a_bUnk)
 {
-    ARingEffect *pRing = FindRing(a_iKey, a_iRow);
+    ARingEffect *pRing = FindRing(a_pEntity, a_iRow);
     if (pRing == TNULL) {
         pRing = FindFreeRing(a_iRow);
         if (pRing != TNULL) {
@@ -96,7 +96,7 @@ void AGlowManager::StartRing(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
                     if (pUnk3 != TNULL)
                         pUnk3->Reset();
                 } else {
-                    pRing->Start(a_iKey, pUnk1, pUnk2, pUnk3,
+                    pRing->Start(a_pEntity, pUnk1, pUnk2, pUnk3,
                                        a_bUnk != 0 ? g_pGameplayData->m_pEffects->m_fGlowRingScale : 1.0f);
                 }
             }
@@ -165,20 +165,20 @@ ARingEffect *AGlowManager::FindFreeRing(TINT a_iRow)
     return TNULL;
 }
 
-APhaseGlow *AGlowManager::FindGlow(TINT a_iKey)
+APhaseGlow *AGlowManager::FindGlow(ANTCharEntity *a_pEntity)
 {
     APhaseGlow *pGlow = m_aGlows;
     for (TINT i = 0; i < 6; i++, pGlow++) {
-        if (pGlow->m_fTimer > 0.0f && a_iKey == pGlow->m_iKey)
+        if (pGlow->m_fTimer > 0.0f && a_pEntity == pGlow->m_pEntity)
             return pGlow;
     }
     return TNULL;
 }
 
-ARingEffect *AGlowManager::FindRing(TINT a_iKey, TINT a_iRow)
+ARingEffect *AGlowManager::FindRing(ANTCharEntity *a_pEntity, TINT a_iRow)
 {
     for (TINT i = 0; i < 4; i++) {
-        if (m_aRings[a_iRow][i].m_fTimer > 0.0f && a_iKey == m_aRings[a_iRow][i].m_iKey)
+        if (m_aRings[a_iRow][i].m_fTimer > 0.0f && a_pEntity == m_aRings[a_iRow][i].m_pEntity)
             return &m_aRings[a_iRow][i];
     }
     return TNULL;

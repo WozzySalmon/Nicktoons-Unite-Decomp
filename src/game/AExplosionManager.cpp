@@ -29,8 +29,8 @@ AExplosionEffect *AExplosionManager::StartExplosion(const TVector4 &a_rUnk1, con
 
     AExplosionEffect *pFree = TNULL;
     for (TINT i = 0; i < 8; i++) {
-        if (m_aRat[i].IsDone() && pFree == TNULL) {
-            pFree = &m_aRat[i];
+        if (m_aEffects[i].IsDone() && pFree == TNULL) {
+            pFree = &m_aEffects[i];
             break;
         }
     }
@@ -46,24 +46,24 @@ AExplosionEffect *AExplosionManager::StartExplosion(const TVector4 &a_rUnk1, con
 void AExplosionManager::Update(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 8; i++) {
-        if (m_aRat[i].IsDone() == 0)
-            m_aRat[i].Update(a_fDeltaTime);
+        if (m_aEffects[i].IsDone() == 0)
+            m_aEffects[i].Update(a_fDeltaTime);
     }
 }
 
 void AExplosionManager::UpdateBillboards()
 {
     for (TINT i = 0; i < 8; i++) {
-        if (m_aRat[i].IsDone() == 0)
-            m_aRat[i].UpdateBillboards();
+        if (m_aEffects[i].IsDone() == 0)
+            m_aEffects[i].UpdateBillboards();
     }
 }
 
 void AExplosionManager::StopAll()
 {
     for (TINT i = 0; i < 8; i++) {
-        if (m_aRat[i].IsDone() == 0)
-            m_aRat[i].Stop();
+        if (m_aEffects[i].IsDone() == 0)
+            m_aEffects[i].Stop();
     }
 }
 

@@ -64,23 +64,23 @@ ARingEffect::ARingEffect()
     m_oCurve2.AddKey(-20.0f, 0.0f);
 }
 
-void ARingEffect::Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk)
+void ARingEffect::Start(ANTCharEntity *a_pEntity, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk)
 {
     m_apParticles[1] = a_pUnk2;
     m_apParticles[2] = a_pUnk3;
     m_fTimer = 0.175f;
     m_fScale = 2.3f;
-    m_iKey = a_iKey;
+    m_pEntity = a_pEntity;
     m_apParticles[0] = a_pUnk1;
     m_fStartScale = a_fUnk;
     a_pUnk1->m_fSize = a_fUnk * 2.3f;
     m_apParticles[1]->m_fSize = m_fScale * a_fUnk;
     m_apParticles[2]->m_fSize = a_fUnk * 1.6f;
-    TVector4 vColour;
-    GetTargetBonePosition(a_iKey, &vColour);
+    TVector4 vPosition;
+    a_pEntity->GetTargetBonePosition(vPosition);
     static TUINT32 s_uiColour = MakeColour(0xFF, 0xFF, 0xFF, 0x00);
     for (TINT i = 0; i < 3; i++) {
-        m_apParticles[i]->m_vPosition = vColour;
+        m_apParticles[i]->m_vPosition = vPosition;
         m_apParticles[i]->m_uiColour = s_uiColour;
     }
     m_oCurve1.Reset();
@@ -144,10 +144,10 @@ TINT ARingEffect::Update(TFLOAT a_fDeltaTime)
 void ARingEffect::FollowEntity()
 {
     if (m_fTimer > 0.0f) {
-        TVector4 vColour;
-        GetTargetBonePosition(m_iKey, &vColour);
+        TVector4 vPosition;
+        m_pEntity->GetTargetBonePosition(vPosition);
         for (TINT i = 0; i < 3; i++)
-            m_apParticles[i]->m_vPosition = vColour;
+            m_apParticles[i]->m_vPosition = vPosition;
     }
 }
 

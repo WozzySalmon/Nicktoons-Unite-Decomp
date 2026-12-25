@@ -16,7 +16,7 @@ inline const TCHAR *ARibbonParticlesView::UnkStripped2() { return "interp_ribbon
 
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AGameplayData.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 
 TDEFINE_CLASS(APickupSolid, APickup2, 0x10000, 16);
 
@@ -30,7 +30,7 @@ APickupSolid::APickupSolid(TINT a_iUnk160, const TString8 &a_rName, TFLOAT a_fUn
     , m_fBlinkDelay(0.0f)
     , m_iBlinksLeft(5)
 {
-    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.5f);
+    AShadowManager::ms_pSingleton->AddShadow(this, 0.5f);
 }
 
 void APickupSolid::Activate()

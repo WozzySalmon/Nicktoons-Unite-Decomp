@@ -11,7 +11,7 @@
 #include "game/ATimmyWeapon.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/APlayerManager.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/ASSeqController.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TPString8Static.h"
@@ -38,7 +38,7 @@ APropGoddard::APropGoddard()
     SetVisible(1);
 
     m_strActorName = "Goddard";
-    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(this, 0.85f);
 }
 
 APropGoddard::~APropGoddard()

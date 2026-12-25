@@ -21,7 +21,7 @@
 #include "game/AAINavigator.h"
 #include "game/APropTramp.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/ACollisionManager2.h"
 
 // Pooled strings built by this unit's static initialiser (in this order).
@@ -61,7 +61,7 @@ AJellyFish::AJellyFish()
     m_pTramp->m_pCollision->m_iFlags = g_uiSolidCollisionFlags;
     m_pTramp->m_iCollisionFlags = g_uiSolidCollisionFlags;
     m_pDoodleLure = TNULL;
-    AShadowManagerView::ms_pSingleton->AddShadow(this, 1.85f);
+    AShadowManager::ms_pSingleton->AddShadow(this, 1.85f);
 }
 
 AJellyFish::~AJellyFish()

@@ -11,7 +11,7 @@
 #include "game/ACollisionFunctor.h"
 #include "game/ACharCollisionHits.h"
 #include "game/AModelInstance.h"
-#include "game/AGlowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/AFollowerEffectManager.h"
 #include "game/AHudElement.h"
 #include "toshi/TKernelInterface.h"

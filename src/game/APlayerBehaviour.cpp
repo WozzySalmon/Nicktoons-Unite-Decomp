@@ -39,7 +39,7 @@
 #include "game/AAINetwork.h"
 #include "game/AFreeCamera.h"
 #include "game/AApplication.h"
-#include "game/AGlowManagerView.h"
+#include "game/AShadowManager.h"
 #include "game/AAINode.h"
 #include "game/AKeyframedPair.h"
 #include "toshi/T2DList.h"
@@ -340,7 +340,7 @@ void APlayerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVect
     TVector4 vDir = a_rcUnk - pChar->m_vTranslation;
     vDir.NormaliseXZ();
     AParticleManager::ms_pSingleton->StartEffect(g_strFlashSparks, pChar->GetCentre(), vDir, TTRUE);
-    AGlowManagerView::ms_pSingleton->StartStunRing(pChar);
+    AGlowManager::ms_pSingleton->StartStunRing(pChar);
     if (!((ANTCharEntity *)m_pOwner)->IsInvulnerable()) {
         switch (GetHitEffectKind(a_iId)) {
         case 0:

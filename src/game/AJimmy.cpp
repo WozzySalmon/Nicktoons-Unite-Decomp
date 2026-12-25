@@ -27,7 +27,6 @@
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/APlayerInputComponent.h"
 #include "game/AWeaponManager.h"
-#include "game/AShadowManagerView.h"
 #include "game/AMotorComponentView.h"
 #include "game/AActorComponent.h"
 #include "game/ASSeqController.h"
@@ -161,7 +160,7 @@ AJimmy::AJimmy()
     AJimmy::SetVisible(1);
     m_pAnimatable->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strActorName = "jimmy";
-    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(this, 0.85f);
     m_iIdleCue = -1;
     m_iOutOfEnergyCue = 0x82;
     m_iVoiceCue = 0x8B;

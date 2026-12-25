@@ -15,7 +15,6 @@
 #include "game/ADizzyStars.h"
 #include "game/AAnimatableObject.h"
 #include "game/AShadowManager.h"
-#include "game/AShadowManagerView.h"
 #include "game/AMissileEffect.h"
 #include "game/ASoakSlamShockwave.h"
 #include "game/AProjectileManager.h"
@@ -220,7 +219,7 @@ ABob::ABob()
         oModel->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     }
     m_strActorName = "bob";
-    AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
+    AShadowManager::ms_pSingleton->AddShadow(this, 0.85f);
     m_iIdleCue = -1;
     m_iOutOfEnergyCue = 0x85;
     m_iVoiceCue = 0x8E;

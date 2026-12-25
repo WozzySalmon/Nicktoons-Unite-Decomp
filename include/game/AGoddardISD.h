@@ -3,7 +3,7 @@
 class AAnimationBreakpoint;
 
 #include "game/AEnemy.h"
-#include "game/AShadowManagerView.h"
+#include "game/AShadowManager.h"
 
 // Goddard as a boss enemy (0x500 bytes, 16-aligned). The schedule reaches
 // its ANTCharEntity part at 0x10 and calls StopBeam.
@@ -41,8 +41,6 @@ public:
     void StopBeam();
     void FireMissile(TINT a_iUnk);
     void SetImmuneShield(TINT a_iUnk);
-    // Inline: the copy reads the vector from its frame slot (UpdateAttack).
-    void SetUnk4D0(const TVector4 &a_rVec) TSTRIPPED;
 
     TINT m_iClawActive; // 0x400
     TINT m_iImmune; // 0x404
@@ -53,14 +51,11 @@ public:
     TINT m_iBeamState; // 0x418
     TUINT8 m_aUnk41C[0x4]; // 0x41C
     TVector4 m_vLaserSweep; // 0x420
-    AShadowManagerView m_oLaser; // 0x430..0x4CF
-    TVector4 m_vUnk4D0; // 0x4D0
-    TUINT8 m_aUnk4E0[0x10]; // 0x4E0..0x4EF
+    ABeamEffect m_oLaser; // 0x430
     ANTWorldEntityAnimated *m_pModel4F0; // 0x4F0
     TINT m_iSound4F4; // 0x4F4
     TUINT8 m_aUnk4F8[0x8]; // 0x4F8..0x4FF
 };
 
-inline void AGoddardISD::SetUnk4D0(const TVector4 &a_rVec) { m_vUnk4D0 = a_rVec; }
 
 #endif
