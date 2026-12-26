@@ -460,6 +460,8 @@ purpose isn't clear. The middleware units aren't counted.
   and English text; without `--texts` it prints a settings file by offset.
 - Nintendo's: `GX_` (`include/dolphin/gxenum.h`), for every fixed argument of a GX call.
 - Bink: `BINK`'s members have the names of Bink 1.5k's `BINK.H` (in OpenJPOG).
+- OPCODE: the members of `Opcode...` in `game/ACollisionLibrary.h` and `game/ACollisionModel.h` have the names of its
+  source (OpenBarnyard, `Toshi/Vendor/Opcode`). Its points have three floats here, four in Volcano Island.
 - `FORMAT_` (`game/AMaterialLibrary.cpp`): the developers' names, from a debug text in Volcano Island.
 - `BLENDMODE_`: `ASysMaterial`'s are the words of the particle files (`AParticleManager::GetBlendMode`).
   The other shaders count differently; theirs are named only where the GX call shows what the number does.

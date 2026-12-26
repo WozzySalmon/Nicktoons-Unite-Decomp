@@ -26,13 +26,13 @@ struct AModelFileHeader {
     TUINT32 m_uiNumMeshes2;  // 0x4: the meshes added to the count
     TUINT8 m_aUnk08[2];      // 0x8
     TUINT16 m_uiType;        // 0xA: 0 skin, 2 world, 7 effect
-    TUINT8 m_aUnk0C[4];      // 0xC
+    TUINT8 m_aUnk0C[4];      // 0xC: garbage in the files (addresses of the program that made them)
     TSphere m_oSphere;       // 0x10
 };
 
 struct AModelTRBHeader {
     TUINT32 m_uiNumLODs;     // 0x0
-    TFLOAT m_fUnk04;         // 0x4
+    TFLOAT m_fRenderDistance; // 0x4
     AModelFileHeader *m_pLODs; // 0x8
 };
 

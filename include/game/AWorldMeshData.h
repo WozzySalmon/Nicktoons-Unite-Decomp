@@ -9,12 +9,18 @@
 class AWorldMeshData {
 public:
     TSphere m_oSphere;         // 0x0: the cull sphere
-    const void *m_apVertexArrays[4]; // 0x10
-    void *m_pCacheStart;        // 0x20: flushed with the cache
-    TUINT32 m_uiCacheSize;     // 0x24: its size
+    const void *m_pPositions;  // 0x10
+    const void *m_pTexCoords;  // 0x14
+    const void *m_pColours;    // 0x18
+    void *m_pUnused1C;         // 0x1C: not read; null in every model
+    void *m_pDisplayList;      // 0x20
+    TUINT32 m_uiDisplayListSize; // 0x24
     const TCHAR *m_szMaterial; // 0x28: its material's name
-    TUINT8 m_aUnk2C[4];    // 0x2C
-    TUINT8 m_auiArrayStrides[4];  // 0x30
+    TUINT32 m_uiNumVertices;   // 0x2C: how many the display list draws; not read
+    TUINT8 m_uiPositionFraction; // 0x30
+    TUINT8 m_uiPositionType;   // 0x31: GXSetVtxDesc's
+    TUINT8 m_uiColourType;     // 0x32
+    TUINT8 m_uiTexCoordType;   // 0x33
 };
 
 #endif

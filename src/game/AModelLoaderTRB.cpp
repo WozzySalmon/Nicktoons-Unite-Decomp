@@ -57,11 +57,11 @@ TBOOL AModelLoader::LoadFromFile(TFile *a_pFile, TModel *a_pModel, void *a_pUser
     a_pFile->Read(g_aMaterialTable, AModelLoader::ms_oTableHeader.m_uiSize);
     struct AModelLODHeader {
         TUINT32 m_uiNumLODs;
-        TFLOAT m_fUnk04;
+        TFLOAT m_fRenderDistance;
     } oHeader;
     a_pFile->Read(&oHeader, 8);
     a_pModel->m_iNumLODs = oHeader.m_uiNumLODs;
-    a_pModel->m_fUnk0C = oHeader.m_fUnk04;
+    a_pModel->m_fRenderDistance = oHeader.m_fRenderDistance;
     for (; uiLOD < oHeader.m_uiNumLODs; uiLOD++) {
         AModelFileHeader oInfo;
         TModelLOD *pLOD = &a_pModel->m_LODs[uiLOD];
@@ -87,7 +87,7 @@ TBOOL AModelLoader::LoadFromTRB(TTRB *a_pTRB, TModel *a_pModel)
     TUtil::MemCopy(g_aMaterialTable, pMaterials + 1, pMaterials->m_uiSize);
     AModelLoader::ms_oTableHeader = *pMaterials;
     a_pModel->m_iNumLODs = pHeader->m_uiNumLODs;
-    a_pModel->m_fUnk0C = pHeader->m_fUnk04;
+    a_pModel->m_fRenderDistance = pHeader->m_fRenderDistance;
     AModelFileHeader *pInfo = pHeader->m_pLODs;
     for (; uiLOD < pHeader->m_uiNumLODs; uiLOD++, pInfo++) {
         TModelLOD *pLOD = &a_pModel->m_LODs[uiLOD];

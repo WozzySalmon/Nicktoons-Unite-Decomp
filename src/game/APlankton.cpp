@@ -164,7 +164,7 @@ APlankton::APlankton()
     // Doubles the radius the model is culled with.
     TModelLOD &rLOD = pModel->m_LODs[0];
     rLOD.m_BoundingSphere.m_fRadius *= 2.0f;
-    pModel->m_fUnk0C *= 2.0f;
+    pModel->m_fRenderDistance *= 2.0f;
 }
 
 // Slot 35: limits the minions to half the spawn count each, and finds the

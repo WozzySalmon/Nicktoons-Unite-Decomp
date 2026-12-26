@@ -32,21 +32,26 @@ struct OpcodeLSS : public OpcodeSegment {
 struct OpcodeLSSCache : public OpcodeContainer {
     OpcodeLSSCache()
     {
-        m_iUnk10 = 0;
-        m_oPrevious.mP0 = OpcodePoint(0.0f, 0.0f, 0.0f);
-        m_oPrevious.mP1 = OpcodePoint(0.0f, 0.0f, 0.0f);
-        m_oPrevious.mRadius = 0.0f;
-        m_fFatCoeff = 1.1f;
+        Model = TNULL;
+        Previous.mP0 = OpcodePoint(0.0f, 0.0f, 0.0f);
+        Previous.mP1 = OpcodePoint(0.0f, 0.0f, 0.0f);
+        Previous.mRadius = 0.0f;
+        FatCoeff = 1.1f;
     }
-    TINT m_iUnk10;
-    OpcodeLSS m_oPrevious;
-    TFLOAT m_fFatCoeff;
+    const void *Model;
+    OpcodeLSS Previous;
+    TFLOAT FatCoeff;
 };
 
 struct OpcodeModel {
     OpcodeModel() __asm__("fn_7F251EE0");
-    TBOOL Unk7F251F84(OpcodeCreate *a_pSettings) __asm__("fn_7F251F84");
-    TUINT8 m_aUnk00[0x14];
+    TBOOL Build(OpcodeCreate *a_pSettings) __asm__("fn_7F251F84");
+
+    const OpcodeMeshInterface *mIMesh; // 0x0
+    TUINT mModelCode;                  // 0x4
+    void *mSource;                     // 0x8
+    void *mTree;                       // 0xC
+    void *m_pVTable;                   // 0x10
 };
 
 // A sphere for the sphere collider: centre and radius.
@@ -55,21 +60,19 @@ struct OpcodeSphere {
     TFLOAT m_fRadius;
 };
 
-// The fields of the collision library's volume colliders (OPCODE's
-// Collider and VolumeCollider) the queries read: the flags at 0x0 (bit 2:
-// something was touched) and the list of touched faces at 0x10, after
-// Collider's vtable pointer.
-struct OpcodeCollider {
-    TUINT GetContactStatus() const { return m_uiFlags & 4; }
+// OPCODE's VolumeCollider: the base of the colliders that find every triangle in a volume.
+struct OpcodeCollider : public OpcodeColliderBase {
     // As in OPCODE, through the Container's own accessors: with the field
     // read directly, CSE reuses the count test's load for the list's test,
     // where the original reloads g_pCollisionQuery.
-    TINT GetNbTouchedPrimitives() const { return m_pTouched ? m_pTouched->GetNbEntries() : 0; }
-    const TINT *GetTouchedPrimitives() const { return m_pTouched ? m_pTouched->GetEntries() : TNULL; }
+    TINT GetNbTouchedPrimitives() const { return mTouchedPrimitives ? mTouchedPrimitives->GetNbEntries() : 0; }
+    const TINT *GetTouchedPrimitives() const { return mTouchedPrimitives ? mTouchedPrimitives->GetEntries() : TNULL; }
 
-    TUINT m_uiFlags;                // 0x0
-    TUINT8 m_aUnk04[0xC];
-    OpcodeTouchedFaces *m_pTouched;  // 0x10
+    OpcodeContainer *mTouchedPrimitives; // 0x10
+    TFLOAT mCenterCoeff[3];              // 0x14
+    TFLOAT mExtentsCoeff[3];             // 0x20
+    TUINT mNbVolumeBVTests;              // 0x2C
+    TUINT mNbVolumePrimTests;            // 0x30
 };
 
 // A box for the box collider: centre and half extents.
@@ -83,14 +86,18 @@ struct OpcodeSphereCollider : public OpcodeCollider {
     OpcodeSphereCollider() __asm__("fn_7F25A8CC");
     TBOOL Collide(void *a_pCache, const OpcodeSphere &a_rSphere, OpcodeModel *a_pModel,
                   const TMatrix44 *a_pWorldS, const TMatrix44 *a_pWorldM) __asm__("fn_7F25A954");
-    TUINT8 m_aUnk14[0x30];
+    TFLOAT mCenter[3]; // 0x34
+    TFLOAT mRadius2;   // 0x40: squared
 };
 
 // The box collider (OPCODE's AABBCollider, 0x88 bytes).
 struct OpcodeAABBCollider : public OpcodeCollider {
     OpcodeAABBCollider() __asm__("fn_7F246828");
     TBOOL Collide(void *a_pCache, const OpcodeAABB &a_rBox, OpcodeModel *a_pModel) __asm__("fn_7F2468BC");
-    TUINT8 m_aUnk14[0x74];
+    TFLOAT mBox[2][3];       // 0x34: the centre and the half extents
+    TFLOAT mMin[3];          // 0x4C
+    TFLOAT mMax[3];          // 0x58
+    TFLOAT mLeafVerts[3][3]; // 0x64: the triangle that is tested
 };
 
 // A capsule for the capsule collider: a segment and a radius.
@@ -105,7 +112,8 @@ struct OpcodeLSSCollider : public OpcodeCollider {
     OpcodeLSSCollider() __asm__("fn_7F24F460");
     TBOOL Collide(void *a_pCache, const OpcodeCapsule &a_rCapsule, OpcodeModel *a_pModel,
                   const TMatrix44 *a_pWorldL, const TMatrix44 *a_pWorldM) __asm__("fn_7F24F4CC");
-    TUINT8 m_aUnk14[0x3C];
+    TFLOAT mSeg[2][3]; // 0x34: its two ends
+    TFLOAT mRadius2;   // 0x4C: squared
 };
 
 class ACollisionQuery : public OpcodeRayCollider {
@@ -114,8 +122,8 @@ public:
     ACollisionQuery();
     ~ACollisionQuery();
 
-    OpcodeContainer m_oUnk90;     // 0x90
-    TINT m_iUnkA0;             // 0xA0
+    OpcodeCollisionFaces m_oStabbedFaces; // 0x90: the triangles a ray hit
+    TINT m_iRayCache;          // 0xA0: the last triangle that a ray hit
     OpcodeSphereCollider m_oSphereCollider;   // 0xA4
     OpcodeSphereCache m_oSphereCache; // 0xE8
     OpcodeAABBCollider m_oAABBCollider;   // 0x110

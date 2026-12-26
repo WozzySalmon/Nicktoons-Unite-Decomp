@@ -209,7 +209,7 @@ void APropDoor::ProcessParams(AEntityParams *a_pProperties)
     // Doubles the radius the model is culled with.
     TModelLOD &rLOD = pModel->m_LODs[0];
     rLOD.m_BoundingSphere.m_fRadius *= 2.0f;
-    pModel->m_fUnk0C *= 2.0f;
+    pModel->m_fRenderDistance *= 2.0f;
 }
 
 // Another stripped member: its -1.0f follows slot 34's constants.

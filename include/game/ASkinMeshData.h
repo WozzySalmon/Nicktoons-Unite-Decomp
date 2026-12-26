@@ -13,7 +13,7 @@ public:
     void Render();
     void *m_pDisplayList;       // 0x0
     TUINT m_uiDisplayListSize;  // 0x4
-    TUINT8 m_aUnk08[0x4];       // 0x8..0xB
+    TUINT32 m_uiNumVertices;    // 0x8: how many the display list draws; not read
     TUINT8 m_auiBones[0xA];     // 0xC..0x15: 0xFF ends the list
 };
 

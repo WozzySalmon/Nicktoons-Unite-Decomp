@@ -7,94 +7,144 @@
 
 // The parts of the OPCODE collision library and of the collision queries that
 // ACollisionManager2.cpp and ACollisionModel.cpp both use. The library itself
-// stays the original's code (CLAUDE.md, Scope).
+// stays the original's code (CLAUDE.md, Scope). Members that start with a small m
+// have OPCODE's names (from its source in OpenBarnyard).
 
 struct OpcodePoint {
     OpcodePoint() {}
-    OpcodePoint(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) : m_fX(a_fX), m_fY(a_fY), m_fZ(a_fZ) {}
-    OpcodePoint(const OpcodePoint &a_rVec) : m_fX(a_rVec.m_fX), m_fY(a_rVec.m_fY), m_fZ(a_rVec.m_fZ) {}
+    OpcodePoint(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) : x(a_fX), y(a_fY), z(a_fZ) {}
+    OpcodePoint(const OpcodePoint &a_rVec) : x(a_rVec.x), y(a_rVec.y), z(a_rVec.z) {}
     ~OpcodePoint() {}
     OpcodePoint &Zero()
     {
-        m_fX = m_fY = m_fZ = 0.0f;
+        x = y = z = 0.0f;
         return *this;
     }
     OpcodePoint &Set(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
     {
-        m_fX = a_fX;
-        m_fY = a_fY;
-        m_fZ = a_fZ;
+        x = a_fX;
+        y = a_fY;
+        z = a_fZ;
         return *this;
     }
-    TFLOAT m_fX, m_fY, m_fZ;
+    TFLOAT x, y, z;
 };
 
-// The base of the three collision settings objects (fn_7F2465C0 builds it).
+// OPCODE's Container (from its Ice library): a growing array of words.
 struct OpcodeContainer {
     OpcodeContainer() __asm__("fn_7F2465C0");
-    TUINT8 m_aUnk00[0x10];
+    TINT GetNbEntries() const { return mCurNbEntries; }
+    TINT *GetEntries() const { return mEntries; }
+
+    TINT mMaxNbEntries;   // 0x0
+    TINT mCurNbEntries;   // 0x4
+    TINT *mEntries;       // 0x8
+    TFLOAT mGrowthFactor; // 0xC
 };
 
+// What a collider remembers for the next test (OPCODE's VolumeCache): the faces it touched.
 struct OpcodeSphereCache : public OpcodeContainer {
-    OpcodeSphereCache() : m_iUnk10(0), m_vUnk14(0.0f, 0.0f, 0.0f), m_fUnk20(0.0f), m_fUnk24(1.1f)
+    OpcodeSphereCache() : Model(TNULL), Center(0.0f, 0.0f, 0.0f), FatRadius2(0.0f), FatCoeff(1.1f)
     {
     }
-    TINT m_iUnk10;
-    OpcodePoint m_vUnk14;
-    TFLOAT m_fUnk20, m_fUnk24;
+    const void *Model;  // 0x10
+    OpcodePoint Center; // 0x14
+    TFLOAT FatRadius2;  // 0x20
+    TFLOAT FatCoeff;    // 0x24
 };
 
 struct OpcodeAABBCache : public OpcodeContainer {
     OpcodeAABBCache()
     {
-        m_iUnk10 = 0;
-        m_fUnk2C = 1.1f;
-        m_vUnk14.Zero();
-        m_vUnk20.Zero();
+        Model = TNULL;
+        FatCoeff = 1.1f;
+        FatBoxCenter.Zero();
+        FatBoxExtents.Zero();
     }
-    TINT m_iUnk10;
-    OpcodePoint m_vUnk14;
-    OpcodePoint m_vUnk20;
-    TFLOAT m_fUnk2C;
+    const void *Model;         // 0x10
+    OpcodePoint FatBoxCenter;  // 0x14: OPCODE has one box, FatBox
+    OpcodePoint FatBoxExtents; // 0x20
+    TFLOAT FatCoeff;           // 0x2C
 };
 
-struct OpcodeRayCollider {
+// A triangle that a ray goes through.
+struct OpcodeCollisionFace {
+    TINT mFaceID;
+    TFLOAT mDistance; // along the ray
+    TFLOAT mU, mV;    // where on the triangle
+};
+
+// OPCODE's CollisionFaces: a container of them, four words each.
+struct OpcodeCollisionFaces : public OpcodeContainer {
+    TINT GetNbFaces() const { return (TUINT)mCurNbEntries >> 2; }
+    OpcodeCollisionFace *GetFaces() const { return (OpcodeCollisionFace *)mEntries; }
+};
+
+// The base of OPCODE's colliders.
+struct OpcodeColliderBase {
+    enum {
+        OPC_FIRST_CONTACT = 1 << 0,
+        OPC_TEMPORAL_COHERENCE = 1 << 1,
+        OPC_CONTACT = 1 << 2,
+        OPC_TEMPORAL_HIT = 1 << 3,
+        OPC_NO_PRIMITIVE_TESTS = 1 << 4
+    };
+
+    TUINT GetContactStatus() const { return mFlags & OPC_CONTACT; }
+
+    TUINT mFlags;              // 0x0
+    const void *mCurrentModel; // 0x4
+    const void *mIMesh;        // 0x8
+    void *m_pVTable;           // 0xC
+};
+
+struct OpcodeRayCollider : public OpcodeColliderBase {
     OpcodeRayCollider() __asm__("fn_7F2545B0");
-    TUINT8 m_aUnk00[0x90];
+
+    TFLOAT mOrigin[3];                   // 0x10
+    TFLOAT mDir[3];                      // 0x1C: normalised
+    TFLOAT mFDir[3];                     // 0x28: the same, without signs
+    TFLOAT mData[3];                     // 0x34
+    TFLOAT mData2[3];                    // 0x40
+    TUINT mStabbedFace[4];               // 0x4C: the OpcodeCollisionFace that is hit now
+    OpcodeCollisionFaces *mStabbedFaces; // 0x5C
+    TUINT mNbRayBVTests;                 // 0x60
+    TUINT mNbRayPrimTests;               // 0x64
+    TUINT mNbIntersections;              // 0x68
+    TFLOAT mCenterCoeff[3];              // 0x6C
+    TFLOAT mExtentsCoeff[3];             // 0x78
+    TFLOAT mMaxDist;                     // 0x84
+    TBOOL mClosestHit;                   // 0x88
+    TBOOL mCulling;                      // 0x8C
 };
 
-// The faces a collision query found (a count and the face indices).
-struct OpcodeTouchedFaces {
-    TINT m_iUnk0;
-    TINT m_iCount;
-    TINT *m_pItems;
-    TINT GetNbEntries() const { return m_iCount; }
-    TINT *GetEntries() const { return m_pItems; }
-};
-
+// The triangles of a mesh.
 struct OpcodeMeshInterface {
     OpcodeMeshInterface() __asm__("fn_7F251D94");
-    TBOOL Unk7F251EB4(TINT a_iUnk, TINT a_iUnk2) __asm__("fn_7F251EB4");
-    // Inline setters (ACollisionModel::Create stores m_iUnk4 through the object's own
-    // address, which it passes on to Unk7F251EB4).
-    void SetUnk0(TINT a_iUnk0) { m_iUnk0 = a_iUnk0; }
-    void SetUnk4(TINT a_iUnk4) { m_iUnk4 = a_iUnk4; }
-    TINT m_iUnk0;
-    TINT m_iUnk4;
-    TINT m_iUnk8;
-    TINT m_iUnkC;
+    TBOOL SetPointers(TINT a_iTris, TINT a_iVerts) __asm__("fn_7F251EB4");
+    // Inline setters (ACollisionModel::Create stores mNbVerts through the object's own
+    // address, which it passes on to SetPointers).
+    void SetNbTriangles(TINT a_iNb) { mNbTris = a_iNb; }
+    void SetNbVertices(TINT a_iNb) { mNbVerts = a_iNb; }
+    TINT mNbTris;  // 0x0
+    TINT mNbVerts; // 0x4
+    TINT mTris;    // 0x8
+    TINT mVerts;   // 0xC
 };
 
-// The settings object the collision library's build takes (0x1C bytes).
+// How the model's tree is built (OPCODE's OPCODECREATE, 0x1C bytes).
 struct OpcodeCreate {
+    // mRules
+    enum { SPLIT_SPLATTER_POINTS = 1 << 1, SPLIT_GEOM_CENTER = 1 << 5 };
+
     OpcodeCreate() __asm__("fn_7F24C23C");
-    void *m_pUnk0;
-    TINT m_iUnk4;
-    TINT m_iUnk8;
-    TINT m_iUnkC;
-    TINT m_iUnk10;
-    TINT m_iUnk14;
-    TINT m_iUnk18;
+    void *mIMesh;       // 0x0
+    TINT mLimit;        // 0x4
+    TINT mRules;        // 0x8
+    TINT mNoLeaf;       // 0xC
+    TINT mQuantized;    // 0x10
+    TINT mKeepOriginal; // 0x14
+    TINT mCanRemap;     // 0x18
 };
 
 // The hit list the ground tests build on the stack: a count followed by
@@ -103,27 +153,6 @@ struct AGroundTestHits {
     AGroundTestHits() : m_iCount(0) {}
     TINT m_iCount;
     ACollisionHitRecord m_aHits[0x100];
-};
-
-// How ACollisionModel::CollideRay sees the collision query object in g_pCollisionQuery: the ray
-// it fills in, the result flags and the list of triangle hits.
-struct ACollisionQueryHit {
-    TINT m_iUnk0;       // the triangle
-    TFLOAT m_fUnk4;     // where along the ray
-    TINT m_aUnk8[2];
-};
-
-struct ACollisionQueryData {
-    TINT m_iUnk0;            // bit 2: something was hit
-    TUINT8 m_aUnk04[0x58];
-    void *m_pUnk5C;          // 0x5C
-    TUINT8 m_aUnk60[0x24];
-    TFLOAT m_fUnk84;         // 0x84: the longest distance
-    TINT m_iUnk88;
-    TINT m_iUnk8C;
-    TUINT8 m_aUnk90[4];
-    TUINT m_iUnk94;          // 0x94: bytes of hits
-    ACollisionQueryHit *m_pUnk98;
 };
 
 struct OpcodeBox {

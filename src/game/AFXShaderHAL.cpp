@@ -332,8 +332,8 @@ void AFXMaterialHAL::PostRender()
 
 void LoadMatrices(ADisplayListNode *p)
 {
-    for (TINT i = 0; i <= 9 && p->m_aUnkC[i] != 0xFF; i++) {
-        TUINT8 b = p->m_aUnkC[i];
+    for (TINT i = 0; i <= 9 && p->m_auiBones[i] != 0xFF; i++) {
+        TUINT8 b = p->m_auiBones[i];
         GXLoadPosMtxImm(&s_aFXMatrices[b], i * 3);
         GXLoadNrmMtxImm(&s_aFXNormalMatrices[b], i * 3);
     }

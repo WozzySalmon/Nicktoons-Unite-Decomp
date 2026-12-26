@@ -399,15 +399,15 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     GXColor oColour = { 0xFF, 0xFF, 0xFF, pPacket->m_ucAlpha };
     GXSetTevColor(GX_TEVREG0, oColour);
     GXClearVtxDesc();
-    GXSetVtxDesc(GX_VA_POS, pUnk->m_auiArrayStrides[1]);
-    GXSetVtxDesc(GX_VA_CLR0, pUnk->m_auiArrayStrides[2]);
-    GXSetVtxDesc(GX_VA_TEX0, pUnk->m_auiArrayStrides[3]);
-    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_S16, pUnk->m_auiArrayStrides[0]);
+    GXSetVtxDesc(GX_VA_POS, pUnk->m_uiPositionType);
+    GXSetVtxDesc(GX_VA_CLR0, pUnk->m_uiColourType);
+    GXSetVtxDesc(GX_VA_TEX0, pUnk->m_uiTexCoordType);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_S16, pUnk->m_uiPositionFraction);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGB, GX_RGB565, 0);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_S16, 8);
-    GXSetArray(GX_VA_POS, pUnk->m_apVertexArrays[0], 6);
-    GXSetArray(GX_VA_CLR0, pUnk->m_apVertexArrays[2], 2);
-    GXSetArray(GX_VA_TEX0, pUnk->m_apVertexArrays[1], 4);
+    GXSetArray(GX_VA_POS, pUnk->m_pPositions, 6);
+    GXSetArray(GX_VA_CLR0, pUnk->m_pColours, 2);
+    GXSetArray(GX_VA_TEX0, pUnk->m_pTexCoords, 4);
     GXInvalidateVtxCache();
 
     TGXMatrix oModelView;
@@ -421,7 +421,7 @@ TBOOL AWorldMeshHAL::Create(AWorldMeshData *a_pMeshData)
     m_bNoCulling = 0;
     Validate();
     m_pMeshData = a_pMeshData;
-    DCFlushRange(a_pMeshData->m_pCacheStart, a_pMeshData->m_uiCacheSize);
+    DCFlushRange(a_pMeshData->m_pDisplayList, a_pMeshData->m_uiDisplayListSize);
     m_State |= State_Created;
     return TTRUE;
 }

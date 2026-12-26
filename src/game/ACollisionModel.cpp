@@ -31,18 +31,17 @@ TPString8Static s_strCollisionNoocclude("collision_noocclude");
 
 // The collision query object the game keeps in g_pCollisionQuery (0x24c bytes).
 // Its members are classes of the collision library that are still the
-// original's code, so they are raw storage here and their constructors and
-// destructors are called by address.
-void Unk7F2465FC(void *a_pThis, TINT a_iFlags) __asm__("fn_7F2465FC");
-void Unk7F25A924(void *a_pThis, TINT a_iFlags) __asm__("fn_7F25A924");
-void Unk7F246870(void *a_pThis, TINT a_iFlags) __asm__("fn_7F246870");
-void Unk7F24F49C(void *a_pThis, TINT a_iFlags) __asm__("fn_7F24F49C");
-void Unk7F254618(void *a_pThis, TINT a_iFlags) __asm__("fn_7F254618");
+// original's code, so their constructors and destructors are called by address.
+void OpcodeContainerDestroy(void *a_pThis, TINT a_iFlags) __asm__("fn_7F2465FC");
+void OpcodeSphereColliderDestroy(void *a_pThis, TINT a_iFlags) __asm__("fn_7F25A924");
+void OpcodeAABBColliderDestroy(void *a_pThis, TINT a_iFlags) __asm__("fn_7F246870");
+void OpcodeLSSColliderDestroy(void *a_pThis, TINT a_iFlags) __asm__("fn_7F24F49C");
+void OpcodeRayColliderDestroy(void *a_pThis, TINT a_iFlags) __asm__("fn_7F254618");
 
 // A collision mesh section: its two members are classes of the collision
 // library.
-void Unk7F251F1C(void *a_pThis, TINT a_iFlags) __asm__("fn_7F251F1C");
-void Unk7F251DB0(void *a_pThis, TINT a_iFlags) __asm__("fn_7F251DB0");
+void OpcodeModelDestroy(void *a_pThis, TINT a_iFlags) __asm__("fn_7F251F1C");
+void OpcodeMeshInterfaceDestroy(void *a_pThis, TINT a_iFlags) __asm__("fn_7F251DB0");
 
 inline void *ACollisionModel::operator new(TUINT) { return TMalloc(0x50, TNULL, TNULL, -1); }
 
@@ -191,7 +190,7 @@ template <>
 TUnk7F066A50HitVector::Iterator TUnk7F066A50HitVector::InsertBefore(Iterator a_itInsertBefore, const ASweptSphereHit &a_rItem,
                                                                     TBOOL a_bUseMemMove);
 
-void Unk7F2546E8(void *a_pQuery, TFLOAT *a_pRay, OpcodeModel *a_pMesh, TMatrix44 *a_pMatrix, TINT *a_pOut) __asm__("fn_7F2546E8");
+void OpcodeRayCollide(void *a_pQuery, TFLOAT *a_pRay, OpcodeModel *a_pMesh, TMatrix44 *a_pMatrix, TINT *a_pOut) __asm__("fn_7F2546E8");
 
 // Defined at the end, in the original's order.
 template <>
@@ -208,23 +207,23 @@ TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDire
 // The box tests build the box in the 0x110 member of the query object: its
 // flags at 0x110, and the faces it found behind a pointer at 0x120.
 
-void Unk7F2468BC(void *a_pBox, void *a_pUnk, OpcodeBox *a_pData, OpcodeModel *a_pMesh) __asm__("fn_7F2468BC");
+void OpcodeAABBCollide(void *a_pBox, void *a_pUnk, OpcodeBox *a_pData, OpcodeModel *a_pMesh) __asm__("fn_7F2468BC");
 
 ACollisionQuery::ACollisionQuery()
 {
-    m_iUnkA0 = -1;
+    m_iRayCache = -1;
 }
 
 ACollisionQuery::~ACollisionQuery()
 {
-    Unk7F2465FC(&m_oLSSCache, 2);
-    Unk7F24F49C(&m_oLSSCollider, 2);
-    Unk7F2465FC(&m_oAABBCache, 2);
-    Unk7F246870(&m_oAABBCollider, 2);
-    Unk7F2465FC(&m_oSphereCache, 2);
-    Unk7F25A924(&m_oSphereCollider, 2);
-    Unk7F2465FC(&m_oUnk90, 2);
-    Unk7F254618(this, 2);
+    OpcodeContainerDestroy(&m_oLSSCache, 2);
+    OpcodeLSSColliderDestroy(&m_oLSSCollider, 2);
+    OpcodeContainerDestroy(&m_oAABBCache, 2);
+    OpcodeAABBColliderDestroy(&m_oAABBCollider, 2);
+    OpcodeContainerDestroy(&m_oSphereCache, 2);
+    OpcodeSphereColliderDestroy(&m_oSphereCollider, 2);
+    OpcodeContainerDestroy(&m_oStabbedFaces, 2);
+    OpcodeRayColliderDestroy(this, 2);
 }
 
 ACollisionModel::ACollisionModel() : m_pModel(TNULL)
@@ -234,8 +233,8 @@ ACollisionModel::ACollisionModel() : m_pModel(TNULL)
 ACollisionModel::~ACollisionModel()
 {
     Reset();
-    Unk7F251DB0(&m_oMeshInterface, 2);
-    Unk7F251F1C(&m_oTree, 2);
+    OpcodeMeshInterfaceDestroy(&m_oMeshInterface, 2);
+    OpcodeModelDestroy(&m_oTree, 2);
 }
 
 void CreateStaticCache()
@@ -263,13 +262,13 @@ TBOOL ACollisionModel::Create(TINT a_iIndex, TModel *a_pModel)
 
     m_vCentre.Set(0.0f, 0.0f, 0.0f, 1.0f);
     m_fRadius = g_fMaxFloat;
-    m_oMeshInterface.SetUnk0((TINT)pCollision->m_uiNumIndices / 3);
-    m_oMeshInterface.SetUnk4(pCollision->m_uiNumVertices);
-    m_oMeshInterface.Unk7F251EB4((TINT)pCollision->m_pIndices, (TINT)pCollision->m_pVertices);
+    m_oMeshInterface.SetNbTriangles((TINT)pCollision->m_uiNumIndices / 3);
+    m_oMeshInterface.SetNbVertices(pCollision->m_uiNumVertices);
+    m_oMeshInterface.SetPointers((TINT)pCollision->m_pIndices, (TINT)pCollision->m_pVertices);
     OpcodeCreate oSettings;
-    oSettings.m_pUnk0 = &m_oMeshInterface;
-    oSettings.m_iUnk8 = 0x22;
-    TBOOL bBuilt = m_oTree.Unk7F251F84(&oSettings);
+    oSettings.mIMesh = &m_oMeshInterface;
+    oSettings.mRules = OpcodeCreate::SPLIT_SPLATTER_POINTS | OpcodeCreate::SPLIT_GEOM_CENTER;
+    TBOOL bBuilt = m_oTree.Build(&oSettings);
     if (bBuilt) {
         // The test calls Size() and the vector is read through the mesh
         // each time: the loop pass then leaves the name addresses in the
@@ -348,27 +347,27 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, TVector4 *a_
     aRay[3] = a_pDirection->x;
     aRay[4] = a_pDirection->y;
     aRay[5] = a_pDirection->z;
-    ACollisionQueryData *pQuery = (ACollisionQueryData *)g_pCollisionQuery;
-    pQuery->m_iUnk88 = 0;
-    pQuery->m_iUnk8C = 0;
-    pQuery->m_fUnk84 = *a_pfDistance;
-    pQuery->m_pUnk5C = (TUINT8 *)g_pCollisionQuery + 0x90;
+    ACollisionQuery *pQuery = g_pCollisionQuery;
+    pQuery->mClosestHit = 0;
+    pQuery->mCulling = 0;
+    pQuery->mMaxDist = *a_pfDistance;
+    pQuery->mStabbedFaces = &g_pCollisionQuery->m_oStabbedFaces;
     bFound = TTRUE;
     OpcodeModel *pMesh = GetTree();
-    Unk7F2546E8(g_pCollisionQuery, aRay, pMesh, &oMatrix, (TINT *)((TUINT8 *)g_pCollisionQuery + 0xA0));
-    if (!(((ACollisionQueryData *)g_pCollisionQuery)->m_iUnk0 & 4))
+    OpcodeRayCollide(g_pCollisionQuery, aRay, pMesh, &oMatrix, &g_pCollisionQuery->m_iRayCache);
+    if (!g_pCollisionQuery->GetContactStatus())
         bFound = TFALSE;
     if (bFound) {
         TModelCollisionData *pGroupData = &m_pModel->m_pCollisionMeshes[m_iMesh];
-        TINT iHits = ((ACollisionQueryData *)g_pCollisionQuery)->m_iUnk94 >> 2;
+        TINT iHits = g_pCollisionQuery->m_oStabbedFaces.GetNbFaces();
         TFLOAT fBest = *a_pfDistance;
         TINT iBest = -1;
         TINT i;
         for (i = 0; i < iHits; i++) {
-            ACollisionQueryHit *pHit = &((ACollisionQueryData *)g_pCollisionQuery)->m_pUnk98[i];
-            TFLOAT fHit = pHit->m_fUnk4;
+            OpcodeCollisionFace *pHit = &g_pCollisionQuery->m_oStabbedFaces.GetFaces()[i];
+            TFLOAT fHit = pHit->mDistance;
             if (fHit < fBest) {
-                TINT iFace = pHit->m_iUnk0;
+                TINT iFace = pHit->mFaceID;
                 TINT iGroup = pGroupData->GetGroupForTriangleImp(iFace);
                 TModelCollisionData::CollGroupVector &rGroups = pGroupData->m_vecCollGroups;
                 TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
@@ -392,16 +391,16 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, TVector4 *a_
         }
         if (a_pHits) {
             for (i = 0; i < iHits; i++) {
-                ACollisionQueryHit *pHit = &((ACollisionQueryData *)g_pCollisionQuery)->m_pUnk98[i];
-                TFLOAT fHit = pHit->m_fUnk4;
-                TINT iGroup = pGroupData->GetGroupForTriangleImp(pHit->m_iUnk0);
+                OpcodeCollisionFace *pHit = &g_pCollisionQuery->m_oStabbedFaces.GetFaces()[i];
+                TFLOAT fHit = pHit->mDistance;
+                TINT iGroup = pGroupData->GetGroupForTriangleImp(pHit->mFaceID);
                 TModelCollisionData::CollGroupVector &rGroups = pGroupData->m_vecCollGroups;
                 TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
                 if (pGroup->uiUnk3 & a_iMask) {
                     ACollisionHitRecord *pRecord = a_pHits->PushBack();
                     pRecord->m_iModelInstance = (TINT)a_pList;
                     pRecord->m_iMesh = m_iMesh;
-                    pRecord->m_iTriangle = pHit->m_iUnk0;
+                    pRecord->m_iTriangle = pHit->mFaceID;
                     pRecord->m_fDistance = fHit;
                 }
             }
@@ -442,26 +441,26 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, TVector4 *a_
     aRay[3] = a_pDirection->x;
     aRay[4] = a_pDirection->y;
     aRay[5] = a_pDirection->z;
-    ACollisionQueryData *pQuery = (ACollisionQueryData *)g_pCollisionQuery;
-    pQuery->m_iUnk88 = 1;
-    pQuery->m_iUnk8C = 0;
-    pQuery->m_fUnk84 = *a_pfDistance;
-    pQuery->m_pUnk5C = (TUINT8 *)g_pCollisionQuery + 0x90;
+    ACollisionQuery *pQuery = g_pCollisionQuery;
+    pQuery->mClosestHit = 1;
+    pQuery->mCulling = 0;
+    pQuery->mMaxDist = *a_pfDistance;
+    pQuery->mStabbedFaces = &g_pCollisionQuery->m_oStabbedFaces;
     bFound = TTRUE;
     OpcodeModel *pMesh = GetTree();
-    Unk7F2546E8(g_pCollisionQuery, aRay, pMesh, &oMatrix, (TINT *)((TUINT8 *)g_pCollisionQuery + 0xA0));
-    if (!(((ACollisionQueryData *)g_pCollisionQuery)->m_iUnk0 & 4))
+    OpcodeRayCollide(g_pCollisionQuery, aRay, pMesh, &oMatrix, &g_pCollisionQuery->m_iRayCache);
+    if (!g_pCollisionQuery->GetContactStatus())
         bFound = TFALSE;
     if (bFound) {
         TModelCollisionData *pGroupData = &m_pModel->m_pCollisionMeshes[m_iMesh];
-        TINT iHits = ((ACollisionQueryData *)g_pCollisionQuery)->m_iUnk94 >> 2;
+        TINT iHits = g_pCollisionQuery->m_oStabbedFaces.GetNbFaces();
         TFLOAT fBest = *a_pfDistance;
         TINT iBest = -1;
         for (TINT k = 0; k < iHits; k++) {
-            ACollisionQueryHit *pHit = &((ACollisionQueryData *)g_pCollisionQuery)->m_pUnk98[k];
-            TFLOAT fHit = pHit->m_fUnk4;
+            OpcodeCollisionFace *pHit = &g_pCollisionQuery->m_oStabbedFaces.GetFaces()[k];
+            TFLOAT fHit = pHit->mDistance;
             if (fHit < fBest) {
-                TINT iFace = pHit->m_iUnk0;
+                TINT iFace = pHit->mFaceID;
                 TINT iGroup = pGroupData->GetGroupForTriangleImp(iFace);
                 TModelCollisionData::CollGroupVector &rGroups = pGroupData->m_vecCollGroups;
                 TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
@@ -507,7 +506,7 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, TVector4 
     oSphere.m_aCentre[1] = vCentre.y;
     oSphere.m_aCentre[2] = vCentre.z;
     oSphere.m_fRadius = a_pSphere->w;
-    g_pCollisionQuery->m_oSphereCollider.m_uiFlags &= ~0x13;
+    g_pCollisionQuery->m_oSphereCollider.mFlags &= ~(OpcodeColliderBase::OPC_FIRST_CONTACT | OpcodeColliderBase::OPC_TEMPORAL_COHERENCE | OpcodeColliderBase::OPC_NO_PRIMITIVE_TESTS);
     OpcodeModel *pModel = GetTree();
     g_pCollisionQuery->m_oSphereCollider.Collide(&g_pCollisionQuery->m_oSphereCache, oSphere, pModel, TNULL, TNULL);
     if (!g_pCollisionQuery->m_oSphereCollider.GetContactStatus())
@@ -594,12 +593,12 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, TVector4 *a_p
     TMatrix44::RotateVector(vExtents, oInverse, *a_pExtents);
     vExtents.Abs4();
     TModelCollisionData *pCollision = &m_pModel->m_pCollisionMeshes[m_iMesh];
-    g_pCollisionQuery->m_oAABBCollider.m_uiFlags &= ~3;
+    g_pCollisionQuery->m_oAABBCollider.mFlags &= ~(OpcodeColliderBase::OPC_FIRST_CONTACT | OpcodeColliderBase::OPC_TEMPORAL_COHERENCE);
     OpcodeBox oData;
     oData.m_vCentre = vCentre.AsVector3();
     oData.m_vExtents = vExtents.AsVector3();
     OpcodeModel *pMesh = GetTree();
-    Unk7F2468BC(&g_pCollisionQuery->m_oAABBCollider, &g_pCollisionQuery->m_oAABBCache, &oData, pMesh);
+    OpcodeAABBCollide(&g_pCollisionQuery->m_oAABBCollider, &g_pCollisionQuery->m_oAABBCache, &oData, pMesh);
     OpcodeAABBCollider *pBox = &g_pCollisionQuery->m_oAABBCollider;
     if (!pBox->GetContactStatus())
         return;
@@ -648,12 +647,12 @@ TBOOL ACollisionModel::TestBox(ACollisionModelInstance *a_pList, TVector4 *a_pCe
     TMatrix44::RotateVector(vExtents, oInverse, *a_pExtents);
     vExtents.Abs4();
     TModelCollisionData *pCollision = &m_pModel->m_pCollisionMeshes[m_iMesh];
-    g_pCollisionQuery->m_oAABBCollider.m_uiFlags &= ~3;
+    g_pCollisionQuery->m_oAABBCollider.mFlags &= ~(OpcodeColliderBase::OPC_FIRST_CONTACT | OpcodeColliderBase::OPC_TEMPORAL_COHERENCE);
     OpcodeBox oData;
     oData.m_vCentre = vCentre.AsVector3();
     oData.m_vExtents = vExtents.AsVector3();
     OpcodeModel *pMesh = GetTree();
-    Unk7F2468BC(&g_pCollisionQuery->m_oAABBCollider, &g_pCollisionQuery->m_oAABBCache, &oData, pMesh);
+    OpcodeAABBCollide(&g_pCollisionQuery->m_oAABBCollider, &g_pCollisionQuery->m_oAABBCache, &oData, pMesh);
     OpcodeAABBCollider *pBox = &g_pCollisionQuery->m_oAABBCollider;
     if (pBox->GetContactStatus()) {
         TINT iHits = 0;
@@ -725,7 +724,7 @@ TBOOL ACollisionModel::CollideSweptBox(ACollisionModelInstance *a_pList, TVector
     vExtents.Abs4();
 
     TModelCollisionData *pCollision = &m_pModel->m_pCollisionMeshes[m_iMesh];
-    g_pCollisionQuery->m_oAABBCollider.m_uiFlags &= ~3;
+    g_pCollisionQuery->m_oAABBCollider.mFlags &= ~(OpcodeColliderBase::OPC_FIRST_CONTACT | OpcodeColliderBase::OPC_TEMPORAL_COHERENCE);
     const TVector4 &rcDirection = vDirection;
     const TVector4 &rcCentre = vCentre;
     const TVector4 &rcExtents = vExtents;
@@ -865,7 +864,7 @@ TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, TVec
     TMatrix44::RotateVector(vDirection, oInverse, *a_pDirection);
 
     TModelCollisionData *pCollision = &m_pModel->m_pCollisionMeshes[m_iMesh];
-    g_pCollisionQuery->m_oLSSCollider.m_uiFlags &= ~3;
+    g_pCollisionQuery->m_oLSSCollider.mFlags &= ~(OpcodeColliderBase::OPC_FIRST_CONTACT | OpcodeColliderBase::OPC_TEMPORAL_COHERENCE);
     OpcodeCapsule oCapsule;
     oCapsule.m_vStart = vStart.AsVector3();
     TVector4 vNormal = vStart + vDirection * *a_pfTime;
