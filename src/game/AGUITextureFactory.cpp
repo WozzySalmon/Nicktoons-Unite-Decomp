@@ -47,7 +47,7 @@ void AGUITextureFactory::Texture::Validate()
 
     m_pMaterial = (ASpriteMaterial *)ASpriteShader::ms_pSingleton->CreateMaterial(0);
     m_pMaterial->Create();
-    m_pMaterial->SetBlendMode(1);
+    m_pMaterial->SetBlendMode(ASpriteMaterial::BLENDMODE_TRANSLUCENT);
 
     AT2TextureNode *pFound = ATextureLibraryManager::ms_pSingleton->FindTexture(m_sName.GetString8().m_pBuffer);
     if (!pFound)

@@ -19,8 +19,8 @@ class TTextureFactoryHAL {
 public:
     TTextureFactoryHAL();
     void Destruct(TINT a_iFlag);
-    class TTextureResourceHAL *CreateTexture(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
-                                    TUINT a_ui5, void *a_p6, void *a_p7, void *a_p8);
+    class TTextureResourceHAL *CreateTexture(TUINT a_uiFormat, TUINT a_uiPaletteFormat, TUINT a_uiWidth, TUINT a_uiHeight, TUINT a_uiFlags,
+                                    TUINT a_uiNumMipLevels, void *a_pData, void *a_pPalette, void *a_pPalette2);
 
     TUINT8 *m_pUnk00; // 0x0
     class TTextureResourceHAL *m_pUnk04; // 0x4

@@ -26,8 +26,8 @@ TBOOL ASpriteShaderHAL::Create()
         m_pLineMaterial->Create();
         m_pFillMaterial->Create();
         m_pLineMaterial->SetPrimitiveType(1);
-        m_pLineMaterial->SetBlendMode(1);
-        m_pFillMaterial->SetBlendMode(1);
+        m_pLineMaterial->SetBlendMode(ASpriteMaterial::BLENDMODE_TRANSLUCENT);
+        m_pFillMaterial->SetBlendMode(ASpriteMaterial::BLENDMODE_TRANSLUCENT);
     }
     return bCreated;
 }

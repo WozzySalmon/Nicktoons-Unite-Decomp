@@ -236,9 +236,9 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
                 pTex = TTextureFactoryHAL::ms_pSingleton->m_pDefaultTexture;
 
             TBOOL bAlpha = TFALSE;
-            if (pTex->GetGXFormat() == 5 || pTex->GetGXFormat() == 6 ||
-                ((pTex->GetGXFormat() == 8 || pTex->GetGXFormat() == 9 || pTex->GetGXFormat() == 10) &&
-                 (pTex->GetGXTlutFormat() == 2 || pTex->GetGXTlutFormat() == 0)))
+            if (pTex->GetGXFormat() == GX_TF_RGB5A3 || pTex->GetGXFormat() == GX_TF_RGBA8 ||
+                ((pTex->GetGXFormat() == GX_TF_C4 || pTex->GetGXFormat() == GX_TF_C8 || pTex->GetGXFormat() == GX_TF_C14X2) &&
+                 (pTex->GetGXTlutFormat() == GX_TL_RGB5A3 || pTex->GetGXTlutFormat() == GX_TL_IA8)))
                 bAlpha = TTRUE;
 
             TBOOL bSpecial = TFALSE;
@@ -256,11 +256,11 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
                 if (TStringManager::String8CompareNoCase(a_szName, "Crab_Glass", -1) == 0)
                     pSkin->Create(2);
                 else if (bSpecial)
-                    pSkin->Create(5);
+                    pSkin->Create(ASkinMaterial::BLENDMODE_ADDITIVE);
                 else if (bAlpha)
-                    pSkin->Create(1);
+                    pSkin->Create(ASkinMaterial::BLENDMODE_TRANSLUCENT);
                 else
-                    pSkin->Create(0);
+                    pSkin->Create(ASkinMaterial::BLENDMODE_DEFAULT);
 
                 if (pTex2 == TNULL)
                     pTex2 = Unk7F060948();
@@ -313,9 +313,9 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
                 AFXMaterial *pFX = static_cast<AFXShader *>(a_pShader)->CreateMaterial(TNULL);
                 if (TStringManager::String8CompareNoCase(a_szName, "Material_50", -1) == 0 ||
                     TStringManager::String8CompareNoCase(a_szName, "Fanray", -1) == 0 || bAlpha)
-                    pFX->Create(1);
+                    pFX->Create(AFXMaterial::BLENDMODE_TRANSLUCENT);
                 else
-                    pFX->Create(0);
+                    pFX->Create(AFXMaterial::BLENDMODE_DEFAULT);
                 pFX->SetTexture(0, pTex);
                 pFX->SetTextureNum(1);
                 pResult = pFX;

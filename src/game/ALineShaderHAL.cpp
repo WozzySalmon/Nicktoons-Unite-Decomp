@@ -50,20 +50,20 @@ void ALineShaderHAL::AddLineDirect(const TVector3 &a_rcStart, const TVector3 &a_
     TGXMatrix oModelView;
 
     MakeGXMatrix(&oModelView, &TRenderInterface::GetSingleton()->GetCurrentContext()->m_oModelViewMatrix);
-    GXLoadPosMtxImm(&oModelView, 0);
+    GXLoadPosMtxImm(&oModelView, GX_PNMTX0);
     GXClearVtxDesc();
-    GXSetVtxDesc(9, 1);
-    GXSetVtxDesc(0xB, 1);
-    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
     GXSetNumChans(1);
     GXSetNumTexGens(0);
-    GXSetTevOrder(0, 0xFF, 0xFF, 4);
-    GXSetTevOp(0, 4);
-    GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
-    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
-    GXSetCullMode(0);
-    GXBegin(0xB0, 0, 2);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
+    GXSetChanCtrl(GX_COLOR0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanCtrl(GX_ALPHA0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+    GXSetCullMode(GX_CULL_NONE);
+    GXBegin(GX_LINESTRIP, GX_VTXFMT0, 2);
 
     TFLOAT fX = a_rcStart.x, fY = a_rcStart.y, fZ = a_rcStart.z;
     GXWGFifo[0].m_fValue = fX;

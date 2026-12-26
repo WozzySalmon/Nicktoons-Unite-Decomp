@@ -10,6 +10,15 @@ class ASpriteMaterial : public TMaterial {
     TDECLARE_CLASS();
 
 public:
+    // m_eBlendMode: the numbers of AParticleManager::GetBlendMode, and 6, which puts the
+    // colour on the screen unmixed
+    enum {
+        BLENDMODE_DEFAULT = 0,
+        BLENDMODE_TRANSLUCENT,
+        BLENDMODE_ADDITIVE = 3,
+        BLENDMODE_OPAQUE = 6
+    };
+
     ASpriteMaterial();
     virtual ~ASpriteMaterial();
 

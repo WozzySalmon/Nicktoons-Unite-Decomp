@@ -22,6 +22,7 @@
 #include "game/TResetMonitor.h"
 #include <string.h>
 #include "dolphin/ar.h"
+#include "dolphin/gxenum.h"
 
 // RAD's Bink library (in .vmtext after the game code).
 extern "C" {
@@ -187,11 +188,11 @@ TBOOL ABINKMoviePlayer::CreateSurfaces()
     TVector4 vUnused1;
     TVector4 vUnused2;
     ASpriteShader *pShader = ASpriteShader::ms_pSingleton;
-    m_pTexture = ((TRenderGCInterface *)TRenderInterface::ms_pSingleton)->m_p6B4->CreateTexture(6, 1, 1024, 512, 8, 0, TNULL, TNULL, TNULL);
+    m_pTexture = ((TRenderGCInterface *)TRenderInterface::ms_pSingleton)->m_p6B4->CreateTexture(GX_TF_RGBA8, GX_TL_RGB565, 1024, 512, 8, 0, TNULL, TNULL, TNULL);
     m_pMaterial = (ASpriteMaterial *)pShader->CreateMaterial(TNULL);
     m_pMaterial->Create();
     m_pMaterial->m_pTextures[0] = m_pTexture;
-    m_pMaterial->SetBlendMode(6);
+    m_pMaterial->SetBlendMode(ASpriteMaterial::BLENDMODE_OPAQUE);
     m_oRect.Pos1.x = 0.0f;
     m_oRect.Pos1.y = 0.0f;
     m_oRect.UV1.x = 0.0f;
@@ -363,14 +364,16 @@ void ABINKMoviePlayer::GetMovieFileName(void *a_pFileName)
     TStringManager::Unk80007FF0((TCHAR *)a_pFileName, "Data/Movies/%s.bik", m_szMovieName);
 }
 
+// BinkSetVolume wants a track's ID (trackIDs[trackindexes[i]]), but the original gives
+// it the index, here and in SetVolume.
 void ABINKMoviePlayer::Mute(TBOOL a_bMute)
 {
     if (a_bMute == TTRUE) {
         for (TINT i = 0; i < m_hBink->NumTracks; i++)
-            BinkSetVolume(m_hBink, m_hBink->TrackIDs[i], 0);
+            BinkSetVolume(m_hBink, m_hBink->trackindexes[i], 0);
     } else {
         for (TINT i = 0; i < m_hBink->NumTracks; i++)
-            BinkSetVolume(m_hBink, m_hBink->TrackIDs[i], 0x8000);
+            BinkSetVolume(m_hBink, m_hBink->trackindexes[i], 0x8000);
     }
     m_bIsMuted = a_bMute;
 }
@@ -387,7 +390,7 @@ void ABINKMoviePlayer::SetVolume(TFLOAT a_fVolume)
     m_fVolume = a_fVolume;
     TFLOAT fVolume = GetTrackVolume(a_fVolume, 0x10000);
     for (TINT i = 0; i < m_hBink->NumTracks; i++)
-        BinkSetVolume(m_hBink, m_hBink->TrackIDs[i], (TINT)fVolume);
+        BinkSetVolume(m_hBink, m_hBink->trackindexes[i], (TINT)fVolume);
 }
 
 void *BinkAlloc(TUINT a_uiSize)

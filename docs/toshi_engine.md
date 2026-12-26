@@ -458,3 +458,8 @@ purpose isn't clear. The middleware units aren't counted.
 - Texts: `ALocaleString` (`include/game/ALocaleString.h`) has the developers' own names of all
   1,312 texts, from `Data/Locale/enumMap.trb`. `tools/trbdump.py --texts [FILTER]` prints number, name
   and English text; without `--texts` it prints a settings file by offset.
+- Nintendo's: `GX_` (`include/dolphin/gxenum.h`), for every fixed argument of a GX call.
+- Bink: `BINK`'s members have the names of Bink 1.5k's `BINK.H` (in OpenJPOG).
+- `FORMAT_` (`game/AMaterialLibrary.cpp`): the developers' names, from a debug text in Volcano Island.
+- `BLENDMODE_`: `ASysMaterial`'s are the words of the particle files (`AParticleManager::GetBlendMode`).
+  The other shaders count differently; theirs are named only where the GX call shows what the number does.

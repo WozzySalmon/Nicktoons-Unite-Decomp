@@ -103,25 +103,25 @@ void AWorldShaderHAL::Flush()
 {
     TMutexLock oLock(g_pWorldShaderMutex);
     TRenderInterface::GetSingleton()->GetCurrentContext();
-    GXSetZMode(1, 3, 1);
-    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
     m_oOpaqueOrderTable.Render();
     m_oAlphaOrderTable.Render();
-    GXSetZCompLoc(1);
+    GXSetZCompLoc(GX_TRUE);
 }
 
 void AWorldShaderHAL::StartFlush()
 {
     g_iWorldRenderState = 1;
-    GXSetDstAlpha(1, 0);
-    GXSetZMode(1, 3, 1);
-    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetDstAlpha(GX_TRUE, 0);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
     GXSetNumChans(1);
-    GXSetChanCtrl(0, 0, 0, 1, 1, 0, 2);
-    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
-    GXSetCullMode(1);
-    GXSetZMode(1, 3, 1);
-    GXSetCurrentMtx(0);
+    GXSetChanCtrl(GX_COLOR0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT0, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanCtrl(GX_ALPHA0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+    GXSetCullMode(GX_CULL_FRONT);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXSetCurrentMtx(GX_PNMTX0);
 
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
     TVector4 oFog = pContext->m_FogColor;
@@ -131,21 +131,21 @@ void AWorldShaderHAL::StartFlush()
     TFLOAT fFar = ARenderer::ms_pSingleton->m_fFogEnd;
     GXColor oColour = { (TUINT8)(oFog.x * 255.0f), (TUINT8)(oFog.y * 255.0f), (TUINT8)(oFog.z * 255.0f), 0xFF };
 
-    GXSetFog(2, fStart, fEnd, fNear, fFar, oColour);
-    GXSetFogRangeAdj(0, 0, 0);
+    GXSetFog(GX_FOG_PERSP_LIN, fStart, fEnd, fNear, fFar, oColour);
+    GXSetFogRangeAdj(GX_FALSE, 0, TNULL);
 }
 
 void AWorldShaderHAL::EndFlush()
 {
-    GXSetClipMode(0);
+    GXSetClipMode(GX_CLIP_ENABLE);
     GXColor oColour = { 0, 0, 0, 0 };
-    GXSetFog(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
+    GXSetFog(GX_FOG_NONE, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
     GXColor oColour2 = { 0xFF, 0xFF, 0xFF, 0xFF };
-    GXSetTevColor(1, oColour2);
-    GXSetColorUpdate(1);
-    GXSetZMode(1, 3, 1);
-    GXSetBlendMode(1, 4, 5, 0xF);
-    GXSetZCompLoc(1);
+    GXSetTevColor(GX_TEVREG0, oColour2);
+    GXSetColorUpdate(GX_TRUE);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
+    GXSetZCompLoc(GX_TRUE);
 }
 
 AWorldMaterialHAL::AWorldMaterialHAL()
@@ -213,102 +213,102 @@ void AWorldMaterialHAL::PreRender()
 
     g_iWorldTextureChanged = 0;
     GXSetNumTevStages(1);
-    GXSetTevOp(0, 0);
-    GXSetTevOrder(0, 0, 0, 4);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
     pTexture->Bind(0, 0);
     GXSetNumTexGens(1);
-    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
     if (g_iWorldForceStateReset != 0)
         g_iWorldRenderState = 1;
 
     switch (m_eBlendMode) {
     case 0: {
         if (pTexture != TNULL) {
-            if (pTexture->GetGXFormat() == 5 || pTexture->GetGXFormat() == 6 || pTexture->GetGXFormat() == 14 ||
-                ((pTexture->GetGXFormat() == 8 || pTexture->GetGXFormat() == 9) &&
-                 (pTexture->GetGXTlutFormat() == 2 || pTexture->GetGXTlutFormat() == 0))) {
+            if (pTexture->GetGXFormat() == GX_TF_RGB5A3 || pTexture->GetGXFormat() == GX_TF_RGBA8 || pTexture->GetGXFormat() == GX_TF_CMPR ||
+                ((pTexture->GetGXFormat() == GX_TF_C4 || pTexture->GetGXFormat() == GX_TF_C8) &&
+                 (pTexture->GetGXTlutFormat() == GX_TL_RGB5A3 || pTexture->GetGXTlutFormat() == GX_TL_IA8))) {
                 if (g_iWorldRenderState != 2) {
-                    GXSetZCompLoc(0);
-                    GXSetAlphaCompare(4, 0x7F, 1, 0, 0);
+                    GXSetZCompLoc(GX_FALSE);
+                    GXSetAlphaCompare(GX_GREATER, 0x7F, GX_AOP_OR, GX_NEVER, 0);
                     g_iWorldRenderState = 2;
                 }
             } else if (g_iWorldRenderState != 8) {
-                GXSetZCompLoc(1);
+                GXSetZCompLoc(GX_TRUE);
                 g_iWorldRenderState = 8;
             }
         } else if (g_iWorldRenderState != 4) {
-            GXSetZCompLoc(1);
+            GXSetZCompLoc(GX_TRUE);
             g_iWorldRenderState = 4;
         }
         if (g_iUntexturedBlend0 != 0)
-            GXSetTevOrder(0, 0xFF, 0xFF, 4);
+            GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
         return;
     }
     case 4:
         if (g_iWorldRenderState != 0x10) {
-            GXSetZCompLoc(0);
-            GXSetAlphaCompare(6, 1, 1, 0, 0);
-            GXSetZMode(1, 3, 0);
-            GXSetBlendMode(1, 4, 5, 0xF);
+            GXSetZCompLoc(GX_FALSE);
+            GXSetAlphaCompare(GX_GEQUAL, 1, GX_AOP_OR, GX_NEVER, 0);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
+            GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
             g_iWorldRenderState = 0x10;
         }
         return;
     case 1: {
         if (g_iWorldRenderState != 0x20) {
-            GXSetZCompLoc(0);
-            GXSetAlphaCompare(6, 1, 1, 0, 0);
-            GXSetZMode(1, 3, 0);
-            GXSetCullMode(0);
-            GXSetBlendMode(1, 4, 5, 0xF);
+            GXSetZCompLoc(GX_FALSE);
+            GXSetAlphaCompare(GX_GEQUAL, 1, GX_AOP_OR, GX_NEVER, 0);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
+            GXSetCullMode(GX_CULL_NONE);
+            GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
             TINT iFlag = g_iUntexturedBlend1;
             g_iWorldRenderState = 0x20;
             if (iFlag != 0)
-                GXSetTevOrder(0, 0xFF, 0xFF, 4);
+                GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
         }
         return;
     }
     case 2: {
         if (g_iWorldRenderState != 0x40) {
-            GXSetZCompLoc(0);
-            GXSetAlphaCompare(6, 1, 1, 0, 0);
-            GXSetZMode(1, 3, 1);
-            GXSetCullMode(0);
-            GXSetBlendMode(1, 4, 5, 0xF);
-            GXSetTevAlphaIn(0, 7, 4, 1, 7);
-            GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+            GXSetZCompLoc(GX_FALSE);
+            GXSetAlphaCompare(GX_GEQUAL, 1, GX_AOP_OR, GX_NEVER, 0);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+            GXSetCullMode(GX_CULL_NONE);
+            GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
+            GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_A0, GX_CA_ZERO);
+            GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
             TINT iFlag = g_iUntexturedBlend2;
             g_iWorldRenderState = 0x40;
             if (iFlag != 0)
-                GXSetTevOrder(0, 0xFF, 0xFF, 4);
+                GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
         }
         return;
     }
     case 6: {
         if (g_iWorldRenderState != 0x80) {
-            GXSetZCompLoc(0);
-            GXSetAlphaCompare(6, 1, 1, 0, 0);
-            GXSetZMode(1, 3, 1);
-            GXSetBlendMode(1, 4, 5, 0xF);
+            GXSetZCompLoc(GX_FALSE);
+            GXSetAlphaCompare(GX_GEQUAL, 1, GX_AOP_OR, GX_NEVER, 0);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+            GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
             TINT iFlag = g_iUntexturedBlend3;
             g_iWorldRenderState = 0x80;
             if (iFlag != 0)
-                GXSetTevOrder(0, 0xFF, 0xFF, 4);
+                GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
         }
         return;
     }
     case 3:
         if (g_iWorldRenderState != 0x100) {
-            GXSetZCompLoc(0);
-            GXSetAlphaCompare(6, 1, 1, 0, 0);
-            GXSetZMode(1, 3, 0);
+            GXSetZCompLoc(GX_FALSE);
+            GXSetAlphaCompare(GX_GEQUAL, 1, GX_AOP_OR, GX_NEVER, 0);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
             g_iWorldRenderState = 0x100;
         }
         return;
     case 5:
         if (g_iWorldRenderState != 0x200) {
-            GXSetZCompLoc(0);
-            GXSetAlphaCompare(6, 1, 1, 0, 0);
-            GXSetZMode(1, 3, 0);
+            GXSetZCompLoc(GX_FALSE);
+            GXSetAlphaCompare(GX_GEQUAL, 1, GX_AOP_OR, GX_NEVER, 0);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
             g_iWorldRenderState = 0x200;
         }
         return;
@@ -381,9 +381,9 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
 
     if (lbl_80195808 != 0) {
         if (pPacket->m_oLightDirection.x != 0.0f)
-            GXSetClipMode(1);
+            GXSetClipMode(GX_CLIP_DISABLE);
         else
-            GXSetClipMode(0);
+            GXSetClipMode(GX_CLIP_ENABLE);
     }
 
     AWorldMeshData *pUnk = ((AWorldMeshHAL *)pPacket->m_pMesh)->m_pMeshData;
@@ -391,28 +391,28 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     if ((pPacket->m_pMaterial->m_Flags & 8) == 0)
         bFlag = TFALSE;
     if (bFlag)
-        GXSetDstAlpha(1, 0xFF);
+        GXSetDstAlpha(GX_TRUE, 0xFF);
     else
-        GXSetDstAlpha(1, 0);
+        GXSetDstAlpha(GX_TRUE, 0);
 
     TMatrix44 *pMatrix = &pPacket->m_oModelViewMatrix;
     GXColor oColour = { 0xFF, 0xFF, 0xFF, pPacket->m_ucAlpha };
-    GXSetTevColor(1, oColour);
+    GXSetTevColor(GX_TEVREG0, oColour);
     GXClearVtxDesc();
-    GXSetVtxDesc(9, pUnk->m_auiArrayStrides[1]);
-    GXSetVtxDesc(0xB, pUnk->m_auiArrayStrides[2]);
-    GXSetVtxDesc(0xD, pUnk->m_auiArrayStrides[3]);
-    GXSetVtxAttrFmt(0, 9, 1, 3, pUnk->m_auiArrayStrides[0]);
-    GXSetVtxAttrFmt(0, 0xB, 0, 0, 0);
-    GXSetVtxAttrFmt(0, 0xD, 1, 3, 8);
-    GXSetArray(9, pUnk->m_apVertexArrays[0], 6);
-    GXSetArray(0xB, pUnk->m_apVertexArrays[2], 2);
-    GXSetArray(0xD, pUnk->m_apVertexArrays[1], 4);
+    GXSetVtxDesc(GX_VA_POS, pUnk->m_auiArrayStrides[1]);
+    GXSetVtxDesc(GX_VA_CLR0, pUnk->m_auiArrayStrides[2]);
+    GXSetVtxDesc(GX_VA_TEX0, pUnk->m_auiArrayStrides[3]);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_S16, pUnk->m_auiArrayStrides[0]);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGB, GX_RGB565, 0);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_S16, 8);
+    GXSetArray(GX_VA_POS, pUnk->m_apVertexArrays[0], 6);
+    GXSetArray(GX_VA_CLR0, pUnk->m_apVertexArrays[2], 2);
+    GXSetArray(GX_VA_TEX0, pUnk->m_apVertexArrays[1], 4);
     GXInvalidateVtxCache();
 
     TGXMatrix oModelView;
     MakeGXMatrix(&oModelView, pMatrix);
-    GXLoadPosMtxImm(&oModelView, 0);
+    GXLoadPosMtxImm(&oModelView, GX_PNMTX0);
     ((AWorldShaderHAL *)pUnk)->ApplyLight();
 }
 

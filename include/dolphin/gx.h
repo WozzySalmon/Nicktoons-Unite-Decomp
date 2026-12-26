@@ -8,7 +8,8 @@ class TTextureResourceHAL;
 
 // The part of Nintendo's GX library the game uses. The library stays the
 // original's code in main.dol; its functions are named from the graphics
-// registers each one writes. The enumerated arguments are plain integers here.
+// registers each one writes. The enumerated arguments are plain integers here;
+// their values have Nintendo's names in dolphin/gxenum.h.
 
 struct GXColor {
     TUINT8 r, g, b, a;

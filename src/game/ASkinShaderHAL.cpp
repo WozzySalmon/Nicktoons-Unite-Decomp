@@ -86,19 +86,19 @@ ASkinMaterial *ASkinShaderHAL::CreateMaterial(const TCHAR *a_szName)
 void ASkinShaderHAL::Flush()
 {
     TRenderInterface::GetSingleton()->GetCurrentContext();
-    GXSetZMode(1, 3, 1);
-    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
     (&m_oTable0)[0].Render();
     (&m_oTable0)[3].Render();
     (&m_oTable0)[1].Render();
-    GXSetZCompLoc(1);
+    GXSetZCompLoc(GX_TRUE);
 }
 
 void ASkinShaderHAL::StartFlush()
 {
-    GXSetDstAlpha(1, 0);
-    GXSetZMode(1, 3, 1);
-    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetDstAlpha(GX_TRUE, 0);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
 
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
     TVector4 oFog = pContext->m_FogColor;
@@ -111,20 +111,20 @@ void ASkinShaderHAL::StartFlush()
     colour.g = (TUINT8)(TINT)(oFog.y * 255.0f);
     colour.b = (TUINT8)(TINT)(oFog.z * 255.0f);
     colour.a = 0xFF;
-    GXSetFog(2, fStart, fEnd, fNear, fFar, colour);
-    GXSetFogRangeAdj(0, 0, 0);
+    GXSetFog(GX_FOG_PERSP_LIN, fStart, fEnd, fNear, fFar, colour);
+    GXSetFogRangeAdj(GX_FALSE, 0, TNULL);
 }
 
 void ASkinShaderHAL::EndFlush()
 {
     GXColor oColour = { 0, 0, 0, 0 };
-    GXSetFog(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
-    GXSetTevOrder(0, 0, 0, 4);
-    GXSetTevOrder(1, 1, 1, 4);
-    GXSetTevOrder(2, 2, 2, 4);
-    GXSetColorUpdate(1);
-    GXSetZMode(1, 3, 1);
-    GXSetZCompLoc(1);
+    GXSetFog(GX_FOG_NONE, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR0A0);
+    GXSetTevOrder(GX_TEVSTAGE2, GX_TEXCOORD2, GX_TEXMAP2, GX_COLOR0A0);
+    GXSetColorUpdate(GX_TRUE);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXSetZCompLoc(GX_TRUE);
 }
 
 ASkinMaterialHAL::ASkinMaterialHAL()
@@ -162,10 +162,10 @@ void ASkinMaterialHAL::SetBlendMode(BLENDMODE a_eBlendMode)
         return;
 
     switch (a_eBlendMode) {
-    case 0:
+    case BLENDMODE_DEFAULT:
         SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable0, 0);
         break;
-    case 1:
+    case BLENDMODE_TRANSLUCENT:
         SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable1, 0);
         break;
     case 3:
@@ -177,7 +177,7 @@ void ASkinMaterialHAL::SetBlendMode(BLENDMODE a_eBlendMode)
     case 4:
         SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable1, 0);
         break;
-    case 5:
+    case BLENDMODE_ADDITIVE:
         SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable1, 0);
         break;
     case 6:
@@ -207,14 +207,14 @@ void ASkinMaterialHAL::PreRender()
 
     if (m_iMultiTexture != 0) {
         if (pLight0 != TNULL) {
-            pLight0->SetWrap(0, 0);
+            pLight0->SetWrap(GX_CLAMP, GX_CLAMP);
             bLight0 = TTRUE;
             bLit = TTRUE;
             pLight0->Bind(1, 3);
             iNumStages = 2;
         }
         if (pLight1 != TNULL) {
-            pLight1->SetWrap(0, 0);
+            pLight1->SetWrap(GX_CLAMP, GX_CLAMP);
             if (pLight0 != TNULL)
                 pLight1->Bind(2, 3);
             else
@@ -227,24 +227,24 @@ void ASkinMaterialHAL::PreRender()
     TTextureResourceHAL *pTexture = m_pTextures[0];
     if (pTexture != TNULL) {
         GXSetNumTevStages(1);
-        GXSetTevOrder(0, 0, 0, 4);
-        GXSetTevOp(0, 0);
+        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+        GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
         pTexture->Bind(0, 0);
         if (bLit) {
             GXSetNumTexGens(2);
-            GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
-            GXSetTexCoordGen2(1, 0xA, 0x13, 0x3C, 0, 0x7D);
+            GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
+            GXSetTexCoordGen2(GX_TEXCOORD1, GX_TG_SRTG, GX_TG_COLOR0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
             GXSetNumTevStages((TUINT8)iNumStages);
-            GXSetTevOp(0, 3);
-            GXSetTevOp(1, 3);
-            GXSetTevOp(2, 3);
-            GXSetTevOrder(0, 0, 0, 0xFF);
-            GXSetTevOrder(1, 1, 1, 0xFF);
-            GXSetTevOrder(2, 1, 2, 0xFF);
+            GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
+            GXSetTevOp(GX_TEVSTAGE1, GX_REPLACE);
+            GXSetTevOp(GX_TEVSTAGE2, GX_REPLACE);
+            GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+            GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR_NULL);
+            GXSetTevOrder(GX_TEVSTAGE2, GX_TEXCOORD1, GX_TEXMAP2, GX_COLOR_NULL);
         }
         else {
             GXSetNumTexGens(1);
-            GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+            GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
         }
     }
     else {
@@ -252,115 +252,115 @@ void ASkinMaterialHAL::PreRender()
     }
 
     if (bLit) {
-        GXSetTevColorIn(0, 0xF, 0xF, 0xF, 8);
-        GXSetTevColorOp(0, 0, 0, 0, 1, 0);
-        GXSetTevAlphaIn(0, 7, 7, 7, 1);
-        GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+        GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO, GX_CC_TEXC);
+        GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+        GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_A0);
+        GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
         if (bLight0) {
-            GXSetTevColorIn(1, 0xF, 8, 0xC, 0);
-            GXSetTevColorOp(1, 1, 0, 0, 1, 0);
-            GXSetTevAlphaIn(1, 7, 7, 7, 1);
-            GXSetTevColorIn(2, 0xF, 8, 0xC, 0);
-            GXSetTevColorOp(2, 0, 0, 0, 1, 0);
-            GXSetTevAlphaIn(2, 7, 7, 7, 1);
-            GXSetTevAlphaOp(2, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(GX_TEVSTAGE1, GX_CC_ZERO, GX_CC_TEXC, GX_CC_ONE, GX_CC_CPREV);
+            GXSetTevColorOp(GX_TEVSTAGE1, GX_TEV_SUB, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+            GXSetTevAlphaIn(GX_TEVSTAGE1, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_A0);
+            GXSetTevColorIn(GX_TEVSTAGE2, GX_CC_ZERO, GX_CC_TEXC, GX_CC_ONE, GX_CC_CPREV);
+            GXSetTevColorOp(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+            GXSetTevAlphaIn(GX_TEVSTAGE2, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_A0);
+            GXSetTevAlphaOp(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
         }
         else {
-            GXSetTevColorIn(1, 0xF, 8, 0xC, 0);
-            GXSetTevColorOp(1, 0, 0, 0, 1, 0);
-            GXSetTevAlphaIn(1, 7, 7, 7, 6);
-            GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(GX_TEVSTAGE1, GX_CC_ZERO, GX_CC_TEXC, GX_CC_ONE, GX_CC_CPREV);
+            GXSetTevColorOp(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+            GXSetTevAlphaIn(GX_TEVSTAGE1, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO, GX_CA_KONST);
+            GXSetTevAlphaOp(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
         }
     }
 
     if (bLit) {
         GXSetNumChans(1);
-        GXSetChanCtrl(0, 1, 0, 0, 3, 2, 2);
-        GXSetChanCtrl(2, 0, 0, 0, 2, 2, 2);
-        GXSetChanCtrl(1, 0, 0, 0, 0, 2, 2);
-        GXSetChanCtrl(3, 0, 0, 0, 0, 2, 2);
+        GXSetChanCtrl(GX_COLOR0, GX_TRUE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT0 | GX_LIGHT1, GX_DF_CLAMP, GX_AF_NONE);
+        GXSetChanCtrl(GX_ALPHA0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT1, GX_DF_CLAMP, GX_AF_NONE);
+        GXSetChanCtrl(GX_COLOR1, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
+        GXSetChanCtrl(GX_ALPHA1, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT_NULL, GX_DF_CLAMP, GX_AF_NONE);
     }
     else {
         GXSetNumChans(1);
-        GXSetChanCtrl(0, 1, 0, 0, 4, 2, 2);
-        GXSetChanCtrl(2, 0, 0, 0, 2, 2, 2);
+        GXSetChanCtrl(GX_COLOR0, GX_TRUE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT2, GX_DF_CLAMP, GX_AF_NONE);
+        GXSetChanCtrl(GX_ALPHA0, GX_FALSE, GX_SRC_REG, GX_SRC_REG, GX_LIGHT1, GX_DF_CLAMP, GX_AF_NONE);
     }
-    GXSetCullMode(1);
-    GXSetColorUpdate(1);
-    GXSetAlphaCompare(6, 0x80, 1, 0, 0);
-    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetCullMode(GX_CULL_FRONT);
+    GXSetColorUpdate(GX_TRUE);
+    GXSetAlphaCompare(GX_GEQUAL, 0x80, GX_AOP_OR, GX_NEVER, 0);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
 
     switch (m_eBlendMode) {
-    case 0:
-        GXSetZCompLoc(1);
+    case BLENDMODE_DEFAULT:
+        GXSetZCompLoc(GX_TRUE);
         if (pTexture != TNULL &&
-            (pTexture->GetGXFormat() == 5 || pTexture->GetGXFormat() == 6 || pTexture->GetGXFormat() == 14 ||
-             ((pTexture->GetGXFormat() == 8 || pTexture->GetGXFormat() == 9) &&
-              (pTexture->GetGXTlutFormat() == 2 || pTexture->GetGXTlutFormat() == 0)))) {
-            GXSetZCompLoc(0);
-            GXSetCullMode(0);
-            GXSetAlphaCompare(6, 0x7F, 1, 0, 0);
-            GXSetZMode(1, 3, 1);
-            GXSetBlendMode(1, 4, 5, 0xF);
+            (pTexture->GetGXFormat() == GX_TF_RGB5A3 || pTexture->GetGXFormat() == GX_TF_RGBA8 || pTexture->GetGXFormat() == GX_TF_CMPR ||
+             ((pTexture->GetGXFormat() == GX_TF_C4 || pTexture->GetGXFormat() == GX_TF_C8) &&
+              (pTexture->GetGXTlutFormat() == GX_TL_RGB5A3 || pTexture->GetGXTlutFormat() == GX_TL_IA8)))) {
+            GXSetZCompLoc(GX_FALSE);
+            GXSetCullMode(GX_CULL_NONE);
+            GXSetAlphaCompare(GX_GEQUAL, 0x7F, GX_AOP_OR, GX_NEVER, 0);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+            GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
         }
         else {
-            GXSetZCompLoc(1);
+            GXSetZCompLoc(GX_TRUE);
         }
         break;
     case 9:
-        GXSetZCompLoc(0);
-        GXSetCullMode(1);
-        GXSetAlphaCompare(6, 0x80, 1, 0, 0);
-        GXSetZMode(1, 3, 1);
-        GXSetBlendMode(0, 4, 5, 0xF);
-        GXSetColorUpdate(0);
+        GXSetZCompLoc(GX_FALSE);
+        GXSetCullMode(GX_CULL_FRONT);
+        GXSetAlphaCompare(GX_GEQUAL, 0x80, GX_AOP_OR, GX_NEVER, 0);
+        GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+        GXSetBlendMode(GX_BM_NONE, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
+        GXSetColorUpdate(GX_FALSE);
         // fall through
-    case 5:
+    case BLENDMODE_ADDITIVE:
     case 7:
-        GXSetZCompLoc(0);
-        GXSetAlphaCompare(6, 1, 1, 0, 0);
-        GXSetBlendMode(1, 4, 1, 0xF);
+        GXSetZCompLoc(GX_FALSE);
+        GXSetAlphaCompare(GX_GEQUAL, 1, GX_AOP_OR, GX_NEVER, 0);
+        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_SET);
         break;
-    case 1:
+    case BLENDMODE_TRANSLUCENT:
     case 2:
-        GXSetZCompLoc(0);
-        GXSetCullMode(0);
-        GXSetAlphaCompare(6, 0, 1, 0, 0);
-        GXSetZMode(1, 3, 0);
-        GXSetBlendMode(1, 4, 5, 0xF);
+        GXSetZCompLoc(GX_FALSE);
+        GXSetCullMode(GX_CULL_NONE);
+        GXSetAlphaCompare(GX_GEQUAL, 0, GX_AOP_OR, GX_NEVER, 0);
+        GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
+        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
         break;
     case 3:
-        GXSetZCompLoc(0);
-        GXSetAlphaCompare(6, 1, 1, 0, 0);
-        GXSetZMode(1, 3, 1);
-        GXSetCullMode(0);
-        GXSetBlendMode(1, 4, 5, 0xF);
-        GXSetTevAlphaIn(0, 7, 4, 1, 7);
-        GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+        GXSetZCompLoc(GX_FALSE);
+        GXSetAlphaCompare(GX_GEQUAL, 1, GX_AOP_OR, GX_NEVER, 0);
+        GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+        GXSetCullMode(GX_CULL_NONE);
+        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
+        GXSetTevAlphaIn(GX_TEVSTAGE0, GX_CA_ZERO, GX_CA_TEXA, GX_CA_A0, GX_CA_ZERO);
+        GXSetTevAlphaOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
         break;
     case 4:
     case 6:
     case 8:
-        GXSetZCompLoc(0);
-        GXSetAlphaCompare(6, 1, 1, 0, 0);
-        GXSetZMode(1, 3, 0);
+        GXSetZCompLoc(GX_FALSE);
+        GXSetAlphaCompare(GX_GEQUAL, 1, GX_AOP_OR, GX_NEVER, 0);
+        GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
         break;
     default:
-        GXSetZCompLoc(0);
-        GXSetZMode(1, 3, 1);
-        GXSetAlphaCompare(6, 0x80, 1, 0, 0);
+        GXSetZCompLoc(GX_FALSE);
+        GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+        GXSetAlphaCompare(GX_GEQUAL, 0x80, GX_AOP_OR, GX_NEVER, 0);
         break;
     }
     if (m_iUnk5C == 3)
-        GXSetCullMode(1);
+        GXSetCullMode(GX_CULL_FRONT);
 }
 
 void ASkinMaterialHAL::PostRender()
 {
-    GXSetZMode(1, 3, 1);
-    GXSetBlendMode(1, 4, 5, 0xF);
-    GXSetAlphaCompare(6, 0xA, 1, 0, 0);
-    GXSetColorUpdate(1);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
+    GXSetAlphaCompare(GX_GEQUAL, 0xA, GX_AOP_OR, GX_NEVER, 0);
+    GXSetColorUpdate(GX_TRUE);
 }
 
 void ASkinSubMesh::Render()
@@ -417,9 +417,9 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
         if (!(pMaterial->m_Flags & 8))
             bAlpha = TFALSE;
         if (bAlpha)
-            GXSetDstAlpha(1, pPacket->m_ucAlpha);
+            GXSetDstAlpha(GX_TRUE, pPacket->m_ucAlpha);
         else
-            GXSetDstAlpha(1, 0);
+            GXSetDstAlpha(GX_TRUE, 0);
     }
 
     {
@@ -428,7 +428,7 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
         GXLightObj oLight2;
 
         GXColor oColour = { 0xFF, 0xFF, 0xFF, pPacket->m_ucAlpha };
-        GXSetTevColor(1, oColour);
+        GXSetTevColor(GX_TEVREG0, oColour);
 
         const TVector3 &rAmbient = pPacket->m_oAmbientColour;
         GXColor oAmbient = { (TUINT8)(rAmbient.x * 255.0f), (TUINT8)(rAmbient.y * 255.0f),
@@ -449,42 +449,42 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
             GXInitLightColor(&oLight1, s_oLight1Colour);
             GXInitLightPos(&oLight1, vDir.x, vDir.y, vDir.z);
             GXInitLightPos(&oLight0, 0.0f, 0.0f, s_fLightDistance);
-            GXLoadLightObjImm(&oLight0, 1);
-            GXLoadLightObjImm(&oLight1, 2);
+            GXLoadLightObjImm(&oLight0, GX_LIGHT0);
+            GXLoadLightObjImm(&oLight1, GX_LIGHT1);
             GXColor oBlack = { 0, 0, 0, pPacket->m_ucAlpha };
-            GXSetChanAmbColor(0, oBlack);
-            GXSetChanAmbColor(2, oColour);
-            GXSetChanAmbColor(1, oBlack);
-            GXSetChanAmbColor(3, oColour);
+            GXSetChanAmbColor(GX_COLOR0, oBlack);
+            GXSetChanAmbColor(GX_ALPHA0, oColour);
+            GXSetChanAmbColor(GX_COLOR1, oBlack);
+            GXSetChanAmbColor(GX_ALPHA1, oColour);
         } else {
             GXInitLightColor(&oLight2, oLightColour);
             GXInitLightPos(&oLight2, vDir.x, vDir.y, vDir.z);
-            GXLoadLightObjImm(&oLight2, 4);
-            GXSetChanAmbColor(0, oAmbient);
-            GXSetChanAmbColor(2, oColour);
-            GXSetChanAmbColor(1, oAmbient);
-            GXSetChanAmbColor(3, oColour);
+            GXLoadLightObjImm(&oLight2, GX_LIGHT2);
+            GXSetChanAmbColor(GX_COLOR0, oAmbient);
+            GXSetChanAmbColor(GX_ALPHA0, oColour);
+            GXSetChanAmbColor(GX_COLOR1, oAmbient);
+            GXSetChanAmbColor(GX_ALPHA1, oColour);
         }
 
-        GXSetChanMatColor(4, oColour);
-        GXSetChanMatColor(5, oColour);
-        GXSetTevColor(1, oColour);
+        GXSetChanMatColor(GX_COLOR0A0, oColour);
+        GXSetChanMatColor(GX_COLOR1A1, oColour);
+        GXSetTevColor(GX_TEVREG0, oColour);
     }
     GXClearVtxDesc();
 
     ASkinMeshData *pTex = pMesh->m_pMeshData;
-    GXSetVtxDesc(0, 1);
-    GXSetVtxDesc(9, pTex->m_bPositionStride);
-    GXSetVtxDesc(0xA, pTex->m_bNormalStride);
-    GXSetVtxDesc(0xD, pTex->m_bUVStride);
+    GXSetVtxDesc(GX_VA_PNMTXIDX, GX_DIRECT);
+    GXSetVtxDesc(GX_VA_POS, pTex->m_bPositionStride);
+    GXSetVtxDesc(GX_VA_NRM, pTex->m_bNormalStride);
+    GXSetVtxDesc(GX_VA_TEX0, pTex->m_bUVStride);
 
     ASkinMeshData *pData = pMesh->m_pMeshData;
-    GXSetVtxAttrFmt(0, 9, 1, 3, pData->m_bPositionFraction);
-    GXSetVtxAttrFmt(0, 0xA, 0, 1, 6);
-    GXSetVtxAttrFmt(0, 0xD, 1, 3, 8);
-    GXSetArray(9, pData->m_iPositions, 6);
-    GXSetArray(0xA, pData->m_iNormals, 3);
-    GXSetArray(0xD, pData->m_iUVs, 4);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_S16, pData->m_bPositionFraction);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_NRM, GX_NRM_XYZ, GX_S8, 6);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_S16, 8);
+    GXSetArray(GX_VA_POS, pData->m_iPositions, 6);
+    GXSetArray(GX_VA_NRM, pData->m_iNormals, 3);
+    GXSetArray(GX_VA_TEX0, pData->m_iUVs, 4);
 
     const TMatrix44 &rModelView = pPacket->m_oModelViewMatrix;
     TSkeletonInstance *pSkeleton = (TSkeletonInstance *)pPacket->m_uiSkeletonInstance;

@@ -61,7 +61,7 @@ void AGUIBackdrop::SetTexture(const TCHAR *a_szName)
             m_apPictures[iTile]->SetAttachment(0, 0);
             ASpriteMaterial *pMaterial =
                 (ASpriteMaterial *)g_pT2GUI->GetRenderer()->CreateMaterialFromName(strName.m_pBuffer);
-            pMaterial->SetBlendMode(6);
+            pMaterial->SetBlendMode(ASpriteMaterial::BLENDMODE_OPAQUE);
             m_apPictures[iTile]->m_pMaterial = pMaterial;
             TFLOAT fV = 1.0f;
             TVector2 *pUVs = (TVector2 *)m_apPictures[iTile]->m_pUVs;

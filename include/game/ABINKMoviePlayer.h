@@ -8,15 +8,57 @@ class TViewport;
 class TTextureResourceHAL;
 class ASpriteMaterial;
 
-// The parts of RAD's BINK structure that the player reads.
+// RAD's Bink movie, with the names of Bink 1.5k's bink.h (in OpenJPOG), up to
+// the last member that is known. This game's library has the same layout.
 struct BINK {
-    TUINT32 Width;               // 0x0
-    TUINT32 Height;              // 0x4
-    TUINT32 Frames;              // 0x8
-    TUINT8 m_aUnkC[0xF0 - 0xC];  // 0xC
-    TINT NumTracks;              // 0xF0
-    TUINT8 m_aUnkF4[0x25C - 0xF4]; // 0xF4
-    TUINT32 *TrackIDs;           // 0x25C
+    struct Rect {
+        TINT32 Left, Top, Width, Height;
+    };
+
+    TUINT32 Width;            // 0x0
+    TUINT32 Height;           // 0x4
+    TUINT32 Frames;           // 0x8
+    TUINT32 FrameNum;         // 0xC: the one to show, from 1
+    TUINT32 LastFrameNum;     // 0x10
+    TUINT32 FrameRate;        // 0x14: divided by the next one
+    TUINT32 FrameRateDiv;     // 0x18
+    TUINT32 ReadError;        // 0x1C
+    TUINT32 OpenFlags;        // 0x20
+    TUINT32 BinkType;         // 0x24
+    TUINT32 Size;             // 0x28: of the file
+    TUINT32 FrameSize;        // 0x2C
+    TUINT32 SndSize;          // 0x30
+    Rect FrameRects[8];       // 0x34: what changed in the frame
+    TINT32 NumRects;          // 0xB4
+    TUINT32 PlaneNum;         // 0xB8: which of the two planes is shown
+    void *YPlane[2];          // 0xBC
+    void *APlane[2];          // 0xC4
+    TUINT32 YWidth;           // 0xCC
+    TUINT32 YHeight;          // 0xD0
+    TUINT32 UVWidth;          // 0xD4
+    TUINT32 UVHeight;         // 0xD8
+    void *MaskPlane;          // 0xDC
+    TUINT32 MaskPitch;        // 0xE0
+    TUINT32 MaskLength;       // 0xE4
+    TUINT32 LargestFrameSize; // 0xE8
+    TUINT32 InternalFrames;   // 0xEC
+    TINT32 NumTracks;         // 0xF0
+    TUINT32 Highest1SecRate;  // 0xF4
+    TUINT32 Highest1SecFrame; // 0xF8
+    TINT32 Paused;            // 0xFC
+    TUINT32 BackgroundThread; // 0x100
+    void *compframe;          // 0x104
+    void *preloadptr;         // 0x108
+    TUINT32 *frameoffsets;    // 0x10C
+    TUINT8 bio[0x13C];        // 0x110: what reads the file (a BINKIO)
+    TUINT8 *ioptr;            // 0x24C
+    TUINT32 iosize;           // 0x250
+    TUINT32 decompwidth;      // 0x254
+    TUINT32 decompheight;     // 0x258
+    TINT32 *trackindexes;     // 0x25C: which track each of the playing ones is
+    TUINT32 *tracksizes;      // 0x260
+    TUINT32 *tracktypes;      // 0x264
+    TINT32 *trackIDs;         // 0x268
 };
 typedef BINK *HBINK;
 

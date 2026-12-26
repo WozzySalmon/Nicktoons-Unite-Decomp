@@ -81,7 +81,7 @@ void TViewport::BeginSKU()
         TUINT8 r, g, b, a;
         GetBackgroundColor(r, g, b, a);
         GXColor oColour = { r, g, b };
-        GXSetCopyClear(oColour, 0xFFFFFF);
+        GXSetCopyClear(oColour, GX_MAX_Z24);
         g_iClearScreen = 0;
         return;
     }
@@ -92,32 +92,32 @@ void TViewport::BeginSKU()
     TFLOAT afSavedProjection[8];
     TGXMatrix oIdentity;
 
-    GXSetCullMode(0);
+    GXSetCullMode(GX_CULL_NONE);
     GXSetColorUpdate((TUINT8)m_bAllowBackgroundClear);
-    GXSetZMode(1, 7, (TUINT8)m_aUnk10);
-    GXSetAlphaCompare(7, 0x80, 1, 0, 0);
-    GXSetChanCtrl(0, 0, 0, 1, 1, 0, 2);
-    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
+    GXSetZMode(GX_TRUE, GX_ALWAYS, (TUINT8)m_aUnk10);
+    GXSetAlphaCompare(GX_ALWAYS, 0x80, GX_AOP_OR, GX_NEVER, 0);
+    GXSetChanCtrl(GX_COLOR0, GX_FALSE, GX_SRC_REG, GX_SRC_VTX, GX_LIGHT0, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanCtrl(GX_ALPHA0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     GXSetViewport(fX, fY, fWidth, fHeight, 0.0f, 1.0f);
     C_MTXOrtho(&oProjection, 0.0f, fHeight, 0.0f, fWidth, 0.0f, -16777215.0f);
     GXGetProjectionv(afSavedProjection);
-    GXSetProjection(&oProjection, 1);
+    GXSetProjection(&oProjection, GX_ORTHOGRAPHIC);
     PSMTXIdentity(&oIdentity);
-    GXLoadNrmMtxImm(&oIdentity, 0);
-    GXLoadPosMtxImm(&oIdentity, 0);
-    GXSetVtxAttrFmt(1, 9, 1, 4, 0);
-    GXSetVtxAttrFmt(1, 0xB, 1, 5, 0);
+    GXLoadNrmMtxImm(&oIdentity, GX_PNMTX0);
+    GXLoadPosMtxImm(&oIdentity, GX_PNMTX0);
+    GXSetVtxAttrFmt(GX_VTXFMT1, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxAttrFmt(GX_VTXFMT1, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
     GXSetNumTexGens(1);
-    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
     GXSetNumChans(1);
     GXSetNumTevStages(1);
-    GXSetTevOp(0, 4);
-    GXSetTevOrder(0, 0, 0, 4);
-    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
     GXClearVtxDesc();
-    GXSetVtxDesc(9, 1);
-    GXSetVtxDesc(0xB, 1);
-    GXBegin(0x80, 1, 4);
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXBegin(GX_QUADS, GX_VTXFMT1, 4);
 
     TUINT32 uiColour = (r << 24) | (g << 16) | (b << 8);
     GXPosition3f32(0.0f, 0.0f, g_fClearDepth);
@@ -130,8 +130,8 @@ void TViewport::BeginSKU()
     GXColor1u32(uiColour);
 
     GXSetProjectionv(afSavedProjection);
-    GXSetZMode(1, 3, 1);
-    GXSetColorUpdate(1);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXSetColorUpdate(GX_TRUE);
     GXSetViewport(fX, fY, fWidth, fHeight, GetMinZ(), GetMaxZ());
     m_pRenderCtx->Update();
 }

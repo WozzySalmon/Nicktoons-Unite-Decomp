@@ -5,6 +5,7 @@
 // only get the types; their declarations of the functions are in dolphin/gx.h.
 
 #include "dolphin/types.h"
+#include "dolphin/gxenum.h"
 
 typedef f32 Mtx[3][4];
 typedef f32 Mtx44[4][4];
@@ -47,45 +48,6 @@ typedef union {
 asm(".set GXWGFifo, 0xCC008000");
 extern volatile PPCWGPipe GXWGFifo[];
 
-#define GX_TRUE 1
-#define GX_FALSE 0
-#define GX_MAX_Z24 0x00FFFFFF
-#define GX_LEQUAL 3
-#define GX_ALWAYS 7
-#define GX_ORTHOGRAPHIC 1
-#define GX_PNMTX0 0
-#define GX_TEXMTX0 30
-#define GX_IDENTITY 60
-#define GX_PTIDENTITY 125
-#define GX_MTX2x4 1
-#define GX_TEVSTAGE0 0
-#define GX_REPLACE 3
-#define GX_TEXCOORD0 0
-#define GX_TEXMAP0 0
-#define GX_COLOR_NULL 0xFF
-#define GX_BM_BLEND 1
-#define GX_BL_ZERO 0
-#define GX_BL_ONE 1
-#define GX_LO_CLEAR 0
-#define GX_LO_AND 1
-#define GX_CULL_NONE 0
-#define GX_PF_RGBA6_Z24 1
-#define GX_PF_RGB565_Z16 2
-#define GX_ZC_LINEAR 0
-#define GX_GM_1_0 0
-#define GX_VTXFMT0 0
-#define GX_VA_POS 9
-#define GX_VA_TEX0 13
-#define GX_DIRECT 1
-#define GX_POS_XYZ 1
-#define GX_TEX_ST 1
-#define GX_S16 3
-#define GX_QUADS 0x80
-#define GX_CLAMP 0
-#define GX_LINEAR 1
-#define GX_ANISO_1 0
-#define GX_TG_MTX2x4 1
-#define GX_TG_TEX0 4
 
 #define VI_NTSC 0
 #define VI_PAL 1

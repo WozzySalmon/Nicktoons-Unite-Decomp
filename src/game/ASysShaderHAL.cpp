@@ -78,7 +78,7 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
     TGXMatrix oModelView;
 
     MakeGXMatrix(&oModelView, &pPacket->m_oModelViewMatrix);
-    GXLoadPosMtxImm(&oModelView, 0);
+    GXLoadPosMtxImm(&oModelView, GX_PNMTX0);
 
     TVertexPoolResourceInterface *pVertexPool = pMesh->GetVertexPool();
     TIndexPoolResourceInterface *pIndexPool = pMesh->GetIndexPool();
@@ -87,10 +87,10 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
     TUINT8 *pStream0 = pVertex->GetStreamData(0);
     TUINT8 *pStream1 = pVertex->GetStreamData(1);
     TUINT8 *pStream2 = pVertex->GetStreamData(2);
-    GXSetArray(9, pStream0, 0xC);
-    GXSetArray(0xB, pStream1, 4);
-    GXSetArray(0xD, pStream2, 8);
-    GXBegin(0x98, 0, pIndexPool->m_uiNumIndices);
+    GXSetArray(GX_VA_POS, pStream0, 0xC);
+    GXSetArray(GX_VA_CLR0, pStream1, 4);
+    GXSetArray(GX_VA_TEX0, pStream2, 8);
+    GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, pIndexPool->m_uiNumIndices);
 
     // The index buffer is sent three halfwords at a time.
     TUINT16 (*pIndices)[3] = (TUINT16 (*)[3])((TIndexPoolResource *)pIndexPool)->GetIndexData();
@@ -110,27 +110,27 @@ void ASysShaderHAL::Flush()
     m_oOrderTable2.Render();
     m_oOrderTable0.Render();
     m_oOrderTable1.Render();
-    GXSetZCompLoc(1);
+    GXSetZCompLoc(GX_TRUE);
 }
 
 void ASysShaderHAL::StartFlush()
 {
     ms_uiState = 1;
-    GXSetColorUpdate(1);
-    GXSetDstAlpha(1, 0);
-    GXSetCullMode(0);
+    GXSetColorUpdate(GX_TRUE);
+    GXSetDstAlpha(GX_TRUE, 0);
+    GXSetCullMode(GX_CULL_NONE);
     GXClearVtxDesc();
-    GXSetVtxDesc(9, 3);
-    GXSetVtxDesc(0xB, 3);
-    GXSetVtxDesc(0xD, 3);
-    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
-    GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
+    GXSetVtxDesc(GX_VA_POS, GX_INDEX16);
+    GXSetVtxDesc(GX_VA_CLR0, GX_INDEX16);
+    GXSetVtxDesc(GX_VA_TEX0, GX_INDEX16);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
 
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
-    GXSetBlendMode(1, 4, 5, 0xF);
-    GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
-    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
+    GXSetChanCtrl(GX_COLOR0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanCtrl(GX_ALPHA0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
 
     TFLOAT fOne = 1.0f;
     TVector4 oFogColour = pContext->m_FogColor;
@@ -140,19 +140,19 @@ void ASysShaderHAL::StartFlush()
     GXColor oColour = { (TUINT8)(oFogColour.x * 255.0f), (TUINT8)(oFogColour.y * 255.0f),
                         (TUINT8)(oFogColour.z * 255.0f), 0xFF };
 
-    GXSetFog(4, fStart, fEnd, fOne, fFar, oColour);
-    GXSetFogRangeAdj(0, 0, 0);
+    GXSetFog(GX_FOG_PERSP_EXP, fStart, fEnd, fOne, fFar, oColour);
+    GXSetFogRangeAdj(GX_FALSE, 0, TNULL);
 }
 
 void ASysShaderHAL::EndFlush()
 {
     GXColor oColour = { 0, 0, 0, 0 };
 
-    GXSetFog(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
-    GXSetColorUpdate(1);
-    GXSetZCompLoc(1);
-    GXSetZMode(1, 3, 1);
-    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetFog(GX_FOG_NONE, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
+    GXSetColorUpdate(GX_TRUE);
+    GXSetZCompLoc(GX_TRUE);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
 }
 
 ASysMaterialHAL::ASysMaterialHAL()
@@ -177,7 +177,7 @@ void ASysMaterialHAL::SetBlendMode(BLENDMODE a_eBlendMode)
     case 6:
         SetOrderTable(&((ASysShaderHAL *)m_pShader)->m_oOrderTable2);
         break;
-    case 0:
+    case BLENDMODE_DEFAULT:
         SetOrderTable(&((ASysShaderHAL *)m_pShader)->m_oOrderTable0);
         break;
     case 5:
@@ -208,88 +208,88 @@ void ASysMaterialHAL::PreRender()
     TTextureResourceHAL *pTexture = m_pTextures[0];
 
     if (pTexture) {
-        GXSetTevOp(0, 0);
-        GXSetTevOrder(0, 0, 0, 4);
+        GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
         pTexture->Bind(0, 0);
         GXSetNumChans(1);
         GXSetNumTexGens(1);
-        GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+        GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
     } else {
         GXSetNumChans(1);
         GXSetNumTexGens(0);
         GXSetNumTevStages(1);
-        GXSetTevOrder(0, 0xFF, 0xFF, 4);
-        GXSetTevOp(0, 4);
+        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+        GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
     }
 
     switch (m_eBlendMode) {
     case 6:
         if (ASysShaderHAL::ms_uiState != 2) {
-            GXSetZCompLoc(0);
-            GXSetZMode(1, 3, 0);
-            GXSetBlendMode(1, 4, 5, 0xF);
+            GXSetZCompLoc(GX_FALSE);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
+            GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
             ASysShaderHAL::ms_uiState = 2;
         }
         break;
-    case 0:
+    case BLENDMODE_DEFAULT:
         if (pTexture) {
-            if (pTexture->GetGXFormat() == 5 || pTexture->GetGXFormat() == 6 ||
-                (pTexture->GetGXTlutFormat() == 2 &&
-                 (pTexture->GetGXFormat() == 8 || pTexture->GetGXFormat() == 9 || pTexture->GetGXFormat() == 10))) {
+            if (pTexture->GetGXFormat() == GX_TF_RGB5A3 || pTexture->GetGXFormat() == GX_TF_RGBA8 ||
+                (pTexture->GetGXTlutFormat() == GX_TL_RGB5A3 &&
+                 (pTexture->GetGXFormat() == GX_TF_C4 || pTexture->GetGXFormat() == GX_TF_C8 || pTexture->GetGXFormat() == GX_TF_C14X2))) {
                 if (ASysShaderHAL::ms_uiState != 4) {
-                    GXSetZMode(1, 3, 0);
-                    GXSetZCompLoc(0);
-                    GXSetAlphaCompare(6, 0x80, 1, 0, 0);
+                    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
+                    GXSetZCompLoc(GX_FALSE);
+                    GXSetAlphaCompare(GX_GEQUAL, 0x80, GX_AOP_OR, GX_NEVER, 0);
                     ASysShaderHAL::ms_uiState = 4;
                 }
             } else if (ASysShaderHAL::ms_uiState != 0x10) {
-                GXSetZCompLoc(1);
+                GXSetZCompLoc(GX_TRUE);
                 ASysShaderHAL::ms_uiState = 0x10;
             }
         } else if (ASysShaderHAL::ms_uiState != 8) {
-            GXSetZCompLoc(1);
+            GXSetZCompLoc(GX_TRUE);
             ASysShaderHAL::ms_uiState = 8;
         }
         break;
-    case 3:
+    case BLENDMODE_ADDITIVE:
         if (ASysShaderHAL::ms_uiState != 0x20) {
-            GXSetZCompLoc(0);
-            GXSetAlphaCompare(6, 1, 1, 0, 0);
-            GXSetZMode(1, 3, 0);
-            GXSetBlendMode(1, 4, 1, 1);
+            GXSetZCompLoc(GX_FALSE);
+            GXSetAlphaCompare(GX_GEQUAL, 1, GX_AOP_OR, GX_NEVER, 0);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
+            GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_AND);
             ASysShaderHAL::ms_uiState = 0x20;
         }
         break;
-    case 1:
+    case BLENDMODE_TRANSLUCENT:
         if (ASysShaderHAL::ms_uiState != 0x40) {
-            GXSetZCompLoc(0);
-            GXSetAlphaCompare(6, 1, 1, 0, 0);
-            GXSetZMode(1, 3, 0);
-            GXSetBlendMode(1, 4, 5, 0xF);
+            GXSetZCompLoc(GX_FALSE);
+            GXSetAlphaCompare(GX_GEQUAL, 1, GX_AOP_OR, GX_NEVER, 0);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
+            GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
             ASysShaderHAL::ms_uiState = 0x40;
         }
         break;
-    case 2:
+    case BLENDMODE_MODULATE:
         if (ASysShaderHAL::ms_uiState != 0x80) {
-            GXSetZCompLoc(0);
-            GXSetAlphaCompare(6, 1, 1, 0, 0);
-            GXSetZMode(1, 3, 0);
+            GXSetZCompLoc(GX_FALSE);
+            GXSetAlphaCompare(GX_GEQUAL, 1, GX_AOP_OR, GX_NEVER, 0);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
             ASysShaderHAL::ms_uiState = 0x80;
         }
         break;
     case 4:
         if (ASysShaderHAL::ms_uiState != 0x100) {
-            GXSetZCompLoc(0);
-            GXSetAlphaCompare(6, 1, 1, 0, 0);
-            GXSetZMode(1, 3, 0);
+            GXSetZCompLoc(GX_FALSE);
+            GXSetAlphaCompare(GX_GEQUAL, 1, GX_AOP_OR, GX_NEVER, 0);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
             ASysShaderHAL::ms_uiState = 0x100;
         }
         break;
     case 5:
         if (ASysShaderHAL::ms_uiState != 0x200) {
-            GXSetZCompLoc(0);
-            GXSetAlphaCompare(6, 0x80, 1, 0, 0);
-            GXSetZMode(1, 3, 0);
+            GXSetZCompLoc(GX_FALSE);
+            GXSetAlphaCompare(GX_GEQUAL, 0x80, GX_AOP_OR, GX_NEVER, 0);
+            GXSetZMode(GX_TRUE, GX_LEQUAL, GX_FALSE);
             ASysShaderHAL::ms_uiState = 0x200;
         }
         break;

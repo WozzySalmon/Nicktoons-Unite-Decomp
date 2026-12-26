@@ -13,8 +13,14 @@ class ASysMaterial : public TMaterial {
 
 public:
     typedef TINT BLENDMODE;
+    // The names are those of the particle files (AParticleManager::GetBlendMode). 5 and
+    // 6 are used too; what they are for is not known.
     enum {
         BLENDMODE_DEFAULT = 0,
+        BLENDMODE_TRANSLUCENT,
+        BLENDMODE_MODULATE,
+        BLENDMODE_ADDITIVE,
+        BLENDMODE_SUBTRACTIVE
     };
 
     ASysMaterial();

@@ -16,8 +16,11 @@ class ASkinMaterial : public TMaterial {
 
 public:
     typedef TINT BLENDMODE;
+    // Named after how the shader mixes them; the other numbers it knows have no name yet.
     enum {
         BLENDMODE_DEFAULT = 0,
+        BLENDMODE_TRANSLUCENT = 1,
+        BLENDMODE_ADDITIVE = 5
     };
 
     ASkinMaterial();

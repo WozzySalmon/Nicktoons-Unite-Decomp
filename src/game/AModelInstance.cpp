@@ -402,7 +402,7 @@ void AModelInstance::SetBlendModeOpaque()
                 pMaterial->IsA(&ANTWorldMaterial::ms_oClass)) {
                 ((AWorldMaterial *)pMaterial)->SetBlendMode(0);
             } else if (pMaterial->IsA(&AFXMaterial::ms_oClass)) {
-                ((AFXMaterial *)pMaterial)->SetBlendMode(0);
+                ((AFXMaterial *)pMaterial)->SetBlendMode(AFXMaterial::BLENDMODE_DEFAULT);
             }
         }
     }
@@ -416,13 +416,13 @@ void AModelInstance::SetBlendModeAlpha()
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
             if (pMaterial->IsA(&ASkinMaterial::ms_oClass))
-                ((ASkinMaterial *)pMaterial)->SetBlendMode(1);
+                ((ASkinMaterial *)pMaterial)->SetBlendMode(ASkinMaterial::BLENDMODE_TRANSLUCENT);
             else if (pMaterial->IsA(&AWorldMaterial::ms_oClass))
                 ((AWorldMaterial *)pMaterial)->SetBlendMode(2);
             else if (pMaterial->IsA(&ANTWorldMaterial::ms_oClass))
                 ((ANTWorldMaterial *)pMaterial)->SetBlendMode(1);
             else if (pMaterial->IsA(&AFXMaterial::ms_oClass))
-                ((AFXMaterial *)pMaterial)->SetBlendMode(1);
+                ((AFXMaterial *)pMaterial)->SetBlendMode(AFXMaterial::BLENDMODE_TRANSLUCENT);
         }
     }
 }
@@ -488,13 +488,13 @@ void AModelInstance::SetBlendModeByClass()
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
             if (pMaterial->IsA(&ASkinMaterial::ms_oClass))
-                ((ASkinMaterial *)pMaterial)->SetBlendMode(5);
+                ((ASkinMaterial *)pMaterial)->SetBlendMode(ASkinMaterial::BLENDMODE_ADDITIVE);
             else if (pMaterial->IsA(&AWorldMaterial::ms_oClass))
                 ((AWorldMaterial *)pMaterial)->SetBlendMode(4);
             else if (pMaterial->IsA(&ANTWorldMaterial::ms_oClass))
                 ((ANTWorldMaterial *)pMaterial)->SetBlendMode(3);
             else if (pMaterial->IsA(&AFXMaterial::ms_oClass))
-                ((AFXMaterial *)pMaterial)->SetBlendMode(4);
+                ((AFXMaterial *)pMaterial)->SetBlendMode(AFXMaterial::BLENDMODE_ADDITIVE);
         }
     }
 }

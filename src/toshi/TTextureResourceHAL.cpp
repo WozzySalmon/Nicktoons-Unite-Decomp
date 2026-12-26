@@ -37,56 +37,56 @@ void TTextureResourceHAL::DestroySelf()
         Destruct(3);
 }
 
-void TTextureResourceHAL::SetWrap(TUINT a_ui0, TUINT a_ui1)
+void TTextureResourceHAL::SetWrap(TUINT a_uiWrapS, TUINT a_uiWrapT)
 {
-    m_uiWrapS = a_ui0;
-    m_uiWrapT = a_ui1;
+    m_uiWrapS = a_uiWrapS;
+    m_uiWrapT = a_uiWrapT;
     UpdateTexObj();
 }
 
-void TTextureResourceHAL::SetFilter(TUINT a_ui0, TUINT a_ui1)
+void TTextureResourceHAL::SetFilter(TUINT a_uiMagFilter, TUINT a_uiMinFilter)
 {
-    m_uiMagFilter = a_ui0;
-    m_uiMinFilter = a_ui1;
+    m_uiMagFilter = a_uiMagFilter;
+    m_uiMinFilter = a_uiMinFilter;
     UpdateTexObj();
 }
 
-TTextureResourceHAL::TTextureResourceHAL(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4, TUINT a_ui5,
+TTextureResourceHAL::TTextureResourceHAL(TUINT a_uiFormat, TUINT a_uiPaletteFormat, TUINT a_uiWidth, TUINT a_uiHeight, TUINT a_uiFlags, TUINT a_uiNumMipLevels,
                             void *a_pData, void *a_pPalette, void *a_pPalette2)
 {
-    TUINT32 uiFlags = a_ui4;
-    m_iPaletteFormat = a_ui1;
+    TUINT32 uiFlags = a_uiFlags;
+    m_iPaletteFormat = a_uiPaletteFormat;
     m_pData = TNULL;
-    m_uiTlutName = 0;
+    m_uiTlutName = GX_TLUT0;
     m_pPalette = TNULL;
     m_pPalette2 = TNULL;
     m_uiNumPaletteEntries = 0;
-    m_iTexelFormat = a_ui0;
-    m_uiMaxAnisotropy = 0;
-    m_uiWrapS = 1;
-    m_uiWrapT = 1;
-    if ((TUINT)(a_ui0 - 8) <= 2U)
+    m_iTexelFormat = a_uiFormat;
+    m_uiMaxAnisotropy = GX_ANISO_1;
+    m_uiWrapS = GX_REPEAT;
+    m_uiWrapT = GX_REPEAT;
+    if ((TUINT)(a_uiFormat - GX_TF_C4) <= GX_TF_C14X2 - GX_TF_C4)
         uiFlags |= 0x20000000;
-    if (a_ui5 != 0)
+    if (a_uiNumMipLevels != 0)
         uiFlags |= 0x10000000;
     m_uiFlags = uiFlags | 0x80000000;
-    m_uiWidth = (TUINT16)a_ui2;
-    m_uiHeight = (TUINT16)a_ui3;
-    m_uiNumMipLevels = a_ui5;
-    m_uiMagFilter = 1;
-    m_uiMinFilter = a_ui5 != 0 ? 3 : 1;
+    m_uiWidth = (TUINT16)a_uiWidth;
+    m_uiHeight = (TUINT16)a_uiHeight;
+    m_uiNumMipLevels = a_uiNumMipLevels;
+    m_uiMagFilter = GX_LINEAR;
+    m_uiMinFilter = a_uiNumMipLevels != 0 ? GX_LIN_MIP_NEAR : GX_LINEAR;
     m_fMinLOD = 0.0f;
-    m_fMaxLOD = (TFLOAT)(a_ui5 + 1);
+    m_fMaxLOD = (TFLOAT)(a_uiNumMipLevels + 1);
     m_fLODBias = 0.0f;
 
-    TUINT uiBytes = GetBitsPerTexel(a_ui0);
-    TUINT uiW = a_ui2, uiH = a_ui3;
+    TUINT uiBytes = GetBitsPerTexel(a_uiFormat);
+    TUINT uiW = a_uiWidth, uiH = a_uiHeight;
     RoundToBlocks(&uiW, &uiH, uiBytes);
     TUINT uiSize = (uiW * uiH * uiBytes) >> 3;
     {
         TUINT16 uiMipW = m_uiWidth;
         TUINT16 uiMipH = m_uiHeight;
-        for (TUINT i = 0; i < a_ui5; i++) {
+        for (TUINT i = 0; i < a_uiNumMipLevels; i++) {
             uiMipW >>= 1;
             uiMipH >>= 1;
             uiW = uiMipW;
@@ -105,9 +105,9 @@ TTextureResourceHAL::TTextureResourceHAL(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, 
             m_pPalette = a_pPalette;
             m_pPalette2 = a_pPalette2;
             switch ((TINT)m_iTexelFormat) {
-                case 8: m_uiNumPaletteEntries = 0x10; break;
-                case 9: m_uiNumPaletteEntries = 0x100; break;
-                case 10: m_uiNumPaletteEntries = 0x4000; break;
+                case GX_TF_C4: m_uiNumPaletteEntries = 0x10; break;
+                case GX_TF_C8: m_uiNumPaletteEntries = 0x100; break;
+                case GX_TF_C14X2: m_uiNumPaletteEntries = 0x4000; break;
             }
         }
         if (m_uiFlags & 4)
@@ -124,10 +124,10 @@ void TTextureResourceHAL::UpdateTexObj()
         GXInitTexObj(&m_oTexObj, m_pData, m_uiWidth, m_uiHeight, m_iTexelFormat, m_uiWrapS, m_uiWrapT,
                     (uiFlags >> 28) & 1);
     } else if (uiFlags & 0x10) {
-        GXInitTlutObj(&m_oTlutObj, m_pPalette, 0, m_uiNumPaletteEntries);
-        GXInitTlutObj(&m_oTlutObj2, m_pPalette2, 0, m_uiNumPaletteEntries);
-        GXInitTexObjCI(&m_oTexObj, m_pData, m_uiWidth, m_uiHeight, 9, m_uiWrapS, m_uiWrapT, 0, 0);
-        GXInitTexObjCI(&m_oTexObj2, m_pData, m_uiWidth, m_uiHeight, 9, m_uiWrapS, m_uiWrapT, 0, 1);
+        GXInitTlutObj(&m_oTlutObj, m_pPalette, GX_TL_IA8, m_uiNumPaletteEntries);
+        GXInitTlutObj(&m_oTlutObj2, m_pPalette2, GX_TL_IA8, m_uiNumPaletteEntries);
+        GXInitTexObjCI(&m_oTexObj, m_pData, m_uiWidth, m_uiHeight, GX_TF_C8, m_uiWrapS, m_uiWrapT, GX_FALSE, GX_TLUT0);
+        GXInitTexObjCI(&m_oTexObj2, m_pData, m_uiWidth, m_uiHeight, GX_TF_C8, m_uiWrapS, m_uiWrapT, GX_FALSE, GX_TLUT1);
     } else {
         GXInitTexObjCI(&m_oTexObj, m_pData, m_uiWidth, m_uiHeight, m_iTexelFormat, m_uiWrapS, m_uiWrapT,
                     (uiFlags >> 28) & 1, m_uiTlutName);
@@ -141,10 +141,10 @@ void TTextureResourceHAL::UpdateTexObj()
 TUINT TTextureResourceHAL::GetBitsPerTexel(TINT a_uiFormat) const
 {
     switch (a_uiFormat) {
-        case 0: case 8: case 14: return 4;
-        case 1: case 2: case 9: case 17: return 8;
-        case 3: case 4: case 5: case 10: case 19: return 16;
-        case 6: case 22: return 32;
+        case GX_TF_I4: case GX_TF_C4: case GX_TF_CMPR: return 4;
+        case GX_TF_I8: case GX_TF_IA4: case GX_TF_C8: case GX_TF_Z8: return 8;
+        case GX_TF_IA8: case GX_TF_RGB565: case GX_TF_RGB5A3: case GX_TF_C14X2: case GX_TF_Z16: return 16;
+        case GX_TF_RGBA8: case GX_TF_Z24X8: return 32;
         default: return 0;
     }
 }
@@ -171,20 +171,20 @@ void TTextureResourceHAL::RoundToBlocks(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType
 void TTextureResourceHAL::Bind(TINT a_iMap, TINT a_ui0)
 {
     GXSetNumTevStages(1);
-    GXSetTevSwapMode(0, 0, 0);
-    GXSetTevSwapMode(1, 0, 0);
+    GXSetTevSwapMode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    GXSetTevSwapMode(GX_TEVSTAGE1, GX_TEV_SWAP0, GX_TEV_SWAP0);
     TUINT32 uiFlags = m_uiFlags;
     if (uiFlags & 0x20000000) {
         if (uiFlags & 0x10) {
             GXLoadTlut(&m_oTlutObj, m_uiTlutName);
-            GXLoadTlut(&m_oTlutObj2, 1);
+            GXLoadTlut(&m_oTlutObj2, GX_TLUT1);
         } else {
             GXLoadTlut(&m_oTlutObj, m_uiTlutName);
         }
     }
     if (m_uiFlags & 0x10) {
         GXLoadTexObj(&m_oTexObj, a_iMap);
-        GXLoadTexObj(&m_oTexObj2, 1);
+        GXLoadTexObj(&m_oTexObj2, GX_TEXMAP1);
         SetUpTwoTextureStages(a_ui0);
         return;
     }
@@ -196,27 +196,27 @@ void TTextureResourceHAL::SetUpTwoTextureStages(TUINT a_ui0)
     GXColor aColor0 = {0xFF, 0xFF, 0, 0};
     GXColor aColor1 = {0, 0, 0xFF, 0xFF};
     GXSetNumTevStages(2);
-    GXSetTevSwapModeTable(1, 0, 3, 3, 3);
-    GXSetTevSwapModeTable(2, 2, 2, 2, 3);
-    GXSetTevSwapMode(0, 0, 1);
-    GXSetTevSwapMode(1, 0, 2);
-    GXSetTevColor(3, aColor0);
-    GXSetTevColor(2, aColor1);
-    GXSetTevColorIn(0, 0xF, 8, 6, 0xF);
-    GXSetTevColorOp(0, 0, 0, 0, 0, 0);
-    GXSetTevOrder(0, 0, 0, 4);
-    GXSetTevColorIn(1, 0xF, 8, 4, 0);
-    GXSetTevColorOp(1, 0, 0, 0, 1, 0);
-    GXSetTevAlphaIn(1, 7, 6, 4, 7);
-    GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
-    GXSetTevOrder(1, 0, 1, 4);
+    GXSetTevSwapModeTable(GX_TEV_SWAP1, GX_CH_RED, GX_CH_ALPHA, GX_CH_ALPHA, GX_CH_ALPHA);
+    GXSetTevSwapModeTable(GX_TEV_SWAP2, GX_CH_BLUE, GX_CH_BLUE, GX_CH_BLUE, GX_CH_ALPHA);
+    GXSetTevSwapMode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP1);
+    GXSetTevSwapMode(GX_TEVSTAGE1, GX_TEV_SWAP0, GX_TEV_SWAP2);
+    GXSetTevColor(GX_TEVREG2, aColor0);
+    GXSetTevColor(GX_TEVREG1, aColor1);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_C2, GX_CC_ZERO);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_FALSE, GX_TEVPREV);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevColorIn(GX_TEVSTAGE1, GX_CC_ZERO, GX_CC_TEXC, GX_CC_C1, GX_CC_CPREV);
+    GXSetTevColorOp(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE1, GX_CA_ZERO, GX_CA_KONST, GX_CA_TEXA, GX_CA_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD0, GX_TEXMAP1, GX_COLOR0A0);
     if (a_ui0 == 0) {
         GXSetNumTevStages(3);
-        GXSetTevColorIn(2, 0xF, 0xA, 0, 0xF);
-        GXSetTevColorOp(2, 0, 0, 0, 1, 0);
-        GXSetTevAlphaIn(2, 7, 5, 0, 7);
-        GXSetTevAlphaOp(2, 0, 0, 0, 1, 0);
-        GXSetTevOrder(2, 0, 0, 4);
+        GXSetTevColorIn(GX_TEVSTAGE2, GX_CC_ZERO, GX_CC_RASC, GX_CC_CPREV, GX_CC_ZERO);
+        GXSetTevColorOp(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+        GXSetTevAlphaIn(GX_TEVSTAGE2, GX_CA_ZERO, GX_CA_RASA, GX_CA_APREV, GX_CA_ZERO);
+        GXSetTevAlphaOp(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+        GXSetTevOrder(GX_TEVSTAGE2, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
     }
 }
 
@@ -273,26 +273,26 @@ void TTextureResourceHAL::GenerateMips()
 void TTextureResourceHAL::TileData()
 {
     switch ((TINT)m_iTexelFormat) {
-        case 0:
-        case 8:
-        case 14:
+        case GX_TF_I4:
+        case GX_TF_C4:
+        case GX_TF_CMPR:
             TileData4();
             break;
-        case 1:
-        case 2:
-        case 9:
-        case 17:
+        case GX_TF_I8:
+        case GX_TF_IA4:
+        case GX_TF_C8:
+        case GX_TF_Z8:
             TileData8();
             break;
-        case 3:
-        case 4:
-        case 5:
-        case 10:
-        case 19:
+        case GX_TF_IA8:
+        case GX_TF_RGB565:
+        case GX_TF_RGB5A3:
+        case GX_TF_C14X2:
+        case GX_TF_Z16:
             TileData16();
             break;
-        case 6:
-        case 22:
+        case GX_TF_RGBA8:
+        case GX_TF_Z24X8:
             TileData32();
             break;
     }
@@ -474,8 +474,8 @@ void TTextureResourceHAL::Unlock()
 TTextureFactoryHAL::TTextureFactoryHAL()
 {
     TTextureFactoryHAL::ms_pSingleton = this;
-    m_pUnk04 = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
-    m_pDefaultTexture = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
+    m_pUnk04 = CreateTexture(GX_TF_RGB565, GX_TL_RGB565, 8, 8, 0, 0, TNULL, TNULL, TNULL);
+    m_pDefaultTexture = CreateTexture(GX_TF_RGB565, GX_TL_RGB565, 8, 8, 0, 0, TNULL, TNULL, TNULL);
     TUINT16 *p0 = (TUINT16 *)m_pUnk04->LockData();
     TUINT16 *p1 = (TUINT16 *)m_pDefaultTexture->LockData();
     TUINT16 uiColor0 = 0xFFFF;
@@ -494,8 +494,8 @@ TTextureFactoryHAL::TTextureFactoryHAL()
     }
     m_pUnk04->Unlock();
     m_pDefaultTexture->Unlock();
-    m_pDefaultTexture->SetFilter(0, 0);
-    m_pUnk04->SetFilter(0, 0);
+    m_pDefaultTexture->SetFilter(GX_NEAR, GX_NEAR);
+    m_pUnk04->SetFilter(GX_NEAR, GX_NEAR);
 }
 
 void TTextureFactoryHAL::Destruct(TINT a_iFlag)
@@ -505,8 +505,8 @@ void TTextureFactoryHAL::Destruct(TINT a_iFlag)
         TFree(this);
 }
 
-TTextureResourceHAL *TTextureFactoryHAL::CreateTexture(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
-                                          TUINT a_ui5, void *a_p6, void *a_p7, void *a_p8)
+TTextureResourceHAL *TTextureFactoryHAL::CreateTexture(TUINT a_uiFormat, TUINT a_uiPaletteFormat, TUINT a_uiWidth, TUINT a_uiHeight, TUINT a_uiFlags,
+                                          TUINT a_uiNumMipLevels, void *a_pData, void *a_pPalette, void *a_pPalette2)
 {
-    return new TTextureResourceHAL(a_ui0, a_ui1, a_ui2, a_ui3, a_ui4, a_ui5, a_p6, a_p7, a_p8);
+    return new TTextureResourceHAL(a_uiFormat, a_uiPaletteFormat, a_uiWidth, a_uiHeight, a_uiFlags, a_uiNumMipLevels, a_pData, a_pPalette, a_pPalette2);
 }

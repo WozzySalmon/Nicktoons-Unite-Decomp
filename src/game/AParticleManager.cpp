@@ -166,19 +166,19 @@ static inline void SetPageSize(TINT a_iSize)
     PageSize::sm_iMask = (1 << PageSize::sm_iShift) - 1;
 }
 
-TINT AParticleManager::GetEffectKind(const TPString8 &a_rName)
+TINT AParticleManager::GetBlendMode(const TPString8 &a_rName)
 {
     if (a_rName == g_strOpaque)
-        return 0;
+        return ASysMaterial::BLENDMODE_DEFAULT;
     if (a_rName == g_strTranslucent)
-        return 1;
+        return ASysMaterial::BLENDMODE_TRANSLUCENT;
     if (a_rName == g_strModulate)
-        return 2;
+        return ASysMaterial::BLENDMODE_MODULATE;
     if (a_rName == g_strAdditive)
-        return 3;
+        return ASysMaterial::BLENDMODE_ADDITIVE;
     if (a_rName == g_strSubtractive)
-        return 4;
-    return 1;
+        return ASysMaterial::BLENDMODE_SUBTRACTIVE;
+    return ASysMaterial::BLENDMODE_TRANSLUCENT;
 }
 
 AParticleManager::AParticleManager() : AParticleManagerSingleton(this)
@@ -499,7 +499,7 @@ TINT AParticleManager::ReadLibrary(PProperties &a_rProperties, TINT a_iUnk)
             pTexture = CreateTextureMaterial(&pMaterial, *strTexture);
             TPString8 strBlendMode(TNULL);
             pMaterialProperties->GetRequiredPropertyValue(strBlendMode, g_strBlendMode);
-            pMaterial->SetBlendMode(GetEffectKind(strBlendMode));
+            pMaterial->SetBlendMode(GetBlendMode(strBlendMode));
             TBOOL bDoubleSided = TFALSE;
             pMaterialProperties->GetRequiredPropertyBool(bDoubleSided, g_strPooledDoubleSided);
             pMaterial->SetFlags(1, bDoubleSided);

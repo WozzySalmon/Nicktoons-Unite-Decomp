@@ -100,7 +100,7 @@ public:
     AParticle *TakeParticle();
     void ReturnParticle(AParticle *a_pParticle);
     // Which kind of effect a type name is (0 to 4, 1 when unknown).
-    TINT GetEffectKind(const TPString8 &a_rName);
+    TINT GetBlendMode(const TPString8 &a_rName);
 
     TNodeList<AParticleMeshNode> m_oUsedMeshes;      // 0x04
     TNodeList<AParticleMeshNode> m_oFreeMeshes;     // 0x14

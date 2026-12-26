@@ -573,7 +573,7 @@ void AApplication::SetInGame(TINT a_iInGame)
 {
     if (a_iInGame == 0) {
         TINT iUnk = a_iInGame;
-        GXSetCopyClear(*(GXColor *)&iUnk, 0xFFFFFF);
+        GXSetCopyClear(*(GXColor *)&iUnk, GX_MAX_Z24);
         GXDrawDone();
         TGFXDoneRender();
     }
