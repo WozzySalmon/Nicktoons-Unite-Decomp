@@ -28,7 +28,6 @@ public:
     TUINT m_uiUnk40;                   // 0x40
     TFLOAT m_fDeltaTime;               // 0x44
     TFLOAT m_fAbsTime;                 // 0x48
-    TUINT8 m_aUnk4C[4];                // 0x4C
     TMatrixStack m_oRenderMatrix;      // 0x50
     TNullSceneResource *m_pViewportRoot; // 0x560
     TCameraObject *m_aCamera[5];       // 0x564

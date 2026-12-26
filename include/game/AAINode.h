@@ -48,7 +48,6 @@ public:
     AAINode *m_pNodeB;   // 0x8
     TUINT8 m_uiFlags;    // 0xC
     TINT8 m_iMoveType;   // 0xD: MOVETYPE (signed: the editor sign-extends it)
-    TUINT8 m_aUnk0E[2];  // 0xE..0xF
     TFLOAT m_fStaleTime; // 0x10: the scheduler's time when it stops being stale
 };
 
@@ -77,14 +76,12 @@ public:
     void SetSegmentID(TUINT8 a_uiSegmentID) { m_uiSegmentID = a_uiSegmentID; }
     void ClearFlag(TUINT16 a_uiFlag) { m_uiFlags &= ~a_uiFlag; }
 
-    TUINT8 m_aUnk04[0xC];          // 0x04..0x0F
     TVector4 m_vPosition;          // 0x10
     T2DynamicVector<AAILink *> m_oLinks; // 0x20..0x37
     TUINT16 m_uiID;                // 0x38
     TUINT8 m_uiSegmentID;          // 0x3A: nodes of different segments aren't connected
     TUINT8 m_aUnk3B;               // 0x3B
     TUINT16 m_uiFlags;             // 0x3C: 0x8 is tested by AAIPathFinder's cache search
-    TUINT8 m_aUnk3E[0x2];          // 0x3E..0x3F
 };
 
 // The 2D (x/z) hash of the network's nodes (OpenToshi's AAINodeHash),

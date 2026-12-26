@@ -32,7 +32,6 @@ public:
     TINT m_iStage;                    // 0x5C: the stage, -1 when stopped
     TFLOAT m_fStageTime;                  // 0x60: the stage's timer
     TINT m_iSound;                    // 0x64: the sound effect, -1 when none
-    TUINT8 m_aUnk68[8];               // 0x68..0x6F
 };
 
 #endif

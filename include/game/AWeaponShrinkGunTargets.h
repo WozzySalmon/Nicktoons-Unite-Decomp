@@ -108,7 +108,6 @@ public:
     TRef<AModelInstance> m_pModel558; // 0x558: the bubble
     AJellyFishHarvesterBottom *m_pBottom; // 0x55C
     TINT m_iSound;             // 0x560: the sound id, -1 when none
-    TUINT8 m_aUnk564[0xC];      // 0x564..0x56F
 };
 
 #endif

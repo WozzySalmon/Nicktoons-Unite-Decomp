@@ -36,7 +36,6 @@ public:
     TRef<AModelInstance> m_aoModels[2];  // 0x0
     ALinearPair m_aoValues[2];          // 0x8
     ANTWorldEntity *m_pOwner;            // 0x30
-    TUINT8 m_aUnk34[0xC];                // 0x34..0x3F
     TVector4 m_vEnd;                   // 0x40
     APulsingTwinEffect m_oEffect;              // 0x50
     TINT m_iPhase;                       // 0x7C

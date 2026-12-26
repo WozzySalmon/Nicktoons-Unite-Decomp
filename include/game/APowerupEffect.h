@@ -45,11 +45,9 @@ public:
         AParticleEmitter *m_pEmitter;           // the other effects' emitter
     };
     AParticle *m_pParticle;       // 0x24
-    TUINT8 m_aUnk28[0x8];         // 0x28..0x2F
     AGroundParticle m_aoEffects[2];  // 0x30, 0xA0
     TFLOAT m_fSpiralAngle;             // 0x110: the angle of the next spiral particle
     TFLOAT m_fTime;               // 0x114
-    TUINT8 m_aUnk118[0x8];        // 0x118..0x11F
 };
 
 #endif

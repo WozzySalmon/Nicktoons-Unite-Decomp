@@ -34,7 +34,6 @@ public:
     AAnimatableObject *m_pAnimatable; // 0x240
     ANamedAnimation *m_pAnimation;      // 0x244: the named animation
     TFLOAT m_fGlow;             // 0x248: the glow strength, clamped to 1..1.5
-    TUINT8 m_aUnk24C[4];          // 0x24C
 };
 
 #endif

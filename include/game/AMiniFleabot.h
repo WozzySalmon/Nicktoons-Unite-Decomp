@@ -66,7 +66,6 @@ public:
     TINT m_iLineOfSight; // 0x40C: the line-of-sight flag
     TINT m_iFootBone; // 0x410: the "c_r_foot" locator
     TINT m_iGunBone; // 0x414: the "ch_locator_gun" locator
-    TUINT8 m_aUnk418[0x8]; // 0x418..0x41F
     AAIJumpTrajectory m_oJump; // 0x420..0x45F: the flight planner
     TVector4 m_vJumpStart;     // 0x460..0x46F: where the jump started
     TFLOAT m_fAttackTime;       // 0x470: the attack timer
@@ -79,9 +78,7 @@ public:
     TFLOAT m_fPulseGrowth; // 0x488: how fast it grows
     TFLOAT m_fPulseScale; // 0x48C: its scale
     ALinearPair m_oPulse; // 0x490..0x4A3: two animated values
-    TUINT8 m_aUnk4A4[0xC];  // 0x4A4..0x4AF
     AParticleBurst m_oShockwave; // 0x4B0..0x507: the shockwave effect
-    TUINT8 m_aUnk504[0xC];  // 0x504..0x50F
 };
 
 #endif

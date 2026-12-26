@@ -34,7 +34,6 @@ public:
     TFLOAT m_fAnimationTime;                  // 0x180: the fairy's animation time
     TFLOAT m_fGlowTime;                  // 0x184: the glow's timer
     AParticleEmitter *m_pGlowEffect;        // 0x188: the glow effect
-    TUINT8 m_aUnk18C[0x4];             // 0x18C..0x18F
 };
 
 #endif

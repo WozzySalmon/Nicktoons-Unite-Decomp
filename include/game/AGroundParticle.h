@@ -37,12 +37,10 @@ public:
     TBOOL HasParticle() const { return m_pParticle != TNULL; }
 
     AParticle *m_pParticle; // 0x00
-    TUINT8 m_aUnk04[0xC];   // 0x04..0x0F
     TMatrix44 m_oMatrix;    // 0x10
     TFLOAT m_fAngle;        // 0x50
     TFLOAT m_fRange;        // 0x54
     TFLOAT m_fSpinSpeed;    // 0x58
-    TUINT8 m_aUnk5C[0x4];   // 0x5C
     TVector4 m_vColour;     // 0x60: the alpha (0x6C) is also scaled by the distance
 };
 

@@ -13,17 +13,17 @@ class PProperties;
 class TSkeleton;
 class TString8;
 
-// The play settings of a named animation (0x14 bytes): the blend-in and
-// blend-out times (0.3 each), the weight and the speed (1.0 each) and the
-// loop flag. The game keeps a default one in g_oDefaultAnimationSettings (this unit's
-// static initialiser makes it); the powerup maker sets the fourth float and
-// the trailing word.
+// The play settings of a named animation (0x14 bytes). The game keeps a default one in
+// g_oDefaultAnimationSettings (this unit's static initialiser makes it).
 class ANamedAnimationSettings {
 public:
     ANamedAnimationSettings();
 
-    TVector4 m_oVec; // 0x0
-    TINT m_iLoop;   // 0x10
+    TFLOAT m_fBlendIn;  // 0x0: times: 0.3 each
+    TFLOAT m_fBlendOut; // 0x4
+    TFLOAT m_fWeight;   // 0x8: 1.0
+    TFLOAT m_fSpeed;    // 0xC: 1.0
+    TINT m_iLoop;       // 0x10
 };
 
 // The order of the breakpoints of a named animation: by time.

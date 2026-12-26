@@ -60,7 +60,6 @@ public:
     TFLOAT m_fBombScale;    // 0x270
     TFLOAT m_fSplashOpacity;    // 0x274
     TINT m_iFuseKind;      // 0x278
-    TUINT8 m_aUnk27C[4]; // 0x27C..0x27F: keeps the vector 0x10-aligned
     TVector4 m_vBombHalfSize;  // 0x280..0x28F
 };
 

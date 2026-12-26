@@ -50,10 +50,8 @@ public:
     // this returns (-1 when it doesn't play).
     virtual TFLOAT PlayNamedAnimation(const class TPString8 &a_rName, TFLOAT a_fSpeed, TBOOL a_bLoop); // slot 83
 
-    TUINT8 m_aUnk158[0x8]; // 0x158
     TFLOAT m_fGlowTime;    // 0x160
     TINT m_bPhaseable;     // 0x164
-    TUINT8 m_aUnk168[0x8]; // 0x168
 };
 
 #endif

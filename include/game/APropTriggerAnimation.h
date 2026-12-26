@@ -27,7 +27,6 @@ public:
     TFLOAT m_fDelay;            // 0x118
     TFLOAT m_fDelayTime;            // 0x11C
     TINT m_iState120;            // 0x120
-    TUINT8 m_aUnk124[0xC];       // 0x124..0x12F
 };
 
 #endif

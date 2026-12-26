@@ -123,7 +123,6 @@ public:
     // The owner (ANTEntityComponent's m_pUnk0C).
     TSTRIPPED ANTCharEntity *GetOwner();
 
-    TUINT8 m_aUnk18[0x20 - 0x18]; // 0x18
     TVector4 m_vFacing;            // 0x20: VEC_POSX at first
     TVector4 m_vVelocity;         // 0x30: VEC_POSX at first
     TVector4 m_vAcceleration;            // 0x40: VEC_POSX at first
@@ -143,14 +142,12 @@ public:
     TVector4 m_vGroundNormal;            // 0x90: GetGroundNormal returns it
     TVector4 m_vJumpOverride;            // 0xA0
     TFLOAT m_fJumpOverrideTime;              // 0xB0: m_vJumpOverride's time
-    TUINT8 m_aUnkB4[0xC0 - 0xB4]; // 0xB4
     AAIJumpTrajectory m_oJump;         // 0xC0: the jump's trajectory
     TINT m_iMovementLocked;               // 0x100
     TFLOAT m_fGravityScale;             // 0x104: 1
     TINT m_iPushTries;               // 0x108: -1
     TINT m_iUnk10C;               // 0x10C: -1
     TFLOAT m_fPushTime;             // 0x110: the push's time
-    TUINT8 m_aUnk114[0xC];        // 0x114
     TVector4 m_vPush;           // 0x120: the push
     TBOOL m_bFaceVelocity;              // 0x130: 1
     TBOOL m_bSteering;              // 0x134: 1
@@ -159,7 +156,6 @@ public:
     TBOOL m_bSkidding;              // 0x140: 1 (slot 48 stores the opposite)
     TINT m_iJumpDisabled;               // 0x144
     TFLOAT m_fMovingTime;             // 0x148
-    TUINT8 m_aUnk14C[0x4];        // 0x14C
     TVector4 m_vSmoothedFacing;           // 0x150
     TFLOAT m_fLastMoveTime;             // 0x160: the delta time of the last move
     TINT m_iLastMoveType;               // 0x164: the type of the last move
@@ -167,7 +163,6 @@ public:
     TINT m_iHitWall;               // 0x16C: read by AWeaponQuarterBackGear
     TVector4 m_vWallNormal;           // 0x170: read by AWeaponQuarterBackGear
     TINT m_iDashing;               // 0x180
-    TUINT8 m_aUnk184[0x190 - 0x184];
 };
 
 inline ANTCharEntity *AGndMotorComponent::GetOwner() { return (ANTCharEntity *)m_pOwner; }

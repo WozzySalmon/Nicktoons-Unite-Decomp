@@ -69,8 +69,8 @@ void AWalkerShockwave::CreateAnimations()
     m_pAnim = new ANamedAnimation(&g_oGlobalAllocator);
 
     ANamedAnimationSettings oVec;
-    oVec.m_oVec.x = 0.0f;
-    oVec.m_oVec.y = 0.0f;
+    oVec.m_fBlendIn = 0.0f;
+    oVec.m_fBlendOut = 0.0f;
 
     m_pAnim->Create(&g_strAnimMain, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnim);

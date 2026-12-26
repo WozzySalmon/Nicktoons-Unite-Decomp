@@ -12,12 +12,12 @@ TDEFINE_CLASS(ASyndicateGruntBomber, ASyndicateGrunt, 0x10000, 16);
 
 inline TINT ASyndicateGruntBomber::GetEnemyType() { return 2; }
 
-inline TFLOAT ASyndicateGruntBomber::GetAttackMemoryTime() { return g_pGruntData->m_pMemory->m_fUnk8; }
+inline TFLOAT ASyndicateGruntBomber::GetAttackMemoryTime() { return g_pGruntData->m_pSightRanges->m_fBomber; }
 
 ASyndicateGruntBomber::ASyndicateGruntBomber()
     : ASyndicateGrunt(0, 1)
 {
-    TINT iUnk = g_pGruntData->m_pUnk0->m_iUnk8;
+    TINT iUnk = g_pGruntData->m_pHealth->m_iBomber;
     m_iMaxHealth = iUnk;
     m_iHealth = iUnk;
 }

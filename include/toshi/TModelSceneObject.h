@@ -63,7 +63,6 @@ public:
 
     TManagedModel *m_pModelRef;         // 0x0
     TModelInstance *m_pModelInstance;   // 0x4
-    TUINT8 m_aUnk08[8];                 // 0x8
     TTransformObject m_TransformObject; // 0x10
     TUINT32 m_eFlags;                   // 0x70
     TINT8 m_aTextureStages[4];          // 0x74

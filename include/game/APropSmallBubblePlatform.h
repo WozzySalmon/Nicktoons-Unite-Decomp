@@ -21,7 +21,6 @@ public:
     virtual void ClearTrigger();                                            // slot 84
 
     TFLOAT m_fScale;        // 0x260: 0.67
-    TUINT8 m_aUnk264[0xC];   // 0x264..0x26F
 };
 
 #endif

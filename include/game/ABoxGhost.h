@@ -23,7 +23,6 @@ public:
 
     TINT m_iHasFollowerEffect;            // 0x4C0
     TINT m_iSpineBone;            // 0x4C4: -1, or the model's "c__spine" bone
-    TUINT8 m_aUnk4C8[8];       // 0x4C8..0x4CF
 };
 
 // Inline: the original emits these after the static initialiser, in this order.

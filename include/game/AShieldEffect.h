@@ -30,7 +30,6 @@ public:
     TINT m_iHitSound;                      // 0xC: -1 in the base, 0x41 in the impact effect
     TRef<AModelInstance> m_refModel; // 0x10
     TINT m_iAttacker;                     // 0x14: compared by AShield's HasEffectFor
-    TUINT8 m_aUnk18[0x8];              // 0x18..0x1F
     TVector4 m_vOffset;                  // 0x20..0x2F
     TFLOAT m_fRadius;                   // 0x30
 };

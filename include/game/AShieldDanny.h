@@ -25,7 +25,6 @@ public:
     const TCHAR *UnkStripped() TSTRIPPED;
 
     AShieldGhostEffect m_aGhost[3]; // 0x180, 0x188, 0x190
-    TUINT8 m_aUnk198[0x8];    // 0x198..0x19F
 };
 
 inline const TCHAR *AShieldDanny::UnkStripped() { return ""; }

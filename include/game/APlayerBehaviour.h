@@ -66,7 +66,6 @@ public:
     TFLOAT m_afHelpCallTime[4]; // 0xE0
     TINT m_iUnkF0; // 0xF0
     TINT m_iUnkF4; // 0xF4
-    TUINT8 m_aUnkF8[8]; // 0xF8
     TVector4 m_vScriptedStart; // 0x100
     TVector4 m_vScriptedTarget; // 0x110
     TFLOAT m_fReturnDelay; // 0x120

@@ -101,7 +101,6 @@ public:
     TINT m_iShownModel;                 // 0x594: index into m_apModel598
     TRef<AModelInstance> m_aModel598[2]; // 0x598, 0x59C, counted
     TINT m_iWeaponBeforeRemedy;                 // 0x5A0
-    TUINT8 m_aUnk5A4[0xC];          // 0x5A4..0x5AF (size 0x5B0)
 };
 
 #endif

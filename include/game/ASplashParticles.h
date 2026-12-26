@@ -70,7 +70,6 @@ public:
     TVector4 m_vUnk100;           // 0x100
     TFLOAT m_fVisibleRadius;             // 0x110
     TUINT16 m_usFlags;            // 0x114
-    TUINT8 m_aUnk116[0xA];        // 0x116
 };
 
 #endif

@@ -35,7 +35,6 @@ public:
     AParticleSystemGeneric *m_pSplashEffect2;       // 0x50: the second splash effect
     AProjectileShadow m_oShadow;           // 0x54, 0x10 bytes
     TFLOAT m_fTime;                 // 0x64: starts at 0, set to 2 by FireFrom
-    TUINT8 m_aUnk68[8];              // 0x68
 };
 
 #endif

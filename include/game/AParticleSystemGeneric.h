@@ -26,11 +26,9 @@ public:
     AParticleSystemCreateData(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection, TINT a_bStart);
     virtual ~AParticleSystemCreateData();
 
-    TUINT8 m_aUnk04[0xC];  // 0x4
     TVector4 m_vPosition;  // 0x10
     TVector4 m_vDirection; // 0x20
     TINT m_bStart;         // 0x30: 1: AParticleSystemGeneric::Init starts the system
-    TUINT8 m_aUnk34[0xC];  // 0x34
 };
 
 class AParticleSystemGeneric;
@@ -57,7 +55,6 @@ public:
     TINT m_iNumSystems;                  // 0x1C
     AParticleEmitterType m_oEmitterType; // 0x20
     TINT m_iNumToPool;                   // 0x110
-    TUINT8 m_aUnk114[0xC];               // 0x114
 };
 
 // A particle system (0x1A0 bytes): the object the particle manager makes for
@@ -108,11 +105,9 @@ public:
 
     void *m_pOwner;                        // 0xC: the effect that owns it
     AParticleSystemType *m_pType;          // 0x10
-    TUINT8 m_aUnk14[0xC];                  // 0x14
     TVector4 m_vPosition;                  // 0x20
     TVector4 m_vDirection;                 // 0x30: the quad emitter turns it into Euler angles
     AParticleEmitterData m_oEmitterData;           // 0x40
-    TUINT8 m_aUnk10C[0x4];                 // 0x10C
     AParticleEmitter *m_pEmitter;          // 0x110: the emitter in use
     AParticleEmitterQuad m_oQuadEmitter;   // 0x114
     AParticleEmitterMesh m_oMeshEmitter;   // 0x134
@@ -125,7 +120,6 @@ public:
     TBOOL m_bFollowPosition;               // 0x188
     TBOOL m_bFollowDirection;              // 0x18C
     TINT m_iUnk190;                        // 0x190
-    TUINT8 m_aUnk194[0xC];                 // 0x194
 };
 
 // Defined after the class so the unit doesn't get an out-of-line copy.

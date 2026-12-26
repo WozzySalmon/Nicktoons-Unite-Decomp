@@ -27,7 +27,6 @@ struct ACollisionManager2BoxQuery {
     }
 
     TINT m_iUnk00;            // 0x0
-    TUINT8 m_aUnk04[0xC];     // 0x4..0xF
     TVector4 m_vCentre;       // 0x10
     TVector4 m_vExtents;      // 0x20
     TINT m_iFlags;            // 0x30

@@ -25,7 +25,6 @@ public:
 
     TFLOAT m_fGlowSize;           // 0x100: "GlowSize", -1.0f by default
     TINT m_iStartOn;              // 0x104: "StartOn", 1 by default
-    TUINT8 m_aUnk108[0x8];        // 0x108
 };
 
 inline const TCHAR *AFxGlow::UnkStripped() { return ""; }

@@ -139,7 +139,6 @@ public:
     VIEWPORTPARAMS m_oParams;                 // 0x14
     PROJECTIONPARAMS m_ProjParams;            // 0x2C
     void *m_pCurrentSkeletonInstance;         // 0x44
-    TUINT8 m_aUnk48[8];                       // 0x48
     TMatrix44 m_oModelViewMatrix;             // 0x50
     TMatrix44 m_oWorldViewMatrix;             // 0x90
     TMatrix44 m_oModelWorldMatrix;            // 0xD0
@@ -152,7 +151,6 @@ public:
     TVector2 m_vUnk19C;                       // 0x19C: copied as a pair (TLightingNode)
     TFLOAT m_fFogDistanceStart;               // 0x1A4
     TFLOAT m_fFogDistanceEnd;                 // 0x1A8
-    TUINT8 m_aUnk1AC[4];                      // 0x1AC
     TPlane m_aFrustumPlanes[NUM_PLANES];      // 0x1B0
     TPlane m_aWorldPlanes[NUM_PLANES];        // 0x210
     TPlane m_aGuardPlanes[NUM_PLANES];        // 0x270

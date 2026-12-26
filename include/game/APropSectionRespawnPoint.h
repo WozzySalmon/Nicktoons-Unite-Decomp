@@ -20,7 +20,6 @@ public:
     virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData); // slot 43
 
     TINT m_iReached;              // 0x100
-    TUINT8 m_aUnk104[0xC];       // 0x104
     TVector4 m_vRespawnPoint;        // 0x110
 };
 

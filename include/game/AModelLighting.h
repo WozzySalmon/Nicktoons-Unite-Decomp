@@ -27,7 +27,6 @@ public:
     TFLOAT m_fRange;    // 0x10
     TUINT8 m_aUnk14[4]; // 0x14
     TINT m_iKind;      // 0x18
-    TUINT8 m_aUnk1C[4]; // 0x1C
 };
 
 // The split-screen viewfinder (0x24 bytes), whose one instance is in

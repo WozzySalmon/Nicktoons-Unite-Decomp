@@ -106,7 +106,6 @@ public:
     TFLOAT m_fOverchargeTime;                  // 0x55C
     TINT m_iDashStarted;                    // 0x560
     TFLOAT m_fShrinkGunTime;                  // 0x564
-    TUINT8 m_aUnk568[0x570 - 0x568];   // 0x568..0x56F
 };
 
 #endif

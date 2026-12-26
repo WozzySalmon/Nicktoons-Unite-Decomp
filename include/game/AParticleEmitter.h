@@ -33,7 +33,6 @@ public:
     TINT m_iLimit;                   // 0xC: the particle limit divided by the emitter's slot 8
     TINT m_iInView;                  // 0x10: 1 at first
     TINT m_iInBox;                  // 0x14: nonzero: emit inside a box
-    TUINT8 m_aUnk18[0x20 - 0x18];
     // Arrays: the constructor builds them with loops. The first vector is
     // the emitter's position.
     TVector4 m_avEmitPositions[3];          // 0x20
@@ -47,7 +46,6 @@ public:
     TINT m_iStopEmitting;                  // 0x8C: AParticleSystemGeneric::StopEmitting's first argument
     TVector4 m_vVelocity;              // 0x90: the emitter's velocity
     TINT m_iNumAlive;                  // 0xA0: the live particles (AParticleEmitter::CanEmit)
-    TUINT8 m_aUnkA4[0xB0 - 0xA4];
     TVector4 m_vMeanPosition;              // 0xB0: the particles' mean position (AParticleEmitter::Update)
     TINT m_iNumUpdated;                  // 0xC0: the particles updated this frame
     TINT m_iNumVisible;                  // 0xC4: the visible ones among them

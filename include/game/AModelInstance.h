@@ -37,16 +37,13 @@ public:
     // 0x14: flag bits. A signed byte: clearing a bit (`&= ~8`) then gives the
     // original's `rlwinm` (an unsigned byte gives `andi.`).
     TINT8 m_iFlags;
-    TUINT8 m_aUnk15[0x3];  // 0x15..0x17
     // 0x18: the model cache that made it (AModel::CreateInstance passes
     // itself; its name at 0x8 and collision set at 0x44 are read through it).
     AModel *m_pModel;
-    TUINT8 m_aUnk1C[0x4];   // 0x1C..0x1F
     // The original's TVector4 members are 16-aligned: the class is 0xC0
     // bytes (AModel::CreateInstance allocates 0xC0), not 0xBC.
-    TVector4 m_vScale __attribute__((aligned(16))); // 0x20..0x2F: the four floats AShieldEffect::SetScale writes
+    TVector4 m_vScale; // 0x20..0x2F: the four floats AShieldEffect::SetScale writes
     TFLOAT m_fTurn; // 0x30: the angle AddTurn adds to
-    TUINT8 m_aUnk34[0xC];  // 0x34..0x3F
     // APropDoorElectric's electric beams reflect this position.
     TVector4 m_vFacing;     // 0x40..0x4F
     // ACalamitousTurret clears this vector when its timer expires.

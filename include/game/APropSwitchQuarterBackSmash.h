@@ -27,7 +27,6 @@ public:
 
     ANamedAnimation *m_pSmashAnimation; // 0x190: the named animation
     TINT m_iFired;          // 0x194: already fired
-    TUINT8 m_aUnk198[0x8];   // 0x198..0x19F
 };
 
 #endif

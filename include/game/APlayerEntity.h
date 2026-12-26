@@ -244,11 +244,9 @@ public:
     TINT m_iPlayerIndex;                // 0x318: the player index used for respawns
     TINT m_iAttackState;                // 0x31C: animation state (ATimmy's weapon/attack state)
     APropBomb *m_pHeldProp;         // 0x320: the bomb a player is carrying
-    TUINT8 m_aUnk324[0xC];           // 0x324..0x32F
     TVector4 m_vHeldOffset;              // 0x330: carried prop transform
     TINT m_iHoldingProp;                  // 0x340: the player's held prop flag
     TINT m_iCarryingBox;                  // 0x344
-    TUINT8 m_aUnk348[0x350 - 0x348]; // 0x348..0x34F
     TVector4 m_vCarryBoxOffset;              // 0x350
     TVector4 m_vHalfSize;              // 0x360
     TVector4 m_vCollisionCentre;              // 0x370
@@ -286,7 +284,6 @@ public:
     TFLOAT m_fWalkTime;                // 0x408
     TINT m_iPodUseStep;                  // 0x40C
     AAbilityPod *m_pAbilityPod;          // 0x410: the ability pod being used (0x40C its step)
-    TUINT8 m_aUnk414[0x420 - 0x414]; // 0x414..0x41F
     TVector4 m_vPodPosition;              // 0x420: where the player stands to use a pod
     TINT m_iPullingLever;                  // 0x430
     ANTWorldEntity *m_pLever;       // 0x434: the lever being pulled (slot 138 tells it)
@@ -323,7 +320,6 @@ public:
     TINT m_iGrowsBack;                  // 0x52C
     TFLOAT m_fQueuedJumpTime;                // 0x530
     TFLOAT m_fActionDelay;                // 0x534
-    TUINT8 m_aUnk538[0x540 - 0x538]; // 0x538..0x53F (the TClass size is 0x540)
 };
 
 inline TINT APlayerEntity::GetEnergy() const { return m_iEnergy; }

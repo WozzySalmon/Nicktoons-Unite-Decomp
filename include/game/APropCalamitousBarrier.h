@@ -32,7 +32,6 @@ public:
     ALinearPair m_oScroll;     // 0x188: the first model's UV scroll
     TRef<AModelInstance> m_aModels19C[3]; // 0x19C..0x1AF
     ALinearPair m_aScrolls[3];  // 0x1A8..0x1E3: the other models' UV scroll
-    TUINT8 m_aUnk1E4[0xC];      // 0x1E4: unknown (CreateTObject allocates 0x1F0)
 };
 
 #endif

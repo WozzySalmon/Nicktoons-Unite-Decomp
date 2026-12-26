@@ -34,7 +34,6 @@ public:
     TFLOAT m_fGravity;       // 0x48
     TFLOAT m_fDrag;       // 0x4C
     TINT m_iSplashType;         // 0x50
-    TUINT8 m_aUnk54[0xC];  // 0x54
 };
 
 #endif

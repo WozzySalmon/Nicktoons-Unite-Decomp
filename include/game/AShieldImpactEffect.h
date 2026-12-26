@@ -10,7 +10,6 @@ public:
     AShieldImpactEffect(TFLOAT a_fRadius);
     virtual ~AShieldImpactEffect(); // slot 0
 
-    TUINT8 m_aUnk38[0x8]; // 0x38..0x3F
 };
 
 #endif

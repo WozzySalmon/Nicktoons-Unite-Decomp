@@ -18,10 +18,8 @@ struct AAIPathNodeCache {
     AAIPathNodeCache() : m_iFilledSize(0) {}
 
     AAINode *m_apNodes[3]; // 0x00
-    TUINT8 m_aUnk0C[4];         // 0x0C..0x0F
     TVector4 m_vPosition;       // 0x10
     TINT m_iFilledSize;         // 0x20
-    TUINT8 m_aUnk24[0xC];       // 0x24..0x2F: the caches are 0x30 apart
 };
 
 class AAIPathFinder : public ANTEntityComponent {

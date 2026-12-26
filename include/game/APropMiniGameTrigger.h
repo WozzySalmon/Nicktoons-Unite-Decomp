@@ -27,7 +27,6 @@ public:
 
     TINT m_iMiniGame; // 0x100: 0..2 (or 4 when the name is unknown)
     TINT m_iStarted; // 0x104: set after the state has been created
-    TUINT8 m_aUnk108[8]; // 0x108: to reach the original's 0x110-byte size
 };
 
 #endif

@@ -27,11 +27,9 @@ public:    AProjectileCrockerSpawnGrunt();
     void LaunchAt(const TVector4 &a_rUnk);
 
     ACrocker *m_pShooter;           // 0x40
-    TUINT8 m_aUnk44[0xC];         // 0x44..0x4F
     AAIJumpTrajectory m_oJump;        // 0x50
     TRef<AModelInstance> m_pModel1; // 0x90
     TRef<AModelInstance> m_pModel2; // 0x94
-    TUINT8 m_aUnk98[8];           // 0x98..0x9F
 };
 
 #endif

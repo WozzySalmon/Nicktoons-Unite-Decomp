@@ -42,7 +42,6 @@ public:
     ANamedAnimation *m_pOpenAnimation;                // 0x18C: the "open" named animation
     ANamedAnimation *m_pCloseAnimation;                // 0x190: the "close" named animation
     class AToshiAnimationRef *m_pPlaying;          // 0x194: the animation being played
-    TUINT8 m_aUnk198[0x1A0 - 0x198];        // 0x198..0x19F
 };
 
 #endif

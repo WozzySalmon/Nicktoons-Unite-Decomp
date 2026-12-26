@@ -23,7 +23,6 @@ public:
 
     ANamedAnimation *m_pValveAnimation; // 0x190: the named animation
     TFLOAT m_fUnk194;        // 0x194
-    TUINT8 m_aUnk198[0x8];   // 0x198..0x19F
 
     // GCC writes inline virtual functions after the static initialiser.
     virtual TFLOAT GetMarkerHeight() { TFLOAT f = 0.4f; return f + f; } // slot 69

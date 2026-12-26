@@ -89,7 +89,6 @@ public:
     TUINT32 *m_pQueryCount;       // 0x8
     TINT m_iQueryUse3D;           // 0xC
     TINT m_iQueryMax;             // 0x10
-    TUINT8 m_aUnk14[0xC];         // 0x14..0x1F
     TVector4 m_vQuery;            // 0x20
     TFLOAT m_fQueryRadius;        // 0x30
     TBOOL m_bQueryFull;           // 0x34

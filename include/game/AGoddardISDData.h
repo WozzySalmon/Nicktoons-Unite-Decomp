@@ -2,27 +2,38 @@
 #define GAME_AGODDARDISDDATA_H
 
 #include "toshi/Defines.h"
+#include "game/AAttackRange.h"
 
 class TTRB;
 
-// The object the sdata pointer at 0x80195B4C points at: the schedule reads
-// the pointer at +4, Goddard's behaviour the one at +8, and its slot 29
-// the one at +0. The float block behind each pointer is 0x34 bytes.
-// Index = offset / 4: the schedule reads [0..2], slot 29 [1], slot 39 [4]
-// and [11], slot 33 [4]/[6]/[10], and slot 60 [0..2]/[5..7]/[10..12].
-struct AGoddardISDData {
-    TFLOAT m_afUnk0[0xF]; // 0x00..0x38 (AGoddardISD::TraceBeam reads 0x38)
+struct AGoddardISDTuning {
+    TINT m_iHealth;           // 0x0
+    TFLOAT m_fSightRange;     // 0x4
+    TFLOAT m_fSpeed;          // 0x8
+    TFLOAT m_fMoveSpeed;      // 0xC
+    TFLOAT m_fSweepAngle;     // 0x10: the laser's (radians)
+    TFLOAT m_fKnockback;      // 0x14: how far a hit moves its target
+    TFLOAT m_fHitCooldown;    // 0x18
 };
 
-struct AGoddardISDTuning {
-    TINT m_iUnk00;          // 0x00
-    TFLOAT m_afUnk04[0xC];  // 0x04..0x30
+struct AGoddardISDTimes {
+    TFLOAT m_fWaitTime25;   // 0x0: GetAttackWaitTime, for weapons 0x19, 0x17 and 0x18
+    TFLOAT m_fWaitTime23;   // 0x4
+    TFLOAT m_fWaitTime24;   // 0x8
+    TFLOAT m_fBeamStartTime; // 0xC
+    TFLOAT m_fBeamSweepTime; // 0x10
+};
+
+struct AGoddardISDRanges {
+    AAttackRange m_oWeapon25; // 0x0
+    AAttackRange m_oWeapon23; // 0x14
+    AAttackRange m_oWeapon24; // 0x28: the laser
 };
 
 struct AGoddardISDTables {
-    AGoddardISDTuning *m_pTuning;   // 0x00
-    AGoddardISDData *m_pWaitTimes;   // 0x04
-    AGoddardISDData *m_pRanges;   // 0x08
+    AGoddardISDTuning *m_pTuning;  // 0x0
+    AGoddardISDTimes *m_pTimes;    // 0x4
+    AGoddardISDRanges *m_pRanges;  // 0x8
 };
 
 extern AGoddardISDTables *g_pGoddardISDData;

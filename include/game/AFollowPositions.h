@@ -19,7 +19,6 @@ struct AFollowPosition {
     AFollowPosition();
 
     ANTCharEntity *m_pTarget;  // 0x0
-    TUINT8 m_aUnk04[0xC];      // 0x4..0xF
     TVector4 m_vPosition;      // 0x10
 };
 
@@ -67,10 +66,8 @@ public:
     AFollowPosition *GetEntries() { return m_aEntries; }
 
     TINT m_iCount;                 // 0x0: the number of entries
-    TUINT8 m_aUnk04[0xC];          // 0x4..0xF
     AFollowPosition m_aEntries[4]; // 0x10
     APlayerEntity *m_pPlayer;      // 0x90
-    TUINT8 m_aUnk94[0xC];          // 0x94..0x9F
 };
 
 #endif

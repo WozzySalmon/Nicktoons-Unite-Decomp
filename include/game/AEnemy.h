@@ -126,7 +126,6 @@ public:
     void TakeDamage(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition);
     void DropPickups();
 
-    TUINT8 m_aUnk2F8[8];      // 0x2F8..0x2FF
     // 0x300: bit 0 "Persistant" (slot 148), bits 1 and 2 select the stun
     // times of slot 157.
     TBitField<32> m_oEnemyFlags;

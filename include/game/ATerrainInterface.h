@@ -54,11 +54,8 @@ public:
     TUINT8 m_uiFlags28DF;              // 0x28DF
     ACollisionModelSet *m_pCollisionSet28E0; // 0x28E0
     ATerrainCollisionInstance m_oList28E4;    // 0x28E4
-    TUINT8 m_aUnk28F4[0xC];            // 0x28F4
     ACollisionObject m_oFilter2900;        // 0x2900
-    TUINT8 m_aUnk2944[0xC];            // 0x2944
     T2GenericSList::Node *m_pNode2950; // 0x2950
-    TUINT8 m_aUnk2954[0xC];            // 0x2954
 };
 
 // ATerrainInterface (0x5C bytes): a singleton whose pointer is in sdata,

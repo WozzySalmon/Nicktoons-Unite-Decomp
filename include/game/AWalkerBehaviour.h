@@ -32,7 +32,6 @@ public:
     TUINT8 m_aUnk120[0x4]; // 0x120..0x123
     TFLOAT m_fCountdown; // 0x124: -1 at first, then a countdown
     TINT m_iLastRoll;   // 0x128: set for the chosen schedule
-    TUINT8 m_aUnk12C[0x4]; // 0x12C..0x12F
 };
 
 inline const TCHAR *AWalkerBehaviour::UnkStripped() { return ""; }

@@ -35,10 +35,8 @@ public:
     TFLOAT m_fRadius;                   // 0x18: the radius
     ALinearPair m_oScroll;             // 0x1C
     TINT m_iKind;                     // 0x30: 0 or 1, the ring's kind
-    TUINT8 m_aUnk34[0xC];              // 0x34..0x3F
     TVector4 m_vPosition;                 // 0x40: where the ring is
     ANTWorldEntity *m_pOwner;                    // 0x50: the entity that made it
-    TUINT8 m_aUnk54[0xC];              // 0x54..0x5F
 };
 
 #endif

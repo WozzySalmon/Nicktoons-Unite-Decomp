@@ -25,7 +25,6 @@ public:
     virtual void Bounce(); // slot 85
 
     APropTramp *m_pTramp;   // 0x260
-    TUINT8 m_aUnk264[0xC];  // 0x264..0x26F
 };
 
 #endif

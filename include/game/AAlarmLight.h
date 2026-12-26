@@ -20,7 +20,6 @@ public:
     TINT m_iPulsing;        // 0xD0: the pulse is active
     TFLOAT m_fOverlay;      // 0xD4: the current overlay value
     TINT m_iRising;        // 0xD8: rising (1) or falling (0)
-    TUINT8 m_aUnkDC[4];   // 0xDC
 };
 
 #endif

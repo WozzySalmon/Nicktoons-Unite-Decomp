@@ -5,30 +5,31 @@
 
 class TTRB;
 
-// The object whose pointer is at APopperData::ms_pSingleton (a table of attack ranges, to
-// judge by APopperBehaviour's slot 14 and AProjectilePopperMine). Only the
-// fields read here are declared.
 class APopperTuning {
 public:
-    union {
-        TINT m_iUnk0;     // 0x0
-        TFLOAT m_fUnk0;   // 0x0
-    };
-    TFLOAT m_fUnk4;       // 0x4
-    TFLOAT m_fUnk8;       // 0x8
-    TFLOAT m_fDroppedMineRange;       // 0xC: projectile speeds
-    TFLOAT m_fMineRadius;      // 0x10: the mine's search radius
-    TFLOAT m_fMineThrowSpeed;      // 0x14
-    TFLOAT m_fMineDropScale;      // 0x18
-    TFLOAT m_fMineSpeedScale;      // 0x1C
+    TINT m_iHealth;             // 0x0
+    TFLOAT m_fMineTime;         // 0x4: a mine falls after it
+    TFLOAT m_fMineRange;        // 0x8: how close a target sets a mine off
+    TFLOAT m_fDroppedMineRange; // 0xC: the same for a dropped one
+    TFLOAT m_fMineRadius;       // 0x10: the mine's search radius
+    TFLOAT m_fMineThrowSpeed;   // 0x14
+    TFLOAT m_fMineDropScale;    // 0x18
+    TFLOAT m_fMineSpeedScale;   // 0x1C
     TFLOAT m_fMineGravity;      // 0x20: the mine's roll speed
-    TFLOAT m_fAttackCountdown;      // 0x24
+    TFLOAT m_fAttackCountdown;  // 0x24
+};
+
+class APopperRanges {
+public:
+    TFLOAT m_fSightRange; // 0x0
+    TFLOAT m_fMaxRange;   // 0x4: farther away it follows its target
+    TFLOAT m_fMinRange;   // 0x8
 };
 
 class APopperData {
 public:
     APopperTuning *m_pTuning; // 0x0
-    APopperTuning *m_pRanges; // 0x4
+    APopperRanges *m_pRanges; // 0x4
 
     static APopperData *ms_pSingleton;
 };

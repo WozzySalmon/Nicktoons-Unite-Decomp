@@ -35,7 +35,6 @@ public:
     TFLOAT m_fSplashOpacity;        // 0x4C: -1 at construction
     TFLOAT m_fTimeLeft;        // 0x50: lifetime, -1 at construction
     TINT m_iStage;          // 0x54: 0, 1 (tracing) or 2 (shrinking)
-    TUINT8 m_aUnk58[8];     // 0x58..0x5F
 };
 
 // Pooled names (a TPString8Initialiser table fills them in).

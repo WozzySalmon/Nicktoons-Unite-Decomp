@@ -39,7 +39,6 @@ public:
     TQuaternion m_qRotation;         // 0x30
     TVector4 m_vPosition;            // 0x40
     TINT m_iCycle;                   // 0x50: cycles 0..19
-    TUINT8 m_aUnk54[0xC];            // 0x54
 };
 
 // Free helpers in this unit.

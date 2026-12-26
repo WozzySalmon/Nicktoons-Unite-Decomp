@@ -107,7 +107,6 @@ public:
     TUINT32 m_uiUnk34;                  // 0x34
     TVector2 m_vUnk38;                  // 0x38
     TVector2 m_vUnk40;                  // 0x40
-    TUINT8 m_aUnk48[8];                 // 0x48
     TMatrix44 m_mTransform;             // 0x50
     TBOOL m_bTransformChanged;          // 0x90
     TNodeList<ASpriteMeshNode> m_lMeshes; // 0x94
@@ -121,7 +120,6 @@ public:
     TUINT16 m_uiMaxVertices;            // 0xEC
     TUINT16 m_uiMaxIndices;             // 0xEE
     ASpriteMesh *m_pInitialMeshAllocation; // 0xF0
-    TUINT8 m_aUnkF4[0xC];             // 0xF4
 };
 
 // Emitted after the static initialiser, as in the original.

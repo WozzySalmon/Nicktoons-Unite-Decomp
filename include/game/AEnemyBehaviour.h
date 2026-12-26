@@ -131,7 +131,6 @@ public:
     T2Array<AEnemyBehaviourTask, 5> m_aTasks; // 0xE4: the last tasks, oldest first
     TINT m_iNumTasks;                 // 0x10C
     TFLOAT m_fPreferredDistance;                 // 0x110: set by AEnemyBehaviour::IsAtPreferredRange
-    TUINT8 m_aUnk114[0x120 - 0x114];  // 0x114..0x11F
 };
 
 inline ANTCharEntity *AEnemyBehaviour::GetOwner() const { return (ANTCharEntity *)m_pOwner; }

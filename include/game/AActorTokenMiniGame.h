@@ -78,7 +78,6 @@ public:
     ANTWorldEntity *m_pTalkingPlayer; // 0x4A8: the player being followed
     TFLOAT m_fTalkTime;        // 0x4AC
     TINT m_iDialogActive;          // 0x4B0
-    TUINT8 m_aUnk4B4[0xC];   // 0x4B4..0x4BF
 };
 
 // These four are emitted after the static initialiser in the original, like

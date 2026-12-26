@@ -88,7 +88,11 @@ public:
     struct NodeData {
         TUINT32 uiID;         // 0x00
         TUINT32 uiFlags;      // 0x04
-        TVector4 vPosition;   // 0x08
+        // The position: not a TVector4, which would start at a multiple of 16.
+        TFLOAT fX;            // 0x08
+        TFLOAT fY;            // 0x0C
+        TFLOAT fZ;            // 0x10
+        TFLOAT fW;            // 0x14
         TUINT8 uiSegmentID;   // 0x18
         TUINT8 uiLinksCount;  // 0x19: in version 1 with a flag, and later
     };

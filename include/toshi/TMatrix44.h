@@ -204,6 +204,6 @@ public:
     TFLOAT m_f21, m_f22, m_f23, m_f24; // 0x10
     TFLOAT m_f31, m_f32, m_f33, m_f34; // 0x20
     TFLOAT m_f41, m_f42, m_f43, m_f44; // 0x30
-};
+} __attribute__((aligned(16)));
 
 #endif

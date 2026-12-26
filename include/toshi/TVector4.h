@@ -237,6 +237,6 @@ public:
     TFLOAT y; // 0x4
     TFLOAT z; // 0x8
     TFLOAT w; // 0xC
-};
+} __attribute__((aligned(16)));
 
 #endif

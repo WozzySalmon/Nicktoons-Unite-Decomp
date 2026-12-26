@@ -34,7 +34,6 @@ public:
     TINT m_iState;        // 0x60: 3, 0, 1, 2
     TFLOAT m_fFade;        // 0x64: 0.5..10
     TFLOAT m_fElapsedTime;        // 0x68: elapsed time
-    TUINT8 m_aUnk6C[4];     // 0x6C: keeps the vectors 16-byte aligned
     TVector4 m_vCameraPosition;    // 0x70
     TVector4 m_vCameraDirection;    // 0x80
 };

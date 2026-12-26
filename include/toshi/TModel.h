@@ -136,8 +136,7 @@ struct TModelLOD {
     TSphere m_BoundingSphere;    // 0x0
     TINT iNumMeshes;             // 0x10
     TMesh **ppMeshes;            // 0x14
-    TUINT8 m_aUnk18[8];          // 0x18
-};
+} __attribute__((aligned(16)));
 
 // A loaded model (0xE0 bytes), as in OpenBarnyard's TModel without the
 // asset files. The code is in src/toshi/TModel.cpp.

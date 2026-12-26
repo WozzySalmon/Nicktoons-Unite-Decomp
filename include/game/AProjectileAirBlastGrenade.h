@@ -38,9 +38,7 @@ public:
     TFLOAT m_fCountdown;                  // 0x4C: countdown
     TFLOAT m_fModelScale;                  // 0x50: model scale
     TINT m_iStage;                    // 0x54: stage, 1 while flying, 2 after a hit
-    TUINT8 m_aUnk58[0x8];             // 0x58..0x5F
     AParticleBurst m_oEffect;           // 0x60
-    TUINT8 m_aUnkB4[0xC];             // 0xB4..0xBF
     AProjectileAirBlastVortex *m_pVortex; // 0xC0: a vortex from the manager
     AParticleSystemGeneric *m_pEffect;                   // 0xC4: the particle effect
     TINT m_iAttackType;                    // 0xC8: 0x64 for Jimmy's type

@@ -27,7 +27,6 @@ public:
 
     TINT m_iActive; // 0xD0: the "Active" property
     TINT m_iActiveOnce; // 0xD4: the "ActiveOnce" property
-    TUINT8 m_aUnkD8[0x8];    // 0xD8
 };
 
 inline TBOOL APropSnapTo::CanSnap() const

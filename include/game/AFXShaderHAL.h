@@ -41,7 +41,6 @@ public:
     TINT m_iUnk70;              // 0x70
     AFXMaterial *m_pDefaultMaterial;      // 0x74
     TFLOAT m_fUnk78;            // 0x78
-    TUINT8 m_aUnk7C[4];         // 0x7C
 };
 
 inline TINT AFXShaderHAL::AddLight(const TVector3 &a_rPosition, TFLOAT a_fIntensity)

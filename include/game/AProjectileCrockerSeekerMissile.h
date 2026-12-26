@@ -54,7 +54,6 @@ public:
     AParticleSystemGeneric *m_pEffect1; // 0x60: the effect released by Finish
     AParticleSystemGeneric *m_pEffect2; // 0x64: the effect released by Finish
     AParticle *m_pParticle; // 0x68: the particle released by Finish
-    TUINT8 m_aUnk6C[0x4]; // 0x6C..0x6F
 };
 
 inline const TCHAR *AProjectileCrockerSeekerMissile::UnkStripped() { return ""; }

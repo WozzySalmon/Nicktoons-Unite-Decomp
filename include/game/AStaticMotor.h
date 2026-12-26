@@ -48,7 +48,6 @@ public:
     virtual void SetSlidingDisabled(bool a_bDisabled);
     virtual TVector4 GetGroundNormal();
 
-    TUINT8 m_aUnk18[0x8]; // 0x18
     TVector4 m_vFacing;    // 0x20
 };
 

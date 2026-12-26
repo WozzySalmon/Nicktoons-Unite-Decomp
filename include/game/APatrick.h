@@ -36,7 +36,6 @@ public:
     TFLOAT m_fAnimationTime; // 0x310
     TFLOAT m_fChatterDelay; // 0x314
     TINT m_iIntroLinePending;   // 0x318
-    TUINT8 m_aUnk31C[0x4]; // 0x31C..0x31F
 };
 
 inline const TCHAR *APatrick::UnkStrippedPatrickFace() { return "PatrickFace"; }

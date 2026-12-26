@@ -42,7 +42,6 @@ public:
     static const TFLOAT ms_afHeights[3];
 
     APlayerEntity *m_pOwner;   // 0x00
-    TUINT8 m_aUnk04[0xC];      // 0x04..0x0F
     TMatrix44 m_aRings[3];     // 0x10: the particles follow these
     AParticle *m_apChains[3];  // 0xD0
     TFLOAT m_afAngle[3];       // 0xDC
@@ -51,7 +50,6 @@ public:
     TFLOAT m_fTimer;           // 0xF8
     TFLOAT m_fUnkFC;           // 0xFC
     TFLOAT m_fUnk100;          // 0x100
-    TUINT8 m_aUnk104[0xC];     // 0x104..0x10F
 };
 
 #endif

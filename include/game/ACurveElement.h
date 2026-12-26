@@ -8,7 +8,6 @@
 class ACurveElement {
 public:
     ACurve m_oCurve; // 0x0
-    TUINT8 m_aUnk4C[4];    // 0x4C
 
     void Set(const TVector4 &a_rP0, const TVector4 &a_rP1, const TVector4 &a_rP2, const TVector4 &a_rP3)
     {

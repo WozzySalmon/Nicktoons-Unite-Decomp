@@ -38,7 +38,6 @@ public:
     ALinearPair m_oGlowScroll;                // 0x15C
     TINT m_iActive;                        // 0x170
     TINT m_iSound;                        // 0x174: sound
-    TUINT8 m_aUnk178[8];                   // 0x178..0x17F
 };
 
 #endif

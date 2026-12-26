@@ -28,7 +28,7 @@ inline TINT ASyndicateGruntUWMelee::GetEnemyType() { return 4; }
 
 inline TFLOAT ASyndicateGruntUWMelee::GetAttackMemoryTime()
 {
-    return g_pGruntData->m_pMemory->m_fUnk4;
+    return g_pGruntData->m_pSightRanges->m_fMelee;
 }
 
 #endif

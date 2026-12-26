@@ -31,7 +31,6 @@ public:
 
     AParticleEmitter *m_pEmitter; // 0x0: the effect's emitter
     AParticle *m_pParticle;        // 0x4: the particle it made
-    TUINT8 m_aUnk08[0x8];       // 0x8..0xF
     TVector4 m_vPosition;          // 0x10: the particle's position
     TINT m_iColour;              // 0x20: its colour word
     TFLOAT m_fSize;            // 0x24: its size

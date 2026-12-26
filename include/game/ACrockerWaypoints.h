@@ -45,11 +45,8 @@ public:
     TINT m_iInitialised;                   // 0x0
     AWaypointTest *m_pTest;      // 0x4: the nodes tested by the random search
     AWaypointIndexList *m_pIndices;          // 0x8: the indices
-    TUINT8 m_aUnkC[0x4];            // 0xC..0xF
     TVector4 m_avPositions[12];         // 0x10..0xCF: the positions
     TINT m_iCount;                  // 0xD0: number of waypoints
-    TUINT8 m_aUnkD4[0x8];            // 0xD4..0xDB
-    TUINT8 m_aUnkDC[0x4];            // 0xDC..0xDF
 };
 
 // The object constructed by AWaypointSearch::AWaypointSearch: two pointers and a position list.
@@ -69,7 +66,6 @@ public:
     AStrafePointTest(const TVector4 &a_r1, const TVector4 &a_r2, const TVector4 &a_r3);
     virtual TBOOL IsPositionAllowed(const TVector4 &a_rcPosition);
 
-    TUINT8 m_aUnk4[0xC];            // 0x4..0xF
     // 0x10..0x3F: the three comparison points (three members: the
     // constructor has no array loop).
     TVector4 m_vStart;

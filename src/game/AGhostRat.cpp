@@ -68,7 +68,7 @@ AGhostRat::AGhostRat()
     GetChar().GetAnimatable()->GetModelRef()->SetPhase1();
     ANTCharEntity *pChar2 = this;
     AShadowManager::ms_pSingleton->AddShadow(pChar2, 0.85f);
-    m_iHealth = pChar2->m_iMaxHealth = g_pGhostRatData->m_iUnk0;
+    m_iHealth = pChar2->m_iMaxHealth = g_pGhostRatData->m_iHealth;
 }
 
 AGhostRat::~AGhostRat()

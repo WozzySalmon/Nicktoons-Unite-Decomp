@@ -145,7 +145,6 @@ public:
     TVector4 m_vPropVelocity; // 0x170
     TFLOAT m_fObjectWeight; // 0x180, "ObjectWeight"
     ANTWorldEntity *m_pPropThrower; // 0x184
-    TUINT8 m_aUnk188[8]; // 0x188..0x18F
     TVector4 m_vRespawnPosition; // 0x190
     TINT m_iPropState; // 0x1A0: state machine
     TFLOAT m_fRespawn; // 0x1A4, "Respawn"
@@ -156,7 +155,6 @@ public:
     TINT16 m_iHitPointsLeft; // 0x1B6
     TFLOAT m_fSplashDamageRadius; // 0x1B8, "SplashDamageRadius"
     TINT16 m_iSplashDamage; // 0x1BC, "SplashDamage"
-    TUINT8 m_aUnk1BE[2]; // 0x1BE..0x1BF
     TFLOAT m_fUnk1C0; // 0x1C0
     TUINT8 m_aUnk1C4[4]; // 0x1C4..0x1C7
     TFLOAT m_fDestructionDelay; // 0x1C8, "DestructionDelay"
@@ -174,11 +172,9 @@ public:
     ACollisionObject *m_pFilter1F8; // 0x1F8
     ACollisionObject *m_pFullSizeCollision; // 0x1FC: the collision object to put back at 0x20
     TINT m_iShrinkState; // 0x200: shrink state
-    TUINT8 m_aUnk204[0xC]; // 0x204..0x20F
     TVector4 m_vShrinkScale; // 0x210: shrink scale
     TFLOAT m_fRattleTime; // 0x220
     TFLOAT m_fRattleDelay; // 0x224
-    TUINT8 m_aUnk228[8]; // 0x228..0x22F
     TVector4 m_vShrunkenScale; // 0x230
     TFLOAT m_fScaleProgress; // 0x240
     TINT16 m_iNoOfPickups; // 0x244, "NoOfPickups"
@@ -193,7 +189,6 @@ public:
     TINT m_iCauseDamageOnTouch; // 0x2B4, "CauseDamageOnTouch"
     TFLOAT m_fRandomAnimationDelay; // 0x2B8
     TINT16 m_iNumRandomAnimations; // 0x2BC: number of random animations
-    TUINT8 m_aUnk2BE[2]; // 0x2BE..0x2BF
     TString8 m_strRandomAnimation; // 0x2C0
     TFLOAT m_fMaxRandomAnimTime; // 0x2CC, "MaxRandomAnimTime"
     TFLOAT m_fMinRandomAnimTime; // 0x2D0, "MinRandomAnimTime"
@@ -219,7 +214,6 @@ public:
     TINT m_aiBones34C[4]; // 0x34C..0x35B: the explosion bone indices (-1: the prop's position)
     TINT m_iNumExplosions; // 0x35C: the number of explosions
     TINT m_iLastAttack; // 0x360
-    TUINT8 m_aUnk364[0xC]; // 0x364..0x36F
 };
 
 #endif

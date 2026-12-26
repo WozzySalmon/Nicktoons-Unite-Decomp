@@ -590,7 +590,7 @@ game/AGUISystem.cpp:
 	.ctors      start:0x7F3149D4 end:0x7F3149D8
 	.dtors      start:0x7F3152C8 end:0x7F3152CC
 	.rodata     start:0x80048EB8 end:0x80048FE8
-	.bss        start:0x800E8E30 end:0x800E8EB0 align:4
+	.bss        start:0x800E8E30 end:0x800E8EB0
 	.sdata      start:0x801956D8 end:0x801956FC align:4
 	.sbss       start:0x80196B70 end:0x80196B80
 
@@ -1026,7 +1026,7 @@ game/ACameraController.cpp:
 	.ctors      start:0x7F314A54 end:0x7F314A58
 	.dtors      start:0x7F31533C end:0x7F315340
 	.rodata     start:0x80052BA8 end:0x80053058
-	.bss        start:0x80126A50 end:0x80126A8C
+	.bss        start:0x80126A50 end:0x80126A90
 	.sdata      start:0x80195960 end:0x80195994 align:4
 	.sbss       start:0x80197358 end:0x80197388
 
@@ -1048,7 +1048,7 @@ game/AEntityAnimUnitTest.cpp:
 	.ctors      start:0x7F314A58 end:0x7F314A5C
 	.dtors      start:0x7F315340 end:0x7F315344
 	.rodata     start:0x80053938 end:0x80053C50
-	.bss        start:0x80126A90 end:0x80126AE4 align:4
+	.bss        start:0x80126A90 end:0x80126AE4
 
 game/AEntityHash.cpp:
 	.vmtext     start:0x7F075134 end:0x7F076214
@@ -1472,7 +1472,7 @@ game/ASyndicateGrunt.cpp:
 	.ctors      start:0x7F314B18 end:0x7F314B1C
 	.dtors      start:0x7F3153FC end:0x7F315400
 	.rodata     start:0x8005E400 end:0x8005EBB0
-	.bss        start:0x80127F20 end:0x8012805C
+	.bss        start:0x80127F20 end:0x80128060
 	.sbss       start:0x801973B0 end:0x801973B4
 
 game/ASyndicateGruntBehaviour.cpp:
@@ -1480,7 +1480,7 @@ game/ASyndicateGruntBehaviour.cpp:
 	.ctors      start:0x7F314B1C end:0x7F314B20
 	.dtors      start:0x7F315400 end:0x7F315404
 	.rodata     start:0x8005EBB0 end:0x8005EE88
-	.bss        start:0x80128060 end:0x801280A0 align:4
+	.bss        start:0x80128060 end:0x801280A0
 
 game/ASyndicateGruntBomber.cpp:
 	.vmtext     start:0x7F0CC254 end:0x7F0CC4AC
@@ -2252,7 +2252,7 @@ game/AWorldPropAnimated.cpp:
 	.ctors      start:0x7F314CA4 end:0x7F314CA8
 	.dtors      start:0x7F315588 end:0x7F31558C
 	.rodata     start:0x8007A0F0 end:0x8007A498
-	.bss        start:0x8012A6A0 end:0x8012A6F0 align:4
+	.bss        start:0x8012A6A0 end:0x8012A6F0
 
 game/AWorldPropStatic.cpp:
 	.vmtext     start:0x7F13E6EC end:0x7F13ED24
@@ -2738,7 +2738,7 @@ game/APropInteractable.cpp:
 	.dtors      start:0x7F315688 end:0x7F31568C
 	.rodata     start:0x80087CD8 end:0x80088B48
 	.data       start:0x800B81CC end:0x800B81FC
-	.bss        start:0x8012B300 end:0x8012B374
+	.bss        start:0x8012B300 end:0x8012B380
 
 game/APropPickupable.cpp:
 	.vmtext     start:0x7F1684F4 end:0x7F16A238

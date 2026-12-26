@@ -17,7 +17,6 @@ struct ACollisionHitBlock {
     TVector3 m_vVertex0;     // 0x10
     TVector3 m_vVertex1;     // 0x1C
     TVector3 m_vVertex2;     // 0x28
-    TUINT8 m_aUnk34[0xC];    // 0x34
     TVector4 m_vNormal;      // 0x40
 
     TVector4 *GetBox() { return (TVector4 *)&m_vVertex0; }

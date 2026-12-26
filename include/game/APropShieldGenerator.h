@@ -50,7 +50,6 @@ public:
     TINT m_iToggledOwner; // 0x1D0
     void (*m_pfnOnDestroyed)(void *, TINT); // 0x1D4
     TINT m_iOnDestroyedArg; // 0x1D8
-    TUINT8 m_aUnk1DC[4]; // 0x1DC: tail padding
 
     static const TFLOAT ms_fShieldHeight;
 };

@@ -26,7 +26,6 @@ public:
     T2Array<TFLOAT, 2> m_afHoldTimes;           // 0x1A0..0x1A7
     T2Array<ANTWorldEntity *, 2> m_apHolders; // 0x1A8..0x1AF
     TINT m_iNumHolders;        // 0x1B0
-    TUINT8 m_aUnk1B4[0xC]; // 0x1B4..0x1BF
 };
 
 #endif

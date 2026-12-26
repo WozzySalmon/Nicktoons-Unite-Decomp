@@ -39,9 +39,7 @@ public:
     TINT m_iRunning;                   // 0x00: 1 while running
     TINT m_iGrowing;                   // 0x04: 1 while growing
     TFLOAT m_fUnk08;                 // 0x08
-    TUINT8 m_aUnk0C[0x4];            // 0x0C
     AParticleBurst m_oBurst;           // 0x10..0x63
-    TUINT8 m_aUnk64[0xC];            // 0x64
     ALinearPair m_aScales[2];       // 0x70: the two models' scales
     TRef<AModelInstance> m_pModel1;  // 0x98
     TRef<AModelInstance> m_pModel2;  // 0x9C

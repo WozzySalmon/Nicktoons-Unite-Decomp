@@ -67,7 +67,6 @@ public:
     TINT m_iNodeBBone;               // 0x198
     SListStorage m_oList19C;      // 0x19C
     SListStorage m_oList1A0;      // 0x1A0
-    TUINT8 m_aUnk1A4[0xC];        // 0x1A4..0x1AF
 };
 
 #endif

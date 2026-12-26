@@ -45,18 +45,15 @@ public:
     AParticleSystemGeneric *m_pEffect1;        // 0x4C: a flame particle
     AParticleSystemGeneric *m_pEffect2;        // 0x50
     TFLOAT m_fSpiralAngle;                  // 0x54
-    TUINT8 m_aUnk58[8];               // 0x58..0x5F
     TVector4 m_vFlamePosition;                // 0x60
     ADoubleRingEffect m_oRings;            // 0x70
     TINT m_iFlareState;                    // 0x7C
     TFLOAT m_fBoostTime;                  // 0x80
     TINT m_iCharged;                    // 0x84: fired with a charged gun
     AProjectileShadow m_oShadow;            // 0x88
-    TUINT8 m_aUnk98[8];               // 0x98..0x9F
     TVector4 m_vDirection;                // 0xA0
     TINT m_iLevel;                    // 0xB0
     TINT m_iHasTarget;                    // 0xB4
-    TUINT8 m_aUnkB8[8];               // 0xB8..0xBF
     TVector4 m_vTargetPosition;                // 0xC0
 };
 

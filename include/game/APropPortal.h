@@ -39,7 +39,6 @@ public:
     TRef<AModelInstance> m_pPortalModel; // 0x18C: counted "fx_portal_02" model
     TFLOAT m_fPortalStateTime;            // 0x190: the current state's time
     TINT m_iPortalState;              // 0x194: the animation state
-    TUINT8 m_aUnk198[0x8];       // 0x198..0x19F
 };
 
 #endif

@@ -50,7 +50,6 @@ public:
     TFLOAT m_fTurnSpeed1; // 0x22C: the model's turning speed
     TFLOAT m_fTurnSpeed2; // 0x230: the second model's turning speed
     TINT m_iEffectRunning;                    // 0x234: the effect is running
-    TUINT8 m_aUnk238[8];               // 0x238..0x23F
 };
 
 #endif

@@ -697,9 +697,7 @@ void AAINetwork::LoadNodes(NodeData *a_pNodes, TINT a_iCount, AAINode **a_ppNode
     for (TINT i = 0; i < a_iCount; i++) {
         TUINT32 uiNodeFlags = a_pNodes[i].uiFlags;
         TUINT32 uiID = a_pNodes[i].uiID;
-        // Built from the components (the copy constructor gives other code).
-        const TVector4 &rvFilePosition = a_pNodes[i].vPosition;
-        TVector4 vPosition(rvFilePosition.x, rvFilePosition.y, rvFilePosition.z, rvFilePosition.w);
+        TVector4 vPosition(a_pNodes[i].fX, a_pNodes[i].fY, a_pNodes[i].fZ, a_pNodes[i].fW);
         TUINT8 uiNumLinks = 16;
 
         if ((uiVersion == 1 && uiFlags != 0) || uiVersion > 1)

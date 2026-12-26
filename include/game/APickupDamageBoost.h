@@ -33,7 +33,6 @@ public:
     ADamageBoostEffect m_aEffects[3]; // 0x250..0x3CF: three 0x80-byte helpers
     TMatrix44 m_mSpin;           // 0x3D0 (translation row at 0x400)
     AParticleSystemGeneric *m_pEffect;   // 0x410
-    TUINT8 m_aUnk414[0xC];         // 0x414..0x41F
 };
 
 #endif

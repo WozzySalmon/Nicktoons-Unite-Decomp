@@ -29,7 +29,6 @@ public:
     TFLOAT m_fGlowPhase;             // 0x188: the glow's phase
     AParticleEmitter *m_pParticleEmitter;   // 0x18C
     TFLOAT m_fParticleTime;             // 0x190: the particles' timer
-    TUINT8 m_aUnk194[0xC];        // 0x194..0x19F
 };
 
 #endif

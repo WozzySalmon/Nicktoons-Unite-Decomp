@@ -44,11 +44,9 @@ public:
     AProjectileShadow m_oShadow;          // 0x50
     AOscillatingValue m_oPulse;          // 0x60 (0x18 bytes)
     AParticleSystemGeneric *m_pTrail;      // 0x78
-    TUINT8 m_aUnk7C[4];             // 0x7C
     AMissileEffect m_oShockwave;       // 0x80
     TFLOAT m_fFlyTime;               // 0x140
     TINT m_iHitSound;                 // 0x144
-    TUINT8 m_aUnk148[8];            // 0x148
 };
 
 inline const TCHAR *AProjectileVladFastAttackMissile::UnkStripped() { return ""; }

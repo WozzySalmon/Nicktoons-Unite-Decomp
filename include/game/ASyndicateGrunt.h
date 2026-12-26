@@ -61,7 +61,6 @@ public:
     AProjectileGruntBomb *m_pBomb; // 0x420
     TINT m_iUnk424;          // 0x424
     TINT m_iUnk428;          // 0x428
-    TUINT8 m_aUnk42C[4];     // 0x42C..0x42F
 };
 
 TINT GetEnemyType(const TClass *a_pClass);

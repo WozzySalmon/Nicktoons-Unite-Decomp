@@ -45,10 +45,8 @@ public:
 
     ANTWorldEntity *m_pEntity; // 0x00
     TFLOAT m_fTime;           // 0x04: time spent on the travelator
-    TUINT8 m_aUnk08[8];        // 0x08..0x0F
     TVector4 m_vMoved;       // 0x10
     TFLOAT m_afOldSpeeds[7];       // 0x20..0x38
-    TUINT8 m_aUnk3C[4];        // 0x3C..0x3F
 };
 
 // A trigger that carries the entities standing on it along a path read from
@@ -76,13 +74,11 @@ public:
 
     TVector4 m_vDirection;              // 0x100
     TFLOAT m_fSpeed;                  // 0x110: "Speed"
-    TUINT8 m_aUnk114[0xC];             // 0x114..0x11F
     TVector4 m_vVelocity;              // 0x120: direction times speed
     TINT m_iTriggerBy;                    // 0x130: "TriggerBy" mode
     TINT m_iCanTrigger;                    // 0x134: "CanTrigger" mode
     T2DynamicVector<ATravelatorEntry> m_oEntries; // 0x138
     TClassVector m_oClasses;     // 0x150
-    TUINT8 m_aUnk168[8];               // 0x168..0x16F
 };
 
 #endif

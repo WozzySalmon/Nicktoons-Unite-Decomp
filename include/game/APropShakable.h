@@ -51,7 +51,6 @@ public:
     TINT m_iWasShaken;                     // 0x1B8
     TINT m_iTriggerOnce;                     // 0x1BC: "TriggerOnce"
     TINT m_iPickupType; // 0x1C0: the pickup type; its high byte is copied into each record
-    TUINT8 m_aUnk1C4[0xC];              // 0x1C4..0x1CF
 };
 
 inline TBOOL APropShakable::IsAttackableProp() { return TTRUE; }

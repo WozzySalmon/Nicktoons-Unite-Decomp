@@ -31,7 +31,6 @@ public:
     TFLOAT m_fBounceSpeed;        // 0x278
     TBOOL m_iLiftPattern;         // 0x27C
     TPString8 m_strStopper;   // 0x280, "Stopper"
-    TUINT8 m_aUnk284[0xC];   // 0x284..0x28F, to the class's 0x290 alignment
 };
 
 #endif

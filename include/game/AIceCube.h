@@ -39,12 +39,10 @@ public:
     AKeyframedValue m_oPoolGrow; // 0x188
     AKeyframedValue m_oPoolFade; // 0x1CC
     ANTWorldEntity *m_pFrozen; // 0x210
-    TUINT8 m_aUnk214[0xC];    // 0x214..0x21F
     TVector4 m_vCubeSize;       // 0x220
     TINT m_iPhase;           // 0x230: -1 idle, 0 growing, 1 waiting, 2 fading
     TFLOAT m_fFrozenTime;         // 0x234
     TRef<AModelInstance> m_pWaterPool; // 0x238
-    TUINT8 m_aUnk23C[0x4];    // 0x23C
     TVector4 m_vFullScale;       // 0x240
 };
 

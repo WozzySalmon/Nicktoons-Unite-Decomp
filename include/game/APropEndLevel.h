@@ -24,7 +24,6 @@ public:
     TBOOL CanInteract() { return TTRUE; }
 
     TINT m_iShowGoddard;            // 0x110: the "ShowGoddard" flag
-    TUINT8 m_aUnk114[0xC];     // 0x114..0x11F: tail padding to 0x120
 };
 
 #endif

@@ -55,7 +55,6 @@ public:
 
     TUINT16 m_uiCount;   // 0x0
     TUINT16 m_uiRenderCount;    // 0x2
-    TUINT8 m_aUnk04[0xC]; // 0x4
     TVector4 m_vEmitPosition;   // 0x10
     TINT m_iUnk20;       // 0x20
     ASysMaterial *m_pMaterial; // 0x24

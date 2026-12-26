@@ -86,7 +86,7 @@ AMiniFleabot::AMiniFleabot()
     ANTCharEntity *pChar = this;
     pChar->m_fSpeed = 6.0f;
     pChar->m_fMoveSpeed = 6.0f;
-    pChar->m_iMaxHealth = g_pMiniFleabotData->m_pTuning->m_iUnk0;
+    pChar->m_iMaxHealth = g_pMiniFleabotData->m_pTuning->m_iHealth;
     m_iHealth = pChar->m_iMaxHealth;
     FindComponent<AMotorComponent>()->SetMaxSpeed(6.0f);
     m_oEntityFlags.Set(2, TFALSE);
@@ -412,19 +412,19 @@ void AMiniFleabot::PlanJump()
         else
             fSide = 1.0f;
 
-        if (fDistance < g_pMiniFleabotData->m_pRanges->m_fUnk4) {
+        if (fDistance < g_pMiniFleabotData->m_pRanges->m_fMinRange) {
             vSearch = m_vTranslation -
-                      vDirection * (g_pMiniFleabotData->m_pRanges->m_fUnk8 * 0.5f - fDistance) * fSide;
-        } else if (fDistance < g_pMiniFleabotData->m_pTuning->m_fUnk4) {
+                      vDirection * (g_pMiniFleabotData->m_pRanges->m_fMaxRange * 0.5f - fDistance) * fSide;
+        } else if (fDistance < g_pMiniFleabotData->m_pTuning->m_fJumpSpeed) {
             vSearch = m_vTranslation + vDirection * fDistance * fSide;
         } else {
-            vSearch = m_vTranslation + vDirection * g_pMiniFleabotData->m_pTuning->m_fUnk4 * fSide;
+            vSearch = m_vTranslation + vDirection * g_pMiniFleabotData->m_pTuning->m_fJumpSpeed * fSide;
         }
 
         AAINetwork::ClosestNodes::Iterator it;
         AAINetwork::ClosestNodes::Iterator itEnd;
         AAINetwork::ClosestNodes &rNodes = AAINetwork::GetSingleton()->GetClosestNodes2(
-            vSearch, g_iFleabotJumpMaxNodes, g_pMiniFleabotData->m_pTuning->m_fUnk4, 0xFF);
+            vSearch, g_iFleabotJumpMaxNodes, g_pMiniFleabotData->m_pTuning->m_fJumpSpeed, 0xFF);
         itEnd = rNodes.End();
         it = rNodes.Begin();
         for (; it != itEnd; ++it) {
@@ -455,7 +455,7 @@ void AMiniFleabot::PlanJump()
             if (bOccupied || !bGround)
                 continue;
             if (TVector4::DistanceXZ(pNode->m_vPosition, m_vTranslation) >=
-                g_pMiniFleabotData->m_pTuning->m_fUnk4 * 1.5f)
+                g_pMiniFleabotData->m_pTuning->m_fJumpSpeed * 1.5f)
                 continue;
 
             TVector4 vStart;
@@ -463,9 +463,9 @@ void AMiniFleabot::PlanJump()
             TVector4 vNode;
             vNode = pNode->m_vPosition;
             m_iLineOfSight = 1;
-            TVector4 vGravity(0.0f, g_pMiniFleabotData->m_pTuning->m_fUnk8, 0.0f, 1.0f);
+            TVector4 vGravity(0.0f, g_pMiniFleabotData->m_pTuning->m_fJumpGravity, 0.0f, 1.0f);
             TFLOAT fHeight =
-                TVector4::DistanceXZ(vNode, m_vTranslation) / g_pMiniFleabotData->m_pTuning->m_fUnk4 + 2.0f;
+                TVector4::DistanceXZ(vNode, m_vTranslation) / g_pMiniFleabotData->m_pTuning->m_fJumpSpeed + 2.0f;
             m_oJump.SetTimeScale(0.7f);
             m_oJump.Create(vGravity, m_vTranslation, vNode,
                                   TMath::Min(m_vTranslation.y, vNode.y) - fHeight);
@@ -502,8 +502,8 @@ void AMiniFleabot::PlanJump()
         }
     }
 
-    TVector4 vGravity(0.0f, g_pMiniFleabotData->m_pTuning->m_fUnk8, 0.0f, 1.0f);
-    TFLOAT fHeight = TVector4::DistanceXZ(vTarget, m_vTranslation) / g_pMiniFleabotData->m_pTuning->m_fUnk4 + 2.0f;
+    TVector4 vGravity(0.0f, g_pMiniFleabotData->m_pTuning->m_fJumpGravity, 0.0f, 1.0f);
+    TFLOAT fHeight = TVector4::DistanceXZ(vTarget, m_vTranslation) / g_pMiniFleabotData->m_pTuning->m_fJumpSpeed + 2.0f;
     m_oJump.SetTimeScale(0.7f);
     TFLOAT fApex = (GetTranslation().y + vTarget.y) * 0.5f - fHeight;
     const TFLOAT &rLowest = TMath::Min(m_vTranslation.y, vTarget.y);

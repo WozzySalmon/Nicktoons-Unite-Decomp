@@ -24,7 +24,6 @@ public:
     TMatrix44 m_oFireTransform;  // 0x190
     AParticle *m_pParticle; // 0x1D0
     TFLOAT m_fScaleFactor;     // 0x1D4
-    TUINT8 m_aUnk1D8[0x8]; // 0x1D8
 };
 
 #endif

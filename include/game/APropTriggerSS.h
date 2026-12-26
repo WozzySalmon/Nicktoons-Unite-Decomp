@@ -31,7 +31,6 @@ public:
     TINT m_iEndLevel;          // 0x100: the EndLevel property
     TINT m_iStarted;          // 0x104: set once the sequence has been started
     TPString8 m_strSequence; // 0x108
-    TUINT8 m_aUnk10C[4];     // 0x10C..0x10F
 };
 
 inline APropTriggerSS::APropTriggerSS()

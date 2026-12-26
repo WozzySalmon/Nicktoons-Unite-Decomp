@@ -107,7 +107,6 @@ public:
     TFLOAT m_fStunTime;         // 0x32C: the stun time
     TFLOAT m_fStunTimeLeft;         // 0x330: the stun time left
     ADizzyStars *m_pDizzyStars;  // 0x334: the stun effect
-    TUINT8 m_aUnk338[8];      // 0x338..0x33F: not used in this unit
 };
 
 inline AZombieBase::AZombieBase()

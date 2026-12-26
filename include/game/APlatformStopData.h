@@ -9,7 +9,6 @@
 // position and five floats. Its implicit copy constructor copies exactly those members.
 struct APlatformStopData {
     TINT m_iPathIndex;               // 0x00
-    TUINT8 m_aUnk04[0xC];     // 0x04
     APlatformPosition m_oPosition;    // 0x10
     TFLOAT m_afValues[5];         // 0x20..0x30
 

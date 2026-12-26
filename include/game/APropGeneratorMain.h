@@ -95,7 +95,6 @@ public:
     TFLOAT m_fSaved250;                    // 0x250
     TINT m_iSaved254;                      // 0x254
     TINT m_iSaved258;                      // 0x258
-    TUINT8 m_aUnk25C[4];                   // 0x25C..0x25F
 };
 
 inline TINT APropGeneratorMain::CanBeFrozen() { return m_iState1E0 != 0 ? 1 : 0; }

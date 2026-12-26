@@ -19,7 +19,6 @@ public:
 
     TINT m_iMusic;        // 0x100: id from "Music", -1 until set
     TINT m_iUsed;        // 0x104: set to 1 when the music is first used
-    TUINT8 m_aUnk108[0x8]; // 0x108
 };
 
 #endif

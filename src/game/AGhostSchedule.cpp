@@ -375,9 +375,9 @@ TFLOAT AGhostSchedule::GetAttackWaitTime()
     TINT iState = GetGhost()->m_iWeapon;
     switch (iState) {
     case 13:
-        return AGhostData::ms_pSingleton->m_pAttack->m_fUnk2C;
+        return AGhostData::ms_pSingleton->m_pAttack->m_fMeleeWaitTime;
     case 12:
-        return AGhostData::ms_pSingleton->m_pAttack->m_fUnk30;
+        return AGhostData::ms_pSingleton->m_pAttack->m_fChargeWaitTime;
     default:
         return 0.5f;
     }

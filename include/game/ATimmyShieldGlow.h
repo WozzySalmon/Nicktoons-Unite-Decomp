@@ -18,7 +18,6 @@ public:
     virtual ~ATimmyShieldSpark() {}
 
     AParticle *m_pParticle;   // 0x8
-    TUINT8 m_aUnkC[4];    // 0xC..0xF
     TVector4 m_vOffset;    // 0x10..0x1F
 } __attribute__((aligned(16)));
 
@@ -38,10 +37,8 @@ public:
     // Gives the particle emitter back and empties the list of sparks.
     void ClearSparks();
 
-    TUINT8 m_aUnk38[0x8];         // 0x38..0x3F
     TFLOAT m_fTimeLeft;              // 0x40: the time left
     AParticleEmitter *m_pSparkEmitter;   // 0x44: the sparks' emitter
-    TUINT8 m_aUnk48[0x8];         // 0x48..0x4F
     TVector4 m_vSparkDirection;            // 0x50: the direction the sparks fly in
     TFLOAT m_fSparkTime;              // 0x60: the time since the last spark
     T2DList<ATimmyShieldSpark> m_oSparks; // 0x64

@@ -29,7 +29,6 @@ public:
 
     TRef<AModelInstance> m_pModel430; // 0x430: a counted model instance
     TINT m_iBone434;             // 0x434
-    TUINT8 m_aUnk438[0x8];       // 0x438..0x43F
 };
 
 inline TINT ASyndicateGruntW::GetEnemyType() { return 3; }

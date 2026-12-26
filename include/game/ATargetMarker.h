@@ -28,7 +28,7 @@ public:
 
     // The original's TVector4 is 16-aligned: the class is 0x30 bytes and its
     // derived classes' data starts at 0x30.
-    TVector4 m_vPos __attribute__((aligned(16))); // 0x00
+    TVector4 m_vPos; // 0x00
     TFLOAT m_fOpacity;         // 0x10
     TINT m_iScalesWithDistance;           // 0x14
     TINT m_iShown;           // 0x18

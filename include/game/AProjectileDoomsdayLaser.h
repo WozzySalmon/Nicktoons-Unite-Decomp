@@ -43,7 +43,6 @@ public:
     TFLOAT m_fSpiralAngle;               // 0x50
     TFLOAT m_fSpiralOffset;               // 0x54
     TFLOAT m_fStartDelay;               // 0x58
-    TUINT8 m_aUnk5C[4];            // 0x5C
     TMatrix44 m_mStart;            // 0x60
     TFLOAT m_fSpiralDistance;               // 0xA0
     ANTCharEntity *m_pShooter;       // 0xA4
@@ -54,7 +53,6 @@ public:
     TINT m_iNormalFilter;                 // 0xC4
     TINT m_iPhasedFilter;                 // 0xC8
     AProjectileShadow m_oShadow;         // 0xCC
-    TUINT8 m_aUnkDC[4];            // 0xDC
 };
 
 #endif

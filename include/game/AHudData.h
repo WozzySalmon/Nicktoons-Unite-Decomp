@@ -35,20 +35,6 @@ public:
     class AHudMenuColours *m_pColours; // 0x34: the option toggles' look
     class AHudPlayerIconData *m_pPlayerIcons; // 0x38: the player icons' spacing and scales
     class AHudSaveSlotData *m_pSaveSlots; // 0x3C: colour arrays read by the save-slot state
-    TUINT8 m_aUnk40[0x9C]; // 0x40..0xDB
-    TFLOAT m_fUnkDC;   // 0xDC
-    TUINT8 m_aUnkE0[0x90]; // 0xE0..0x16F
-    TFLOAT m_fUnk170;  // 0x170
-    TUINT8 m_aUnk174[4]; // 0x174
-
-    TFLOAT m_fUnk178;  // 0x178
-    TFLOAT m_fUnk17C;  // 0x17C
-    TFLOAT m_fUnk180;  // 0x180
-    TFLOAT m_fUnk184;  // 0x184
-    TUINT8 m_aUnk188[0x4C]; // 0x188..0x1D3
-    TFLOAT m_fUnk1D4;  // 0x1D4
-    TFLOAT m_fUnk1D8;  // 0x1D8
-    TFLOAT m_fUnk1DC;  // 0x1DC
 
     static AHudData *ms_pSingleton;
 };
@@ -64,7 +50,7 @@ public:
     TFLOAT m_fIconScale0;       // 0x10
     TFLOAT m_fIconScale3;       // 0x14
     TFLOAT m_fArrowScale;  // 0x18
-    TFLOAT m_fUnk1C;       // 0x1C
+    TFLOAT m_fUnused1C;    // 0x1C: 1.0, not read
     TFLOAT m_fWidth;       // 0x20: an icon's size
     TFLOAT m_fHeight;      // 0x24
     TFLOAT m_fIconRowY;       // 0x28: the pause menu's icon row height (share of the menu's)
@@ -117,8 +103,8 @@ public:
     TFLOAT m_afBarColour[3]; // 0x38: the menu's highlight bar
     TFLOAT m_fTitleBarHeight;     // 0x44
     TFLOAT m_afArrowColour[3]; // 0x48: the level picker's arrows
-    TFLOAT m_fUnk54;     // 0x54
-    TFLOAT m_fUnk58;     // 0x58
+    TFLOAT m_fUnused54;     // 0x54: 3.0, not read
+    TFLOAT m_fUnused58;     // 0x58: 1.0, not read
     TFLOAT m_fArrowDistance;     // 0x5C: the arrows' distance from the middle
     TFLOAT m_fLevelSelectMargin;     // 0x60: the level picker's menu
     TFLOAT m_fLevelSelectExtraHeight;     // 0x64
@@ -130,7 +116,7 @@ public:
     TFLOAT m_fBackgroundDelay;     // 0x7C: the time before it fades in
     TFLOAT m_fBackgroundAlpha;     // 0x80: its full alpha
     TFLOAT m_afPauseMessageColour[3];  // 0x84: the pause menu's message colour (0 to 1)
-    TUINT8 m_aUnk90[0xA0 - 0x90];
+    TFLOAT m_afUnused90[4];  // 0x90: 3.0, 1.75, 1.0 and 1.5, not read
     TFLOAT m_fPauseMessageFadeSpeed;      // 0xA0: the pause menu's message's fade speed
     TFLOAT m_fPauseTextRise;      // 0xA4: how far the pause menu's text moves up
     TFLOAT m_fPauseMessageRise;      // 0xA8: how far its message moves up
@@ -139,11 +125,11 @@ public:
     TFLOAT m_fPlayerMenuWidth1;      // 0xB4: the pause menu's layout for each kind (0, 2, other)
     TFLOAT m_fPlayerMenuWidth2;      // 0xB8
     TFLOAT m_fPlayerMenuWidth3;      // 0xBC
-    TUINT8 m_aUnkC0[0xC8 - 0xC0];
+    TFLOAT m_afUnusedC0[2];      // 0xC0: 0.9 and 0.7, not read
     TFLOAT m_fPlayerNameScale;      // 0xC8: the player's name's scale
     TFLOAT m_afPauseEntryColour[3];  // 0xCC: the pause menu's entry colour (0 to 1)
     TFLOAT m_fPlayerMenuMargin;      // 0xD8: the pause menu's layout
-    TUINT8 m_aUnkDC[0xE0 - 0xDC];
+    TFLOAT m_fUnusedDC;      // 0xDC: 0.7, not read
     TFLOAT m_fQuitMenuExtraHeight;      // 0xE0: the in-game quit screen's menu offsets
     TFLOAT m_fQuitMenuWidth;      // 0xE4
     TFLOAT m_afScoreNameColour[3];  // 0xE8: the end-of-level rows' name colour (0 to 1)
@@ -173,7 +159,7 @@ public:
     TFLOAT m_fCountBlue;    // 0x17C
     TFLOAT m_fCountTextWidth;    // 0x180
     TFLOAT m_fCountValueWidth;    // 0x184
-    TUINT8 m_aUnk188[4]; // 0x188
+    TFLOAT m_fUnused188;    // 0x188: 70.0, not read
     TFLOAT m_fCountPictureScale;    // 0x18C
     TFLOAT m_fRollUpTime;    // 0x190: the time a HUD counter takes to roll up
     TFLOAT m_fTextFrameScale;    // 0x194: the text box frame's height scale
@@ -195,12 +181,12 @@ public:
     union { TINT m_iShadowX; TFLOAT m_fTimmyY; }; // 0x10
     union { TINT m_iShadowY; TFLOAT m_fTimmyAngle; }; // 0x14
     union { TINT m_iBarWidth; TFLOAT m_fDannyX; }; // 0x18
-    union { void *m_pUnk1C; TFLOAT m_fDannyY; }; // 0x1C
+    union { TINT m_iUnused1C; TFLOAT m_fDannyY; }; // 0x1C: 1 in the other blocks, not read
     union { TINT m_iPictureX; TFLOAT m_fDannyAngle; }; // 0x20
     union { TINT m_iPictureY; TFLOAT m_fBobX; }; // 0x24
     union { TINT m_iWalkerPictureX; TFLOAT m_fBobY; }; // 0x28
     union { TINT m_iWalkerPictureY; TFLOAT m_fBobAngle; }; // 0x2C
-    TUINT8 m_aUnk30[4];  // 0x30
+    TFLOAT m_fUnused30;  // 0x30: 1.0, not read
     TFLOAT m_fHudWidth;     // 0x34
     TFLOAT m_fHudHeight;     // 0x38
     TFLOAT m_fNameScale;     // 0x3C: the character HUD's name scale
@@ -235,7 +221,7 @@ public:
     TFLOAT m_fIconFadeDelay;     // 0xD4
     TFLOAT m_fIconFadeSpeed;     // 0xD8
     TFLOAT m_fWeaponAlpha;     // 0xDC: the weapon icon fades to it
-    TUINT8 m_aUnkE0[4];  // 0xE0..0xE3
+    TFLOAT m_fUnusedE0;     // 0xE0: 0.85, not read
     TFLOAT m_fJimmyScale;     // 0xE4: Jimmy's HUD scale
     TFLOAT m_fTimmyScale;     // 0xE8: Timmy's
     TFLOAT m_fBobScale;     // 0xEC: SpongeBob's
@@ -342,7 +328,7 @@ public:
     TINT m_iShadowX;        // 0x10
     TINT m_iShadowY;        // 0x14
     TINT m_iBarWidth;        // 0x18
-    void *m_pUnk1C;        // 0x1C
+    TINT m_iUnused1C;       // 0x1C: 1, not read
     TINT m_iPictureX;        // 0x20
     TINT m_iPictureY;        // 0x24
     TFLOAT m_fIconOffsetY;       // 0x28: the icon's y offset
@@ -372,10 +358,10 @@ public:
     TFLOAT m_fBackRed1, m_fBackGreen1, m_fBackBlue1;
     TFLOAT m_fBackRed2, m_fBackGreen2, m_fBackBlue2;
     TFLOAT m_fBackRed3, m_fBackGreen3, m_fBackBlue3;
-    TUINT8 m_aUnk54[4];
+    TFLOAT m_fUnused54; // 0x54: 5.0, not read
     TFLOAT m_fBoxGhostTime; // 0x58: the message time AActorBoxGhost uses
     TFLOAT m_fTriggerTextTime; // 0x5C: how long APropTriggerText shows its message
-    TUINT8 m_aUnk60[4]; // 0x60
+    TFLOAT m_fUnused60; // 0x60: 9.0, not read
     TFLOAT m_fTutorialTime;    // 0x64: the question-mark message's time
 };
 

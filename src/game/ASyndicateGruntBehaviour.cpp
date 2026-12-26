@@ -182,7 +182,7 @@ TBOOL ASyndicateGruntBehaviour::GetRetreatPosition(TVector4 *a_pOut, TINT a_iUnk
     *a_pOut = m_pOwner->m_vTranslation - pTarget->m_vTranslation;
     a_pOut->y = 0.0f;
     a_pOut->NormaliseXZ();
-    a_pOut->Multiply(g_pGruntData->m_pAttack->m_fUnk8);
+    a_pOut->Multiply(g_pGruntData->m_pTuning->m_fMeleeRange);
     a_pOut->Add(m_pOwner->m_vTranslation);
     return 1;
 }
@@ -207,7 +207,7 @@ AAIEnemyNode *ASyndicateGruntBehaviour::ChooseEnemy()
             TFLOAT fDistance = TVector4::DistanceSq(m_pOwner->m_vTranslation,
                                                     it->m_pEnemy->m_vTranslation);
             if (g_oSyndicateGruntTargets.GetCount(it->m_pEnemy) <= 3) {
-                TFLOAT fRadius = g_pGruntData->m_pMemory->m_fUnk0;
+                TFLOAT fRadius = g_pGruntData->m_pSightRanges->m_fGrunt;
                 if (fDistance < fRadius * fRadius)
                     return it;
             }
@@ -244,14 +244,14 @@ TBOOL ASyndicateGruntBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, 
         a_iWeapon = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
     switch (a_iWeapon) {
     case 7:
-        *a_pf1 = g_pGruntData->m_pRanges->m_fUnk0;
-        *a_pf2 = g_pGruntData->m_pRanges->m_fUnk4;
-        *a_pf3 = g_pGruntData->m_pRanges->m_fUnk8;
+        *a_pf1 = g_pGruntData->m_pRanges->m_oGruntClose.m_fPreferredMin;
+        *a_pf2 = g_pGruntData->m_pRanges->m_oGruntClose.m_fPreferredMax;
+        *a_pf3 = g_pGruntData->m_pRanges->m_oGruntClose.m_fPreferredTolerance;
         return 1;
     case 6:
-        *a_pf1 = g_pGruntData->m_pRanges->m_fUnk14;
-        *a_pf2 = g_pGruntData->m_pRanges->m_fUnk18;
-        *a_pf3 = g_pGruntData->m_pRanges->m_fUnk1C;
+        *a_pf1 = g_pGruntData->m_pRanges->m_oGruntFar.m_fPreferredMin;
+        *a_pf2 = g_pGruntData->m_pRanges->m_oGruntFar.m_fPreferredMax;
+        *a_pf3 = g_pGruntData->m_pRanges->m_oGruntFar.m_fPreferredTolerance;
         return 1;
     }
     return AEnemyBehaviour::GetPreferredRange(a_pf1, a_pf2, a_pf3, -1);
@@ -270,16 +270,16 @@ TINT ASyndicateGruntBehaviour::GetRangeZone(TFLOAT a_fDistance)
     TINT iMode = static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pOwner - 0x10))->m_iGruntType;
     switch (iMode) {
     case 2:
-        fInner = g_pGruntData->m_pRanges->m_fUnk38;
-        fOuter = g_pGruntData->m_pRanges->m_fUnk48;
+        fInner = g_pGruntData->m_pRanges->m_oMeleeClose.m_fMaxDistance;
+        fOuter = g_pGruntData->m_pRanges->m_oMeleeFar.m_fMinDistance;
         break;
     case 1:
-        fInner = g_pGruntData->m_pRanges->m_fUnk60;
-        fOuter = g_pGruntData->m_pRanges->m_fUnk70;
+        fInner = g_pGruntData->m_pRanges->m_oBomberClose.m_fMaxDistance;
+        fOuter = g_pGruntData->m_pRanges->m_oBomberFar.m_fMinDistance;
         break;
     default:
-        fInner = g_pGruntData->m_pRanges->m_fUnk10;
-        fOuter = g_pGruntData->m_pRanges->m_fUnk20;
+        fInner = g_pGruntData->m_pRanges->m_oGruntClose.m_fMaxDistance;
+        fOuter = g_pGruntData->m_pRanges->m_oGruntFar.m_fMinDistance;
     }
     if (a_fDistance < 0.0f)
         return -1;

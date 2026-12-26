@@ -130,7 +130,6 @@ public:
     TFLOAT m_fUnk448;           // 0x448
     TFLOAT m_fRecoil2;           // 0x44C
     TINT m_iDashStep;             // 0x450
-    TUINT8 m_aUnk454[0xC];      // 0x454..0x45F
     AShieldDoomsday m_oShield;  // 0x460..0x5DF
     TUINT8 m_aUnk5E0[0x10];     // 0x5E0..0x5EF
     TFLOAT m_fRecoil;           // 0x5F0: the recoil distance
@@ -138,7 +137,6 @@ public:
     TINT m_iUnk5F8;             // 0x5F8
     TINT m_iSpineBone;             // 0x5FC: "c_spine" bone
     TINT m_iFrozenInIce;             // 0x600
-    TUINT8 m_aUnk604[0xC];      // 0x604..0x60F
 };
 
 #endif

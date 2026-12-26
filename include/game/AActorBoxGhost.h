@@ -30,7 +30,6 @@ public:
     TINT m_iGameWon;           // 0x170
     TINT m_iHasTalked;           // 0x174
     ANamedAnimation *m_pTalkAnimation;  // 0x178
-    TUINT8 m_aUnk17C[0x4];    // 0x17C..0x17F
 };
 
 #endif

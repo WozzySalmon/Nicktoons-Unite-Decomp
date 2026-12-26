@@ -46,7 +46,6 @@ private:
     ANTWorldEntity *m_pLastBlocker;                  // 0x78: m_pBlocker of the last solution
     TFLOAT m_fLastSolution;                          // 0x7C
     AStack<ANTWorldEntity *, 20> m_lMovingBlockers;  // 0x80
-    TUINT8 m_aUnkD4[0xC];                            // 0xD4..0xDF
 };
 
 #endif

@@ -55,14 +55,11 @@ public:
     TRef<AModelInstance> m_oModel;   // 0x58: "crocker_missile"
     TINT m_iStarBone;                // 0x5C: the model's "ch_locator_star"
     TFLOAT m_fTime;                  // 0x60
-    TUINT8 m_aUnk64[0xC];            // 0x64..0x6F
     AParticleBurst m_oBurst;           // 0x70
-    TUINT8 m_aUnkC4[0xC];            // 0xC4..0xCF
     TMatrix44 m_oHitMatrix;          // 0xD0: the hit effect's particle reads it
     TRef<AModelInstance> m_aRings[2]; // 0x110: "fx_spawnring"
     TFLOAT m_afRingTimes[2];         // 0x118: fade-out times
     TFLOAT m_afRingScales[2];        // 0x120
-    TUINT8 m_aUnk128[0x8];           // 0x128..0x12F
     TVector4 m_vSteerDirection;              // 0x130: the direction it steers towards
 };
 

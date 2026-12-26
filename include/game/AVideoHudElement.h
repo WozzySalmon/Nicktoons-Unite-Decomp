@@ -24,7 +24,6 @@ public:
 
     TUINT32 m_uiShown;      // 0xC
     TUINT32 m_uiUnk10;      // 0x10
-    TUINT8 m_aUnk14[0xC];   // 0x14
     TVector4 m_vec20;       // 0x20
     TVector4 m_vec30;       // 0x30
     TUINT8 m_aUnk40[0x10];  // 0x40

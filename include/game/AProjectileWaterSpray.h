@@ -25,11 +25,9 @@ public:
 
     ANTWorldEntity *m_pSource; // 0x40: the ignored entity is at +0x20
     TFLOAT m_fUnk44;       // 0x44
-    TUINT8 m_aUnk48[8];    // 0x48..0x4F
     TVector4 m_vOwnerVelocity;     // 0x50
     AParticle *m_pParticle;   // 0x60: the particle that is reset on release
     TINT m_iUnk64;         // 0x64
-    TUINT8 m_aUnk68[8];    // 0x68..0x6F
 };
 
 #endif

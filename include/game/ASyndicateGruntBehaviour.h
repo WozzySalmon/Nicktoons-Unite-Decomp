@@ -46,7 +46,6 @@ public:
     TFLOAT UnkStripped() TSTRIPPED;
 
     TINT m_iTargetRequestState; // 0x120: the current target-request state
-    TUINT8 m_aUnk124[0xC]; // 0x124..0x12F
 };
 
 #endif

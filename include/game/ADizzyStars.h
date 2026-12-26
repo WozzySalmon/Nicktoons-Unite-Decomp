@@ -31,7 +31,6 @@ public:
     ANTWorldEntity *m_pOwner;     // 0x00
     T2Array<AParticle *, 5> m_apStars; // 0x04: rings of 3 and 2
     TINT m_iShown;                // 0x18: 1 while showing
-    TUINT8 m_aUnk1C[0x4];         // 0x1C
     TMatrix44 m_aRings[2];        // 0x20: the orbit particles' transforms
     TINT m_iHeadBone;             // 0xA0: "c_head"
     TINT m_iLocatorBone;          // 0xA4: "ch_main_locator", -1 if none
@@ -41,7 +40,6 @@ public:
     TFLOAT m_afSpin[2];           // 0xBC
     TFLOAT m_afTwist[2];          // 0xC4
     TFLOAT m_afSwingDir[2];       // 0xCC
-    TUINT8 m_aUnkD4[0xC];         // 0xD4
 };
 
 #endif

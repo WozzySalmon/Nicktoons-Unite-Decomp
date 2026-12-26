@@ -17,7 +17,6 @@ class ACharCollisionHits;
 struct ATrailState {
     TINT m_iOn;          // 0x0
     TFLOAT m_fTimer;     // 0x4: counts down to the next sample
-    TUINT8 m_aUnk08[8];  // 0x8
     TVector4 m_vMeanStep;   // 0x10: the weighted mean of the steps between the samples
     TVector4 m_vLastStep;   // 0x20: the last one long enough, flattened
 };
@@ -231,10 +230,8 @@ public:
     TFLOAT m_fStartScale;        // 0x238: the scale slot 132 starts from
     TFLOAT m_fTargetScale;        // 0x23C: the scale it moves to
     TFLOAT m_fCurrentScale;        // 0x240 (0x250 in AEnemy's 0x10-based entities): the current scale
-    TUINT8 m_aUnk244[0xC];   // 0x244..0x24F
     TVector4 m_vFullScale;      // 0x250: the model's full-size scale
     TFLOAT m_fScalingTime;        // 0x260: the time spent scaling
-    TUINT8 m_aUnk264[0x270 - 0x264]; // 0x264..0x26F
     TVector4 m_vKnockback;      // 0x270..0x27F: the offset to the target
     TINT m_iKnockbackKind;          // 0x280: Jack clears it in slot 140
     TINT m_iPlayerControlled;          // 0x284

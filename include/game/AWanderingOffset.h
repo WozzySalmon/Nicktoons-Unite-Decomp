@@ -20,7 +20,6 @@ public:
     TFLOAT m_fMaxSpeedSq;              // 0x08: m_fMaxSpeed squared
     TFLOAT m_fPushStrength;              // 0x0C
     TFLOAT m_fStepTime;              // 0x10: 1 / the fourth argument
-    TUINT8 m_aUnk14[0xC];         // 0x14..0x1F
     TVector4 m_vOffset;            // 0x20
     TVector4 m_vVelocity;            // 0x30
     TFLOAT m_fTimeSinceStep;              // 0x40

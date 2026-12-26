@@ -97,8 +97,8 @@ APhaseSoldier::APhaseSoldier()
     SetPlayerControlled(0);
     SetHalfSize(TVector4(0.2f, 0.6f, 0.2f, 1.0f));
 
-    pChar->m_fSpeed = g_pPhaseSoldierData->m_pTuning->m_fCloseDistance;
-    pChar->m_fMoveSpeed = g_pPhaseSoldierData->m_pTuning->m_fUnkC;
+    pChar->m_fSpeed = g_pPhaseSoldierData->m_pTuning->m_fSpeed;
+    pChar->m_fMoveSpeed = g_pPhaseSoldierData->m_pTuning->m_fMoveSpeed;
 
     TRef<AModelInstance> oModelRef = pChar->m_pAnimatable->GetModelRef();
     m_iLeftHandBone = oModelRef->GetBone(TString8("ch_l_locator"));
@@ -107,7 +107,7 @@ APhaseSoldier::APhaseSoldier()
     m_oEnemyFlags.Set(1, TFALSE);
     m_oEnemyFlags.Set(2, TFALSE);
     AShadowManager::ms_pSingleton->AddShadow(pChar, 0.85f);
-    m_iHealth = pChar->m_iMaxHealth = g_pPhaseSoldierData->m_pTuning->m_iMaxAttacks;
+    m_iHealth = pChar->m_iMaxHealth = g_pPhaseSoldierData->m_pTuning->m_iHealth;
     SetIdleMode(0);
     oModelRef->SetCallback(UpdateAttachmentsCallback, this);
 }

@@ -24,7 +24,6 @@ public:
     ANamedAnimation *m_pTargetAnimation; // 0x190: the named animation
     TINT m_iUnk194;          // 0x194
     TFLOAT m_fUnk198;        // 0x198: 17.0f
-    TUINT8 m_aUnk19C[4];     // 0x19C..0x19F
 };
 
 #endif

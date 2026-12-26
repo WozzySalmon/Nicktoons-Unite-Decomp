@@ -39,12 +39,10 @@ public:
     TFLOAT m_fAngle;               // 0x24
     AParticleSystemGeneric *m_pEffect;    // 0x28
     TFLOAT m_afCharge[3];          // 0x2C
-    TUINT8 m_aUnk38[8];            // 0x38
     AGroundParticle m_aEffects[3];    // 0x40, 0xB0, 0x120 (0x70 bytes each)
     TINT m_iSound;                 // 0x190
     TBOOL m_bSound;                // 0x194
     TFLOAT m_fSoundValue;          // 0x198
-    TUINT8 m_aUnk19C[4];           // 0x19C..0x19F: alignment to 0x1A0
 };
 
 inline const TCHAR *AWeaponAirBlaster::UnkStripped() { return ""; }

@@ -27,7 +27,6 @@ public:
 
     TVector4 m_vCurvePoint; // 0x260: the point of the curve it starts from
     TINT m_iReachedCurve;      // 0x270
-    TUINT8 m_aUnk274[0xC]; // 0x274..0x27F: tail padding
 
     // The original's .rodata has an empty string and a render-name warning
     // after "bad_alloc", from inline members the linker stripped.

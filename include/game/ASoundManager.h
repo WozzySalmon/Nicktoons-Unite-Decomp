@@ -103,7 +103,6 @@ struct ASoundDef {
     TPString8 m_strName;            // 0xC
     TINT m_iGroup;                  // 0x10, the index of its group (0x1C bytes each)
     TUINT8 m_ui8Priority;           // 0x14: the channel's FMOD priority (up to 128)
-    TUINT8 m_aUnk15[3];             // 0x15
     TFLOAT m_fMinDistance;          // 0x18: a positional sound's FMOD minimum distance
     ASoundSampleVector m_oSamples;  // 0x1C
     TSoundIntArray m_oTrackSizes;        // 0x30
@@ -303,7 +302,6 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     ASoundDef *m_pSound;          // 0x18
     TFLOAT m_fPausedTime;              // 0x1C
     TINT m_iStreamPosition;                // 0x20: a stream's position, kept while paused
-    TUINT8 m_aUnk24[0xC];         // 0x24
     TVector4 m_vPosition;         // 0x30
     TFLOAT m_fVolume;             // 0x40
     TFLOAT m_fPitch;              // 0x44
@@ -316,7 +314,6 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     TINT m_iNextStream;               // 0x348
     TINT m_iSample;               // 0x34C
     TINT m_iStream;               // 0x350
-    TUINT8 m_aUnk354[0xC];        // 0x354
 };
 
 // The sound manager (game/AGUIAnimatedPicture.cpp), a task of 0xAAF5C bytes. Its
@@ -337,7 +334,7 @@ struct ASoundCameraData {
     {
     }
 
-    TVector4 m_vPosition __attribute__((aligned(16))); // 0x0: the original's TVector4 is 16-aligned
+    TVector4 m_vPosition; // 0x0
     TVector4 m_vVelocity;                              // 0x10
     TVector4 m_vForward;                               // 0x20
     TVector4 m_vUp;                                    // 0x30

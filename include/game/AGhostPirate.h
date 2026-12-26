@@ -58,10 +58,8 @@ public:
     TBOOL m_bCanRage;         // 0x478: whether the rage attack may be started
     AProjectile *m_pRageProjectile;  // 0x47C: the current rage projectile
     TFLOAT m_fLastTargetDistanceSq;        // 0x480: squared distance to the last target
-    TUINT8 m_aUnk484[0xC];   // 0x484..0x48F
     TVector4 m_vLastTargetPosition;      // 0x490: the last target's position
     TINT m_iTargetIsShield;          // 0x4A0: the target is a shield
-    TUINT8 m_aUnk4A4[0xC];   // 0x4A4..0x4AF
 };
 
 #endif

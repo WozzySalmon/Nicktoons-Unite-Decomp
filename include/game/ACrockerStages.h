@@ -14,7 +14,6 @@ struct ACrockerStageWaypoint {
     TVector4 m_vecPosition;    // 0x0
     TINT m_iNumNeighbours;     // 0x10
     TINT *m_piNeighbours;      // 0x14
-    TUINT8 m_aUnk18[0x8];      // 0x18..0x1F
 };
 
 struct ACrockerStage {
@@ -36,14 +35,12 @@ public:
 
     TINT m_iLoaded;              // 0x0
     TINT m_iNumWaypoints;      // 0x4
-    TUINT8 m_aUnk8[0x8];       // 0x8..0xF
     ACrockerStageWaypoint m_aWaypoints[0x24]; // 0x10
     TINT m_iNumNeighbours;            // 0x490
     TINT m_aiNeighbours[0x90]; // 0x494
     ACrockerStage m_aStages[3]; // 0x6D4
     TINT m_iStage;            // 0x6EC: the stage
     TINT m_iWaypoint;            // 0x6F0: the waypoint
-    TUINT8 m_aUnk6F4[0xC];     // 0x6F4..0x6FF
 };
 
 #endif

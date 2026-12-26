@@ -23,11 +23,9 @@ public:
     // Slot 43 starts the countdown on the entity addressed by the caller.
     virtual void OnTriggered(ANTWorldEntity *a_pActivator, void *a_pData);
 
-    TUINT8 m_aUnkD8[8]; // 0xD8..0xDF
     TFLOAT m_fDelay; // 0xE0: initial delay
     TFLOAT m_fTimeLeft; // 0xE4: remaining time
     TINT m_iCounting;   // 0xE8: 1 while counting down
-    TUINT8 m_aUnkEC[4];
 };
 
 #endif

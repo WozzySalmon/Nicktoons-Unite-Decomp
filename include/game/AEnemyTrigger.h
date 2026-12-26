@@ -35,7 +35,7 @@ public:
     }
 
     TINT m_iEnemy; // 0x00: enemy type number, then the spawned AEnemy
-    TVector4 m_vPosition __attribute__((aligned(16))); // 0x10
+    TVector4 m_vPosition; // 0x10
     TQuaternion m_qRotation; // 0x20
     TINT8 m_ucUnk30; // 0x30
     TINT8 m_ucUnk31; // 0x31
@@ -74,7 +74,6 @@ public:
     void RemoveEnemy(AEnemy *a_pEnemy);
     void ReserveEnemies();
 
-    TUINT8 m_aUnkD8[8]; // 0xD8
     AEnemyTriggerWaveVector m_oWaves; // 0xE0
     TBOOL m_bTriggerOnce; // 0xF8
     TPString8 m_strStopper; // 0xFC
@@ -88,7 +87,6 @@ public:
     TINT m_iCurrentWave; // 0x11C
     T2Array<AEnemyTriggerPair, 20> m_aPairs; // 0x120
     const char *m_szNextWaypoint; // 0x1C0
-    TUINT8 m_aUnk1C4[0xC]; // 0x1C4
 };
 
 #endif

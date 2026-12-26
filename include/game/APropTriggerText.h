@@ -24,7 +24,6 @@ public:
     TINT m_iText; // 0x100: index into the locale's text table
     TINT m_iTextFound; // 0x104: 1 when the locale name was found
     TINT m_iShowing; // 0x108: 1 while the message is being shown
-    TUINT8 m_aUnk10C[4]; // 0x10C
 
 private:
     void ShowText();

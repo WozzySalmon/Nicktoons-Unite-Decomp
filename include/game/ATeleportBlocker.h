@@ -28,7 +28,6 @@ public:
 
     TINT m_iPreventTeleportIntoArea;   // 0xD0, "PreventTeleportIntoArea"
     TINT m_iPreventTeleportOutOfArea;   // 0xD4, "PreventTeleportOutOfArea"
-    TUINT8 m_aUnkD8[8]; // 0xD8..0xDF
 };
 
 #endif

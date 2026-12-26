@@ -35,7 +35,6 @@ public:
     TVector4 m_vPosition;     // 0xFC0
     AAINode *m_pBestNode; // 0xFD0
     TFLOAT m_fBestCost;       // 0xFD4
-    TUINT8 m_aUnkFD8[0xFE0 - 0xFD8]; // 0xFD8..0xFDF
 };
 
 #endif

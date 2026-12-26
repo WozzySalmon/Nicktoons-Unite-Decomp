@@ -64,13 +64,12 @@ public:
 
     TINT m_iPursuitState;       // 0x120: pursuit state (0, 1 or 2)
     ANTWorldEntity *m_pPossessTarget;      // 0x124: the target entity
-    TUINT8 m_aUnk128[0x8]; // 0x128..0x12F
 };
 
 // The two inline slots and the inline destructor, emitted after the static
 // initialiser (like the original's AGhostBehaviour::~AGhostBehaviour/AD60/AD70).
 inline AGhostBehaviour::~AGhostBehaviour() {}
-inline TFLOAT AGhostBehaviour::GetSightRange() { return AGhostData::ms_pSingleton->m_pTuning->m_fUnkC; }
+inline TFLOAT AGhostBehaviour::GetSightRange() { return AGhostData::ms_pSingleton->m_pTuning->m_fSightRange; }
 inline TFLOAT AGhostBehaviour::GetPersonalSpaceFactor() { return 1.3f; }
 
 inline AGhost *AGhostBehaviour::GetGhost() const { return (AGhost *)((TUINT8 *)m_pOwner - 0x10); }

@@ -317,7 +317,7 @@ the twelve hint inserts of AAbilityPod's constructor.
 ## Fixed vectors (`T2Vector<T, N>`, `T2SortedVector`)
 
 - A `T2Vector` whose items start at 0x10 instead of 0x4 holds a 16-aligned
-  element (one with a `TVector4 __attribute__((aligned(16)))` member). The
+  element (one with a `TVector4` member). The
   collision unit's `T2Vector<ASphereHit, 100>` (0x12D0 bytes, sorted
   by a `T2SortedVector`) is one.
 - A unit's out-of-line T2Vector members can be written as explicit
@@ -463,3 +463,11 @@ purpose isn't clear. The middleware units aren't counted.
 - `FORMAT_` (`game/AMaterialLibrary.cpp`): the developers' names, from a debug text in Volcano Island.
 - `BLENDMODE_`: `ASysMaterial`'s are the words of the particle files (`AParticleManager::GetBlendMode`).
   The other shaders count differently; theirs are named only where the GX call shows what the number does.
+
+## Variables that nothing uses
+
+`m_fUnused48`: no code reads it. In a structure that comes from a settings file the type and the
+value in the comment are from the file (`tools/trbdump.py`), so it is no gap.
+The enemies' files share one order (health, sight range, speed, ...) and have an `AAttackRange`
+for each weapon, so a member that one enemy's code doesn't read has its name from another's.
+`HudData.trb`'s "Main" ends at 0x40: what `AHudData` had after that never existed.

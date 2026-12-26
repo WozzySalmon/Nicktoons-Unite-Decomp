@@ -116,7 +116,6 @@ public:
     TINT m_iCharged;    // 0x5A8
     TINT m_iWeaponBeforeSoak;    // 0x5AC
     TINT m_iBobVibration;    // 0x5B0
-    TUINT8 m_aUnk5B4[0xC]; // 0x5B4..0x5BF (the TClass size is 0x5C0)
 };
 
 #endif

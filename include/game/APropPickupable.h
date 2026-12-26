@@ -53,7 +53,6 @@ public:
     TINT m_iHeldLook;     // 0x1A0
     TINT m_iRespawns;     // 0x1A4: APropBomb's helper reports this count
     TINT m_iRespawnOnBreak;     // 0x1A8: "RespawnOnBreak"
-    TUINT8 m_aUnk1AC[0x4]; // 0x1AC..0x1AF
     TMatrix44 m_oMat1B0; // 0x1B0: the identity matrix
     TINT m_iRespawnState;      // 0x1F0
     TFLOAT m_fRespawnTime;    // 0x1F4
@@ -70,7 +69,6 @@ public:
     TFLOAT m_fPullRate;      // 0x240
     TFLOAT m_fPullTime;      // 0x244
     TINT m_iBroken;        // 0x248
-    TUINT8 m_aUnk24C[0x4]; // 0x24C..0x24F
 };
 
 #endif

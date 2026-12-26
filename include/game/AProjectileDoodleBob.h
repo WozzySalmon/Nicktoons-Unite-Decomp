@@ -45,19 +45,16 @@ public:
     ANamedAnimation *m_pOpenAnimation; // 0x4C
     void *m_pThrower;          // 0x50: the entity that threw it (SetThrower)
     TFLOAT m_fBounceTime;         // 0x54
-    TUINT8 m_aUnk58[8];      // 0x58
     TVector4 m_vDirection;       // 0x60
     TVector4 m_vStartPosition;       // 0x70
     TFLOAT m_fTurnAngle;         // 0x80
     TINT m_iUnk84;           // 0x84
     ADoodleLure *m_pLure;  // 0x88
-    TUINT8 m_aUnk8C[4];      // 0x8C
     TVector4 m_vLandPosition;       // 0x90
     TVector4 m_vSwitchPosition;       // 0xA0
     TFLOAT m_fTrailTime;         // 0xB0
     TBitField<32> m_oFlightFlags; // 0xB4: bit 0 active, 1, 2, 3, 4, 5, 6
     TINT m_iUnkB8;           // 0xB8
-    TUINT8 m_aUnkBC[4];      // 0xBC
 };
 
 // GCC emits the class's inline functions after the static initialiser.

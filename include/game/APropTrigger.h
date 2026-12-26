@@ -41,7 +41,6 @@ public:
     // in the original's .rodata (the function itself is TSTRIPPED).
     static TFLOAT UnkStrippedMinusOne() TSTRIPPED;
 
-    TUINT8 m_aUnkD8[0x8]; // 0xD8..0xDF
     TINT m_iHasFired;        // 0xE0: 1 once a trigger has fired
     TBOOL m_bTriggerOnce; // 0xE4, "TriggerOnce"
     TClassVector m_oClasses; // 0xE8..0xFF

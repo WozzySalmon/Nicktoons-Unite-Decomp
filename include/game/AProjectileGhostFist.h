@@ -41,10 +41,8 @@ public:
     TINT m_iUnk48;                // 0x48
     TINT m_iKind;                // 0x4C: the flag selecting the speed and effect name
     TFLOAT m_fSpeedScale;              // 0x50
-    TUINT8 m_aUnk54[0xC];         // 0x54
     TMatrix44 m_oMatrix;            // 0x60
     TFLOAT m_fSpiralAngle;              // 0xA0
-    TUINT8 m_aUnkA4[0xC];         // 0xA4
     TVector4 m_vSpiralOffset;            // 0xB0
     TVector4 m_vVictimPosition;            // 0xC0
     AInterpRibbonParticles *m_pRibbonEffect; // 0xD0: the ribbon effect
@@ -53,7 +51,6 @@ public:
     TFLOAT m_fSpiralStart;              // 0xDC
     TFLOAT m_fSpiralEnd;              // 0xE0
     TFLOAT m_fSpiralSpeed;              // 0xE4
-    TUINT8 m_aUnkE8[0x8];         // 0xE8
 };
 
 #endif

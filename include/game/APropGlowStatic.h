@@ -26,7 +26,6 @@ public:
 
     AOscillatingValue m_oGlowController; // 0x110
     TFLOAT m_fMeanGlow;       // 0x128
-    TUINT8 m_aUnk12C[4];    // 0x12C
 };
 
 #endif

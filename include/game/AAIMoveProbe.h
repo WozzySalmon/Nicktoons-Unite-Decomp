@@ -30,13 +30,11 @@ struct AAIObstruction {
     // 0x0: the collision object of the obstruction; its owner (0x34) is the
     // entity, its owner kind (0x3C) 2 for a moving one.
     ACollisionObject *m_pObject;
-    TUINT8 m_aUnk04[0xC];  // 0x4..0xF
     // 0x10: the obstruction's normal, zero when there is none (AAISteer).
     TVector4 m_vNormal;
     TFLOAT m_fDistance;       // 0x20: -1 when reset
     TFLOAT m_fHeight;       // 0x24: -1 when reset
     TPString8 m_strGroup;  // 0x28: the collision group hit
-    TUINT8 m_aUnk2C[0x4];  // 0x2C..0x2F
 };
 
 // The collision-callback base of AAIMoveProbe. Its vtable (0x80097BC0) is

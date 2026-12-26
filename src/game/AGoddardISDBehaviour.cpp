@@ -116,7 +116,7 @@ void AGoddardISDBehaviour::OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFailed)
 
 TBOOL AGoddardISDBehaviour::NeedsNewEnemy()
 {
-    AGoddardISDData *pFloats;
+    AGoddardISDRanges *pFloats;
     if (m_oEnemies.IsEmpty())
         return 0;
     if (GetSelectedEnemy() != 0) {
@@ -125,11 +125,11 @@ TBOOL AGoddardISDBehaviour::NeedsNewEnemy()
         if (pNode != TNULL) {
             ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
             TFLOAT fDist = TVector4::DistanceSq(pOwner->m_vTranslation, pNode->m_pEnemy->m_vTranslation);
-            if (fDist <= pFloats->m_afUnk0[4] * pFloats->m_afUnk0[4])
+            if (fDist <= pFloats->m_oWeapon25.m_fMaxDistance * pFloats->m_oWeapon25.m_fMaxDistance)
                 return 1;
         }
         TFLOAT fOld = GetSelectedEnemyDistanceSq();
-        if (fOld >= pFloats->m_afUnk0[11] * pFloats->m_afUnk0[11])
+        if (fOld >= pFloats->m_oWeapon24.m_fPreferredMax * pFloats->m_oWeapon24.m_fPreferredMax)
             return 1;
     }
     return AEnemyBehaviour::NeedsNewEnemy();
@@ -137,12 +137,12 @@ TBOOL AGoddardISDBehaviour::NeedsNewEnemy()
 
 TINT AGoddardISDBehaviour::ChooseWeapon(TFLOAT a_fDistSq)
 {
-    AGoddardISDData *pFloats = g_pGoddardISDData->m_pRanges;
+    AGoddardISDRanges *pFloats = g_pGoddardISDData->m_pRanges;
     TINT iState;
-    if (a_fDistSq <= pFloats->m_afUnk0[4] * pFloats->m_afUnk0[4]) {
+    if (a_fDistSq <= pFloats->m_oWeapon25.m_fMaxDistance * pFloats->m_oWeapon25.m_fMaxDistance) {
         iState = 0x19;
-    } else if (a_fDistSq <= pFloats->m_afUnk0[6] * pFloats->m_afUnk0[6]) {
-        if (a_fDistSq <= pFloats->m_afUnk0[10] * pFloats->m_afUnk0[10]) {
+    } else if (a_fDistSq <= pFloats->m_oWeapon23.m_fPreferredMax * pFloats->m_oWeapon23.m_fPreferredMax) {
+        if (a_fDistSq <= pFloats->m_oWeapon24.m_fPreferredMin * pFloats->m_oWeapon24.m_fPreferredMin) {
             iState = 0x17;
         } else if (ARandom::GetSingleton()->m_oRandom.GetInt(10) <= 5) {
             iState = 0x18;
@@ -163,22 +163,22 @@ TBOOL AGoddardISDBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLO
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
         a_iWeapon = pOwner->m_iWeapon;
     }
-    AGoddardISDData *pFloats = g_pGoddardISDData->m_pRanges;
+    AGoddardISDRanges *pFloats = g_pGoddardISDData->m_pRanges;
     switch (a_iWeapon) {
     case 0x19:
-        *a_pf1 = pFloats->m_afUnk0[0];
-        *a_pf2 = pFloats->m_afUnk0[1];
-        *a_pf3 = pFloats->m_afUnk0[2];
+        *a_pf1 = pFloats->m_oWeapon25.m_fPreferredMin;
+        *a_pf2 = pFloats->m_oWeapon25.m_fPreferredMax;
+        *a_pf3 = pFloats->m_oWeapon25.m_fPreferredTolerance;
         return 1;
     case 0x17:
-        *a_pf1 = pFloats->m_afUnk0[5];
-        *a_pf2 = pFloats->m_afUnk0[6];
-        *a_pf3 = pFloats->m_afUnk0[7];
+        *a_pf1 = pFloats->m_oWeapon23.m_fPreferredMin;
+        *a_pf2 = pFloats->m_oWeapon23.m_fPreferredMax;
+        *a_pf3 = pFloats->m_oWeapon23.m_fPreferredTolerance;
         return 1;
     case 0x18:
-        *a_pf1 = pFloats->m_afUnk0[10];
-        *a_pf2 = pFloats->m_afUnk0[11];
-        *a_pf3 = pFloats->m_afUnk0[12];
+        *a_pf1 = pFloats->m_oWeapon24.m_fPreferredMin;
+        *a_pf2 = pFloats->m_oWeapon24.m_fPreferredMax;
+        *a_pf3 = pFloats->m_oWeapon24.m_fPreferredTolerance;
         return 1;
     default:
         return AEnemyBehaviour::GetPreferredRange(a_pf1, a_pf2, a_pf3, -1);

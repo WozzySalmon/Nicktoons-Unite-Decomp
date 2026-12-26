@@ -18,7 +18,7 @@ ASyndicateGruntW::ASyndicateGruntW(TINT a_iGruntType)
 {
     AModelManager *pManager = AModelManager::ms_pSingleton;
     // ANTCharEntity's 0x17C/0x180 are at 0x18C/0x190 in AEnemy's entity.
-    m_iHealth = m_iMaxHealth = g_pGruntData->m_pUnk0->m_iUnkC;
+    m_iHealth = m_iMaxHealth = g_pGruntData->m_pHealth->m_iW;
     {
         TString8 oName("gruntwhlmt", TNULL);
         m_pModel430 = pManager->CreateInstance(oName);

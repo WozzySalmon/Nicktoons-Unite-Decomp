@@ -45,7 +45,6 @@ public:
     ANamedAnimation *m_pAnimation; // 0x244: its named animation
     ABoneGlow m_aGlows[7]; // 0x248..0x2D3
     TFLOAT m_fGlowTime;          // 0x2D4
-    TUINT8 m_aUnk2D8[8];       // 0x2D8..0x2DF
 };
 
 #endif

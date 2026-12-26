@@ -163,7 +163,6 @@ public:
     // AFleabotBossBehaviour's slot 14 tests bit 0 of this word.
     TBitField<32> m_oFlags20;         // 0x20
     AAIEnemyList m_oEnemies;    // 0x24: list of the nearby characters
-    TUINT8 m_aUnk2C[0x4];             // 0x2C..0x2F
     T2ObjectPool<AAIBehaviourEnemy, 5> m_oEnemyPool; // 0x30..0xBF: the enemy list's nodes (16-aligned objects)
     TFLOAT m_fMemoryTime;                  // 0xC0
     AAIEnemyNode *m_pSelectedEnemy;       // 0xC4

@@ -71,12 +71,10 @@ public:
     TINT m_iTriggered;           // 0x170
     TINT m_iLoop;           // 0x174
     TINT m_iSnap;           // 0x178
-    TUINT8 m_aUnk17C[4];      // 0x17C
     TVector4 m_vStepOffset;       // 0x180
     TFLOAT m_fSpeed;         // 0x190
     TINT m_iEntry;           // 0x194
     TINT m_iMoving;           // 0x198
-    TUINT8 m_aUnk19C[4];      // 0x19C
     TVector4 m_vFirstPoint;       // 0x1A0
     TVector4 m_vMoveFrom;       // 0x1B0
     TVector4 m_vMoveTo;       // 0x1C0
@@ -106,7 +104,6 @@ public:
     TINT m_iSoundCue;           // 0x24C
     TFLOAT m_fMaxSoundDistance;         // 0x250
     TFLOAT m_fMinSoundDistance;         // 0x254
-    TUINT8 m_aUnk258[0x8];    // 0x258
 };
 
 inline TVector4 APropPlatform::GetMoveTarget() const

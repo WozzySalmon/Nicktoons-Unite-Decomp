@@ -45,7 +45,6 @@ public:
     AParticleSystemGeneric *m_pSpawnEffect;        // 0x74: the spawn effect
     AProjectileShadow m_oShadow;            // 0x78
     TFLOAT m_fChargeTime;                  // 0x88: the charge time
-    TUINT8 m_aUnk8C[4];               // 0x8C
 };
 
 inline void AProjectileVlad::SetActor(AActor *a_pActor) { m_pActor = a_pActor; }

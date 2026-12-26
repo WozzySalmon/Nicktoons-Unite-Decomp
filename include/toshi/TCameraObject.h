@@ -38,10 +38,8 @@ public:
     TINT m_eMode;                    // 0x10: 0 perspective, 1 orthographic
     TFLOAT m_fCentreX;               // 0x14
     TFLOAT m_fCentreY;               // 0x18
-    TUINT8 m_aUnk1C[4];              // 0x1C
     TTransformObject m_TransformObject; // 0x20
     TBOOL m_bEnabled;                // 0x80
-    TUINT8 m_aUnk84[0xC];            // 0x84
 };
 
 #endif

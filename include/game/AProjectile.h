@@ -27,13 +27,11 @@ public:
     void UpdateLifeTime(TFLOAT a_fDeltaTime);
     void ResetLifeTime();
 
-    TUINT8 m_aUnk0C[4]; // 0x0C
     TVector4 m_vPosition;  // 0x10
     TVector4 m_vVelocity;  // 0x20
     TINT m_iActive;      // 0x30
     TFLOAT m_fLifeTime;    // 0x34: 6.0f from ResetLifeTime
     TINT m_iPool;      // 0x38: set by the constructor (AProjectileRemedy passes 1, AProjectileDrip 3)
-    TUINT8 m_aUnk3C[4]; // 0x3C
 };
 
 // The out-of-line copies emitted with the vtable (the original's linker

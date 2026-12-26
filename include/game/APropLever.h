@@ -24,7 +24,6 @@ public:
 
     ANamedAnimation *m_pLeverAnimation; // 0x190: the named animation
     TFLOAT m_fUnk194;        // 0x194
-    TUINT8 m_aUnk198[0x8];   // 0x198..0x19F
 };
 
 #endif

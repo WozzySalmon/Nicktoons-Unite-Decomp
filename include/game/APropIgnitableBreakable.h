@@ -66,7 +66,6 @@ public:
     TINT m_iSoundHandle;       // 0x2DC: -1 when no sound is playing
     TINT m_iTriggerOnce;            // 0x2E0: "TriggerOnce"
     TINT m_iHasTriggered;            // 0x2E4
-    TUINT8 m_aUnk2E8[0x2F0 - 0x2E8]; // 0x2E8..0x2EF
 };
 
 #endif

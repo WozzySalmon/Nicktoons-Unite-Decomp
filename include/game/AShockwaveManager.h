@@ -31,7 +31,6 @@ public:
     // The first shot that isn't running (TNULL: none).
     AShockwave *GetFreeShot();
 
-    TUINT8 m_aUnk04[0xC];                     // 0x4
     T2Array<AShockwave, NUM_SHOTS> m_aShots; // 0x10
     AParticleEmitter *m_apEmitters[NUM_KINDS]; // 0xA10
 };

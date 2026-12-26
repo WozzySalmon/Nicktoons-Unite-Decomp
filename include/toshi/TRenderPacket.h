@@ -33,7 +33,6 @@ public:
     TRenderPacket *m_pNextPacket; // 0x0
     TUINT8 m_aUnk04[0x4]; // 0x4
     TMesh *m_pMesh;       // 0x8
-    TUINT8 m_aUnk0C[0x4]; // 0xC..0xF
     TMatrix44 m_oModelViewMatrix; // 0x10
     TUINT32 m_uiSkeletonInstance;    // 0x50: the context's skeleton instance (world and skin meshes)
     TMaterial *m_pMaterial;  // 0x54

@@ -47,7 +47,6 @@ public:
     TINT m_iUnk400;                  // 0x400
     TINT m_iBumpLineJustFound;                  // 0x404: BumpLineJustFound
     TINT m_iBumpLineMoveOn;                  // 0x408: BumpLineMoveOn
-    TUINT8 m_aUnk40C[4];             // 0x40C: alignment padding
 };
 
 #endif

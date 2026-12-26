@@ -113,10 +113,8 @@ extern TPString8 g_strDustPuff;
 // state blocks (0x298), all freed by the destructor.
 class AWeaponTrail : public T2GenericSList::Node {
 public:
-    TUINT8 m_aUnk04[0xC];
     TVector4 m_vPosition;
     TFLOAT m_fTime;
-    TUINT8 m_aUnk24[0xC];
 };
 
 // Per trail: the time between two samples and the weight lost per step

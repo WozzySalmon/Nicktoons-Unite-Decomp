@@ -177,9 +177,9 @@ void ANTWorldEntityAnimated::ProcessParams(AEntityParams *a_pProperties)
         pSet->RemoveAnimation(m_pDefaultAnimation);
         ANamedAnimationSettings oParams;
         oParams.m_iLoop = 1;
-        a_pProperties->GetFloat(oParams.m_oVec.w, "Speed");
-        if (oParams.m_oVec.w < 0.0f)
-            oParams.m_oVec.w = 1.0f;
+        a_pProperties->GetFloat(oParams.m_fSpeed, "Speed");
+        if (oParams.m_fSpeed < 0.0f)
+            oParams.m_fSpeed = 1.0f;
         if (m_pDefaultAnimation->Create(&m_strDefaultAnimation, m_pAnimatable->GetModelRef()->GetSkeleton(), oParams)) {
             pSet->AddAnimation(m_pDefaultAnimation);
             AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimatable);

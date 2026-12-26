@@ -46,12 +46,11 @@ public:
     APhaseSoldier *m_apSoldiers[3];      // 0x124..0x12F
     TINT m_iAttackCount;                   // 0x130
     TFLOAT m_fAttackCountTime;                 // 0x134
-    TUINT8 m_aUnk138[0x8];            // 0x138..0x13F
 };
 
 inline TFLOAT APhaseSoldierBehaviour::GetSightRange()
 {
-    return g_pPhaseSoldierData->m_pTuning->m_fUnk4;
+    return g_pPhaseSoldierData->m_pTuning->m_fSightRange;
 }
 
 #endif

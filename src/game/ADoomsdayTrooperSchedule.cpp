@@ -154,7 +154,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
             return;
         }
         if (!((static_cast<AEnemyBehaviour *>(m_pBehaviour))->GetSelectedEnemyDistanceSq() >
-              g_pDoomsdayTrooperData->m_pRanges->m_fChargeMaxDistance * g_pDoomsdayTrooperData->m_pRanges->m_fChargeMaxDistance))
+              g_pDoomsdayTrooperData->m_pRanges->m_oWeapon8.m_fMaxDistance * g_pDoomsdayTrooperData->m_pRanges->m_oWeapon8.m_fMaxDistance))
             m_pNavigator->Stop(1);
         if ((TUINT)(m_pNavigator->GetState() - 1) <= 1U)
             UpdateMoveTask(a_fDeltaTime);
@@ -194,7 +194,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
     }
     case 0x1D: {
         if ((static_cast<AEnemyBehaviour *>(m_pBehaviour))->GetSelectedEnemyDistanceSq() <=
-                g_pDoomsdayTrooperData->m_pRanges->m_fChargeMaxDistance * g_pDoomsdayTrooperData->m_pRanges->m_fChargeMaxDistance ||
+                g_pDoomsdayTrooperData->m_pRanges->m_oWeapon8.m_fMaxDistance * g_pDoomsdayTrooperData->m_pRanges->m_oWeapon8.m_fMaxDistance ||
             IsTaskTimeUp() != 0)
             OnTaskFinished(0x1D, 0);
         return;

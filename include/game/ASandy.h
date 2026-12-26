@@ -54,7 +54,6 @@ public:
     ADizzyStars *m_pDizzyStars;     // 0x300
     TFLOAT m_fIdleDelay;            // 0x304
     TINT m_iInSequence;              // 0x308
-    TUINT8 m_aUnk30C[0x4];       // 0x30C..0x30F
 };
 
 inline TBOOL ASandy::IsIgnoredByEnemies() { return TTRUE; }

@@ -111,12 +111,10 @@ public:
     TNodeList<AParticle> m_oFreeParticles; // 0x58
     TNodeList<AParticleMaterialNode> m_oMaterials;     // 0x68
     AZeroInt m_oDefinitionNodes;                   // 0x78
-    TUINT8 m_aUnk7C[4];
     // 0x80: the six axis directions, then each frame the view's planes
     // turned around (AParticleManager::Update).
     TVector4 m_avWorldPlanes[6];
     TINT m_iPlaneCount;                    // 0xE0
-    TUINT8 m_aUnkE4[0xC];
     TVector4 m_vCornerBottomLeft;   // 0xF0: the four corners of a flat particle
     TVector4 m_vCornerBottomRight;  // 0x100
     TVector4 m_vCornerTopLeft;  // 0x110
@@ -124,7 +122,6 @@ public:
     TVector4 m_vHalfRight; // 0x130: the quad's half width, turned to the camera
     TVector4 m_vHalfUp; // 0x140: and its half height
     TFLOAT m_fPendingTime;    // 0x150
-    TUINT8 m_aUnk154[0xC];
 
     static AParticleManager *ms_pSingleton;
 };

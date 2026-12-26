@@ -27,11 +27,9 @@ public:
                              void *a_pAttacker); // slot 1
     virtual void Update(TFLOAT a_fDeltaTime); // slot 3
 
-    TUINT8 m_aUnk38[0x8];       // 0x38..0x3F
     AParticleEmitter *m_pEmitter;  // 0x40: a particle effect, with a list at +0x10
     ABobShieldImpactRecord *m_pRecords; // 0x44: 15 records of 0x40 bytes
     TINT m_iJustStarted;              // 0x48
-    TUINT8 m_aUnk4C[0x4];       // 0x4C..0x4F: not touched by its own code
 }; // 0x50 (AShieldBob's constructor allocates that much)
 
 // The name passed to the particle effect and the impact-effect constant.

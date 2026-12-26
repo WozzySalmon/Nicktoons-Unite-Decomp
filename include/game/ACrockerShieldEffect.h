@@ -16,7 +16,6 @@ public:
     virtual void Start(const TVector4 &a_rcPosition, TVector4 *a_pHitPosition, void *a_pAttacker); // slot 1
     virtual void Update(TFLOAT a_fDeltaTime); // slot 3
 
-    TUINT8 m_aUnk38[0x8]; // 0x38..0x3F
 };
 
 #endif

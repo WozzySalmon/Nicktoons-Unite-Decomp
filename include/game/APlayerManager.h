@@ -120,7 +120,6 @@ public:
     // (-1 for none; set by SetController).
     T2Array<AInputDevicePort, 4> m_aDevices;
     T2Array<TINT, 4> m_aiUnk44;    // 0x44: cleared by the constructor
-    TUINT8 m_aUnk54[0x60 - 0x54];
     // 0x60: per player, the slots around that player that enemies claim
     // (AAIBehaviour::GetFollowPosition).
     T2Array<AAttackSlots, 4> m_aAttackSlots;
@@ -129,7 +128,6 @@ public:
     T2Array<TUINT8, 4> m_aJoinOrder;  // 0x2DC: JoinPlayer stores the player index here
     TINT m_iMarkedPlayer;                // 0x2E0: the player whose nearby AI nodes Update marks next
     TFLOAT m_fMarkTime;              // 0x2E4: time left before the next marking
-    TUINT8 m_aUnk2E8[0x2F0 - 0x2E8];
     TVector4 m_vSpawnPosition;          // 0x2F0: APropSectionRespawnPoint's slot 43 copies its spawn position here
     TArray<TINT> m_aColours;       // 0x300: the characters' colours (GetColour)
 

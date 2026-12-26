@@ -23,7 +23,6 @@ public:
 
     AModelInstance *m_pModel;     // 0xB0
     TINT m_iBone;                 // 0xB4
-    TUINT8 m_aUnkB8[0x8];         // 0xB8
 };
 
 #endif

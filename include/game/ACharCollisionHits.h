@@ -16,7 +16,7 @@ class ACollisionObject;
 class ACharCollisionHit {
 public:
     ACollisionObject *m_pHit;                         // 0x0
-    TVector4 m_vNormal __attribute__((aligned(16))); // 0x10
+    TVector4 m_vNormal; // 0x10
     TPString8 m_strGroup;                         // 0x20
 };
 
@@ -25,7 +25,7 @@ public:
 class AGroundHit {
 public:
     ACollisionObject *m_pHit;                         // 0x0
-    TVector4 m_vNormal __attribute__((aligned(16))); // 0x10
+    TVector4 m_vNormal; // 0x10
     TPString8 m_strGroup;                         // 0x20
     TFLOAT m_fDistance;                           // 0x24
 };

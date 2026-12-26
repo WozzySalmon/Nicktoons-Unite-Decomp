@@ -33,7 +33,6 @@ public:
 
     TINT m_iStage;           // 0x40: 0 before launch, 1 in flight, 2 on impact
     ACrocker *m_pShooter; // 0x44: the owner, set by ACrocker
-    TUINT8 m_aUnk48[0x8];     // 0x48..0x4F
     AAIJumpTrajectory m_oJump;   // 0x50..0x8F
     TRef<AModelInstance> m_pFlightModel1; // 0x90
     TRef<AModelInstance> m_pFlightModel2; // 0x94

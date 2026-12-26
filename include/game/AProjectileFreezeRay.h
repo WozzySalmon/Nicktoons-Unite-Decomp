@@ -42,7 +42,6 @@ public:
     TBOOL FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOut, TVector4 &a_rNormal);
 
     ANTWorldEntity *m_pShooter;     // 0x40
-    TUINT8 m_aUnk44[0xC];          // 0x44..0x4F
     TVector4 m_vSide;             // 0x50
     TFLOAT m_fTraceTime;               // 0x60: time to the first trace
     TFLOAT m_fTrailTime;               // 0x64: time to the next trail matrix
@@ -52,7 +51,6 @@ public:
     TINT m_iNextMatrix;                // 0x470: the next matrix to write
     TINT m_iHit;                // 0x474: hit flag
     TINT m_iHitFreezable;                // 0x478: set by the query callback when it hits an entity that slot 0x1C0 accepts
-    TUINT8 m_aUnk47C[4];           // 0x47C..0x47F, alignment padding
 };
 
 // The collision-query callback (defined after AProjectileFreezeRay: ProDG

@@ -31,14 +31,12 @@ public:
     TFLOAT m_fEndScale;        // 0x148
     TINT m_iCurved;          // 0x14C
     TINT m_iLastCount;          // 0x150
-    TUINT8 m_aUnk154[0xC];   // 0x154
     TVector4 m_vCornerAxis2;      // 0x160
     TVector4 m_vCornerAxis0;      // 0x170
     TVector4 m_vCornerAxis3;      // 0x180
     TVector4 m_vCornerAxis1;      // 0x190
     TFLOAT m_fUnk1A0;        // 0x1A0
     TUnkFloatPages m_oSpawnTimes; // 0x1A4
-    TUINT8 m_aUnk1B4[0xC];   // 0x1B4
 };
 
 #endif

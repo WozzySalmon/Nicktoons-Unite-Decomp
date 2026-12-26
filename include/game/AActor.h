@@ -31,7 +31,6 @@ public:
 
     TGenericListener m_oListener; // 0x150
     TINT m_iSound;               // 0x164: the current sound id
-    TUINT8 m_aUnk168[8];          // 0x168..0x16F
 };
 
 #endif

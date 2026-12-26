@@ -35,7 +35,6 @@ public:
     AParticleSystemGeneric *m_pEffect1;   // 0x4C: the first effect
     AParticle *m_pParticle;         // 0x50: the particle the second effect emits
     TINT m_iKind;               // 0x54: the type passed to SetUp
-    TUINT8 m_aUnk58[0x8];        // 0x58..0x5F: padding to 0x60
 };
 
 #endif

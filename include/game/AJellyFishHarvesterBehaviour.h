@@ -34,7 +34,6 @@ public:
     TFLOAT UnkStripped() TSTRIPPED;
 
     TINT m_iHarvestState; // 0x120: the behaviour's state
-    TUINT8 m_aUnk124[0xC]; // 0x124..0x12F
     TVector4 m_vec130; // 0x130
 };
 

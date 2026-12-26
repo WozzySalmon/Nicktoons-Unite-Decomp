@@ -103,7 +103,6 @@ public:
     TINT m_iNumSpawns;                        // 0x450: spawn counts
     TINT m_iUnk454;
     TINT m_iUnk458;
-    TUINT8 m_aUnk45C[0x4];
     // 0x460..0x54F: the spawn points of each stage (5, 5 and 4 are used).
     // The constructor's empty 3x5 loop is this array's TVector4 constructor.
     TVector4 m_aavSpawnPoints[3][5];
@@ -120,10 +119,8 @@ public:
     TINT m_iLeftFootBone;                        // 0x588: left-foot bone
     AParticleSystemGeneric *m_pShieldEffectA;            // 0x58C: shield effect
     AParticleSystemGeneric *m_pShieldEffectB;            // 0x590: shield effect
-    TUINT8 m_aUnk594[0xC];                // 0x594..0x5AF
     TVector4 m_vFallTarget;                    // 0x5A0
     AWanderingOffset m_oWanderOffset;                // 0x5B0
-    TUINT8 m_aUnk5F4[0xC];                 // 0x5F4..0x5FF
     TVector4 m_vFallVelocity;                    // 0x600
     TVector4 m_vAimPoint;                    // 0x610: aim point
     TVector4 m_vAimDirection;                    // 0x620: aim direction
@@ -142,7 +139,6 @@ public:
     ACrockerWaypoints *m_pWaypoints;               // 0x678: waypoint records
     AWaypointSearch *m_pWaypointSearch;               // 0x67C: the waypoint chooser
     TINT m_iSoundCue;                        // 0x680: sound
-    TUINT8 m_aUnk684[0xC];                 // 0x684..0x68F
 
 };
 

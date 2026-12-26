@@ -57,7 +57,6 @@ public:
     TUINT8 m_aUnk33;            // 0x33
     TPString8 m_strTargetName;       // 0x34: "Target"
     void *m_pTarget;             // 0x38: the entity found by name
-    TUINT8 m_aUnk3C[4];         // 0x3C..0x3F
 };
 
 #endif

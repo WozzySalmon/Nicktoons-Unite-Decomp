@@ -99,7 +99,7 @@ APopper::APopper()
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     SetMotorSpeeds(this, 1.0f, 1.0f);
     ANTCharEntity *pChar = this;
-    pChar->m_iMaxHealth = APopperData::ms_pSingleton->m_pTuning->m_iUnk0;
+    pChar->m_iMaxHealth = APopperData::ms_pSingleton->m_pTuning->m_iHealth;
     m_iHealth = pChar->m_iMaxHealth;
     FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
     m_oEntityFlags.Set(2, TFALSE);

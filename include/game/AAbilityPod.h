@@ -82,11 +82,8 @@ public:
     AModelInstance *m_pModel1C0;     // 0x1C0
     AModelInstance *m_pModel1C4;     // 0x1C4
     AModelInstance *m_pModel1C8;     // 0x1C8
-    TUINT8 m_aUnk1CC[4];             // 0x1CC..0x1CF
     APlacedParticle m_oGlow;          // 0x1D0..0x1F7
-    TUINT8 m_aPad1F8[8];             // 0x1F8..0x1FF
     AParticleBurst m_oGasBurst;          // 0x200..0x257
-    TUINT8 m_aPad254[0xC];           // 0x254..0x25F
     TPString8 m_pStr260;             // 0x260
     TPString8 m_pStr264;             // 0x264
     ALinearPair m_oGlowScroll;          // 0x268..0x27B

@@ -17,7 +17,6 @@ public:
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
 
     const TCHAR *m_szWaypoint; // 0x100, "Waypoint"
-    TUINT8 m_aUnk104[0xC];     // 0x104..0x10F
 };
 
 #endif

@@ -77,7 +77,6 @@ public:
     ATwinParticleEffect m_oFistEffect;             // 0x49C: the fist effects at the right hand
     ADizzyStars *m_pStunStars;            // 0x4AC: the dizzy stars (stunned)
     AVladFistAttack m_oFistAttack;             // 0x4B0: the fast fist attack
-    TUINT8 m_aUnk508[0x8];              // 0x508..0x50F: no code seen using it (ACalamitous also leaves 8 bytes after its copy)
 };
 
 #endif

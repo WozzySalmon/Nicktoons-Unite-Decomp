@@ -41,7 +41,6 @@ public:
     TINT m_iCanFreeze; // 0x17C
     TINT m_iFrozen; // 0x180
     TFLOAT m_fChargeAngle; // 0x184
-    TUINT8 m_aUnk188[0x8]; // 0x188..0x18F
 };
 
 #endif

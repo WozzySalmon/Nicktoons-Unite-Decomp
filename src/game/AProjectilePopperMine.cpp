@@ -218,7 +218,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
                     m_pPulse->SetOpacity(fAlpha);
             }
         }
-        TFLOAT fLimit = APopperData::ms_pSingleton->m_pTuning->m_fUnk4;
+        TFLOAT fLimit = APopperData::ms_pSingleton->m_pTuning->m_fMineTime;
         if (m_fMineTime >= fLimit) {
             StartFalling();
         } else {
@@ -303,7 +303,7 @@ void AProjectilePopperMine::Finish()
 
 void AProjectilePopperMine::CheckTargetsNear()
 {
-    TFLOAT fRange = m_iDropped == 0 ? APopperData::ms_pSingleton->m_pTuning->m_fUnk8
+    TFLOAT fRange = m_iDropped == 0 ? APopperData::ms_pSingleton->m_pTuning->m_fMineRange
                                   : APopperData::ms_pSingleton->m_pTuning->m_fDroppedMineRange;
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, fRange, &uiCount, TNULL, 0, 500, 0);

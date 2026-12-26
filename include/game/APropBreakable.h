@@ -75,7 +75,6 @@ public:
     TINT m_iPreviousBreakRequested; // 0x290
     TBOOL m_bPickupable; // 0x294
     TINT m_iBreakSound; // 0x298
-    TUINT8 m_aPad29C[4]; // 0x29C
 };
 
 inline const TCHAR *APropBreakable::UnkStrippedString() { return ""; }

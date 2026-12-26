@@ -55,7 +55,6 @@ public:
     APhaseSoldierSummon m_oSummon; // 0x410..0x5FF
     TINT m_iTargetCount600;        // 0x600
     TINT m_aiTargets604[4];        // 0x604..0x613
-    TUINT8 m_aUnk614[0xC];         // 0x614..0x61F
 };
 
 #endif

@@ -69,8 +69,8 @@ void AMiniFleabotBehaviour::SelectSchedule()
             vForward = m_pOwner->GetFacing();
             vForward.NormaliseXZ();
             TFLOAT fAngle = vForward.GetAngleBetweenVector(vDir);
-            AMiniFleabotTuning *pData = g_pMiniFleabotData->m_pRanges;
-            if (fDistance >= pData->m_fUnk8 || fDistance < pData->m_fUnk4 || fAngle > 0.3f * g_fPi)
+            AMiniFleabotRanges *pData = g_pMiniFleabotData->m_pRanges;
+            if (fDistance >= pData->m_fMaxRange || fDistance < pData->m_fMinRange || fAngle > 0.3f * g_fPi)
                 iSchedule = 0x64;
             else
                 iSchedule = 0x63;
@@ -89,7 +89,7 @@ void AMiniFleabotBehaviour::OnLureStarted()
 
 inline TFLOAT AMiniFleabotBehaviour::GetSightRange()
 {
-    return g_pMiniFleabotData->m_pRanges->m_fUnk0;
+    return g_pMiniFleabotData->m_pRanges->m_fSightRange;
 }
 
 TFLOAT AMiniFleabotBehaviour::StrippedNegOne() { return -1.0f; }

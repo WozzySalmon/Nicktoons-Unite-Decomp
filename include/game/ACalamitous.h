@@ -124,9 +124,7 @@ public:
     AShield *m_apShield[4]; // 0x4E0..0x4EF: one shield per character
     TINT m_aiCharacterHealth[4]; // 0x4F0..0x4FF: each character's health
     AVladFistAttack m_oFistAttack; // 0x500..0x557: the Vlad fists attack
-    TUINT8 m_aUnk558[0x8]; // 0x558..0x55F
     AShrinkRayEffect m_oShrinkRay; // 0x560..0x847: the shrink ray
-    TUINT8 m_aUnk848[0x8]; // 0x848..0x84F
     APropDoorManual *m_pArenaDoor; // 0x850: the arena door
     ACalamitousCollisionEntity *m_pCollision854; // 0x854
     TFLOAT m_fHealthFraction; // 0x858
@@ -137,7 +135,6 @@ public:
     TINT m_iCharacterChanges; // 0x86C
     TFLOAT m_fRandomFacing; // 0x870
     TINT m_iOutAnimationDone; // 0x874
-    TUINT8 m_aUnk878[0x8]; // 0x878..0x87F
     TVector4 m_vBasePosition; // 0x880..0x88F: its own position
 };
 

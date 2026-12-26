@@ -45,7 +45,6 @@ public:
     TINT m_iEscorting;            // 0xEC
     TINT m_iIgnoresAttacks;            // 0xF0
     TINT m_iUnkF4;            // 0xF4
-    TUINT8 m_aUnkF8[8];       // 0xF8..0xFF: keeps the 16-byte alignment
 };
 
 #endif

@@ -59,7 +59,6 @@ public:
     virtual ~ALevelCamera();
 
     ALevelCameraBase *m_pChild; // 0x30
-    TUINT8 m_aUnk34[0xC];             // 0x34: the class is padded to 0x40
 };
 
 // One camera region of the level, an oriented box (0x160 bytes). The
@@ -79,7 +78,6 @@ public:
     TVector4 m_vCenter;                   // 0x110
     TVector4 m_avAxes[3];                 // 0x120
     TFLOAT m_afExtents[3];                // 0x150
-    TUINT8 m_aUnk15C[4];                  // 0x15C
 };
 
 // The loading steps, in order: the names PrintLoadingTimes prints.
@@ -192,7 +190,6 @@ public:
     TINT m_iLevelTextures;                    // 0x210
     ALevelPackLoader *m_pLoader;          // 0x214: the NTA file being read
     TUnk7F028174 m_oUnk218;            // 0x218 (its vptr is at 0x540)
-    TUINT8 m_aUnk544[4];               // 0x544
     // 0x548: a guess. The game allocates the world with 0x568 bytes, so
     // some member needs 8-byte alignment; nothing in this unit uses 0x544
     // to 0x55F.

@@ -24,11 +24,9 @@ public:
     TFLOAT m_fTurnTime;     // 0x1C
     TFLOAT m_fTurnAngle;     // 0x20
     TFLOAT m_fTurnDuration;     // 0x24
-    TUINT8 m_aUnk28[8];  // 0x28
     TVector4 m_vMoveTarget;   // 0x30
     TINT m_iWalk;       // 0x40
     TINT m_iMoving;       // 0x44
-    TUINT8 m_aUnk48[8];  // 0x48
 };
 
 #endif

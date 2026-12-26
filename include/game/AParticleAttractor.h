@@ -25,7 +25,6 @@ public:
     TVector4 m_vPosition;   // 0x20: (0, 0, 0, 1) at first
     TFLOAT m_fMagnitude;    // 0x30
     TFLOAT m_fRadius;       // 0x34
-    TUINT8 m_aUnk38[8];     // 0x38: padding to the class's 0x40 size
 };
 
 #endif

@@ -43,16 +43,13 @@ public:
     AStaticMesh m_oPropMesh;      // 0x110
     ACollisionObject *m_pFilter;     // 0x140
     ACollisionObject *m_pFullSizeCollision;     // 0x144: the entity's original filter
-    TUINT8 m_aUnk148[0x8];       // 0x148..0x14F
     TVector4 m_vFullHalfSize;          // 0x150
     TINT m_iShrinkState;              // 0x160: the state read by slot 11
     TFLOAT m_fShrinkTimeLeft;            // 0x164: time left before shrinking again
     TFLOAT m_fShrinkTime;            // 0x168: "ShrinkTime"
-    TUINT8 m_aUnk16C[0x4];       // 0x16C..0x16F
     TVector4 m_vShrinkScale;          // 0x170: "ShrinkScale"
     TINT m_iShrinkForever;              // 0x180: set when ShrinkTime is 0
     TFLOAT m_fShrinkAnimationTime;            // 0x184: animation time
-    TUINT8 m_aUnk188[0x8];       // 0x188..0x18F
 };
 
 // 0x1A0 bytes. It overrides three inherited vtables: the 73-slot one at
@@ -68,7 +65,6 @@ public:
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
 
     TINT m_iTriggered;        // 0x190: set the first time the slot is used
-    TUINT8 m_aUnk194[0xC]; // 0x194
 };
 
 #endif

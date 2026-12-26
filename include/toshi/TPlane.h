@@ -44,6 +44,6 @@ public:
 
     TVector3 m_Normal;  // 0x0
     TFLOAT m_fDistance; // 0xC
-};
+} __attribute__((aligned(16)));
 
 #endif

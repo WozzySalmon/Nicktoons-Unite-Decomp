@@ -63,7 +63,6 @@ public:
     TUINT32 m_uiColour;           // 0x7C
     TFLOAT m_fAlphaScale;              // 0x80: alpha scale
     TINT m_iFinishing;                // 0x84
-    TUINT8 m_aUnk88[0x8];         // 0x88
 };
 
 inline void ARibbonParticles::ClearState()

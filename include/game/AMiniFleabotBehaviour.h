@@ -31,7 +31,6 @@ public:
     static TFLOAT StrippedNegOne() TSTRIPPED;
 
     TINT m_iUnk120; // 0x120: set to 0 by the constructor and slot 14
-    TUINT8 m_aUnk124[0xC]; // 0x124..0x12F
 };
 
 #endif

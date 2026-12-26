@@ -37,11 +37,9 @@ public:
     AStaticMeshItem(const TCHAR *a_szName, const TMatrix44 &a_rMatrix);
     ~AStaticMeshItem();
 
-    TUINT8 m_aUnk04[0xC];  // 0x4
     TMatrix44 m_oMatrix;   // 0x10
     TINT m_iKey;           // 0x50
     TINT m_iVisible;         // 0x54
-    TUINT8 m_aUnk58[8];      // 0x58..0x5F: the entity manager allocates 0x60 bytes
 };
 
 class AStaticMeshManager : public AStaticMeshManagerSingleton {

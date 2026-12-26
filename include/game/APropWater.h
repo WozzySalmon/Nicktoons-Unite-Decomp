@@ -62,7 +62,6 @@ public:
     TINT m_iLevel; // 0x120: water level (0 to 3)
     TINT m_iWaterState;                    // 0x124: 0 falling, 1 rising, 2 stopped
     TFLOAT m_fWaterDepth; // 0x128: "WaterDepth"
-    TUINT8 m_aUnk12C[4];               // 0x12C
     TVector4 m_vFullPosition;                // 0x130: the full position
     TINT m_iHits; // 0x140: hits by the water spray
     TFLOAT m_fRiseCooldown; // 0x144: time before hits can raise it again

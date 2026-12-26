@@ -39,7 +39,7 @@ public:
 // Inline: emitted after the static initialiser.
 inline TFLOAT AGoddardISDBehaviour::GetSightRange()
 {
-    return g_pGoddardISDData->m_pTuning->m_afUnk04[0];
+    return g_pGoddardISDData->m_pTuning->m_fSightRange;
 }
 
 #endif

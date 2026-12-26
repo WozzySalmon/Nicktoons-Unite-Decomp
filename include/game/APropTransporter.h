@@ -27,10 +27,8 @@ public:
     // constant, -1.0f, stayed in .rodata before the vtables.
     TSTRIPPED TFLOAT UnkStripped1();
 
-    TUINT8 m_aUnkD8[8]; // 0xD8..0xDF
     TVector4 m_vDestination; // 0xE0
     TFLOAT m_fUnkF0; // 0xF0
-    TUINT8 m_aUnkF4[0xC]; // 0xF4..0xFF
 };
 
 #endif

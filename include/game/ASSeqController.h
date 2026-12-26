@@ -55,10 +55,9 @@ struct ASSeqActorSlot {
 
     TUINT8 m_cId;
     TINT m_iTaken;
-    TMatrix44 m_oSavedTransform __attribute__((aligned(16))); // 0x10
+    TMatrix44 m_oSavedTransform; // 0x10
     TBitField<32> m_oSavedComponents;
     TINT m_iSavedCollisionFlags;           // 0x54: the entity's 0x24 flags, kept for the end
-    TUINT8 m_aUnk58[0x8];
 };
 
 // The scripted-sequence controller (0x6A0 bytes). The class's name is

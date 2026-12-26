@@ -24,7 +24,6 @@ public:
     TFLOAT GetPulseScale(TINT a_iIndex, TFLOAT a_fValue);
 
     TFLOAT m_fPulseTime;            // 0x240
-    TUINT8 m_aUnk244[0x250 - 0x244]; // 0x244..0x24F
 };
 
 #endif

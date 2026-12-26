@@ -288,7 +288,7 @@ TINT GetAttackPlayer(TINT a_iState)
 
 TINT GetAttackKnockback(TINT a_iState)
 {
-    TINT *aiTable = *reinterpret_cast<TINT **>(AGameplayData::ms_pSingleton->m_aUnk10);
+    TINT *aiTable = AGameplayData::ms_pSingleton->m_piKnockbackKinds;
     switch (a_iState) {
     case 0x1:
         return aiTable[0x4 / 4];

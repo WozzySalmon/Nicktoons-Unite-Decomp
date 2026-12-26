@@ -64,10 +64,10 @@ TBOOL ANamedAnimation::Create(TPString8 *a_pString, TSkeleton *a_pObj, const ANa
     m_oName = *a_pString;
     m_oExportedName = *a_pString;
     m_iLoop = a_rVec.m_iLoop;
-    m_fBlendIn = a_rVec.m_oVec.x;
-    m_fBlendOut = a_rVec.m_oVec.y;
-    m_fWeight = a_rVec.m_oVec.z;
-    m_fSpeed = a_rVec.m_oVec.w;
+    m_fBlendIn = a_rVec.m_fBlendIn;
+    m_fBlendOut = a_rVec.m_fBlendOut;
+    m_fWeight = a_rVec.m_fWeight;
+    m_fSpeed = a_rVec.m_fSpeed;
     m_iSequence = GetSequenceId(pSkeleton, m_oExportedName.GetString());
     if (m_iSequence == -1)
         return TFALSE;
@@ -132,10 +132,10 @@ void ANamedAnimation::AddBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
 
 ANamedAnimationSettings::ANamedAnimationSettings()
 {
-    m_oVec.x = 0.3f;
-    m_oVec.y = 0.3f;
-    m_oVec.z = 1.0f;
-    m_oVec.w = 1.0f;
+    m_fBlendIn = 0.3f;
+    m_fBlendOut = 0.3f;
+    m_fWeight = 1.0f;
+    m_fSpeed = 1.0f;
     m_iLoop = 0;
 }
 

@@ -31,7 +31,6 @@ public:
     TINT m_iNozzleBone;                 // 0x2E0: the nozzle bone index
     TINT m_iCurrentTarget;                 // 0x2E4: current target, -1 when none
     ANTWorldEntity *m_aTargets[5]; // 0x2E8..0x2FC
-    TUINT8 m_aUnk2FC[4];           // 0x2FC
 }; // 0x300
 
 inline TBOOL AWeaponShrinkGun::IsAiming() const { return m_aRays[0].IsAiming(); }

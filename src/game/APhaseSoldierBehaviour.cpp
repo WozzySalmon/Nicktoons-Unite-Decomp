@@ -111,7 +111,7 @@ void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFaile
         if (a_bFailed == 1) {
             m_iAttackCount++;
             if (m_iAttackCount >= g_pPhaseSoldierData->m_pBehaviour->m_iMaxAttacks)
-                m_fAttackCountTime = g_pPhaseSoldierData->m_pBehaviour->m_fUnk4;
+                m_fAttackCountTime = g_pPhaseSoldierData->m_pBehaviour->m_fAttackCountTime;
         } else {
             m_iAttackCount = 0;
         }
@@ -121,7 +121,7 @@ void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iSchedule, TBOOL a_bFaile
         if (a_bFailed == 0) {
             m_iAttackCount++;
             if (m_iAttackCount >= g_pPhaseSoldierData->m_pBehaviour->m_iMaxAttacks)
-                m_fAttackCountTime = g_pPhaseSoldierData->m_pBehaviour->m_fUnk4;
+                m_fAttackCountTime = g_pPhaseSoldierData->m_pBehaviour->m_fAttackCountTime;
         }
         break;
     case 5:

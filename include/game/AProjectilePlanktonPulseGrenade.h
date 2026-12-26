@@ -46,7 +46,6 @@ public:
     AParticleSystemGeneric *m_pEffect;  // 0x5C
     AProjectileShadow m_oShadow;      // 0x60
     TFLOAT m_fSpinTime;            // 0x70
-    TUINT8 m_aUnk74[0xC];       // 0x74..0x7F
 };
 
 inline TFLOAT AProjectilePlanktonPulseGrenade::GetShadowHeight() { return m_fScale; }

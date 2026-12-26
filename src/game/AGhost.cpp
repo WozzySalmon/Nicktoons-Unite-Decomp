@@ -111,8 +111,8 @@ void AGhost::ResetGhost()
     SetVisible(1);
     pChar->SetPlayerControlled(0);
     SetGhostState(0);
-    pChar->m_fSpeed = AGhostData::ms_pSingleton->m_pTuning->m_fUnk4;
-    pChar->m_fMoveSpeed = AGhostData::ms_pSingleton->m_pTuning->m_fUnk8;
+    pChar->m_fSpeed = AGhostData::ms_pSingleton->m_pTuning->m_fSpeed;
+    pChar->m_fMoveSpeed = AGhostData::ms_pSingleton->m_pTuning->m_fMoveSpeed;
     SetHalfSize(TVector4(0.35f, 0.85f, 0.35f, 1.0f));
     m_fPossessRange = 0.3f;
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
@@ -397,10 +397,10 @@ TFLOAT AGhost::GetFreeDistanceAhead()
     TFLOAT fDistance = 0.0f;
     TVector4 vDirection = GetFacing();
     vDirection.NormaliseXZ();
-    AGhostTuning *pTable = AGhostData::ms_pSingleton->m_pAttack;
+    AGhostAttackTuning *pTable = AGhostData::ms_pSingleton->m_pAttack;
     TINT iCount = pTable->m_iTries;
-    TFLOAT fStart = pTable->m_fUnk24;
-    TFLOAT fStep = pTable->m_fUnk20;
+    TFLOAT fStart = pTable->m_fTryStart;
+    TFLOAT fStep = pTable->m_fTryStep;
     for (TINT i = 0; i < iCount; i++) {
         fDistance = fStart - (TFLOAT)i * fStep;
         AAINavigator *pNavigator = m_oComponents.GetNavigator();
@@ -642,14 +642,14 @@ void AGhost::PlayStateAnimation(TINT a_iState)
 void AGhost::OnAnimationEnd(AAnimatableObject *a_pObject, AAnimationEvent *a_pEvent)
 {
     if (a_pEvent->m_strName == s_strAGhostSwing.m_oString && GetPossessed() == 1) {
-        m_fChargeTime = AGhostData::ms_pSingleton->m_pTuning->m_fUnk14;
+        m_fChargeTime = AGhostData::ms_pSingleton->m_pTuning->m_fChargeTime;
         m_oComponents.m_pMotor->SetMovementLocked(0);
         SetState(2, -1.0f);
     } else if (a_pEvent->m_strName == s_strAGhostCharge.m_oString && GetPossessed() == 1) {
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         ANTCharEntity *pChar = this;
         if (pChar->m_pAnimatable->m_oAnimations.GetMainAnimation() == TNULL) {
-            m_fChargeTime = AGhostData::ms_pSingleton->m_pTuning->m_fUnk14;
+            m_fChargeTime = AGhostData::ms_pSingleton->m_pTuning->m_fChargeTime;
             SetState(2, -1.0f);
         }
     }
@@ -713,8 +713,8 @@ void AGhost::OnAnimationBreakpoint(AAnimatableObject *a_pObject, AAnimationBreak
             TINT iBone = 0x43;
             if (pChar->m_iPossessed != 0)
                 iBone = 0x31;
-            MeleeAttack(pChar->GetFacing(), AGhostData::ms_pSingleton->m_pAttack->m_fUnk4,
-                        cosf(AGhostData::ms_pSingleton->m_pAttack->m_fUnk0), iBone, 1, TVector4::VEC_ZERO);
+            MeleeAttack(pChar->GetFacing(), AGhostData::ms_pSingleton->m_pAttack->m_fMeleeRange,
+                        cosf(AGhostData::ms_pSingleton->m_pAttack->m_fMeleeAngle), iBone, 1, TVector4::VEC_ZERO);
         } else {
             MeleeSwing();
         }
@@ -728,7 +728,7 @@ void AGhost::MeleeSwing()
     if (pChar->m_iPossessed != 0)
         iBone = 0x32;
 
-    MeleeAttack(pChar->GetFacing(), AGhostData::ms_pSingleton->m_pAttack->m_fUnkC, cosf(AGhostData::ms_pSingleton->m_pAttack->m_fUnk8), iBone, 1, TVector4::VEC_ZERO);
+    MeleeAttack(pChar->GetFacing(), AGhostData::ms_pSingleton->m_pAttack->m_fChargeRange, cosf(AGhostData::ms_pSingleton->m_pAttack->m_fChargeAngle), iBone, 1, TVector4::VEC_ZERO);
 
     if (pChar->m_iPossessed == 0) {
         TFLOAT fDistance = 1.5f;
@@ -867,7 +867,7 @@ inline void AGhost::StartHitCooldown()
 {
     ANTCharEntity *pChar = this;
 
-    pChar->m_fHitCooldown = AGhostData::ms_pSingleton->m_pTuning->m_fUnk18;
+    pChar->m_fHitCooldown = AGhostData::ms_pSingleton->m_pTuning->m_fHitCooldown;
 }
 
 inline TFLOAT AGhost::GetDeceleration()

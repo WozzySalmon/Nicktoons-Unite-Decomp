@@ -41,11 +41,8 @@ public:
     AOscillatingValue m_oPulse;            // 0x4C: the two models' charge controller
     ACrystalCentre *m_pCrystals;         // 0x64
     TINT m_iChargeState;                    // 0x68: 0 idle, 1 charging, 2 finished
-    TUINT8 m_aUnk6C[4];               // 0x6C
     AParticleBurst m_oChargeBurst;            // 0x70: the charge effect's timer
-    TUINT8 m_aUnkC4[0xC];             // 0xC4..0xCF
     AParticleSystemGeneric *m_pChargeEffect;        // 0xD0: the charge effect
-    TUINT8 m_aUnkD4[0xC];             // 0xD4..0xDF
 };
 
 #endif

@@ -8,7 +8,6 @@
 // copy passed to APropPlatform::UpdateDelay/APropPlatform::UpdateRotation; the trailing 0xC bytes
 // are unused by APropPausedPlatform::Tick.
 struct APlatformStop : public APlatformStopData {
-    TUINT8 m_aUnk34[0xC];  // 0x34
 
     APlatformStop() {}
 

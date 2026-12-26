@@ -84,9 +84,7 @@ public:
     // The translation row (the AI network editor moves its camera with it).
     void SetTranslation(const TVector4 &a_rcTranslation) TSTRIPPED;
 
-    TUINT8 m_aUnk04[0xC];   // 0x4..0xF
     CameraMatrix m_oMatrix; // 0x10
-    TUINT8 m_aUnkA4[0xC];   // 0xA4..0xAF
     TPlane m_aViewPlanes[6]; // 0xB0: the frustum planes (SetViewPlanes)
 };
 

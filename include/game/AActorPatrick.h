@@ -21,7 +21,6 @@ public:
     virtual TINT GetPortrait();                   // slot 96
 
     TFLOAT m_fIdleTime;          // 0x4C0
-    TUINT8 m_aUnk4C4[0xC];     // 0x4C4..0x4CF, to keep the TClass size at 0x4D0
 };
 
 // Inline: the original emits these after the static initialiser, in this

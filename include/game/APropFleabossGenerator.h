@@ -39,7 +39,6 @@ public:
     ALinearPair m_oGlowScroll;           // 0x164
     TINT m_aiDummyBones[4];               // 0x178..0x184: "dummy0%d" bones
     TFLOAT m_fFlickerTime;                 // 0x188
-    TUINT8 m_aUnk18C[4];              // 0x18C..0x18F
 };
 
 #endif

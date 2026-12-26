@@ -42,7 +42,6 @@ public:
     void *m_pUnk0;         // 0x00: the object itself (set by AStaticMesh::AStaticMesh)
     TQuaternion *m_pRotation;         // 0x04: the entity's rotation
     ATranslationRecord *m_pTranslation; // 0x08: the entity's translation as a vector record
-    TUINT8 m_aUnk0C[0x4];  // 0x0C
     TVector4 m_vScale; // 0x10 (0xE0 in the entity): the scale
     TINT m_iVisible;         // 0x20 (0xF0 in the entity)
     TINT m_iVisibility;         // 0x24 (0xF4 in the entity): the static mesh's visibility state

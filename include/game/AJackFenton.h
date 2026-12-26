@@ -58,7 +58,6 @@ public:
     TINT m_iRightGloveBone; // 0x418: the right glove's hand bone
     ALinearPair m_oGloveScroll1; // 0x41C
     ALinearPair m_oGloveScroll2; // 0x430
-    TUINT8 m_aUnk444[0xC]; // 0x444..0x44F
 };
 
 #endif

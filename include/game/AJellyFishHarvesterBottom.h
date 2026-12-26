@@ -16,7 +16,6 @@ public:
     void Show(TINT a_iUnk);
 
     ANTWorldEntity *m_pHarvester; // 0x150: the harvester owner (AJellyFishHarvester::AJellyFishHarvester)
-    TUINT8 m_aUnk154[0xC]; // 0x154..0x15F
 
     // Stand-in for an unused inline function: the original's .rodata holds an
     // empty string and padding before "jellyfishharvesterbase" (as in

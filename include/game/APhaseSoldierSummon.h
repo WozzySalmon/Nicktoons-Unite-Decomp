@@ -45,12 +45,10 @@ public:
     ANTWorldEntity *m_pSoldier;        // 0x158: the summoning soldier
     TRef<AModelInstance> m_pModel; // 0x15C
     ANamedAnimation *m_pSummonAnimation;          // 0x160
-    TUINT8 m_aUnk164[0xC];            // 0x164..0x16F
     AGroundParticle m_oGroundParticle;           // 0x170
     AParticleSystemGeneric *m_pEffect1;                  // 0x1E0
     AParticleSystemGeneric *m_pEffect2;                  // 0x1E4
     AParticleSystemGeneric *m_pEffect3;                  // 0x1E8
-    TUINT8 m_aUnk1EC[4];              // 0x1EC..0x1EF
 };
 
 inline TINT APhaseSoldierSummon::IsSummoning() { return (TUINT)(m_iPhase - 1) < 2; }

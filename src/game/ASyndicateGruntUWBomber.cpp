@@ -12,5 +12,5 @@ ASyndicateGruntUWBomber::ASyndicateGruntUWBomber()
     : ASyndicateGruntW(1)
 {
     // ANTCharEntity's 0x17C/0x180 are at 0x18C/0x190 in AEnemy's entity.
-    m_iHealth = m_iMaxHealth = g_pGruntData->m_pUnk0->m_iUnk8;
+    m_iHealth = m_iMaxHealth = g_pGruntData->m_pHealth->m_iBomber;
 }

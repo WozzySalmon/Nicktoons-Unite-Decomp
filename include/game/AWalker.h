@@ -79,9 +79,7 @@ public:
     ANTWorldEntity *m_apWalkPoints[4];         // 0xAA8: the four points
     TINT m_aiPointsVisited[4];                     // 0xAB8: one flag per point
     TINT m_iPhase;                        // 0xAC8
-    TUINT8 m_aUnkACC[0x4];                   // 0xACC..0xACF
     AParticleTrail m_oTrail;                  // 0xAD0..0xB13: the effect block
-    TUINT8 m_aUnkB14[0xC];                   // 0xB14..0xB1F
 };
 
 // The original's inline virtual functions, emitted after its static

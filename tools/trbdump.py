@@ -68,7 +68,7 @@ class TRB:
         to = self.follow(section, offset)
         if to:
             raw = self.sections[to[0]][to[1]:to[1] + 200].split(b"\0")[0]
-            if len(raw) > 1 and all(32 <= c < 127 for c in raw):
+            if len(raw) > 2 and all(32 <= c < 127 for c in raw):
                 return repr(raw.decode())
             four = self.sections[to[0]][to[1]:to[1] + 16]
             return "-> " + ", ".join(f"{x:.4g}" for x in struct.unpack(">4f", four)) if len(four) == 16 else "->"

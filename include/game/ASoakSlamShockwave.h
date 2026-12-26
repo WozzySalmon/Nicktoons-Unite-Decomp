@@ -35,7 +35,6 @@ public:
     ASoakSlamModel m_aModels[4];          // 0x00
     TFLOAT m_fTime;                     // 0xA0: -1 when not running
     TFLOAT m_fSpawnTime;                // 0xA4
-    TUINT8 m_aUnkA8[0x8];               // 0xA8
     TVector4 m_vPosition;               // 0xB0
     AParticleEmitter *m_pSplashEmitter; // 0xC0
     AParticleEmitter *m_pRingEmitter;   // 0xC4
@@ -43,7 +42,6 @@ public:
     APlayerEntity *m_pOwner;            // 0xCC
     TFLOAT m_fRadius;                   // 0xD0
     TMatrix44 *m_pMatrices;             // 0xD4: one per ring particle
-    TUINT8 m_aUnkD8[0x8];               // 0xD8
 };
 
 #endif

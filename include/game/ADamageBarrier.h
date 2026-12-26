@@ -40,7 +40,6 @@ public:
 
     TINT m_iEnabled;                  // 0xD0: enabled state
     TRef<AModelInstance> m_pModel;  // 0xD4: reference-counted model
-    TUINT8 m_aUnkD8[0x8];           // 0xD8..0xDF
 };
 
 inline const TCHAR *ADamageBarrier::UnkStripped() { return ""; }

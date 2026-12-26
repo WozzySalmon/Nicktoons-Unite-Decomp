@@ -31,7 +31,6 @@ public:
     TINT m_iSound;                   // 0xE0
     TBOOL m_bStartPlaying;           // 0xE4, "StartPlaying"
     TFLOAT m_fSoundVolumeFraction;   // 0xE8, "SoundVolumeFraction"
-    TUINT8 m_aUnkEC[4];              // 0xEC
 };
 
 #endif

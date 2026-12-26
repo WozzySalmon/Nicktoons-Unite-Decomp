@@ -24,7 +24,6 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
 
-    TUINT8 m_aUnk108[0x110 - 0x108]; // 0x108..0x10F
 };
 
 #endif

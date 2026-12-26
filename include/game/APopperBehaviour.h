@@ -25,7 +25,6 @@ public:
     TFLOAT UnkStripped() TSTRIPPED;
 
     TFLOAT m_fCountdown; // 0x120
-    TUINT8 m_aUnk124[0xC]; // 0x124..0x12F
 };
 
 #endif

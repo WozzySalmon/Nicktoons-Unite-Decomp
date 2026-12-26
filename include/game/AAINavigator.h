@@ -71,7 +71,6 @@ private:
     STATE m_eState;                    // 0x18
     AAIWaypoint *m_pCurrentWaypoint;    // 0x1C
     AAILink *m_pCurrentLink;       // 0x20
-    TUINT8 m_aUnk24[0xC];               // 0x24..0x2F
     AIMoveGoal_t m_CurrentGoal;         // 0x30
     AIMoveGoal_t m_SteerGoal;           // 0x60
     RESULT m_eResult;                   // 0x90
@@ -84,11 +83,9 @@ private:
     TFLOAT m_fTimeSincePathBuilt;                    // 0xE4
 public:
     TUINT8 m_uiFlags;                   // 0xE8
-    TUINT8 m_aUnkE9[0x7];               // 0xE9..0xEF
 private:
     TVector4 m_vLastPosition;           // 0xF0
     TFLOAT m_fStuckTime;                // 0x100
-    TUINT8 m_aUnk104[0xC];              // 0x104..0x10F
 };
 
 // TSTRIPPED and defined after the class: no copies in AAINavigator.cpp.

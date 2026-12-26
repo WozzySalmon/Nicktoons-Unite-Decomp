@@ -90,7 +90,7 @@ void AProjectileDoodleBob::CreateAnimations()
     pSet->AddAnimation(m_pLoopAnimation);
 
     m_pOpenAnimation = new ANamedAnimation(&g_oGlobalAllocator);
-    oVec.m_oVec.y = 0.13f;
+    oVec.m_fBlendOut = 0.13f;
     oVec.m_iLoop = 0;
     m_pOpenAnimation->Create(&g_strOpen, m_pPlane->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pOpenAnimation);

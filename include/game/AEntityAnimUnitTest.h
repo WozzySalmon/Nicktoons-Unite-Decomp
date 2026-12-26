@@ -24,7 +24,6 @@ public:
     static void UnkStripped2() TSTRIPPED;
 
     TFLOAT m_fGroundHeight;         // 0xD0: the lower bound of the carried position
-    TUINT8 m_aUnkD4[0xC];    // 0xD4..0xDF
 };
 
 #endif

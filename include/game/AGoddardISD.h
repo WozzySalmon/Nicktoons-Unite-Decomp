@@ -52,12 +52,10 @@ public:
     TINT m_iBone410; // 0x410
     TINT m_iBone414; // 0x414
     TINT m_iBeamState; // 0x418
-    TUINT8 m_aUnk41C[0x4]; // 0x41C
     TVector4 m_vLaserSweep; // 0x420
     ABeamEffect m_oLaser; // 0x430
     ANTWorldEntityAnimated *m_pModel4F0; // 0x4F0
     TINT m_iSound4F4; // 0x4F4
-    TUINT8 m_aUnk4F8[0x8]; // 0x4F8..0x4FF
 };
 
 #endif

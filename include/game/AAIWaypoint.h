@@ -27,7 +27,6 @@ public:
         FLAG_Fly = 0x4,
     };
 
-    TUINT8 m_aUnk08[8];             // 0x08
     TVector4 m_vPosition;           // 0x10
     TFLOAT m_fRadius;               // 0x20: 0.01f
     AAINode *m_pNode;          // 0x24

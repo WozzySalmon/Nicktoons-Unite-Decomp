@@ -355,17 +355,22 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   element type's alignment is the field's (4). When the element is 16-aligned
   the store is `(base + index) + offset` like the load, and CSE shares the
   sum: `add r10,r3,r0; lbz r9,0xA0(r10); ...; stw r0,0xA4(r10)`. An element
-  with unused bytes before a matrix or vector at 0x10 is a hint: write the
-  member `__attribute__((aligned(16)))` instead of a padding array
+  with unused bytes before a matrix or vector at 0x10 is a hint: the vector
+  types are 16-aligned, so write no padding array
   (ASSeqController `FreeSlot`, 20 -> 0; reference, pointer and `a + i`
   spellings of the store don't help).
-- **`TVector4` itself is not 16-aligned.** Every `TVector4` member in the
-  headers sits at a 16-aligned offset, but `} __attribute__((aligned(16)));`
-  on the class breaks 214 units (AEnemy grows from 0x400 to 0x410, so
-  AEnemyBoss's size check fails, and class sizes and base offsets move
-  everywhere). Align single members or element types instead. APlankton's
-  `m_avUnk470[i]` stores (`(this + i*16) + 0x470` in the original) are still
-  open.
+- **`TVector4`, `TMatrix44`, `TPlane` and `TModelLOD` are 16-aligned**
+  (`} __attribute__((aligned(16)));` on the class). An older note here said the
+  opposite: aligning them "broke 214 units", but only because the headers also had
+  the padding written by hand, so every class grew. Without it (2026-12-26: 392
+  `m_aUnk` arrays gone) no class layout moves and everything matches. More proof: the
+  29 files whose `.bss` has such a variable all start it at a multiple of 16.
+  So never write a gap before a vector, before a derived class's first member or at the
+  end of a class, and no `aligned(16)` on such a member. **Four floats that don't fit this
+  are no `TVector4`:** a class of 0x14 bytes that starts with one was four numbers
+  (`ANamedAnimationSettings`), and `AAINetwork::NodeData` has its position at 0x8.
+- **Is a gap real?** Compile with `-gstabs -S`: each class's `.stabs` line has the offset
+  and the size of every member, so a layout check needs no matching build.
 
 ## Findings from ATimmy
 

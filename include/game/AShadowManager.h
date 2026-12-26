@@ -36,7 +36,7 @@ public:
     ANTWorldEntity *m_pOwner; // 0xC: the entity the marker follows
     AParticle *m_pParticle; // 0x10: the marker's particle, while there is one
     TFLOAT m_fSize;       // 0x14: the particle's size
-    TVector4 m_vLastPosition __attribute__((aligned(16))); // 0x20
+    TVector4 m_vLastPosition; // 0x20
 };
 
 // The object g_pShadowManager points to (constructor AShadowManager::AShadowManager). It keeps a
@@ -191,11 +191,9 @@ public:
     TFLOAT m_fGrowDuration;                     // 0x7C
     TFLOAT m_fHoldDuration;                     // 0x80
     TFLOAT m_fFadeDuration;                     // 0x84
-    TUINT8 m_aUnk88[8];                  // 0x88..0x8F
     TVector4 m_vStart;                   // 0x90
     TVector4 m_vEnd;                   // 0xA0
     TINT m_iUnkB0;                       // 0xB0
-    TUINT8 m_aUnkB4[0xC];                // 0xB4..0xBF
 };
 
 // One of the four slots of AColourMarkers: an id (0 when free) and the particle.
@@ -249,7 +247,6 @@ public:
     TFLOAT m_fPhaseTime;                       // 0x7C
     TUINT8 m_aUnk80[4];                    // 0x80
     TFLOAT m_fFadeDuration;                       // 0x84
-    TUINT8 m_aUnk88[8];                    // 0x88
     TVector4 m_vStart;                     // 0x90
 };
 

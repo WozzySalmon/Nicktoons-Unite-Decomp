@@ -51,7 +51,6 @@ public:
     TINT m_iTriggerOnce; // 0x128: "TriggerOnce"
     TINT m_iForceUnshadow; // 0x12C: "ForceUnshadow"
     TFLOAT m_fDelay;                             // 0x130, "Delay"
-    TUINT8 m_aUnk134[0xC];                        // 0x134..0x13F
 };
 
 inline void APropPlayerTeleport::SetRespawnPoint(TVector4 a_vPoint) { m_vRespawnPoint = a_vPoint; }

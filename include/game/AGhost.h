@@ -104,12 +104,10 @@ public:
     TFLOAT m_fChargeTime;          // 0x43C
     TINT m_iHitCount;            // 0x440
     TFLOAT m_fHitCountTime;          // 0x444
-    TUINT8 m_aUnk448[0x8];     // 0x448..0x44F
     TVector4 m_vPushDirection;        // 0x450
     class ABoneRibbonParticles *m_pRibbon; // 0x460: the ribbon effect
     TFLOAT m_fPushSpeed;          // 0x464
     TFLOAT m_fPushSlowdown;          // 0x468
-    TUINT8 m_aUnk46C[0x4];     // 0x46C..0x46F
 };
 
 inline TINT AGhost::GetGhostState() const

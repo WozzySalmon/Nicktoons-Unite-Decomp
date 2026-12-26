@@ -41,7 +41,6 @@ public:
     TINT m_aiIndices1A0[3];          // 0x1A0
     TFLOAT m_fRippleTime;                // 0x1AC
     TINT m_iSound1B0;                // 0x1B0
-    TUINT8 m_aUnk1B4[0xC];           // 0x1B4..0x1BF
 };
 
 inline TBOOL AWalkerShield::IsActive() const { return m_iShieldState != 0; }

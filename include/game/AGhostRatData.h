@@ -9,7 +9,7 @@ class TTRB;
 // schedule copies its float at +0x10 into its own timer, passes +0x14 to
 // its behaviour, and interpolates between +0x1C and +0x20.
 struct AGhostRatData {
-    TINT m_iUnk0;          // 0x00: copied to the rat's 0x17C and 0x190
+    TINT m_iHealth;          // 0x00: copied to the rat's 0x17C and 0x190
     TFLOAT m_fSpeed;        // 0x04
     TFLOAT m_fMoveSpeed;        // 0x08
     TFLOAT m_fChaseTime;        // 0x0C: initial chase timer

@@ -251,17 +251,17 @@ TBOOL AGhostBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a
 {
     if (a_iWeapon == -1)
         a_iWeapon = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
-    AGhostTuning *pOffsets = AGhostData::ms_pSingleton->m_pAttackRanges;
+    AGhostAttackRanges *pOffsets = AGhostData::ms_pSingleton->m_pAttackRanges;
     switch (a_iWeapon) {
     case 0xD:
-        *a_pf1 = pOffsets->m_fUnk0;
-        *a_pf2 = pOffsets->m_fUnk4;
-        *a_pf3 = pOffsets->m_fUnk8;
+        *a_pf1 = pOffsets->m_oMelee.m_fPreferredMin;
+        *a_pf2 = pOffsets->m_oMelee.m_fPreferredMax;
+        *a_pf3 = pOffsets->m_oMelee.m_fPreferredTolerance;
         return TTRUE;
     case 0xC:
-        *a_pf1 = pOffsets->m_fUnk14;
-        *a_pf2 = pOffsets->m_fUnk18;
-        *a_pf3 = pOffsets->m_fUnk1C;
+        *a_pf1 = pOffsets->m_oCharge.m_fPreferredMin;
+        *a_pf2 = pOffsets->m_oCharge.m_fPreferredMax;
+        *a_pf3 = pOffsets->m_oCharge.m_fPreferredTolerance;
         return TTRUE;
     case 0xE: {
         ANTCharEntity &rOwner = *GetOwner();
@@ -289,11 +289,11 @@ TINT AGhostBehaviour::GetNumPointsAroundTarget()
 {
     switch (((ANTCharEntity *)m_pOwner)->m_iWeapon) {
     case 0xD:
-        return ((TINT *)AGhostData::ms_pSingleton->m_pAttack)[4];
+        return AGhostData::ms_pSingleton->m_pAttack->m_iMeleePoints;
     case 0xC:
-        return ((TINT *)AGhostData::ms_pSingleton->m_pAttack)[5];
+        return AGhostData::ms_pSingleton->m_pAttack->m_iChargePoints;
     case 0xE:
-        return ((TINT *)AGhostData::ms_pSingleton->m_pAttack)[6];
+        return AGhostData::ms_pSingleton->m_pAttack->m_iPossessPoints;
     default:
         return 6;
     }
@@ -306,7 +306,7 @@ TVector4 AGhostBehaviour::FindDashPosition()
     TVector4 vHit;
     TVector4 vDirection;
     TVector4 vStep = TVector4::GetPerpendicular(vFacing);
-    TFLOAT fDistance = AGhostData::ms_pSingleton->m_pTuning->m_fUnk10;
+    TFLOAT fDistance = AGhostData::ms_pSingleton->m_pTuning->m_fDashDistance;
     vDirection = vStep;
     TINT iOut;
     vDirection.NormaliseXZ();
@@ -337,9 +337,9 @@ TINT AGhostBehaviour::ChooseWeapon(TFLOAT a_fDistance)
     // time between them). When slot 48 gives more than 1 for id 0x31, 0xC
     // becomes 0xD, or 5 in 60% of cases.
     TINT i;
-    AGhostTuning *pRanges = AGhostData::ms_pSingleton->m_pAttackRanges;
-    if (a_fDistance <= pRanges->m_fUnk10 * pRanges->m_fUnk10) {
-        if (a_fDistance <= pRanges->m_fUnk20 * pRanges->m_fUnk20)
+    AGhostAttackRanges *pRanges = AGhostData::ms_pSingleton->m_pAttackRanges;
+    if (a_fDistance <= pRanges->m_oMelee.m_fMaxDistance * pRanges->m_oMelee.m_fMaxDistance) {
+        if (a_fDistance <= pRanges->m_oCharge.m_fMinDistance * pRanges->m_oCharge.m_fMinDistance)
             i = 0xD;
         else
             i = ARandom::GetSingleton()->m_oRandom.GetInt(100) <= 0x4A ? 0xD : 0xC;

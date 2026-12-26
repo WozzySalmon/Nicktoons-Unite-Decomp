@@ -186,7 +186,6 @@ public:
     T2DynamicVector<HiddenEntity> m_oHiddenEntities; // 0xEC
     TBOOL m_bBuildAll;                           // 0x104: cleared by the build buttons
     TBOOL m_bQuit;                             // 0x108
-    TUINT8 m_aUnk10C[0x4];                     // 0x10C
 };
 
 #endif

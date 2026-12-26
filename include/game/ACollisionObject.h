@@ -24,7 +24,6 @@ public:
     virtual ~ACollisionObject();
 
     T2DList<ACollisionObject>::Node m_oNode; // 0x0
-    TUINT8 m_aUnk08[0x8];               // 0x8
     TVector4 m_vCentre;     // 0x10: ACalamitousCollisionEntity copies slot 29 here
     TVector4 m_vHalfSize;     // 0x20: AActorJorgen writes its colour vector here
     ACollisionModelInstance *m_pList; // 0x30

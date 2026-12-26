@@ -30,7 +30,7 @@ void AGhostPirateBehaviour::OnScheduleFinished(TINT a_iUnk, TBOOL)
     if (a_iUnk != 0x3A)
         return;
 
-    ((ANTCharEntity *)m_pOwner)->m_fMoveSpeed = AGhostData::ms_pSingleton->m_pTuning->m_fUnk8;
+    ((ANTCharEntity *)m_pOwner)->m_fMoveSpeed = AGhostData::ms_pSingleton->m_pTuning->m_fMoveSpeed;
     ANTCharEntity *pEntity = (ANTCharEntity *)m_pOwner;
     pEntity->m_oComponents.m_pMotor->SetMaxSpeed(pEntity->m_fMoveSpeed * pEntity->m_fSpeedBoost + pEntity->m_fMoveSpeed);
 }
@@ -135,5 +135,5 @@ void AGhostPirateBehaviour::SwitchEnemy()
 // Inline: emitted after the static initialiser.
 inline TFLOAT AGhostPirateBehaviour::GetSightRange()
 {
-    return AGhostData::ms_pSingleton->m_pTuning->m_fUnkC;
+    return AGhostData::ms_pSingleton->m_pTuning->m_fSightRange;
 }

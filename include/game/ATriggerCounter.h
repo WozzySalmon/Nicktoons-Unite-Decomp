@@ -27,7 +27,6 @@ public:
     TBOOL HasHud();
     void ShowCounterHud(TBOOL a_bShow);
 
-    TUINT8 m_aUnkD8[8]; // 0xD8..0xDF
     TINT m_iCounter; // 0xE0, "Counter"
     TINT m_iStartCounter;   // 0xE4: a copy of m_iCounter made by slot 34
     T2Array<TString8, 16> m_astrTriggerNames; // 0xE8..0x1A7: names slot 43 compares with the triggering entity's name and writes back
@@ -38,7 +37,6 @@ public:
     T2Array<TString8, 33> m_aStartTargets; // 0x1B8..0x343, "StartTargets"
     ANTWorldEntity *m_apTargets[33]; // 0x344..0x3C7
     TINT m_iCounterType; // 0x3C8, "CounterType"
-    TUINT8 m_aUnk3CC[4]; // 0x3CC..0x3CF
 };
 
 #endif

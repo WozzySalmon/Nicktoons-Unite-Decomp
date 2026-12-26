@@ -45,15 +45,12 @@ public:
 
     TUINT8 m_aUnk170[4];            // 0x170..0x173
     TINT m_iText;                 // 0x174: the "Locale" text index
-    TUINT8 m_aUnk178[8];            // 0x178..0x17F
     AGroundParticle m_oGroundParticle;         // 0x180
     AOscillatingValue m_oBob;         // 0x1F0
-    TUINT8 m_aUnk208[0x8];          // 0x208..0x20F
     TVector4 m_vBasePosition;             // 0x210
     TFLOAT m_fHintTime;               // 0x220
     ANTWorldEntity *m_pMarkedEntity;      // 0x224: the entity under the question mark
     AEntityFollowParticle *m_pFollowParticle;        // 0x228: its follower particle from AFollowerEffectManager
-    TUINT8 m_aUnk22C[4];            // 0x22C..0x22F
 };
 
 #endif

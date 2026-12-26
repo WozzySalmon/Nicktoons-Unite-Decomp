@@ -17,7 +17,6 @@ public:
     virtual void V1(const PProperties *a_pProperties);
     virtual void V2(TUINT32 a_uiColour);
 
-    TUINT8 m_aUnk1C[4];       // 0x1C: the type record is 8-byte aligned
     AParticleSystemType m_oType; // 0x20
 };
 
@@ -53,7 +52,6 @@ public:
 
     AParticleSystemGeneric m_oSystem;      // 0x30
     AParticleSystemOwner *m_pNode;            // 0x1D0
-    TUINT8 m_aUnk1D4[0xC];             // 0x1D4
 };
 
 #endif

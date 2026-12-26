@@ -45,7 +45,6 @@ public:
         const TCHAR *m_szDestinationEntity;
         ANTWorldEntity *m_pDestinationEntity;
     };
-    TUINT8 m_aUnkD8[8]; // 0xD8: padding to the class size 0xE0
 };
 
 #endif

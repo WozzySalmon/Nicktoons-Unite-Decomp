@@ -63,7 +63,7 @@ AGoddardISD::AGoddardISD()
 {
     m_oLaser.Create(
         0, 0.1f,
-        g_pGoddardISDData->m_pWaitTimes->m_afUnk0[3] + g_pGoddardISDData->m_pWaitTimes->m_afUnk0[4] - 0.2f,
+        g_pGoddardISDData->m_pTimes->m_fBeamStartTime + g_pGoddardISDData->m_pTimes->m_fBeamSweepTime - 0.2f,
         0.1f);
     m_oLaser.SetOwner(this);
 
@@ -80,8 +80,8 @@ AGoddardISD::AGoddardISD()
     }
     {
         ANTCharEntity *pThis = this;
-        pThis->m_fSpeed = g_pGoddardISDData->m_pTuning->m_afUnk04[1];
-        pThis->m_fMoveSpeed = g_pGoddardISDData->m_pTuning->m_afUnk04[2];
+        pThis->m_fSpeed = g_pGoddardISDData->m_pTuning->m_fSpeed;
+        pThis->m_fMoveSpeed = g_pGoddardISDData->m_pTuning->m_fMoveSpeed;
     }
 
     SetImmuneShield(1);
@@ -89,7 +89,7 @@ AGoddardISD::AGoddardISD()
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
 
     ANTCharEntity *pChar = this;
-    m_iHealth = pChar->m_iMaxHealth = g_pGoddardISDData->m_pTuning->m_iUnk00;
+    m_iHealth = pChar->m_iMaxHealth = g_pGoddardISDData->m_pTuning->m_iHealth;
 
     m_iBone408 = GetAnimatable()->GetModelRef()->GetBone(TString8("ch_slow_missile"));
     m_iBone40C = GetAnimatable()->GetModelRef()->GetBone(TString8("cb_l_finger02"));
@@ -204,7 +204,7 @@ void AGoddardISD::PreRenderUpdate()
 void AGoddardISD::UpdateAttack(TFLOAT a_fDeltaTime)
 {
     // Set on the first call (the compiler's guard flag, .sbss).
-    static TFLOAT s_fAttackRatio = g_pGoddardISDData->m_pTuning->m_afUnk04[3] / g_pGoddardISDData->m_pWaitTimes->m_afUnk0[4];
+    static TFLOAT s_fAttackRatio = g_pGoddardISDData->m_pTuning->m_fSweepAngle / g_pGoddardISDData->m_pTimes->m_fBeamSweepTime;
     TMatrix44 oBoneMatrix;
     TVector4 vDirection;
     {
@@ -221,7 +221,7 @@ void AGoddardISD::UpdateAttack(TFLOAT a_fDeltaTime)
         else
             vTarget = pTarget->m_vTranslation;
         vDirection = vTarget - vStart;
-        vDirection.RotateY(g_pGoddardISDData->m_pTuning->m_afUnk04[3] * -0.5f);
+        vDirection.RotateY(g_pGoddardISDData->m_pTuning->m_fSweepAngle * -0.5f);
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->SetFacing(vDirection);
         break;
@@ -270,7 +270,7 @@ void AGoddardISD::FireAtTarget()
             vTarget.y += fDistance;
     }
     m_vLaserSweep = vTarget - vStart;
-    m_vLaserSweep.RotateY(g_pGoddardISDData->m_pTuning->m_afUnk04[3] * -0.5f);
+    m_vLaserSweep.RotateY(g_pGoddardISDData->m_pTuning->m_fSweepAngle * -0.5f);
     TVector4 vEnd = vStart + m_vLaserSweep;
     m_oLaser.Fire(vStart, vEnd);
 }
@@ -279,7 +279,7 @@ void AGoddardISD::TraceBeam(const TVector4 &a_rFrom, const TVector4 &a_rDirectio
 {
     TVector4 vDirection = a_rDirection;
     vDirection.Normalise();
-    TFLOAT fDistance = g_pGoddardISDData->m_pRanges->m_afUnk0[14] + 3.0f;
+    TFLOAT fDistance = g_pGoddardISDData->m_pRanges->m_oWeapon24.m_fMaxDistance + 3.0f;
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(a_rFrom, vDirection, fDistance, m_pCollision, TNULL,
                                                                     0, -0xB1, 0x27);
     if (pHit != TNULL) {
@@ -289,7 +289,7 @@ void AGoddardISD::TraceBeam(const TVector4 &a_rFrom, const TVector4 &a_rDirectio
             rEntity.HandleMessage(static_cast<TObject *>(this), 0x48, const_cast<TVector4 *>(&a_rFrom));
         }
     } else {
-        fDistance = g_pGoddardISDData->m_pRanges->m_afUnk0[14];
+        fDistance = g_pGoddardISDData->m_pRanges->m_oWeapon24.m_fMaxDistance;
     }
     a_rOut = a_rFrom + vDirection * fDistance;
 }
@@ -313,7 +313,7 @@ void AGoddardISD::FireMissile(TINT a_iUnk)
     vDirection = oMatrix.AsBasisVector4(BASISVECTOR_UP);
     vDirection.NormaliseXZ();
     vDirection.y = 0.0f;
-    vDirection.Multiply(g_pGoddardISDData->m_pTuning->m_afUnk04[4]);
+    vDirection.Multiply(g_pGoddardISDData->m_pTuning->m_fKnockback);
     vDirection.w = 1.0f;
     AProjectileDoomsdayLaser *pShot = (AProjectileDoomsdayLaser *)AProjectileManager::ms_pSingleton->Fire(4, oMatrix.GetTranslation(), vDirection);
     if (pShot != TNULL)
@@ -471,9 +471,9 @@ void AGoddardISD::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     ANTCharEntity *pEntity = this;
     if (pEntity->m_pAnimatable->IsPlayingAnimation(s_strGoddardBeam.m_oString) != 0) {
         if (m_iBeamState == 1)
-            pEntity->m_pAnimatable->SetAnimationSpeed(s_strGoddardBeam.m_oString, 0.05f / g_pGoddardISDData->m_pWaitTimes->m_afUnk0[3]);
+            pEntity->m_pAnimatable->SetAnimationSpeed(s_strGoddardBeam.m_oString, 0.05f / g_pGoddardISDData->m_pTimes->m_fBeamStartTime);
         else if (m_iBeamState == 2)
-            pEntity->m_pAnimatable->SetAnimationSpeed(s_strGoddardBeam.m_oString, 0.3f / g_pGoddardISDData->m_pWaitTimes->m_afUnk0[4]);
+            pEntity->m_pAnimatable->SetAnimationSpeed(s_strGoddardBeam.m_oString, 0.3f / g_pGoddardISDData->m_pTimes->m_fBeamSweepTime);
         else
             pEntity->m_pAnimatable->SetAnimationSpeed(s_strGoddardBeam.m_oString, 1.0f);
     }
@@ -514,7 +514,7 @@ inline TINT AGoddardISD::CanBeFrozen()
 }
 inline void AGoddardISD::StartHitCooldown()
 {
-    m_fHitCooldown = g_pGoddardISDData->m_pTuning->m_afUnk04[5];
+    m_fHitCooldown = g_pGoddardISDData->m_pTuning->m_fHitCooldown;
 }
 
 // Stand-in for a stripped function: its -1.0f sits after OnAnimationEnd's

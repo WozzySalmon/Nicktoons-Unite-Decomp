@@ -28,7 +28,6 @@ public:
     TINT m_iAttacksTried;           // 0x120
     TBitField<32> m_oUsedAttacks;  // 0x124: bit per used attack
     TINT m_iDefeated;           // 0x128
-    TUINT8 m_aUnk12C[0x4];    // 0x12C..0x12F
 };
 
 #endif

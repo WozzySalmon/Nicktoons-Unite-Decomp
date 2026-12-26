@@ -33,7 +33,6 @@ public:
     TRef<AModelInstance> m_oRef258; // 0x258
     TRef<AModelInstance> m_oRef25C; // 0x25C
     TRef<AModelInstance> m_aRefs260[2]; // 0x260
-    TUINT8 m_aUnk268[0x270 - 0x268]; // 0x268..0x26F
 };
 
 #endif

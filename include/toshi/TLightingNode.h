@@ -22,7 +22,6 @@ public:
     TVector4 m_vUnkC0;           // 0xC0: the context's 0x180
     TVector3 m_vUnkD0;           // 0xD0: the context's 0x190
     TVector2 m_vUnkDC;           // 0xDC: the context's 0x19C
-    TUINT8 m_aUnkE4[0xC];        // 0xE4..0xF0: unused here
 };
 
 #endif

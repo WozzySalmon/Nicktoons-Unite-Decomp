@@ -60,15 +60,15 @@ void APopperBehaviour::SelectSchedule()
             iSchedule = 0x6C;
         } else {
             APopperData *pTable = APopperData::ms_pSingleton;
-            if (m_fCountdown < 0.0f && fDistSq >= pTable->m_pRanges->m_fUnk8 * pTable->m_pRanges->m_fUnk8) {
+            if (m_fCountdown < 0.0f && fDistSq >= pTable->m_pRanges->m_fMinRange * pTable->m_pRanges->m_fMinRange) {
                 iSchedule = 0x6E;
                 m_fCountdown = pTable->m_pTuning->m_fAttackCountdown;
-            } else if (fDistSq >= pTable->m_pRanges->m_fUnk4 * pTable->m_pRanges->m_fUnk4) {
+            } else if (fDistSq >= pTable->m_pRanges->m_fMaxRange * pTable->m_pRanges->m_fMaxRange) {
                 iSchedule = 0xD;
-            } else if (fDistSq < pTable->m_pRanges->m_fUnk8 * pTable->m_pRanges->m_fUnk8) {
+            } else if (fDistSq < pTable->m_pRanges->m_fMinRange * pTable->m_pRanges->m_fMinRange) {
                 if (m_fCountdown < 0.0f) {
                     iSchedule = 0x6E;
-                    m_fCountdown = pTable->m_pTuning->m_fUnk4;
+                    m_fCountdown = pTable->m_pTuning->m_fMineTime;
                 } else {
                     iSchedule = 1;
                     if (ARandom::GetSingleton()->m_oRandom.GetInt(3) <= 1)
@@ -113,5 +113,5 @@ TClass APopperBehaviour::ms_oClass("APopperBehaviour", &AEnemyBehaviour::ms_oCla
 // Inline: emitted after the static initialiser.
 inline TFLOAT APopperBehaviour::GetSightRange()
 {
-    return APopperData::ms_pSingleton->m_pRanges->m_fUnk0;
+    return APopperData::ms_pSingleton->m_pRanges->m_fSightRange;
 }

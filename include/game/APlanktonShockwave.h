@@ -34,10 +34,8 @@ public:
     TFLOAT m_fGrowth;                  // 0x0C: how fast the ring grows
     TFLOAT m_fRadius;                  // 0x10: the ring's radius
     ALinearPair m_oScroll;            // 0x14..0x27
-    TUINT8 m_aUnk28[0x8];             // 0x28..0x2F
     TVector4 m_vOrigin;                // 0x30: where the wave started
     ANTCharEntity *m_pOwner;          // 0x40: who made it
-    TUINT8 m_aUnk44[0xC];             // 0x44..0x4F
 };
 
 // Advances the fade value all the rings share (once a frame, from APlankton).

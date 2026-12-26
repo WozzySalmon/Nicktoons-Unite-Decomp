@@ -121,7 +121,6 @@ public:
     void AddPoint(const TVector4 &a_rcVec);
     void UpdatePathSpeed(TINT a_iDirection, TFLOAT a_fDeltaTime, TFLOAT a_fDistance);
 
-    TUINT8 m_aUnk154[0x160 - 0x154];
     TINT m_iMode; // 0x160: the mode (0 to 4)
     ACamera *m_pCamera; // 0x164: the camera
     ALevelWorld *m_pWorld; // 0x168: the constructor's argument
@@ -132,32 +131,27 @@ public:
     TFLOAT m_fUnk17C; // 0x17C
     TFLOAT m_fUnk180; // 0x180
     TFLOAT m_fUnk184; // 0x184
-    TUINT8 m_aUnk188[0x190 - 0x188];
     TVector4 m_vEye; // 0x190
     TVector4 m_vLookAt; // 0x1A0: the position ADeathZone measures respawn points from (ADeathZone::GetClosestRespawnPoint)
     TVector2 m_vPan; // 0x1B0
     TINT m_iCarriesEntity; // 0x1B8
     ANTWorldEntity *m_pCarriedEntity; // 0x1BC
     TGenericListener m_oListener1C0; // 0x1C0: the animation events (AnimationEventCallback)
-    TUINT8 m_aUnk1D4[0x1E0 - 0x1D4];
     ACameraShake m_aShakes[10]; // 0x1E0: shakes
     TINT m_iNumShakes; // 0x3C0: how many of m_aShakes are in use
     T2DList<ACameraTargetNode> m_oFadingOut; // 0x3C4
     T2DList<ACameraTargetNode> m_oSeeThrough; // 0x3CC
     T2DList<ACameraTargetNode> m_oFadingIn; // 0x3D4
     T2DList<ACameraTargetNode> m_oFreeNodes; // 0x3DC: the free nodes
-    TUINT8 m_aUnk3E4[0x3F0 - 0x3E4];
     TVector4 m_aPushDirections[8]; // 0x3F0
     TINT m_iNumPushDirections; // 0x470: how many of m_aPushDirections are in use
     TUINT8 m_aUnk474[0x480 - 0x474];
     TINT m_iPreviousCamera; // 0x480
-    TUINT8 m_aUnk484[0x490 - 0x484];
     TVector4 m_vPreviousOffset; // 0x490
     TFLOAT m_fPreviousFOV; // 0x4A0
     TFLOAT m_fPreviousDistance; // 0x4A4
     TUINT8 m_aUnk4A8[0x4B0 - 0x4A8];
     TINT m_iCurrentCamera; // 0x4B0
-    TUINT8 m_aUnk4B4[0x4C0 - 0x4B4];
     TVector4 m_vCurrentOffset; // 0x4C0
     TFLOAT m_fCurrentFOV; // 0x4D0
     TFLOAT m_fCurrentDistance; // 0x4D4
@@ -165,7 +159,6 @@ public:
     TFLOAT m_fMoveSpeed; // 0x4E0
     TUINT8 m_aUnk4E4[0x4E8 - 0x4E4];
     TFLOAT m_fAreaBlend; // 0x4E8
-    TUINT8 m_aUnk4EC[0x4F0 - 0x4EC];
     TVector4 m_vBlendEye; // 0x4F0
     TVector4 m_vBlendLookAt; // 0x500
     TFLOAT m_fBlendFOV; // 0x510
@@ -175,7 +168,6 @@ public:
     ANamedAnimation *m_pFlyThroughAnimation; // 0x520: the named animation
     TFLOAT m_fFlyThroughTime; // 0x524
     TINT m_iUnk528; // 0x528
-    TUINT8 m_aUnk52C[0x530 - 0x52C];
     TVector4 m_vCentreVelocity; // 0x530
     AConsoleVar m_oConsoleVar540; // 0x540
     TFLOAT m_fRegionBlend; // 0x54C

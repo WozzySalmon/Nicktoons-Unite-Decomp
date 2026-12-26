@@ -130,7 +130,7 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iTask, TFLOAT a_fDeltaTime)
         break;
     case 0xF: {
         TFLOAT fDistance = ((AEnemyBehaviour *)m_pBehaviour)->GetSelectedEnemyDistanceSq();
-        TFLOAT fRange = g_pGruntData->m_pRanges->m_fUnk4;
+        TFLOAT fRange = g_pGruntData->m_pRanges->m_oGruntClose.m_fPreferredMax;
         TBOOL bInRange = TFALSE;
         if (fDistance <= fRange * fRange)
             bInRange = fDistance >= 0.0f;
@@ -154,7 +154,7 @@ void ASyndicateGruntSchedule::OnTaskFailed(TINT a_iTask)
 TBOOL ASyndicateGruntSchedule::IsEnemyInMeleeRange()
 {
     ASyndicateGruntData *pData = g_pGruntData;
-    TFLOAT fRadius = pData->m_pAttack->m_fUnk8;
+    TFLOAT fRadius = pData->m_pTuning->m_fMeleeRange;
     TVector4 oPoint;
     if (m_pBehaviour->GetEnemyPosition(&oPoint)) {
         ANTWorldEntity *pEntity = m_pOwner;
@@ -173,27 +173,27 @@ TFLOAT ASyndicateGruntSchedule::GetAttackWaitTime()
     case 0:
         switch (pChar->m_iWeapon) {
         case 6:
-            return g_pGruntData->m_pWaitTimes->m_fUnk4;
+            return g_pGruntData->m_pWaitTimes->m_fGruntFar;
         case 7:
-            return g_pGruntData->m_pWaitTimes->m_fUnk0;
+            return g_pGruntData->m_pWaitTimes->m_fGruntClose;
         default:
             return 0.5f;
         }
     case 1:
         switch (pChar->m_iWeapon) {
         case 6:
-            return g_pGruntData->m_pWaitTimes->m_fUnk14;
+            return g_pGruntData->m_pWaitTimes->m_fBomberFar;
         case 7:
-            return g_pGruntData->m_pWaitTimes->m_fUnk0;
+            return g_pGruntData->m_pWaitTimes->m_fGruntClose;
         default:
             return 0.5f;
         }
     case 2:
         switch (pChar->m_iWeapon) {
         case 6:
-            return g_pGruntData->m_pWaitTimes->m_fUnk4;
+            return g_pGruntData->m_pWaitTimes->m_fGruntFar;
         case 7:
-            return g_pGruntData->m_pWaitTimes->m_fUnk8;
+            return g_pGruntData->m_pWaitTimes->m_fMeleeClose;
         default:
             return 0.5f;
         }

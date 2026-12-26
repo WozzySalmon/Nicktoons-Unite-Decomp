@@ -31,7 +31,6 @@ public:
     AUnlimitedPowerEffect m_aHelpers[3];       // 0x2E0..0x327
     TINT m_aiBones[3];                // 0x328..0x333
     AParticleSystemGeneric *m_apEffects[2];  // 0x334..0x33B
-    TUINT8 m_aUnk33C[0x340 - 0x33C];  // 0x33C..0x33F
 };
 
 // Inline in the original: emitted after the static initialiser.
