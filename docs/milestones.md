@@ -21,3 +21,5 @@ One line per entry: `- YYYY-MM-DD: text`.
 - 2026-12-25: The names are nearly complete: 1,600 more class variables, 330 classes, 430 globals and the C math library (newlib's libm). Left: 155 functions, 24 classes and 879 variables whose code doesn't show what they are.
 - 2026-12-25: The game's own code in main.dol matches too: 26 C functions (start-up, disc error text, video set-up) that were counted as Nintendo's library.
 - 2026-12-25: The game's data comes from the source too: 792 variables that were only declared now start with their values in the right file, and 18 more of the original's files are recovered, 17 of them without code.
+- 2026-12-26: All 1,312 game texts get Blue Tongue's own names from `Data/Locale/enumMap.trb`, GX call arguments use Nintendo's enum names, and Bink and OPCODE structures get their libraries' own field names.
+- 2026-12-26: `TVector4`, `TMatrix44`, `TPlane` and `TModelLOD` are 16-byte aligned, removing 392 made-up padding gaps; enemy tuning structs and model vertex counts are named from the disc data.

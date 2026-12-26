@@ -28,8 +28,6 @@ typedef TKeyedArray<TINT, ACharacterIconNames> TUnk80195DE0Icons2;
 // root element.
 class AInGameHud : public TSingleton<AInGameHud> {
 public:
-    // 13 instructions off (the order of the member stores and the GUI
-    // system's load), so it keeps its label.
     AInGameHud();
     void Update(TFLOAT a_fDeltaTime);
     virtual ~AInGameHud();

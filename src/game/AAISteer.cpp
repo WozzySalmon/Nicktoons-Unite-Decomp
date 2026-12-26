@@ -149,9 +149,6 @@ TBOOL AAISteer::IsSolveable(ANTWorldEntity *a_pBlocker, const AIMoveGoal_t &a_rc
     return fDistSq >= fMinDist * fMinDist;
 }
 
-// NonMatching (about 90 words off, mostly register numbers): the original
-// keeps &vDirection in r24 across the blocker loop and leaves `j++` at the
-// end of that loop, where this build moves it up after the [] call.
 // An entity's motor component, through a helper as de Blob's AAISteer.cpp
 // reaches its components (a static GetPathfinding()). Inlined, it also makes
 // the blockers loop big enough (over 100 insns and notes) that the first
@@ -233,11 +230,6 @@ TBOOL AAISteer::ProbeYaw(TFLOAT a_fYaw, TFLOAT a_fSpan, const TVector4 &a_rcPosi
     return TFALSE;
 }
 
-// NonMatching (the loops and the rest match): the original initialises
-// cfObstructionArc at run time behind a guard (lbl_80197480), converting
-// the int 30 (an inline call such as `= GetArc()` gives that code; a
-// constant initialiser is folded), and its frame has an unused 16-byte
-// slot at 0x18 (a TVector4 declared but never used gives it).
 void AAISteer::AddMoveConstraints(TFLOAT a_fDistance)
 {
     TVector4 vFacing = m_pOwner->m_oComponents.m_pMotor->GetMoveDirection();

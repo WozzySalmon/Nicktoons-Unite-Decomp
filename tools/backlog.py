@@ -62,7 +62,7 @@ def collect(report=None, att=None):
         if not in_scope(unit):
             continue
         m = u.get("measures", {})
-        has_src = (ROOT / "src" / f"{unit}.cpp").exists()
+        has_src = (ROOT / "src" / f"{unit}.cpp").exists() or (ROOT / "src" / f"{unit}.c").exists()
         snap = read_snapshot(unit) if has_src else {}
         rec = {"unit": unit, "linked": status.get(unit) == "Matching", "source": has_src,
                "code": int(m.get("total_code", 0) or 0), "matched": int(m.get("matched_code", 0) or 0),

@@ -1,6 +1,6 @@
 // Unit 0x7F129738-0x7F12AB84: the DoodleBob state objects APropEndLevel
 // uses (include/game/ADoodleLure.h). Split off APropEndLevel's unit in main
-// 9a0e50c2. Still NonMatching.
+// 9a0e50c2.
 
 #include <new>
 #include "toshi/TRenderName.h"

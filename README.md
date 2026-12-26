@@ -25,7 +25,7 @@ No game files are included. You need your own copy of the game.
   (`AModelLighting::RenderWithSkin` in `src/game/ASkinRender.cpp`, differing by
   2 of 608 instructions; its file still links from the original bytes).
 - **Overall binary:** 15,671 of 17,953 functions match (79.1% of all code,
-  79.2% fuzzy; 927 of 1,118 files linked). The remainder is out-of-scope
+  79.2% fuzzy; 927 of 1,114 files linked). The remainder is out-of-scope
   middleware and libraries (Nintendo SDK, `libsn`, FMOD, Bink, OPCODE/Ice) that
   stay linked from the original bytes.
 - Units marked `Matching` in `configure.py` link from compiled source along
@@ -34,11 +34,11 @@ No game files are included. You need your own copy of the game.
   checked).
 - `ninja` prints the current numbers at the end of every build, and
   `build/GNOE78/progress.html` shows them per function.
-- The disc has no symbol map. 15,517 of the 15,672 game and engine functions
-  are named, along with 1,893 of 1,917 classes, about nine in ten class
-  variables, and nearly all globals. Names shared with other Toshi
-  decompilations or recovered from strings are Blue Tongue's own; the rest
-  describe what the code does.
+- The disc has no symbol map. 15,529 of the 15,672 game and engine functions
+  are named, along with 1,709 of 1,733 classes and structs, more than nine in
+  ten class variables, and nearly all globals. Names shared with other Toshi
+  decompilations or recovered from strings and disc data are Blue Tongue's own;
+  the rest describe what the code does.
 
 ## The unusual part: vmtext.bin
 

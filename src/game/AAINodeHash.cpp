@@ -37,9 +37,6 @@ AAINodeHash::~AAINodeHash()
     m_oFreeRefs.DeleteAll();
 }
 
-// NonMatching: 6 instructions off. The original adds the buckets' offset
-// (8) after the cell's, not before (GetBucket(TFLOAT, TFLOAT) adds it
-// first, as here, and matches).
 void AAINodeHash::Hash(AAINode *a_pNode)
 {
     TVector4 vPosition = a_pNode->m_vPosition;

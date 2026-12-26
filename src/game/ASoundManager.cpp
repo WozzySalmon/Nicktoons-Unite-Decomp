@@ -1048,10 +1048,6 @@ void ASoundManager::PauseCategory(const TPString8 &a_rName, TINT a_bPause)
 }
 
 // FMOD: pauses (1) or unpauses (0) a channel.
-
-// Four instructions off: the original loads the group index into r9 and the
-// group's word into r0; this gives the reverse (tried a sound local, nested
-// tests, declaration orders and casts).
 void ASoundManager::PauseAllCues(TINT a_bPause)
 {
     if (a_bPause == 1) {

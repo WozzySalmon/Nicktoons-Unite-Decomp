@@ -442,8 +442,6 @@ TBOOL APlayerSchedule::GetSideStep(const TVector4 &a_rFrom, ANTWorldEntity *a_pT
     vSide.CrossProduct(a_rFrom, TVector4::VEC_POSY);
     TVector4 vCross;
     TVector4 vToOwner;
-    // NonMatching: the original loads the target's y and z before the first
-    // store of this subtraction (19 instructions scheduled differently).
     vToOwner = m_pOwner->GetTranslation() - a_pTarget->GetTranslation();
     vCross.CrossProduct(vToOwner, a_rFrom);
     if (vCross.y < 0.0f)

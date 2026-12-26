@@ -473,10 +473,6 @@ AGUISpinEntry::~AGUISpinEntry()
     }
 }
 
-// 26 instructions off: the original stores the first record's default colours
-// through the record's address register, like plain TUINT32 fields, and the
-// second record's through the stack pointer, like TColor fields (one record of
-// each kind matches).
 void AGUISpinEntry::Init(const AGUISpinEntryRecord *a_pRecord)
 {
     m_wszText = TStringManager::String16Duplicate(a_pRecord->m_wszText, -1);
