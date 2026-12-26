@@ -13,6 +13,7 @@
 #include "game/AWeaponUpgradeInfoState.h"
 #include "toshi/TTextureFactory.h"
 #include "game/T2GUITextureSectionManager.h"
+#include "game/ALocaleString.h"
 
 TDEFINE_CLASS(AWeaponUpgradeState, ANTGameState, 0, 4);
 
@@ -171,7 +172,7 @@ void AWeaponUpgradeState::ShowUndoQuestion()
         delete m_pPanel;
     }
 
-    m_pPanel = new AUpgradeQuestionPanel(this, T2Locale::ms_pSingleton->GetString(0x152), 2, 0xA);
+    m_pPanel = new AUpgradeQuestionPanel(this, T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_GODDARD_CONFIRM_UPGRADE), 2, 0xA);
 
     TFLOAT fWidth, fHeight;
     AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
@@ -188,7 +189,7 @@ void AWeaponUpgradeState::ShowKeepQuestion()
         delete m_pPanel;
     }
 
-    m_pPanel = new AUpgradeQuestionPanel(this, T2Locale::ms_pSingleton->GetString(0x153), 2, 0xA);
+    m_pPanel = new AUpgradeQuestionPanel(this, T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_GODDARD_CONFIRM_CANCELUPGRADE), 2, 0xA);
 
     TFLOAT fWidth, fHeight;
     AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);

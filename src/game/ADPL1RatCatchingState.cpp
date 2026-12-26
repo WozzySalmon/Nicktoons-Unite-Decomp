@@ -10,6 +10,7 @@
 #include "game/ASubquestItemManager.h"
 #include "game/AActorBoxGhost.h"
 #include "game/ATextFormat.h"
+#include "game/ALocaleString.h"
 
 // Functions and data defined in other files.
 
@@ -49,7 +50,7 @@ TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
         ANickToonsWorldState::ms_pSingleton->m_pCounterHud->UpdateCounter();
         if (ASubquestItemManager::ms_pSingleton->GetTokenTotal() > 9) {
             {
-                FormatTags(m_wszMessage, 0x80, 0xAF, PPropertyValue(10));
+                FormatTags(m_wszMessage, 0x80, ALocaleString::INGAME_RATCATCHING_FINISHED, PPropertyValue(10));
             }
             ShowMessage(m_wszMessage, AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 400);
             m_iState = 1;

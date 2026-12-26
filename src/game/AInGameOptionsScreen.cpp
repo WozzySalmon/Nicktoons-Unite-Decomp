@@ -38,6 +38,7 @@
 #include "game/AControllerRemovedState.h"
 #include "toshi/TColor.h"
 #include "game/AGameStateController.h"
+#include "game/ALocaleString.h"
 
 // --- AOptionsSave and the options screen AInGameOptionsScreen ---
 
@@ -89,16 +90,16 @@ void AInGameOptionsScreen::Open()
     TUINT32 uiColour24 = MakeColourFromFloats(pLook->m_afDisabledColour[0], pLook->m_afDisabledColour[1], pLook->m_afDisabledColour[2], 1.0f);
     TUINT32 uiColour = MakeColourFromFloats(pLook->m_afColour[0], pLook->m_afColour[1], pLook->m_afColour[2], 1.0f);
 
-    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x163));
+    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_OPTIONS_TITLE));
 
     if (m_iOpenedFromPause == 1) {
         AGUIMenuToggleRecord oEntry;
         oEntry.m_pFont = g_pMediumFont;
         oEntry.m_pMaterial = T2GUITextureSectionManager::GetTextureSection("HighlightBarMenu");
         oEntry.m_uiColour = uiColour;
-        oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x3BA);
-        oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x16F);
-        oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x170);
+        oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_VIBRATION);
+        oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_ON);
+        oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_OFF);
         oEntry.m_fPictureWidth = pLook->m_fPictureWidth;
         oEntry.m_fWidth = pLook->m_fVibrationEntryWidth;
         oEntry.m_fMargin = pLook->m_fMargin;
@@ -112,9 +113,9 @@ void AInGameOptionsScreen::Open()
         oEntry.m_pFont = g_pMediumFont;
         oEntry.m_pMaterial = T2GUITextureSectionManager::GetTextureSection("HighlightBarMenu");
         oEntry.m_uiColour = uiColour;
-        oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x16C);
-        oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x16E);
-        oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x16D);
+        oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_SOUNDTYPE);
+        oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_STEREO);
+        oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_MONO);
         oEntry.m_fPictureWidth = pLook->m_fPictureWidth;
         oEntry.m_fWidth = pLook->m_fEntryWidth;
         oEntry.m_fMargin = pLook->m_fMargin;
@@ -138,7 +139,7 @@ void AInGameOptionsScreen::Open()
         oRecord.m_fBarWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderBarWidth;
         oRecord.m_fTextWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderTextWidth;
         oRecord.m_fLabelWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderLabelWidth;
-        oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x164);
+        oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_SOUND_FX_VOLUME);
         oRecord.m_pFont = g_pMediumFont;
         oRecord.m_fTextScale = pLook->m_fTextScale;
         oRecord.m_fScale = pLook->m_fHeightScale;
@@ -162,14 +163,14 @@ void AInGameOptionsScreen::Open()
         oRecord.m_fBarWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderBarWidth;
         oRecord.m_fTextWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderTextWidth;
         oRecord.m_fLabelWidth = AHudData::ms_pSingleton->m_pMenu->m_fSliderLabelWidth;
-        oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x165);
+        oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_MUSIC_VOLUME);
         oRecord.m_pFont = g_pMediumFont;
         oRecord.m_fTextScale = pLook->m_fTextScale;
         oRecord.m_fScale = pLook->m_fHeightScale;
         m_pMusicVolume = m_pMenu->AddSliderEntry(&oRecord, TNULL, &m_pSelf);
     }
 
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x167), (void (*)(void *))BackCallback, &m_pSelf,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_DONE), (void (*)(void *))BackCallback, &m_pSelf,
                          TNULL, -1.0f, -1.0f)
         ->SetAttachment(3, 3);
 

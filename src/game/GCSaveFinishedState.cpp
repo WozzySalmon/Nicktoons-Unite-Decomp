@@ -6,6 +6,7 @@
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
 #include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
+#include "game/ALocaleString.h"
 
 GCSaveFinishedState::GCSaveFinishedState(TBOOL a_bSucceeded, TINT a_iUnk)
 {
@@ -13,13 +14,13 @@ GCSaveFinishedState::GCSaveFinishedState(TBOOL a_bSucceeded, TINT a_iUnk)
     m_bSucceeded = a_bSucceeded;
     if (a_bSucceeded) {
         if (m_pSKU->m_iFileNumber >= 0 && a_iUnk)
-            m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3DB), 5.0f);
+            m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_OVERWRITE_SUCCEED), 5.0f);
         else
-            m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3CA), 5.0f);
+            m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_SAVE_SUCCEED), 5.0f);
     } else {
-        TINT iText = m_pSKU->m_iFileNumber >= 0 ? 0x3DC : 0x3C9;
+        TINT iText = m_pSKU->m_iFileNumber >= 0 ? ALocaleString::GC_MEMCARD_OVERWRITE_FAIL : ALocaleString::GC_MEMCARD_SAVE_FAIL;
         m_pSKU->ShowText(TNULL, 5.0f);
-        Ask2(iText, 3, 1, 3, -1, -1, 0x3BE);
+        Ask2(iText, 3, 1, 3, -1, -1, ALocaleString::GC_MEMCARD_CONT_WO_SAVING);
     }
 }
 

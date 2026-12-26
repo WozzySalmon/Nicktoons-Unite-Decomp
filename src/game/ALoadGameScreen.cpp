@@ -10,6 +10,7 @@
 #include "game/ALivesManager.h"
 #include "game/ATokenManager.h"
 #include "toshi/T2Locale.h"
+#include "game/ALocaleString.h"
 
 ALoadGameScreen::ALoadGameScreen(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory)
     : ASaveSlotScreen(a_pState, a_pMemory, TTRUE)
@@ -53,7 +54,7 @@ void ALoadGameScreen::Update(TFLOAT a_fDeltaTime)
 
 void ALoadGameScreen::Open()
 {
-    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x11C));
+    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_LOAD));
     ASaveSlotScreen::Open();
 }
 

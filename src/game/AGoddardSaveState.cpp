@@ -8,6 +8,7 @@
 #include "toshi/TUtil.h"
 #include "toshi/TStringManager.h"
 #include "game/AGameStateController.h"
+#include "game/ALocaleString.h"
 
 TDEFINE_CLASS(AGoddardSaveState, ANTGameState, 0, 4);
 
@@ -84,7 +85,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
         break;
     }
     case 6:
-        AddChildState(new AQuestionDialogState(0x3CC, &m_iQuestionAnswer, 2, 0));
+        AddChildState(new AQuestionDialogState(ALocaleString::MEMCARD_LOAD_CONFIRMCREATE, &m_iQuestionAnswer, 2, 0));
         m_iStep = 7;
         break;
     case 7:

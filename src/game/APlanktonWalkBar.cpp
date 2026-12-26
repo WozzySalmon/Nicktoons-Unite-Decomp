@@ -13,6 +13,7 @@
 #include "game/AGUIPictureEntry.h"
 #include "game/APlanktonWalkBar.h"
 #include "game/AFonts.h"
+#include "game/ALocaleString.h"
 
 APlanktonWalkBar::APlanktonWalkBar(void *a_pTrackedCharacter)
     : AWalkBarHudElement(a_pTrackedCharacter)
@@ -26,7 +27,7 @@ APlanktonWalkBar::APlanktonWalkBar(void *a_pTrackedCharacter)
     oRecord.m_iShadowX = pUnk->m_iShadowX;
     oRecord.m_iShadowY = pUnk->m_iShadowY;
     oRecord.m_pFont = g_pMediumFont;
-    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(0xEC);
+    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_PLANKTON);
     oRecord.m_szPicture = "Plankton";
     m_iBarX = pUnk->m_iBarX;
     m_iBarY = pUnk->m_iBarY;

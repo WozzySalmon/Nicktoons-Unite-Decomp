@@ -7,6 +7,7 @@
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "toshi/T2Locale.h"
+#include "game/ALocaleString.h"
 
 AUnlocksScreen::AUnlocksScreen(AFrontEndMainMenuState *a_pState)
     : AMainMenuScreen(a_pState, 3)
@@ -26,7 +27,7 @@ void AUnlocksScreen::Open()
             iNumEnabled++;
     }
 
-    TINT aiTexts[3] = { 0x104, 0x107, 0x108 };
+    TINT aiTexts[3] = { ALocaleString::FE_MENU_CHARACTERSKINS, ALocaleString::FE_MENU_CONCEPTGALLERY, ALocaleString::FE_MENU_CHEATS };
 
     for (TINT i = 0; i < 3; i++) {
         m_aEntries[i].m_pScreen = this;

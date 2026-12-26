@@ -6,6 +6,7 @@
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "toshi/T2Locale.h"
+#include "game/ALocaleString.h"
 
 AExtrasScreen::AExtrasScreen(AFrontEndMainMenuState *a_pState)
     : AMainMenuScreen(a_pState, 2)
@@ -23,9 +24,9 @@ void AExtrasScreen::Open()
     }
 
     AGUIMenuEntry *pEntry;
-    pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x103), ExtrasEntryCallback, &m_aEntries[1], 0, -1.0f, -1.0f);
+    pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::FE_MENU_TRAILERS), ExtrasEntryCallback, &m_aEntries[1], 0, -1.0f, -1.0f);
     pEntry->SetEnabled(TTRUE);
-    pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x101), ExtrasEntryCallback, &m_aEntries[2], 0, -1.0f, -1.0f);
+    pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::FE_MENU_CREDITS), ExtrasEntryCallback, &m_aEntries[2], 0, -1.0f, -1.0f);
     pEntry->SetEnabled(TTRUE);
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 

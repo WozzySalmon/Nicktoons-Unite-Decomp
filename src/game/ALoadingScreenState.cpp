@@ -13,6 +13,7 @@
 #include "game/T2GUITextureSectionManager.h"
 #include "game/T2GUIFont.h"
 #include "toshi/TMath.h"
+#include "game/ALocaleString.h"
 
 TDEFINE_CLASS(ALoadingScreenState, ANTGameState, 0x10000, 4);
 
@@ -165,7 +166,7 @@ void ALoadingScreenState::OnInsertion()
     m_pNameText->m_iColour = iColour;
 
     TFLOAT fScale = pFontCC->GetLineHeight();
-    void *pString = T2Locale::ms_pSingleton->GetString(0xF2);
+    void *pString = T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_LOADING_WAIT);
     T2GUITextBox *pText2 = new T2GUITextBox();
     T2GUIFont *pFontC0 = g_pMenuFont;
     m_pSecondText = pText2;

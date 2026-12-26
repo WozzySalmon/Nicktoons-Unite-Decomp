@@ -11,6 +11,7 @@
 #include "game/ALivesManager.h"
 #include "toshi/T2Locale.h"
 #include "game/T2GUITextureSectionManager.h"
+#include "game/ALocaleString.h"
 
 // The fourth option.
 extern TINT g_iRibbonShotCheat;
@@ -32,15 +33,15 @@ void AOptionsScreen::Open()
     oEntry.m_uiColour = (TINT)(pLook->m_afColour[0] * 255.0f) << 24 |
                         (TINT)(pLook->m_afColour[1] * 255.0f) << 16 |
                         (TINT)(pLook->m_afColour[2] * 255.0f) << 8 | 0xFF;
-    oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x156);
-    oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x157);
+    oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_YES);
+    oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_NO);
     oEntry.m_fPictureWidth = 450.0f;
     oEntry.m_fWidth = pLook->m_fEntryWidth;
     oEntry.m_fMargin = pLook->m_fMargin;
     oEntry.m_fTextScale = pLook->m_fTextScale;
     oEntry.m_fHeightScale = pLook->m_fHeightScale;
 
-    TINT aiTexts[4] = { 0x109, 0x10A, 0x10C, 0x10D };
+    TINT aiTexts[4] = { ALocaleString::FE_MENU_INFLIVES, ALocaleString::FE_MENU_INFPOWER, ALocaleString::FE_MENU_GIVEALLWEAPONS, ALocaleString::FE_MENU_SUPERSLAM };
     for (TINT i = 0; i <= 3; i++) {
         m_aEntries[i].m_pScreen = this;
         m_aEntries[i].m_iIndex = i;
@@ -50,7 +51,7 @@ void AOptionsScreen::Open()
     ShowValues();
 
     m_pSelf = this;
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x167), CheatScreenLeaveCallback, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_DONE), CheatScreenLeaveCallback, &m_pSelf, 0, -1.0f, -1.0f);
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     AMainMenuScreen::Open();

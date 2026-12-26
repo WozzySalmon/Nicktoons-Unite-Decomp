@@ -9,6 +9,7 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TStringManager.h"
 #include "dolphin/card.h"
+#include "game/ALocaleString.h"
 
 extern "C" {
 // The memory-card library (Nintendo's SDK): read the result of the last
@@ -26,7 +27,7 @@ GCLoadFileState::GCLoadFileState()
 {
     m_iStep = 0;
     m_bWrongGame = TFALSE;
-    m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3D0), 5.0f);
+    m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_LOAD_LOADING), 5.0f);
 }
 
 void GCLoadFileState::Cancel()
@@ -87,7 +88,7 @@ GCSaveLoadState *GCLoadFileState::RunStep(TFLOAT a_fDeltaTime)
             if (m_pSKU->m_iUnmountResult == -5) {
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new GCMessageState(0x3DE, 0, 0, 0);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_DAMAGED, 0, 0, 0);
             } else if (m_pSKU->m_iUnmountResult != 0) {
                 m_pSKU->m_iResult = -6;
                 delete this;

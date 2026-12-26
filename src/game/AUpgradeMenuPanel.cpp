@@ -36,6 +36,7 @@
 #include "game/AVibratorManager.h"
 #include "game/AControllerRemovedState.h"
 #include "toshi/TMathFunctions.h"
+#include "game/ALocaleString.h"
 
 extern TCHAR g_apszFrameStyle[];
 
@@ -192,7 +193,7 @@ void AUpgradeMenuPanel::CreateNameBar()
     m_pTitleBox->m_iPivot = m_pTitleBox->m_iAnchor = 4;
 
     TFLOAT fMaxWidth = 0.0f;
-    const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x14B);
+    const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_GODDARD_ACCESS_HEADER);
     TFLOAT fWidth = g_pLargeFont->GetTextWidth(wszText, 1.3f);
     fMaxWidth = TMath::Max(fMaxWidth, fWidth);
     m_pTitleText1 = new T2GUITextBox();
@@ -207,7 +208,7 @@ void AUpgradeMenuPanel::CreateNameBar()
     TFLOAT fHeight = g_pLargeFont->GetLineHeight() * 1.3f;
     m_oStack.Push((T2GUIElement *const *)&m_pTitleText1);
 
-    wszText = T2Locale::ms_pSingleton->GetString(0x14C);
+    wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_GODDARD_ACCESS_SUB);
     fWidth = g_pMediumFont->GetTextWidth(wszText, 0.75f);
     fMaxWidth = TMath::Max(fMaxWidth, fWidth);
     m_pTitleText2 = new T2GUITextBox();
@@ -258,7 +259,7 @@ void AUpgradeMenuPanel::Layout()
     m_pFrame->SetTransform(0.0f, fHalf * fTop + 15.0f, 0.0f);
     m_pTitleBox->m_uiFlags &= ~1;
     m_pFrame->m_uiFlags &= ~1;
-    AButtonHint *pPrompt = new AButtonHint(10, T2Locale::ms_pSingleton->GetString(0x60), 1.0f);
+    AButtonHint *pPrompt = new AButtonHint(10, T2Locale::ms_pSingleton->GetString(ALocaleString::Dialog_Confirm), 1.0f);
     m_pPrompt = pPrompt;
     pPrompt->UpdateIcon();
     m_pPrompt->m_iPivot = m_pPrompt->m_iAnchor = 7;
@@ -308,7 +309,7 @@ static TSTRIPPED TFLOAT AUpgradeMenuPanel_StrippedOne() { return 1.0f; }
 // (PushRef), which puts the slot's offset first in its address add.
 void AUpgradeMainPanel::Layout()
 {
-    static const TINT s_aiTexts[4] = { 0x14D, 0x150, 0x14E, 0x14F };
+    static const TINT s_aiTexts[4] = { ALocaleString::MENU_GODDARD_UPGRADE, ALocaleString::MENU_EXIT_GODDARD, ALocaleString::MENU_GODDARD_SAVE_CONT, ALocaleString::MENU_GODDARD_SAVE_QUIT };
 
     m_iNumEntries = 4;
     m_ppEntryTexts = new T2GUITextBox *[4];
@@ -364,7 +365,7 @@ TINT AUpgradeMainPanel::GetEntryAnswer(TINT a_iIndex)
 
 void AUpgradeSavingPanel::Layout()
 {
-    static const TINT s_aiTexts[4] = { 0x14D, 0x150, 0x14E, 0x14F };
+    static const TINT s_aiTexts[4] = { ALocaleString::MENU_GODDARD_UPGRADE, ALocaleString::MENU_EXIT_GODDARD, ALocaleString::MENU_GODDARD_SAVE_CONT, ALocaleString::MENU_GODDARD_SAVE_QUIT };
 
     m_iNumEntries = 4;
     m_ppEntryTexts = new T2GUITextBox *[4];

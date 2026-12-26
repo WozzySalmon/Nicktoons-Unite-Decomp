@@ -13,6 +13,7 @@
 #include "game/T2GUIElement.h"
 #include "game/AGUISystem.h"
 #include "toshi/T2Locale.h"
+#include "game/ALocaleString.h"
 
 AQuestionDialogState::AQuestionDialogState(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TINT a_iDefaultEntry)
     : m_iAnswer(2), m_pMenu(TNULL), m_pElement(TNULL), m_iStyle(3), m_iNumAnswers(a_iNumAnswers),
@@ -81,12 +82,12 @@ void AQuestionDialogState::OnInsertion()
     m_pMenu->SetEntryColour(0, -1, 1);
 
     if (m_iNumAnswers == 2) {
-        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x156), Answer0Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_YES), Answer0Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
             ->SetEnabled(TTRUE);
-        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x157), Answer1Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_NO), Answer1Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
             ->SetEnabled(TTRUE);
     } else {
-        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0), Answer0Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::InputCommand_OK), Answer0Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
             ->SetEnabled(TTRUE);
     }
 

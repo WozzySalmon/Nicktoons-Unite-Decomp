@@ -30,6 +30,7 @@
 #include "game/AParticleManager.h"
 #include "game/AHudTimer.h"
 #include "game/ATextFormat.h"
+#include "game/ALocaleString.h"
 
 // ---- AEndLevelScoreRow ----
 
@@ -90,7 +91,7 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_pFrameAfterCharacter->m_iColour = 0;
 
     // The counter.
-    FormatTags(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
+    FormatTags(m_oCounter.m_awszText, 0x20, ALocaleString::MENU_TOKENS, PPropertyValue(0));
     m_oCounter.m_pFont = g_pMediumFont;
     TUINT32 uiCounterColour = MakeColourFromFloats(pData->m_afScoreCountColour[0], pData->m_afScoreCountColour[1], pData->m_afScoreCountColour[2], 1.0f);
     m_pCounter = new AGUIFadingText();
@@ -211,7 +212,7 @@ void AEndLevelScoreRow::Tick(TFLOAT a_fDeltaTime)
         SetSound(1);
         m_oCounter.m_fShown = a_fDeltaTime * (TFLOAT)AHudData::ms_pSingleton->m_pMenu->m_iCountSpeed + m_oCounter.m_fShown;
         TMath::Clip(m_oCounter.m_fShown, 0.0f, m_oCounter.m_fTarget);
-        FormatTags(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
+        FormatTags(m_oCounter.m_awszText, 0x20, ALocaleString::MENU_TOKENS, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
         T2GUITextBox *pText = (T2GUITextBox *)((TUINT8 *)m_pCounter + 0xB8);
         pText->SetText(m_oCounter.m_awszText);
         if (m_oCounter.m_pFont) {

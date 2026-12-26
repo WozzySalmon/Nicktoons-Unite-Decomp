@@ -15,6 +15,7 @@
 #include "game/AGUISystem.h"
 #include "game/ANickToonsWorldState.h"
 #include "toshi/T2Locale.h"
+#include "game/ALocaleString.h"
 
 // --- The hint text (0x64 bytes): the text of the GUI, drawn with a jitter ---
 
@@ -115,7 +116,7 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     TFLOAT fPromptX;
     TFLOAT fPromptWidth, fPromptHeight;
 
-    m_apPrompts[0] = new AButtonHint(10, T2Locale::ms_pSingleton->GetString(0x5F), fScale);
+    m_apPrompts[0] = new AButtonHint(10, T2Locale::ms_pSingleton->GetString(ALocaleString::Dialog_Buy), fScale);
     m_apPrompts[0]->UpdateIcon();
     m_apPrompts[0]->SetAttachment(3, 0);
     m_apPrompts[0]->SetTransform(0.0f, 0.0f, 0.0f);
@@ -123,7 +124,7 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     fPromptX = fPromptWidth + fGap;
     m_pPromptRow->AddChildTail(m_apPrompts[0]);
 
-    m_apPrompts[1] = new AButtonHint(0x3F, T2Locale::ms_pSingleton->GetString(0x12B), fScale);
+    m_apPrompts[1] = new AButtonHint(0x3F, T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_INFO), fScale);
     m_apPrompts[1]->UpdateIcon();
     m_apPrompts[1]->SetAttachment(3, 0);
     m_apPrompts[1]->SetTransform(fPromptX, 0.0f, 0.0f);
@@ -131,7 +132,7 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     fPromptX += fPromptWidth + fGap;
     m_pPromptRow->AddChildTail(m_apPrompts[1]);
 
-    m_apPrompts[2] = new AButtonHint(2, T2Locale::ms_pSingleton->GetString(0x61), fScale);
+    m_apPrompts[2] = new AButtonHint(2, T2Locale::ms_pSingleton->GetString(ALocaleString::Dialog_Cancel), fScale);
     m_apPrompts[2]->UpdateIcon();
     m_apPrompts[2]->SetAttachment(3, 0);
     m_apPrompts[2]->SetTransform(fPromptX, 0.0f, 0.0f);
@@ -139,8 +140,8 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     fPromptX += fPromptWidth + fGap;
     m_pPromptRow->AddChildTail(m_apPrompts[2]);
 
-    const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x3B8);
-    m_apPrompts[3] = new AButtonHint(wszText, T2Locale::ms_pSingleton->GetString(0x7A), fScale);
+    const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::ControllerSymbol_Dpad);
+    m_apPrompts[3] = new AButtonHint(wszText, T2Locale::ms_pSingleton->GetString(ALocaleString::Weapon_Select_Character), fScale);
     m_apPrompts[3]->UpdateIcon();
     m_apPrompts[3]->SetAttachment(3, 0);
     m_apPrompts[3]->SetTransform(fPromptX, 0.0f, 0.0f);
@@ -152,7 +153,7 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     m_pHint = new AShakingTextBox();
     m_pHint->SetFont(g_pMenuFont, fWidth);
     m_pHint->SetAttachment(3, 0);
-    m_pHint->SetText(T2Locale::ms_pSingleton->GetString(0x407));
+    m_pHint->SetText(T2Locale::ms_pSingleton->GetString(ALocaleString::Dialog_Start));
     m_pHint->SetScale(fScale);
     m_pHint->SetAlignment(0);
     m_pHint->SetTransform(0.0f, 15.0f, 0.0f);

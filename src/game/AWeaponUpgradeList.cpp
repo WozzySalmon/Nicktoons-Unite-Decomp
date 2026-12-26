@@ -16,6 +16,7 @@
 #include "game/AGameStateController.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "toshi/TMathFunctions.h"
+#include "game/ALocaleString.h"
 
 extern TCHAR g_apszFrameStyle[];
 
@@ -176,7 +177,7 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     m_pItemHolder->SetTransform(0.0f, fHeight - fOffset, 0.0f);
     m_pHolder->AddChildTail(m_pItemHolder);
 
-    static const TWCHAR *s_wszUnk65 = T2Locale::ms_pSingleton->GetString(0x65);
+    static const TWCHAR *s_wszUnk65 = T2Locale::ms_pSingleton->GetString(ALocaleString::Name_Danny);
 
     m_pTitleText = new T2GUITextBox();
     m_pTitleText->SetFont(g_pElektronFont, 10.0f);
@@ -186,7 +187,7 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     m_pHeader->AddChildTail(m_pTitleText);
     m_oStack.Push((T2GUIElement *const *)&m_pTitleText);
 
-    static const TWCHAR *s_wszUnk174 = T2Locale::ms_pSingleton->GetString(0x174);
+    static const TWCHAR *s_wszUnk174 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PLAYER1_TEXTFULL_TOGETHER);
 
     m_pHintText = new T2GUITextBox();
     m_pHintText->SetFont(g_pElektronFont, 10.0f);
@@ -645,13 +646,13 @@ const TWCHAR *AWeaponUpgradeList::GetCharacterTitle()
 {
     switch (GetCharacter()) {
     case 0:
-        return T2Locale::ms_pSingleton->GetString(0x174);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PLAYER1_TEXTFULL_TOGETHER);
     case 1:
-        return T2Locale::ms_pSingleton->GetString(0x175);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PLAYER2_TEXTFULL_TOGETHER);
     case 2:
-        return T2Locale::ms_pSingleton->GetString(0x176);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PLAYER3_TEXTFULL_TOGETHER);
     case 3:
-        return T2Locale::ms_pSingleton->GetString(0x177);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PLAYER4_TEXTFULL_TOGETHER);
     case 4:
     default:
         return TS16_LITERAL("\000-\000");

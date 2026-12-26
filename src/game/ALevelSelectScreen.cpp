@@ -16,6 +16,7 @@
 #include "toshi/TColor.h"
 #include "game/AGameStateController.h"
 #include "game/T2GUITextureSectionManager.h"
+#include "game/ALocaleString.h"
 
 ALevelSelectScreen::ALevelSelectScreen(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory)
     : AMainMenuScreen(a_pState, 4)
@@ -144,7 +145,7 @@ void LevelChosenCallback(void *a_pData);
 
 void ALevelSelectScreen::BuildPage()
 {
-    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x11A));
+    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(ALocaleString::FE_MENU_LEVEL_SELECT));
 
     AGameProgress *pSave = g_oTheApp.m_pProgress;
     for (TINT i = 0; i <= 3; i++) {

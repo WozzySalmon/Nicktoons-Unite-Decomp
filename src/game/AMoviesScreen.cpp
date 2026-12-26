@@ -18,6 +18,7 @@
 #include "game/AMoviePlayer.h"
 #include "game/ASoundManager.h"
 #include "toshi/T2Locale.h"
+#include "game/ALocaleString.h"
 
 // The movies, by entry number (entry 0, "xsave", isn't on this screen).
 static const TCHAR *s_apszMovies[5] = { "xsave", "tak", "byard", "sb_lcp", "nickp1" };
@@ -36,7 +37,7 @@ void AMoviesScreen::Open()
     for (TINT i = 1; i <= 4; i++) {
         m_aEntries[i].m_pScreen = this;
         m_aEntries[i].m_iIndex = i;
-        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x110 + i), MovieChosenCallback, &m_aEntries[i], 0, -1.0f, -1.0f)
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::FE_MENU_THQADVERT1 + i), MovieChosenCallback, &m_aEntries[i], 0, -1.0f, -1.0f)
             ->SetEnabled(TTRUE);
     }
 

@@ -6,6 +6,7 @@
 #include "game/AGUIMenu.h"
 #include "toshi/PPropertyReader.h"
 #include "game/ATextFormat.h"
+#include "game/ALocaleString.h"
 
 AControllerLostScreen::AControllerLostScreen(AInGameMainMenuState *a_pState, ADeviceCommand a_oCommand)
     : AControllerMessageScreen(a_pState, a_oCommand)
@@ -20,10 +21,10 @@ void AControllerLostScreen::Open()
 {
     switch (m_oCommand.m_iCommand) {
     case 4:
-        FormatTags(m_wszText, 300, 1000, PPropertyValue(m_oCommand.m_iPort + 1));
+        FormatTags(m_wszText, 300, ALocaleString::GC_CONTROLLER_REMOVED, PPropertyValue(m_oCommand.m_iPort + 1));
         break;
     case 6:
-        FormatTags(m_wszText, 300, 1001);
+        FormatTags(m_wszText, 300, ALocaleString::GC_CONTROLLER_NOT_PRESENT);
         break;
     case 5:
         break;

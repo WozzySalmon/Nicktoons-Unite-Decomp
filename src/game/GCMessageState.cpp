@@ -6,6 +6,7 @@
 #include "game/AApplication.h"
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
 #include "game/AGUIMenu.h"
+#include "game/ALocaleString.h"
 
 GCMessageState::GCMessageState(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_iUnk3)
 {
@@ -14,11 +15,11 @@ GCMessageState::GCMessageState(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TIN
     m_iUnk80 = a_iUnk3;
     m_pSKU->ShowText(TNULL, 5.0f);
     if (a_bCanQuit)
-        Ask3(a_iText, 1, 1, 1, 1, -1, a_iUnk2 ? 1 : 0x3BE, 0x3BF, 0x3C1);
+        Ask3(a_iText, 1, 1, 1, 1, -1, a_iUnk2 ? ALocaleString::InputCommand_Cancel : ALocaleString::GC_MEMCARD_CONT_WO_SAVING, ALocaleString::GC_MEMCARD_RETRY, ALocaleString::GC_MEMCARD_MANAGE);
     else if (a_iUnk3)
-        Ask3(a_iText, 1, 1, 1, 1, -1, 1, 0x3BE, 0x3BF);
+        Ask3(a_iText, 1, 1, 1, 1, -1, ALocaleString::InputCommand_Cancel, ALocaleString::GC_MEMCARD_CONT_WO_SAVING, ALocaleString::GC_MEMCARD_RETRY);
     else
-        Ask2(a_iText, 1, 1, 1, -1, a_iUnk2 ? 1 : 0x3BE, 0x3BF);
+        Ask2(a_iText, 1, 1, 1, -1, a_iUnk2 ? ALocaleString::InputCommand_Cancel : ALocaleString::GC_MEMCARD_CONT_WO_SAVING, ALocaleString::GC_MEMCARD_RETRY);
 }
 
 GCMessageState::~GCMessageState()

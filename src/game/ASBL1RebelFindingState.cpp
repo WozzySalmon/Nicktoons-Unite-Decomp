@@ -15,6 +15,7 @@
 #include "game/ACounterHudElement.h"
 #include "game/AHudData.h"
 #include "game/ATextFormat.h"
+#include "game/ALocaleString.h"
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 
@@ -50,7 +51,7 @@ void ASBL1RebelFindingState::OnInsertion()
         }
     }
 
-    FormatTags(m_wszText, 0x40, 0xBF, PPropertyValue(m_vecRebels.Size()));
+    FormatTags(m_wszText, 0x40, ALocaleString::INGAME_REBELFINDING_START, PPropertyValue(m_vecRebels.Size()));
     ShowMessage(m_wszText, AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 400);
     AMiniGameState::OnInsertion();
 }
@@ -104,7 +105,7 @@ void ASBL1RebelFindingState::StartGame()
 
 void ASBL1RebelFindingState::OnAllFound()
 {
-    ShowMessage(T2Locale::ms_pSingleton->GetString(0xC2), AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 400);
+    ShowMessage(T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_REBELFINDING_WIN), AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 400);
     m_iState = 3;
     m_fTimer = 4.0f;
 }

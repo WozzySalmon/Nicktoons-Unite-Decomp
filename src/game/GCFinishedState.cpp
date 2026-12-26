@@ -6,19 +6,20 @@
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
 #include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
+#include "game/ALocaleString.h"
 
 GCFinishedState::GCFinishedState(TBOOL a_bSucceeded)
 {
     m_fTime = 0.0f;
     m_bSucceeded = a_bSucceeded;
     if (a_bSucceeded) {
-        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3D1), 5.0f);
+        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_LOAD_SUCCEED), 5.0f);
     } else {
         m_pSKU->ShowText(TNULL, 5.0f);
         if (m_pSKU->m_iMode == 2)
-            Ask3(0x3CF, 3, 2, 2, 3, -1, -1, 0x3BE, 1);
+            Ask3(ALocaleString::GC_MEMCARD_LOAD_FAIL, 3, 2, 2, 3, -1, -1, ALocaleString::GC_MEMCARD_CONT_WO_SAVING, ALocaleString::InputCommand_Cancel);
         else
-            Ask2(0x3CF, 3, 2, 3, -1, -1, -1);
+            Ask2(ALocaleString::GC_MEMCARD_LOAD_FAIL, 3, 2, 3, -1, -1, -1);
     }
 }
 

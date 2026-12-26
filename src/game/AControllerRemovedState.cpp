@@ -12,6 +12,7 @@
 #include "game/ASoundManager.h"
 #include "game/AGameStateController.h"
 #include "game/ATextFormat.h"
+#include "game/ALocaleString.h"
 
 // Other units' objects and functions, with only what this unit uses.
 
@@ -150,14 +151,14 @@ void AControllerRemovedState::ClearMessage(TINT a_iValue)
 void AControllerRemovedState::ShowReinsertMessage(TINT a_iValue, TINT a_iIndex, TINT a_iUnk)
 {
     TWCHAR *wszMessage = m_wszMessage;
-    FormatTags(wszMessage, 0x12C, 0x3E8, PPropertyValue(a_iIndex + 1));
+    FormatTags(wszMessage, 0x12C, ALocaleString::GC_CONTROLLER_REMOVED, PPropertyValue(a_iIndex + 1));
     m_pPrompt->SetMessage(wszMessage, 0);
 }
 
 void AControllerRemovedState::ShowContinueMessage()
 {
     TWCHAR *wszMessage = m_wszMessage;
-    FormatTags(wszMessage, 0x12C, 0x3E9);
+    FormatTags(wszMessage, 0x12C, ALocaleString::GC_CONTROLLER_NOT_PRESENT);
     m_pPrompt->SetMessage(wszMessage, 0);
 }
 

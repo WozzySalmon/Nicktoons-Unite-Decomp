@@ -14,6 +14,7 @@
 #include "game/AGUISpinEntry.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ATextFormat.h"
+#include "game/ALocaleString.h"
 
 // A level: its name text, its number in the save data (-1: none) and its
 // icon material.
@@ -26,22 +27,22 @@ struct ASaveSlotLevel {
 extern const ASaveSlotLevel g_aSaveSlotLevels[16];
 
 const ASaveSlotLevel g_aSaveSlotLevels[16] = {
-    { 0x9A, 0, "DP1" },
-    { 0x9B, 1, "DP2" },
-    { 0x9C, 2, "DP3" },
-    { 0x9D, 3, "DP4" },
-    { 0x99, 4, "SB1" },
-    { 0xA2, 5, "SB2" },
-    { 0xA3, 6, "SB3" },
-    { 0xA4, 7, "SB4" },
-    { 0x9E, 8, "TT1" },
-    { 0x9F, 9, "TT2" },
-    { 0xA0, -1, "CleftBoyWonder" },
-    { 0xA1, 10, "TT3" },
-    { 0xA5, 11, "JN1" },
-    { 0xA6, -1, "FlareGun" },
-    { 0xA7, -1, "Helmet" },
-    { 0xA8, 12, "JN2" },
+    { ALocaleString::LEVEL_DANNYL1, 0, "DP1" },
+    { ALocaleString::LEVEL_DANNYL2, 1, "DP2" },
+    { ALocaleString::LEVEL_DANNYL3, 2, "DP3" },
+    { ALocaleString::LEVEL_DANNYL4, 3, "DP4" },
+    { ALocaleString::LEVEL_SPONGEBOB, 4, "SB1" },
+    { ALocaleString::LEVEL_SPONGEBOB2, 5, "SB2" },
+    { ALocaleString::LEVEL_SPONGEBOB3, 6, "SB3" },
+    { ALocaleString::LEVEL_SPONGEBOB4, 7, "SB4" },
+    { ALocaleString::LEVEL_TIMMYL1, 8, "TT1" },
+    { ALocaleString::LEVEL_TIMMYL2, 9, "TT2" },
+    { ALocaleString::LEVEL_TIMMYL3, -1, "CleftBoyWonder" },
+    { ALocaleString::LEVEL_TIMMYL4, 10, "TT3" },
+    { ALocaleString::LEVEL_JIMMY1, 11, "JN1" },
+    { ALocaleString::LEVEL_JIMMY2, -1, "FlareGun" },
+    { ALocaleString::LEVEL_JIMMY3, -1, "Helmet" },
+    { ALocaleString::LEVEL_JIMMY4, 12, "JN2" },
 };
 
 ASaveSlotScreen::ASaveSlotScreen(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory, TBOOL a_bDisableEmpty)
@@ -97,11 +98,11 @@ void ASaveSlotScreen::Open()
         oRecord.m_uiChosenColour = uiColour1;
         oRecord.m_uiBarColour = uiColour3;
 
-        FormatTags(m_aTexts[0].m_wszText, 0x40, 0x5D, PPropertyValue(i + 1));
+        FormatTags(m_aTexts[0].m_wszText, 0x40, ALocaleString::ANickTokens_LevelThreeLeft, PPropertyValue(i + 1));
         oRecord.m_wszName = m_aTexts[0].m_wszText;
         FormatTags(m_aTexts[1].m_wszText, 0x40, GetLevelText(iLevel));
         oRecord.m_wszLevelName = m_aTexts[1].m_wszText;
-        FormatTags(m_aTexts[2].m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_aProgress[1]));
+        FormatTags(m_aTexts[2].m_wszText, 0x40, ALocaleString::ANickTokens_LevelThreeLeft, PPropertyValue(oSlot.m_aProgress[1]));
         oRecord.m_wszLives = m_aTexts[2].m_wszText;
         oRecord.m_wszLivesMark = TS16_LITERAL("\000X\000");
 
@@ -112,9 +113,9 @@ void ASaveSlotScreen::Open()
         TINT iPercent = (TINT)fPercent;
         if (oSlot.m_aProgress[3] & 1)
             iPercent = 100;
-        FormatTags(m_aTexts[3].m_wszText, 0x40, 0x117, PPropertyValue(iPercent));
+        FormatTags(m_aTexts[3].m_wszText, 0x40, ALocaleString::FE_MENU_LEVEL_PERCENTAGE, PPropertyValue(iPercent));
         oRecord.m_wszPercent = m_aTexts[3].m_wszText;
-        oRecord.m_wszPercentMark = T2Locale::ms_pSingleton->GetString(0x11B);
+        oRecord.m_wszPercentMark = T2Locale::ms_pSingleton->GetString(ALocaleString::FE_MENU_COMPLETE);
 
         oRecord.m_fWidth = pColours->m_fSlotWidth;
         oRecord.m_fMarginTop = pColours->m_fMarginTop;
@@ -131,7 +132,7 @@ void ASaveSlotScreen::Open()
     MarkEmptySlots();
     m_pMenu->m_pHighlightBar->SetShown(0);
 
-    m_pMenu->SetTitle(T2Locale::ms_pSingleton->GetString(0x118),
+    m_pMenu->SetTitle(T2Locale::ms_pSingleton->GetString(ALocaleString::FE_MENU_LOAD_TEXT),
                          (TINT)(AHudData::ms_pSingleton->m_pMenu->m_afSaveTitleColour[0] * 255.0f) << 24 |
                          (TINT)(AHudData::ms_pSingleton->m_pMenu->m_afSaveTitleColour[1] * 255.0f) << 16 |
                          (TINT)(AHudData::ms_pSingleton->m_pMenu->m_afSaveTitleColour[2] * 255.0f) << 8 | 0xFF);
@@ -179,7 +180,7 @@ void ASaveSlotScreen::MarkEmptySlots()
 {
     for (TINT i = 0; i <= 2; i++) {
         if (m_pMemory->m_pSaveData->GetSlot(i)->m_iState == 0) {
-            ((AGUISaveSlot *)m_pMenu->GetEntry(i))->SetSecondText(T2Locale::ms_pSingleton->GetString(0x95));
+            ((AGUISaveSlot *)m_pMenu->GetEntry(i))->SetSecondText(T2Locale::ms_pSingleton->GetString(ALocaleString::SAVEGAME_EMPTY_SLOT));
             ((AGUISaveSlot *)m_pMenu->GetEntry(i))->SetUsed(0);
             if (m_bDisableEmpty)
                 m_pMenu->GetEntry(i)->SetEnabled(TFALSE);

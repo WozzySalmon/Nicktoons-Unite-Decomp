@@ -5,6 +5,7 @@
 #include "toshi/TRenderName.h"
 #include "game/ASBL1SandyEscortState.h"
 #include "game/AGameLoader.h"
+#include "game/ALocaleString.h"
 inline void ASBL1SandyEscortState::UnkStripped() { UnkPrint("Sandy"); }
 inline void ASBL1SandyEscortState::UnkPrint(const TCHAR *) {}
 #include "game/ACameraController.h"
@@ -106,7 +107,7 @@ TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
             pController->m_pCamera->LookAtPoint(m_vCameraPosition, m_pSandy->m_vTranslation);
         }
 
-        ShowMessage(T2Locale::ms_pSingleton->GetString(0xBD), 15.0f, 400);
+        ShowMessage(T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_SANDYESCORT_FAILED), 15.0f, 400);
 
         if (m_fElapsedTime > 10.0f) {
             AGameLoader::EndLevel(ANickToonsWorldState::ms_pSingleton->m_pLevelWorld->m_oParams.m_iLevel, 0);

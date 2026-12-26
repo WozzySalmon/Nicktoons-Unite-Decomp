@@ -2,6 +2,7 @@
 #include <new>
 #include "game/ALoadingScreenState.h"
 #include "game/AButtonHintRow.h"
+#include "game/ALocaleString.h"
 
 template <>
 TINT T2Vector<AButtonHint *, 5>::Size() const;
@@ -47,12 +48,12 @@ extern const AButtonHintSource g_aMenuTexts[6];
 
 // The text records GetMenuText copies: the button and text of each line
 // (global: the original has them before the functions' constants).
-const AButtonHintText g_aMenuText0[] = { { 1, 0x60, 1.0f }, { 2, 0x61, 1.0f } };
-const AButtonHintText g_aMenuText1[] = { { 1, 0x60, 1.0f }, { 2, 0x61, 1.0f } };
-const AButtonHintText g_aMenuText2[] = { { 1, 0x60, 1.0f }, { 2, 0x61, 1.0f } };
-const AButtonHintText g_aMenuText3[] = { { 1, 0x60, 1.0f } };
-const AButtonHintText g_aMenuText5[] = { { 6, 0x158, 1.0f }, { 1, 0x159, 1.0f }, { 2, 0x162, 1.0f } };
-const AButtonHintText g_aMenuText4[] = { { 1, 0x60, 1.0f }, { 2, 0x61, 1.0f }, { 0, 0, 0.0f } };
+const AButtonHintText g_aMenuText0[] = { { 1, ALocaleString::Dialog_Confirm, 1.0f }, { 2, ALocaleString::Dialog_Cancel, 1.0f } };
+const AButtonHintText g_aMenuText1[] = { { 1, ALocaleString::Dialog_Confirm, 1.0f }, { 2, ALocaleString::Dialog_Cancel, 1.0f } };
+const AButtonHintText g_aMenuText2[] = { { 1, ALocaleString::Dialog_Confirm, 1.0f }, { 2, ALocaleString::Dialog_Cancel, 1.0f } };
+const AButtonHintText g_aMenuText3[] = { { 1, ALocaleString::Dialog_Confirm, 1.0f } };
+const AButtonHintText g_aMenuText5[] = { { 6, ALocaleString::MENU_PREVIOUS, 1.0f }, { 1, ALocaleString::MENU_NEXT, 1.0f }, { 2, ALocaleString::MENU_EXIT, 1.0f } };
+const AButtonHintText g_aMenuText4[] = { { 1, ALocaleString::Dialog_Confirm, 1.0f }, { 2, ALocaleString::Dialog_Cancel, 1.0f }, { 0, 0, 0.0f } };
 const AButtonHintSource g_aMenuTexts[6] = {
     { g_aMenuText0, 2 }, { g_aMenuText1, 2 }, { g_aMenuText2, 2 }, { g_aMenuText3, 1 }, { g_aMenuText4, 3 }, { g_aMenuText5, 3 },
 };

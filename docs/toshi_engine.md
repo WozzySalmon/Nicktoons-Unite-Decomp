@@ -452,3 +452,9 @@ purpose isn't clear. The middleware units aren't counted.
   those two keep their addresses.
 - **An unused argument** still needs a type and a name: read them from the other
   classes' versions of the function, or from what the callers pass.
+
+## Lists of numbers
+
+- Texts: `ALocaleString` (`include/game/ALocaleString.h`) has the developers' own names of all
+  1,312 texts, from `Data/Locale/enumMap.trb`. `tools/trbdump.py --texts [FILTER]` prints number, name
+  and English text; without `--texts` it prints a settings file by offset.

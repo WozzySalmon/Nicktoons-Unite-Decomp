@@ -8,15 +8,16 @@
 #include "game/AApplication.h"
 #include "game/AFonts.h"
 #include "toshi/T2Locale.h"
+#include "game/ALocaleString.h"
 
 AInGameTwoEntryScreen::~AInGameTwoEntryScreen() {}
 
 void AInGameTwoEntryScreen::Open()
 {
     T2GUIFont *pFont = g_pLargeFont;
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15C), TNULL, &m_pSelf, pFont, -1.0f, -1.0f);
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_ALL_PLAYERS_DEAD_TITLE), TNULL, &m_pSelf, pFont, -1.0f, -1.0f);
     m_pMenu->SetEntryColour(0, -1, 1);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x162), (void (*)(void *))ResumeCallback, &m_pSelf, TNULL,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_EXIT), (void (*)(void *))ResumeCallback, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
     SetMenuMusic(1);

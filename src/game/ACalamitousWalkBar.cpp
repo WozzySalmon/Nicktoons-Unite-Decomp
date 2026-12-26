@@ -24,6 +24,7 @@
 #include "game/T2GUIFont.h"
 #include "game/ACalamitous.h"
 #include "game/AFreeCamera.h"
+#include "game/ALocaleString.h"
 
 ACalamitousWalkBar::ACalamitousWalkBar(void *a_pTrackedCharacter)
     : AWalkBarHudElement(a_pTrackedCharacter)
@@ -52,7 +53,7 @@ ACalamitousWalkBar::ACalamitousWalkBar(void *a_pTrackedCharacter)
     oRecord.m_iTextY = pBlock->m_iTextY;
     oRecord.m_iShadowX = oRecord.m_iShadowY = pBlock->m_iShadowY;
     oRecord.m_pFont = g_pMediumFont;
-    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(0xEF);
+    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_CALAMITOUS);
 
     AHudBarData *pCrocker = AHudData::ms_pSingleton->m_pCrocker;
     AHudBarData *pVlad = AHudData::ms_pSingleton->m_pVlad;
@@ -88,7 +89,7 @@ ACalamitousWalkBar::ACalamitousWalkBar(void *a_pTrackedCharacter)
     }
 
     T2GUIFont *pFont = g_pMediumFont;
-    TINT iTextX = pBlock->m_iTextX - (TINT)pFont->GetTextWidth(T2Locale::ms_pSingleton->GetString(0xEF), 1.0f);
+    TINT iTextX = pBlock->m_iTextX - (TINT)pFont->GetTextWidth(T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_CALAMITOUS), 1.0f);
     for (TINT j = 0; j <= 3; j++) {
         const TWCHAR *wszText = TNULL;
         T2GUIFont *pTextFont = TNULL;
@@ -98,7 +99,7 @@ ACalamitousWalkBar::ACalamitousWalkBar(void *a_pTrackedCharacter)
         TINT iShadowY = 0;
         switch (j) {
         case 0:
-            wszText = T2Locale::ms_pSingleton->GetString(0xEA);
+            wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_VLAD);
             pTextFont = g_pMediumFont;
             iX = iTextX;
             iY = pBlock->m_iTextY;
@@ -106,7 +107,7 @@ ACalamitousWalkBar::ACalamitousWalkBar(void *a_pTrackedCharacter)
             iShadowY = pBlock->m_iShadowY;
             break;
         case 1:
-            wszText = T2Locale::ms_pSingleton->GetString(0xEF);
+            wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_CALAMITOUS);
             pTextFont = g_pMediumFont;
             iX = iTextX;
             iY = pBlock->m_iTextY;
@@ -114,7 +115,7 @@ ACalamitousWalkBar::ACalamitousWalkBar(void *a_pTrackedCharacter)
             iShadowY = pBlock->m_iShadowY;
             break;
         case 2:
-            wszText = T2Locale::ms_pSingleton->GetString(0xED);
+            wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_CROCKER);
             pTextFont = g_pMediumFont;
             iX = iTextX;
             iY = pBlock->m_iTextY;
@@ -122,7 +123,7 @@ ACalamitousWalkBar::ACalamitousWalkBar(void *a_pTrackedCharacter)
             iShadowY = pBlock->m_iShadowY;
             break;
         case 3:
-            wszText = T2Locale::ms_pSingleton->GetString(0xEC);
+            wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_PLANKTON);
             pTextFont = g_pMediumFont;
             iX = iTextX;
             iY = pBlock->m_iTextY;

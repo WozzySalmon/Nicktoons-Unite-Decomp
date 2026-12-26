@@ -5,6 +5,7 @@
 #include "toshi/TRenderName.h" // its unused inline SetName writes "[ERROR] ..."
 #include "game/ALetterBoxHudElement.h"
 #include "game/AFonts.h"
+#include "game/ALocaleString.h"
 
 AHarvesterWalkBar::AHarvesterWalkBar(void *a_pTrackedCharacter)
     : AWalkBarHudElement(a_pTrackedCharacter)
@@ -18,7 +19,7 @@ AHarvesterWalkBar::AHarvesterWalkBar(void *a_pTrackedCharacter)
     oRecord.m_iShadowX = pUnk->m_iShadowX;
     oRecord.m_iShadowY = pUnk->m_iShadowY;
     oRecord.m_pFont = g_pMediumFont;
-    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(0xEB);
+    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_HARVESTER);
     oRecord.m_szPicture = "JellyFishHarvester";
     m_iBarX = pUnk->m_iBarX;
     m_iBarY = pUnk->m_iBarY;

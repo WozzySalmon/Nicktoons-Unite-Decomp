@@ -8,6 +8,7 @@
 #include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
 #include "dolphin/card.h"
+#include "game/ALocaleString.h"
 
 extern "C" {
 // The memory-card library (Nintendo's SDK): read the result of the last
@@ -36,9 +37,9 @@ GCSaveFileState::GCSaveFileState(TINT a_iUnk)
     m_iUnk100 = a_iUnk;
     m_fTime = 0.0f;
     if (m_pSKU->m_iFileNumber >= 0 && a_iUnk)
-        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3DA), 0.0f);
+        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_OVERWRITE_SAVING), 0.0f);
     else
-        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3C8), 0.0f);
+        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_SAVE_SAVING), 0.0f);
 }
 
 void GCSaveFileState::Cancel()
@@ -99,7 +100,7 @@ GCSaveLoadState *GCSaveFileState::RunStep(TFLOAT a_fDeltaTime)
         case -5:
             m_pSKU->m_iResult = -1;
             delete this;
-            return new GCMessageState(0x3DE, 0, 0, 0);
+            return new GCMessageState(ALocaleString::GC_MEMCARD_DAMAGED, 0, 0, 0);
         case 0:
             m_pSKU->m_iResult = 1;
             delete this;

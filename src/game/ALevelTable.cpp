@@ -5,6 +5,7 @@
 #include <new>
 #include "game/TLevelEntry.h"
 #include "toshi/T2Locale.h"
+#include "game/ALocaleString.h"
 
 // The empty string after "bad_alloc" in .rodata is the first string the unit
 // writes, before the name lists' strings. Nothing that survives uses it before
@@ -258,23 +259,23 @@ TINT CountLevelsBefore(TINT a_iCount)
 TWCHAR *GetLevelName(TINT a_iLevel)
 {
     switch (a_iLevel) {
-    case 0: return T2Locale::ms_pSingleton->GetString(0x9A);
-    case 1: return T2Locale::ms_pSingleton->GetString(0x9B);
-    case 2: return T2Locale::ms_pSingleton->GetString(0x9C);
-    case 3: return T2Locale::ms_pSingleton->GetString(0x9D);
-    case 4: return T2Locale::ms_pSingleton->GetString(0x99);
-    case 5: return T2Locale::ms_pSingleton->GetString(0xA2);
-    case 6: return T2Locale::ms_pSingleton->GetString(0xA3);
-    case 7: return T2Locale::ms_pSingleton->GetString(0xA4);
-    case 8: return T2Locale::ms_pSingleton->GetString(0x9E);
-    case 9: return T2Locale::ms_pSingleton->GetString(0x9F);
-    case 10: return T2Locale::ms_pSingleton->GetString(0xA1);
-    case 11: return T2Locale::ms_pSingleton->GetString(0xA5);
-    case 12: return T2Locale::ms_pSingleton->GetString(0xA8);
-    case 14: return T2Locale::ms_pSingleton->GetString(0x97);
-    case 15: return T2Locale::ms_pSingleton->GetString(0x97);
-    case 16: return T2Locale::ms_pSingleton->GetString(0x97);
-    case 17: return T2Locale::ms_pSingleton->GetString(0x97);
+    case 0: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_DANNYL1);
+    case 1: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_DANNYL2);
+    case 2: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_DANNYL3);
+    case 3: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_DANNYL4);
+    case 4: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_SPONGEBOB);
+    case 5: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_SPONGEBOB2);
+    case 6: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_SPONGEBOB3);
+    case 7: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_SPONGEBOB4);
+    case 8: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_TIMMYL1);
+    case 9: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_TIMMYL2);
+    case 10: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_TIMMYL4);
+    case 11: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_JIMMY1);
+    case 12: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_JIMMY4);
+    case 14: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_JIMMYSLAB);
+    case 15: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_JIMMYSLAB);
+    case 16: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_JIMMYSLAB);
+    case 17: return T2Locale::ms_pSingleton->GetString(ALocaleString::LEVEL_JIMMYSLAB);
     default: return (TWCHAR *)L"";
     }
 }

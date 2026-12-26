@@ -36,6 +36,7 @@
 #include "game/AGameStateController.h"
 #include "game/AInGameMessageScreen.h"
 #include "toshi/TMathFunctions.h"
+#include "game/ALocaleString.h"
 
 extern TINT GetWeaponByName(const char *a_szName);
 
@@ -88,18 +89,18 @@ AAbilityPod::AAbilityPod()
     : m_iPickupState(0), m_oHints(10, 0), m_iForAnyPlayer(0), m_fPodTime(0.0f), m_fBobTime(0.0f), m_iOldStateHidden(0), m_iNewStateShown(1),
       m_iHintID(0), m_oGasBurst(g_strAbilityPodGasCloudJn, 0x20, 0.0f), m_oGlowScroll(0.1f, 0.0f), m_oScroll(0.1f, 0.0f)
 {
-    AddHint(9, 0x83);
-    AddHint(10, 0x84);
-    AddHint(11, 0x85);
-    AddHint(13, 0x86);
-    AddHint(14, 0x87);
-    AddHint(15, 0x88);
-    AddHint(1, 0x89);
-    AddHint(2, 0x8A);
-    AddHint(3, 0x8B);
-    AddHint(5, 0x8C);
-    AddHint(6, 0x8D);
-    AddHint(4, 0x8E);
+    AddHint(9, ALocaleString::INGAME_SHRINKER_PICKUP);
+    AddHint(10, ALocaleString::INGAME_NEUTRON_FLARE_PICKUP);
+    AddHint(11, ALocaleString::INGAME_QUARTERBACK_GEAR_PICKUP);
+    AddHint(13, ALocaleString::INGAME_REMEDY_PICKUP);
+    AddHint(14, ALocaleString::INGAME_CLEFT_TRANSFORM_PICKUP);
+    AddHint(15, ALocaleString::INGAME_FREEZERAY_PICKUP);
+    AddHint(1, ALocaleString::INGAME_OVERSHADOW_PICKUP);
+    AddHint(2, ALocaleString::INGAME_PHASE_SHIFT_PICKUP);
+    AddHint(3, ALocaleString::INGAME_GHOST_WAIL_PICKUP);
+    AddHint(5, ALocaleString::INGAME_SOAK_SPONGE_PICKUP);
+    AddHint(6, ALocaleString::INGAME_DOODLEBOB_LURE_THROWER_PICKUP);
+    AddHint(4, ALocaleString::INGAME_BUBBLE_BLOWER_PICKUP);
     InitColours();
 }
 

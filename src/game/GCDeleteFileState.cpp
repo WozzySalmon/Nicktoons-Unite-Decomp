@@ -8,6 +8,7 @@
 #include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
 #include "dolphin/card.h"
+#include "game/ALocaleString.h"
 
 extern "C" {
 // The memory-card library (Nintendo's SDK): read the result of the last
@@ -106,18 +107,18 @@ void GCDeleteFileState::SetStep(TINT a_iStep)
     case 1:
         m_pSKU->ShowText(TNULL, 5.0f);
         if (m_pSKU->m_iMode == 2)
-            Ask4(0x3E0, 1, 1, 1, 1, 1, -1, 0x3BE, 0x3BF, 1, 0x3E1);
+            Ask4(ALocaleString::GC_MEMCARD_DELETE_CONFIRM, 1, 1, 1, 1, 1, -1, ALocaleString::GC_MEMCARD_CONT_WO_SAVING, ALocaleString::GC_MEMCARD_RETRY, ALocaleString::InputCommand_Cancel, ALocaleString::GC_MEMCARD_DELETE_FILE);
         else
-            Ask3(0x3E0, 1, 1, 1, 1, -1, 0x3BE, 0x3BF, 0x3E1);
+            Ask3(ALocaleString::GC_MEMCARD_DELETE_CONFIRM, 1, 1, 1, 1, -1, ALocaleString::GC_MEMCARD_CONT_WO_SAVING, ALocaleString::GC_MEMCARD_RETRY, ALocaleString::GC_MEMCARD_DELETE_FILE);
         break;
     case 2:
         m_pSKU->m_iUnmountResult = CARDFastDeleteAsync(0, m_pSKU->m_iFileNumber, TNULL);
         DeleteMenu();
-        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3E2), 5.0f);
+        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_DELETING_FILE), 5.0f);
         break;
     case 3:
         m_pSKU->ShowText(TNULL, 5.0f);
-        Ask2(0x3E3, 1, 1, 1, -1, 0x3BE, 0x3BF);
+        Ask2(ALocaleString::GC_MEMCARD_FILE_DELETE_FAIL, 1, 1, 1, -1, ALocaleString::GC_MEMCARD_CONT_WO_SAVING, ALocaleString::GC_MEMCARD_RETRY);
         break;
     }
 }

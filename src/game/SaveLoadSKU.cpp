@@ -22,6 +22,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
 #include "dolphin/card.h"
+#include "game/ALocaleString.h"
 
 // TSingleton<AInputMapManager>::ms_pSingleton, which the other units read
 // (game/AInputMapManager.cpp).
@@ -84,7 +85,7 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bBackground) : SaveLoad
     AInputMap *pMap = pInputMapManager->FindMap(TPString8::Create(TStringPools::GetTPString8Pool(), "MemoryCardInputMap"));
     m_pInputMap = pMap;
     AInputMapManager::ms_pSingleton->PushInputMap(pMap);
-    m_pButtonHint = new AButtonHint(1, T2Locale::ms_pSingleton->GetString(0x60), 1.0f);
+    m_pButtonHint = new AButtonHint(1, T2Locale::ms_pSingleton->GetString(ALocaleString::Dialog_Confirm), 1.0f);
     m_pButtonHint->m_iPivot = m_pButtonHint->m_iAnchor = 7;
     m_pButtonHint->UpdateIcon();
     m_pButtonHint->m_uiFlags &= ~1;
@@ -245,9 +246,9 @@ void SaveLoadSKU::FillSaveComment()
     TWCHAR wszText2[0x20];
     TUtil::MemSet(pComment, 0, 0x20);
     TUtil::MemSet(pComment2, 0, 0x20);
-    T2Locale::ms_pSingleton->GetString(wszText, 0x40, 0x3E4);
+    T2Locale::ms_pSingleton->GetString(wszText, 0x40, ALocaleString::GC_MEMORYCARD_TITLE);
     TStringManager::StringUnicodeToChar(pComment, wszText, -1);
-    T2Locale::ms_pSingleton->GetString(wszText2, 0x40, 0x3E5);
+    T2Locale::ms_pSingleton->GetString(wszText2, 0x40, ALocaleString::GC_MEMORYCARD_DESC);
     TStringManager::StringUnicodeToChar(pComment2, wszText2, -1);
     ATPLFile oBanner;
     oBanner.m_pFile = m_pBanner;

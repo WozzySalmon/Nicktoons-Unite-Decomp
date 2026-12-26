@@ -12,6 +12,7 @@
 #include "game/T2GUIElement.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TTextureFactory.h"
+#include "game/ALocaleString.h"
 
 AMainMenuDialogState::AMainMenuDialogState(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TBOOL a_bNoFirst)
     : m_iAnswer(2), m_pMenu(TNULL), m_pElement(TNULL), m_iStyle(3), m_iNumAnswers(a_iNumAnswers),
@@ -92,18 +93,18 @@ void AMainMenuDialogState::OnInsertion()
 
     if (m_iNumAnswers == 2) {
         if (m_bNoFirst) {
-            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x157), QuestionAnswer1Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_NO), QuestionAnswer1Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
-            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x156), QuestionAnswer0Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_YES), QuestionAnswer0Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
         } else {
-            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x156), QuestionAnswer0Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_YES), QuestionAnswer0Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
-            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x157), QuestionAnswer1Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_NO), QuestionAnswer1Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
         }
     } else {
-        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0), QuestionAnswer0Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::InputCommand_OK), QuestionAnswer0Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
             ->SetEnabled(TTRUE);
     }
 

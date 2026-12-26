@@ -13,6 +13,7 @@
 #include "game/ATokenManager.h"
 #include "toshi/T2Locale.h"
 #include "game/AGameStateController.h"
+#include "game/ALocaleString.h"
 
 ASaveGameScreen::ASaveGameScreen(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory)
     : ASaveSlotScreen(a_pState, a_pMemory, TFALSE)
@@ -35,14 +36,14 @@ void ASaveGameScreen::Update(TFLOAT a_fDeltaTime)
 
     switch (m_iStep) {
     case 1: {
-        AMainMenuDialogState *pQuestion = new AMainMenuDialogState(0x3D8, &m_iAnswer, 2, 0);
+        AMainMenuDialogState *pQuestion = new AMainMenuDialogState(ALocaleString::MEMCARD_SAVE_CONFIRM, &m_iAnswer, 2, 0);
         m_pState->m_iStopsSounds = 0;
         AGameStateController::ms_pSingleton->PushState(pQuestion);
         m_iStep = 3;
         break;
     }
     case 2: {
-        AMainMenuDialogState *pQuestion = new AMainMenuDialogState(0x3D9, &m_iAnswer, 2, 0);
+        AMainMenuDialogState *pQuestion = new AMainMenuDialogState(ALocaleString::MEMCARD_OVERWRITE_CONFIRM, &m_iAnswer, 2, 0);
         m_pState->m_iStopsSounds = 0;
         AGameStateController::ms_pSingleton->PushState(pQuestion);
         m_iStep = 3;
@@ -97,7 +98,7 @@ void ASaveGameScreen::Update(TFLOAT a_fDeltaTime)
 
 void ASaveGameScreen::Open()
 {
-    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0xF6));
+    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(ALocaleString::FE_MENU_NEWGAME));
     ASaveSlotScreen::Open();
 }
 

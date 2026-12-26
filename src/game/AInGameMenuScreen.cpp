@@ -38,6 +38,7 @@
 #include "game/AVibratorManager.h"
 #include "game/AControllerRemovedState.h"
 #include "game/ATextFormat.h"
+#include "game/ALocaleString.h"
 
 AInGameMenuScreen::AInGameMenuScreen(AInGameMainMenuState *a_pState, TINT a_iNumItems)
 {
@@ -120,23 +121,23 @@ void AInGameMenuScreen::SetDevice(TInputDevice *a_pDevice)
                 TClass *pGCClass = &TInputGCDeviceController::ms_oClass;
                 if (a_pDevice->GetClass()->IsA(pGCClass) == TTRUE) {
                     TInputDeviceController *pController = (TInputDeviceController *)a_pDevice;
-                    FormatTags(m_wszPortText, 0x40, 0x3E6, PPropertyValue(pController->GetPortIndex() + 1));
-                    FormatTags(m_wszTitleText, 0x40, 0x3E7, PPropertyValue(m_wszPortText, 0));
+                    FormatTags(m_wszPortText, 0x40, ALocaleString::GC_SLOT, PPropertyValue(pController->GetPortIndex() + 1));
+                    FormatTags(m_wszTitleText, 0x40, ALocaleString::GC_CONTROLLER_SLOT, PPropertyValue(m_wszPortText, 0));
                 }
             }
         }
         switch (iPlayer) {
         case 0:
-            m_wszName = T2Locale::ms_pSingleton->GetString(0x62);
+            m_wszName = T2Locale::ms_pSingleton->GetString(ALocaleString::Name_Jimmy);
             break;
         case 1:
-            m_wszName = T2Locale::ms_pSingleton->GetString(0x63);
+            m_wszName = T2Locale::ms_pSingleton->GetString(ALocaleString::Name_Timmy);
             break;
         case 2:
-            m_wszName = T2Locale::ms_pSingleton->GetString(0x64);
+            m_wszName = T2Locale::ms_pSingleton->GetString(ALocaleString::Name_Bob);
             break;
         case 3:
-            m_wszName = T2Locale::ms_pSingleton->GetString(0x65);
+            m_wszName = T2Locale::ms_pSingleton->GetString(ALocaleString::Name_Danny);
             break;
         default:
             m_wszName = (const TWCHAR *)L"";

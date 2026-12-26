@@ -10,6 +10,7 @@
 #include "game/AWeaponUpgradeState.h"
 #include "game/AWeaponManager.h"
 #include "game/T2GUITextureSectionManager.h"
+#include "game/ALocaleString.h"
 
 TDEFINE_CLASS(AWeaponUpgradeInfoState, ANTGameState, 0x0, 4);
 
@@ -24,14 +25,38 @@ AWeaponUpgradeInfoState::AWeaponUpgradeInfoState()
 // The text ids of the 16 upgrades (include/game/TUnk8009A1E8.h); the second
 // pair is used when the upgrade belongs to a character the player has.
 extern const TUpgradeText ms_aUpgradeText[16] = {
-    { 0x403, 0x77, 0x139, 0x77 }, { 0x13A, 0x76, 0x13B, 0x76 },
-    { 0x13C, 0x76, 0x13D, 0x76 }, { 0x13E, 0x77, 0x13F, 0x76 },
-    { 0x402, 0x78, 0x140, 0x77 }, { 0x141, 0x78, 0x142, 0x78 },
-    { 0x401, 0x78, 0x143, 0x78 }, { 0x400, 0x77, 0x144, 0x76 },
-    { 0x3F9, 0x77, 0x3FA, 0x77 }, { 0x3FB, 0x78, 0x145, 0x77 },
-    { 0x3FC, 0x78, 0x3FD, 0x78 }, { 0x3FE, 0x77, 0x3FF, 0x76 },
-    { 0x404, 0x77, 0x146, 0x77 }, { 0x147, 0x77, 0x148, 0x77 },
-    { 0x406, 0x77, 0x149, 0x76 }, { 0x405, 0x78, 0x14A, 0x77 },
+    { ALocaleString::MENU_GHOSTPUNCH_UPGRADE1, ALocaleString::Weapon_PowerUse_Medium,
+      ALocaleString::MENU_GHOSTPUNCH_UPGRADE2, ALocaleString::Weapon_PowerUse_Medium },
+    { ALocaleString::MENU_OVERSHADOW_UPGRADE1, ALocaleString::Weapon_PowerUse_Low,
+      ALocaleString::MENU_OVERSHADOW_UPGRADE2, ALocaleString::Weapon_PowerUse_Low },
+    { ALocaleString::MENU_PHASE_UPGRADE1, ALocaleString::Weapon_PowerUse_Low,
+      ALocaleString::MENU_PHASE_UPGRADE2, ALocaleString::Weapon_PowerUse_Low },
+    { ALocaleString::MENU_GHOSTWAIL_UPGRADE1, ALocaleString::Weapon_PowerUse_Medium,
+      ALocaleString::MENU_GHOSTWAIL_UPGRADE2, ALocaleString::Weapon_PowerUse_Low },
+    { ALocaleString::MENU_BUBBLEBOMB_UPGRADE1, ALocaleString::Weapon_PowerUse_High,
+      ALocaleString::MENU_BUBBLEBOMB_UPGRADE2, ALocaleString::Weapon_PowerUse_Medium },
+    { ALocaleString::MENU_SOAKSPONGE_UPGRADE1, ALocaleString::Weapon_PowerUse_High,
+      ALocaleString::MENU_SOAKSPONGE_UPGRADE2, ALocaleString::Weapon_PowerUse_High },
+    { ALocaleString::MENU_DOODLEBOB_UPGRADE1, ALocaleString::Weapon_PowerUse_High,
+      ALocaleString::MENU_DOODLEBOB_UPGRADE2, ALocaleString::Weapon_PowerUse_High },
+    { ALocaleString::MENU_FOAMGLOVES_UPGRADE1, ALocaleString::Weapon_PowerUse_Medium,
+      ALocaleString::MENU_FOAMGLOVES_UPGRADE2, ALocaleString::Weapon_PowerUse_Low },
+    { ALocaleString::MENU_TORNADO_UPGRADE1, ALocaleString::Weapon_PowerUse_Medium,
+      ALocaleString::MENU_TORNADO_UPGRADE2, ALocaleString::Weapon_PowerUse_Medium },
+    { ALocaleString::MENU_SHRINK_UPGRADE1, ALocaleString::Weapon_PowerUse_High,
+      ALocaleString::MENU_SHRINK_UPGRADE2, ALocaleString::Weapon_PowerUse_Medium },
+    { ALocaleString::MENU_FLARE_UPGRADE1, ALocaleString::Weapon_PowerUse_High,
+      ALocaleString::MENU_FLARE_UPGRADE2, ALocaleString::Weapon_PowerUse_High },
+    { ALocaleString::MENU_QBACK_UPGRADE1, ALocaleString::Weapon_PowerUse_Medium,
+      ALocaleString::MENU_QBACK_UPGRADE2, ALocaleString::Weapon_PowerUse_Low },
+    { ALocaleString::MENU_STARFLINGER_UPGRADE1, ALocaleString::Weapon_PowerUse_Medium,
+      ALocaleString::MENU_STARFLINGER_UPGRADE2, ALocaleString::Weapon_PowerUse_Medium },
+    { ALocaleString::MENU_MEDICINAL_UPGRADE1, ALocaleString::Weapon_PowerUse_Medium,
+      ALocaleString::MENU_MEDICINAL_UPGRADE2, ALocaleString::Weapon_PowerUse_Medium },
+    { ALocaleString::MENU_CLEFT_UPGRADE1, ALocaleString::Weapon_PowerUse_Medium,
+      ALocaleString::MENU_CLEFT_UPGRADE2, ALocaleString::Weapon_PowerUse_Low },
+    { ALocaleString::MENU_FREEZEGLOVE_UPGRADE1, ALocaleString::Weapon_PowerUse_High,
+      ALocaleString::MENU_FREEZEGLOVE_UPGRADE2, ALocaleString::Weapon_PowerUse_Medium },
 };
 
 extern TCHAR g_apszFrameStyle[];
@@ -71,17 +96,17 @@ void AWeaponUpgradeInfoState::OnInsertion()
     TINT iIndex = m_iUpgrade;
     T2GUIFont *pFont = g_pMenuFont;
     AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
-    TINT iId, iName;
+    TINT iText, iPowerUse;
     if (pManager->GetLevel(AWeaponManager::GetWeaponOwner(iIndex), iIndex) == 1) {
-        iId = ms_aUpgradeText[m_iUpgrade].m_iId2;
-        iName = ms_aUpgradeText[m_iUpgrade].m_iName2;
+        iText = ms_aUpgradeText[m_iUpgrade].m_iText2;
+        iPowerUse = ms_aUpgradeText[m_iUpgrade].m_iPowerUse2;
     } else {
-        iId = ms_aUpgradeText[m_iUpgrade].m_iId1;
-        iName = ms_aUpgradeText[m_iUpgrade].m_iName1;
+        iText = ms_aUpgradeText[m_iUpgrade].m_iText1;
+        iPowerUse = ms_aUpgradeText[m_iUpgrade].m_iPowerUse1;
     }
     T2Locale *pLocale = T2Locale::ms_pSingleton;
-    const TWCHAR *pText1 = pLocale->GetString(iId);
-    const TWCHAR *pText2 = pLocale->GetString(iName);
+    const TWCHAR *pText1 = pLocale->GetString(iText);
+    const TWCHAR *pText2 = pLocale->GetString(iPowerUse);
     TStringManager::String16Format(m_wszText, 0x12C, ms_wszFormat, pText1, pText2);
 
     m_pText->SetFont(pFont, fWidth * 0.7f);

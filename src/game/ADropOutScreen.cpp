@@ -14,6 +14,7 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TInputGCDeviceController.h"
 #include "game/ATextFormat.h"
+#include "game/ALocaleString.h"
 
 // The player's name (game/AInGameHud.cpp).
 const TWCHAR *GetPlayerName(TINT a_iPlayer);
@@ -33,16 +34,16 @@ void ADropOutScreen::Open()
         iPlayer = APlayerManager::ms_pSingleton->GetCharacterOfController(m_pDevice);
     TINT iColour = -1;
     if (iPlayer == 4) {
-        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x154), TNULL, &m_pSelf, TNULL, -1.0f, -1.0f);
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_QUIT_TITLE), TNULL, &m_pSelf, TNULL, -1.0f, -1.0f);
     } else {
-        FormatTags(m_wszTitle, 0x40, 0x155, PPropertyValue((TWCHAR *)GetPlayerName(iPlayer), TFALSE));
+        FormatTags(m_wszTitle, 0x40, ALocaleString::MENU_PLAYER_QUIT_TITLE, PPropertyValue((TWCHAR *)GetPlayerName(iPlayer), TFALSE));
         iColour = APlayerManager::ms_pSingleton->GetColour(iPlayer);
         m_pMenu->AddTextEntry(m_wszTitle, TNULL, TNULL, TNULL, -1.0f, -1.0f);
     }
     m_pMenu->SetEntryColour(0, iColour, 1);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x156), (void (*)(void *))QuitNoCallback, &m_pSelf, TNULL,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_YES), (void (*)(void *))QuitNoCallback, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x157), (void (*)(void *))QuitYesCallback, &m_pSelf, TNULL,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_NO), (void (*)(void *))QuitYesCallback, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
     m_pMenu->LayOut(2, 0.0f, 0.0f, -1.0f, 50.0f);
     AInGameMenuScreen::Open();

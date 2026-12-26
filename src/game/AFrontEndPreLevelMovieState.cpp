@@ -23,6 +23,7 @@
 #include "game/AInputMapManager.h"
 #include "game/AApplication.h"
 #include "game/AGoddardSaveState.h"
+#include "game/ALocaleString.h"
 
 TDEFINE_CLASS(AFrontEndPreLevelMovieState, AFrontEndState, 0x10000, 4);
 
@@ -144,7 +145,7 @@ void AFrontEndPreLevelMovieState::OnActivate()
         return;
     }
 
-    AddChildState(new AQuestionDialogState(0x125, &m_iAnswer, 2, 0));
+    AddChildState(new AQuestionDialogState(ALocaleString::MENU_SAVE_GAME_COMPLETE, &m_iAnswer, 2, 0));
 
     T2GUIElement *pRoot = g_pT2GUI->m_pRootElement;
     TFLOAT fWidth, fHeight;

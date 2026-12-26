@@ -7,6 +7,7 @@
 #include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
 #include "dolphin/card.h"
+#include "game/ALocaleString.h"
 
 extern "C" {
 // The memory-card library (Nintendo's SDK): probe a slot (its size and
@@ -18,7 +19,7 @@ TUINT8 SaveLoadSKU::ms_aWorkArea[0xA000];
 GCCheckCardState::GCCheckCardState()
 {
     m_iStep = 0;
-    m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3D3), 5.0f);
+    m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_CHECK_CHECKING), 5.0f);
 }
 
 void GCCheckCardState::Cancel()
@@ -106,15 +107,15 @@ GCSaveLoadState *GCCheckCardState::RunStep(TFLOAT a_fDeltaTime)
             case -5:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new GCMessageState(0x3DE, 0, 0, 0);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_DAMAGED, 0, 0, 0);
             case -2:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new GCMessageState(0x3DF, 0, 0, 0);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_WRONGDEVICE, 0, 0, 0);
             default:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new GCMessageState(0x3C2, 0, 0, 0);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_STARTUP_NOCARD, 0, 0, 0);
             }
         case 5:
         case 6:
@@ -131,15 +132,15 @@ GCSaveLoadState *GCCheckCardState::RunStep(TFLOAT a_fDeltaTime)
             case -5:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new GCMessageState(0x3DE, 0, 0, 0);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_DAMAGED, 0, 0, 0);
             case -2:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new GCMessageState(0x3DF, 0, 0, 0);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_WRONGDEVICE, 0, 0, 0);
             default:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new GCMessageState(0x3C7, 0, 0, 0);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_SAVE_NOCARD, 0, 0, 0);
             }
         case 2:
             switch (m_pSKU->m_iUnmountResult) {
@@ -155,15 +156,15 @@ GCSaveLoadState *GCCheckCardState::RunStep(TFLOAT a_fDeltaTime)
             case -5:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new GCMessageState(0x3DE, 0, 0, 1);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_DAMAGED, 0, 0, 1);
             case -2:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new GCMessageState(0x3DF, 0, 0, 1);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_WRONGDEVICE, 0, 0, 1);
             default:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new GCMessageState(0x3CE, 0, 0, 1);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_LOAD_NOCARD, 0, 0, 1);
             }
         case 3:
         case 4:
@@ -180,17 +181,17 @@ GCSaveLoadState *GCCheckCardState::RunStep(TFLOAT a_fDeltaTime)
             case -5:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new GCMessageState(0x3DE, 0, 1, 0);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_DAMAGED, 0, 1, 0);
             case -2:
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new GCMessageState(0x3DF, 0, 1, 0);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_WRONGDEVICE, 0, 1, 0);
             default:
                 m_pSKU->m_iResult = -1;
                 delete this;
                 if (m_pSKU->m_iMode == 2)
                     return new GCFinishedState(0);
-                return new GCMessageState(0x3CE, 0, 1, 0);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_LOAD_NOCARD, 0, 1, 0);
             }
         }
         break;

@@ -6,6 +6,7 @@
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
 #include "game/AGUIMenu.h"
 #include "dolphin/card.h"
+#include "game/ALocaleString.h"
 
 extern "C" {
 // The memory-card library (Nintendo's SDK): open and close a file, and read
@@ -72,7 +73,7 @@ GCSaveLoadState *GCFindFileState::RunStep(TFLOAT a_fDeltaTime)
         } else if (m_pSKU->m_iFreeBytes < g_iSaveFileBytes || m_pSKU->m_iFreeFiles <= 0) {
             m_pSKU->m_iResult = -4;
             delete this;
-            return new GCMessageState(0x3BD, 1, 0, 0);
+            return new GCMessageState(ALocaleString::GC_MEMCARD_STARTUP_NOSPACE, 1, 0, 0);
         } else {
             m_pSKU->m_iResult = -2;
             delete this;
@@ -90,7 +91,7 @@ GCSaveLoadState *GCFindFileState::RunStep(TFLOAT a_fDeltaTime)
         } else if (m_pSKU->m_iFreeBytes < g_iSaveFileBytes || m_pSKU->m_iFreeFiles <= 0) {
             m_pSKU->m_iResult = -4;
             delete this;
-            return new GCMessageState(0x3C6, 0, 0, 0);
+            return new GCMessageState(ALocaleString::MEMCARD_SAVE_NOSPACE, 0, 0, 0);
         } else {
             delete this;
             return new GCSaveFileState(1);
@@ -106,7 +107,7 @@ GCSaveLoadState *GCFindFileState::RunStep(TFLOAT a_fDeltaTime)
         } else if (m_pSKU->m_iFreeBytes < g_iSaveFileBytes || m_pSKU->m_iFreeFiles <= 0) {
             m_pSKU->m_iResult = -4;
             delete this;
-            return new GCMessageState(0x3C6, 0, 0, 1);
+            return new GCMessageState(ALocaleString::MEMCARD_SAVE_NOSPACE, 0, 0, 1);
         } else {
             m_pSKU->m_iResult = -2;
             delete this;
@@ -123,7 +124,7 @@ GCSaveLoadState *GCFindFileState::RunStep(TFLOAT a_fDeltaTime)
         } else if (m_pSKU->m_iFreeBytes < g_iSaveFileBytes || m_pSKU->m_iFreeFiles <= 0) {
             m_pSKU->m_iResult = -4;
             delete this;
-            return new GCMessageState(0x3C6, 0, 1, 0);
+            return new GCMessageState(ALocaleString::MEMCARD_SAVE_NOSPACE, 0, 1, 0);
         } else {
             m_pSKU->m_iResult = -2;
             delete this;
@@ -140,7 +141,7 @@ GCSaveLoadState *GCFindFileState::RunStep(TFLOAT a_fDeltaTime)
         } else {
             m_pSKU->m_iResult = -2;
             delete this;
-            return new GCMessageState(0x3CB, 0, 1, 0);
+            return new GCMessageState(ALocaleString::MEMCARD_LOAD_NODATA, 0, 1, 0);
         }
     }
     return this;

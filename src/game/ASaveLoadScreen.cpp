@@ -14,6 +14,7 @@
 #include "game/ATokenManager.h"
 #include "toshi/T2Locale.h"
 #include "game/AGameStateController.h"
+#include "game/ALocaleString.h"
 
 // The object the load entry opens (0xB4 bytes). When the base is done:
 // with result 1, the load screen if a slot holds a game (else the screen
@@ -78,10 +79,10 @@ void ASaveLoadScreen::Open()
 {
     ASoundManager::ms_pSingleton->SetMuted(TFALSE);
 
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0xF6), SetSaveMenuStep2, &m_pSelf, 0, -1.0f, -1.0f)
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::FE_MENU_NEWGAME), SetSaveMenuStep2, &m_pSelf, 0, -1.0f, -1.0f)
         ->SetEnabled(TTRUE);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x11C), SetSaveMenuStep4, &m_pSelf, 0, -1.0f, -1.0f);
-    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0xF5));
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_LOAD), SetSaveMenuStep4, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(ALocaleString::FE_MENU_PLAYMENU));
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     m_iHintText = 3;
@@ -123,7 +124,7 @@ void ASaveLoadScreen::SetStep(TINT a_iStep)
 {
     switch (a_iStep) {
     case 9: {
-        AMainMenuDialogState *pQuestion = new AMainMenuDialogState(0x3CC, &m_iAnswer, 2, 1);
+        AMainMenuDialogState *pQuestion = new AMainMenuDialogState(ALocaleString::MEMCARD_LOAD_CONFIRMCREATE, &m_iAnswer, 2, 1);
         m_pState->m_iStopsSounds = 0;
         AGameStateController::ms_pSingleton->PushState(pQuestion);
         break;
@@ -150,7 +151,7 @@ void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
 
     switch (m_iStep) {
     case 8: {
-        AMainMenuDialogState *pMessage = new AMainMenuDialogState(0x3CB, TNULL, 1, 0);
+        AMainMenuDialogState *pMessage = new AMainMenuDialogState(ALocaleString::MEMCARD_LOAD_NODATA, TNULL, 1, 0);
         m_pState->m_iStopsSounds = 0;
         AGameStateController::ms_pSingleton->PushState(pMessage);
         m_iStep = 0;

@@ -24,6 +24,7 @@
 #include "game/T2GUIFont.h"
 #include "game/ACalamitous.h"
 #include "game/AFreeCamera.h"
+#include "game/ALocaleString.h"
 
 ACrockerBossBar::ACrockerBossBar(ANTWorldEntity *a_pOwner)
     : ABossBarHudElement(a_pOwner)
@@ -37,7 +38,7 @@ ACrockerBossBar::ACrockerBossBar(ANTWorldEntity *a_pOwner)
     oRecord.m_iShadowX = pUnk->m_iShadowX;
     oRecord.m_iShadowY = pUnk->m_iShadowY;
     oRecord.m_pFont = g_pMediumFont;
-    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(0xED);
+    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_CROCKER);
     oRecord.m_szPicture = "Crocker";
     ::SetRecord(this, oRecord);
     ABossBarRect oRect(0, 0, 0, 0);

@@ -10,6 +10,7 @@
 #include "game/AGUIFadingText.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/ATextFormat.h"
+#include "game/ALocaleString.h"
 
 // --- AInGamePlayerScreen ---
 
@@ -44,29 +45,29 @@ void AInGamePlayerScreen::Open()
     const TWCHAR *wszName = (const TWCHAR *)L"";
     switch (m_iPlayer) {
     case 0:
-        wszName = T2Locale::ms_pSingleton->GetString(0x62);
+        wszName = T2Locale::ms_pSingleton->GetString(ALocaleString::Name_Jimmy);
         iSound = 0x24;
         break;
     case 1:
-        wszName = T2Locale::ms_pSingleton->GetString(0x63);
+        wszName = T2Locale::ms_pSingleton->GetString(ALocaleString::Name_Timmy);
         iSound = 0x27;
         break;
     case 2:
-        wszName = T2Locale::ms_pSingleton->GetString(0x64);
+        wszName = T2Locale::ms_pSingleton->GetString(ALocaleString::Name_Bob);
         iSound = 0x26;
         break;
     case 3:
-        wszName = T2Locale::ms_pSingleton->GetString(0x65);
+        wszName = T2Locale::ms_pSingleton->GetString(ALocaleString::Name_Danny);
         iSound = 0x23;
         break;
     }
-    FormatTags(m_wszPlayerName, 0x40, 0x15E, PPropertyValue((TWCHAR *)wszName, 0));
+    FormatTags(m_wszPlayerName, 0x40, ALocaleString::MENU_PLAYER_CANT_CONTINUE, PPropertyValue((TWCHAR *)wszName, 0));
 
     TUINT32 uiColour = MakeColourFromFloats(pColours->m_afPauseEntryColour[0], pColours->m_afPauseEntryColour[1], pColours->m_afPauseEntryColour[2], 1.0f);
     T2GUIFont *pFont = g_pMenuFont;
     if (m_iMode == 0) {
         RebuildMenu(4);
-        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15D), TNULL, &m_pSelf, pFont, 5.0f,
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_OUT_OF_LIVES_TITLE), TNULL, &m_pSelf, pFont, 5.0f,
                              pColours->m_fPlayerMenuWidth1);
         m_pMenu->SetEntryColour(0, uiColour, 1);
         m_pMenu->AddTextEntry(m_wszPlayerName, TNULL, &m_pSelf, pFont, pColours->m_fPlayerNameScale, pColours->m_fPlayerMenuWidth1);
@@ -75,23 +76,23 @@ void AInGamePlayerScreen::Open()
             AMusicManager::ms_pSingleton->Play(iSound, 1.0f, -1.0f);
     } else if (m_iMode == 2) {
         RebuildMenu(3);
-        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x160), TNULL, &m_pSelf, pFont, -1.0f,
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_SANDY_LOST), TNULL, &m_pSelf, pFont, -1.0f,
                              pColours->m_fPlayerMenuWidth2);
         m_pMenu->SetEntryColour(0, uiColour, 1);
         AMusicManager::ms_pSingleton->Play(0x25, 1.0f, -1.0f);
     } else {
         RebuildMenu(3);
-        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15F), TNULL, &m_pSelf, pFont, -1.0f,
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PLAYERS_CANT_CONTINUE), TNULL, &m_pSelf, pFont, -1.0f,
                              pColours->m_fPlayerMenuWidth3);
         m_pMenu->SetEntryColour(0, uiColour, 1);
         if (iSound != -1)
             AMusicManager::ms_pSingleton->Play(iSound, 1.0f, -1.0f);
     }
 
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15A), (void (*)(void *))OnEntry1, &m_pSelf,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_RESTART), (void (*)(void *))OnEntry1, &m_pSelf,
                          g_pMediumFont, 10.0f, -1.0f)
         ->SetEnabled(TTRUE);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x11F), (void (*)(void *))OnEntry0, &m_pSelf,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_QUIT), (void (*)(void *))OnEntry0, &m_pSelf,
                          g_pMediumFont, -1.0f, -1.0f);
     if (m_iMode == 0)
         m_pMenu->LayOut(2, pColours->m_fPlayerMenuMargin, 0.0f, pColours->m_fPlayerMenuWidth1, 50.0f);
@@ -106,7 +107,7 @@ void AInGamePlayerScreen::Open()
     }
     m_iHintText = 3;
 
-    const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x15B);
+    const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_GAMEOVER);
     T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     T2GUIFont *pTextFont = g_pLargeFont;
     m_pMessage = new AGUIFadingText();

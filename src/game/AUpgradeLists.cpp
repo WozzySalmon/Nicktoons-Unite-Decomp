@@ -5,6 +5,7 @@
 #include <new>
 #include "game/AJimmyUpgradeList.h"
 #include "toshi/T2Locale.h"
+#include "game/ALocaleString.h"
 
 // --- The four lists ---
 
@@ -39,22 +40,22 @@ ABobUpgradeList::ABobUpgradeList(TINT a_iAnchor, TINT a_iPivot, TINT a_iColourA,
 
 const TWCHAR *ADannyUpgradeList::GetTitle()
 {
-    return T2Locale::ms_pSingleton->GetString(0x65);
+    return T2Locale::ms_pSingleton->GetString(ALocaleString::Name_Danny);
 }
 
 const TWCHAR *ATimmyUpgradeList::GetTitle()
 {
-    return T2Locale::ms_pSingleton->GetString(0x63);
+    return T2Locale::ms_pSingleton->GetString(ALocaleString::Name_Timmy);
 }
 
 const TWCHAR *ABobUpgradeList::GetTitle()
 {
-    return T2Locale::ms_pSingleton->GetString(0x64);
+    return T2Locale::ms_pSingleton->GetString(ALocaleString::Name_Bob);
 }
 
 const TWCHAR *AJimmyUpgradeList::GetTitle()
 {
-    return T2Locale::ms_pSingleton->GetString(0x62);
+    return T2Locale::ms_pSingleton->GetString(ALocaleString::Name_Jimmy);
 }
 
 // Each list builds four items: the text id, the picture's name, a slot and
@@ -70,10 +71,10 @@ TINT AJimmyUpgradeList::CreateItems()
         m_ppItems[i] = new AWeaponUpgradeItem(this);
         m_oStack.Push((T2GUIElement *const *)(i * sizeof(AWeaponUpgradeItem *) + (TUINT)m_ppItems));
     }
-    m_ppItems[0]->Create(0x66, "AirBlaster", 8, m_iHasPlayer == 0);
-    m_ppItems[1]->Create(0x67, "ShrinkAScope", 9, m_iHasPlayer == 0);
-    m_ppItems[2]->Create(0x68, "FlareGun", 10, m_iHasPlayer == 0);
-    m_ppItems[3]->Create(0x69, "Helmet", 11, m_iHasPlayer == 0);
+    m_ppItems[0]->Create(ALocaleString::Weapon_VortexBlower_Text1, "AirBlaster", 8, m_iHasPlayer == 0);
+    m_ppItems[1]->Create(ALocaleString::Weapon_ShrinkAScope_Text1, "ShrinkAScope", 9, m_iHasPlayer == 0);
+    m_ppItems[2]->Create(ALocaleString::Weapon_NeutronFlare_Text1, "FlareGun", 10, m_iHasPlayer == 0);
+    m_ppItems[3]->Create(ALocaleString::Weapon_QuarterBackGear_Text1, "Helmet", 11, m_iHasPlayer == 0);
 }
 
 TINT AJimmyUpgradeList::GetPlayerIndex()
@@ -89,10 +90,10 @@ TINT ABobUpgradeList::CreateItems()
         m_ppItems[i] = new AWeaponUpgradeItem(this);
         m_oStack.Push((T2GUIElement *const *)(i * sizeof(AWeaponUpgradeItem *) + (TUINT)m_ppItems));
     }
-    m_ppItems[0]->Create(0x71, "KarateIcon", 7, m_iHasPlayer == 0);
-    m_ppItems[1]->Create(0x6F, "Soak", 5, m_iHasPlayer == 0);
-    m_ppItems[2]->Create(0x70, "DoodleBob", 6, m_iHasPlayer == 0);
-    m_ppItems[3]->Create(0x6E, "BubbleBomb", 4, m_iHasPlayer == 0);
+    m_ppItems[0]->Create(ALocaleString::Weapon_FoamGlovesOfDoom_Text1, "KarateIcon", 7, m_iHasPlayer == 0);
+    m_ppItems[1]->Create(ALocaleString::Weapon_SoakSponge_Text1, "Soak", 5, m_iHasPlayer == 0);
+    m_ppItems[2]->Create(ALocaleString::Weapon_DoodleBobLureThrower_Text1, "DoodleBob", 6, m_iHasPlayer == 0);
+    m_ppItems[3]->Create(ALocaleString::Weapon_BubbleBlower_Text1, "BubbleBomb", 4, m_iHasPlayer == 0);
 }
 
 TINT ABobUpgradeList::GetPlayerIndex()
@@ -108,10 +109,10 @@ TINT ATimmyUpgradeList::CreateItems()
         m_ppItems[i] = new AWeaponUpgradeItem(this);
         m_oStack.Push((T2GUIElement *const *)(i * sizeof(AWeaponUpgradeItem *) + (TUINT)m_ppItems));
     }
-    m_ppItems[0]->Create(0x6A, "PocketPoofer", 12, m_iHasPlayer == 0);
-    m_ppItems[1]->Create(0x6D, "FreezeRay", 15, m_iHasPlayer == 0);
-    m_ppItems[2]->Create(0x6C, "CleftBoyWonder", 14, m_iHasPlayer == 0);
-    m_ppItems[3]->Create(0x6B, "Remedy", 13, m_iHasPlayer == 0);
+    m_ppItems[0]->Create(ALocaleString::Weapon_PocketPoofer_Text1, "PocketPoofer", 12, m_iHasPlayer == 0);
+    m_ppItems[1]->Create(ALocaleString::Weapon_FreezeRay_Text1, "FreezeRay", 15, m_iHasPlayer == 0);
+    m_ppItems[2]->Create(ALocaleString::Weapon_CleftAttack_Text1, "CleftBoyWonder", 14, m_iHasPlayer == 0);
+    m_ppItems[3]->Create(ALocaleString::Weapon_Remedy_Text1, "Remedy", 13, m_iHasPlayer == 0);
 }
 
 TINT ATimmyUpgradeList::GetPlayerIndex()
@@ -127,10 +128,10 @@ TINT ADannyUpgradeList::CreateItems()
         m_ppItems[i] = new AWeaponUpgradeItem(this);
         m_oStack.Push((T2GUIElement *const *)(i * sizeof(AWeaponUpgradeItem *) + (TUINT)m_ppItems));
     }
-    m_ppItems[0]->Create(0x72, "GhostPunch", 0, m_iHasPlayer == 0);
-    m_ppItems[1]->Create(0x73, "OverShadow", 1, m_iHasPlayer == 0);
-    m_ppItems[2]->Create(0x74, "GhostThingy", 2, m_iHasPlayer == 0);
-    m_ppItems[3]->Create(0x75, "GhostWail", 3, m_iHasPlayer == 0);
+    m_ppItems[0]->Create(ALocaleString::Weapon_GhostPunch_Text1, "GhostPunch", 0, m_iHasPlayer == 0);
+    m_ppItems[1]->Create(ALocaleString::Weapon_OverShadow_Text1, "OverShadow", 1, m_iHasPlayer == 0);
+    m_ppItems[2]->Create(ALocaleString::Weapon_PhaseShift_Text1, "GhostThingy", 2, m_iHasPlayer == 0);
+    m_ppItems[3]->Create(ALocaleString::Weapon_GhostWail_Text1, "GhostWail", 3, m_iHasPlayer == 0);
 }
 
 TINT ADannyUpgradeList::GetPlayerIndex()

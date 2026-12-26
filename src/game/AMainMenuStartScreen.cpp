@@ -11,6 +11,7 @@
 #include "game/AInGameMainMenuState.h"
 #include "toshi/T2Locale.h"
 #include "game/AGameStateController.h"
+#include "game/ALocaleString.h"
 
 // The save/load menu object the third step opens (0xB0 bytes, vtable
 // 0x80044700). Its code is inline: only its destructor and OnRemoval are out
@@ -69,11 +70,11 @@ void AMainMenuStartScreen::Open()
 {
     ASoundManager::ms_pSingleton->SetMuted(TFALSE);
 
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x119), SetMainMenuStep1, &m_pSelf, 0, -1.0f, -1.0f)
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::FE_MENU_PLAYGAME), SetMainMenuStep1, &m_pSelf, 0, -1.0f, -1.0f)
         ->SetEnabled(TTRUE);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0xFA), SetMainMenuStep3, &m_pSelf, 0, -1.0f, -1.0f);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x10F), SetMainMenuStep5, &m_pSelf, 0, -1.0f, -1.0f);
-    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0xF4));
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::FE_MENU_OPTIONS), SetMainMenuStep3, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::FE_MENU_EXTRA), SetMainMenuStep5, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(ALocaleString::FE_MENU_MAINMENU));
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     m_iHintText = 3;

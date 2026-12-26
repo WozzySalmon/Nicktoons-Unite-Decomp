@@ -11,6 +11,7 @@
 #include "game/AGUIFader.h"
 #include "game/AGUIPictureEntry.h"
 #include "game/AFonts.h"
+#include "game/ALocaleString.h"
 
 ASandyHudBar::ASandyHudBar(void *a_pTrackedCharacter)
     : ABossBarHudElement(a_pTrackedCharacter)
@@ -24,7 +25,7 @@ ASandyHudBar::ASandyHudBar(void *a_pTrackedCharacter)
     oRecord.m_iShadowX = pUnk->m_iShadowX;
     oRecord.m_iShadowY = pUnk->m_iShadowY;
     oRecord.m_pFont = g_pMediumFont;
-    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(0xE8);
+    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_SANDY);
     oRecord.m_szPicture = "Sandy";
     ::SetRecord(this, oRecord);
     ABossBarRect oRect(0, 0, 0, 0);

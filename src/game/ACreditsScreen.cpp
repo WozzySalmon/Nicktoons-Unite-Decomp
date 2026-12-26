@@ -10,6 +10,7 @@
 #include "toshi/T2Locale.h"
 #include "game/T2GUIElement.h"
 #include "toshi/TRenderName.h"
+#include "game/ALocaleString.h"
 
 // The style (ACreditsScreen::m_aStyles) of each of the 251 credit lines. It
 // is global: as a file static it would come after the vtable in .rodata.
@@ -45,7 +46,7 @@ TBOOL ACreditsStyles::IsDone()
 ACreditsScreen::ACreditsScreen(AFrontEndMainMenuState *a_pState, TBOOL a_bToFirst)
     : AMainMenuScreen(a_pState, 0), m_iLine(0)
 {
-    m_iText = 0x425;
+    m_iText = ALocaleString::FE_MENU_CREDITS_START;
     m_bToFirst = a_bToFirst;
     m_iStep = 1;
 

@@ -7,6 +7,7 @@
 #include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
 #include "dolphin/card.h"
+#include "game/ALocaleString.h"
 
 extern "C" {
 // The memory-card library (Nintendo's SDK): read the result of the last
@@ -99,7 +100,7 @@ GCSaveLoadState *GCFormatCardState::RunStep(TFLOAT a_fDeltaTime)
         case -5:
             m_pSKU->m_iResult = -1;
             delete this;
-            return new GCMessageState(0x3DE, 0, 0, 0);
+            return new GCMessageState(ALocaleString::GC_MEMCARD_DAMAGED, 0, 0, 0);
         default:
             SetStep(4);
             break;
@@ -129,25 +130,25 @@ void GCFormatCardState::SetStep(TINT a_iStep)
     case 1:
         m_pSKU->ShowText(TNULL, 5.0f);
         if (m_pSKU->GetMode() == 4 || m_pSKU->GetMode() == 3)
-            Ask3(0x3D4, 1, 1, 1, 1, -1, 1, 0x3BF, 0x3C0);
+            Ask3(ALocaleString::GC_MEMCARD_FORMAT_OPTION, 1, 1, 1, 1, -1, ALocaleString::InputCommand_Cancel, ALocaleString::GC_MEMCARD_RETRY, ALocaleString::GC_MEMCARD_FORMAT_CARD);
         else if (m_pSKU->m_iMode == 2)
-            Ask4(0x3D4, 1, 1, 1, 1, 1, -1, 0x3BE, 0x3BF, 1, 0x3C0);
+            Ask4(ALocaleString::GC_MEMCARD_FORMAT_OPTION, 1, 1, 1, 1, 1, -1, ALocaleString::GC_MEMCARD_CONT_WO_SAVING, ALocaleString::GC_MEMCARD_RETRY, ALocaleString::InputCommand_Cancel, ALocaleString::GC_MEMCARD_FORMAT_CARD);
         else
-            Ask3(0x3D4, 1, 1, 1, 1, -1, 0x3BE, 0x3BF, 0x3C0);
+            Ask3(ALocaleString::GC_MEMCARD_FORMAT_OPTION, 1, 1, 1, 1, -1, ALocaleString::GC_MEMCARD_CONT_WO_SAVING, ALocaleString::GC_MEMCARD_RETRY, ALocaleString::GC_MEMCARD_FORMAT_CARD);
         break;
     case 2:
         m_pSKU->ShowText(TNULL, 5.0f);
         DeleteMenu();
-        Ask2(0x3D5, 10, 11, 11, -1, -1, -1);
+        Ask2(ALocaleString::GC_MEMCARD_FORMAT_CONFIRM, 10, 11, 11, -1, -1, -1);
         break;
     case 3:
         m_pSKU->m_iUnmountResult = CARDFormatAsync(0, TNULL);
         DeleteMenu();
-        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3D6), 5.0f);
+        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_FORMAT_FORMATTING), 5.0f);
         break;
     case 4:
         m_pSKU->ShowText(TNULL, 5.0f);
-        Ask2(0x3D7, 1, 1, 1, -1, 0x3BE, 0x3BF);
+        Ask2(ALocaleString::GC_MEMCARD_FORMAT_FAIL, 1, 1, 1, -1, ALocaleString::GC_MEMCARD_CONT_WO_SAVING, ALocaleString::GC_MEMCARD_RETRY);
         break;
     }
 }

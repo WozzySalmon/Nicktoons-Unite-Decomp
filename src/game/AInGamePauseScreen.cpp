@@ -36,6 +36,7 @@
 #include "game/AInputDeviceManager.h"
 #include "game/AVibratorManager.h"
 #include "game/AControllerRemovedState.h"
+#include "game/ALocaleString.h"
 
 // --- AInGamePauseScreen ---
 
@@ -58,12 +59,12 @@ AInGamePauseScreen::~AInGamePauseScreen()
 
 void AInGamePauseScreen::Open()
 {
-    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x168));
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x169), (void (*)(void *))OnEntry0, &m_pSelf, TNULL,
+    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PAUSE_MENU_TITLE));
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_RESUME), (void (*)(void *))OnEntry0, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x163), (void (*)(void *))OnEntry1, &m_pSelf, TNULL,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_OPTIONS_TITLE), (void (*)(void *))OnEntry1, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x16A), (void (*)(void *))OnEntry2, &m_pSelf, TNULL,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_LEAVE_GAME), (void (*)(void *))OnEntry2, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
     m_pMenu->AddTextEntry(m_wszName, TNULL, &m_pSelf, g_pMenuFont, 0.0f, -1.0f);
     m_pMenu->AddTextEntry(m_wszTitleText, TNULL, &m_pSelf, g_pMenuFont, 0.0f, -1.0f);

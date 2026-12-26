@@ -14,6 +14,7 @@
 #include "game/AGameStateController.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ATextFormat.h"
+#include "game/ALocaleString.h"
 
 TDEFINE_CLASS(AGoddardSlotSelect, ANTGameState, 0, 4);
 
@@ -90,12 +91,12 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
         break;
     case 1:
         m_pMenu148->Show(0);
-        AddChildState(new AQuestionDialogState(0x3D8, &m_iAnswer, 2, 1));
+        AddChildState(new AQuestionDialogState(ALocaleString::MEMCARD_SAVE_CONFIRM, &m_iAnswer, 2, 1));
         m_iStep144 = 5;
         break;
     case 2:
         m_pMenu148->Show(0);
-        AddChildState(new AQuestionDialogState(0x3D9, &m_iAnswer, 2, 1));
+        AddChildState(new AQuestionDialogState(ALocaleString::MEMCARD_OVERWRITE_CONFIRM, &m_iAnswer, 2, 1));
         m_iStep144 = 5;
         break;
     case 3:
@@ -144,7 +145,7 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AGoddardSlotSelect::OnInsertion()
 {
-    m_pMenu148->SetHint(T2Locale::ms_pSingleton->GetString(0x151));
+    m_pMenu148->SetHint(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_GODDARD_SAVE_HEADER));
 
     AHudSaveSlotData *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
     AGUISaveSlotRecord oRecord;
@@ -189,11 +190,11 @@ void AGoddardSlotSelect::OnInsertion()
         oRecord.m_uiChosenColour = uiColour1;
         oRecord.m_uiBarColour = uiColour3;
 
-        FormatTags(m_oProp150.m_wszText, 0x40, 0x5D, PPropertyValue(i + 1));
+        FormatTags(m_oProp150.m_wszText, 0x40, ALocaleString::ANickTokens_LevelThreeLeft, PPropertyValue(i + 1));
         oRecord.m_wszName = m_oProp150.m_wszText;
         FormatTags(m_oProp1D0.m_wszText, 0x40, GetLevelText(iLevel));
         oRecord.m_wszLevelName = m_oProp1D0.m_wszText;
-        FormatTags(m_oProp250.m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_aProgress[1]));
+        FormatTags(m_oProp250.m_wszText, 0x40, ALocaleString::ANickTokens_LevelThreeLeft, PPropertyValue(oSlot.m_aProgress[1]));
         oRecord.m_wszLives = m_oProp250.m_wszText;
         oRecord.m_wszLivesMark = TS16_LITERAL("\000X\000");
 
@@ -204,9 +205,9 @@ void AGoddardSlotSelect::OnInsertion()
         TINT iPercent = (TINT)fPercent;
         if (oSlot.m_aProgress[3] & 1)
             iPercent = 100;
-        FormatTags(m_oProp2D0.m_wszText, 0x40, 0x117, PPropertyValue(iPercent));
+        FormatTags(m_oProp2D0.m_wszText, 0x40, ALocaleString::FE_MENU_LEVEL_PERCENTAGE, PPropertyValue(iPercent));
         oRecord.m_wszPercent = m_oProp2D0.m_wszText;
-        oRecord.m_wszPercentMark = T2Locale::ms_pSingleton->GetString(0x11B);
+        oRecord.m_wszPercentMark = T2Locale::ms_pSingleton->GetString(ALocaleString::FE_MENU_COMPLETE);
 
         oRecord.m_fWidth = pColours->m_fSlotWidth;
         oRecord.m_fMarginTop = pColours->m_fMarginTop;
@@ -223,7 +224,7 @@ void AGoddardSlotSelect::OnInsertion()
     UpdateEmptySlots();
     m_pMenu148->m_pHighlightBar->SetShown(0);
 
-    m_pMenu148->SetTitle(T2Locale::ms_pSingleton->GetString(0x118),
+    m_pMenu148->SetTitle(T2Locale::ms_pSingleton->GetString(ALocaleString::FE_MENU_LOAD_TEXT),
                             (TINT)(AHudData::ms_pSingleton->m_pMenu->m_afSaveTitleColour[0] * 255.0f) << 24 |
                             (TINT)(AHudData::ms_pSingleton->m_pMenu->m_afSaveTitleColour[1] * 255.0f) << 16 |
                             (TINT)(AHudData::ms_pSingleton->m_pMenu->m_afSaveTitleColour[2] * 255.0f) << 8 | 0xFF);
@@ -269,7 +270,7 @@ void AGoddardSlotSelect::UpdateEmptySlots()
     for (TINT i = 0; i <= 2; i++) {
         if (m_pSaveFile->m_pSaveData->GetSlot(i)->m_iState == 0) {
             AGUISaveSlot *pEntry = (AGUISaveSlot *)m_pMenu148->GetEntry(i);
-            pEntry->SetSecondText(T2Locale::ms_pSingleton->GetString(0x95));
+            pEntry->SetSecondText(T2Locale::ms_pSingleton->GetString(ALocaleString::SAVEGAME_EMPTY_SLOT));
             ((AGUISaveSlot *)m_pMenu148->GetEntry(i))->SetUsed(0);
         }
     }

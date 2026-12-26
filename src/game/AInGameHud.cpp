@@ -59,6 +59,7 @@
 #include "game/AGameStateController.h"
 #include "game/ACharacterHudElement.h"
 #include "game/AFlyThroughState.h"
+#include "game/ALocaleString.h"
 
 template <> AInGameHud *TSingleton<AInGameHud>::ms_pSingleton = TNULL;
 
@@ -310,16 +311,16 @@ const TWCHAR *GetPlayerName(TINT a_iPlayer)
     const TWCHAR *wszName = TS16_LITERAL("");
     switch (a_iPlayer) {
     case 0:
-        wszName = T2Locale::ms_pSingleton->GetString(0x178);
+        wszName = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PLAYER1_TEXTFULL);
         break;
     case 1:
-        wszName = T2Locale::ms_pSingleton->GetString(0x179);
+        wszName = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PLAYER2_TEXTFULL);
         break;
     case 2:
-        wszName = T2Locale::ms_pSingleton->GetString(0x17A);
+        wszName = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PLAYER3_TEXTFULL);
         break;
     case 3:
-        wszName = T2Locale::ms_pSingleton->GetString(0x17B);
+        wszName = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PLAYER4_TEXTFULL);
         break;
     }
     return wszName;
@@ -331,16 +332,16 @@ const TWCHAR *GetCharacterName(TINT a_iPlayer)
     const TWCHAR *wszText = TS16_LITERAL("");
     switch (a_iPlayer) {
     case 0:
-        wszText = T2Locale::ms_pSingleton->GetString(0x127);
+        wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PLAYER1);
         break;
     case 1:
-        wszText = T2Locale::ms_pSingleton->GetString(0x128);
+        wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PLAYER2);
         break;
     case 2:
-        wszText = T2Locale::ms_pSingleton->GetString(0x129);
+        wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PLAYER3);
         break;
     case 3:
-        wszText = T2Locale::ms_pSingleton->GetString(0x12A);
+        wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PLAYER4);
         break;
     }
     return wszText;

@@ -24,6 +24,7 @@
 #include "game/T2GUIFont.h"
 #include "game/ACalamitous.h"
 #include "game/AFreeCamera.h"
+#include "game/ALocaleString.h"
 
 AFleabotBossBar::AFleabotBossBar(ANTWorldEntity *a_pOwner)
     : ABossBarHudElement(a_pOwner)
@@ -37,7 +38,7 @@ AFleabotBossBar::AFleabotBossBar(ANTWorldEntity *a_pOwner)
     oRecord.m_iShadowX = pUnk->m_iShadowX;
     oRecord.m_iShadowY = pUnk->m_iShadowY;
     oRecord.m_pFont = g_pMediumFont;
-    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(0xEE);
+    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_FLEABOT);
     oRecord.m_szPicture = "FleeBot";
     ::SetRecord(this, oRecord);
     ABossBarRect oRect(0, 0, 0, 0);

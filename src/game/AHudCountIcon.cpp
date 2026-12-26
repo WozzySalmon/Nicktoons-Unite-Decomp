@@ -57,6 +57,7 @@
 #include "toshi/T2GUITransform.h"
 #include "game/A2GUIRenderer.h"
 #include "game/ATextFormat.h"
+#include "game/ALocaleString.h"
 
 // ---- AHudCountIcon: a HUD icon with six children ----
 
@@ -80,7 +81,7 @@ AHudCountIcon::AHudCountIcon(TINT a_iTarget, TFLOAT a_fWidth, TFLOAT a_fHeight)
 
     T2GUIFont *pFont = g_pElektronFont;
     m_pText1 = new AGUIFadingText();
-    const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(0x161);
+    const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_REALITY_RECALLS);
     m_pText1->SetUpText(pFont, wszTitle, pBlock->m_fCountTextWidth);
     m_pText1->SetAttachment(3, 3);
     m_pText1->m_oText.SetAttachment(3, 3);
@@ -96,7 +97,7 @@ AHudCountIcon::AHudCountIcon(TINT a_iTarget, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pText1Holder->SetFlag(1, TTRUE);
     m_pText1Holder->m_iColour = 0;
 
-    FormatTags(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
+    FormatTags(m_oCounter.m_awszText, 0x20, ALocaleString::MENU_TOKENS, PPropertyValue(0));
     m_oCounter.m_pFont = g_pMediumFont;
     m_pText2 = new AGUIFadingText();
     m_pText2->SetUpText(m_oCounter.m_pFont, m_oCounter.m_awszText, m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, 1.0f));
@@ -187,7 +188,7 @@ void AHudCountIcon::Tick(TFLOAT a_fDeltaTime)
         m_oCounter.m_fShown += m_oCounter.m_fTarget * a_fDeltaTime / AHudData::ms_pSingleton->m_pMenu->m_fRollUpTime;
         TMath::Clip(m_oCounter.m_fShown, 0.0f, m_oCounter.m_fTarget);
         SetCountSound(1);
-        FormatTags(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
+        FormatTags(m_oCounter.m_awszText, 0x20, ALocaleString::MENU_TOKENS, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
         m_pText2->GetText()->SetText(m_oCounter.m_awszText);
         if (m_oCounter.m_pFont) {
             TFLOAT fWidth, fHeight;

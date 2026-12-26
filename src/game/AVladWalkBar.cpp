@@ -12,6 +12,7 @@
 #include "game/AGUIPictureEntry.h"
 #include "game/AVladWalkBar.h"
 #include "game/AFonts.h"
+#include "game/ALocaleString.h"
 
 AVladWalkBar::AVladWalkBar(void *a_pTrackedCharacter)
     : AWalkBarHudElement(a_pTrackedCharacter)
@@ -25,7 +26,7 @@ AVladWalkBar::AVladWalkBar(void *a_pTrackedCharacter)
     oRecord.m_iShadowX = pUnk->m_iShadowX;
     oRecord.m_iShadowY = pUnk->m_iShadowY;
     oRecord.m_pFont = g_pMediumFont;
-    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(0xEA);
+    oRecord.m_wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_VLAD);
     oRecord.m_szPicture = "Vlad";
     m_iBarX = pUnk->m_iBarX;
     m_iBarY = pUnk->m_iBarY;

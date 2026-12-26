@@ -9,6 +9,7 @@
 #include "game/AWeaponUpgradeInfoState.h"
 #include "game/AWeaponUpgradeState.h"
 #include "game/AWeaponManager.h"
+#include "game/ALocaleString.h"
 
 // The GUI element's vtable pointer is the last word of its own data (0x48).
 extern TCHAR g_apszFrameStyle[];
@@ -38,12 +39,12 @@ void AUpgradeQuestionPanel::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_
     AInputMapManager::ms_pSingleton->PushInputMap(m_pState->m_pInputMap);
 
     if (m_iWaitingForAnswer == 1) {
-        const TWCHAR *pName = T2Locale::ms_pSingleton->GetString(0x156);
+        const TWCHAR *pName = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_YES);
         m_pHint2 = new AButtonHint(a_iUnk2, pName, 1.0f);
         m_pHint2->UpdateIcon();
         m_pFrame->m_pContent->AddChildTail(m_pHint2);
 
-        pName = T2Locale::ms_pSingleton->GetString(0x157);
+        pName = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_NO);
         m_pHint1 = new AButtonHint(a_iUnk1, pName, 1.0f);
         m_pHint1->UpdateIcon();
         m_pFrame->m_pContent->AddChildTail(m_pHint1);

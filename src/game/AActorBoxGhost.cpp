@@ -14,6 +14,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TRef.h"
+#include "game/ALocaleString.h"
 
 TDEFINE_CLASS(AActorBoxGhost, AWorldPropAnimated, 0x10000, 16);
 
@@ -63,13 +64,13 @@ void AActorBoxGhost::HandleMessage(void *a_pSender, TINT a_iMessage, TVector4 *a
             m_iHasTalked = 1;
         } else {
             ANickToonsWorldState::ms_pSingleton->ShowMessage(
-                T2Locale::ms_pSingleton->GetString(0xAE),
+                T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_RATCATCHING_INCOMPLETE),
                 AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 0x190);
         }
     } else {
         m_pAnimatable->PlayAnimation(s_strTalkBL6BoxGhost.m_oString);
         ANickToonsWorldState::ms_pSingleton->ShowMessage(
-            T2Locale::ms_pSingleton->GetString(0xB0),
+            T2Locale::ms_pSingleton->GetString(ALocaleString::INGAME_RATCATCHING_WIN),
             AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 0x190);
     }
 }

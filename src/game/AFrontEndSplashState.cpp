@@ -19,6 +19,7 @@
 #include "game/AGUISystem.h"
 #include "game/AGameStateController.h"
 #include "game/AInputMapManager.h"
+#include "game/ALocaleString.h"
 
 TDEFINE_CLASS(AFrontEndSplashState, AFrontEndState, 0x10000, 4);
 
@@ -63,7 +64,7 @@ void AFrontEndSplashState::OnInsertion()
     AFrontEndState::OnInsertion();
 
     T2GUIFont *pFont = g_pMenuFont;
-    T2Locale::ms_pSingleton->GetString(m_wszText, 0x40, 0x40B);
+    T2Locale::ms_pSingleton->GetString(m_wszText, 0x40, ALocaleString::GC_FE_MENU_PRESSSTART);
 
     m_pText = new AGUIFramedText();
     m_pText->SetText(pFont, pFont->GetTextWidth(m_wszText, 1.0f), m_wszText, 0.0f, 1.0f, 1.25f);

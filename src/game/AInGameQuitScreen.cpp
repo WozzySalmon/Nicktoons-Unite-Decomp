@@ -19,6 +19,7 @@
 #include "game/AHudData.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMath.h"
+#include "game/ALocaleString.h"
 
 AInGameQuitScreen::AInGameQuitScreen(AInGameMainMenuState *a_pState)
     : AInGameMenuScreen(a_pState, 1), m_pPictures(TNULL), m_pBar(TNULL), m_fShownTime(0.0f), m_pControllerPicture(TNULL)
@@ -51,9 +52,9 @@ AInGameQuitScreen::~AInGameQuitScreen()
 void AInGameQuitScreen::Open()
 {
     AHudMenuData *pColours = AHudData::ms_pSingleton->m_pMenu;
-    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x173));
+    m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_LEVEL_COMPLETE));
     T2GUIFont *pFont = g_pElektronFont;
-    AGUIMenuEntry *pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x162),
+    AGUIMenuEntry *pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_EXIT),
                                                 (void (*)(void *))MessageOkCallback, &m_pSelf, pFont, -1.0f, -1.0f);
     m_pMenu->SetEntryColour(0,
                          (TINT)(pColours->m_afCountColour[0] * 255.0f) << 24 | (TINT)(pColours->m_afCountColour[1] * 255.0f) << 16 |
@@ -103,7 +104,7 @@ void AInGameQuitScreen::Open()
     m_pMenu->MoveHint(-pColours->m_fQuitHintOffset);
     TUINT32 uiTitle = (TINT)(pColours->m_afQuitSubtitleColour[0] * 255.0f) << 24 | (TINT)(pColours->m_afQuitSubtitleColour[1] * 255.0f) << 16 |
                       (TINT)(pColours->m_afQuitSubtitleColour[2] * 255.0f) << 8 | 0xFF;
-    m_pMenu->SetSubtitle(T2Locale::ms_pSingleton->GetString(0x172), uiTitle, pColours->m_fSubtitleScale);
+    m_pMenu->SetSubtitle(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_LEVEL_COMPLETE_SUB), uiTitle, pColours->m_fSubtitleScale);
     m_pMenu->m_pHighlightBar->m_iKeepsWidth = 1;
     AInGameMenuScreen::Open();
     if (m_pMenu->m_pHintRow)
